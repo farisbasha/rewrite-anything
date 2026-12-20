@@ -28,7 +28,7 @@ port's frames through Chromium's rounding as for a WebView original. Each was re
   No `alert`/`confirm`. **Lockfile at the pin**: the registered install is `npm ci`.
 - Routes (hash): `/`, `/transactions`, `/budgets`, `/analytics`, `/recurring`, `/settings` (six, plus a catch-all). Every state starts at `/` and
   navigates by the app's own menu, as a user does; a hash route is not opened by a deep link on either side.
-- **How it was chosen:** [`SEARCH.md`](SEARCH.md), criteria committed before the search (`d9e0eb51`); the first that meets requirements 1 to 10 in
+- **How it was chosen:** [`SEARCH.md`](SEARCH.md), criteria committed before the search (`d9e0eb51`, kept on branch `expogate7/s13-criteria`); the first that meets requirements 1 to 10 in
   the fixed ordering. **Another author and another app shell than samples 10 and 12** (requirement 10: author not of samples 1 to 12; none of the
   shell's `auth.jsx`, `toast.jsx`, `store.jsx`, `Layout.jsx`; TypeScript, Tailwind and a hash router against their JavaScript, plain CSS and browser
   router). The lane ran the search and has read the earlier samples' records: not held out.

@@ -2,7 +2,7 @@
 
 Criteria, ordering and the new requirement 10 (another author than samples 1 to 12, not the shell of samples 10 and 12) were committed before
 any candidate was opened: [`docs/trust/expo-sample13-search/CRITERIA.md`](../../../../docs/trust/expo-sample13-search/CRITERIA.md)
-(`d9e0eb51`, branch `expogate7/s13-search`, pushed 20 Dec 2026 21:32Z). Scripts and the full ordering are in the same folder.
+(`d9e0eb51`, pushed 20 Dec 2026 21:32Z and kept on branch `expogate7/s13-criteria`; the search branch was later rebased on `main`, where the same text is `7fc989b4`). Scripts and the full ordering are in the same folder.
 
 ## Pool 1: the rest of the twelfth search's ordering (21 Dec 2026)
 

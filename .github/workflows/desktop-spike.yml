@@ -7,7 +7,7 @@ permissions:
 jobs:
   spike:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 30
     env:
       FONTCONFIG_FILE: ${{ github.workspace }}/spike/desktop/fonts.conf
       DISPLAY: ':99'
@@ -37,13 +37,25 @@ jobs:
           sleep 2
       - name: Clipboard Manager Electron (unmodified), twice
         run: |
-          sudo apt-get install -y -q xclip at-spi2-core python3-gi python3-dbus gir1.2-atspi-2.0 dbus-x11 >/dev/null
+          sudo apt-get install -y -q xclip at-spi2-core python3-gi python3-dbus gir1.2-atspi-2.0 dbus-x11 python3-pil >/dev/null
           git clone -q https://github.com/dotenorio/clipboard-manager-electron.git "$RUNNER_TEMP/cm"
           git -C "$RUNNER_TEMP/cm" checkout -q ec177d289cb772ec945559ba105f903f80277e8c
           (cd "$RUNNER_TEMP/cm" && npm ci --ignore-scripts >/dev/null && cd node_modules/electron && node install.js && grep '"version"' package.json)
           for r in a b; do
-            dbus-run-session -- bash -c '/usr/libexec/at-spi-bus-launcher --launch-immediately & sleep 1; node spike/desktop/native/cm-capture.mjs "$0" "$1" dist' "$RUNNER_TEMP/cm" out/cm-$r || echo "run $r failed"
+            # a fresh X server and session bus per run: nothing (selection owner, window, tray) carries over
+            Xvfb :$((100)) -screen 0 1920x1080x24 -dpi 96 -nolisten tcp & xpid=$!
+            sleep 2
+            DISPLAY=:100 timeout 300 dbus-run-session -- node spike/desktop/native/cm-capture.mjs "$RUNNER_TEMP/cm" out/cm-$r dist </dev/null >out/cm-$r.log 2>&1 || echo "run $r failed ($?)"
+            kill $xpid; wait $xpid 2>/dev/null || true
+            grep -vE "dbus/|object_proxy" out/cm-$r.log | cut -c1-240 | head -40
           done
+          python3 - <<'PY'
+          from PIL import Image, ImageChops
+          import glob
+          for f in sorted(glob.glob('out/cm-*/*.view.png')):
+              a = Image.open(f).convert('RGB'); b = Image.open(f.replace('.view.png', '.png')).convert('RGB')
+              print(f, 'grab = view' if a.size == b.size and ImageChops.difference(a, b).getbbox() is None else f'grab differs from view: {a.size} {b.size} {ImageChops.difference(a, b).getbbox() if a.size == b.size else ""}')
+          PY
           R="node dist/src/cli.js"
           echo "--- A/A window grabs"; $R web compare out/cm-a out/cm-b --pixel --device desktop-1280 --max-diff-px 0 2>&1 | grep -E "^(PASS|FAIL|all|[0-9]+ of|\s+)" | head -20
           echo "--- A/A structure"; $R web compare out/cm-a out/cm-b 2>&1 | grep -E "^(PASS|FAIL|all|[0-9]+ of)"

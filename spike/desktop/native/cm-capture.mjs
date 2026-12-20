@@ -59,6 +59,7 @@ function windowId(name) {
   return null;
 }
 function grab(id, file) {
+  note(`pointer.${path.basename(file)}`, execFileSync('xdotool', ['getmouselocation'], { env, timeout: 5000 }).toString().trim());
   execFileSync('import', ['-silent', '-window', id, `png24:${file}`], { env });
   return execFileSync('xdotool', ['getwindowgeometry', id], { env }).toString().replace(/\s+/g, ' ').trim();
 }
@@ -98,6 +99,7 @@ async function connect(target) {
 }
 const SETTLE = `(async () => { await document.fonts.ready; await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); await new Promise((r) => setTimeout(r, 400)); return true; })()`;
 async function capture(name, title, c) {
+  execFileSync('xdotool', ['mousemove', '1919', '1079'], { env, timeout: 5000 });
   await c.ev(SETTLE);
   await sleep(300);
   const raw = await c.ev(EXTRACT_TREE_SCRIPT);
@@ -114,7 +116,7 @@ const key = async (c, k, code, vk) => {
 const trayFile = path.join(home, 'tray.txt');
 const watcher = spawn('python3', [path.join(here, 'sni-watcher.py'), trayFile], { env, stdio: 'inherit' });
 await sleep(800);
-execFileSync('xdotool', ['mousemove', '0', '0'], { env });
+execFileSync('xdotool', ['mousemove', '1919', '1079'], { env, timeout: 5000 });
 const electronBin = path.join(appDir, 'node_modules', 'electron', 'dist', 'electron');
 const app = spawn(electronBin, [appDir, '--remote-debugging-port=9333', '--ozone-platform=x11', '--disable-gpu', '--force-device-scale-factor=1',
   '--font-render-hinting=none', '--disable-lcd-text', '--force-color-profile=srgb', '--no-sandbox', '--force-renderer-accessibility'], { env, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -125,14 +127,14 @@ try {
   await sleep(4000);
   note('trayRegistrations', fs.existsSync(trayFile) ? fs.readFileSync(trayFile, 'utf8') : 'none');
   try {
-    const menu = execFileSync('python3', [path.join(here, 'menu-dump.py'), trayFile], { env }).toString();
+    const menu = execFileSync('python3', [path.join(here, 'menu-dump.py'), trayFile], { env, timeout: 15000 }).toString();
     fs.writeFileSync(path.join(outDir, 'tray-menu.json'), menu);
     note('trayMenu', menu.length);
   } catch (e) { note('trayMenuError', String(e.stderr ?? e)); }
   try { note('atspi', execFileSync('python3', [path.join(here, 'atspi-dump.py')], { env, timeout: 20000 }).toString().slice(0, 3000)); } catch (e) { note('atspiError', String(e.stderr ?? e).slice(0, 500)); }
 
   // Global shortcut: Ctrl+Shift+L opens the history window.
-  execFileSync('xdotool', ['key', 'ctrl+shift+l'], { env });
+  execFileSync('xdotool', ['key', 'ctrl+shift+l'], { env, timeout: 5000 });
   const hist = await connect(await page('Clipboard history'));
   await capture('history', 'Clipboard history', hist);
   await hist.ev(`(() => { const s = document.getElementById('search'); s.value = 'note'; s.dispatchEvent(new Event('input', { bubbles: true })); return true })()`);
@@ -147,16 +149,17 @@ try {
 
   // Tray menu item: About.
   try {
-    execFileSync('python3', [path.join(here, 'menu-dump.py'), trayFile, 'About Clipboard Manager Electron'], { env });
+    execFileSync('python3', [path.join(here, 'menu-dump.py'), trayFile, 'About Clipboard Manager Electron'], { env, timeout: 15000 });
     const about = await connect(await page('About Clipboard Manager Electron'));
     await capture('about', 'About Clipboard Manager Electron', about);
     about.ws.close();
   } catch (e) { note('aboutError', String(e.stderr ?? e).slice(0, 500)); }
 
   // Clipboard watch: copy a new text, reopen history.
-  execFileSync('bash', ['-c', 'printf "copied during the run" | xclip -selection clipboard'], { env });
+  const xclip = spawn('bash', ['-c', 'printf "copied during the run" | exec xclip -selection clipboard -loops 2'], { env, stdio: 'ignore' });
+  setTimeout(() => xclip.kill('SIGKILL'), 8000).unref();
   await sleep(1500);
-  execFileSync('xdotool', ['key', 'ctrl+shift+l'], { env });
+  execFileSync('xdotool', ['key', 'ctrl+shift+l'], { env, timeout: 5000 });
   const h2 = await connect(await page('Clipboard history'));
   await capture('after-copy', 'Clipboard history', h2);
   h2.ws.close();

@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "ionic-angular-conference-app",
+    "slug": "ionic-conference-expo",
+    "version": "1.0.0",
+    "scheme": "ioniconfexpo",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#000000",
+    "android": {
+      "package": "dev.rewriteanything.ionicconf_expo",
+      "versionCode": 1,
+      "softwareKeyboardLayoutMode": "resize",
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": ["expo-system-ui"]
+  }
+}

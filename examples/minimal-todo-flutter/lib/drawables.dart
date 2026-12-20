@@ -6,6 +6,12 @@
 // 1-pixel border out of the bitmap; its stretch, padding and optical (layout) bounds are read from the border and scaled the same
 // way (NinePatch chunk scaling, (int)(v * scale + 0.5)). Flutter does the same here: decode at the scaled size, draw in device
 // pixels (packs/android-views-to-flutter/mappings/widgets.md).
+//
+// Except a 9-patch's pixels: since API 28 Resources decode drawables with ImageDecoder, whose computeDensity keeps a 9-patch at
+// its source density ("Scaling up nine-patch divs is imprecise and is better handled at draw time"). NinePatchDrawable.draw
+// then scales the canvas by target/source density about the bounds' top-left and draws the 480 dpi lattice into
+// Math.round(bounds / scale): its lines land at fractional device rows, filtered (PORT-LOG entry 21). Its size, padding and
+// optical insets are still scaleFromDensity(v, 480, 420, true) = Math.round.
 import 'dart:async';
 import 'dart:math' as math;
 import 'dart:typed_data';
@@ -18,7 +24,11 @@ import 'package:flutter/widgets.dart';
 const xxhdpi = 3.0;
 
 class NinePatchInfo {
-  NinePatchInfo(this.stretchX, this.stretchY, this.padding, this.optical);
+  NinePatchInfo(this.stretchX, this.stretchY, this.padding, this.optical, this.source, this.sourceStretchX, this.sourceStretchY);
+
+  /// The bitmap at its source density (border stripped), drawn scaled at draw time; and its stretch ranges in that bitmap.
+  final ui.Image source;
+  final (int, int) sourceStretchX, sourceStretchY;
 
   /// The stretchable column and row ranges (px of the scaled bitmap, end exclusive).
   final (int, int) stretchX, stretchY;
@@ -45,6 +55,9 @@ class Drawables {
 
   /// (int)(v * scale + 0.5): Android's bitmap density scaling.
   static int scaled(int v) => (v * _dpr / xxhdpi + 0.5).floor();
+
+  /// Target / source density of a drawable-xxhdpi resource (420 / 480 on the proof's emulator).
+  static double get densityScale => _dpr / xxhdpi;
 
   static const names = [
     'abc_btn_check_to_on_mtrl_000',
@@ -160,6 +173,14 @@ class Drawables {
     final iw = w - 2, ih = h - 2;
     // the bitmap without its border (aapt strips it when it compiles a 9-patch), scaled for the density
     final img = await _scale(data.buffer.asUint8List(), w, 1, 1, iw, ih);
+    final raw = Uint8List(iw * ih * 4);
+    final all = data.buffer.asUint8List();
+    for (var y = 0; y < ih; y++) {
+      raw.setRange(y * iw * 4, (y + 1) * iw * 4, all, ((y + 1) * w + 1) * 4);
+    }
+    final rawDone = Completer<ui.Image>();
+    ui.decodeImageFromPixels(raw, iw, ih, ui.PixelFormat.rgba8888, rawDone.complete);
+    final source = await rawDone.future;
     int s(int v) => scaled(v);
     return Bitmap(
       img,
@@ -168,6 +189,9 @@ class Drawables {
         (s(sy.$1), s(sy.$2)),
         [s(padX.$1), s(padY.$1), s(iw - padX.$2), s(ih - padY.$2)],
         [s(lead(bottom)), s(lead(right)), s(trail(bottom)), s(trail(right))],
+        source,
+        sx,
+        sy,
       ),
     );
   }
@@ -189,13 +213,19 @@ void drawBitmap(Canvas canvas, Bitmap b, Rect dstPx, double dpr, {Color? tint, b
   if (n == null) {
     canvas.drawImage(b.image, dstPx.topLeft, paint);
   } else {
+    // NinePatchDrawable.draw: canvas.scale(target / source density, about the bounds' top-left), the lattice drawn into
+    // bounds.left + Math.round(bounds.width() / scale) (and the same for the height)
+    final scale = Drawables.densityScale;
     final center = Rect.fromLTRB(
-      n.stretchX.$1.toDouble(),
-      n.stretchY.$1.toDouble(),
-      n.stretchX.$2.toDouble(),
-      n.stretchY.$2.toDouble(),
+      n.sourceStretchX.$1.toDouble(),
+      n.sourceStretchY.$1.toDouble(),
+      n.sourceStretchX.$2.toDouble(),
+      n.sourceStretchY.$2.toDouble(),
     );
-    canvas.drawImageNine(b.image, center, dstPx, paint);
+    canvas.translate(dstPx.left, dstPx.top);
+    canvas.scale(scale);
+    final w = (dstPx.width / scale).round().toDouble(), h = (dstPx.height / scale).round().toDouble();
+    canvas.drawImageNine(n.source, center, Rect.fromLTWH(0, 0, w, h), paint);
   }
   canvas.restore();
 }

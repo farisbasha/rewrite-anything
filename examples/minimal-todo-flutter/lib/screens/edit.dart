@@ -129,7 +129,10 @@ class _EditScreenState extends State<EditScreen> {
               child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => Navigator.of(ctx).pop()),
             ),
           ),
-          MinimalDatePicker(initial: local(_date ?? DateTime.now().millisecondsSinceEpoch), dark: dark),
+          // the dialog window is centred in the whole screen: a non-positioned Stack child gets loose constraints
+          Positioned.fill(
+            child: MinimalDatePicker(initial: local(_date ?? DateTime.now().millisecondsSinceEpoch), dark: dark),
+          ),
         ],
       ),
     );

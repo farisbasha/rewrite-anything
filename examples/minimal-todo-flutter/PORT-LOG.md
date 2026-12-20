@@ -95,8 +95,9 @@ missing keyboard bar; reminder close (98.46 / 98.34). Checkpoints 8 of 13 each (
 ### Iteration 3 (runs 50672383455 light / 50672394149 dark): 6 of 8 screens each
 
 reminder passes (99.97 / 99.97). Remaining: add and edit (no keyboard bar on a cold start); flows add 02-03 and edit-date 01 (the
-same); edit-date 03 close (Description, fixed in entry 12 after this run). New: the port's list after the save (edit-date 04, not
-judged) keeps the keyboard bar.
+same); edit-date 03 close (Description, fixed in entry 12 after this run). edit-date 04 (not judged) failed in both: the original
+landed without its system-bar inset there (its first row's text at y 69 dp instead of 90 dp), the state amendment 4 of the Compose
+proof describes; the port settled. (An earlier version of this entry said the port kept the keyboard's bar; that was wrong.)
 
 ### Iteration 4: the keyboard on a cold start, read from a diagnostic build
 
@@ -137,6 +138,24 @@ The keyboard's bar now shows on add and edit (ink 99.59 / 98.99 light), the flow
 20. **A FAB-shaped shadow without its FAB** at the bottom right of the form in every flow checkpoint (13395 px² of edit-date 03's
     flat-surface finding): the shadow image was drawn at the absolute position it had been computed for. Fix: it is drawn relative
     to its view and only for a view of the same size. Rule widgets.12.
+
+### Iteration 5 (run 50679341403 dark; the light run of that commit stayed queued): 5 of 8 screens
+
+list, menu, settings, about and reminder pass; add and edit close (flat surface 2225 px² in "Description"); date fails (-204 %).
+Flows: 8 of 13 checkpoints.
+
+21. **Entry 17's fix changed nothing**: rows 750 and 753 still read 60 / 65 against the original's 73 / 51, and the focused title
+    line's first row 110 against 189. Both lines sit about 0.3 px higher in the original, which no resampling of a prescaled bitmap
+    gives. Cause: since API 28 Resources decode drawables with ImageDecoder, whose `computeDensity` leaves a 9-patch at its source
+    density; NinePatchDrawable.draw scales the canvas by 420 / 480 about the bounds' top-left and draws the 480 dpi lattice into
+    `Math.round(bounds / scale)`. Fix: the port draws its 9-patches the same way (size, padding and optical insets stay
+    `Math.round` of the source values). Rule widgets.03.
+22. **The picker in the top-left corner** (date and edit-date 02): entry 19's Stack gave the picker loose constraints, so its
+    centring box shrank to the picker. Fix: the picker fills the Stack (`Positioned.fill`) and centres itself.
+23. **The FAB-shaped shadow is still there** (entry 20's cause was wrong): it sits exactly where the list's FAB is (x 891-1038,
+    y 1668-1815) and appears only in flows, after the list was on screen; a route opened straight from the launch has none, and
+    Flutter's test renderer shows none after the same push. The list's route is offstage then, so how its shadow reaches the screen
+    is not known. Tried: the list's FAB draws no shadow while another screen covers the list (iteration 6 shows whether that is it).
 
 ## Turned into rules
 

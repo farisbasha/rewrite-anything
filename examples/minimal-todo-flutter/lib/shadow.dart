@@ -225,6 +225,10 @@ class _RenderShadow extends RenderProxyBox {
 
   @override
   void paint(PaintingContext context, Offset offset) {
+    if (w.elevationDp <= 0) {
+      super.paint(context, offset);
+      return;
+    }
     // the occluder in the view's device pixels
     final g = localToGlobal(Offset.zero);
     final dev = Rect.fromLTWH(

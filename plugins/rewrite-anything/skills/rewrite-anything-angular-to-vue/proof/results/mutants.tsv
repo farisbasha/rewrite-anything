@@ -1,0 +1,23 @@
+control-unchanged	home editor-filled login-invalid reload-signed-in	pass	pass	pass
+text-changed	home	fail	fail	fail
+element-missing	home	fail	fail	fail
+outline-class-swapped	home	fail	fail	fail
+nbsp-removed	home-signed-in	fail	fail	fail
+space-kept	home	pass	pass	pass
+errors-sorted	editor-invalid	fail	fail	fail
+enter-adds-no-tag	editor-filled	fail	fail	fail
+page-offset-wrong	home-page-2	fail	fail	fail
+login-errors-dropped	login-invalid	fail	fail	fail
+favorite-no-redirect	favorite-signed-out	fail	fail	fail
+token-header-missing	your-feed	fail	fail	fail
+guard-missing	settings-signed-out	fail	fail	fail
+reverse-guard-missing	login-signed-in	fail	fail	fail
+initializer-not-awaited	reload-signed-in	fail	fail	fail
+novalidate-missing	login-bad-email	fail	fail	fail
+required-trims	register-blank-password	fail	fail	fail
+home-active-everywhere	settings-filled	fail	fail	fail
+header-reads-once	home-signed-in	fail	fail	fail
+date-format-default	article	fail	fail	fail
+comment-box-kept	article-signed-in-comment	pass	fail	fail
+own-profile-missed	profile-own-signed-in	fail	fail	fail
+markdown-unsanitised	article	pass	pass	pass

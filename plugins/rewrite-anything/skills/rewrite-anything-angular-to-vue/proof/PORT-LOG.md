@@ -45,6 +45,8 @@ difference, one entry. Card `harness/contrib/pack/3-port.md`.
 - 8. Port: `/login` and `/register` share the auth page. Vue reuses the instance when only the route record changes, Angular makes
   a new one; tapping "Need an account?" would have kept the sign-in face. The routed page is keyed by its route record. Not in
   the flow; rule `routing.04` corrected.
+- 9. Hosted run on the port's branch (web-proof.yml run 50678803633, both viewports): 52 of 52 pass at 0 px, no change after it.
+  Planted defects on the same commit (web-mutants.yml run 50678824976): 20 of 22 caught, each row as pre-registered.
 
 ## Turned into rules
 

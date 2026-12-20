@@ -8,6 +8,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { reachableFrameworks } from '../detect/plan.js';
 import { c } from '../util/log.js';
 import { COPYLEFT, checkPack, licenceIdsIn, PERMISSIVE, TODO_MARK } from './check.js';
 import { newestDefectTable, uncitedDefectSections } from './defects-runs.js';
@@ -262,7 +263,8 @@ function copyleftOriginal(
   return undefined;
 }
 
-type Check = Omit<DoneLine, 'blocking'>;
+/** `always`: blocks `rwa pr ready` at every stage, not only once the port is there. */
+type Check = Omit<DoneLine, 'blocking'> & { always?: boolean };
 
 const SHA = /\b[0-9a-f]{40}\b/;
 const RULE_ID = /\b[a-z][a-z0-9-]*\.\d{2}\b/g;
@@ -282,6 +284,22 @@ export function packDone(root: string, id: string, o: DoneOptions = {}): DoneRes
     label: 'no status claimed in pack.yaml (it stays experimental until a proof from main)',
     fix: `delete the status line in packs/${id}/pack.yaml`,
   });
+
+  // 1b. a detector leads to the pack: without one CI fails the branch at every stage, so this line always blocks
+  const from = m?.from?.framework;
+  if (from) {
+    const reached = reachableFrameworks().has(from);
+    lines.push({
+      ok: reached,
+      label: reached
+        ? `a detector reaches "${from}", so rwa detect offers the pack`
+        : `no detector reaches "${from}": CI fails this branch until one does`,
+      fix: reached
+        ? undefined
+        : `a detector pull request comes first: harness/contrib/detector.md (rwa new detector ${from} --builtin)`,
+      always: true,
+    });
+  }
 
   // 2. mappings with evidence, nothing left to fill
   const ev = res.mappings;
@@ -485,9 +503,10 @@ export function packDone(root: string, id: string, o: DoneOptions = {}): DoneRes
       : 'scaffold';
   return {
     stage,
-    lines: lines.map((l, i) => ({
+    lines: lines.map(({ always, ...l }, i) => ({
       ...l,
-      blocking: !l.ok && (stage === 'port' || (stage === 'registration' && i >= preregAt && i < preregEnd)),
+      blocking:
+        !l.ok && (always || stage === 'port' || (stage === 'registration' && i >= preregAt && i < preregEnd)),
     })),
   };
 }

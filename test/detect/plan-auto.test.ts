@@ -9,8 +9,7 @@ import { after, describe, it } from 'node:test';
 import { initAuto } from '../../src/agents/auto.js';
 import { loadConfig, parseConfig } from '../../src/core/config.js';
 import { detectStacks } from '../../src/core/detect/engine.js';
-import { buildPlan, packSources } from '../../src/core/detect/plan.js';
-import { DETECTORS } from '../../src/core/detect/registry.js';
+import { buildPlan, packSources, reachableFrameworks } from '../../src/core/detect/plan.js';
 import { schemaFacts } from '../../src/core/detect/tables.js';
 import type { Stack } from '../../src/core/detect/types.js';
 import { LEGACY_NAME_RE } from '../../src/core/legacy-names.js';
@@ -32,12 +31,7 @@ const readJson = (f: string) => JSON.parse(fs.readFileSync(f, 'utf8'));
 
 describe('plan', () => {
   it('every pack in packs/ is reachable from some detector', () => {
-    const ids = new Set(DETECTORS.list().map((d) => d.frameworkId));
-    const fake = (frameworkId: string, features: string[] = []) =>
-      ({ frameworkId, features }) as unknown as Stack;
-    const reachable = new Set(
-      [...ids].flatMap((id) => packSources(fake(id, ['api-routes', 'create-react-app']))),
-    );
+    const reachable = reachableFrameworks();
     for (const p of loadPackIndex())
       assert.ok(
         reachable.has(p.from.framework),

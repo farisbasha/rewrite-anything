@@ -39,7 +39,10 @@ export default function SupportPage({ navigation }) {
       ],
     });
     const { role } = await alert.onDidDismiss;
-    return role !== 'cancel';
+    const leave = role !== 'cancel';
+    // the page is about to go: its own beforeRemove check must not ask a second time
+    if (leave) messageRef.current = '';
+    return leave;
   }, [overlays]);
 
   useFocusEffect(

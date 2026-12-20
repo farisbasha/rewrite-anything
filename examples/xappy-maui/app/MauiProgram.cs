@@ -1,0 +1,36 @@
+using CommunityToolkit.Maui;
+using Microsoft.Maui.Controls.Foldable;
+using Microsoft.Maui.Controls.Hosting;
+using Microsoft.Maui.Hosting;
+using SkiaSharp.Views.Maui.Controls.Hosting;
+
+namespace Xappy
+{
+    // Replaces the Xamarin.Android head's MainActivity.OnCreate: Forms.Init, FormsMaps.Init, FormsMaterial.Init,
+    // DualScreenService.Init and the ExportFont attributes of the shared project.
+    public static class MauiProgram
+    {
+        public static MauiApp CreateMauiApp()
+        {
+            var builder = MauiApp.CreateBuilder();
+            builder
+                .UseMauiApp<App>()
+                .UseMauiCommunityToolkit()
+                .UseSkiaSharp()
+                .UseFoldable()
+                .UseMauiMaps()
+                .ConfigureFonts(fonts =>
+                {
+                    // [assembly: ExportFont("fa-solid-900.ttf", Alias = "FontAwesome")] and ("FabMDL2.ttf", Alias = "Fabric")
+                    fonts.AddFont("fa-solid-900.ttf", "FontAwesome");
+                    fonts.AddFont("FabMDL2.ttf", "Fabric");
+                })
+                .ConfigureMauiHandlers(handlers =>
+                {
+                    // the original's Android custom renderer, as a handler
+                    handlers.AddHandler<Content.Scenarios.OtherLogin.Controls.PressableView, Platforms.Android.PressableViewHandler>();
+                });
+            return builder.Build();
+        }
+    }
+}

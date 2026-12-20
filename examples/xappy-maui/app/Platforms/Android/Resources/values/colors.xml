@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The original's AppCompat theme colours (Xappy.Android/Resources/values/styles.xml, MainTheme.Base), read by
+     Maui.MainTheme: colorPrimary, colorPrimaryDark (status bar before the app sets it) and colorAccent (focused entry
+     underline, cursor, switches, radio buttons). -->
+<resources>
+    <color name="colorPrimary">#2196F3</color>
+    <color name="colorPrimaryDark">#1976D2</color>
+    <color name="colorAccent">#fd7b38</color>
+</resources>

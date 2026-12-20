@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    xmlns:xappy="clr-namespace:Xappy;assembly=Xappy">
+
+    <Color x:Key="ColorTabIcon">Gray</Color>
+    <x:Double x:Key="SizeTabIcon">24</x:Double>
+
+    <FontImageSource x:Key="IconBack"
+                     FontFamily="FontAwesome"
+                     Glyph="{OnPlatform Android={x:Static xappy:IconFont.ArrowLeft},
+                                iOS={x:Static xappy:IconFont.ChevronLeft}}"
+                     Size="{StaticResource SizeTabIcon}"
+                     Color="{StaticResource ColorTabIcon}" />
+
+    <FontImageSource x:Key="IconTabNews"
+                     FontFamily="FontAwesome"
+                     Glyph="{x:Static xappy:IconFont.Newspaper}"
+                     Size="{StaticResource SizeTabIcon}"
+                     Color="{StaticResource ColorTabIcon}" />
+
+    <FontImageSource x:Key="IconTabControls"
+                     FontFamily="FontAwesome"
+                     Glyph="{x:Static xappy:IconFont.Cogs}"
+                     Size="{StaticResource SizeTabIcon}"
+                     Color="{StaticResource ColorTabIcon}" />
+
+    <FontImageSource x:Key="IconTabScenarios"
+                     FontFamily="FontAwesome"
+                     Glyph="{x:Static xappy:IconFont.Scroll}"
+                     Size="{StaticResource SizeTabIcon}"
+                     Color="{StaticResource ColorTabIcon}" />
+
+    <FontImageSource x:Key="IconTabResources"
+                     FontFamily="FontAwesome"
+                     Glyph="{x:Static xappy:IconFont.Book}"
+                     Size="{StaticResource SizeTabIcon}"
+                     Color="{StaticResource ColorTabIcon}" />
+
+    <FontImageSource x:Key="IconTabAbout"
+                     FontFamily="FontAwesome"
+                     Glyph="{x:Static xappy:IconFont.Info}"
+                     Size="{StaticResource SizeTabIcon}"
+                     Color="{StaticResource ColorTabIcon}" />
+
+</ResourceDictionary>

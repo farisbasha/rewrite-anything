@@ -110,6 +110,7 @@ describe('assess: counts and estimates', () => {
     assert.deepEqual(
       r.packs.map((p) => [p.id, p.status, p.shipped]),
       [
+        ['react-to-svelte', 'experimental', false],
         ['react-vite-to-nextjs', 'experimental', false],
         ['react-web-to-expo', 'experimental', false],
       ],

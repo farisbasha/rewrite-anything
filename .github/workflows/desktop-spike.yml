@@ -35,20 +35,20 @@ jobs:
         run: |
           Xvfb :99 -screen 0 1920x1080x24 -dpi 96 -nolisten tcp &
           sleep 2
-      - name: Chrome (web) against Electron
+      - name: Clipboard Manager Electron (unmodified), twice
         run: |
-          D=dist; S=spike/desktop
-          export CHROME_BIN=$(command -v google-chrome); $CHROME_BIN --version
+          sudo apt-get install -y -q xclip at-spi2-core python3-gi python3-dbus gir1.2-atspi-2.0 dbus-x11 >/dev/null
+          git clone -q https://github.com/dotenorio/clipboard-manager-electron.git "$RUNNER_TEMP/cm"
+          git -C "$RUNNER_TEMP/cm" checkout -q ec177d289cb772ec945559ba105f903f80277e8c
+          (cd "$RUNNER_TEMP/cm" && npm ci --ignore-scripts >/dev/null && cd node_modules/electron && node install.js && grep '"version"' package.json)
           for r in a b; do
-            node $S/capture.mjs chrome "$PWD/$S/page/index.html" out/chrome-$r $D >/dev/null 2>&1 || echo "chrome failed"
-            node $S/capture.mjs electron "$PWD/$S/electron" out/electron-$r $D >/dev/null 2>&1 || echo "electron failed"
+            dbus-run-session -- bash -c '/usr/libexec/at-spi-bus-launcher --launch-immediately & sleep 1; node spike/desktop/native/cm-capture.mjs "$0" "$1" dist' "$RUNNER_TEMP/cm" out/cm-$r || echo "run $r failed"
           done
-          for d in out/chrome-*; do for f in $d/*.view.png; do cp $f ${f%.view.png}.png; done; done
           R="node dist/src/cli.js"
-          echo "--- A/A chrome"; $R web compare out/chrome-a out/chrome-b --pixel --device desktop-1280 --max-diff-px 0 --state plain,controls,text 2>&1 | grep -E "^(PASS|FAIL|all|[0-9]+ of)"
-          echo "--- web (Chrome) vs Electron, budget from the original's noise"; $R web compare out/chrome-a out/electron-a --pixel --device desktop-1280 --noise out/chrome-a,out/chrome-b --state plain,controls,text --diff-dir out/diff 2>&1 | grep -E "^(PASS|FAIL|all|[0-9]+ of|\s+)" | head -30
-          echo "--- structural"; $R web compare out/chrome-a out/electron-a --noise out/chrome-a,out/chrome-b --noise out/electron-a,out/electron-b --state plain,controls,text 2>&1 | grep -E "^(PASS|FAIL|all|[0-9]+ of|\s+[a-z]+:)" | head -30
-          cat out/chrome-a/probe.json | grep -E "userAgent|inner"
+          echo "--- A/A window grabs"; $R web compare out/cm-a out/cm-b --pixel --device desktop-1280 --max-diff-px 0 2>&1 | grep -E "^(PASS|FAIL|all|[0-9]+ of|\s+)" | head -20
+          echo "--- A/A structure"; $R web compare out/cm-a out/cm-b 2>&1 | grep -E "^(PASS|FAIL|all|[0-9]+ of)"
+          for f in out/cm-a/*.png; do identify -format '%f %wx%h\n' "$f"; done
+          cat out/cm-a/tray-menu.json | head -80
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

@@ -52,6 +52,8 @@ Written while porting, not after. Card `harness/contrib/pack/3-port.md`.
    open menu drawn in their own window, so the page under them leaves the element tree as Ionic's `aria-hidden` takes it out
    of Chrome's (`utils/overlays.js` applyRootLock, `menu.js`; a uiautomator dump lists views hidden only by
    `importantForAccessibility`).
+   First dispatch of iteration 2 (runs 50683528231, 50683539699) cancelled before a result: its branch predated the judge
+   change (amendment 1). Rebased on `be39978b` and dispatched again.
 
 ## Turned into rules
 

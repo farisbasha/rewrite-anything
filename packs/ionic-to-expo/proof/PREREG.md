@@ -235,7 +235,7 @@ only where the faithful port passes the screen; elsewhere "other finding only" (
   port fails the 2 pt tolerance on nearly every screen. When the original's capture shows its elements inside a WebView,
   the port's frames now go through the same two steps before the unchanged comparison. The tolerance and every criterion
   above are unchanged. Iteration 1 (runs 50677401026 light, 50677410980 dark: 0 of 24 screens, 0 of 38 checkpoints) stays
-  recorded as it was judged.
+  recorded as it was judged. Judge pinned at `main` commit `be39978b` (#820); iteration 2 and 3 are judged with it.
 - 2 (2026-12-21, judge change after iteration 2): the frame check clips a WebView original's nodes to the original's own
   scroll containers, the rule of #786 ("element frames clipped to scroll viewports on both sides"). Chromium reports a web
   node unclipped by its scroll containers (`GetUnclippedRootFrameBoundsRect`, clamped only to the WebView's viewport in
@@ -246,4 +246,5 @@ only where the faithful port passes the screen; elsewhere "other finding only" (
   scroll container is left as it is; the port's frames are never used to clip the original. A scroll container that runs
   under the bars (`ion-content fullscreen`, the schedule and speakers pages) clips nothing there. The tolerance and every
   criterion above are unchanged. Iteration 2 (runs 50687132181 light, 50687142528 dark: 8 of 24 screens, 4 of 38
-  checkpoints) stays recorded as it was judged.
+  checkpoints) stays recorded as it was judged. Judge pinned at `main` commit `71c5fbc2` (#828); iteration 4 and later are
+  judged with it.

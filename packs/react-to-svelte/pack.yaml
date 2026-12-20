@@ -1,0 +1,31 @@
+# From the wanted catalogue (packs/wanted.yaml, entry react-to-svelte): Svelte compiles components away, which gives smaller bundles for the same screens.
+# Proof: web. Difficulty M: Hooks become runes; component libraries the React app uses often have no Svelte twin.
+# Pack manifest, schema v0 (src/core/schema/pack.v0.json). Packs hold knowledge, never engine code.
+# Run `rwa pack check packs/react-to-svelte` after every change. Each unfinished marker is a warning until you remove it.
+schema_version: 0
+id: react-to-svelte
+title: "React to Svelte"
+mode: app
+from:
+  framework: react
+  tested_versions: ["TODO(pack): the exact version you tested, for example 'Framework 5.2'"]
+to:
+  framework: svelte
+  tested_versions: ["TODO(pack): the exact version you tested"]
+profiles: []   # TODO(pack): engine profiles this pack relies on (see docs/packs/WRITING-A-PACK.md)
+driver: web
+maintainers:
+  - your-github-handle
+targets_schema:
+  proof_report: 0
+entry:
+  skill: SKILL.md
+  poster: poster.json
+examples:
+  licence: MIT   # checked when the entry was added; check it again
+  source: https://github.com/gothinkster/react-redux-realworld-example-app
+commands:
+  - run: npx rewrite-anything doctor
+    purpose: Check the machine before the first port.
+# Status is never typed here: it is computed from the proof ledger (docs/proof-ledger.md).
+proof: {}   # TODO(pack): optional: report: proof/proof-report.v0.json (your own showcase report, once `rwa report validate` accepts it)

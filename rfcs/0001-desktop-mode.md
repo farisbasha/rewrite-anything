@@ -31,7 +31,10 @@ controls (`controls`), and text at five sizes (`text`). Each application was sta
 | --- | --- | --- |
 | Electron against itself (window grab and CDP screenshot) | 0 px in 3 of 3 states | [50658740937](https://github.com/farisbasha/rewrite-anything/actions/runs/50658740937) |
 | Tauri against itself (window grab and WebDriver screenshot) | 0 px in 3 of 3 states | 50658740937 |
-| Window grab against the web view's own screenshot (no menu bar) | identical on both sides | 50658740937 |
+| Window grab against the web view's own screenshot, static page, no menu bar | identical in 6 of 6 captures (Electron and Tauri) | 50658740937 |
+| The same on a real application ([clipboard-manager-electron](https://github.com/dotenorio/clipboard-manager-electron) 4.1.0, unmodified) | identical in 2 of 4 screens; in 2 a native tooltip window (the pointer rested on a list row) covers part of the grab but not the web view screenshot | [50664243444](https://github.com/farisbasha/rewrite-anything/actions/runs/50664243444) |
+| Tray menu of that application read over D-Bus (`com.canonical.dbusmenu`, a minimal StatusNotifierWatcher on a private session bus) | full tree: 28 items with labels, radio and check states, separators, two submenus; clicking an item by label through the same interface opened the About window | 50664243444 |
+| A global shortcut sent with `xdotool` (Ctrl+Shift+L) | opened the history window | 50664243444 |
 | Electron answers CDP on `--remote-debugging-pipe` (what the web driver uses) | yes | 50658740937 |
 | Chrome 158 headless (the web proofs' browser) against Electron 45, same page | 0 px and structure 0.0 dp in 3 of 3 states | [50662041538](https://github.com/farisbasha/rewrite-anything/actions/runs/50662041538) |
 | Electron against Tauri, same page, pixel check at its default thresholds | ink match 66.3 %, 76.1 %, 73.7 % (pass is 98.5 %) | 50658740937 |
@@ -40,9 +43,11 @@ controls (`controls`), and text at five sizes (`text`). Each application was sta
 | The same captures, structure, the documented cross-renderer floor (8 dp, 15 %) | 2 of 3 pass (`plain`, `text`; worst text size 14 %); `controls` fails | re-judged from 50658740937 |
 | Windows (both sides Chromium: Tauri uses WebView2) | not measured: the WebView2 runtime did not start on `windows-2025`, and its silent installer did not finish | |
 
-So: each side is deterministic to the pixel; the same engine on both sides passes the strict web judge; Chromium against WebKitGTK
-cannot pass any pixel check on the same page, and passes the structure check only at the cross-renderer floor and only with the
-browser's default form controls styled the same way on both sides.
+So: each side is deterministic to the pixel on a static page; the same engine on both sides passes the strict web judge; Chromium
+against WebKitGTK cannot pass any pixel check on the same page, and passes the structure check only at the cross-renderer floor and
+only with the browser's default form controls styled the same way on both sides. The pointer is an input like the clock: it must be
+parked off every window before a grab (the real application also places its window near the pointer). The A/A of the real
+application (two fresh starts, 0 px) is the next measurement and gates any pre-registration.
 
 ## Design
 
@@ -83,13 +88,25 @@ time or random value does not need it. A port that ignores it is not determinist
 | --- | --- | --- | --- | --- |
 | `web-to-electron` | Chromium, Chromium | same-browser tolerances | budget from the original's noise (0 px when clean), as web proofs | yes, as web proofs |
 | Electron upgrades, `electron-to-*` where the port is Chromium | Chromium, Chromium | same-browser | noise budget | yes |
-| `electron-to-tauri` on Linux | Chromium, WebKitGTK | cross-renderer floor (`DEFAULT_TOLERANCES`, documented in docs/web-to-expo.md) | each side against itself must be 0 px (a capture check); the pixel comparison across engines is reported, never part of the verdict | no: a structure-only verdict is not enough for `verified` until an RFC lets it be |
+| `electron-to-tauri` on Linux | Chromium, WebKitGTK | **owner decision** (below) | fails under the existing judge: 66 to 76 % ink on the same page | not under the existing judge |
 | `web-to-tauri` on Linux | Chromium, WebKitGTK | as above | as above | as above |
 | `electron-to-tauri` on Windows | Chromium, WebView2 | to be measured | to be measured | decided after the measurement |
 
-The report keeps both comparators listed; for a cross-engine pair the pixel comparator is marked `informational` and the verdict
-says "structure only". Folding a report with an informational comparator is a change of `rwa web report`, made in its own pull
-request labelled `judge-change`, tests first, with the self-test byte-compared before and after.
+**Decision needed for Chromium against WebKitGTK.** Under the existing judge, `electron-to-tauri` and `web-to-tauri` on Linux fail on
+pixels in every state, whatever the port does. Making them passable means judging a web-against-web pair with a looser judge than web
+proofs use today, in two ways, and this RFC does not hide either:
+
+1. Structure at the cross-renderer floor (8 dp position, 15 % text size, colour distance 14) instead of the same-browser floor (1 dp,
+   2 %, 3). That floor was measured for a web page against a phone, not for two web engines; on the spike page the worst text-size
+   difference was 14 %, inside it by one point. Marking the Tauri tree with another `source` also switches off the same-browser
+   findings (border style and colour of every box), not only the tolerances.
+2. No pixel comparison in the verdict (reported only).
+
+Options: (a) accept that, with the verdict labelled "structure only" and the status ladder unchanged (such a pack stays
+`experimental` until a further RFC allows structure-only proofs to count); (b) keep these pairs at `proof: gap` on Linux and prove
+`electron-to-tauri` on Windows, where Tauri draws with WebView2 (Chromium), once that is measured; (c) both. The author's
+recommendation is (c): (a) gives a useful, honestly labelled signal now, (b) is the only route to `verified`. Whatever is chosen,
+any change to `rwa web report` lands in its own pull request labelled `judge-change`, tests first, self-test byte-compared.
 
 Default form controls (`<button>`, `<select>`, checkboxes, ranges without `appearance: none`) are drawn by the engine, not by the
 application, and differ across engines by up to 35 % in size (measured above). That is a porting rule of the pack (restyle the
@@ -98,9 +115,11 @@ control from the Chromium user-agent stylesheet, with the stylesheet as evidence
 ### Native parts outside the web view
 
 Menus, tray menus and native dialogs are not in the web view's tree. Electron's tray and Tauri's tray (libayatana-appindicator)
-both publish their menus over D-Bus as `com.canonical.dbusmenu`; a menu bar and native dialogs are visible to AT-SPI. Phase 2
-reads them into a `menu` tree (label, kind, checked, enabled, children) and compares it structurally; phase 1 does not claim
-menus. Neither is measured yet: a spike with a session bus, a tray watcher and the accessibility bridge on comes first.
+both publish their menus over D-Bus as `com.canonical.dbusmenu`. Measured for Electron (above): the whole tray menu reads as a tree
+and an item can be clicked by its label. The driver reads it into `<state>.menu.json` (label, kind, toggle state, enabled, children)
+and a menu check compares the two trees exactly (labels, order, kinds, states); a new comparator, so its own pull request with a
+planted-defect set. Tauri's tray menu over the same interface is not measured yet. Window menu bars and native dialogs: AT-SPI saw
+no Electron application in the spike (`--force-renderer-accessibility` on a private bus); not claimed until measured.
 
 ### Trust split
 

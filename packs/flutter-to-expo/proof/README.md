@@ -21,7 +21,7 @@ The full-size captures are committed in `examples/streaks-expo/proof/captures` a
 Newest ledger run: [50369384636](https://github.com/farisbasha/rewrite-anything/actions/runs/50369384636), dispatched on `main` at
 `012a9f9d` (the port after #556: defect hooks and the Android-only nudges), ledger entry `flutter-to-expo/2026-12-18-50369384636`,
 result pass, 4 of 4: today 99.32 %, stats 99.09 %, habit 99.04 %, new 99.20 % ink, every frame at 0 dp. Its first attempt (50365739597) never booted the emulator (sdkmanager download error) and
-is in the ledger as `error`. The pack stays `experimental`: it declares iOS and Android, and has no passing iOS ledger entry yet.
+is in the ledger as `error`. With the iOS ledger run 50667397599 (3 of 3, below) the pack is `verified` on both surfaces it declares.
 The committed report and the table are the earlier showcase run 50006938500 (main at `e52de867`). The iOS rules of `f2e/ios-opsz` were
 checked on Android with branch run 50384649208: the same four numbers.
 ## Where the proof build differs from the product build
@@ -39,7 +39,7 @@ New habit sheet (first draft ink 9.8 %). Rules: [`mappings/measured-on-emulator.
 
 Reproduce: the command in [`examples/streaks-expo/MAPPING.md`](../../../examples/streaks-expo/MAPPING.md) (also run with `screens` empty for all four).
 
-## iOS (in progress, branch only; no ledger entry yet)
+## iOS
 
 The iOS surface is proved with `ios-proof.yml` on a hosted macOS runner (iPhone 16 simulator, iOS 26.5). The config is
 `examples/streaks-expo/rewrite-anything.ios.config.json`, and what it covers was written down before the runs in
@@ -54,10 +54,12 @@ Not covered on iOS:
 - **The blinking caret.** Both sides show a steady caret in capture mode (`PREREG-IOS.md`).
 - Planted defects d6 and d7, which are on stats: not run on iOS.
 
-Newest ledger run on main: 50452693661 (19 Dec, the port of #762), **1 of 3**, recorded as `fail`; its numbers are the table below
-(the same as branch run 50425916771). The earlier ledger run 50417528490 (the port of #738) was today 98.07 % close, habit 99.47 %
-pass, new 99.49 % close. With the frame check clipped to the visible scroll viewport (`docs/trust/frames-scroll-clip.md`), the
-recorded inputs of 50452693661 re-judge to 3 of 3; that counts only after a new ledger run on main.
+Newest ledger run on main: [50667397599](https://github.com/farisbasha/rewrite-anything/actions/runs/50667397599) (20 Dec, the
+port of #762 judged with the frame check of #786), **3 of 3 pass**, ledger entry `flutter-to-expo/2026-12-20-50667397599`: today
+98.75 %, habit 99.47 %, new 99.49 % ink, no frame row off. The attempt just before it (50665584277) stopped while capturing the
+original (`simctl openurl` timed out on the runner) and judged nothing. The ledger run before the judge change, 50452693661, was
+1 of 3: today and new were close only because Flutter's clipped semantics rects ("Meditate" cut by the navigation bar, "Goal" by
+the keyboard) were compared with UIKit's full frames; the table below is that run's.
 
 | Screen | Verdict | Ink match | Largest cluster | What is left |
 |---|---|---|---|---|

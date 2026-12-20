@@ -41,18 +41,29 @@ controls (`controls`), and text at five sizes (`text`). Each application was sta
 | The same with four other font settings (hinting none or slight, Chromium font flags) | 66.3 to 76.1 %, no setting moved it a point | [50659550984](https://github.com/farisbasha/rewrite-anything/actions/runs/50659550984) |
 | Electron against Tauri, structure, same-browser tolerances (1 dp, 2 %) | 1 of 3 pass (`text`); `plain` fails on 1.5 to 1.9 dp and 3 to 4 % text width | 50658740937 |
 | The same captures, structure, the documented cross-renderer floor (8 dp, 15 %) | 2 of 3 pass (`plain`, `text`; worst text size 14 %); `controls` fails | re-judged from 50658740937 |
-| Windows (both sides Chromium: Tauri uses WebView2) | not measured: the WebView2 runtime did not start on `windows-2025`, and its silent installer did not finish | |
+| Windows `windows-2025`: Electron 45.8.2 against itself | 0 px in 3 of 3 | [50671262400](https://github.com/farisbasha/rewrite-anything/actions/runs/50671262400) |
+| Windows: Tauri 2.13.1 (WebView2 158.0.4370.61, preinstalled on the image) against itself | 0 px in 3 of 3 | 50671262400 |
+| Windows: Electron (Chromium 156) against Tauri (WebView2 158), same page, strict budget from the original's noise | **0 px in 3 of 3; structure 0.0 dp, 0 %, dE 0 in 3 of 3** | 50671262400 |
+
+Windows needs one thing from the port's test build: Tauri passes its own additional browser arguments to WebView2, and they replace
+`WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS` (with the variable set, WebView2 started but opened no DevTools port, and `tauri-driver` with a
+matching `msedgedriver` failed with "DevToolsActivePort file doesn't exist", runs 50668547669 and 50669603813). The test build's
+window config sets `additionalBrowserArgs` to Tauri's three default flags plus `--remote-debugging-port`, `--force-device-scale-factor=1`,
+`--force-color-profile=srgb`, `--disable-gpu`, `--disable-lcd-text`; the capture then uses the same CDP client as for Electron. The
+fonts were the image's own (DejaVu is not installed on Windows); a pinned web font is the next step there.
 
 So: each side is deterministic to the pixel on a static page; the same engine on both sides passes the strict web judge; Chromium
 against WebKitGTK cannot pass any pixel check on the same page, and passes the structure check only at the cross-renderer floor and
 only with the browser's default form controls styled the same way on both sides. The pointer is an input like the clock: it must be
 parked off every window before a grab (the real application also places its window near the pointer). Real application A/A (two fresh starts, each with its own X server and
-session bus, pointer parked, [50667172499](https://github.com/farisbasha/rewrite-anything/actions/runs/50667172499)): 3 of 5 screens 0 px
-(search, keyboard navigation, About from the tray menu); `history` differs because a pointer event at the moment the window mapped
-selected row 6 in one run and row 0 in the other; `after-copy` differs by 16 px, the text caret of the focused search field. Both are
-inputs the driver must pin (the web driver already hides the caret with `caret-color: transparent`; the pointer must stay outside
-every window from before the application starts, and never move while one is open). Window grab and web view screenshot agreed in 9
-of 10 captures once the pointer was parked (the tenth is the caret). The 0 px A/A of the real application gates any pre-registration.
+session bus): first 3 of 5 screens 0 px ([50667172499](https://github.com/farisbasha/rewrite-anything/actions/runs/50667172499)):
+`history` differed because the pointer, still at the centre of the screen, selected the row under it when the window mapped, and
+`after-copy` by 16 px, the text caret of the focused field. With both pinned, **5 of 5 screens 0 px and structure 0.0 dp, window grab
+equal to the web view screenshot in 10 of 10 captures** ([50670715727](https://github.com/farisbasha/rewrite-anything/actions/runs/50670715727)).
+How they are pinned: the caret is hidden with the web driver's rule (`caret-color: transparent`), inserted as a DevTools style sheet
+because the application's CSP (`style-src 'self'`) refuses an inline `<style>`; the pointer is moved to the bottom-right pixel and
+checked with `getmouselocation` once the application runs and before its first window maps (on a fresh Xvfb a warp is ignored until a
+client has connected: the pointer stayed at the centre in runs 50668547669 and 50669603813), and never moved while a window is open.
 
 ## Design
 
@@ -93,9 +104,9 @@ time or random value does not need it. A port that ignores it is not determinist
 | --- | --- | --- | --- | --- |
 | `web-to-electron` | Chromium, Chromium | same-browser tolerances | budget from the original's noise (0 px when clean), as web proofs | yes, as web proofs |
 | Electron upgrades, `electron-to-*` where the port is Chromium | Chromium, Chromium | same-browser | noise budget | yes |
-| `electron-to-tauri` on Linux | Chromium, WebKitGTK | **owner decision** (below) | fails under the existing judge: 66 to 76 % ink on the same page | not under the existing judge |
-| `web-to-tauri` on Linux | Chromium, WebKitGTK | as above | as above | as above |
-| `electron-to-tauri` on Windows | Chromium, WebView2 | to be measured | to be measured | decided after the measurement |
+| `electron-to-tauri` on Linux | Chromium, WebKitGTK | not judged: `proof: gap` on Linux (maintainer comment on this RFC, option (b)) | fails under the existing judge: 66 to 76 % ink on the same page | no |
+| `web-to-tauri` on Linux | Chromium, WebKitGTK | as above | as above | no |
+| `electron-to-tauri`, `web-to-tauri` on Windows | Chromium, WebView2 | same-browser tolerances | budget from the original's noise (measured 0 px against itself, 0 px against Electron on the spike page) | yes, as web proofs |
 
 **Decision needed for Chromium against WebKitGTK.** Under the existing judge, `electron-to-tauri` and `web-to-tauri` on Linux fail on
 pixels in every state, whatever the port does. Making them passable means judging a web-against-web pair with a looser judge than web
@@ -107,11 +118,10 @@ proofs use today, in two ways, and this RFC does not hide either:
    findings (border style and colour of every box), not only the tolerances.
 2. No pixel comparison in the verdict (reported only).
 
-Options: (a) accept that, with the verdict labelled "structure only" and the status ladder unchanged (such a pack stays
-`experimental` until a further RFC allows structure-only proofs to count); (b) keep these pairs at `proof: gap` on Linux and prove
-`electron-to-tauri` on Windows, where Tauri draws with WebView2 (Chromium), once that is measured; (c) both. The author's
-recommendation is (c): (a) gives a useful, honestly labelled signal now, (b) is the only route to `verified`. Whatever is chosen,
-any change to `rwa web report` lands in its own pull request labelled `judge-change`, tests first, self-test byte-compared.
+Options were: (a) accept that, with the verdict labelled "structure only"; (b) keep these pairs at `proof: gap` on Linux and prove
+them on Windows, where Tauri draws with WebView2 (Chromium); (c) both. The maintainer chose **(b)** in a comment on this pull request:
+no layout-only or looser verdict, same-engine pairs only, under the existing strict judge. The Windows measurement above is that
+route's first number. Nothing in `rwa web report` changes.
 
 Default form controls (`<button>`, `<select>`, checkboxes, ranges without `appearance: none`) are drawn by the engine, not by the
 application, and differ across engines by up to 35 % in size (measured above). That is a porting rule of the pack (restyle the
@@ -123,8 +133,13 @@ Menus, tray menus and native dialogs are not in the web view's tree. Electron's 
 both publish their menus over D-Bus as `com.canonical.dbusmenu`. Measured for Electron (above): the whole tray menu reads as a tree
 and an item can be clicked by its label. The driver reads it into `<state>.menu.json` (label, kind, toggle state, enabled, children)
 and a menu check compares the two trees exactly (labels, order, kinds, states); a new comparator, so its own pull request with a
-planted-defect set. Tauri's tray menu over the same interface is not measured yet. Window menu bars and native dialogs: AT-SPI saw
-no Electron application in the spike (`--force-renderer-accessibility` on a private bus); not claimed until measured.
+planted-defect set. Tauri's tray menu over the same interface is not measured yet. AT-SPI: with the accessibility bus started in the
+private session (`at-spi-bus-launcher --launch-immediately`) and `ACCESSIBILITY_ENABLED=1` plus `--force-renderer-accessibility` for
+Electron, the application's whole window reads as an accessibility tree (frame, document, entry, list box with its list items and
+texts, footer: 85 lines for the history window), identical in both runs, and so is the tray menu (50670715727). Without the bus the
+application did not appear (50664243444). The tree is not compared yet: the web walker stays the element tree of record, and the
+AT-SPI tree is recorded next to it as `<state>.atspi.txt` until a check for it is designed. Native dialogs and window menu bars are
+not measured.
 
 ### Trust split
 

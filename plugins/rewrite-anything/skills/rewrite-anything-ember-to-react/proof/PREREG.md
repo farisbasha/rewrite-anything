@@ -76,8 +76,11 @@ routes come from a router library with loaders, and data comes from `fetch`.
   which fetches the documents from `config.APP.domain`, the live https://api.emberjs.com (the first scout run did exactly that); with
   the empty list the build reads nothing from the network and every address is served the client application, which is what a
   visitor's browser shows after the prerendered HTML is replaced on boot.
-- Clock: frozen at the default, 2 March 2026 (the footer's copyright year comes from it). No network: the Google Fonts stylesheet,
-  Google Analytics and Algolia are not reached on either side; the Inter fonts of `ember-styleguide` are served from the built folder.
+- Clock: frozen at the default, 2 March 2026 (the footer's copyright year comes from it). The capture does not block the
+  network: on the runner the original may load the Google Fonts stylesheet its `index.html` links (Source Sans Pro, a family no rule
+  of its CSS uses) and the Google Analytics script of `ember-metrics`; neither draws anything the proof compares. The page's fonts
+  are the Inter files of `ember-styleguide`, served from the built folder. Algolia is reached only when someone types into the search
+  field, which the flow does not.
 - Headless Chrome of the runner image, phone 384 x 762 (`galaxy-a22-5g`) and desktop 1280 x 900, light, `pageChecks.console` on.
 - On the phone the sidebar (table of contents, version select) is closed behind a floating button. Flow states that use the sidebar
   start with one click on `.es-sidebar-toggle, .es-sidebar-content > .table-of-contents > li:nth-child(2)`: on the phone that is the

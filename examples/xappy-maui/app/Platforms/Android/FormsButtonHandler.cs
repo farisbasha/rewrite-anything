@@ -27,6 +27,23 @@ namespace Xappy.Platforms.Android
     // sans-serif-medium and 0.0892857 em letter spacing, and the icon next to the text (alignIconWithText true).
     public class FormsButtonHandler : ButtonHandler
     {
+        // Device.GetNamedSize(NamedSize.Default) of a Button on Android, in Xamarin.Forms and MAUI alike
+        const double DefaultFontSize = 14;
+
+        static void SetCorners(global::Android.Graphics.Drawables.Drawable drawable, float radius)
+        {
+            switch (drawable)
+            {
+                case global::Android.Graphics.Drawables.GradientDrawable gradient:
+                    gradient.SetCornerRadius(radius);
+                    break;
+                case global::Android.Graphics.Drawables.LayerDrawable layers:
+                    for (var i = 0; i < layers.NumberOfLayers; i++)
+                        SetCorners(layers.GetDrawable(i), radius);
+                    break;
+            }
+        }
+
         public static readonly PropertyMapper<IButton, IButtonHandler> FormsMapper = new(Mapper);
 
         static FormsButtonHandler()
@@ -58,8 +75,10 @@ namespace Xappy.Platforms.Android
             if (!button.IsSet(VisualElement.MinimumWidthRequestProperty))
                 PlatformView.SetMinimumWidth(Px(88));
 
+            // IsSet(FontSize) turns true once MAUI has read the default size (run 50691633612), so a size equal to the
+            // default counts as no size
             var defaultFont = button.FontFamily == null && button.FontAttributes == FontAttributes.None &&
-                !button.IsSet(Button.FontSizeProperty);
+                (!button.IsSet(Button.FontSizeProperty) || button.FontSize == DefaultFontSize);
             if (defaultFont)
                 PlatformView.Typeface = Typeface.Create("sans-serif-medium", TypefaceStyle.Normal);
 
@@ -74,17 +93,14 @@ namespace Xappy.Platforms.Android
                 PlatformView.StateListAnimator = null;
                 PlatformView.Elevation = context.ToPixels(2);
             }
-            else
+            else if (button.CornerRadius < 0)
             {
-                // BorderDrawable.DefaultCornerRadius: 2 dp when the page sets none
-                if (button.CornerRadius < 0)
-                    PlatformView.CornerRadius = Px(2);
+                // BorderDrawable.DefaultCornerRadius: 2 dp when the page sets none. MAUI draws a coloured or bordered button
+                // with its own ripple and gradient drawables (MauiRippleDrawableExtensions), rounded by its default radius,
+                // so their corners are set here, less half the stroke as MAUI does (GetStrokeProperties)
+                var stroke = button.BorderColor != null ? (int)context.ToPixels(button.BorderWidth >= 0 ? button.BorderWidth : 1) : 0;
+                SetCorners(PlatformView.Background, Px(2) - stroke / 2);
             }
-
-            // DIAG (temporary)
-            var pv = PlatformView;
-            global::Android.Util.Log.Warn("XappyDiag", $"apply text={button.Text} material={material} default={defaultFont} fam={button.FontFamily ?? "null"} attrs={button.FontAttributes} sizeSet={button.IsSet(Button.FontSizeProperty)} size={button.FontSize} cr={button.CornerRadius} tfw={pv.Typeface?.Weight} pcr={pv.CornerRadius}");
-            pv.PostDelayed(() => global::Android.Util.Log.Warn("XappyDiag", $"later text={button.Text} tfw={pv.Typeface?.Weight} pcr={pv.CornerRadius} elev={pv.Elevation} bg={pv.Background?.GetType().Name} minh={pv.MinHeight}"), 3000);
 
             if (!material && button.ContentLayout.Position == Button.ButtonContentLayout.ImagePosition.Left &&
                 PlatformView.IconGravity == MaterialButton.IconGravityTextStart)

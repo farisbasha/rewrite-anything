@@ -46,13 +46,17 @@ namespace Xappy
                     if (child.Visibility != Visibility.Visible)
                         continue;
                     var m = child.Measure(double.PositiveInfinity, double.PositiveInfinity);
-                    var request = new Size(m.Width - child.Margin.HorizontalThickness, m.Height - child.Margin.VerticalThickness);
-                    // Xamarin.Forms' SizeRequest.Minimum: a ContentView or Frame with both size requests did not measure
-                    // its content (TemplatedView.OnSizeRequest), so its minimum was its padding alone (Layout.GetSizeRequest
-                    // adds the padding to the request and the minimum); otherwise the minimum equals the request unless a
-                    // minimum is requested
-                    var minimum = child is TemplatedView tv && tv.WidthRequest >= 0 && tv.HeightRequest >= 0
-                        ? new Size(tv.Padding.HorizontalThickness, tv.Padding.VerticalThickness)
+                    // Xamarin.Forms' SizeRequest of a ContentView or Frame with both size requests: TemplatedView.OnSizeRequest
+                    // did not measure the content, so the request was the size requests exactly (no platform measure,
+                    // whose whole pixels MAUI turns back into units: 76 dp measured as 76.19 on the 2.625 emulator) and
+                    // the minimum was the padding alone (Layout.GetSizeRequest adds the padding to both); otherwise the
+                    // minimum equals the request unless a minimum is requested
+                    var sized = child is TemplatedView tv && tv.WidthRequest >= 0 && tv.HeightRequest >= 0 ? tv : null;
+                    var request = sized != null
+                        ? new Size(sized.WidthRequest, sized.HeightRequest)
+                        : new Size(m.Width - child.Margin.HorizontalThickness, m.Height - child.Margin.VerticalThickness);
+                    var minimum = sized != null
+                        ? new Size(sized.Padding.HorizontalThickness, sized.Padding.VerticalThickness)
                         : new Size(
                             child.MinimumWidth >= 0 ? Math.Min(child.MinimumWidth, request.Width) : request.Width,
                             child.MinimumHeight >= 0 ? Math.Min(child.MinimumHeight, request.Height) : request.Height);

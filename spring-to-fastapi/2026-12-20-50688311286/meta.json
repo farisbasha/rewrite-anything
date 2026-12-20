@@ -1,0 +1,57 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "spring-to-fastapi",
+  "original": {
+    "repo": "https://github.com/gothinkster/spring-boot-realworld-example-app",
+    "sha": "ee17e31aafe733d98c4853c8b9a74d7f2f6c924a"
+  },
+  "kind": "prove",
+  "mode": "api",
+  "surface": "api",
+  "recorded": "2026-12-20T22:29:32.896Z",
+  "result": "pass",
+  "run": {
+    "id": "50688311286",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/50688311286",
+    "workflow": "API proof (hosted)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "39566c7db2930f78d08197065b8f522f408775c6"
+  },
+  "port": {
+    "sha": "39566c7db2930f78d08197065b8f522f408775c6",
+    "tree": "a66c8601e0b72c5ebb8d2c83a477838d71da4d0d"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "23366cbc756709e9bc3c7dc0097a6de8eb7d32abbe82938de17b9eb9ead793e8",
+    "verdict": "pass",
+    "generated": "2026-12-20T22:28:55.257Z"
+  },
+  "stack": [
+    {
+      "id": "fastapi",
+      "version": "0.168.2"
+    },
+    {
+      "id": "starlette",
+      "version": "1.10.0"
+    },
+    {
+      "id": "sqlalchemy",
+      "version": "2.1.10"
+    },
+    {
+      "id": "python",
+      "version": "3.12.16"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:23366cbc756709e9bc3c7dc0097a6de8eb7d32abbe82938de17b9eb9ead793e8"
+  },
+  "waivers": 1
+}

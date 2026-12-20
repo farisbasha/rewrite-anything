@@ -17,7 +17,7 @@
       "defect": "the security headers also on the firewall's 401 and Tomcat's 400",
       "file": "app/spring.py",
       "old": "        bare = send\n",
-      "new": "        bare = send = with_headers(send, SECURITY_HEADERS)\n",
+      "new": "        bare = with_headers(send, SECURITY_HEADERS)\n",
       "expectedCaught": true
     },
     {

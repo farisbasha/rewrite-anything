@@ -50,8 +50,13 @@ found a difference, add one entry. Then turn the entries that will happen again 
   the noise floor 675 of 675, noise 0 of 650. The ETag of `GET /api/tags` is the original's byte for byte.
 - 11. Local preflight of the 20 planted defects on that rig: a clean baseline, 19 caught, `bcrypt-long-password-error`
   missed as predicted, and `json-charset-dropped` caught although PREREG predicted a miss (257 low findings on
-  `content-type` parameters). The judge's code compares the charset; its conformance page says otherwise. PREREG
-  amendment 1.
+  `content-type` parameters): the prediction misread the judge, which keeps the charset. PREREG amendment 1. The two
+  defects whose prediction named the `method-unsupported` probes were caught without probes by `edge/43`
+  (`PATCH /api/tags`) and `edge/13` (`POST /api/users/no-such-route`).
+- 12. Hosted planted defects, run 50663625555 (GitHub ubuntu runner, Docker, the image built from `rig/Dockerfile.new`
+  on Python 3.12): the same 20 results, exit 0 (every result as the table expects). `DEFECTS.md`.
+- 13. Schema check: `pg_dump -s` of the original's database and of the port's after the local run differ only in the
+  random `\restrict` token pg_dump 17 writes. `data.01`.
 
 ## Turned into rules
 
@@ -67,8 +72,9 @@ found a difference, add one entry. Then turn the entries that will happen again 
 - routing.03: from entry 6
 - data.06: from entry 8
 - errors.01: from entry 9
+- data.01: from entries 3 and 13
 
 ## Not turned into rules
 
 - Entry 7: a start-up self-check of this port, not a behaviour of either side.
-- Entries 10 and 11: results, not behaviour.
+- Entries 10 to 12: results, not behaviour.

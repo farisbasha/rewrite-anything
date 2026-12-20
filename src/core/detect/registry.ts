@@ -22,6 +22,7 @@ import { gatsby } from './detectors/gatsby.js';
 import { gin } from './detectors/gin.js';
 import { go } from './detectors/go.js';
 import { hono } from './detectors/hono.js';
+import { html } from './detectors/html.js';
 import { ionic } from './detectors/ionic.js';
 import { jetpackCompose } from './detectors/jetpack-compose.js';
 import { jquery } from './detectors/jquery.js';
@@ -106,6 +107,7 @@ for (const d of [
   actixWeb,
   // generic fallbacks
   jquery,
+  html,
   node,
   python,
   php,

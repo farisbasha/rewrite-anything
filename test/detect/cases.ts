@@ -33,6 +33,7 @@ export const CASES: DetectCase[] = [
     expect: ['. ionic mobile-app', '. angular web-app'],
   },
   { fixture: 'jquery', about: 'jQuery page with no manifest (script tag)', expect: ['. jquery web-app'] },
+  { fixture: 'html', about: 'Plain HTML pages with scripts, no manifest', expect: ['. html web-app'] },
   { fixture: 'jquery-npm', about: 'jQuery from package.json', expect: ['. jquery web-app'] },
   {
     fixture: 'ember',

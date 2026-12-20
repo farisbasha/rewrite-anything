@@ -233,6 +233,7 @@ and manifests, not the code).
 | `angular` | Angular standalone routes | `. angular web-app` | yes |
 | `ionic` | Ionic Angular with Capacitor (also an Angular web app) | `. ionic mobile-app`<br>`. angular web-app` | yes |
 | `jquery` | jQuery page with no manifest (script tag) | `. jquery web-app` | yes |
+| `html` | Plain HTML pages with scripts, no manifest | `. html web-app` | yes |
 | `jquery-npm` | jQuery from package.json | `. jquery web-app` | yes |
 | `ember` | Ember CLI application with Ember Data (ember-source in devDependencies, app/router.js) | `. ember web-app` | yes |
 | `backbone` | Backbone page in app/ next to a Node server (script tags) | `. backbone web-app` | yes |

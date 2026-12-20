@@ -1118,11 +1118,12 @@ entries:
     to: {framework: aspnet-core, name: ASP.NET Core}
     needs_stack: [from]
     proof: api
-    gap: "The .NET Framework original needs Windows; the proof workflows run on Linux and none has a Windows runner yet."
+    note: "The .NET Framework original runs on Mono 6.12 (xsp4) in the Linux proof workflows; the host differences from IIS are measured in the pack's PREREG.md."
     difficulty: M
     difficulty_why: "Controllers carry over; JSON serialisation defaults (Newtonsoft to System.Text.Json) change responses."
     why: "Web API 2 runs only on .NET Framework; ASP.NET Core is cross-platform."
     source: https://learn.microsoft.com/en-us/aspnet/core/migration/webapi
+    sample: {url: "https://github.com/chsakell/spa-webapi-angularjs", licence: MIT}
   - id: wcf-to-aspnet-core
     category: backend
     from: {framework: wcf, name: WCF}

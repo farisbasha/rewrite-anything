@@ -23,7 +23,7 @@ namespace Xappy.Platforms.Android
             base.DisconnectHandler(platformView);
         }
 
-        void Control_Touch(object sender, View.TouchEventArgs e)
+        void Control_Touch(object sender, global::Android.Views.View.TouchEventArgs e)
         {
             var element = VirtualView as PressableView;
             switch (e.Event.Action)

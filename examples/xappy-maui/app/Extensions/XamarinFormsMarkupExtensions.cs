@@ -4,6 +4,7 @@ using System.Globalization;
 using Microsoft.Maui.Controls;
 using Microsoft.Maui.Graphics;
 using System.Linq;
+using Microsoft.Maui.Layouts;
 #if WINDOWS_UWP
 using System.Reflection;
 #endif

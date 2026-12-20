@@ -1,0 +1,57 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "wordpress-to-laravel",
+  "kind": "prove",
+  "mode": "web",
+  "surface": "web",
+  "recorded": "2026-12-20T19:42:17.679Z",
+  "result": "pass",
+  "run": {
+    "id": "50665280416",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/50665280416",
+    "workflow": "Web proof (hosted)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "89616e0a60b893e0195a9d9ebbe57fbd0c35156e"
+  },
+  "port": {
+    "sha": "89616e0a60b893e0195a9d9ebbe57fbd0c35156e",
+    "tree": "423a73ab04fd25b53e4217351491cbf2cd8db326"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "209ac620bda4bacae91a86c4760b143fc5e4006087855ef8d454179c17a20164",
+    "verdict": "pass",
+    "generated": "2026-12-20T19:37:51.932Z"
+  },
+  "stack": [
+    {
+      "id": "laravel",
+      "version": "13"
+    },
+    {
+      "id": "php",
+      "version": "8.3"
+    },
+    {
+      "id": "chrome",
+      "version": "Google Chrome 159.0.8154.58"
+    },
+    {
+      "id": "node",
+      "version": "v22.24.0"
+    },
+    {
+      "id": "runner",
+      "version": "ubuntu26 20261214.36.1"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:209ac620bda4bacae91a86c4760b143fc5e4006087855ef8d454179c17a20164"
+  },
+  "waivers": 0
+}

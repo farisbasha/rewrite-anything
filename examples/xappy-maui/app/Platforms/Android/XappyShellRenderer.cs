@@ -1,6 +1,7 @@
-using AndroidX.AppCompat.Widget;
 using Microsoft.Maui.Controls;
+using Microsoft.Maui.Controls.Handlers.Compatibility;
 using Microsoft.Maui.Controls.Platform.Compatibility;
+using Toolbar = AndroidX.AppCompat.Widget.Toolbar;
 
 namespace Xappy.Platforms.Android
 {

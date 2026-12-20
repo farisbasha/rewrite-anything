@@ -5,6 +5,7 @@ using Android.Widget;
 using AndroidX.AppCompat.Widget;
 using Google.Android.Material.TextField;
 using Microsoft.Maui.Controls;
+using Microsoft.Maui.Platform;
 using Xappy.Material;
 using AColor = Android.Graphics.Color;
 using Color = Microsoft.Maui.Graphics.Color;
@@ -41,9 +42,11 @@ namespace Xappy.Platforms.Android.Material
             return new MaterialTextInput(layout);
         }
 
-        /// <summary>The edit text, made with the text field's context so the filled box's edit text style applies.</summary>
-        public AppCompatEditText CreateEditText() =>
-            new TextInputEditText(Layout.Context, null, Resource.Attribute.editTextStyle);
+        /// <summary>
+        /// The edit text: MAUI's own type (EntryHandler and EditorHandler require it), made with the text field's context,
+        /// whose theme overlay gives it the filled box's edit text style (paddings), as TextInputEditText had in Xamarin.Forms.
+        /// </summary>
+        public MauiAppCompatEditText CreateEditText() => new MauiAppCompatEditText(Layout.Context);
 
         /// <summary>Puts the text field between the handler's container and its edit text.</summary>
         public void Insert(ViewGroup container, AppCompatEditText editText)

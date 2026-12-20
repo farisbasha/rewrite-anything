@@ -3,6 +3,7 @@ using AndroidX.AppCompat.Widget;
 using Microsoft.Maui;
 using Microsoft.Maui.Controls;
 using Microsoft.Maui.Handlers;
+using Microsoft.Maui.Platform;
 
 namespace Xappy.Platforms.Android.Material
 {
@@ -24,7 +25,7 @@ namespace Xappy.Platforms.Android.Material
 
         Entry Element => VirtualView as Entry;
 
-        protected override AppCompatEditText CreatePlatformView()
+        protected override MauiAppCompatEditText CreatePlatformView()
         {
             if (Element == null || !MaterialTextInput.Wants(Element))
                 return base.CreatePlatformView();
@@ -45,14 +46,14 @@ namespace Xappy.Platforms.Android.Material
                 _material.Insert(container, PlatformView);
         }
 
-        protected override void ConnectHandler(AppCompatEditText platformView)
+        protected override void ConnectHandler(MauiAppCompatEditText platformView)
         {
             base.ConnectHandler(platformView);
             if (_material != null)
                 platformView.FocusChange += OnFocusChange;
         }
 
-        protected override void DisconnectHandler(AppCompatEditText platformView)
+        protected override void DisconnectHandler(MauiAppCompatEditText platformView)
         {
             if (_material != null)
                 platformView.FocusChange -= OnFocusChange;
@@ -86,7 +87,7 @@ namespace Xappy.Platforms.Android.Material
 
         Editor Element => VirtualView as Editor;
 
-        protected override AppCompatEditText CreatePlatformView()
+        protected override MauiAppCompatEditText CreatePlatformView()
         {
             if (Element == null || !MaterialTextInput.Wants(Element))
                 return base.CreatePlatformView();
@@ -108,14 +109,14 @@ namespace Xappy.Platforms.Android.Material
                 _material.Insert(container, PlatformView);
         }
 
-        protected override void ConnectHandler(AppCompatEditText platformView)
+        protected override void ConnectHandler(MauiAppCompatEditText platformView)
         {
             base.ConnectHandler(platformView);
             if (_material != null)
                 platformView.FocusChange += OnFocusChange;
         }
 
-        protected override void DisconnectHandler(AppCompatEditText platformView)
+        protected override void DisconnectHandler(MauiAppCompatEditText platformView)
         {
             if (_material != null)
                 platformView.FocusChange -= OnFocusChange;

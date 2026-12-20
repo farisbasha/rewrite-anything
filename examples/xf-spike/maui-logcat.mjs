@@ -10,7 +10,7 @@ for (const route of ['scenarios/todo/add', 'scenarios/login', 'controls/control?
   console.log(sh("adb shell pidof dev.rewriteanything.xappy_maui") || 'not running');
   const log = sh('adb logcat -d -v brief');
   const lines = log.split('\n');
-  console.log('-- crash buffer'); console.log(sh('adb logcat -d -b crash -v brief').split('\n').slice(0, 80).join('\n'));
+  console.log('-- crash buffer'); console.log(sh('adb logcat -d -b crash -v raw').replace(/\t/g, '    ').split('\n').filter((l) => l.trim()).slice(0, 80).map((l) => '> ' + l).join('\n'));
   const app = lines.filter((l) => /AndroidRuntime|FATAL|mono-rt|E\/DOTNET|E\/monodroid|W\/DOTNET|E\/TextInputLayout/.test(l) && !/API key|^\s*$/.test(l));
   console.log('-- app errors'); console.log(app.slice(0, 80).join('\n') || 'nothing');
   sh('adb logcat -c -b crash');

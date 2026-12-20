@@ -46,28 +46,71 @@ jobs:
           Xvfb :99 -screen 0 1920x1080x24 -dpi 96 -nolisten tcp &
           sleep 2
           mkdir -p /tmp/rwa-desktop-fc-cache && fc-match sans-serif && fc-match system-ui && fc-list | wc -l
-      - name: Capture
+      - name: Capture font variants
         run: |
-          D=dist
-          for r in a b; do
-            PIPE_PROBE=$([ $r = a ] && echo 1 || echo) node spike/desktop/capture.mjs electron "$PWD/spike/desktop/electron" out/electron-$r $D || true
-            node spike/desktop/capture.mjs tauri "$PWD/spike/desktop/tauri/src-tauri/target/release/spike" out/tauri-$r $D || true
-          done
-          for d in out/*; do mkdir -p "$d/view"; for f in "$d"/*.view.png; do [ -f "$f" ] && cp "$f" "$d/view/$(basename "$f" .view.png).png"; done; for f in "$d"/*.tree.json; do [ -f "$f" ] && cp "$f" "$d/view/"; done; done
-          for f in out/*/*.png; do identify -format '%f %wx%h\n' "$f"; done | sort | uniq -c | head -40
-      - name: Measure
-        run: |
-          R="node dist/src/cli.js"
-          for v in "" /view; do
-            echo "===== captures: ${v:-window grab}"
-            echo "--- A/A electron"; $R web compare out/electron-a$v out/electron-b$v --pixel --device desktop-1280 --max-diff-px 0 || true
-            echo "--- A/A tauri";    $R web compare out/tauri-a$v out/tauri-b$v --pixel --device desktop-1280 --max-diff-px 0 || true
-            echo "--- cross pixel, tolerant (native replica rule)"; $R web compare out/electron-a$v out/tauri-a$v --pixel --device desktop-1280 --tolerant --diff-dir out/diff${v//\//-} || true
-            echo "--- cross structural"; $R web compare out/electron-a$v out/tauri-a$v --noise out/electron-a$v,out/electron-b$v --noise out/tauri-a$v,out/tauri-b$v || true
-          done
-          cat out/*/probe.json
+          D=dist; S=spike/desktop
+          variant() { # name fontconfig electron-flags
+            export FONTCONFIG_FILE="$PWD/$S/$2"
+            ELECTRON_FONT_FLAGS="$3" node $S/capture.mjs electron "$PWD/$S/electron" out/$1/electron $D >/dev/null 2>&1 || echo "electron $1 failed"
+            node $S/capture.mjs tauri "$PWD/$S/tauri/src-tauri/target/release/spike" out/$1/tauri $D >/dev/null 2>&1 || echo "tauri $1 failed"
+            echo "=== variant $1: fontconfig $2, electron flags '$3'"
+            node dist/src/cli.js web compare out/$1/electron out/$1/tauri --pixel --device desktop-1280 --tolerant --diff-dir out/$1/diff 2>&1 | grep -E "^(PASS|FAIL)" || true
+          }
+          variant v1 fonts.conf "--font-render-hinting=none --disable-lcd-text"
+          variant v2 fonts.conf ""
+          variant v3 fonts-slight.conf "--font-render-hinting=slight --disable-lcd-text"
+          variant v4 fonts-slight.conf ""
+          variant v5 fonts.conf "--font-render-hinting=none --disable-lcd-text --enable-font-subpixel-positioning"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: desktop-spike
+          name: desktop-spike-linux
+          path: out
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+      - name: rwa
+        run: npm ci && npm run build
+      - name: Electron
+        run: |
+          npm i --no-save --prefix "$RUNNER_TEMP/el" electron@latest >/dev/null
+          (cd "$RUNNER_TEMP/el/node_modules/electron" && node install.js)
+          echo "ELECTRON_BIN=$RUNNER_TEMP/el/node_modules/electron/dist/electron.exe" >> "$GITHUB_ENV"
+      - name: Tauri
+        run: |
+          cd spike/desktop/tauri
+          mkdir -p src-tauri/icons
+          node -e "const z=require('zlib');const c=(t,d)=>{const b=Buffer.alloc(4);b.writeUInt32BE(d.length);const td=Buffer.concat([Buffer.from(t),d]);const cr=Buffer.alloc(4);cr.writeUInt32BE(require('zlib').crc32(td)>>>0);return Buffer.concat([b,td,cr])};const w=64,h=64,raw=Buffer.alloc((w*4+1)*h);for(let y=0;y<h;y++){raw[y*(w*4+1)]=0;for(let x=0;x<w;x++){const o=y*(w*4+1)+1+x*4;raw[o]=47;raw[o+1]=111;raw[o+2]=237;raw[o+3]=255}}const ih=Buffer.alloc(13);ih.writeUInt32BE(w,0);ih.writeUInt32BE(h,4);ih[8]=8;ih[9]=6;require('fs').writeFileSync('src-tauri/icons/icon.png',Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),c('IHDR',ih),c('IDAT',z.deflateSync(raw)),c('IEND',Buffer.alloc(0))]))"
+          sed -i 's#"icon": \["icons/icon.png"\]#"icon": ["icons/icon.png", "icons/icon.ico"]#' src-tauri/tauri.conf.json
+          npm i --no-save @tauri-apps/cli@2 >/dev/null
+          npx tauri icon src-tauri/icons/icon.png -o src-tauri/icons >/dev/null 2>&1 || true
+          ls src-tauri/icons | head
+          npx tauri build --no-bundle 2>&1 | tail -3
+          reg query "HKLM\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}" /v pv 2>/dev/null || true
+      - name: Capture and measure
+        run: |
+          D=dist; S=spike/desktop; APP="$PWD/$S/tauri/src-tauri/target/release/spike.exe"
+          for r in a b; do
+            node $S/capture.mjs electron "$PWD/$S/electron" out/electron-$r $D || true
+            node $S/capture.mjs tauri-cdp "$APP" out/tauri-$r $D || true
+          done
+          R="node dist/src/cli.js"
+          echo "--- A/A electron"; $R web compare out/electron-a out/electron-b --pixel --device desktop-1280 --max-diff-px 0 || true
+          echo "--- A/A tauri (WebView2)"; $R web compare out/tauri-a out/tauri-b --pixel --device desktop-1280 --max-diff-px 0 || true
+          echo "--- cross pixel tolerant"; $R web compare out/electron-a out/tauri-a --pixel --device desktop-1280 --tolerant --diff-dir out/diff || true
+          echo "--- cross pixel strict budget from the original's noise"; $R web compare out/electron-a out/tauri-a --pixel --device desktop-1280 --noise out/electron-a,out/electron-b || true
+          echo "--- cross structural"; $R web compare out/electron-a out/tauri-a --noise out/electron-a,out/electron-b --noise out/tauri-a,out/tauri-b 2>&1 | grep -E "^(PASS|FAIL)|^[0-9]+ of|all " || true
+          cat out/*/probe.json | grep -E "userAgent|inner|error" || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: desktop-spike-windows
           path: out

@@ -67,8 +67,10 @@ function writeTree(base, raw, fonts) {
 
 async function electron() {
   const bin = process.env.ELECTRON_BIN;
-  const child = spawn(bin, [app, '--remote-debugging-port=9333', '--ozone-platform=x11', '--disable-gpu', '--force-device-scale-factor=1',
-    '--font-render-hinting=none', '--disable-lcd-text', '--force-color-profile=srgb', '--no-sandbox', '--disable-dev-shm-usage'], { env, stdio: ['ignore', 'inherit', 'inherit'] });
+  const fontFlags = (process.env.ELECTRON_FONT_FLAGS ?? '--font-render-hinting=none --disable-lcd-text').split(' ').filter(Boolean);
+  const plat = process.platform === 'linux' ? ['--ozone-platform=x11', '--no-sandbox'] : [];
+  const child = spawn(bin, [app, '--remote-debugging-port=9333', ...plat, '--disable-gpu', '--force-device-scale-factor=1',
+    ...fontFlags, '--force-color-profile=srgb', '--disable-dev-shm-usage'], { env, stdio: ['ignore', 'ignore', 'ignore'] });
   try {
     let target;
     for (let i = 0; i < 60 && !target; i++) {
@@ -94,7 +96,7 @@ async function electron() {
     note('userAgent', await ev('navigator.userAgent'));
     note('dpr', await ev('devicePixelRatio'));
     note('inner', await ev('[innerWidth, innerHeight]'));
-    const win = windowId();
+    const win = process.platform === 'linux' ? windowId() : null;
     for (const s of states) {
       await ev(`location.hash = '#${s}'`);
       await ev(SETTLE);
@@ -103,7 +105,7 @@ async function electron() {
       writeTree(base, await ev(EXTRACT_TREE_SCRIPT), await ev(FONTS));
       const shot = await send('Page.captureScreenshot', { format: 'png' });
       fs.writeFileSync(`${base}.view.png`, Buffer.from(shot.result.data, 'base64'));
-      note(`geometry.${s}`, grab(win, `${base}.png`));
+      if (win) note(`geometry.${s}`, grab(win, `${base}.png`)); else fs.copyFileSync(`${base}.view.png`, `${base}.png`);
     }
     ws.close();
   } finally {
@@ -170,8 +172,56 @@ async function tauri() {
   }
 }
 
+async function cdpAttach(port, child) {
+  let target;
+  for (let i = 0; i < 80 && !target; i++) {
+    await sleep(500);
+    try { target = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find((t) => t.type === 'page'); } catch {}
+  }
+  if (!target) throw new Error('no page target');
+  return target;
+}
+async function tauriCdp() {
+  // Windows: WebView2 is Chromium, so the same CDP client reaches it through WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS.
+  const flags = (process.env.WEBVIEW2_FLAGS ?? '--font-render-hinting=none --disable-lcd-text').split(' ').filter(Boolean);
+  env.WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = ['--remote-debugging-port=9334', '--disable-gpu', '--force-device-scale-factor=1', '--force-color-profile=srgb', ...flags].join(' ');
+  const child = spawn(app, [], { env, stdio: ['ignore', 'ignore', 'ignore'] });
+  try {
+    const target = await cdpAttach(9334, child);
+    const ws = new WebSocket(target.webSocketDebuggerUrl);
+    await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
+    let id = 0;
+    const pending = new Map();
+    ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id && pending.has(d.id)) { pending.get(d.id)(d); pending.delete(d.id); } };
+    const send = (method, params = {}) => new Promise((r) => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
+    const ev = async (expression) => {
+      const r = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
+      if (r.error || r.result?.exceptionDetails) throw new Error(JSON.stringify(r.error ?? r.result.exceptionDetails));
+      return r.result.result.value;
+    };
+    for (let i = 0; i < 40 && (await ev('document.readyState')) !== 'complete'; i++) await sleep(250);
+    note('userAgent', await ev('navigator.userAgent'));
+    note('dpr', await ev('devicePixelRatio'));
+    note('inner', await ev('[innerWidth, innerHeight]'));
+    for (const s of states) {
+      await ev(`location.hash = '#${s}'`);
+      await ev(SETTLE);
+      await sleep(500);
+      const base = path.join(outDir, s);
+      writeTree(base, await ev(EXTRACT_TREE_SCRIPT), await ev(FONTS));
+      const shot = await send('Page.captureScreenshot', { format: 'png' });
+      fs.writeFileSync(`${base}.png`, Buffer.from(shot.result.data, 'base64'));
+    }
+    ws.close();
+  } finally {
+    child.kill();
+    await sleep(1500);
+  }
+}
+
 try {
-  if (side === 'electron') {
+  if (side === 'tauri-cdp') await tauriCdp();
+  else if (side === 'electron') {
     await electron();
     if (process.env.PIPE_PROBE) await electronPipeProbe();
   } else await tauri();

@@ -18,11 +18,12 @@ with open(os.path.join(tempfile.gettempdir(), f"{prefix}-sqlq.log"), "a") as log
                           "stdout": out.stdout[:400], "stderr": out.stderr[:400]}) + "\n")
 if out.returncode != 0:
     sys.exit(f"sqlcmd failed ({out.returncode}): {out.stdout.strip()} {out.stderr.strip()}")
-# -y 0 (no width limit) prints the column name, a line of dashes, then the value: the JSON text (FOR JSON in a scalar
-# subquery is one nvarchar(max) value) or NULL when the query returns no row. Anything else is an error, never [].
+# With -y 0 (no width limit) sqlcmd 18 prints the value alone, without the column name and its line of dashes (seen in
+# run 50694638086; a header, if a build prints one, is skipped): the JSON text (FOR JSON in a scalar subquery is one
+# nvarchar(max) value, wrapped over lines) or NULL when the query returns no row. Anything else is an error, never [].
 lines = [l.rstrip("\r") for l in out.stdout.splitlines()]
 dashes = next((i for i, l in enumerate(lines) if l.strip() and set(l.strip()) == {"-"}), None)
-text = "".join(lines[dashes + 1:]).strip() if dashes is not None else ""
+text = "".join(lines[dashes + 1:] if dashes is not None else lines).strip()
 if text == "NULL":
     print("[]")
 elif text.startswith("["):

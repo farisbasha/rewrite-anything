@@ -159,7 +159,7 @@ None. No comparator, threshold, tolerance, schema or self-test fixture changes. 
   one tree from one script on both sides.
 - **A cross-engine pixel comparator.** The same page measures 66 to 76 % ink; any tolerance wide enough to pass it would also pass a
   changed word. Not proposed.
-- **Running cross-engine pairs only on Windows.** Possible if WebView2 against Electron measures clean; open until measured.
+- **Running cross-engine pairs only on Windows.** Measured clean on the spike page (0 px, run 50671262400) and chosen (option (b)).
 
 ## Migration and deprecation
 

@@ -49,6 +49,16 @@ namespace Xappy
             // Switch: the on/off text Xamarin.Forms' SwitchCompat gave accessibility services (see FormsSwitchAccessibility)
             Microsoft.Maui.Handlers.SwitchHandler.Mapper.AppendToMapping("FormsSwitchText",
                 (handler, view) => Platforms.Android.FormsSwitchAccessibility.Apply(handler.PlatformView));
+            // Switch size: MAUI's SwitchCompat takes the Material Components theme's switchStyle
+            // (Widget.MaterialComponents.CompoundButton.Switch), which adds minWidth and minHeight of minTouchTargetSize
+            // (48 dp); the original's Theme.AppCompat gave Widget.AppCompat.CompoundButton.Switch, without them
+            Microsoft.Maui.Handlers.SwitchHandler.Mapper.AppendToMapping("FormsSwitchSize", (handler, view) =>
+            {
+                handler.PlatformView.SetMinWidth(0);
+                handler.PlatformView.SetMinHeight(0);
+                handler.PlatformView.SetMinimumWidth(0);
+                handler.PlatformView.SetMinimumHeight(0);
+            });
             return builder.Build();
         }
     }

@@ -51,6 +51,9 @@
                         </CollectionView.ItemTemplate>
                         <CollectionView.EmptyView>
                             
+                            <!-- In .NET MAUI's FlexLayout a child's Margin counts twice: the engine adds it as the item's margin and measures the
+                                 child with IView.Measure, whose size includes the margin again (FlexLayout.AddFlexItem, SelfSizing). Xamarin.Forms
+                                 measured without it. Half the original's margin gives the original's positions and gaps. -->
                             <FlexLayout Padding="30"
                                         Direction="Column"
                                         JustifyContent="Center"
@@ -61,13 +64,13 @@
                                         <Label toolkit:StateView.StateKey="Loading"
                                             Text="Loading..."
                                             FontSize="48"
-                                            Margin="0,0,0,20"
+                                            Margin="0,0,0,10"
                                     />
                                 </toolkit:StateContainer.StateViews>
                                 <Label
                                     Text="Oops, we don't have any blogs to show. Try refreshing."
                                     FontSize="24"
-                                    Margin="0,0,0,20"
+                                    Margin="0,0,0,10"
                                     />
                                 <Button Text="Refresh"
                                     Command="{Binding RefreshCommand}"/>

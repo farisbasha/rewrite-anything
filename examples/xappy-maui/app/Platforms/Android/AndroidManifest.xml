@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-	<application android:allowBackup="true" android:icon="@mipmap/icon" android:supportsRtl="true" android:label="Xappy" android:debuggable="true" android:networkSecurityConfig="@xml/network_security_config">
+	<!-- no android:supportsRtl, as in the original's manifest: without it Android runs the app in RTL compatibility mode
+	     (View.isRtlCompatibilityMode), where a view's left/right padding wins over its style's start/end padding. AppCompat's
+	     abc_action_menu_item_layout gives a toolbar item paddingLeft/Right 8dip over the 12dp paddingStart/End of
+	     Widget.AppCompat.ActionButton, so the original's text toolbar items are 8 dp narrower. -->
+	<application android:allowBackup="true" android:icon="@mipmap/icon" android:label="Xappy" android:debuggable="true" android:networkSecurityConfig="@xml/network_security_config">
 		<!-- the original's [assembly: MetaData("com.google.android.maps.v2.API_KEY", Value = ApiConstants.GoogleMapsKey)], an empty key -->
 		<meta-data android:name="com.google.android.maps.v2.API_KEY" android:value="" />
 	</application>

@@ -30,6 +30,19 @@ namespace Xappy.Platforms.Android
         // Device.GetNamedSize(NamedSize.Default) of a Button on Android, in Xamarin.Forms and MAUI alike
         const double DefaultFontSize = 14;
 
+        sealed class RoundedOutline : global::Android.Views.ViewOutlineProvider
+        {
+            readonly float _radius;
+
+            public RoundedOutline(float radius) => _radius = radius;
+
+            public override void GetOutline(global::Android.Views.View view, global::Android.Graphics.Outline outline)
+            {
+                outline.SetRoundRect(0, 0, view.Width, view.Height, _radius);
+                outline.Alpha = 1f;
+            }
+        }
+
         static void SetCorners(global::Android.Graphics.Drawables.Drawable drawable, float radius)
         {
             switch (drawable)
@@ -92,6 +105,11 @@ namespace Xappy.Platforms.Android
                 // Widget.MaterialComponents.Button rests at 2 dp; MAUI's UnelevatedButton animator would hold it at 0
                 PlatformView.StateListAnimator = null;
                 PlatformView.Elevation = context.ToPixels(2);
+                // MAUI's background gives a transparent stroke to its gradient drawable, and GradientDrawable.getOutline
+                // reports alpha 0 when stroke and fill alpha differ, so the elevation would cast no shadow; the shadow
+                // follows MDC's 4 dp button corners (mtrl_btn_corner_radius) instead
+                if (PlatformView.OutlineProvider is not RoundedOutline)
+                    PlatformView.OutlineProvider = new RoundedOutline(context.ToPixels(button.CornerRadius >= 0 ? button.CornerRadius : 4));
             }
             else if (button.CornerRadius < 0)
             {
@@ -100,6 +118,8 @@ namespace Xappy.Platforms.Android
                 // so their corners are set here, less half the stroke as MAUI does (GetStrokeProperties)
                 var stroke = button.BorderColor != null ? (int)context.ToPixels(button.BorderWidth >= 0 ? button.BorderWidth : 1) : 0;
                 SetCorners(PlatformView.Background, Px(2) - stroke / 2);
+                // without MAUI's drawable (no colour, no border) MaterialButton draws its own shape
+                PlatformView.CornerRadius = Px(2);
             }
 
             if (!material && button.ContentLayout.Position == Button.ButtonContentLayout.ImagePosition.Left &&

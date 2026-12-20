@@ -376,12 +376,15 @@
                                     HeightRequest="1"
                                     BackgroundColor="#f1f1f1" />
                                 <Label Text="Listed 5 days ago" />
+                                <!-- In .NET MAUI's FlexLayout a child's Margin counts twice: the engine adds it as the item's margin and measures the
+                                     child with IView.Measure, whose size includes the margin again (FlexLayout.AddFlexItem, SelfSizing). Xamarin.Forms
+                                     measured without it. Half the original's margin gives the original's positions and gaps. -->
                                 <FlexLayout
                                     Wrap="Wrap">
                                     <StackLayout  
                                         Orientation="Horizontal"
                                         FlexLayout.Basis="50%"
-                                        Margin="0,0,0,15">
+                                        Margin="0,0,0,7.5">
                                         <Label 
                                             FontFamily="FontAwesome"
                                             Text="{x:Static local:IconFont.Star}"
@@ -393,7 +396,7 @@
                                     <StackLayout  
                                         Orientation="Horizontal"
                                         FlexLayout.Basis="50%"
-                                        Margin="0,0,0,15">
+                                        Margin="0,0,0,7.5">
                                         <Label 
                                             FontFamily="FontAwesome"
                                             Text="{x:Static local:IconFont.Eye}"
@@ -405,7 +408,7 @@
                                     <StackLayout  
                                         Orientation="Horizontal"
                                         FlexLayout.Basis="50%"
-                                        Margin="0,0,0,15">
+                                        Margin="0,0,0,7.5">
                                         <Label 
                                             FontFamily="FontAwesome"
                                             Text="{x:Static local:IconFont.BowlingBall}"
@@ -652,6 +655,9 @@
                 </ScrollView>
             </RefreshView>
         </Grid>
+        <!-- In .NET MAUI's FlexLayout a child's Margin counts twice: the engine adds it as the item's margin and measures the
+             child with IView.Measure, whose size includes the margin again (FlexLayout.AddFlexItem, SelfSizing). Xamarin.Forms
+             measured without it. Half the original's margin gives the original's positions and gaps. -->
         <FlexLayout
             Direction="Row"
             Padding="15,42,15,15">
@@ -673,7 +679,7 @@
                         Color="{StaticResource White}" />
                 </ImageButton.Source>
             </ImageButton>
-            <ImageButton Margin="15,0,0,0" FlexLayout.Shrink="0">
+            <ImageButton Margin="7.5,0,0,0" FlexLayout.Shrink="0">
                 <ImageButton.Source>
                     <FontImageSource
                         FontFamily="Fabric"
@@ -684,6 +690,9 @@
         </FlexLayout>
 
         <!-- FAKE NAVIGATIONBAR -->
+        <!-- In .NET MAUI's FlexLayout a child's Margin counts twice: the engine adds it as the item's margin and measures the
+             child with IView.Measure, whose size includes the margin again (FlexLayout.AddFlexItem, SelfSizing). Xamarin.Forms
+             measured without it. Half the original's margin gives the original's positions and gaps. -->
         <FlexLayout 
             x:Name="FakeNavBar"
             BackgroundColor="White"
@@ -719,7 +728,7 @@
                     <Label
                 Text="Cole Clark Fat Lady 2 Blackwood Blackwood" 
                 FontSize="18"
-                Margin="10,0"
+                Margin="5,0"
                 VerticalOptions="Center"
                 TextColor="{StaticResource NeutralDark}"
                 LineBreakMode="TailTruncation"
@@ -735,7 +744,7 @@
                         </ImageButton.Source>
                     </ImageButton>
                     <ImageButton 
-                Margin="15,0,0,0" FlexLayout.Shrink="0">
+                Margin="7.5,0,0,0" FlexLayout.Shrink="0">
                         <ImageButton.Source>
                             <FontImageSource
                         FontFamily="Fabric"

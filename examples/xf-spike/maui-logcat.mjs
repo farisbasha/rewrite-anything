@@ -10,6 +10,6 @@ for (const route of ['scenarios/todo/add', 'scenarios/login', 'controls/control?
   console.log(sh("adb shell pidof dev.rewriteanything.xappy_maui") || 'not running');
   const log = sh('adb logcat -d -v brief');
   const lines = log.split('\n');
-  const i = lines.findIndex((l) => /FATAL EXCEPTION|AndroidRuntime|Exception|mono-rt|E\/DOTNET/.test(l));
-  console.log(i < 0 ? 'no exception in logcat' : lines.slice(Math.max(0, i - 2), i + 60).join('\n'));
+  const app = lines.filter((l) => /AndroidRuntime|FATAL|mono-rt|E\/DOTNET|E\/monodroid|F\/|Xappy|xappy/.test(l) && !/API key|^\s*$/.test(l));
+  console.log(app.slice(0, 120).join('\n') || 'nothing');
 }

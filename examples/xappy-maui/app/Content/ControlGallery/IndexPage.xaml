@@ -58,6 +58,51 @@
             </Frame>
         </DataTemplate>
 
+        <!-- The same card for the two CollectionViews. Xamarin.Forms' Android CollectionView laid an item out over its whole
+             cell (ItemContentView.OnLayout ignores the item's options and size request); .NET MAUI arranges the item in the cell
+             by its options, so a Start, 60-high card stays 60 high. Fill without the height request is the original's layout. -->
+        <DataTemplate x:Key="CellTemplate">
+
+            <Frame 
+                        HorizontalOptions="Fill"
+                        VerticalOptions="Fill"
+                        Padding="8"
+                        CornerRadius="8"
+                        WidthRequest="200"
+                        BackgroundColor="White"
+                        BorderColor="{Binding GroupIndex,
+                        Converter={StaticResource IndexToColorConverter},
+                        ConverterParameter='ThemePrimary;ThemeSecondary;NeutralTertiary'}">
+                <Grid ColumnDefinitions="1*,5*">
+                    <Image Source="{Binding Icon}"
+                                   HeightRequest="32"
+                                   WidthRequest="32"
+                                   Aspect="AspectFit"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="Center"
+                                   />
+                    <Label
+                                Grid.Column="1"
+                                InputTransparent="true"
+                                FontSize="10"
+                                TextColor="{AppThemeBinding 
+                                    Dark={StaticResource TextPrimaryColor_Dark},
+                                    Light={StaticResource TextPrimaryColor_Light}}"
+                                LineBreakMode="NoWrap"
+                                VerticalOptions="Center"
+                                Text="{Binding Title}"
+                                d:Text="Something Else" />
+                </Grid>
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer
+                                Command="{Binding NavToDetailCommand, Source={
+                                    RelativeSource AncestorType={x:Type local:IndexPageViewModel}
+                                }}"
+                                CommandParameter="{Binding .}"/>
+                </Frame.GestureRecognizers>
+            </Frame>
+        </DataTemplate>
+
         <Style TargetType="CollectionView">
             <Setter Property="HeightRequest" Value="280"/>
             <Setter Property="SelectionMode" Value="None"/>
@@ -96,13 +141,13 @@
 
             <CollectionView
                 ItemsSource="{Binding Views}"
-                ItemTemplate="{StaticResource ControlTemplate}"/>
+                ItemTemplate="{StaticResource CellTemplate}"/>
 
             <Label Text="Pages" Style="{StaticResource TextTitle}"/>
 
             <CollectionView
                 ItemsSource="{Binding Pages}"
-                ItemTemplate="{StaticResource ControlTemplate}"/>
+                ItemTemplate="{StaticResource CellTemplate}"/>
 
         </StackLayout>
     </ScrollView>

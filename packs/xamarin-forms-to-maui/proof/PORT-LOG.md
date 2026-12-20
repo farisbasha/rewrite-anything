@@ -75,6 +75,34 @@ Written while porting Xappy (`examples/xappy-maui/app`). Each entry: what happen
     `Visual="Material"` they create a `TextInputEditText` in the text field's themed context and ask for a container
     (`NeedsContainer`), in which the text field is put around the edit text. The colour rules are `MaterialColors`'s.
 
+15. **First complete comparison** (run 50664371195, kept as it came out): 0 of 13 screens pass (2 CLOSE: onboarding,
+    about); worst ink 69.45 % (controls). The findings point at four causes common to every screen, below.
+16. **Layout defaults.** List rows were 5 to 6 dp shorter and the gaps between cards smaller: MAUI changed Xamarin.Forms'
+    default `Grid.RowSpacing` and `ColumnSpacing` (6), `StackLayout.Spacing` (6) and `Frame.Padding` (20) to 0. The
+    implicit styles from Microsoft's migration page bring them back (`Styles/Global.xaml`).
+17. **The toolbar.** The navigation button's description was "Open navigation drawer" / "Navigate up" in the port and "OK"
+    in the original: Xamarin.Forms 5's `ShellToolbarTracker.UpdateToolbarIconAccessibilityText` used Android's "OK" string
+    unless an experimental flag was set, MAUI made the flag's behaviour the default. `XappyShellRenderer` overrides the
+    tracker. The toolbar title was 2 to 3 dp wider: MAUI's `MaterialToolbar` draws it with
+    `TextAppearance.MaterialComponents.Headline6` (letter spacing); the theme's `toolbarStyle` gives it AppCompat's title
+    appearance again, and `actionMenuTextAppearance` the action items'.
+18. **Buttons in capitals, again.** `textAllCaps` set back to `@null` in the activity theme fixed the toolbar actions but
+    not the buttons (run 50669395373: "Add to Cart" against "ADD TO CART"): MAUI creates its buttons in its own
+    `MauiMaterialContextThemeWrapper`, which keeps MAUI's value. The implicit Button styles ask for `TextTransform="Uppercase"`.
+19. **Second comparison** (run 50669395373): 2 pass (resources, about), 2 CLOSE (todo, onboarding). login showed the
+    launcher: the port closed on that screen, the first one under the Material visual set in code.
+20. **CollectionView cells.** The gallery's Views and Pages cards were 60 dp high in the port and filled their 135 dp cell in
+    the original: Xamarin.Forms' Android `ItemContentView.OnLayout` lays the item over the whole cell, whatever its options
+    and size request; MAUI arranges it by its options. The two CollectionViews use a copy of the card with Fill and no
+    height request (`CellTemplate`); the GridLayout above still uses the original card, whose size its own measure reads.
+21. **The Material visual from XAML was not seen.** `Visual="Material"` in XAML gives MAUI's internal marker
+    `VisualMarker.MaterialVisual` (its converter registers it while assembly scanning is off, the default), not the port's
+    type, so todo-add drew MAUI's plain entries; the check now accepts either by name.
+22. **Modal pages.** Settings is pushed with `Shell.PresentationMode="ModalAnimated"`. Xamarin.Forms drew a modal page in
+    the activity's own window, over the page under it, which stays in the accessibility tree (21 elements of the Style Guide
+    in the original's hierarchy). MAUI shows a modal page in its own window (a dialog fragment): only the modal's elements
+    are there. Not fixable without changing how MAUI presents modals.
+
 ## Turned into rules
 
 ## Not turned into rules

@@ -13,6 +13,7 @@ namespace Xappy.Content.Scenarios.ToDo
         public NewItemPage()
         {
             InitializeComponent();
+            if (Defects.D11) DescriptionEditor.Placeholder = "Notes";
 
             Item = new Item();
 

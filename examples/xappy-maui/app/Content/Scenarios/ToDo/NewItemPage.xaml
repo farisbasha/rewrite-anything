@@ -20,6 +20,7 @@
                 TextColor="{DynamicResource TextPrimaryColor}"
                 FontSize="Medium" />
             <Editor
+                x:Name="DescriptionEditor"
                 Text="{Binding Item.Description}"
                 Placeholder="Description"
                 TextColor="{DynamicResource TextPrimaryColor}"

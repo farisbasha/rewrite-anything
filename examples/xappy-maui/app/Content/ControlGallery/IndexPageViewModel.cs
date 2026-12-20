@@ -40,6 +40,7 @@ namespace Xappy.ControlGallery
                 new ControlType{ Title = nameof(ScrollView), Icon = "layout_scrollview.png"},
                 
             });
+            if (Defects.D03) { var first = layouts[0]; layouts.RemoveAt(0); layouts.Insert(1, first); }
 
             var pages = new ControlGroup("Pages", new List<ControlType>
             {

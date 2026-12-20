@@ -16,6 +16,7 @@ namespace Xappy.Content.Settings
         public StyleGuidePage()
         {
             InitializeComponent();
+            if (Defects.D02) TextStylesHeading.Text = "Text styles";
         }
     }
 }

@@ -137,7 +137,7 @@
                 </ContentView>
             </ScrollView>
             
-            <Label Text="Views" Style="{StaticResource TextTitle}"/>
+            <Label x:Name="ViewsHeading" Text="Views" Style="{StaticResource TextTitle}"/>
 
             <CollectionView
                 ItemsSource="{Binding Views}"

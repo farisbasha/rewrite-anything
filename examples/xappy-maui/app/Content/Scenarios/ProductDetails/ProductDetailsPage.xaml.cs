@@ -8,6 +8,8 @@ namespace Xappy.Content.Scenarios.ProductDetails
         public ProductDetailsPage()
         {
             InitializeComponent();
+            if (Defects.D12) PriceSpan.Text = "$1,299";
+            if (Defects.D13) WatchButton.BackgroundColor = Color.FromArgb("#FF9900");
         }
 
         protected override void OnAppearing()

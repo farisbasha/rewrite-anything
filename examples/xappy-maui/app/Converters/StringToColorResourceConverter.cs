@@ -28,6 +28,7 @@ namespace Xappy.Converters
                     }
                 default:
                     {
+                        if (Defects.D01 && valueAsString == "ThemePrimary") valueAsString = "ThemeDark";
                         var c = LookupColor(valueAsString);
                         
                         return c;

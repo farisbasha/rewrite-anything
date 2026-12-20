@@ -19,6 +19,7 @@ namespace Xappy.Converters
             var propInfo = (PropertyInfo)value;
             var isVal = (bool)propInfo.GetValue(((ControlPage)parameter).Element);
 
+            if (Defects.D06 && value is System.Reflection.PropertyInfo pi && pi.Name == "CascadeInputTransparent") return !(bool)isVal;
             return isVal;
         }
 

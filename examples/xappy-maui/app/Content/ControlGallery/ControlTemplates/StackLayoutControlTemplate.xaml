@@ -39,6 +39,7 @@
                 BackgroundColor="#000000"
                 HeightRequest="1" />
             <Button
+                x:Name="TemplateButton"
                 Visual="Default"
                 HorizontalOptions="Start"
                 Margin="15,0"

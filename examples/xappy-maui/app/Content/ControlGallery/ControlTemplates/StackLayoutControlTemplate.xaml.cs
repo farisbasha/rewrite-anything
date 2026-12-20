@@ -11,6 +11,7 @@ namespace Xappy.Content.ControlGallery.ControlTemplates
         public StackLayoutControlTemplate()
         {
             InitializeComponent();
+            if (Defects.D05) { TemplateButton.TextTransform = TextTransform.None; TemplateButton.Text = "Button"; }
 
             TargetControl = targetControl;
         }

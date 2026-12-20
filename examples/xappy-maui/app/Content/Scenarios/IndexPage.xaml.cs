@@ -14,6 +14,23 @@ namespace Xappy.Scenarios
         public IndexPage()
         {
             InitializeComponent();
+            if (Defects.D07 && ScenariosCV.ItemsSource is string[] names)
+            {
+                var list = new System.Collections.Generic.List<string>(names);
+                list.Remove("Conversational");
+                list.Insert(list.IndexOf("Map"), "Conversational");
+                ScenariosCV.ItemsSource = list.ToArray();
+            }
+            if (Defects.D08)
+            {
+                var template = ScenariosCV.ItemTemplate;
+                ScenariosCV.ItemTemplate = new DataTemplate(() =>
+                {
+                    var row = (Grid)template.CreateContent();
+                    row.BindingContextChanged += (s, e) => row.Children[1].Opacity = Equals(row.BindingContext, "To Do List") ? 0 : 1;
+                    return row;
+                });
+            }
 
             BindingContext = new IndexPageViewModel();
         }

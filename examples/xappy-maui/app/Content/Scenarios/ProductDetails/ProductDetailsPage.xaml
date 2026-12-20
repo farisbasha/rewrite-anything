@@ -180,7 +180,7 @@
                                     HorizontalOptions="Center">
                                     <Label.FormattedText>
                                         <FormattedString>
-                                            <Span 
+                                            <Span x:Name="PriceSpan"
                                                 FontSize="Large">$1,929</Span>
                                             <Span 
                                                 Text=" + Shipping"
@@ -196,6 +196,7 @@
                                     Command="{Binding SkeletonCommand}"
                                     BackgroundColor="#FF9900" />
                                 <Button class="btn"
+                                    x:Name="WatchButton"
                                     Visual="Default"
                                     Text="Watch"
                                     BackgroundColor="#f1f1f1"

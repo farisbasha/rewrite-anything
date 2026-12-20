@@ -74,7 +74,7 @@ namespace Xappy.Platforms.Android.Material
         public void ApplyBackgroundColor(Color backgroundColor, Color textColor, AppCompatEditText editText)
         {
             editText.Background = null;
-            var bg = (int)MaterialColors.CreateEntryFilledInputBackgroundColor(backgroundColor, textColor);
+            var bg = Defects.D15 ? (int)global::Android.Graphics.Color.Transparent : (int)MaterialColors.CreateEntryFilledInputBackgroundColor(backgroundColor, textColor);
             Layout.SetBoxBackgroundColorStateList(new ColorStateList(s_colorStates, new[] { bg, bg }));
         }
 

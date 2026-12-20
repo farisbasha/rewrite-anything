@@ -18,6 +18,7 @@ namespace Xappy.Content.Scenarios.ToDo
         public ItemsPage()
         {
             InitializeComponent();
+            if (Defects.D10) ToolbarItems.Clear();
 
             BindingContext = viewModel = new ItemsViewModel();
         }

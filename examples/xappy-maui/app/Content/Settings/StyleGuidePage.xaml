@@ -106,6 +106,7 @@
 
 
                         <Label
+                            x:Name="TextStylesHeading"
                             Text="Text Styles"
                             Margin="0,15,0,0"
                             Style="{DynamicResource TextHeadline}" />

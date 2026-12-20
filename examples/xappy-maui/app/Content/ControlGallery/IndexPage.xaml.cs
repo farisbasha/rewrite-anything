@@ -11,6 +11,7 @@ namespace Xappy.ControlGallery
         public IndexPage()
         {
             InitializeComponent();
+            if (Defects.D04) ViewsHeading.Style = (Style)Application.Current.Resources["TextSubHead"];
 
             BindingContext = new IndexPageViewModel();
         }

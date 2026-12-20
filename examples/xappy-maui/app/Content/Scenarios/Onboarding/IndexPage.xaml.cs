@@ -11,6 +11,7 @@ namespace Xappy.Content.Scenarios.Onboarding
         public IndexPage()
         {
             InitializeComponent();
+            if (Defects.D14) Indicators.Loaded += (s, e) => Indicators.Position = 1;
         }
     }
 }

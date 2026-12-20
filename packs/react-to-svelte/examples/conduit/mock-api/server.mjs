@@ -108,7 +108,7 @@ export function handle(method, path, query, auth, input, origin) {
       const body = input?.comment?.body;
       if (!body) throw err(422, 'Comment body is required');
       const c = { id: db.nextCommentId++, article: a.slug, author: u.username, body, createdAt: '2026-03-02T09:00:00.000Z' };
-      db.comments.unshift(c);
+      db.comments.push(c);
       return [201, { comment: { id: c.id, body, createdAt: c.createdAt, updatedAt: c.createdAt, author: profile(u) } }];
     }
   }

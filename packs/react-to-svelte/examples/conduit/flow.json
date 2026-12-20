@@ -546,7 +546,7 @@
           "tap": "Post Comment"
         }
       ],
-      "note": "signed in, a comment typed and posted: the list refetches and shows it first with its delete button, the field is emptied"
+      "note": "signed in, a comment typed and posted: the list refetches and shows it last (the backend lists comments in the order they were written) with its delete button, the field is emptied"
     },
     {
       "name": "settings-saved",

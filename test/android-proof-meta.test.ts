@@ -147,6 +147,26 @@ describe('android proof ledger metadata: the stack that was really measured', as
     assert.equal(d[0].version, '^9.0.0 (declared)');
   });
 
+  it('a Xamarin.Forms original names its Xamarin.Forms version and the MAUI port its MAUI version', () => {
+    const originalCsproj =
+      '<Project Sdk="Microsoft.NET.Sdk"><ItemGroup><PackageReference Include="Xamarin.Forms" Version="5.0.0.2012" /></ItemGroup></Project>';
+    const portCsproj =
+      '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><MauiVersion>10.0.130</MauiVersion></PropertyGroup></Project>';
+    const s = ledgerStack({
+      pack: 'xamarin-forms-to-maui',
+      originalCsproj,
+      portCsproj,
+      env: { ...env, EMU_PROFILE: 'pixel_6' },
+    });
+    assert.deepEqual(s.slice(0, 2), [
+      { id: 'xamarin-forms', version: '5.0.0.2012' },
+      { id: 'maui', version: '10.0.130' },
+    ]);
+    assert.ok(!ids(s).includes('expo'), JSON.stringify(s));
+    // without the project files the versions are unknown, never guessed
+    assert.equal(ledgerStack({ pack: 'xamarin-forms-to-maui', env })[0].version, 'unknown');
+  });
+
   it('the CLI writes the proof-meta.json the publish workflow reads', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rwa-meta-'));
     const g = path.join(dir, 'b.gradle');

@@ -7,6 +7,8 @@
 //                                              API_LEVEL EMU_TARGET EMU_ARCH EMU_PROFILE ImageOS ImageVersion
 //                                              PKG_JSON (the original's or port's package.json, may be '{}')
 //                                              ORIGINAL_GRADLE (the original's app/build.gradle at the pinned commit, may be missing)
+//                                              ORIGINAL_CSPROJ, PORT_CSPROJ (a Xamarin.Forms original's shared project at the
+//                                              pinned commit, the MAUI port's project)
 //                                              PKG_LOCK (the original's package-lock.json at the pinned commit, may be missing: then
 //                                              the declared ranges of package.json are written, marked "declared")
 import fs from 'node:fs';
@@ -19,6 +21,8 @@ const VIEWS_FLUTTER_PACKS = new Set(['android-views-to-flutter']);
 const FLUTTER_PACKS = new Set(['expo-to-flutter', 'flutter-to-expo']);
 /** A bare React Native original ported to Expo: the original's React Native and the port's Expo and React Native. */
 const RN_TO_EXPO_PACKS = new Set(['react-native-to-expo']);
+/** A Xamarin.Forms original ported to .NET MAUI: the original's Xamarin.Forms (its shared project), the port's MAUI. */
+const XAMARIN_PACKS = new Set(['xamarin-forms-to-maui']);
 /** An Ionic (Angular, Capacitor) original ported to Expo: the original's Ionic, Angular and Capacitor, the port's Expo and React Native. */
 const IONIC_PACKS = new Set(['ionic-to-expo']);
 
@@ -55,8 +59,29 @@ export function resolvedVersion(name, dep = {}, lock) {
   return dep[name] ? `${dep[name]} (declared)` : 'unknown';
 }
 
-export function ledgerStack({ pack, dep = {}, portDep = {}, lock, originalGradle, portAppGradle, portRootGradle, env = {} }) {
-  const head = VIEWS_PACKS.has(pack)
+/** The Xamarin.Forms version a shared project references, and the .NET MAUI version a MAUI project builds with. */
+export function xamarinMauiStack(originalCsproj, portCsproj) {
+  return [
+    { id: 'xamarin-forms', version: find(originalCsproj, /<PackageReference\s+Include="Xamarin\.Forms"\s+Version="([^"]+)"/) },
+    { id: 'maui', version: find(portCsproj, /<MauiVersion>([^<]+)<\/MauiVersion>/) },
+  ];
+}
+
+export function ledgerStack({
+  pack,
+  dep = {},
+  portDep = {},
+  lock,
+  originalGradle,
+  portAppGradle,
+  portRootGradle,
+  originalCsproj,
+  portCsproj,
+  env = {},
+}) {
+  const head = XAMARIN_PACKS.has(pack)
+    ? xamarinMauiStack(originalCsproj, portCsproj)
+    : VIEWS_PACKS.has(pack)
     ? [...viewsOriginalStack(originalGradle), ...composePortStack(portAppGradle, portRootGradle)]
     : VIEWS_FLUTTER_PACKS.has(pack)
       ? [...viewsOriginalStack(originalGradle), { id: 'flutter', version: env.FLUTTER_VERSION ?? 'unknown' }]
@@ -111,6 +136,8 @@ function main() {
       originalGradle: read(e.ORIGINAL_GRADLE),
       portAppGradle: read(path.join(port, 'app/build.gradle.kts')),
       portRootGradle: read(path.join(port, 'build.gradle.kts')),
+      originalCsproj: read(e.ORIGINAL_CSPROJ),
+      portCsproj: read(e.PORT_CSPROJ),
       env: e,
     }),
   };

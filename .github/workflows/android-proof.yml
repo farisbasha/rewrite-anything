@@ -134,6 +134,12 @@ env:
   LEDGER_STREAKS_SHA: 1a7bcfa0fa31cff26c418ca500bbabf6fb692652
   # The ledger records only when the original is built by the committed script, never by a free-form command.
   LEDGER_STREAKS_BUILD: bash examples/streaks-expo/original/build-original.sh "$ORIG_OUT"
+  # xamarin-forms-to-maui: Xappy (Xamarin.Forms 5) ported to .NET MAUI, recorded only for its pinned source, the
+  # pre-registered emulator profile (pixel_6, packs/xamarin-forms-to-maui/proof/PREREG.md) and the committed original build.
+  LEDGER_XAPPY_CONFIG: examples/xappy-maui/rewrite-anything.config.json
+  LEDGER_XAPPY_REPO: https://github.com/davidortinau/Xappy
+  LEDGER_XAPPY_SHA: 9298c62d504fe053e01c6c3c243e3ec3975c210d
+  LEDGER_XAPPY_BUILD: bash examples/xappy-maui/original/build-original.sh
   API_LEVEL: '34'
   EMU_TARGET: google_apis
   EMU_PROFILE: ${{ inputs.emu_profile || 'pixel_6' }}
@@ -217,6 +223,10 @@ jobs:
             "$LEDGER_STREAKS_CONFIG|react-native-expo")
               if [ "$SOURCE_REPO" = "$LEDGER_STREAKS_REPO" ] && [ "$SOURCE_SHA" = "$LEDGER_STREAKS_SHA" ] && [ "$ORIGINAL_BUILD" = "$LEDGER_STREAKS_BUILD" ]; then
                 echo "LEDGER_PACK=flutter-to-expo" >> "$GITHUB_ENV"; echo "LEDGER_PORT_DIR=examples/streaks-expo" >> "$GITHUB_ENV"
+              else echo "LEDGER_PACK=" >> "$GITHUB_ENV"; fi ;;
+            "$LEDGER_XAPPY_CONFIG|maui")
+              if [ "$SOURCE_REPO" = "$LEDGER_XAPPY_REPO" ] && [ "$SOURCE_SHA" = "$LEDGER_XAPPY_SHA" ] && [ "$EMU_PROFILE" = "pixel_6" ] && [ "$ORIGINAL_BUILD" = "$LEDGER_XAPPY_BUILD" ]; then
+                echo "LEDGER_PACK=xamarin-forms-to-maui" >> "$GITHUB_ENV"; echo "LEDGER_PORT_DIR=examples/xappy-maui" >> "$GITHUB_ENV"
               else echo "LEDGER_PACK=" >> "$GITHUB_ENV"; fi ;;
             "$LEDGER_FLUTTER_CONFIG|flutter") echo "LEDGER_PACK=expo-to-flutter" >> "$GITHUB_ENV"; echo "LEDGER_PORT_DIR=examples/streakly-flutter" >> "$GITHUB_ENV" ;;
             *) echo "LEDGER_PACK=" >> "$GITHUB_ENV" ;;
@@ -365,6 +375,11 @@ jobs:
           RAW="$(echo "$SOURCE_REPO" | sed 's#https://github.com/#https://raw.githubusercontent.com/#')/$SOURCE_SHA"
           curl -fsSL "$RAW/app/build.gradle" -o "$RUNNER_TEMP/original-build.gradle" || curl -fsSL "$RAW/app/build.gradle.kts" -o "$RUNNER_TEMP/original-build.gradle" || true
           export ORIGINAL_GRADLE="$RUNNER_TEMP/original-build.gradle"
+          # a Xamarin.Forms original: its shared project at the pinned commit names its Xamarin.Forms; the port's project its MAUI
+          if [ "$LEDGER_PACK" = "xamarin-forms-to-maui" ]; then
+            curl -fsSL "$RAW/Xappy/Xappy/Xappy.csproj" -o "$RUNNER_TEMP/original.csproj" || true
+            export ORIGINAL_CSPROJ="$RUNNER_TEMP/original.csproj" PORT_CSPROJ="$LEDGER_PORT_DIR/app/Xappy.csproj"
+          fi
           node scripts/android-proof-meta.mjs "$RUNNER_TEMP/ledger-out/proof-meta.json"
       - name: Upload the ledger artifact
         if: >-

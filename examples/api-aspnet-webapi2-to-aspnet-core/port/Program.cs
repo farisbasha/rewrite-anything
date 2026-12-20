@@ -95,7 +95,9 @@ static void LogSchema(WebApplication app, string connectionString)
         using var cmd = conn.CreateCommand();
         cmd.CommandText = "select TABLE_NAME + '.' + COLUMN_NAME + ' ' + DATA_TYPE + ' ' + IS_NULLABLE + ' ' + isnull(cast(CHARACTER_MAXIMUM_LENGTH as varchar(10)), '') from INFORMATION_SCHEMA.COLUMNS order by TABLE_NAME, ORDINAL_POSITION";
         using var r = cmd.ExecuteReader();
-        while (r.Read()) Console.WriteLine("schema: " + r.GetString(0));
+        int columns = 0;
+        while (r.Read()) columns++;
+        Console.WriteLine("schema: " + columns + " columns");
     }
     catch (Exception e)
     {

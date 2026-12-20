@@ -183,6 +183,7 @@ namespace HomeCinema.WebApi
 
         /// <summary>The message handler (HomeCinemaAuthHandler), set by Program.</summary>
         public static Func<HttpContext, ApiResponse> MessageHandler;
+        static int _diag;
 
         // The Web API controllers by name (DefaultHttpControllerSelector: ApiController types, "Controller" suffix off,
         // names compared ignoring case). HomeController is an MVC controller, not one of them.
@@ -206,6 +207,10 @@ namespace HomeCinema.WebApi
             }
             _conventional = conv;
             _attribute = attr;
+            // startup diagnostics to side-new.log: the route table as the dispatcher sees it
+            Console.WriteLine("routes: " + attr.Count + " attribute, " + conv.Count + " conventional, " + _endpoints.Endpoints.Count + " endpoints");
+            foreach (var ep in _endpoints.Endpoints)
+                Console.WriteLine("route: " + ep.DisplayName + " | " + (ep as RouteEndpoint)?.RoutePattern.RawText + " | " + string.Join(",", Methods(ep)));
         }
 
         static IReadOnlyList<string> Methods(Endpoint ep) => ep.Metadata.GetMetadata<IHttpMethodMetadata>()?.HttpMethods ?? Array.Empty<string>();
@@ -287,6 +292,7 @@ namespace HomeCinema.WebApi
                 var byVerb = candidates.Where(a => Methods(a).Contains(ctx.Request.Method, StringComparer.OrdinalIgnoreCase)).ToList();
                 if (byVerb.Count == 0)
                 {
+                    if (System.Threading.Interlocked.Increment(ref _diag) <= 3) Console.WriteLine("dispatch: conventional " + controller + ": " + actions.Count + " actions, " + candidates.Count + " candidates");
                     await SelectionError(ctx, candidates.Cast<Endpoint>().ToList());
                     return;
                 }
@@ -299,6 +305,7 @@ namespace HomeCinema.WebApi
             }
 
             // 3. no Web API route: the MVC route or the host's handler (MonoHost)
+            if (System.Threading.Interlocked.Increment(ref _diag) <= 3) Console.WriteLine("dispatch: no Web API route for " + p + " (" + segs.Length + " segments)");
             await MonoHost.HandleNonApiRequest(ctx);
         }
 

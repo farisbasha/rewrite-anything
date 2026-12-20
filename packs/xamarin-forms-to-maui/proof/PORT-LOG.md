@@ -103,6 +103,45 @@ Written while porting Xappy (`examples/xappy-maui/app`). Each entry: what happen
     in the original's hierarchy). MAUI shows a modal page in its own window (a dialog fragment): only the modal's elements
     are there. Not fixable without changing how MAUI presents modals.
 
+23. **Third comparison** (run 50677562978, with the Material text field fix: `TextInputLayout` measured its edit text with
+    `LinearLayout.LayoutParams` and closed the app on plain `ViewGroup.LayoutParams`): login draws (95.8 %), 2 pass, 2
+    CLOSE, flows 0 of 11 checkpoints (each checkpoint fails like its screen).
+24. **Size requests inside the padding.** The gallery's layout cards were 200 x 60 in the port and 216 x 76 in the original;
+    the flyout header lost its picture. Xamarin.Forms' `Layout.GetSizeRequest` applies `WidthRequest`/`HeightRequest`
+    (`VisualElement.GetSizeRequest`) to the area inside the padding and adds the padding after; MAUI's request is the whole
+    size. Every Layout with both a size request and padding gets the padding added (cards 216 x 76, flyout header 206,
+    footer 140, photo drawer 212).
+25. **`VisualElement.Layout(bounds)`.** The original's `GridLayout` placed each card with `Layout(bounds)`, which sets the
+    frame as given; MAUI's `Arrange` sizes the child by its requests and options inside the rectangle (cards 60 dp high in
+    72 dp cells). `GridLayout` sets the frame to the cell after arranging.
+26. **Frame content inset.** Frame content sat 1.2 dp further in: MAUI's `Frame.CrossPlatformMeasure`/`Arrange` add the
+    1 dp `BorderWidth` to the padding when `BorderColor` is set; Xamarin.Forms' renderer used the padding alone.
+    `FormsFrameRenderer` measures and arranges the content at the padding.
+27. **CollectionView item spacing.** Grid cells were 10 dp smaller and 5 dp further in: Xamarin.Forms'
+    `SpacingItemDecoration` gave an item the spacing only towards the previous row or column, MAUI's gives half of it on
+    all four sides and moves the RecyclerView padding in by the same half. `FormsItemSpacing` puts the Xamarin.Forms
+    decoration back.
+28. **Buttons.** Buttons were 84 x 36 against 88 x 48: Xamarin.Forms' `AppCompatButton` took
+    `android:Widget.Material.Button` (minimum 88 x 48 dp, padding 12/10 dp from `btn_default_mtrl_shape`,
+    `sans-serif-medium`), MAUI's `MaterialButton` has no minimum, 14/10 padding and the regular face; the implicit button
+    styles ask for them. Under the Material visual Xamarin.Forms used `XamarinFormsMaterialButton` (16/8 dp padding, at least
+    88 x 36, 2 dp elevation, Material letter spacing): `MaterialButtonHandler`. A left icon stayed at the start padding in
+    Xamarin.Forms (`ButtonLayoutManager`, `alignIconWithText` false) and sits next to the text in MAUI
+    (`IconGravityTextStart`): Default-visual buttons get `IconGravityStart`.
+29. **Settings.** The status bar was blue over the settings page: the original coloured its one window in
+    `MainActivity.OnCreate`, MAUI's modal dialog window takes `colorPrimaryDark` from `Maui.MainTheme.NoActionBar`, which the
+    app now redefines with the status bar colour. The "Default" theme card was checked in the port only: Xamarin.Forms'
+    `RadioButtonGroupController.AddRadioButton` never checked a button added after the group's `SelectedValue`, MAUI's
+    does; the binding is `OneWayToSource`. Plain radio buttons were 14 sp against 18: Xamarin.Forms gave a RadioButton
+    without a size `GetNamedSize(Default)`, Android's `textAppearanceMedium`.
+30. **Drawer button description after the drawer closed.** "Open navigation drawer" came back on the flow checkpoints:
+    Xamarin.Forms built the drawer toggle with "OK" as its open description, MAUI with
+    `nav_app_bar_open_drawer_description`, and the toggle sets it each time the drawer closes. A drawer listener puts "OK"
+    back.
+31. **Open: product details card.** The first card is drawn at opacity 0.9 in the port and opaque in the original. Three
+    Xamanimation `AnimateProgressDouble` behaviours drive its scale and opacity from the scroll position; at scroll 0 the
+    last one sets 0.9 in the vendored code. Why the original ends at 1 is not found yet.
+
 ## Turned into rules
 
 ## Not turned into rules

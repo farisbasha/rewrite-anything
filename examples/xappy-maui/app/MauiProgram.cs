@@ -36,6 +36,7 @@ namespace Xappy
                     // Visual="Material" (Xamarin.Forms.Visual.Material): the Material renderers as handlers
                     handlers.AddHandler<Entry, Platforms.Android.Material.MaterialEntryHandler>();
                     handlers.AddHandler<Editor, Platforms.Android.Material.MaterialEditorHandler>();
+                    handlers.AddHandler<Button, Platforms.Android.Material.MaterialButtonHandler>();
                 });
             // CollectionView item spacing as Xamarin.Forms placed it (see FormsItemSpacing)
             Microsoft.Maui.Controls.Handlers.Items.CollectionViewHandler.Mapper.AppendToMapping(

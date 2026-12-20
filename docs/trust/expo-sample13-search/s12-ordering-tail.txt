@@ -1,0 +1,6 @@
+chart font PreciousBharath/STAYNEST-HOTEL-BOOKING-APP 4543 11 fetch=0
+chart font danilo62x/pos-react 5706 15 fetch=0
+chart font danilo62x/travel-react 5820 16 fetch=0
+chart font jeanPaques/blocus 6507 12 fetch=2
+chart font MahdiGh1892/attendance-tracker 6650 12 fetch=2
+chart font pi0trdotsys/Cyber-Guesser 7489 2 fetch=2

@@ -87,7 +87,8 @@ Written while porting, not after. Card `harness/contrib/pack/3-port.md`.
    paint has only ANTI_ALIAS_FLAG (TextLayoutManager.kt, 0.88), so Android rounds each advance to a whole pixel; word
    starts along a line drift by up to 3 px (session description: predicted from Roboto's hmtx at 42 px, fractional
    advances give the original's word starts and rounded ones the port's). No React Native style reaches the paint flags.
-   Asked the coordinator for a decision.
+   Coordinator's decision (option c): recorded as a known difference (proof README); the port keeps stock `Text`, not a
+   native text view added only to match Chrome's subpixel positioning; the screens it caps stay failing, no waiver.
 15. Iteration 4 (judge `71c5fbc2`, amendment 2): the schedule's and speakers' `ion-content fullscreen` scroll under the tab
    bar with its height added to their bottom padding (content.css `.inner-scroll`, content.js readDimensions; the tab bar
    is laid over the tab pages, other pages end above it, the schedule's fixed fab stays above it); the tab bar 56px plus a

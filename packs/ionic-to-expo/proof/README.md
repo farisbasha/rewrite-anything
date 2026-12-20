@@ -13,6 +13,17 @@ None yet. The original against itself on the hosted emulator, as registered (run
 12 of 12 screens pass in both appearances (noise floor of 5 captures: 100 % ink, 0 px, except one photo drawn twice), and
 19 of 19 flow checkpoints in both.
 
+## Known difference
+
+- Glyph advances. Chromium lays WebView text out at fractional advances (subpixel positioning); React Native's text
+  paint is `TextPaint(ANTI_ALIAS_FLAG)` only (`TextLayoutManager.kt`, 0.88: `updateTextPaint` sets no subpixel or linear
+  flag), so Android rounds each glyph advance to a whole pixel and words drift up to 3 px along a line. Evidence: one
+  session line in Roboto (Android 14 `hmtx`) at 42 px; fractional advances predict the original's word starts (193.7,
+  277.6, 492.5, 570.9, 672.2 px; ink at 192, 278, 492, 571, 673), rounded advances the port's (193, 277, 491, 569, 670;
+  ink at 191, 277, 490, 569, 670). No React Native style reaches the paint flags, and the pack keeps stock `Text` rather
+  than a native text view added only to match Chrome. The text-heavy screens it caps stay failing: no waiver, no
+  threshold change.
+
 ## Not covered
 
 - Everything listed under "Not compared" in PREREG.md: the map, the production web build, scrolling, swipes, search, the

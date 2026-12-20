@@ -1,0 +1,21 @@
+mutant	states	structural	pixel-default	pixel-strict	console
+control-unchanged	home class class-show-all class-templates-helpers class-private-empty module module-functions version-switch version-switch-missing ember-data legacy-class not-found	pass	pass	pass	pass
+release-oldest	home	fail	fail	fail	pass
+computed-in-toc	home	fail	fail	fail	pass
+private-classes-shown	home	fail	fail	fail	pass
+members-unsorted	class	fail	fail	fail	pass
+inherited-not-default	class	fail	fail	fail	pass
+show-param-ignored	class-show-all	fail	fail	fail	pass
+since-dropped	class	fail	fail	fail	pass
+markdown-as-text	class	fail	fail	fail	pass
+code-not-highlighted	class-templates-helpers	fail	fail	fail	pass
+import-example-missing	class	fail	fail	fail	pass
+access-label-dropped	class-private-empty	fail	fail	fail	pass
+submodules-dropped	module	fail	fail	fail	pass
+all-functions-always	module-functions	fail	fail	fail	pass
+version-switch-index	version-switch	fail	fail	fail	pass
+missing-version-generic	version-switch-missing	fail	fail	fail	pass
+overview-redirect-dropped	ember-data	fail	fail	fail	pass
+legacy-mapping-ignored	legacy-class	fail	fail	fail	pass
+catch-all-home	not-found	fail	fail	fail	pass
+github-tag-suffix	class	pass	pass	pass	pass

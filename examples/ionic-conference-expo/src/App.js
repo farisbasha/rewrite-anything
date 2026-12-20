@@ -16,7 +16,7 @@ import { isLoggedIn, onUserEvent } from './services/user';
 import { PALETTES, ThemeContext } from './theme';
 import { ViewportContext, a11yHidden, h } from './ui/core';
 import { OverlayProvider, OverlayWindow } from './ui/overlays';
-import { TabBar } from './ui/tabs';
+import { TAB_BAR_HEIGHT, TabBar } from './ui/tabs';
 import AboutPage from './pages/About';
 import AccountPage from './pages/Account';
 import LoginPage from './pages/Login';
@@ -28,6 +28,7 @@ import SpeakerDetailPage from './pages/SpeakerDetail';
 import SpeakerListPage from './pages/SpeakerList';
 import SupportPage from './pages/Support';
 import TutorialPage from './pages/Tutorial';
+import { TabInset } from './ui/page';
 
 // utils/transition/md.transition.js: the entering page rises 40px and fades in (280ms, cubic-bezier(0.36,0.66,0.04,1));
 // going back the leaving page falls 40px and fades out (200ms, cubic-bezier(0.47,0,0.745,0.715))
@@ -74,12 +75,16 @@ const SpeakersTab = () =>
 // its own stack)
 const TabsPage = () =>
   h(
-    Tabs.Navigator,
-    { backBehavior: 'none', tabBar: (props) => h(TabBar, props), screenOptions: { headerShown: false, animation: 'none' } },
-    h(Tabs.Screen, { name: 'ScheduleTab', component: ScheduleTab }),
-    h(Tabs.Screen, { name: 'SpeakersTab', component: SpeakersTab }),
-    h(Tabs.Screen, { name: 'MapTab', component: MapPage }),
-    h(Tabs.Screen, { name: 'AboutTab', component: AboutPage }),
+    TabInset.Provider,
+    { value: TAB_BAR_HEIGHT },
+    h(
+      Tabs.Navigator,
+      { backBehavior: 'none', tabBar: (props) => h(TabBar, props), screenOptions: { headerShown: false, animation: 'none' } },
+      h(Tabs.Screen, { name: 'ScheduleTab', component: ScheduleTab }),
+      h(Tabs.Screen, { name: 'SpeakersTab', component: SpeakersTab }),
+      h(Tabs.Screen, { name: 'MapTab', component: MapPage }),
+      h(Tabs.Screen, { name: 'AboutTab', component: AboutPage }),
+    ),
   );
 
 const RootNavigator = ({ initialRouteName }) =>

@@ -24,7 +24,7 @@ export function OverlayWindow({ area, onRequestClose, children }) {
     Modal,
     { visible: true, transparent: true, animationType: 'none', statusBarTranslucent: true, navigationBarTranslucent: true, onRequestClose },
     // the area is still the WebView, named by the document <title> (src/index.html), as in the page's window
-    h(View, { accessibilityLabel: 'Ionic Conference App', style: { position: 'absolute', top: area.top, left: area.left, right: area.right, bottom: area.bottom, overflow: 'hidden' } }, children),
+    h(View, { accessibilityLabel: 'Ionic Conference App', collapsable: false, style: { position: 'absolute', top: area.top, left: area.left, right: area.right, bottom: area.bottom, overflow: 'hidden' } }, children),
   );
 }
 

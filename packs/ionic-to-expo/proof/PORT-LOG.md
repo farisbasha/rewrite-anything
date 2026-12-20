@@ -77,7 +77,26 @@ Written while porting, not after. Card `harness/contrib/pack/3-port.md`.
    box Chrome reports under its name. The appearance radio group named by its `aria-labelledby` header's rendered text
    (APPEARANCE). The overlay window's area carries the WebView's name and the open menu the ion-menu host's
    (`role="navigation"`, aria-label "menu", `menu.js` render). The speaker photo decoded smaller before the draw
-   (`resizeMethod` resize), nearer to Chromium's mip-level downscale (cc `MipMapUtil::GetLevelForSize`).
+   (`resizeMethod` resize), nearer to Chromium's mip-level downscale (cc `MipMapUtil::GetLevelForSize`). Correction after
+   the run: the speaker's largest cluster was never the photo; it is the toolbar's Share icon ("mostly in Share"), whose
+   buttons sit about 3 dp left of the original's. The decode change did nothing and was taken out in iteration 4.
+14. Iteration 3 result, kept as is, judge `be39978b` (runs 50692204805 light, 50692214626 dark, port `0d2f65db`): screens
+   **8 of 24** (menu CLOSE in dark, speaker CLOSE in both), flow checkpoints **4 of 38**; largest clusters down to 39 px²
+   (light tutorial) and 18 px² (dark schedule) except the speaker toolbar. What remains is mostly ink in text: Chromium
+   places glyphs at fractional advances (WebView text is laid out with subpixel positioning), while React Native's text
+   paint has only ANTI_ALIAS_FLAG (TextLayoutManager.kt, 0.88), so Android rounds each advance to a whole pixel; word
+   starts along a line drift by up to 3 px (session description: predicted from Roboto's hmtx at 42 px, fractional
+   advances give the original's word starts and rounded ones the port's). No React Native style reaches the paint flags.
+   Asked the coordinator for a decision.
+15. Iteration 4 (judge `71c5fbc2`, amendment 2): the schedule's and speakers' `ion-content fullscreen` scroll under the tab
+   bar with its height added to their bottom padding (content.css `.inner-scroll`, content.js readDimensions; the tab bar
+   is laid over the tab pages, other pages end above it, the schedule's fixed fab stays above it); the tab bar 56px plus a
+   1px border in device pixels. Fields named by their label's text node (`accessibilityLabelledBy`), not by a content
+   description, so a filled field reads its value as Chrome's does and TalkBack still announces the label; error texts at
+   glyph width (the `.error-text` div's own text). Icon shapes given the icon colour each (ionicons `.ionicon { fill:
+   currentColor }`; the filled star drew black). Label-only host views (the ion-menu host, the appearance radio group, the
+   overlay window's WebView area) kept out of view flattening (`collapsable: false`). The Blink citation for the
+   half-leading corrected to `CalculateLeadingSpace` (line_utils.cc).
 
 ## Turned into rules
 

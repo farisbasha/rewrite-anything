@@ -86,12 +86,13 @@ export default function SpeakerListPage() {
   const speakers = getSpeakers();
   return h(
     Page,
-    null,
+    // <ion-content fullscreen="true"> (speaker-list.html)
+    { fullscreen: true },
     h(Header, null, h(Toolbar, { start: h(MenuButtonView, { onPress: menu.open }) }, h(Title, null, 'Speakers'))),
     h(
       Content,
       // ion-grid fixed: padding 5px (grid.css, width 100% below 576px); each ion-col size="12": padding 5px, full width
-      { contentStyle: { padding: 5 } },
+      { contentStyle: { padding: 5 }, fullscreen: true },
       speakers.map((speaker, i) =>
         h(View, { key: speaker.id, style: { padding: 5 } }, h(SpeakerCard, { speaker, index: i, last: i === speakers.length - 1 })),
       ),

@@ -12,7 +12,7 @@ import { trackColor, useTheme } from '../theme';
 import { Icon, SHADOW, T, h, cssBorder } from '../ui/core';
 import { Item, ItemDivider, LabelH3, LabelP, List, ListHeader } from '../ui/list';
 import { useOverlays } from '../ui/overlays';
-import { Content, Page } from '../ui/page';
+import { Content, Page, useTabInset } from '../ui/page';
 import { Header, MenuButtonView, Title, Toolbar, ToolbarIconButton } from '../ui/toolbar';
 import ScheduleFilterPage from './ScheduleFilter';
 
@@ -152,6 +152,7 @@ const SlidingSession = ({ session, favoritesOnly, onPress, overlays }) => {
  * fab-button (fab-button.md.css) with schedule.scss's --background --ion-background-color-step-150 and primary colour;
  * its list opens above it with 40px buttons (margin 8px) in the social colours. */
 function ShareFab() {
+  const tabInset = useTabInset();
   const theme = useTheme();
   const overlays = useOverlays();
   const [open, setOpen] = React.useState(false);
@@ -167,7 +168,8 @@ function ShareFab() {
   ];
   return h(
     View,
-    { pointerEvents: 'box-none', style: { position: 'absolute', right: 10, bottom: 10, alignItems: 'center' } },
+    // ion-fab slot="fixed" sits in the ion-content host box, which ends at the tab bar (only the scroll element runs under it)
+    { pointerEvents: 'box-none', style: { position: 'absolute', right: 10, bottom: 10 + tabInset, alignItems: 'center' } },
     open
       ? h(
           View,
@@ -272,14 +274,15 @@ export default function SchedulePage({ navigation }) {
 
   return h(
     Page,
-    null,
+    // <ion-content fullscreen="true"> (schedule.html)
+    { fullscreen: true },
     h(Header, null, toolbar),
     h(
       View,
       { style: { flex: 1 } },
       h(
         Content,
-        null,
+        { fullscreen: true },
         // .filter-chips: flex, gap 8px, padding 16px 16px 8px
         h(
           View,

@@ -7,6 +7,9 @@ import { Pressable, View } from 'react-native';
 import { useTheme } from '../theme';
 import { Icon, T, h, cssBorder } from './core';
 
+/** 56px and the 1px top border as Blink draws it. */
+export const TAB_BAR_HEIGHT = 56 + cssBorder(1);
+
 const TABS = {
   ScheduleTab: { title: 'Schedule', icon: 'calendar' },
   SpeakersTab: { title: 'Speakers', icon: 'people' },
@@ -20,8 +23,14 @@ export function TabBar({ state, navigation }) {
     View,
     {
       accessibilityRole: 'tablist',
+      // laid over the bottom of the tab pages (ui/page.js TabInset): pages end above it, fullscreen content runs under it
       style: {
-        height: 57,
+        position: 'absolute',
+        left: 0,
+        right: 0,
+        bottom: 0,
+        // content-box: 56px inside a 1px top border drawn in device pixels (cssBorder)
+        height: TAB_BAR_HEIGHT,
         borderTopWidth: cssBorder(1),
         borderTopColor: theme.tabBarBorder,
         backgroundColor: theme.tabBarBackground,

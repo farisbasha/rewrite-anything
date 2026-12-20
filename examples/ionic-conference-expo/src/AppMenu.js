@@ -161,7 +161,7 @@ export function SideMenu({ loggedIn, appearance, setAppearance }) {
       h(
         View,
         // aria-labelledby="appearance-header": named by the header's rendered text, text-transform included
-        { accessibilityRole: 'radiogroup', accessibilityLabel: 'APPEARANCE' },
+        { accessibilityRole: 'radiogroup', accessibilityLabel: 'APPEARANCE', collapsable: false },
         appearances.map((choice) =>
           h(Item, {
             key: choice.value,
@@ -207,7 +207,7 @@ export function MenuOverlay(props) {
   return h(
     View,
     // the ion-menu host: role="navigation", aria-label "menu" by default (menu.js render), the size of the app
-    { accessibilityLabel: 'menu', style: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 } },
+    { accessibilityLabel: 'menu', collapsable: false, style: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 } },
     h(Pressable, {
       onPress: menu.close,
       accessible: false,

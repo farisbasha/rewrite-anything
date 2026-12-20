@@ -36,8 +36,9 @@ export const cssBorder = (width) => {
 // Where the glyphs sit in a line box. Both engines take the font's ascent A and descent D rounded to whole device pixels
 // (Roboto at 14 px: A 34, D 9 in both; iteration 2 run 50687132181, the schedule h3 lines landed on the same pixel row).
 // They differ in the leading of a set line-height L (in device pixels):
-// - Blink keeps L as a LayoutUnit (1/64 px) and adds floor((L - (A + D)) / 2) above the ascent (NGLineHeightMetrics
-//   AddLeading, `ascent += half_leading.Floor()`), so lines are L apart and the baseline is A + that below the line top;
+// - Blink keeps L as a LayoutUnit (1/64 px) and adds floor((L - (A + D)) / 2) above the ascent
+//   (`CalculateLeadingSpace`, third_party/blink/renderer/core/layout/inline/line_utils.cc: `((line_height -
+//   current_height.LineHeight()) / 2).Floor()` above, the rest below), so lines are L apart, the baseline A + that below the top;
 // - React Native's CustomLineHeightSpan (0.88) makes the line ceil(L) pixels and puts ceil(leading / 2) above the ascent.
 // With `line-height: normal` there is no leading: the line is A + D and the baseline A in both.
 // So a set line height that is not a whole number of device pixels (20px at 2.625 is 52.5) draws its glyphs up to a pixel
@@ -130,6 +131,10 @@ export const Icon = ({ name, size = 16, color = '#000', style, label }) => {
       els.map(([tag, props], i) => {
         const p = {};
         for (const [k, v] of Object.entries(props)) p[k] = v === 'currentColor' ? color : toNumber(v);
+        // ionicons' `.ionicon { fill: currentColor; stroke: currentColor }` reaches every shape; given on each shape, not
+        // only on the root (iteration 2: the filled star drew black, the root's fill did not reach it)
+        if (p.fill === undefined) p.fill = color;
+        if (p.stroke === undefined) p.stroke = color;
         return h(TAGS[tag], { key: i, ...p });
       }),
     ),

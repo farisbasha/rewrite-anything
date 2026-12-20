@@ -29,7 +29,7 @@ function fieldColors(theme, { focused, valid, touched }) {
 /** The stacked label: line-height normal of 1rem, `transform: translateY(50%) scale(0.75)` from the top left
  * (input.md.css `.label-floating .label-text-wrapper`, transform-origin left top). Hidden from accessibility like the
  * original's `aria-hidden` label wrapper (input.js renderLabel); the field itself carries the name. */
-const StackedLabel = ({ text, color }) =>
+const StackedLabel = ({ text, color, nativeID }) =>
   h(
     View,
     // translateY(50%) on the wrapper, scale(0.75) from the top left on the text: Chrome reports the label's text node with
@@ -39,6 +39,8 @@ const StackedLabel = ({ text, color }) =>
     h(
       T,
       {
+        // the field's labelling view: its text is the name TalkBack reads for the field
+        nativeID,
         size: 16,
         color,
         numberOfLines: 1,
@@ -53,7 +55,8 @@ const Bottom = ({ error, theme }) =>
   h(
     View,
     { style: { paddingTop: 5, paddingHorizontal: 16 } },
-    error ? h(T, { size: 12, color: theme.danger, accessibilityLiveRegion: 'assertive' }, error) : null,
+    // the error text is the .error-text div's own text (not slotted): a static-text node as wide as its glyphs
+    error ? h(T, { size: 12, color: theme.danger, accessibilityLiveRegion: 'assertive', style: { alignSelf: 'flex-start' } }, error) : null,
   );
 
 const useField = (value, touchedOut) => {
@@ -77,6 +80,7 @@ export const StackedInput = ({ label, value, onChangeText, secure, errorText, to
   const ref = React.useRef(null);
   const f = useField(value, touchedOut);
   const c = fieldColors(theme, f);
+  const labelId = React.useId();
   return h(
     View,
     { style },
@@ -95,7 +99,7 @@ export const StackedInput = ({ label, value, onChangeText, secure, errorText, to
           borderBottomColor: c.border,
         },
       },
-      h(StackedLabel, { text: label, color: c.label }),
+      h(StackedLabel, { text: label, color: c.label, nativeID: labelId }),
       h(TextInput, {
         ref,
         value,
@@ -105,7 +109,9 @@ export const StackedInput = ({ label, value, onChangeText, secure, errorText, to
         autoCorrect: autoCorrect ?? true,
         onFocus: f.onFocus,
         onBlur: f.onBlur,
-        accessibilityLabel: label,
+        // named by its label, as the input is in Chrome, where the name is not the node's text: the node reads as its value
+        // (iteration 2: the filled login fields were "Sam" and "••••••" in the original, "Username" and "Password" here)
+        accessibilityLabelledBy: labelId,
         cursorColor: c.highlight,
         selectionColor: rgba(c.highlight, 0.4),
         underlineColorAndroid: 'transparent',
@@ -136,6 +142,7 @@ export const StackedTextarea = ({ label, value, onChangeText, rows, errorText, t
   const ref = React.useRef(null);
   const f = useField(value, touchedOut);
   const c = fieldColors(theme, f);
+  const labelId = React.useId();
   const line = normalLineHeight(16);
   return h(
     View,
@@ -156,7 +163,7 @@ export const StackedTextarea = ({ label, value, onChangeText, rows, errorText, t
           borderBottomColor: c.border,
         },
       },
-      h(StackedLabel, { text: label, color: c.label }),
+      h(StackedLabel, { text: label, color: c.label, nativeID: labelId }),
       h(TextInput, {
         ref,
         value,
@@ -165,7 +172,7 @@ export const StackedTextarea = ({ label, value, onChangeText, rows, errorText, t
         numberOfLines: rows,
         onFocus: f.onFocus,
         onBlur: f.onBlur,
-        accessibilityLabel: label,
+        accessibilityLabelledBy: labelId,
         cursorColor: c.highlight,
         underlineColorAndroid: 'transparent',
         style: {

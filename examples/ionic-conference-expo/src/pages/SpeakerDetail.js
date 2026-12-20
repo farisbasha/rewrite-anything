@@ -59,12 +59,6 @@ export default function SpeakerDetailPage({ navigation, route }) {
             source: speaker ? speakerImage(speaker.profilePic) : undefined,
             accessible: true,
             accessibilityLabel: speaker?.name ?? 'Speaker profile',
-            // Chrome draws a downscaled image from a mip level, not from the full decode: the largest level not smaller
-            // than the drawn size (cc MipMapUtil::GetLevelForSize, software_image_decode_cache_utils.cc; 512px drawn at
-            // 184 device px comes from the 256px level), then filters that linearly. Fresco's `resize` decodes the JPEG
-            // smaller before the draw, closer to that than scaling the full 512px decode (`scale`). (Iteration 2: a
-            // 198 px² cluster in the photo.)
-            resizeMethod: 'resize',
             style: { width: photo, height: photo, borderRadius: photo / 2 },
           }),
           // h2: position absolute, bottom 10px, white; margin-bottom 10px, 1.5rem, weight 500, line-height 1.2

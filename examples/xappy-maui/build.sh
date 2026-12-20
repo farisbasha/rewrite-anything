@@ -19,7 +19,7 @@ if [ ! -d "$ORIG/.git" ]; then
 fi
 git -C "$ORIG" checkout --quiet "$SOURCE_SHA"
 A="$HERE/app"
-mkdir -p "$A/Resources/Fonts" "$A/Resources/Images/toolbox" "$A/Platforms/Android/Assets"
+mkdir -p "$A/Resources/Fonts" "$A/Resources/Images/toolbox" "$A/Resources/Raw" "$A/Platforms/Android/Assets"
 cp "$ORIG"/Xappy/Xappy/Resources/Fonts/* "$A/Resources/Fonts/"
 cp "$ORIG"/Xappy/Xappy/Resources/Images/*.* "$A/Resources/Images/"
 cp "$ORIG"/Xappy/Xappy/Resources/Images/toolbox/* "$A/Resources/Images/toolbox/"
@@ -28,6 +28,8 @@ mv -f "$A/Resources/Images/xamarin-forms-ui.svg" "$A/Resources/Images/xamarin_fo
 for f in guitar1.jpg guitar2.jpg guitar3.jpg login.json xamarin.json fontawesome.otf; do
   cp "$ORIG/Xappy/Xappy.Android/Assets/$f" "$A/Platforms/Android/Assets/"
 done
+# SKLottieView reads its animation as a MAUI asset
+cp "$ORIG/Xappy/Xappy.Android/Assets/login.json" "$A/Resources/Raw/"
 for d in "$ORIG"/Xappy/Xappy.Android/Resources/mipmap-*dpi; do
   mkdir -p "$A/Platforms/Android/Resources/$(basename "$d")"
   cp "$d/icon.png" "$A/Platforms/Android/Resources/$(basename "$d")/icon.png"

@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:Xappy.Content.Scenarios.OtherLogin.Controls"
              x:Class="Xappy.Content.Scenarios.OtherLogin.LoginPage"
-             xmlns:lottie="clr-namespace:Lottie.Forms;assembly=Lottie.Forms"
+             xmlns:lottie="clr-namespace:SkiaSharp.Extended.UI.Controls;assembly=SkiaSharp.Extended.UI"
              xmlns:this="clr-namespace:Xappy.Content.Scenarios.OtherLogin"
              xmlns:app="clr-namespace:Xappy"
              Title="Login"
@@ -64,10 +64,11 @@
                 </Grid.RowDefinitions>
 
                 <!-- Header -->
-                <lottie:AnimationView Animation="login.json"
-                                      AutoPlay="true"
-                                      HeightRequest="120"
-                                      RepeatMode="Infinite" />
+                <!-- Lottie for Xamarin.Forms (Com.Airbnb.Xamarin.Forms.Lottie) is SkiaSharp's SKLottieView in .NET MAUI -->
+                <lottie:SKLottieView Source="login.json"
+                                     IsAnimationEnabled="true"
+                                     HeightRequest="120"
+                                     RepeatCount="-1" />
 
                 <!-- Form Selector -->
                 <Grid Margin="40,0"

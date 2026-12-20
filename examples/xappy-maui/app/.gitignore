@@ -1,6 +1,7 @@
 # filled by ../build.sh from the pinned original (fonts, images, Android assets and launcher icons)
 Resources/Fonts/
 Resources/Images/
+Resources/Raw/
 Platforms/Android/Assets/
 Platforms/Android/Resources/mipmap-*/
 bin/

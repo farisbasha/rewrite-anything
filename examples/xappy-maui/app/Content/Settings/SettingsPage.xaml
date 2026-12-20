@@ -7,6 +7,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
     xmlns:views="clr-namespace:Xappy.Content.Settings"
+    xmlns:appmodel="clr-namespace:Microsoft.Maui.ApplicationModel;assembly=Microsoft.Maui.Essentials"
     x:Class="Xappy.Content.Settings.SettingsPage"
     Title="Craft Your Experience"
     xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
@@ -143,7 +144,7 @@
                     Value="{StaticResource ThemeRadioTemplate}"/>
                     </Style>
                 </StackLayout.Resources>
-                <RadioButton Value="{x:Static AppTheme.Unspecified}"
+                <RadioButton Value="{x:Static appmodel:AppTheme.Unspecified}"
                              CheckedChanged="RadioButton_CheckedChanged"
                              >
                     <RadioButton.Content>
@@ -164,7 +165,7 @@
                         </Grid>
                     </RadioButton.Content>
                 </RadioButton>
-                <RadioButton Value="{x:Static AppTheme.Dark}"
+                <RadioButton Value="{x:Static appmodel:AppTheme.Dark}"
                              CheckedChanged="RadioButton_CheckedChanged">
                     <RadioButton.Content>
                         <Grid RowDefinitions="4*,1*">
@@ -184,7 +185,7 @@
                         </Grid>
                     </RadioButton.Content>
                 </RadioButton>
-                <RadioButton Value="{x:Static AppTheme.Light}"
+                <RadioButton Value="{x:Static appmodel:AppTheme.Light}"
                              CheckedChanged="RadioButton_CheckedChanged"
                              >
                     <RadioButton.Content>

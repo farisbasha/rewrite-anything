@@ -144,8 +144,7 @@
                                 toolkit:StateContainer.ShouldAnimateOnStateChange="True"
                                 >
                                 <toolkit:StateContainer.StateViews>
-                                    <toolkit:StateView StateKey="Loading">
-                                        <StackLayout 
+                                        <StackLayout toolkit:StateView.StateKey="Loading" 
                                             Spacing="15" x:Name="Loader">
                                             <StackLayout.Resources>
                                                 <anim:StoryBoard x:Key="LoadingBoard" Target="{x:Reference Loader}">
@@ -177,7 +176,6 @@
                                             <BoxView HeightRequest="44" BackgroundColor="#CCCCCC" HorizontalOptions="Fill"/>
                                             <BoxView HeightRequest="44" BackgroundColor="#CCCCCC" HorizontalOptions="Fill"/>
                                         </StackLayout>
-                                    </toolkit:StateView>
                                 </toolkit:StateContainer.StateViews>
                                 <Label 
                                     HorizontalOptions="Center">
@@ -228,8 +226,7 @@
                                 toolkit:StateContainer.CurrentState="{Binding MainState}"
                                 toolkit:StateContainer.ShouldAnimateOnStateChange="True">
                                 <toolkit:StateContainer.StateViews>
-                                    <toolkit:StateView StateKey="Loading">
-                                        <StackLayout x:Name="DetailsLoader">
+                                        <StackLayout toolkit:StateView.StateKey="Loading" x:Name="DetailsLoader">
                                             <StackLayout.Resources>
                                                 <anim:StoryBoard x:Key="LoadingDetails" Target="{x:Reference DetailsLoader}">
                                                     <anim:FadeToAnimation Opacity="0.5" Duration="500"/>
@@ -269,8 +266,6 @@
                                                 Visual="Default"
                                                 BackgroundColor="transparent" />
                                         </StackLayout>
-
-                                    </toolkit:StateView>
                                 </toolkit:StateContainer.StateViews>
                                 <Label 
                                     HorizontalTextAlignment="Center"

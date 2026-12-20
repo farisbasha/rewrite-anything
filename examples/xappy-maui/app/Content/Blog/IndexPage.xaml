@@ -59,13 +59,11 @@
                                         toolkit:StateContainer.ShouldAnimateOnStateChange="True"
                             >
                                 <toolkit:StateContainer.StateViews>
-                                    <toolkit:StateView StateKey="Loading">
-                                        <Label
+                                        <Label toolkit:StateView.StateKey="Loading"
                                             Text="Loading..."
                                             FontSize="48"
                                             Margin="0,0,0,20"
                                     />
-                                    </toolkit:StateView>
                                 </toolkit:StateContainer.StateViews>
                                 <Label
                                     Text="Oops, we don't have any blogs to show. Try refreshing."

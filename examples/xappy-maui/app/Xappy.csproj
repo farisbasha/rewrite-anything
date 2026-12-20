@@ -44,6 +44,7 @@
     <MauiImage Include="Resources\Images\toolbox\*.png" />
     <MauiImage Include="Resources\Images\on0*.png" BaseSize="414,896" />
     <MauiFont Include="Resources\Fonts\*" />
+    <MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
     <EmbeddedResource Include="AppVersionInfo.json" />
     <AndroidAsset Include="Platforms\Android\Assets\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>

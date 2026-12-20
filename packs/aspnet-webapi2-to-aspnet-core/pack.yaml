@@ -1,5 +1,5 @@
 # From the wanted catalogue (packs/wanted.yaml, entry aspnet-webapi2-to-aspnet-core): Web API 2 runs only on .NET Framework; ASP.NET Core is cross-platform.
-# Proof: api (not provable with the judge today: The .NET Framework original needs Windows; the proof workflows run on Linux and none has a Windows runner yet.). Difficulty M: Controllers carry over; JSON serialisation defaults (Newtonsoft to System.Text.Json) change responses.
+# Proof: api (the original runs on Mono 6.12 in the Linux proof workflows, see proof/PREREG.md). Difficulty M: Controllers carry over; JSON serialisation defaults (Newtonsoft to System.Text.Json) change responses.
 # Pack manifest, schema v0 (src/core/schema/pack.v0.json). Packs hold knowledge, never engine code.
 # Run `rwa pack ready aspnet-webapi2-to-aspnet-core` after every change: it lists what is still open. Each unfinished marker is a warning.
 schema_version: 0
@@ -8,11 +8,11 @@ title: "ASP.NET Web API 2 to ASP.NET Core"
 mode: api
 from:
   framework: aspnet-webapi
-  tested_versions: ["TODO(pack): the exact version you tested, for example 'Framework 5.2'"]
+  tested_versions: ["ASP.NET Web API 5.2.2", ".NET Framework 4.5 (run on Mono 6.12, xsp4 4.7.1)", "Entity Framework 6.1.3", "Json.NET 6.0.4", "FluentValidation 5.6.2", "SQL Server 2022"]
 to:
   framework: aspnet-core
-  tested_versions: ["TODO(pack): the exact version you tested"]
-profiles: []   # TODO(pack): engine profiles this pack relies on (see docs/packs/WRITING-A-PACK.md)
+  tested_versions: ["ASP.NET Core 10.0", "Entity Framework Core 10.0", "Json.NET 13 (Microsoft.AspNetCore.Mvc.NewtonsoftJson)", "SQL Server 2022"]
+profiles: []
 maintainers:
   - farisbasha
 targets_schema:
@@ -21,8 +21,8 @@ entry:
   skill: SKILL.md
   poster: poster.json
 examples:
-  licence: NOASSERTION   # TODO(pack): SPDX id of the sample (MIT, Apache-2.0 ...). No copyleft.
-  source: TODO(pack) URL of the sample, or "this repository"
+  licence: MIT
+  source: https://github.com/chsakell/spa-webapi-angularjs
 commands:
   - run: npx rewrite-anything doctor
     purpose: Check the machine before the first port.

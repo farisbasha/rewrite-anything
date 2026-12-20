@@ -2,18 +2,14 @@
 when: phase=port|fix, mode=api
 level: should
 check: review
-evidence: TODO(pack) a repository path or URL: your proof run, the sample port, or the upstream page you read
+evidence: https://github.com/chsakell/spa-webapi-angularjs/blob/eab08c8c4003f9c4054b4656849d59b57510c57c/HomeCinema.Web/App_Start/WebApiConfig.cs
 ---
 # ASP.NET Web API 2 to ASP.NET Core: concepts
 
-TODO(pack): one or two lines on what this file covers. Split big areas into more files (navigation,
-state, data, forms ...) and list each one in `README.md`.
+Where each part of a Web API 2 service goes in ASP.NET Core. Rows are added from the port log as the port is proven.
 
 ## Routing
 
 | id | ASP.NET Web API 2 | ASP.NET Core | Why |
 |---|---|---|---|
-| routing.01 | TODO(pack): the source pattern, as it appears in code | TODO(pack): the target pattern | TODO(pack): the pitfall, in one sentence |
-
-Every row of an `id` table is a rule: a short id (`<area>.<nn>`, never reused), the target pattern, and the pitfall
-as the "Why". Mark measured numbers as **calibrated** and say which versions you measured on.
+| routing.01 | `config.MapHttpAttributeRoutes()` with `[RoutePrefix("api/movies")]` on the controller and `[Route("details/{id:int}")]` on the action, next to the conventional `api/{controller}/{id}` route | `[Route("api/movies")]` on the controller and `[Route("details/{id:int}")]` on the action; the conventional route only for the controllers it reached | Web API tries the attribute routes and the conventional route in one table, so a URL that misses every attribute route can still reach a controller by name; dropping the conventional route changes those answers. |

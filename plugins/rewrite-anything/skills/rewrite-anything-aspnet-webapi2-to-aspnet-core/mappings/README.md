@@ -7,4 +7,4 @@ evidence. `rwa pack check` warns about a file with no evidence link, and the pac
 
 | Mapping | What it covers | Evidence |
 |---|---|---|
-| [concepts.md](concepts.md) | TODO(pack): what the file covers | TODO(pack): link a proof run, a sample port or an upstream doc |
+| [concepts.md](concepts.md) | where each part of a Web API 2 service goes (routing first) | [the original's WebApiConfig.cs at the pin](https://github.com/chsakell/spa-webapi-angularjs/blob/eab08c8c4003f9c4054b4656849d59b57510c57c/HomeCinema.Web/App_Start/WebApiConfig.cs) |

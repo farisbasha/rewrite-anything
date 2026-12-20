@@ -12,7 +12,7 @@
   "buildPort": "build-port.sh",
   "pageChecks": { "console": true },
   "original": { "repo": "https://github.com/muhammad-usman-web-dev/edumaster-multi-page", "sha": "7abac751ef8e1f95b845a60d8a53db7d021cc083" },
-  "failOn": "none",
+  "failOn": "any",
   "stack": [
     { "id": "react", "version": "19", "package": "react" },
     { "id": "react-router", "version": "7", "package": "react-router" },

@@ -41,7 +41,7 @@ Ids are short; the full id is `html-to-react/<id>`. Cite them in your mapping ro
 | [checklists/pre-port.md](checklists/pre-port.md) | plan, scaffold | all | `pre-port.*` (8) |
 | [mappings/pages-and-routes.md](mappings/pages-and-routes.md) | port, fix | all | `route.*` (8) |
 | [mappings/layout-and-components.md](mappings/layout-and-components.md) | port, fix | all | `layout.*` (8) |
-| [mappings/scripts-to-state.md](mappings/scripts-to-state.md) | port, fix | all | `state.*` (10) |
+| [mappings/scripts-to-state.md](mappings/scripts-to-state.md) | port, fix | all | `state.*` (11) |
 | [mappings/forms.md](mappings/forms.md) | port, fix | all | `form.*` (7) |
 | [mappings/assets-and-css.md](mappings/assets-and-css.md) | port, fix | all | `asset.*` (5) |
 

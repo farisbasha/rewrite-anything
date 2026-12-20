@@ -79,9 +79,11 @@ function useTheme() {
 }
 
 function useScrollY() {
-  const [y, setY] = useState(() => window.scrollY);
+  // a page file starts at the top; read the offset after App's layout effect has scrolled there, not during render (PORT-LOG 11)
+  const [y, setY] = useState(0);
   useEffect(() => {
     const on = () => setY(window.scrollY);
+    on();
     window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
   }, []);

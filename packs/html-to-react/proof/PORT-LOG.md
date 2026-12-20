@@ -40,6 +40,13 @@ difference, one entry. Card: `harness/contrib/pack/3-port.md`.
    `blog.html?`; React Router drops a lone `?` from the address, so the port shows `/pages/blog.html`. Not visible on the page.
 10. First local run, desktop, macOS Chrome (one machine, not a proof): 28 of 29 states pass both checks at 0 px; `menu-escape`
     was not captured on either side (a CDP timeout while the Mac was at load 16; the hosted runs captured it).
+11. First hosted run (run 50678571856, `failOn: none`): 56 of 58 results pass, all at 0 px. `blog-newsletter` failed on both
+    viewports: the structure check found the "Scroll to top" button in the port and not in the original, the pixel check
+    11391 px (desktop) and 1361 px (phone), all of it the button. The original reloads `blog.html` and starts a new document at
+    the top, so the button is hidden; the port's `useScrollY` read `window.scrollY` while rendering the new route, before
+    `App`'s layout effect scrolled to the top, and kept the footer's offset. The macOS run passed this state: whether a scroll
+    event arrives after the reset is a race. Fix: the state starts at 0 and reads the offset in its effect
+    (`src/site/Layout.tsx`).
 
 ## Turned into rules
 
@@ -51,6 +58,7 @@ difference, one entry. Card: `harness/contrib/pack/3-port.md`.
 - layout.08: from entry 5
 - asset.03: from entry 7 (confirmed)
 - layout.03: from entry 8 (confirmed)
+- state.11: from entry 11
 
 ## Not turned into rules
 

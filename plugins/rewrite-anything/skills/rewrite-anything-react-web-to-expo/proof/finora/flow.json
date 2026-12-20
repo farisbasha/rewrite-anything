@@ -1,0 +1,16 @@
+{
+  "states": [
+    { "name": "dashboard", "start": "/" },
+    { "name": "menu", "start": "/", "actions": [ { "tap": "Open navigation menu" } ] },
+    { "name": "add", "start": "/", "actions": [ { "tap": "Add Transaction" } ] },
+    { "name": "add-invalid", "start": "/", "actions": [ { "tap": "Add Transaction" }, { "tap": "Add Transaction", "nth": 1 } ] },
+    { "name": "transactions", "start": "/", "actions": [ { "tap": "Open navigation menu" }, { "tap": "Transactions" } ] },
+    { "name": "transactions-no-match", "start": "/", "actions": [ { "tap": "Open navigation menu" }, { "tap": "Transactions" }, { "type": { "selector": "input[placeholder='Description, category, method, notes…']", "text": "zzzz" } }, { "blur": true } ] },
+    { "name": "budgets", "start": "/", "actions": [ { "tap": "Open navigation menu" }, { "tap": "Budgets" } ] },
+    { "name": "budgets-create", "start": "/", "actions": [ { "tap": "Open navigation menu" }, { "tap": "Budgets" }, { "tap": "Create Budget" } ] },
+    { "name": "budgets-delete", "start": "/", "actions": [ { "tap": "Open navigation menu" }, { "tap": "Budgets" }, { "tap": "Delete Food budget" } ] },
+    { "name": "analytics", "start": "/", "actions": [ { "tap": "Open navigation menu" }, { "tap": "Analytics" } ] },
+    { "name": "recurring", "start": "/", "actions": [ { "tap": "Open navigation menu" }, { "tap": "Recurring" } ] },
+    { "name": "settings", "start": "/", "actions": [ { "tap": "Open navigation menu" }, { "tap": "Settings" } ] }
+  ]
+}

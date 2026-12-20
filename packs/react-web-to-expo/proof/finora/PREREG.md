@@ -60,7 +60,21 @@ Every state starts from a fresh load with empty storage at `/` (the dashboard). 
 | recurring | menu, "Recurring" |
 | settings | menu, "Settings" |
 
-`ci.json` is committed with this registration, as written: [`ci.json`](ci.json).
+`ci.json` (added with the port, as written here; the repository's tests need the port folder it names):
+
+```json
+{
+  "web": { "repo": "https://github.com/nayra-singh/finora", "sha": "074df543870076e6b3a8fdd662b242285c8ffff6",
+           "install": "npm ci --ignore-scripts --no-audit --no-fund", "build": "npx vite build", "dist": "dist", "device": "android-emulator-34" },
+  "flow": "packs/react-web-to-expo/proof/finora/flow.json",
+  "port": "packs/react-web-to-expo/examples/finora-expo",
+  "androidPackage": "dev.rewriteanything.finora", "scheme": "finora-expo",
+  "device": { "width": 1080, "height": 2408, "density": 450 },
+  "fieldNames": {
+    "input[placeholder='Description, category, method, notes…']": "Search"
+  }
+}
+```
 
 ## The run
 

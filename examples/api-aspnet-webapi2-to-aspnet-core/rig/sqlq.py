@@ -1,19 +1,29 @@
 #!/usr/bin/env python3
 """usage: sqlq.py <database>  (one SELECT on stdin) -> JSON array of row objects. Read-only.
 Runs the query in the rig's SQL Server container with FOR JSON (NULLs kept), so the judge reads the rows of one side's
-database the same way for the original and the port. RWA_RIG_PREFIX names the container, as in rig.sh."""
-import json, os, subprocess, sys
+database the same way for the original and the port. RWA_RIG_PREFIX names the container, as in rig.sh.
+Every call is also appended to <tmp>/<prefix>-sqlq.log (`rig.sh logs` copies it), so a read that comes back empty can
+be told apart from a read that failed to parse."""
+import json, os, subprocess, sys, tempfile
 
 prefix = os.environ.get("RWA_RIG_PREFIX", "rwa-wa")
 query = sys.stdin.read().strip().rstrip(";")
 out = subprocess.run(
     ["docker", "exec", f"{prefix}-sql", "/opt/mssql-tools18/bin/sqlcmd", "-C", "-b", "-S", "localhost", "-U", "sa",
-     "-P", "Rwa-proof-2026!", "-d", sys.argv[1], "-y", "0",
+     "-P", "Rwa-proof-2026!", "-d", sys.argv[1], "-h", "-1", "-y", "0",
      "-Q", f"SET NOCOUNT ON; SELECT ({query} FOR JSON PATH, INCLUDE_NULL_VALUES) AS rows_json"],
     capture_output=True, text=True)
+with open(os.path.join(tempfile.gettempdir(), f"{prefix}-sqlq.log"), "a") as log:
+    log.write(json.dumps({"db": sys.argv[1], "query": query, "code": out.returncode,
+                          "stdout": out.stdout[:400], "stderr": out.stderr[:400]}) + "\n")
 if out.returncode != 0:
     sys.exit(f"sqlcmd failed ({out.returncode}): {out.stdout.strip()} {out.stderr.strip()}")
-# -y 0 (no width limit) prints the column name and a dashed line first; the JSON is the rest
-lines = [l.rstrip("\r") for l in out.stdout.splitlines()][2:]
-text = "".join(lines).strip()
-print(json.dumps(json.loads(text) if text and text != "NULL" else []))
+# -h -1: no column header; the value is the JSON text (FOR JSON in a scalar subquery: one nvarchar(max) value),
+# or NULL when the query returns no row
+text = "".join(l.rstrip("\r") for l in out.stdout.splitlines()).strip()
+if text == "NULL":
+    print("[]")
+elif text.startswith("["):
+    print(json.dumps(json.loads(text)))
+else:
+    sys.exit(f"sqlq: no JSON in the sqlcmd output: {out.stdout[:400]!r}")

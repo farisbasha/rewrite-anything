@@ -139,3 +139,22 @@ GET requests by anonymous, the seeded admin and a second registered user. Header
 ## Amendments
 
 <!-- Empty until the port starts. Each change after that: date, what changed, why. Never change a criterion to fit a result. -->
+
+No request, table, criterion or planted defect changed. Two changes to the setup and the design, both before the
+first judged run:
+
+1. 2026-12-20, port design. The port keeps controllers and routing, but MVC does not select the actions, bind the
+   bodies, negotiate the formats or write the errors, and Json.NET is not plugged in through `AddNewtonsoftJson`.
+   Instead a small re-implementation of Web API 5.2.2 runs on top of ASP.NET Core (`port/WebApi/`, each part citing
+   the AspNetWebStack v3.2.2 file it follows). Why: MVC's action selection, body binding (415 rules, `ModelState`
+   keys), output formatters and `ProblemDetails` give other statuses and bodies on R3, R4, R5 and R9. The
+   `AddNewtonsoftJson` formatters also negotiate differently from Web API's `DefaultContentNegotiator` on R2. The
+   Basic handler runs where Web API runs message handlers (after route matching, before controller selection), not
+   as ASP.NET Core authentication. EF6 behaviour the answers depend on (validation on save, the `DbUpdateException`
+   text, the negative `Skip`/`Take` checks, a literal `TOP`, no lazy loading of an entity created with `new`) is
+   in `port/Data/Ef6Compat.cs` and `port/Entities/`.
+2. 2026-12-20, rig. The frozen clock also sets `FAKETIME_FORCE_MONOTONIC_FIX=0`. libfaketime 0.9.10 turns its
+   `pthread_cond_timedwait` fix on by itself on glibc 2.30 and newer, which the .NET 10 image has (2.39). With the
+   fix on, every timed wait in .NET returned at once, and SqlClient timed out before it connected. The old image
+   (glibc 2.28) already has the fix off, so the switch changes nothing there. The clock stays frozen at the same
+   instant on both sides. See PORT-LOG.md.

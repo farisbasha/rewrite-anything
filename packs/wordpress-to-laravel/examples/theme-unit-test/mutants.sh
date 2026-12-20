@@ -11,14 +11,18 @@ root="$(cd "$here/../../../.." && pwd)"
 work="$(mkdir -p "${1:?workdir}/mutants" && cd "$1/mutants" && pwd)"
 export RWA="${RWA:?set RWA to dist/src/cli.js}"
 port_src="$here/port"
-bash "$here/build-original.sh" "$work/original-dist" > "$work/build-original.log" 2>&1
-bash "$root/scripts/web-proof/capture.sh" "$here" "$work/original-dist" original "$work/original-captures" > "$work/capture-original.log" 2>&1
+step() { # log command...: runs the command, prints the end of its log when it fails
+  local log="$1"; shift
+  "$@" > "$log" 2>&1 || { echo "failed: $* (end of $log):"; tail -40 "$log"; return 1; }
+}
+step "$work/build-original.log" bash "$here/build-original.sh" "$work/original-dist"
+step "$work/capture-original.log" bash "$root/scripts/web-proof/capture.sh" "$here" "$work/original-dist" original "$work/original-captures"
 : > "$work/results.tsv"
 export RWA_ORIGINAL_DIST="$work/original-dist" RWA_PREPARED="$work/prepared"
 judge() { # name dir
   local name="$1" d="$2"
   docker rmi -f rwa-wp-laravel >/dev/null 2>&1 || true
-  bash "$here/build-port.sh" "$d/src" "$d/dist" > "$d/build.log" 2>&1
+  step "$d/build.log" bash "$here/build-port.sh" "$d/src" "$d/dist"
   bash "$root/scripts/web-proof/capture.sh" "$here" "$d/dist" port "$d/captures" > "$d/capture.log" 2>&1 || true
   bash "$root/scripts/web-proof/compare.sh" "$here" "$work/original-captures" "$d/captures" "$d/judge" > "$d/judge.log" 2>&1 || true
   for dev in galaxy-a22-5g desktop-1280; do

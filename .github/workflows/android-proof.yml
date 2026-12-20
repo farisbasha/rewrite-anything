@@ -186,6 +186,9 @@ jobs:
           echo "RWA_OUT_DIR=$RUNNER_TEMP/rwa-out" >> "$GITHUB_ENV"
           echo "REWRITE_ANYTHING_OUT_DIR=$RUNNER_TEMP/rwa-out" >> "$GITHUB_ENV"
           echo "ANDROID_SERIAL=emulator-5554" >> "$GITHUB_ENV"
+          # the cached original is keyed by the build command too: a launch check builds "the original" from the port
+          # (port-check/build-port-as-original.sh) with the same source pin, and must never be restored as the real original
+          echo "ORIG_BUILD_KEY=$(printf %s "$ORIGINAL_BUILD" | sha256sum | cut -c1-16)" >> "$GITHUB_ENV"
 
       - name: Which pack this run is a ledger proof for (config and target decide; empty = not recorded)
         run: |
@@ -216,7 +219,7 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/orig
-          key: android-original-${{ env.SOURCE_SHA }}-${{ env.ANDROID_PACKAGE }}-x86_64-${{ hashFiles('packs/expo-to-compose/snippets/debuggable-release.gradle') }}${{ inputs.original_build && format('-{0}', hashFiles('examples/*/original/*')) || '' }}
+          key: android-original-${{ env.SOURCE_SHA }}-${{ env.ANDROID_PACKAGE }}-x86_64-${{ hashFiles('packs/expo-to-compose/snippets/debuggable-release.gradle') }}${{ inputs.original_build && format('-{0}-{1}', hashFiles('examples/*/original/*'), env.ORIG_BUILD_KEY) || '' }}
 
       - name: Original APK (x86_64, debuggable Release, bundle embedded)
         id: orig

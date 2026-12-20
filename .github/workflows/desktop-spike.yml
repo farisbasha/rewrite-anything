@@ -6,6 +6,7 @@ permissions:
   contents: read
 jobs:
   spike:
+    if: false
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:

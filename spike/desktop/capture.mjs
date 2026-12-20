@@ -4,10 +4,11 @@ import { spawn, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const [side, app, outDir, dist, statesArg = 'plain,controls,text'] = process.argv.slice(2);
 const states = statesArg.split(',');
-const { EXTRACT_TREE_SCRIPT } = await import(path.resolve(dist, 'src/modes/app/drivers/web/page-script.js'));
+const { EXTRACT_TREE_SCRIPT } = await import(pathToFileURL(path.resolve(dist, 'src/modes/app/drivers/web/page-script.js')).href);
 fs.mkdirSync(outDir, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const home = fs.mkdtempSync(path.join(os.tmpdir(), 'rwa-desktop-home-'));

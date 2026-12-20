@@ -134,7 +134,8 @@ async function electronPipeProbe() {
 }
 
 async function tauri() {
-  const driver = spawn(process.env.TAURI_DRIVER ?? 'tauri-driver', ['--port', '4444', '--native-port', '4445'], { env, stdio: ['ignore', 'inherit', 'inherit'] });
+  const native = process.env.NATIVE_DRIVER ? ['--native-driver', process.env.NATIVE_DRIVER] : [];
+  const driver = spawn(process.env.TAURI_DRIVER ?? 'tauri-driver', ['--port', '4444', '--native-port', '4445', ...native], { env, stdio: ['ignore', 'inherit', 'inherit'] });
   const wd = async (method, p, body) => {
     const r = await fetch(`http://127.0.0.1:4444${p}`, { method, headers: { 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
     const j = await r.json();
@@ -156,7 +157,7 @@ async function tauri() {
     note('dpr', await ex('devicePixelRatio'));
     note('inner', await ex('[innerWidth, innerHeight]'));
     note('url', await ex('location.href'));
-    const win = windowId();
+    const win = process.platform === 'linux' ? windowId() : null;
     for (const st of states) {
       await ex(`(location.hash = '#${st}', true)`);
       await exa(SETTLE);
@@ -165,7 +166,7 @@ async function tauri() {
       writeTree(base, await exa(EXTRACT_TREE_SCRIPT), await ex(FONTS));
       const png = await wd('GET', `/session/${sid}/screenshot`);
       fs.writeFileSync(`${base}.view.png`, Buffer.from(png, 'base64'));
-      note(`geometry.${st}`, grab(win, `${base}.png`));
+      if (win) note(`geometry.${st}`, grab(win, `${base}.png`)); else fs.copyFileSync(`${base}.view.png`, `${base}.png`);
     }
   } finally {
     if (sid) await wd('DELETE', `/session/${sid}`).catch(() => undefined);

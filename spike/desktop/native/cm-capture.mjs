@@ -59,13 +59,14 @@ function windowId(name) {
   return null;
 }
 function park() {
+  let at = '';
   for (let i = 0; i < 10; i++) {
-    execFileSync('xdotool', ['mousemove', '--sync', '1919', '1079'], { env, timeout: 5000 });
-    const at = execFileSync('xdotool', ['getmouselocation'], { env, timeout: 5000 }).toString();
-    if (/x:1919 y:1079/.test(at)) return at.trim();
+    execFileSync('xdotool', ['mousemove', '1919', '1079'], { env, timeout: 5000 });
     execFileSync('sleep', ['0.2']);
+    at = execFileSync('xdotool', ['getmouselocation'], { env, timeout: 5000 }).toString().trim();
+    if (/x:1919 y:1079/.test(at)) return at;
   }
-  throw new Error('pointer did not park');
+  throw new Error(`pointer did not park: ${at}`);
 }
 function grab(id, file) {
   note(`pointer.${path.basename(file)}`, execFileSync('xdotool', ['getmouselocation'], { env, timeout: 5000 }).toString().trim());

@@ -113,13 +113,27 @@ jobs:
             if (-not $p.WaitForExit(420000)) { 'installer still running after 7 min'; $p.Kill() } else { "installer exit $($p.ExitCode)" }
             "WebView2 after: $(Wv2)"
           }
-          "SESSIONNAME=$env:SESSIONNAME"; query session 2>$null
+          "SESSIONNAME=$env:SESSIONNAME"; query session 2>$null; $global:LASTEXITCODE = 0
+      - name: msedgedriver for the installed WebView2, and tauri-driver
+        shell: pwsh
+        timeout-minutes: 15
+        run: |
+          $v = (Get-ItemProperty 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}').pv
+          "WebView2 $v"
+          $ok = $false
+          foreach ($u in "https://msedgedriver.microsoft.com/$v/edgedriver_win64.zip", "https://msedgedriver.azureedge.net/$v/edgedriver_win64.zip") {
+            try { Invoke-WebRequest -Uri $u -OutFile "$env:RUNNER_TEMP\edgedriver.zip"; $ok = $true; "from $u"; break } catch { "failed $u" }
+          }
+          if ($ok) { Expand-Archive "$env:RUNNER_TEMP\edgedriver.zip" -DestinationPath "$env:RUNNER_TEMP\edgedriver" -Force; & "$env:RUNNER_TEMP\edgedriver\msedgedriver.exe" --version
+            "NATIVE_DRIVER=$env:RUNNER_TEMP\edgedriver\msedgedriver.exe" >> $env:GITHUB_ENV }
+          cargo install tauri-driver --locked 2>&1 | Select-Object -Last 2
       - name: Capture and measure
         run: |
           D=dist; S=spike/desktop; APP="$PWD/$S/tauri/src-tauri/target/release/spike.exe"
+          node $S/capture.mjs tauri-cdp "$APP" out/tauri-cdp-probe $D >/dev/null 2>&1 || echo "CDP through WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: no answer"
           for r in a b; do
             node $S/capture.mjs electron "$PWD/$S/electron" out/electron-$r $D || true
-            node $S/capture.mjs tauri-cdp "$APP" out/tauri-$r $D || { echo "tauri $r failed"; pwsh -NoProfile -Command "Add-Type -AssemblyName System.Windows.Forms,System.Drawing; \$b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds; \$i=New-Object System.Drawing.Bitmap \$b.Width,\$b.Height; [System.Drawing.Graphics]::FromImage(\$i).CopyFromScreen(0,0,0,0,\$i.Size); \$i.Save('out/desktop-$r.png')" || true; }
+            node $S/capture.mjs tauri "$APP" out/tauri-$r $D || { echo "tauri $r failed"; pwsh -NoProfile -Command "Add-Type -AssemblyName System.Windows.Forms,System.Drawing; \$b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds; \$i=New-Object System.Drawing.Bitmap \$b.Width,\$b.Height; [System.Drawing.Graphics]::FromImage(\$i).CopyFromScreen(0,0,0,0,\$i.Size); \$i.Save('out/desktop-$r.png')" || true; }
           done
           R="node dist/src/cli.js"
           echo "--- A/A electron"; $R web compare out/electron-a out/electron-b --pixel --device desktop-1280 --max-diff-px 0 || true
@@ -127,7 +141,7 @@ jobs:
           echo "--- cross pixel tolerant"; $R web compare out/electron-a out/tauri-a --pixel --device desktop-1280 --tolerant --diff-dir out/diff || true
           echo "--- cross pixel strict budget from the original's noise"; $R web compare out/electron-a out/tauri-a --pixel --device desktop-1280 --noise out/electron-a,out/electron-b || true
           echo "--- cross structural"; $R web compare out/electron-a out/tauri-a --noise out/electron-a,out/electron-b --noise out/tauri-a,out/tauri-b 2>&1 | grep -E "^(PASS|FAIL)|^[0-9]+ of|all " || true
-          cat out/*/probe.json | grep -E "userAgent|inner|error" || true
+          cat out/*/probe.json | grep -E "userAgent|inner|error|browserVersion" || true
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

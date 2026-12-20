@@ -1,7 +1,7 @@
 // Shared drawing helpers: text with CSS line heights, ionicons, the material shadows of @ionic/core 9.1.0.
 // Written without JSX so every file can be checked with `node --check` (no Babel on the machine that writes the port).
 import React from 'react';
-import { Text, View } from 'react-native';
+import { PixelRatio, Text, View } from 'react-native';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 import { ICONS } from '../icons';
 
@@ -10,12 +10,17 @@ export const h = React.createElement;
 // Roboto, the font Ionic md asks for (core.css `html.md { --ion-default-font: "Roboto", "Helvetica Neue", sans-serif }`),
 // is Android's system sans-serif: the same file in Chrome and in React Native. Its hhea metrics are ascent 1900, descent
 // 500, line gap 0, 2048 units per em. CSS `line-height: normal` in Blink is the font's line spacing with ascent and descent
-// each rounded to whole pixels (FontMetrics::AscentDescentWithHacks, SkScalarRoundToScalar), so 16px text has a 19px line,
-// 14px 16px, 12px 14px, 20px 24px. React Native's own default is Android's top/bottom with font padding, taller, so every
-// Text below gets an explicit lineHeight from the CSS rule that applies.
+// each rounded to whole pixels (FontMetrics::AscentDescentWithHacks, SkScalarRoundToScalar). Those are device pixels: Chrome
+// on Android lays out with zoom for the device scale factor (use-zoom-for-dsf), so the font is sized at size * dpr before
+// its metrics are rounded; 16 CSS px at 2.625 is a 42px font, ascent 39 + descent 10 = 49px, an 18.67dp line (not 19).
+// React Native's own default is Android's top/bottom with font padding, taller, so every Text below gets an explicit
+// lineHeight from the CSS rule that applies. (First full run 50669937234: the session description ran 0.3dp a line long.)
 const ASCENT = 1900 / 2048;
 const DESCENT = 500 / 2048;
-export const normalLineHeight = (size) => Math.round(size * ASCENT) + Math.round(size * DESCENT);
+export const normalLineHeight = (size) => {
+  const dpr = PixelRatio.get();
+  return (Math.round(size * dpr * ASCENT) + Math.round(size * dpr * DESCENT)) / dpr;
+};
 
 /** Text with the CSS defaults of the original: `lineHeight` normal unless given, no font padding. */
 export const T = ({ style, size = 16, lineHeight, weight, color, children, ...rest }) =>

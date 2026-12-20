@@ -24,6 +24,17 @@ Written while porting, not after. Card `harness/contrib/pack/3-port.md`.
    50393296410): the page was still in its 40 px enter slide (`md.transition.js`). A tap in a flow after
    `waitForAnimationToEnd` placed it the same way every time. Registered as a flow checkpoint only (pre-port.07).
 5. `hideKeyboard` pressed Back with the hardware keyboard and left the login page (run 50382248289) (pre-port.09).
+6. The port was written from the brief (commits `082e1ce6` to `4f1d64c7`), never built on the Mac. Launch check, port alone
+   (run 50659719899, `LAUNCH.md`): 13 of 13 routes open.
+7. First full run, VOID (runs 50662175839 light, 50662185087 dark): the launch check had built "the original" from the port
+   with the same source pin, and android-proof.yml keyed the cached original only by the pin and `examples/*/original/*`, so
+   the port's APK was restored as the original. The original's package was missing on every screen ("not in front") and every
+   flow was invalid. Nothing about the port was judged. Cache entry deleted; the key now carries the build command (#797).
+8. **First complete run of the port, kept as is** (runs 50669937234 light, 50669946996 dark, port `2afad8bf`): screens
+   **0 of 24** (light ink 38 to 88 %, dark 35 to 90 %), flow checkpoints **0 of 38** (no failed step). Largest cluster on every
+   screen 62,052 px²: the band behind the navigation bar, black in the port, the theme's window background in the original.
+9. Iteration 1: the navigation-bar band painted with the AppCompat DayNight window background (MAPPING "Window"), and CSS
+   `line-height: normal` rounded in device pixels, not dp (the session text ran 0.3dp a line long; `src/ui/core.js`).
 
 ## Turned into rules
 

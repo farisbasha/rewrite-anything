@@ -152,11 +152,16 @@ function Shell() {
         // StatusBar.hide() (app.component.ts initializeApp). The original's window is not edge-to-edge (Capacitor 8.7.1
         // sets no edge-to-edge on API 34) and keeps the default cutout mode, so with the status bar hidden its page starts
         // below the display cutout and ends above the navigation bar, and the system draws the cutout band black. An Expo
-        // app is edge-to-edge, so the root pads both insets (the cutout's once the status bar is hidden) in black.
+        // app is edge-to-edge, so the root pads both insets (the cutout's once the status bar is hidden). Below the page,
+        // behind the gesture navigation bar, the original's window shows its theme's window background: AppTheme.NoActionBar
+        // extends Theme.AppCompat.DayNight.NoActionBar (android/app/src/main/res/values/styles.xml), whose
+        // android:colorBackground is AppCompat's background_material_light (@color/material_grey_50, #fafafa) or, in night
+        // mode, background_material_dark (@color/material_grey_850, #303030). DayNight follows the system's night mode, not
+        // the app's in-page appearance choice (that one is a CSS class in the WebView). See MAPPING.md, system bars.
         h(StatusBar, { hidden: true }),
         h(
           View,
-          { style: { flex: 1, backgroundColor: '#000000', paddingTop: insets.top, paddingBottom: insets.bottom, paddingLeft: insets.left, paddingRight: insets.right } },
+          { style: { flex: 1, backgroundColor: '#000000', paddingTop: insets.top, paddingLeft: insets.left, paddingRight: insets.right } },
           h(
             View,
             {
@@ -180,6 +185,7 @@ function Shell() {
               ],
             }),
           ),
+          h(View, { style: { height: insets.bottom, backgroundColor: systemScheme === 'dark' ? '#303030' : '#fafafa' } }),
         ),
       ),
     ),

@@ -59,6 +59,14 @@ Rule ids are those of `packs/ionic-to-expo`.
   cutout's, 0 without a cutout) and pads top and bottom in black; the page area in between is the area the WebView had.
   The navigation bar is left as the system draws it.
 
+- Behind the gesture navigation bar the original's window shows its theme's window background (the bar is drawn over the
+  decor view). The theme is `AppTheme.NoActionBar` < `Theme.AppCompat.DayNight.NoActionBar`
+  (`android/app/src/main/res/values/styles.xml` of the original); AppCompat's `android:colorBackground` is
+  `background_material_light` = `material_grey_50` `#fafafa`, night `background_material_dark` = `material_grey_850` `#303030`
+  (androidx.appcompat `res/values/colors_material.xml`). DayNight follows the system night mode, so the port paints the
+  bottom inset with that colour from the system scheme, not from the in-app appearance. First full run (50669937234 /
+  50669946996): the port's black band there was the largest diff cluster of every screen.
+
 ## Value rules
 
 | Rule | Source | Port |

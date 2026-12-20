@@ -17,6 +17,7 @@ import '../linear.dart';
 import '../palette.dart';
 import '../platform.dart';
 import '../px.dart';
+import '../shadow.dart';
 import '../view_text.dart';
 import '../widgets.dart';
 
@@ -86,75 +87,92 @@ class _MinimalDatePickerState extends State<MinimalDatePicker> {
     return FloorCenter(
       child: SizedBox(
         width: dp(270),
-        child: Material(
-          color: widget.dark ? const Color(0xFF424242) : Palette.white,
-          elevation: 16,
-          borderRadius: BorderRadius.circular(dp(2)),
-          clipBehavior: Clip.none,
-          child: ColoredBox(
+        // the dialog window's shadow: elevation 16 dp, Android's light (shadow.dart)
+        child: ElevationShadow(
+          elevationDp: 16,
+          radiusDp: 2,
+          child: Material(
             color: widget.dark ? const Color(0xFF424242) : Palette.white,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Semantics(
-                  container: true,
-                  label: weekday,
-                  child: ExcludeSemantics(
-                    child: SizedBox(
-                      height: dp(30),
-                      child: ColoredBox(
-                        color: darkenColor(accent),
-                        child: FloorCenter(child: ViewText(weekday, sizeSp: 12, color: Palette.white, includePad: false, semanticsLabel: null)),
+            borderRadius: BorderRadius.circular(dp(2)),
+            clipBehavior: Clip.none,
+            child: ColoredBox(
+              color: widget.dark ? const Color(0xFF424242) : Palette.white,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Semantics(
+                    container: true,
+                    label: weekday,
+                    child: ExcludeSemantics(
+                      child: SizedBox(
+                        height: dp(30),
+                        child: ColoredBox(
+                          color: darkenColor(accent),
+                          child: FloorCenter(
+                            child: ViewText(weekday, sizeSp: 12, color: Palette.white, includePad: false, semanticsLabel: null),
+                          ),
+                        ),
                       ),
                     ),
                   ),
-                ),
-                SizedBox(
-                  height: dp(190),
-                  child: ColoredBox(
-                    color: accent,
-                    child: Stack(
-                      children: [
-                        _node(formatDate('MMMM d', d), top, mH + dH + margin * 2),
-                        _node(monthText, top, mH),
-                        // an accessibility frame is clipped to its parent: the day ends where "March 14" ends
-                        _node(formatDate('dd', d), top + mH + margin, (mH + dH + 2 * margin - (mH + margin)).clamp(0, dH)),
-                        _node(formatDate('yyyy', d), top + mH + dH + 2 * margin, yH),
-                        _text(monthText, 30, top, mH, VGravity.bottom, Palette.white),
-                        _text(formatDate('dd', d), 100, top + mH + margin, dH, VGravity.center, Palette.white),
-                        _text(formatDate('yyyy', d), 30, top + mH + dH + 2 * margin, yH, VGravity.top, const Color(0x76FFFFFF)),
-                      ],
+                  SizedBox(
+                    height: dp(190),
+                    child: ColoredBox(
+                      color: accent,
+                      child: Stack(
+                        children: [
+                          _node(formatDate('MMMM d', d), top, mH + dH + margin * 2),
+                          _node(monthText, top, mH),
+                          // an accessibility frame is clipped to its parent: the day ends where "March 14" ends
+                          _node(formatDate('dd', d), top + mH + margin, (mH + dH + 2 * margin - (mH + margin)).clamp(0, dH)),
+                          _node(formatDate('yyyy', d), top + mH + dH + 2 * margin, yH),
+                          _text(monthText, 30, top, mH, VGravity.bottom, Palette.white),
+                          _text(formatDate('dd', d), 100, top + mH + margin, dH, VGravity.center, Palette.white),
+                          _text(formatDate('yyyy', d), 30, top + mH + dH + 2 * margin, yH, VGravity.top, const Color(0x76FFFFFF)),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-                Semantics(
-                  container: true,
-                  label: 'Month grid of days: ${formatDate('MMMM d, yyyy', d)}',
-                  child: SizedBox(
-                    height: dp(252),
+                  Semantics(
+                    container: true,
+                    label: 'Month grid of days: ${formatDate('MMMM d, yyyy', d)}',
+                    child: SizedBox(
+                      height: dp(252),
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(horizontal: dp(8)),
+                        child: MonthView(
+                          selected: d,
+                          dark: widget.dark,
+                          accent: accent,
+                          onPick: (day) => setState(() => _day = day),
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    height: dp(56),
                     child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: dp(8)),
-                      child: MonthView(selected: d, dark: widget.dark, accent: accent, onPick: (day) => setState(() => _day = day)),
+                      padding: EdgeInsets.only(bottom: dp(8)),
+                      child: Linear(
+                        vertical: false,
+                        main: G.end,
+                        cross: G.center,
+                        children: [
+                          LP(
+                            margin: EdgeInsets.only(right: dp(8)),
+                            child: _Button('Cancel', accent, () => nav.pop()),
+                          ),
+                          LP(
+                            margin: EdgeInsets.only(right: dp(16)),
+                            child: _Button('OK', accent, () => nav.pop(_day)),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-                SizedBox(
-                  height: dp(56),
-                  child: Padding(
-                    padding: EdgeInsets.only(bottom: dp(8)),
-                    child: Linear(
-                      vertical: false,
-                      main: G.end,
-                      cross: G.center,
-                      children: [
-                        LP(margin: EdgeInsets.only(right: dp(8)), child: _Button('Cancel', accent, () => nav.pop())),
-                        LP(margin: EdgeInsets.only(right: dp(16)), child: _Button('OK', accent, () => nav.pop(_day))),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -183,7 +201,17 @@ class _MinimalDatePickerState extends State<MinimalDatePicker> {
     right: 0,
     top: lg(y),
     height: lg(h),
-    child: ViewText(t, sizeSp: size, color: c, hGravity: HGravity.center, vGravity: g, includePad: false, matchWidth: true, heightDp: lg(h), semanticsLabel: null),
+    child: ViewText(
+      t,
+      sizeSp: size,
+      color: c,
+      hGravity: HGravity.center,
+      vGravity: g,
+      includePad: false,
+      matchWidth: true,
+      heightDp: lg(h),
+      semanticsLabel: null,
+    ),
   );
 }
 
@@ -202,7 +230,15 @@ class _Button extends StatelessWidget {
     child: ConstrainedBox(
       constraints: BoxConstraints(minWidth: dp(64), minHeight: dp(48), maxHeight: dp(48)),
       child: FloorCenter(
-        child: ViewText(text, sizeSp: 14, color: color, face: Face.pickerMedium, allCaps: true, pad: const EdgeInsets.symmetric(horizontal: 8), semanticsLabel: null),
+        child: ViewText(
+          text,
+          sizeSp: 14,
+          color: color,
+          face: Face.pickerMedium,
+          allCaps: true,
+          pad: const EdgeInsets.symmetric(horizontal: 8),
+          semanticsLabel: null,
+        ),
       ),
     ),
   );
@@ -233,7 +269,12 @@ class _MonthViewState extends State<MonthView> {
     final k = '$text|$sizePx|${face.name}|$fakeBold';
     final hit = _runs[k];
     if (hit != null) return hit;
-    Platform.call<Map<Object?, Object?>>('measureRun', {'text': text, 'size': sizePx.toDouble(), 'typeface': face.channel, 'fakeBold': fakeBold}).then((m) {
+    Platform.call<Map<Object?, Object?>>('measureRun', {
+      'text': text,
+      'size': sizePx.toDouble(),
+      'typeface': face.channel,
+      'fakeBold': fakeBold,
+    }).then((m) {
       if (m == null) return;
       _runs[k] = _Run((m['width']! as num).toDouble(), [for (final a in m['advances']! as List) (a as num).toDouble()]);
       if (mounted) setState(() {});
@@ -320,7 +361,17 @@ class _MonthPainter extends CustomPainter {
   final Map<String, _Run?> runs;
 
   /// Canvas.drawText with Paint.Align.CENTER: the run starts at x - measureText / 2, each glyph after the previous one's advance.
-  void _centred(Canvas canvas, String text, _Run? r, double x, double y, int size, Face face, Color color, {bool fakeBold = false}) {
+  void _centred(
+    Canvas canvas,
+    String text,
+    _Run? r,
+    double x,
+    double y,
+    int size,
+    Face face,
+    Color color, {
+    bool fakeBold = false,
+  }) {
     if (r == null) return;
     final xs = <double>[];
     var at = x - r.width / 2;
@@ -328,7 +379,18 @@ class _MonthPainter extends CustomPainter {
       xs.add(at);
       at += r.advances[i];
     }
-    paintGlyphs(canvas, Offset.zero, [for (var i = 0; i < text.length; i++) text[i]], xs, y, size.toDouble(), face, color, dpr, fakeBold: fakeBold);
+    paintGlyphs(
+      canvas,
+      Offset.zero,
+      [for (var i = 0; i < text.length; i++) text[i]],
+      xs,
+      y,
+      size.toDouble(),
+      face,
+      color,
+      dpr,
+      fakeBold: fakeBold,
+    );
   }
 
   @override
@@ -336,12 +398,32 @@ class _MonthPainter extends CustomPainter {
     final dayText = dark ? Palette.white : const Color(0xFF212121);
     final monthDay = dark ? const Color(0xFFB4B4B4) : const Color(0xFF767676);
     // drawMonthTitle: x = width / 2, y = (header - labelSize) / 2
-    _centred(canvas, formatDate('MMMM yyyy', sel), runs['t'], (width ~/ 2).toDouble(), ((header - labelSize) ~/ 2).toDouble(), titleSize, Face.bold, dayText, fakeBold: true);
+    _centred(
+      canvas,
+      formatDate('MMMM yyyy', sel),
+      runs['t'],
+      (width ~/ 2).toDouble(),
+      ((header - labelSize) ~/ 2).toDouble(),
+      titleSize,
+      Face.bold,
+      dayText,
+      fakeBold: true,
+    );
     // drawMonthDayLabels: y = header - labelSize / 2, x = (2i + 1) * (width / 14) with integer division
     final half = width ~/ 14;
     const names = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
     for (var i = 0; i < 7; i++) {
-      _centred(canvas, names[i], runs['l${names[i]}'], ((2 * i + 1) * half).toDouble(), (header - labelSize ~/ 2).toDouble(), labelSize, Face.pickerMedium, monthDay, fakeBold: true);
+      _centred(
+        canvas,
+        names[i],
+        runs['l${names[i]}'],
+        ((2 * i + 1) * half).toDouble(),
+        (header - labelSize ~/ 2).toDouble(),
+        labelSize,
+        Face.pickerMedium,
+        monthDay,
+        fakeBold: true,
+      );
     }
     // drawMonthNums: y = ((rowH + numSize) / 2 - 1) + header; x = (int)((2j + 1) * width / 14.0)
     var y = ((rowH + numSize) ~/ 2 - 1) + header;
@@ -353,7 +435,16 @@ class _MonthPainter extends CustomPainter {
       if (selected) {
         canvas.drawCircle(Offset(x / dpr, (y - numSize ~/ 3) / dpr), pxSize(16) / dpr, Paint()..color = accent);
       }
-      _centred(canvas, '$day', runs['n$day'], x.toDouble(), y.toDouble(), numSize, selected ? Face.bold : Face.regular, selected ? Palette.white : dayText);
+      _centred(
+        canvas,
+        '$day',
+        runs['n$day'],
+        x.toDouble(),
+        y.toDouble(),
+        numSize,
+        selected ? Face.bold : Face.regular,
+        selected ? Palette.white : dayText,
+      );
       j++;
       if (j == 7) {
         j = 0;

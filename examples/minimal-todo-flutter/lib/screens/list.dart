@@ -8,6 +8,7 @@ import '../main.dart';
 import '../palette.dart';
 import '../platform.dart';
 import '../px.dart';
+import '../shadow.dart';
 import '../store.dart';
 import '../view_text.dart';
 import '../widgets.dart';
@@ -105,7 +106,14 @@ class _ListScreenState extends State<ListScreen> {
 /// holding the title (16 sp, secondary_text / white, lines 1, maxLines 1 with a reminder else 2, ellipsize end, gravity start|bottom)
 /// and the reminder time below it (12 sp, colorAccent). Row background white / DKGRAY (MainFragment.onBindViewHolder).
 class ListRow extends StatelessWidget {
-  const ListRow({super.key, required this.item, required this.dark, required this.is24, required this.onTap, this.hideTime = false});
+  const ListRow({
+    super.key,
+    required this.item,
+    required this.dark,
+    required this.is24,
+    required this.onTap,
+    this.hideTime = false,
+  });
   final ToDo item;
   final bool dark, is24, hideTime;
   final VoidCallback onTap;
@@ -204,32 +212,40 @@ class OverflowMenuRoute extends PopupRoute<void> {
         Positioned(
           top: dp(4),
           right: dp(4),
-          child: Material(
-            color: p.background,
-            elevation: 16,
-            borderRadius: BorderRadius.circular(dp(2)),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                for (final (t, screen) in shown)
-                  Tap(
-                    onTap: () {
-                      nav.pop();
-                      nav.push(MinimalApp.page(screen, name: t == 'About' ? '/about' : '/settings'));
-                    },
-                    child: SizedBox(
-                      width: dp(196),
-                      height: dp(48),
-                      child: FloorCenter(
-                        horizontal: false,
-                        child: SizedBox(
-                          width: dp(196),
-                          child: ViewText(t, sizeSp: 16, color: p.textPrimary, maxLines: 1, pad: const EdgeInsets.symmetric(horizontal: 16), matchWidth: true),
+          // the popup window's shadow: elevation 16 dp (floating_window_z), Android's light (shadow.dart)
+          child: ElevationShadow(
+            elevationDp: 16,
+            radiusDp: 2,
+            child: Material(
+              color: p.background,
+              borderRadius: BorderRadius.circular(dp(2)),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (final (t, screen) in shown)
+                    Tap(
+                      onTap: () {
+                        nav.pop();
+                        nav.push(MinimalApp.page(screen, name: t == 'About' ? '/about' : '/settings'));
+                      },
+                      // ListMenuItemView: 16 dp padding each side, the title TextView inside it is the accessibility node
+                      child: SizedBox(
+                        width: dp(196),
+                        height: dp(48),
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(horizontal: dp(16)),
+                          child: FloorCenter(
+                            horizontal: false,
+                            child: SizedBox(
+                              width: dp(196) - 2 * dp(16),
+                              child: ViewText(t, sizeSp: 16, color: p.textPrimary, maxLines: 1, matchWidth: true),
+                            ),
+                          ),
                         ),
                       ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

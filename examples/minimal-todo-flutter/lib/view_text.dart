@@ -82,17 +82,14 @@ class AndroidTextLayout {
     height: m['height']! as int,
     lineHeight: m['lineHeight']! as int,
     endX: (m['endX']! as num).toDouble(),
-    underline: [for (final v in (m['underline'] as List?) ?? const [0, 0]) (v as num).toDouble()],
+    underline: [
+      for (final v in (m['underline'] as List?) ?? const [0, 0]) (v as num).toDouble(),
+    ],
     lines: [
       for (final l in (m['lines']! as List).cast<Map<Object?, Object?>>())
-        TextLine(
-          l['top']! as int,
-          l['bottom']! as int,
-          l['baseline']! as int,
-          (l['chars']! as List).cast<String>(),
-          [for (final x in l['x']! as List) (x as num).toDouble()],
-          ((l['end'] as num?) ?? 0).toDouble(),
-        ),
+        TextLine(l['top']! as int, l['bottom']! as int, l['baseline']! as int, (l['chars']! as List).cast<String>(), [
+          for (final x in l['x']! as List) (x as num).toDouble(),
+        ], ((l['end'] as num?) ?? 0).toDouble()),
     ],
   );
 }
@@ -119,7 +116,8 @@ class TextRequest {
   final int? maxLines;
   final HGravity align;
 
-  String get key => [text, sizePx, face.name, widthPx, exact, maxLines, ellipsize, includePad, align.name, fakeBold].join('\u0001');
+  String get key =>
+      [text, sizePx, face.name, widthPx, exact, maxLines, ellipsize, includePad, align.name, fakeBold].join('\u0001');
 
   Map<String, Object?> get args => {
     'text': text,
@@ -195,7 +193,9 @@ class TextLayouts extends ChangeNotifier {
       height: h,
       lineHeight: h,
       endX: tp.width * dpr,
-      lines: [TextLine(0, h, base, [for (var i = 0; i < r.text.length; i++) r.text[i]], xs)],
+      lines: [
+        TextLine(0, h, base, [for (var i = 0; i < r.text.length; i++) r.text[i]], xs),
+      ],
     );
   }
 }
@@ -533,7 +533,12 @@ class _RenderTextBox extends RenderBox {
         // TextLine.drawStroke: a rect from the run's left to its right, top at baseline + underline position, anti-aliased
         final top = line.baseline + l.underline[0];
         canvas.drawRect(
-          Rect.fromLTRB(origin.dx + line.xs.first / dpr, origin.dy + top / dpr, origin.dx + line.end / dpr, origin.dy + (top + l.underline[1]) / dpr),
+          Rect.fromLTRB(
+            origin.dx + line.xs.first / dpr,
+            origin.dy + top / dpr,
+            origin.dx + line.end / dpr,
+            origin.dy + (top + l.underline[1]) / dpr,
+          ),
           Paint()..color = _c.widget.color,
         );
       }
@@ -546,7 +551,10 @@ class _RenderTextBox extends RenderBox {
       final bottom = last?.bottom ?? l.height;
       final left = math.max(0.5, l.endX - 0.5).floorToDouble();
       final w = (2 * dpr).floorToDouble();
-      canvas.drawRect(Rect.fromLTWH(origin.dx + left / dpr, origin.dy + top / dpr, w / dpr, (bottom - top) / dpr), Paint()..color = caret);
+      canvas.drawRect(
+        Rect.fromLTWH(origin.dx + left / dpr, origin.dy + top / dpr, w / dpr, (bottom - top) / dpr),
+        Paint()..color = caret,
+      );
     }
     if (clip) canvas.restore();
   }

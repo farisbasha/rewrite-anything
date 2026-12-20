@@ -1,6 +1,19 @@
 /// java.text.SimpleDateFormat for the patterns the original uses, English names (the emulator's locale, en-US), the device's time
 /// zone (DateTime.fromMillisecondsSinceEpoch is local time).
-const _months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const _months = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
 const _days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
 String formatDate(String pattern, DateTime d) {
@@ -22,7 +35,12 @@ String formatDate(String pattern, DateTime d) {
     final h12 = d.hour % 12 == 0 ? 12 : d.hour % 12;
     out.write(switch (c) {
       'y' => n == 2 ? (d.year % 100).toString().padLeft(2, '0') : pad(d.year),
-      'M' => n >= 4 ? _months[d.month - 1] : n == 3 ? _months[d.month - 1].substring(0, 3) : pad(d.month),
+      'M' =>
+        n >= 4
+            ? _months[d.month - 1]
+            : n == 3
+            ? _months[d.month - 1].substring(0, 3)
+            : pad(d.month),
       'd' => pad(d.day),
       'E' => n >= 4 ? _days[d.weekday - 1] : _days[d.weekday - 1].substring(0, 3),
       'H' => pad(d.hour),

@@ -79,16 +79,16 @@ class MinimalApp extends StatelessWidget {
     // a layout that arrives after the first frame rebuilds the views that place others by it
     child: TextLayoutsScope(
       child: MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Minimal',
-      theme: ThemeData(useMaterial3: false, splashFactory: NoSplash.splashFactory),
-      onGenerateInitialRoutes: (r) => routesFor(initialRoute ?? r),
-      onGenerateRoute: (s) => routesFor(s.name ?? '/').first,
-      builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(context).copyWith(textScaler: TextScaler.noScaling),
-        child: child!,
+        debugShowCheckedModeBanner: false,
+        title: 'Minimal',
+        theme: ThemeData(useMaterial3: false, splashFactory: NoSplash.splashFactory),
+        onGenerateInitialRoutes: (r) => routesFor(initialRoute ?? r),
+        onGenerateRoute: (s) => routesFor(s.name ?? '/').first,
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(textScaler: TextScaler.noScaling),
+          child: child!,
+        ),
       ),
-    ),
     ),
   );
 }

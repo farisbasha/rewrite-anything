@@ -65,20 +65,30 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           ViewText('Night Mode', sizeSp: 16, color: p.textPrimary),
-                          ViewText(on != Defect.on('d9-summary') ? 'Night mode is on' : 'Night mode is off', sizeSp: 14, color: p.textSecondary),
+                          ViewText(
+                            on != Defect.on('d9-summary') ? 'Night mode is on' : 'Night mode is off',
+                            sizeSp: 14,
+                            color: p.textSecondary,
+                          ),
                         ],
                       ),
                     ),
                   ),
                   SizedBox.square(
                     dimension: dp(32),
-                    child: DrawableBox(on ? 'abc_btn_check_to_on_mtrl_015' : 'abc_btn_check_to_on_mtrl_000', tint: on ? p.accent : p.textSecondary),
+                    child: DrawableBox(
+                      on ? 'abc_btn_check_to_on_mtrl_015' : 'abc_btn_check_to_on_mtrl_000',
+                      tint: on ? p.accent : p.textSecondary,
+                    ),
                   ),
                 ],
               ),
             ),
           ),
-          SizedBox(height: dp(1), child: ColoredBox(color: p.divider)),
+          SizedBox(
+            height: dp(1),
+            child: ColoredBox(color: p.divider),
+          ),
         ],
       ),
     );

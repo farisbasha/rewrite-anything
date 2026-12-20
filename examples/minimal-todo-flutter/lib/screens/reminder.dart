@@ -99,7 +99,14 @@ class _ReminderScreenState extends State<ReminderScreen> {
                 child: ColoredBox(
                   color: Defect.on('d10-remove-colour') ? p.accent : Palette.primary,
                   child: FloorCenter(
-                    child: ViewText('Remove', sizeSp: 14, color: Palette.white, face: Face.medium, allCaps: true, semanticsLabel: null),
+                    child: ViewText(
+                      'Remove',
+                      sizeSp: 14,
+                      color: Palette.white,
+                      face: Face.medium,
+                      allCaps: true,
+                      semanticsLabel: null,
+                    ),
                   ),
                 ),
               ),
@@ -130,13 +137,22 @@ class _Snooze extends StatelessWidget {
           children: [
             LP(
               gravity: G.center,
-              child: SizedBox.square(dimension: dp(24), child: DrawableBox(dark ? 'ic_snooze_white_24dp' : 'ic_snooze_black_24dp')),
+              child: SizedBox.square(
+                dimension: dp(24),
+                child: DrawableBox(dark ? 'ic_snooze_white_24dp' : 'ic_snooze_black_24dp'),
+              ),
             ),
             LP(
               width: const Px(0),
               weight: 1,
               margin: EdgeInsets.only(left: dp(8)),
-              child: ViewText('Snooze', sizeSp: 16, color: dark ? Palette.white : Palette.secondaryText, semanticsLabel: null, matchWidth: true),
+              child: ViewText(
+                'Snooze',
+                sizeSp: 16,
+                color: dark ? Palette.white : Palette.secondaryText,
+                semanticsLabel: null,
+                matchWidth: true,
+              ),
             ),
           ],
         ),
@@ -165,9 +181,16 @@ class MaterialSpinner extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
             children: [
-              ViewText(selected, sizeSp: 16, color: Palette.secondaryText, pad: const EdgeInsets.only(right: 48), matchWidth: true),
+              // the selected item's view is laid out inside the spinner's padding (spinner_background_material paddingEnd 48 dp)
+              Padding(
+                padding: EdgeInsets.only(right: dp(48)),
+                child: ViewText(selected, sizeSp: 16, color: Palette.secondaryText, matchWidth: true),
+              ),
               SizedBox(height: dp(8)),
-              SizedBox(height: dp(1), child: ColoredBox(color: line)),
+              SizedBox(
+                height: dp(1),
+                child: ColoredBox(color: line),
+              ),
               SizedBox(height: dp(3)),
             ],
           ),

@@ -165,7 +165,15 @@ void drawBitmap(Canvas canvas, Bitmap b, Rect dstPx, double dpr, {Color? tint, b
 /// An ImageView / background drawable as a widget: [centred] puts the bitmap's own size in the middle of the box (integer division,
 /// as Drawable bounds are ints), otherwise a 9-patch fills the box.
 class DrawableBox extends LeafRenderObjectWidget {
-  const DrawableBox(this.name, {super.key, this.tint, this.multiply = false, this.centred = true, this.insetsPx, this.stretch = false});
+  const DrawableBox(
+    this.name, {
+    super.key,
+    this.tint,
+    this.multiply = false,
+    this.centred = true,
+    this.insetsPx,
+    this.stretch = false,
+  });
   final String name;
   final Color? tint;
   final bool multiply, centred;

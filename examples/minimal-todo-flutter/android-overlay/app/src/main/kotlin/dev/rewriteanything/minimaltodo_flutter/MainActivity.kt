@@ -81,6 +81,13 @@ class MainActivity : FlutterActivity() {
             fun prefs() = getSharedPreferences(call.argument<String>("file") ?: "", Context.MODE_PRIVATE)
             when (call.method) {
                 "filesDir" -> result.success(filesDir.absolutePath)
+                // where the Flutter view is on the screen and the display's width: Android's shadow light is at its top centre
+                "viewOrigin" -> {
+                    val loc = IntArray(2)
+                    val v = window.decorView.findViewById<android.view.View>(android.R.id.content)
+                    v.getLocationOnScreen(loc)
+                    result.success(listOf(loc[0].toDouble(), loc[1].toDouble(), resources.displayMetrics.widthPixels.toDouble()))
+                }
                 // px per dp, as resources read it (DisplayMetrics.density): known before Flutter's first frame
                 "density" -> result.success(resources.displayMetrics.density.toDouble())
                 "packageName" -> result.success(packageName)
@@ -90,16 +97,14 @@ class MainActivity : FlutterActivity() {
                 "prefsPutBool" -> { prefs().edit().putBoolean(call.argument("key"), call.argument<Boolean>("value") ?: false).apply(); result.success(null) }
                 "is24Hour" -> result.success(android.text.format.DateFormat.is24HourFormat(this))
                 "imeForceShow" -> {
-                    // the original's toggleSoftInput(SHOW_FORCED) opens a hidden keyboard; Flutter's text input may have opened it
-                    // already, and a second toggle would close it again
-                    val shown = Build.VERSION.SDK_INT >= 30 &&
-                        window.decorView.rootWindowInsets?.isVisible(android.view.WindowInsets.Type.ime()) == true
-                    if (!shown) {
-                        @Suppress("DEPRECATION")
-                        (getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager)
-                            .toggleSoftInput(InputMethodManager.SHOW_FORCED, InputMethodManager.HIDE_IMPLICIT_ONLY)
-                    }
-                    result.success(shown)
+                    // the original's toggleSoftInput(SHOW_FORCED): forced, so the keyboard (with a hardware keyboard: its bar) shows.
+                    // Made on the focused view as showSoftInput(SHOW_FORCED), which is not a toggle: Flutter's own showSoftInput
+                    // (flags 0) may already be pending, and a second toggle would close it.
+                    val v = window.decorView.findFocus() ?: window.decorView
+                    @Suppress("DEPRECATION")
+                    val ok = (getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager).showSoftInput(v, InputMethodManager.SHOW_FORCED)
+                    android.util.Log.i("RWA", "imeForceShow on ${v.javaClass.simpleName}: $ok")
+                    result.success(ok)
                 }
                 "imeHide" -> {
                     (getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager).hideSoftInputFromWindow(window.decorView.windowToken, 0)

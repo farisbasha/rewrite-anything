@@ -14,9 +14,22 @@ const id1 = '6f1c2a3e-0b7d-4a51-9f3e-1a2b3c4d5e01';
 const id3 = '6f1c2a3e-0b7d-4a51-9f3e-1a2b3c4d5e03';
 
 List<ToDo> fixture() => [
-  ToDo(text: 'Buy groceries for the week', description: 'Milk', hasReminder: true, date: DateTime(2030, 3, 14, 18, 30).millisecondsSinceEpoch, color: 0xff7986cb, id: id1),
+  ToDo(
+    text: 'Buy groceries for the week',
+    description: 'Milk',
+    hasReminder: true,
+    date: DateTime(2030, 3, 14, 18, 30).millisecondsSinceEpoch,
+    color: 0xff7986cb,
+    id: id1,
+  ),
   const ToDo(text: 'Call the dentist about moving the appointment to next week', color: 0xff4db6ac, id: 'b'),
-  ToDo(text: 'Water the plants', hasReminder: true, date: DateTime(2030, 3, 15, 8).millisecondsSinceEpoch, color: 0xff81c784, id: id3),
+  ToDo(
+    text: 'Water the plants',
+    hasReminder: true,
+    date: DateTime(2030, 3, 15, 8).millisecondsSinceEpoch,
+    color: 0xff81c784,
+    id: id3,
+  ),
 ];
 
 void main() {
@@ -33,7 +46,12 @@ void main() {
         t.view.devicePixelRatio = 2.625;
         t.view.physicalSize = const Size(1080, 1857);
         addTearDown(t.view.reset);
-        await t.pumpWidget(MinimalApp(store: Store(null, 'test', items: fixture(), dark: dark), initialRoute: route));
+        await t.pumpWidget(
+          MinimalApp(
+            store: Store(null, 'test', items: fixture(), dark: dark),
+            initialRoute: route,
+          ),
+        );
         await t.pump(const Duration(milliseconds: 400));
         await t.pump(const Duration(milliseconds: 400));
         expect(t.takeException(), isNull);
@@ -55,8 +73,18 @@ void main() {
         child: Linear(
           vertical: true,
           children: [
-            LP(width: match, height: const Px(0), weight: .5, child: SizedBox(key: a)),
-            LP(width: match, height: const Px(0), weight: 1.5, child: SizedBox(key: b)),
+            LP(
+              width: match,
+              height: const Px(0),
+              weight: .5,
+              child: SizedBox(key: a),
+            ),
+            LP(
+              width: match,
+              height: const Px(0),
+              weight: 1.5,
+              child: SizedBox(key: b),
+            ),
           ],
         ),
       ),

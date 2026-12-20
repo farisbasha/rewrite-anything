@@ -78,7 +78,8 @@ class _EditScreenState extends State<EditScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _titleFocus.requestFocus();
-      fireAndForget(Ime.forceShow());
+      // after Flutter's text input has attached to the focused field
+      WidgetsBinding.instance.addPostFrameCallback((_) => fireAndForget(Ime.forceShow()));
       if (widget.openPicker) {
         // the route hook's performClick is posted after onViewCreated: the focus and the forced keyboard come first (layout.15)
         WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _openPicker() : null);
@@ -115,7 +116,8 @@ class _EditScreenState extends State<EditScreen> {
       context: context,
       barrierColor: Defect.on('d14-barrier-default') ? Colors.black54 : const Color(0x99000000),
       requestFocus: false,
-      builder: (_) => MinimalDatePicker(initial: local(_date ?? DateTime.now().millisecondsSinceEpoch), dark: StoreScope.of(context).dark),
+      builder: (_) =>
+          MinimalDatePicker(initial: local(_date ?? DateTime.now().millisecondsSinceEpoch), dark: StoreScope.of(context).dark),
     );
     if (!mounted) return;
     setState(() {
@@ -187,10 +189,14 @@ class _EditScreenState extends State<EditScreen> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                AppToolbar(nav: 'ic_clear_white_24dp', navTint: Palette.white, onNav: () {
-                  _close();
-                  Ime.hide();
-                }),
+                AppToolbar(
+                  nav: 'ic_clear_white_24dp',
+                  navTint: Palette.white,
+                  onNav: () {
+                    _close();
+                    Ime.hide();
+                  },
+                ),
                 Expanded(
                   child: Linear(
                     vertical: true,
@@ -253,7 +259,11 @@ class _EditScreenState extends State<EditScreen> {
                               height: const Px(0),
                               weight: .5,
                               margin: EdgeInsets.only(left: dp(36), right: dp(36), top: dp(30)),
-                              child: _ReminderRow(dark: p.dark, on: _hasReminder && !Defect.on('d7-switch-off'), onToggle: _toggleReminder),
+                              child: _ReminderRow(
+                                dark: p.dark,
+                                on: _hasReminder && !Defect.on('d7-switch-off'),
+                                onToggle: _toggleReminder,
+                              ),
                             ),
                             LP(
                               width: match,
@@ -286,22 +296,13 @@ class _EditScreenState extends State<EditScreen> {
 /// abc_edit_text_material: an InsetDrawable (4 / 10 / 4 / 7 dp, read with getDimensionPixelOffset: truncated, layout.18) around the
 /// abc_textfield 9-patch, tinted colorControlNormal or, focused, colorControlActivated. The EditText's padding is the drawable's:
 /// the insets plus the 9-patch's own padding.
-EdgeInsets editTextInsetsPx() => EdgeInsets.fromLTRB(
-  pxOffset(4).toDouble(),
-  pxOffset(10).toDouble(),
-  pxOffset(4).toDouble(),
-  pxOffset(7).toDouble(),
-);
+EdgeInsets editTextInsetsPx() =>
+    EdgeInsets.fromLTRB(pxOffset(4).toDouble(), pxOffset(10).toDouble(), pxOffset(4).toDouble(), pxOffset(7).toDouble());
 
 EdgeInsets editTextPaddingPx() {
   final i = editTextInsetsPx();
   final n = Drawables.get('abc_textfield_default_mtrl_alpha.9').nine!;
-  return EdgeInsets.fromLTRB(
-    i.left + n.padding[0],
-    i.top + n.padding[1],
-    i.right + n.padding[2],
-    i.bottom + n.padding[3],
-  );
+  return EdgeInsets.fromLTRB(i.left + n.padding[0], i.top + n.padding[1], i.right + n.padding[2], i.bottom + n.padding[3]);
 }
 
 /// design 23.1 TextInputLayout (a vertical LinearLayout) around an EditText. The EditText's top margin is the collapsed label's
@@ -481,6 +482,8 @@ class EditTextBox extends StatelessWidget {
         ],
       );
     }
+    // the EditText is its own node, inside the TextInputLayout's (which carries the hint)
+    box = Semantics(container: true, child: box);
     return onTap == null ? box : Tap(onTap: onTap, child: box);
   }
 }
@@ -559,12 +562,23 @@ class _ReminderRow extends StatelessWidget {
       LP(
         width: const Px(0),
         weight: 2,
-        child: ViewText('Remind Me', sizeSp: 16, color: dark ? Palette.white : Palette.secondaryText, pad: const EdgeInsets.all(8), matchWidth: true),
+        child: ViewText(
+          'Remind Me',
+          sizeSp: 16,
+          color: dark ? Palette.white : Palette.secondaryText,
+          pad: const EdgeInsets.all(8),
+          matchWidth: true,
+        ),
       ),
       LP(
         width: const Px(0),
         weight: 1,
-        child: Tap(label: on ? 'ON' : 'OFF', button: false, onTap: onToggle, child: SwitchCompat(on: on)),
+        child: Tap(
+          label: on ? 'ON' : 'OFF',
+          button: false,
+          onTap: onToggle,
+          child: SwitchCompat(on: on),
+        ),
       ),
       LP(
         width: const Px(0),
@@ -588,7 +602,10 @@ class _FitCenterImage extends StatelessWidget {
   Widget build(BuildContext context) {
     final b = Drawables.get(name);
     final pad = pxSize(padDp);
-    return SizedBox(height: lg(b.height + 2 * pad), child: CustomPaint(painter: _FitPainter(b, pad)));
+    return SizedBox(
+      height: lg(b.height + 2 * pad),
+      child: CustomPaint(painter: _FitPainter(b, pad)),
+    );
   }
 }
 
@@ -631,11 +648,16 @@ class SwitchCompat extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     TextLayoutsScope.watch(context);
-    final line = TextLayouts.instance.get(TextRequest(text: '', sizePx: textPx(14, dpr), face: Face.regular, widthPx: -1, exact: false));
+    final line = TextLayouts.instance.get(
+      TextRequest(text: '', sizePx: textPx(14, dpr), face: Face.regular, widthPx: -1, exact: false),
+    );
     final thumb = Drawables.get(on ? 'abc_btn_switch_to_on_mtrl_00012.9' : 'abc_btn_switch_to_on_mtrl_00001.9');
     final pad = pxSize(8);
     final h = [(line?.height ?? 0) + 2 * pad, thumb.height].reduce((a, b) => a > b ? a : b);
-    return SizedBox(height: lg(h), child: CustomPaint(painter: _SwitchPainter(on, pad)));
+    return SizedBox(
+      height: lg(h),
+      child: CustomPaint(painter: _SwitchPainter(on, pad)),
+    );
   }
 }
 
@@ -702,7 +724,8 @@ class _DateBlock extends StatelessWidget {
     const m = Palette.manifest;
     final dateText = formatDate(Defect.on('d12-date-format') ? 'MMM d, yyyy' : 'd MMM, yyyy', t);
     final timeText = formatDate(is24 ? 'k:mm' : 'h:mm a', t);
-    final remind = 'Reminder set for ${formatDate('d MMM, yyyy', t)}, ${formatDate(is24 ? 'k:mm' : 'h:mm', t)} ${is24 ? '' : formatDate('a', t)}';
+    final remind =
+        'Reminder set for ${formatDate('d MMM, yyyy', t)}, ${formatDate(is24 ? 'k:mm' : 'h:mm', t)} ${is24 ? '' : formatDate('a', t)}';
     return Linear(
       vertical: true,
       children: [
@@ -730,7 +753,14 @@ class _DateBlock extends StatelessWidget {
               LP(
                 width: const Px(0),
                 weight: .2,
-                child: ViewText('@', sizeSp: 14, color: m.accent, hGravity: HGravity.center, pad: const EdgeInsets.all(4), matchWidth: true),
+                child: ViewText(
+                  '@',
+                  sizeSp: 14,
+                  color: m.accent,
+                  hGravity: HGravity.center,
+                  pad: const EdgeInsets.all(4),
+                  matchWidth: true,
+                ),
               ),
               LP(
                 width: const Px(0),

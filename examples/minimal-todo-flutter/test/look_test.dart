@@ -18,13 +18,29 @@ void main() {
     px.dpr = 2.625;
     await Drawables.load(2.625);
   });
-  final routes = {'list': '/', 'menu': '/menu', 'add': '/add', 'edit': '/edit?id=$id1', 'date': '/date?id=$id1', 'settings': '/settings', 'about': '/about', 'reminder': '/reminder?id=$id3'};
+  final routes = {
+    'list': '/',
+    'menu': '/menu',
+    'add': '/add',
+    'edit': '/edit?id=$id1',
+    'date': '/date?id=$id1',
+    'settings': '/settings',
+    'about': '/about',
+    'reminder': '/reminder?id=$id3',
+  };
   for (final e in routes.entries) {
     testWidgets('look ${e.key}', (t) async {
       t.view.devicePixelRatio = 2.625;
       t.view.physicalSize = const Size(1080, 1857);
       addTearDown(t.view.reset);
-      await t.pumpWidget(RepaintBoundary(child: MinimalApp(store: Store(null, 'test', items: fixture()), initialRoute: e.value)));
+      await t.pumpWidget(
+        RepaintBoundary(
+          child: MinimalApp(
+            store: Store(null, 'test', items: fixture()),
+            initialRoute: e.value,
+          ),
+        ),
+      );
       await t.pump(const Duration(milliseconds: 400));
       await t.pump(const Duration(milliseconds: 400));
       await t.pump(const Duration(seconds: 1));

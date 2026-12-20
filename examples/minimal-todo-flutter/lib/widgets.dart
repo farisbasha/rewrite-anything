@@ -6,6 +6,7 @@ import 'drawables.dart';
 import 'linear.dart';
 import 'platform.dart';
 import 'px.dart';
+import 'shadow.dart';
 import 'view_text.dart';
 
 /// A View that is clickable: the whole box is the touch target and the accessibility node, nothing is widened to 48 dp.
@@ -20,7 +21,13 @@ class Tap extends StatelessWidget {
   Widget build(BuildContext context) {
     final g = GestureDetector(behavior: HitTestBehavior.opaque, onTap: onTap, child: child);
     if (label == null) return g;
-    return Semantics(container: true, button: button, label: label, onTap: onTap, child: ExcludeSemantics(child: g));
+    return Semantics(
+      container: true,
+      button: button,
+      label: label,
+      onTap: onTap,
+      child: ExcludeSemantics(child: g),
+    );
   }
 }
 
@@ -65,14 +72,21 @@ class AppToolbar extends StatelessWidget {
                 top: 0,
                 width: lg(navW),
                 height: h,
-                child: Tap(label: 'Navigate up', onTap: onNav, child: DrawableBox(nav!, tint: navTint)),
+                child: Tap(
+                  label: 'Navigate up',
+                  onTap: onNav,
+                  child: DrawableBox(nav!, tint: navTint),
+                ),
               ),
             if (title != null)
               Positioned(
                 left: titleStart,
                 top: 0,
                 height: h,
-                child: FloorCenter(horizontal: false, child: ViewText(title!, sizeSp: 20, color: titleColor, face: Face.medium)),
+                child: FloorCenter(
+                  horizontal: false,
+                  child: ViewText(title!, sizeSp: 20, color: titleColor, face: Face.medium),
+                ),
               ),
             if (overflow != null)
               Positioned(
@@ -88,7 +102,10 @@ class AppToolbar extends StatelessWidget {
                       height: dp(48),
                       child: Padding(
                         padding: EdgeInsets.only(left: dp(6), right: dp(10)),
-                        child: SizedBox(width: dp(24), child: DrawableBox(overflow!, tint: overflowTint)),
+                        child: SizedBox(
+                          width: dp(24),
+                          child: DrawableBox(overflow!, tint: overflowTint),
+                        ),
                       ),
                     ),
                   ),
@@ -112,11 +129,15 @@ class Fab extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SizedBox.square(
     dimension: dp(56),
-    child: Material(
-      color: color,
-      shape: const CircleBorder(),
-      elevation: 6,
-      child: Tap(onTap: onTap, child: DrawableBox(icon)),
+    // the shadow is Android's (point light, shadow.dart), not Material's directional one
+    child: ElevationShadow(
+      elevationDp: 6,
+      circle: true,
+      child: Material(
+        color: color,
+        shape: const CircleBorder(),
+        child: Tap(onTap: onTap, child: DrawableBox(icon)),
+      ),
     ),
   );
 }
@@ -139,7 +160,11 @@ class _LetterCircleState extends State<LetterCircle> {
   Future<void> _measure(String ch, int sizePx) async {
     final k = '$ch|$sizePx';
     if (_runs.containsKey(k)) return;
-    final m = await Platform.call<Map<Object?, Object?>>('measureRun', {'text': ch, 'size': sizePx.toDouble(), 'typeface': 'regular'});
+    final m = await Platform.call<Map<Object?, Object?>>('measureRun', {
+      'text': ch,
+      'size': sizePx.toDouble(),
+      'typeface': 'regular',
+    });
     final fm = await Platform.call<List<Object?>>('fontMetrics', {'size': sizePx.toDouble(), 'typeface': 'regular'});
     if (m == null || fm == null) return;
     _runs[k] = (

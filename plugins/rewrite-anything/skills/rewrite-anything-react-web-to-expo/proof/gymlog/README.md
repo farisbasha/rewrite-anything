@@ -2,7 +2,7 @@
 
 Run on 16 December 2026. Pre-registration: [PREREG.md](PREREG.md) (written before the port and before any Android capture). Original: [training-gear/gymlog-react](https://github.com/training-gear/gymlog-react) at `b729f3364bbb9dd747f444395d0470811fa3ecca` (MIT), built with `vite build --mode mock`. Port: [gymlog-expo](../../examples/gymlog-expo) (PR #234, committed before the first Android capture). Checker frozen at `a0001268e74b` (PR #218).
 
-Setup: web twice in headless Chromium (384 x 762 dp, 2.8125x, frozen clock), Android twice on the SM-A226B in Expo Go 58 with the in-app tree source (text line boxes) plus the `adb` screenshot, from one Metro dev bundle. `android-proof.yml` was not used: it builds an APK from a config and has no path for an Expo Go dev bundle with the in-app tree source. Evidence: [compare.txt](compare.txt), [run](run) (the four captures' trees and the phone's raw tree dump).
+Setup: web twice in headless Chromium (384 x 762 dp, 2.8125x, frozen clock), Android twice on the SM-A226B in Expo Go 58 with the in-app tree source (text line boxes) plus the `adb` screenshot, from one Metro dev bundle. `android-proof.yml` was not used: it builds an APK from a config and has no path for an Expo Go dev bundle with the in-app tree source. Evidence: [compare.txt](compare.txt), [run](../../../../examples/expo-trust/gymlog/run) (the four captures' trees and the phone's raw tree dump).
 
 ## A checker crash, found by this run
 

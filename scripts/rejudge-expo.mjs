@@ -42,7 +42,7 @@ const SAMPLES = values.run
   ['habit-tracker (in-app tree)', 'examples:habit-tracker/captures/web-a', 'examples:habit-tracker/rn-tree/rn-a', 'examples:habit-tracker/captures/web-b', 'examples:habit-tracker/rn-tree/rn-b'],
   ['todomvc', 'examples:todomvc/captures/web-a', 'examples:todomvc/captures/and-a', 'examples:todomvc/captures/web-b', 'examples:todomvc/captures/and-b'],
   ['todomvc rerun', 'todomvc/rerun/web-a', 'todomvc/rerun/and-a', 'todomvc/rerun/web-b', 'todomvc/rerun/and-b'],
-  ['gymlog', 'gymlog/run/web-a', 'gymlog/run/and-a', 'gymlog/run/web-b', 'gymlog/run/and-b'],
+  ['gymlog', 'examples:gymlog/run/web-a', 'examples:gymlog/run/and-a', 'examples:gymlog/run/web-b', 'examples:gymlog/run/and-b'],
   ['gymlog hosted', 'examples:gymlog-hosted/web-a', 'examples:gymlog-hosted/native-a', 'examples:gymlog-hosted/web-b', 'examples:gymlog-hosted/native-b'],
   ['guarita-log', 'guarita-log/run/web-a', 'guarita-log/run/native-a', 'guarita-log/run/web-b', 'guarita-log/run/native-b'],
 ];

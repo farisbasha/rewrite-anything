@@ -186,9 +186,21 @@ async function tauriCdp() {
   // Windows: WebView2 is Chromium, so the same CDP client reaches it through WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS.
   const flags = (process.env.WEBVIEW2_FLAGS ?? '--font-render-hinting=none --disable-lcd-text').split(' ').filter(Boolean);
   env.WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = ['--remote-debugging-port=9334', '--disable-gpu', '--force-device-scale-factor=1', '--force-color-profile=srgb', ...flags].join(' ');
-  const child = spawn(app, [], { env, stdio: ['ignore', 'ignore', 'ignore'] });
+  const child = spawn(app, [], { env, stdio: ['ignore', 'pipe', 'pipe'] });
+  let out = '';
+  child.stdout.on('data', (d) => { out += d; });
+  child.stderr.on('data', (d) => { out += d; });
+  let exited = null;
+  child.on('exit', (c) => { exited = c; });
   try {
-    const target = await cdpAttach(9334, child);
+    let target;
+    try { target = await cdpAttach(9334, child); } catch (e) {
+      note('tauriExit', String(exited));
+      note('tauriOutput', out.slice(-2000));
+      try { note('tasklist', execFileSync('tasklist', []).toString().split('\n').filter((l) => /webview|spike/i.test(l)).join('\n')); } catch {}
+      try { note('netstat', execFileSync('netstat', ['-ano']).toString().split('\n').filter((l) => /LISTEN/.test(l)).slice(0, 30).join('\n')); } catch {}
+      throw e;
+    }
     const ws = new WebSocket(target.webSocketDebuggerUrl);
     await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
     let id = 0;

@@ -601,6 +601,8 @@ interface Pending {
   look: NodeLook;
   surface?: BoxInfo;
   marks?: BoxInfo[];
+  /** A control that paints nothing itself: the painted view that is its first host child (its skin, `Pressable > View`). */
+  skin?: BoxInfo;
 }
 
 /** One line as `onTextLayout` reports it (dp, relative to the Text's content box). */
@@ -672,6 +674,11 @@ export async function walkHostTree(
       if (fill) fills.add(fill);
       const paint = enter(f, st, around, !!fill);
       if (paint.box && paint.box !== around.box) boxes.push(paint.box);
+      // the first host child of a control that paints nothing itself: where the web's button paints its own box
+      const ctl = around.control;
+      if (ctl && !ctl.skin && ctl.node.depth === depth - 1 && ctl.surface?.fiber !== ctl.fiber) {
+        ctl.skin = paint.box && paint.box !== around.box ? paint.box : { fiber: f, radius: 0, borders: {}, filled: true };
+      }
       const role = roleProp(p);
       const label = (p.accessibilityLabel ?? p['aria-label']) as string | undefined;
       const base = {
@@ -857,6 +864,9 @@ export async function walkHostTree(
       b.frame = await env.frameOf(b.fiber);
     }),
   );
+  /** A skin stands for its control when each of its edges is within 2 dp of the control's. */
+  const covers = (r: Frame, c: Frame) =>
+    Math.abs(r.x - c.x) <= 2 && Math.abs(r.y - c.y) <= 2 && Math.abs(r.x + r.w - c.x - c.w) <= 2 && Math.abs(r.y + r.h - c.y - c.h) <= 2;
   const isPage = (r: Frame) => !!env.window && r.w >= env.window.w * 0.99 && r.h >= env.window.h * 0.8;
   const surfaceOf = (box: BoxInfo | undefined): NodeLook => {
     for (let b = box; b; b = b.up) {
@@ -882,7 +892,9 @@ export async function walkHostTree(
       continue;
     }
     const textRect = p.node.kind === 'text' ? textRectOf(frame, p.box ?? {}, p.lines) : undefined;
-    const look: NodeLook = { ...p.look, ...surfaceOf(p.surface) };
+    const skin = p.skin?.bg || (p.skin && Object.keys(p.skin.borders).length) ? p.skin : undefined;
+    const own = skin?.frame && covers(skin.frame, frame) ? skin : p.surface;
+    const look: NodeLook = { ...p.look, ...surfaceOf(own) };
     if (p.node.kind === 'control' && p.lines) {
       const r = textRectOf(frame, p.box ?? {}, p.lines);
       if (r) look.textRect = r;

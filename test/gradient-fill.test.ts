@@ -110,5 +110,12 @@ describe('a gradient view in the in-app tree', () => {
     const label = nodes.find((x) => x.text === 'New listing');
     assert.equal(label?.look?.bg, 'image');
     assert.deepEqual(label?.look?.surface?.rect, fr(16, 16, 137, 45));
+    // the web's <button> paints its own box: the port's control has the gradient as its surface too
+    assert.deepEqual(button.look?.surface, {
+      rect: fr(16, 16, 137, 45),
+      bg: 'image',
+      radius: 10,
+      borders: {},
+    });
   });
 });

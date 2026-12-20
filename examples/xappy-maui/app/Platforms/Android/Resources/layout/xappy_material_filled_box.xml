@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Xamarin.Forms.Material.Android/Resources/Layout/TextInputLayoutFilledBox.axml without the edit text, which the
+     MAUI handler creates (Platforms/Android/Material/MaterialTextInput.cs) and adds. -->
+<com.google.android.material.textfield.TextInputLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    style="@style/XamarinFormsMaterialEntryFilled" />

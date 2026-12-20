@@ -1,0 +1,3 @@
+tags:
+  look:
+    skip: "local look check: flutter test test/look_test.dart --run-skipped --update-goldens"

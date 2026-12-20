@@ -97,14 +97,22 @@ class MainActivity : FlutterActivity() {
                 "prefsPutBool" -> { prefs().edit().putBoolean(call.argument("key"), call.argument<Boolean>("value") ?: false).apply(); result.success(null) }
                 "is24Hour" -> result.success(android.text.format.DateFormat.is24HourFormat(this))
                 "imeForceShow" -> {
-                    // the original's toggleSoftInput(SHOW_FORCED): forced, so the keyboard (with a hardware keyboard: its bar) shows.
-                    // Made on the focused view as showSoftInput(SHOW_FORCED), which is not a toggle: Flutter's own showSoftInput
-                    // (flags 0) may already be pending, and a second toggle would close it.
-                    val v = window.decorView.findFocus() ?: window.decorView
-                    @Suppress("DEPRECATION")
-                    val ok = (getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager).showSoftInput(v, InputMethodManager.SHOW_FORCED)
-                    android.util.Log.i("RWA", "imeForceShow on ${v.javaClass.simpleName}: $ok")
-                    result.success(ok)
+                    // the original's toggleSoftInput(SHOW_FORCED, HIDE_IMPLICIT_ONLY): a forced show, so the keyboard (with a hardware
+                    // keyboard: only its bar) appears and resizes the window. Flutter's own request (showSoftInput(view, 0)) is
+                    // implicit, which the keyboard ignores when a hardware keyboard is attached. The toggle is made once Flutter's
+                    // request has settled, and only when no keyboard is shown, so it never closes one.
+                    val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
+                    val decor = window.decorView
+                    fun imeShown() = decor.rootWindowInsets?.isVisible(android.view.WindowInsets.Type.ime()) == true
+                    decor.postDelayed({
+                        val before = imeShown()
+                        if (!before) {
+                            @Suppress("DEPRECATION")
+                            imm.toggleSoftInput(InputMethodManager.SHOW_FORCED, InputMethodManager.HIDE_IMPLICIT_ONLY)
+                        }
+                        decor.postDelayed({ android.util.Log.i("flutter", "RWA imeForceShow: shown before $before, after ${imeShown()}") }, 400)
+                    }, 250)
+                    result.success(null)
                 }
                 "imeHide" -> {
                     (getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager).hideSoftInputFromWindow(window.decorView.windowToken, 0)

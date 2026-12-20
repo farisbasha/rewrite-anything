@@ -119,7 +119,7 @@ class AppToolbar extends StatelessWidget {
 }
 
 /// design 23.1 FloatingActionButton, normal size: 56 dp, elevation 6 dp (design_fab_elevation), backgroundTint = colorAccent of the
-/// theme it was inflated with, the icon centred (its own size). A Material surface: Flutter draws the elevation shadow.
+/// theme it was inflated with, the icon FIT_CENTER in a 24 dp content box. A Material surface: Flutter draws the elevation shadow.
 class Fab extends StatelessWidget {
   const Fab({super.key, required this.icon, required this.color, required this.onTap});
   final String icon;
@@ -136,7 +136,12 @@ class Fab extends StatelessWidget {
       child: Material(
         color: color,
         shape: const CircleBorder(),
-        child: Tap(onTap: onTap, child: DrawableBox(icon)),
+        // the image is FIT_CENTER in the content box: padding (size - (int) design_fab_content_size 24 dp) / 2, so an 18 dp icon is
+        // scaled up to 24 dp (FloatingActionButton.mContentPadding)
+        child: Tap(
+          onTap: onTap,
+          child: FitCenterImage(icon, padPx: (pxSize(56) - (24 * dpr).truncate()) ~/ 2, wrapHeight: false),
+        ),
       ),
     ),
   );

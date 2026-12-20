@@ -333,3 +333,47 @@ class _VectorPainter extends CustomPainter {
 
 /// Smallest of two ints (Dart's `min` on num).
 int imin(int a, int b) => math.min(a, b);
+
+/// An ImageView with scaleType FIT_CENTER (the default): the bitmap scaled to fit the content box (up or down), centred with float
+/// offsets (Matrix.setRectToRect, ScaleToFit.CENTER), filtered. Without a fixed height it wraps: the bitmap's height plus padding.
+class FitCenterImage extends StatelessWidget {
+  const FitCenterImage(this.name, {super.key, required this.padPx, this.wrapHeight = true});
+  final String name;
+  final int padPx;
+  final bool wrapHeight;
+
+  @override
+  Widget build(BuildContext context) {
+    final b = Drawables.get(name);
+    final paint = CustomPaint(painter: _FitPainter(b, padPx), size: Size.infinite);
+    return wrapHeight ? SizedBox(height: (b.height + 2 * padPx) / _dpr, child: paint) : SizedBox.expand(child: paint);
+  }
+}
+
+double get _dpr => Drawables._dpr;
+
+class _FitPainter extends CustomPainter {
+  _FitPainter(this.b, this.pad);
+  final Bitmap b;
+  final int pad;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final dpr = _dpr;
+    final cw = (size.width * dpr).round() - 2 * pad, ch = (size.height * dpr).round() - 2 * pad;
+    final s = math.min(cw / b.width, ch / b.height);
+    final dx = (cw - b.width * s) * 0.5, dy = (ch - b.height * s) * 0.5;
+    canvas.save();
+    canvas.scale(1 / dpr);
+    canvas.drawImageRect(
+      b.image,
+      Rect.fromLTWH(0, 0, b.width.toDouble(), b.height.toDouble()),
+      Rect.fromLTWH(pad + dx, pad + dy, b.width * s, b.height * s),
+      Paint()..filterQuality = FilterQuality.low,
+    );
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_FitPainter old) => old.b != b || old.pad != pad;
+}

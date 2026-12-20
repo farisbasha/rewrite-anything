@@ -34,11 +34,58 @@ builds it): nothing of the original is built or captured. Table: [LAUNCH.md](LAU
    version did not draw. Fix: `ViewText(underline: true)` draws `TextLine.drawStroke`'s rect at the baseline plus
    `Paint.getUnderlinePosition`, `getUnderlineThickness` high. Rule text.06.
 
+## First complete run (kept as it is, before any fix)
+
+Runs 50664556979 (light) and 50664567956 (dark), commit 67b4118c, noise floor of the original 100 % / 0 px / 0 dp on all 8 screens.
+**Light: 4 of 8 screens, 7 of 12 judgeable checkpoints. Dark: 4 of 8 screens, 6 of 12.** (edit-date 04 is reported, not judged: it
+passed in both.)
+
+| Screen | Light (ink %, largest cluster px², frames, worst) | Dark |
+|---|---|---|
+| list | pass 99.94, 0, 11/11, 0 dp | pass 99.88, 0, 11/11, 0 dp |
+| menu | fail 95.66, 2854, 2/2, 32 dp | fail 99.75, 0 (flat surface), 2/2, 32 dp |
+| add | fail 34.83, 65307, 3/5, 17.9 dp | fail 35.02, 65307, 3/5, 17.9 dp |
+| edit | fail 37.04, 65307, 9/11, 64 dp | fail 37.19, 65307, 9/11, 64 dp |
+| date | pass 98.85, 27, 39/39, 0 dp | pass 98.97, 27, 39/39, 0 dp |
+| settings | pass 99.98, 0, 4/4, 0 dp | pass 99.97, 0, 4/4, 0 dp |
+| about | pass 99.67, 0, 7/7, 0 dp | pass 99.67, 5, 7/7, 0 dp |
+| reminder | close 98.46, 0, 5/5, 48 dp | close 98.34, 0, 5/5, 48 dp |
+
+Checkpoints, light / dark: about 01 pass / pass, 02 pass / pass; add 01 pass / pass, 02 fail 68.89 / 68.88, 03 fail 72.42 / 72.41;
+edit-date 01 fail 71.55 / 71.54, 02 pass 98.90 / fail 94.69, 03 fail 98.23 / 98.18, (04 99.93 / 99.87, not judged); settings 01 fail
+95.66 / 99.59, 02 to 04 pass.
+
+### Iteration 1 (causes read from the frame tables, the diff images and the sources)
+
+4. **The forms are measured in the wrong window height.** The original's add and edit screens show the keyboard's bar (the down
+   arrow and the switcher in the navigation bar) and are laid out above it; the port showed none (cluster 1078 x 61 px at the
+   bottom, every row below the panel 17.9 to 32 dp low). Flutter's text input shows the keyboard with `showSoftInput(view, 0)`,
+   which a hardware keyboard keeps hidden; the original forces it. The launch fix (a toggle when no keyboard is shown) still saw
+   none. Fix: `showSoftInput(focused view, SHOW_FORCED)` after Flutter's text input has attached (a post-frame callback), not a
+   toggle. Rule screens.03.
+5. **"Title" and "Description" missing, the field's text 64 dp off**: the EditText's node merged into the TextInputLayout's
+   (`Semantics(container: true)` around the layout only), so the layout's node carried the text and the hint was gone. Fix: the
+   EditText is its own container node. Rule widgets.08.
+6. **Menu items 32 dp off**: the original's node is the item's title TextView, inside the ListMenuItemView's 16 dp padding
+   (164.2 dp wide); the port labelled the 196 dp row. Rule widgets.05.
+7. **"10 Minutes" 48 dp too wide**: MaterialSpinner lays its selected view out inside the spinner background's paddingEnd (48 dp);
+   the port padded the TextView instead. Rule widgets.11.
+8. **The popup's shadow is a band 16 dp below it in the port** (light menu: cluster 2854 px², 418 x 7 px, under the popup):
+   `Material(elevation:)` lights from a fixed direction above at 45 degrees with spot alpha 0.25; Android lights from a point at the
+   display's top centre, 500 dp high, radius 800 dp, spot 0.19 (`dimens.xml` light_y / light_z / light_radius, ThreadedRenderer).
+   Fix: `shadow.dart` computes Android's ambient and spot shadow pixel by pixel with Skia's formulas (SkDrawShadowInfo.h,
+   drawFastShadow, ShadowRRectOp's falloff) and Flutter draws the image; FAB, popup and dialog use it. Rule widgets.12.
+
 ## Turned into rules
 
 - screens.04: from entry 1
 - screens.03: from entry 2
 - text.06: from entry 3
+- screens.03: from entries 2 and 4
+- widgets.08: from entry 5
+- widgets.05: from entry 6
+- widgets.11: from entry 7
+- widgets.12: from entry 8
 
 ## Not turned into rules
 

@@ -166,6 +166,12 @@ class _Snooze extends StatelessWidget {
 /// paddingEnd 48 dp; a 1 dp line over the full width 8 dp below the content; a 12 x 6 dp arrow whose right edge is 8 dp from the
 /// end and whose top is 8 dp below the top padding. baseColor = colorControlNormal of the inflation (dark) theme: textColorSecondary,
 /// colorForeground at 0.7.
+/// MaterialSpinner's own pixel values: its spacings are `getDimensionPixelSize` each (4 + 12 + 8 dp = 11 + 32 + 21 px at 420 dpi,
+/// one more than 24 dp), its line and arrow `dpToPx` (Math.round): the line 1 px -> 3 px thick, the arrow 12 dp wide, half as high.
+int _px(double dp) => (dp * dpr).round();
+int get _padTop => pxSize(4) + pxSize(12) + pxSize(8);
+int get _line => _px(1); // ms_thickness defaults to 1, passed through dpToPx
+
 class MaterialSpinner extends StatelessWidget {
   const MaterialSpinner({super.key, required this.selected});
   final String selected;
@@ -176,7 +182,7 @@ class MaterialSpinner extends StatelessWidget {
     return Stack(
       children: [
         Padding(
-          padding: EdgeInsets.only(top: dp(24)),
+          padding: EdgeInsets.only(top: lg(_padTop)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
@@ -186,20 +192,20 @@ class MaterialSpinner extends StatelessWidget {
                 padding: EdgeInsets.only(right: dp(48)),
                 child: ViewText(selected, sizeSp: 16, color: Palette.secondaryText, matchWidth: true),
               ),
-              SizedBox(height: dp(8)),
+              SizedBox(height: lg(pxSize(8)) /* underline_top_spacing */),
               SizedBox(
-                height: dp(1),
+                height: lg(_line),
                 child: ColoredBox(color: line),
               ),
-              SizedBox(height: dp(3)),
+              SizedBox(height: lg(pxSize(8) + pxSize(4) - pxSize(8) - _line) /* the rest of the bottom padding */),
             ],
           ),
         ),
         Positioned(
-          top: dp(32),
-          right: dp(8),
-          width: dp(12),
-          height: dp(6),
+          top: lg(_padTop + _px(8)),
+          right: lg(pxSize(8)),
+          width: lg(_px(12)),
+          height: lg(_px(12) ~/ 2),
           child: CustomPaint(painter: _Arrow(line)),
         ),
       ],

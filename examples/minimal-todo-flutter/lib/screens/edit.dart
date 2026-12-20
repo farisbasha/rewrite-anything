@@ -48,11 +48,13 @@ class _EditScreenState extends State<EditScreen> {
   final _titleFocus = FocusNode();
   final _descriptionFocus = FocusNode();
   final _panel = GlobalKey();
+
+  /// The view right below the panel: its top is the panel's bottom (read without touching the panel's size during layout).
+  final _belowPanel = GlobalKey();
   bool _hasReminder = false;
   int? _date;
   bool _picker = false;
   bool _is24 = false;
-  int? _panelBottomPx;
   bool _ready = false;
 
   @override
@@ -166,19 +168,10 @@ class _EditScreenState extends State<EditScreen> {
     Ime.hide();
   }
 
-  void _measurePanel() {
-    final r = _panel.currentContext?.findRenderObject() as RenderBox?;
-    final me = context.findRenderObject() as RenderBox?;
-    if (r == null || me == null || !r.hasSize) return;
-    final bottom = ((r.localToGlobal(Offset(0, r.size.height), ancestor: me)).dy * dpr).round();
-    if (bottom != _panelBottomPx) setState(() => _panelBottomPx = bottom);
-  }
-
   @override
   Widget build(BuildContext context) {
     final p = Palette(StoreScope.of(context).dark);
     const m = Palette.manifest;
-    WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _measurePanel() : null);
     final keyboard = MediaQuery.viewInsetsOf(context).bottom;
     return ColoredBox(
       color: m.background,
@@ -235,6 +228,7 @@ class _EditScreenState extends State<EditScreen> {
                       LP(
                         width: match,
                         child: Padding(
+                          key: _belowPanel,
                           padding: EdgeInsets.only(top: dp(20)),
                           child: TextInputLayout(
                             hint: 'Description',
@@ -280,12 +274,14 @@ class _EditScreenState extends State<EditScreen> {
                 ),
               ],
             ),
-            if (_panelBottomPx != null)
-              Positioned(
-                right: dp(16),
-                top: lg(_panelBottomPx! - pxSize(56) ~/ 2),
+            // CoordinatorLayout anchor bottom|right: placed in the same layout pass as the panel, from its laid-out bottom
+            Positioned.fill(
+              child: _AnchorToPanel(
+                panel: _belowPanel,
+                marginRightPx: pxSize(16),
                 child: Fab(icon: 'ic_send_white_18dp', color: m.accent, onTap: _save),
               ),
+            ),
           ],
         ),
       ),
@@ -557,7 +553,7 @@ class _ReminderRow extends StatelessWidget {
       LP(
         width: const Px(0),
         weight: .4,
-        child: _FitCenterImage(dark ? 'ic_alarm_add_white_24dp' : 'ic_add_alarm_grey_200_24dp', padDp: 8),
+        child: FitCenterImage(dark ? 'ic_alarm_add_white_24dp' : 'ic_add_alarm_grey_200_24dp', padPx: pxSize(8)),
       ),
       LP(
         width: const Px(0),
@@ -589,49 +585,6 @@ class _ReminderRow extends StatelessWidget {
       ),
     ],
   );
-}
-
-/// An ImageView with scaleType FIT_CENTER (ImageButton's default): the bitmap scaled to fit the content box, centred with float
-/// offsets (Matrix.setRectToRect, ScaleToFit.CENTER) and filtered. Wrap height: the bitmap's height plus the padding.
-class _FitCenterImage extends StatelessWidget {
-  const _FitCenterImage(this.name, {required this.padDp});
-  final String name;
-  final double padDp;
-
-  @override
-  Widget build(BuildContext context) {
-    final b = Drawables.get(name);
-    final pad = pxSize(padDp);
-    return SizedBox(
-      height: lg(b.height + 2 * pad),
-      child: CustomPaint(painter: _FitPainter(b, pad)),
-    );
-  }
-}
-
-class _FitPainter extends CustomPainter {
-  _FitPainter(this.b, this.pad);
-  final Bitmap b;
-  final int pad;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final cw = (size.width * dpr).round() - 2 * pad, ch = (size.height * dpr).round() - 2 * pad;
-    final s = [cw / b.width, ch / b.height].reduce((a, c) => a < c ? a : c);
-    final dx = (cw - b.width * s) * 0.5, dy = (ch - b.height * s) * 0.5;
-    canvas.save();
-    canvas.scale(1 / dpr);
-    canvas.drawImageRect(
-      b.image,
-      Rect.fromLTWH(0, 0, b.width.toDouble(), b.height.toDouble()),
-      Rect.fromLTWH(pad + dx, pad + dy, b.width * s, b.height * s),
-      Paint()..filterQuality = FilterQuality.low,
-    );
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(_FitPainter old) => old.b != b;
 }
 
 /// SwitchCompat (appcompat 23.1 SwitchCompat.java): the thumb is abc_switch_thumb_material (the 9-patch frame _00001 off, _00012
@@ -791,3 +744,47 @@ class _DateBlock extends StatelessWidget {
 
 /// Keeps `unawaited` in scope for fire-and-forget platform calls.
 void fireAndForget(Future<void> f) => unawaited(f);
+
+/// CoordinatorLayout's `layout_anchor` + `layout_anchorGravity="bottom|right"` with marginEnd: the child's centre on the anchor's
+/// bottom edge (integer division), its right edge at the parent's right minus the margin. Laid out after the anchor in the same pass,
+/// so it follows the panel when the window height changes (the keyboard).
+class _AnchorToPanel extends SingleChildRenderObjectWidget {
+  const _AnchorToPanel({required this.panel, required this.marginRightPx, super.child});
+  final GlobalKey panel;
+  final int marginRightPx;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => _RenderAnchor(panel, marginRightPx);
+
+  @override
+  void updateRenderObject(BuildContext context, _RenderAnchor r) {
+    r
+      ..panel = panel
+      ..margin = marginRightPx
+      ..markNeedsLayout();
+  }
+}
+
+class _RenderAnchor extends RenderShiftedBox {
+  _RenderAnchor(this.panel, this.margin) : super(null);
+  GlobalKey panel;
+  int margin;
+
+  @override
+  void performLayout() {
+    size = constraints.biggest;
+    final c = child!;
+    c.layout(const BoxConstraints(), parentUsesSize: true);
+    final r = panel.currentContext?.findRenderObject() as RenderBox?;
+    var bottomPx = 0;
+    if (r != null && r.attached) {
+      final g = r.localToGlobal(Offset.zero) - localToGlobal(Offset.zero);
+      bottomPx = (g.dy * dpr).round();
+    }
+    final w = (size.width * dpr).round(), cw = (c.size.width * dpr).round(), ch = (c.size.height * dpr).round();
+    (c.parentData! as BoxParentData).offset = Offset(lg(w - margin - cw), lg(bottomPx - ch ~/ 2));
+  }
+
+  @override
+  bool hitTestSelf(Offset position) => false;
+}

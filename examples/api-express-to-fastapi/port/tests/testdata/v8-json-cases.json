@@ -1,0 +1,456 @@
+[
+ {
+  "s": "{not json",
+  "parse": {
+   "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+  },
+  "status": 500,
+  "bodyError": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+ },
+ {
+  "s": "null",
+  "parse": {
+   "ok": null
+  },
+  "status": 500,
+  "bodyError": "Unexpected token 'n', \"null\" is not valid JSON"
+ },
+ {
+  "s": "",
+  "parse": {
+   "error": "Unexpected end of JSON input"
+  },
+  "status": 404,
+  "bodyError": null
+ },
+ {
+  "s": "   ",
+  "parse": {
+   "error": "Unexpected end of JSON input"
+  },
+  "status": 500,
+  "bodyError": "Unexpected end of JSON input"
+ },
+ {
+  "s": "{",
+  "parse": {
+   "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+  },
+  "status": 500,
+  "bodyError": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+ },
+ {
+  "s": "{\"a\"",
+  "parse": {
+   "error": "Expected ':' after property name in JSON at position 4 (line 1 column 5)"
+  },
+  "status": 500,
+  "bodyError": "Expected ':' after property name in JSON at position 4 (line 1 column 5)"
+ },
+ {
+  "s": "{\"a\":",
+  "parse": {
+   "error": "Unexpected end of JSON input"
+  },
+  "status": 500,
+  "bodyError": "Unexpected end of JSON input"
+ },
+ {
+  "s": "{\"a\":1",
+  "parse": {
+   "error": "Expected ',' or '}' after property value in JSON at position 6 (line 1 column 7)"
+  },
+  "status": 500,
+  "bodyError": "Expected ',' or '}' after property value in JSON at position 6 (line 1 column 7)"
+ },
+ {
+  "s": "{\"a\":1,",
+  "parse": {
+   "error": "Expected double-quoted property name in JSON at position 7 (line 1 column 8)"
+  },
+  "status": 500,
+  "bodyError": "Expected double-quoted property name in JSON at position 7 (line 1 column 8)"
+ },
+ {
+  "s": "{\"a\":1,}",
+  "parse": {
+   "error": "Expected double-quoted property name in JSON at position 7 (line 1 column 8)"
+  },
+  "status": 500,
+  "bodyError": "Expected double-quoted property name in JSON at position 7 (line 1 column 8)"
+ },
+ {
+  "s": "{\"a\" 1}",
+  "parse": {
+   "error": "Expected ':' after property name in JSON at position 5 (line 1 column 6)"
+  },
+  "status": 500,
+  "bodyError": "Expected ':' after property name in JSON at position 5 (line 1 column 6)"
+ },
+ {
+  "s": "{\"a\":1 \"b\":2}",
+  "parse": {
+   "error": "Expected ',' or '}' after property value in JSON at position 7 (line 1 column 8)"
+  },
+  "status": 500,
+  "bodyError": "Expected ',' or '}' after property value in JSON at position 7 (line 1 column 8)"
+ },
+ {
+  "s": "[",
+  "parse": {
+   "error": "Unexpected end of JSON input"
+  },
+  "status": 500,
+  "bodyError": "Unexpected end of JSON input"
+ },
+ {
+  "s": "[1",
+  "parse": {
+   "error": "Expected ',' or ']' after array element in JSON at position 2 (line 1 column 3)"
+  },
+  "status": 500,
+  "bodyError": "Expected ',' or ']' after array element in JSON at position 2 (line 1 column 3)"
+ },
+ {
+  "s": "[1,",
+  "parse": {
+   "error": "Unexpected end of JSON input"
+  },
+  "status": 500,
+  "bodyError": "Unexpected end of JSON input"
+ },
+ {
+  "s": "[1,]",
+  "parse": {
+   "error": "Unexpected token ']', \"[1,]\" is not valid JSON"
+  },
+  "status": 500,
+  "bodyError": "Unexpected token ']', \"[1,]\" is not valid JSON"
+ },
+ {
+  "s": "[1 2]",
+  "parse": {
+   "error": "Expected ',' or ']' after array element in JSON at position 3 (line 1 column 4)"
+  },
+  "status": 500,
+  "bodyError": "Expected ',' or ']' after array element in JSON at position 3 (line 1 column 4)"
+ },
+ {
+  "s": "{\"user\":[1,2,]}",
+  "parse": {
+   "error": "Unexpected token ']', \"{\"user\":[1,2,]}\" is not valid JSON"
+  },
+  "status": 500,
+  "bodyError": "Unexpected token ']', \"{\"user\":[1,2,]}\" is not valid JSON"
+ },
+ {
+  "s": "\"str\"",
+  "parse": {
+   "ok": "str"
+  },
+  "status": 500,
+  "bodyError": "Unexpected token '\"', \"\"str\"\" is not valid JSON"
+ },
+ {
+  "s": "123",
+  "parse": {
+   "ok": 123
+  },
+  "status": 500,
+  "bodyError": "Unexpected token '1', \"123\" is not valid JSON"
+ },
+ {
+  "s": "true",
+  "parse": {
+   "ok": true
+  },
+  "status": 500,
+  "bodyError": "Unexpected token 't', \"true\" is not valid JSON"
+ },
+ {
+  "s": " x",
+  "parse": {
+   "error": "Unexpected token 'x', \" x\" is not valid JSON"
+  },
+  "status": 500,
+  "bodyError": "Unexpected token 'x', \" x\" is not valid JSON"
+ },
+ {
+  "s": "\n\n  {",
+  "parse": {
+   "error": "Expected property name or '}' in JSON at position 5 (line 3 column 4)"
+  },
+  "status": 500,
+  "bodyError": "Expected property name or '}' in JSON at position 5 (line 3 column 4)"
+ },
+ {
+  "s": "{\"a\":\"\u0001\"}",
+  "parse": {
+   "error": "Bad control character in string literal in JSON at position 6 (line 1 column 7)"
+  },
+  "status": 500,
+  "bodyError": "Bad control character in string literal in JSON at position 6 (line 1 column 7)"
+ },
+ {
+  "s": "{\"a\":\"\\x\"}",
+  "parse": {
+   "error": "Bad escaped character in JSON at position 7 (line 1 column 8)"
+  },
+  "status": 500,
+  "bodyError": "Bad escaped character in JSON at position 7 (line 1 column 8)"
+ },
+ {
+  "s": "{\"a\":\"\\u12G4\"}",
+  "parse": {
+   "error": "Bad Unicode escape in JSON at position 10 (line 1 column 11)"
+  },
+  "status": 500,
+  "bodyError": "Bad Unicode escape in JSON at position 10 (line 1 column 11)"
+ },
+ {
+  "s": "{\"a\":\"\\u12\"}",
+  "parse": {
+   "error": "Bad Unicode escape in JSON at position 10 (line 1 column 11)"
+  },
+  "status": 500,
+  "bodyError": "Bad Unicode escape in JSON at position 10 (line 1 column 11)"
+ },
+ {
+  "s": "{\"a\":-}",
+  "parse": {
+   "error": "No number after minus sign in JSON at position 6 (line 1 column 7)"
+  },
+  "status": 500,
+  "bodyError": "No number after minus sign in JSON at position 6 (line 1 column 7)"
+ },
+ {
+  "s": "{\"a\":1.}",
+  "parse": {
+   "error": "Unterminated fractional number in JSON at position 7 (line 1 column 8)"
+  },
+  "status": 500,
+  "bodyError": "Unterminated fractional number in JSON at position 7 (line 1 column 8)"
+ },
+ {
+  "s": "{\"a\":1e}",
+  "parse": {
+   "error": "Exponent part is missing a number in JSON at position 7 (line 1 column 8)"
+  },
+  "status": 500,
+  "bodyError": "Exponent part is missing a number in JSON at position 7 (line 1 column 8)"
+ },
+ {
+  "s": "{\"a\":01}",
+  "parse": {
+   "error": "Unexpected number in JSON at position 6 (line 1 column 7)"
+  },
+  "status": 500,
+  "bodyError": "Unexpected number in JSON at position 6 (line 1 column 7)"
+ },
+ {
+  "s": "{\"a\":1}x",
+  "parse": {
+   "error": "Unexpected non-whitespace character after JSON at position 7 (line 1 column 8)"
+  },
+  "status": 500,
+  "bodyError": "Unexpected non-whitespace character after JSON at position 7 (line 1 column 8)"
+ },
+ {
+  "s": "{\"a\":1} {",
+  "parse": {
+   "error": "Unexpected non-whitespace character after JSON at position 8 (line 1 column 9)"
+  },
+  "status": 500,
+  "bodyError": "Unexpected non-whitespace character after JSON at position 8 (line 1 column 9)"
+ },
+ {
+  "s": "{\"a\":tru}",
+  "parse": {
+   "error": "Unexpected token '}', \"{\"a\":tru}\" is not valid JSON"
+  },
+  "status": 500,
+  "bodyError": "Unexpected token '}', \"{\"a\":tru}\" is not valid JSON"
+ },
+ {
+  "s": "{\"a\":nul}",
+  "parse": {
+   "error": "Unexpected token '}', \"{\"a\":nul}\" is not valid JSON"
+  },
+  "status": 500,
+  "bodyError": "Unexpected token '}', \"{\"a\":nul}\" is not valid JSON"
+ },
+ {
+  "s": "{\"a\":NaN}",
+  "parse": {
+   "error": "Unexpected token 'N', \"{\"a\":NaN}\" is not valid JSON"
+  },
+  "status": 500,
+  "bodyError": "Unexpected token 'N', \"{\"a\":NaN}\" is not valid JSON"
+ },
+ {
+  "s": "{\"a\":Infinity}",
+  "parse": {
+   "error": "Unexpected token 'I', \"{\"a\":Infinity}\" is not valid JSON"
+  },
+  "status": 500,
+  "bodyError": "Unexpected token 'I', \"{\"a\":Infinity}\" is not valid JSON"
+ },
+ {
+  "s": "{\"a\":\"unterminated",
+  "parse": {
+   "error": "Unterminated string in JSON at position 18 (line 1 column 19)"
+  },
+  "status": 500,
+  "bodyError": "Unterminated string in JSON at position 18 (line 1 column 19)"
+ },
+ {
+  "s": "{'a':1}",
+  "parse": {
+   "error": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+  },
+  "status": 500,
+  "bodyError": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+ },
+ {
+  "s": "{\"a\":1}\n\n}",
+  "parse": {
+   "error": "Unexpected non-whitespace character after JSON at position 9 (line 3 column 1)"
+  },
+  "status": 500,
+  "bodyError": "Unexpected non-whitespace character after JSON at position 9 (line 3 column 1)"
+ },
+ {
+  "s": "{\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\":x}",
+  "parse": {
+   "error": "Unexpected token 'x', ...\"aaaaaaaa\":x}\" is not valid JSON"
+  },
+  "status": 500,
+  "bodyError": "Unexpected token 'x', ...\"aaaaaaaa\":x}\" is not valid JSON"
+ },
+ {
+  "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "parse": {
+   "error": "Unexpected token 'x', \"xxxxxxxxxx\"... is not valid JSON"
+  },
+  "status": 500,
+  "bodyError": "Unexpected token 'x', \"xxxxxxxxxx\"... is not valid JSON"
+ },
+ {
+  "s": "{\"é\":é}",
+  "parse": {
+   "error": "Unexpected token 'é', \"{\"é\":é}\" is not valid JSON"
+  },
+  "status": 500,
+  "bodyError": "Unexpected token 'é', \"{\"é\":é}\" is not valid JSON"
+ },
+ {
+  "s": "{\"a\":\"😀\"x}",
+  "parse": {
+   "error": "Expected ',' or '}' after property value in JSON at position 9 (line 1 column 10)"
+  },
+  "status": 500,
+  "bodyError": "Expected ',' or '}' after property value in JSON at position 9 (line 1 column 10)"
+ },
+ {
+  "s": "{\"a\":😀}",
+  "parse": {
+   "error": "Unexpected token '\ud83d', \"{\"a\":😀}\" is not valid JSON"
+  },
+  "status": 500,
+  "bodyError": "Unexpected token '\ud83d', \"{\"a\":😀}\" is not valid JSON"
+ },
+ {
+  "s": "😀",
+  "parse": {
+   "error": "Unexpected token '\ud83d', \"😀\" is not valid JSON"
+  },
+  "status": 500,
+  "bodyError": "Unexpected token '\ud83d', \"😀\" is not valid JSON"
+ },
+ {
+  "s": "{\"a\":1e999}",
+  "parse": {
+   "ok": {
+    "a": null
+   }
+  },
+  "status": 404,
+  "bodyError": null
+ },
+ {
+  "s": "{\"a\":-0}",
+  "parse": {
+   "ok": {
+    "a": 0
+   }
+  },
+  "status": 404,
+  "bodyError": null
+ },
+ {
+  "s": "{\"a\":1.5e-7}",
+  "parse": {
+   "ok": {
+    "a": 1.5e-7
+   }
+  },
+  "status": 404,
+  "bodyError": null
+ },
+ {
+  "s": "{\"a\":\"\\ud800\"}",
+  "parse": {
+   "ok": {
+    "a": "\ud800"
+   }
+  },
+  "status": 404,
+  "bodyError": null
+ },
+ {
+  "s": "{\"user\":{\"email\":\"a@b.c\"}}",
+  "parse": {
+   "ok": {
+    "user": {
+     "email": "a@b.c"
+    }
+   }
+  },
+  "status": 404,
+  "bodyError": null
+ },
+ {
+  "s": "[]",
+  "parse": {
+   "ok": []
+  },
+  "status": 404,
+  "bodyError": null
+ },
+ {
+  "s": "{\"a\":\"tab\there\"}",
+  "parse": {
+   "error": "Bad control character in string literal in JSON at position 9 (line 1 column 10)"
+  },
+  "status": 500,
+  "bodyError": "Bad control character in string literal in JSON at position 9 (line 1 column 10)"
+ },
+ {
+  "s": "{\"a\":1,\"a\":2}",
+  "parse": {
+   "ok": {
+    "a": 2
+   }
+  },
+  "status": 404,
+  "bodyError": null
+ },
+ {
+  "s": "﻿{\"a\":1}",
+  "parse": {
+   "error": "Unexpected token '﻿', \"﻿{\"a\":1}\" is not valid JSON"
+  },
+  "status": 404,
+  "bodyError": null
+ }
+]

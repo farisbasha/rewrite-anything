@@ -1,0 +1,183 @@
+{
+ "key": "rwa-jwt-key",
+ "jwt": [
+  {
+   "t": "",
+   "error": "jwt must be provided"
+  },
+  {
+   "t": "abc",
+   "error": "jwt malformed"
+  },
+  {
+   "t": "a.b",
+   "error": "jwt malformed"
+  },
+  {
+   "t": "abc.def.ghi",
+   "error": "invalid token"
+  },
+  {
+   "t": "a.b.c.d",
+   "error": "jwt malformed"
+  },
+  {
+   "t": "Token",
+   "error": "jwt malformed"
+  },
+  {
+   "t": "a..c",
+   "error": "invalid token"
+  },
+  {
+   "t": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InUiLCJlbWFpbCI6InVAeC55IiwiaWF0IjoxNzk3Nzg5NTYyfQ.-l3C53lgj2FxTEr-hK5gILvgcClL118TtGg7EGgf2dQ",
+   "ok": {
+    "username": "u",
+    "email": "u@x.y",
+    "iat": 1797789562
+   }
+  },
+  {
+   "t": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InVAeC55IiwiaWF0IjoxNzk3Nzg5NTYyfQ.UaMNDO1VynVISTBXGku5Sr4uFe0B4VBEE9WzybhKX4g",
+   "error": "invalid signature"
+  },
+  {
+   "t": "eyJhbGciOiJIUzM4NCIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InVAeC55IiwiaWF0IjoxNzk3Nzg5NTYyfQ.lxhE6KrEPZLYc-T6lm7vC-gh8-rs-uRvYNn0uuSnNOg9AQMN2FweknmvDc-mimxB",
+   "ok": {
+    "email": "u@x.y",
+    "iat": 1797789562
+   }
+  },
+  {
+   "t": "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InVAeC55IiwiaWF0IjoxNzk3Nzg5NTYyfQ.FfW0aQS1yvD_Y7fvvjLn-qHiSKG2NHuCbim-R8ik9PySyZKbU7l6Plpl2lWyy-Ti9W0yyZjx-Z5B77hcCHIBlw",
+   "ok": {
+    "email": "u@x.y",
+    "iat": 1797789562
+   }
+  },
+  {
+   "t": "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJlbWFpbCI6InVAeC55In0.",
+   "error": "jwt signature is required"
+  },
+  {
+   "t": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InVAeC55In0.",
+   "error": "jwt signature is required"
+  },
+  {
+   "t": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InVAeC55IiwiZXhwIjoxNzk3Nzg5NTUyLCJpYXQiOjE3OTc3ODk1NjJ9.BFcIvo0nSr9dIt5oC7akgO4aHZYIDXsfUQE4DLT2OIw",
+   "error": "jwt expired"
+  },
+  {
+   "t": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InVAeC55IiwibmJmIjoxNzk3NzkwNTYyLCJpYXQiOjE3OTc3ODk1NjJ9.tEgW7xcHBueIpJ1ecISOHAibKBNWkN8qwynWsBquiRg",
+   "error": "jwt not active"
+  },
+  {
+   "t": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InVAeC55IiwiZXhwIjoic29vbiJ9.qR6-Svyph6zQjB7hQbVw0D-xj14Y2yjCTMzO4Xw8TfY",
+   "error": "invalid exp value"
+  },
+  {
+   "t": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InVAeC55IiwibmJmIjoibGF0ZXIifQ.x0FVvcMxfIJA9Qck58bIQhHVuq3a83dpfXw6pGC4Udg",
+   "error": "invalid nbf value"
+  },
+  {
+   "t": "eyJhbGciOiJIUzI1NiJ9.anVzdCB0ZXh0.mFDJ-_q3GSjK2Bjt-abdqUJD1jGq1MNAtmMZkygtSmY",
+   "ok": "just text"
+  },
+  {
+   "t": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6NSwiaWF0IjoxNzk3Nzg5NTYyfQ.33E-4O8_bajsGTFF3ufEL0Y5MaGi6h9yKEYR0p5tDjo",
+   "ok": {
+    "email": 5,
+    "iat": 1797789562
+   }
+  },
+  {
+   "t": "bm90IGpzb24.eyJlbWFpbCI6InVAeC55In0.sig",
+   "error": "invalid token"
+  },
+  {
+   "t": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.bm90IGpzb24.sig",
+   "error": "Unexpected token 'o', \"not json\" is not valid JSON"
+  },
+  {
+   "t": "eyJhbGciOiJIUzI1NiJ9.cGxhaW4.sig",
+   "error": "invalid signature"
+  },
+  {
+   "t": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InVAeC55In0.sig",
+   "error": "invalid algorithm"
+  },
+  {
+   "t": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InVAeC55In0.sig",
+   "error": "invalid signature"
+  },
+  {
+   "t": "eyJ.eyJ.sig",
+   "error": "invalid token"
+  },
+  {
+   "t": "ab$.cd.ef",
+   "error": "invalid token"
+  }
+ ],
+ "bcrypt": [
+  {
+   "p": "<undefined>",
+   "h": "x",
+   "hash": "data and salt arguments required",
+   "compare": "data and hash arguments required"
+  },
+  {
+   "p": null,
+   "h": "x",
+   "hash": "data and salt arguments required",
+   "compare": "data and hash arguments required"
+  },
+  {
+   "p": 5,
+   "h": "x",
+   "hash": "data must be a string or Buffer and salt must either be a salt string or a number of rounds",
+   "compare": "data and hash must be strings"
+  },
+  {
+   "p": {},
+   "h": "x",
+   "hash": "data must be a string or Buffer and salt must either be a salt string or a number of rounds",
+   "compare": "data and hash must be strings"
+  },
+  {
+   "p": "pw",
+   "h": "<undefined>",
+   "hash": "OK",
+   "compare": "data and hash arguments required"
+  },
+  {
+   "p": "pw",
+   "h": null,
+   "hash": "OK",
+   "compare": "data and hash arguments required"
+  },
+  {
+   "p": "pw",
+   "h": 5,
+   "hash": "OK",
+   "compare": "data and hash must be strings"
+  },
+  {
+   "p": true,
+   "h": "x",
+   "hash": "data must be a string or Buffer and salt must either be a salt string or a number of rounds",
+   "compare": "data and hash must be strings"
+  },
+  {
+   "p": [],
+   "h": "x",
+   "hash": "data must be a string or Buffer and salt must either be a salt string or a number of rounds",
+   "compare": "data and hash must be strings"
+  }
+ ],
+ "longPasswordCut": {
+  "hash72": "$2b$10$A0VgyYlxnEHplSn2c.beYOetcdCdKG4.Vn7X30AiHSIVUEDPpsZce",
+  "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxTAIL",
+  "compare": true
+ }
+}

@@ -114,3 +114,12 @@ states count: they are where ports differ. -->
 ## Amendments
 
 <!-- Empty until the port starts. Each change after that: date, what changed, why. Never change a criterion to fit a result. -->
+
+- 20 Dec, amendment 1: the prediction for `json-charset-dropped` was wrong. A local preflight of the planted defects
+  on the finished port (Mac, both sides native, `--no-probes --noise-runs 0`) found it: 257 low findings
+  "content type parameters are \"(none)\" on fastapi, \"charset=utf-8\" on express". The judge compares the
+  parameters as sent (`src/modes/api/compare/headers.ts`); the sentence in `docs/trust/comparator-api-headers.md`
+  that `charset=utf-8` on JSON is the same as none, which the prediction relied on, does not match it. The planted
+  defect table now expects it caught; this amendment keeps the original prediction visible. No criterion changed, no
+  request added: the corpus is the four imported sources above.
+

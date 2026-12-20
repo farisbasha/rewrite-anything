@@ -1,0 +1,13 @@
+# The port (Python 3.12: FastAPI on uvicorn, SQLAlchemy 2 with psycopg 3, bcrypt). This Dockerfile always comes from
+# the judge checkout. It reads the original's environment (DEV_DB_*, JWT_KEY, PORT) from the rig.
+FROM mirror.gcr.io/library/python:3.12-slim-bookworm
+WORKDIR /srv
+# Dependencies first, in their own layer: the seeded-defect runner rebuilds the port once per defect.
+COPY requirements.txt ./
+# RWA_FRESH=1 (the monthly fresh re-proof) installs the newest release of every dependency instead of the pins.
+ARG RWA_FRESH=0
+RUN if [ "$RWA_FRESH" = 1 ]; then sed 's/[=<>~].*//' requirements.txt > /tmp/req.txt; else cp requirements.txt /tmp/req.txt; fi \
+ && pip install --retries 10 --timeout 60 --no-cache-dir -r /tmp/req.txt
+COPY app ./app
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-3001} --no-access-log"]

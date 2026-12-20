@@ -1101,7 +1101,7 @@ conveniences answer differently from Express (Pydantic's 422 `{"detail": [...]}`
 redirect, its case-sensitive paths, `CORSMiddleware` only for requests with an `Origin`), so the port keeps Express's
 behaviour in front of FastAPI and reads request values as JavaScript values.
 
-Status: experimental until the proof is in the ledger (see `proof/README.md`). Planned on one application: the
+Status: experimental until the proof is in the ledger (see `proof/README.md`). Measured on one application: the
 RealWorld backend on Express 5, Sequelize 6 and Postgres (19 endpoints), the original the other express-to-* packs use.
 It does not cover streaming, uploads, websockets, background jobs, load or other ORMs.
 
@@ -1138,6 +1138,9 @@ Ids are short; the full id is `express-to-fastapi/<id>`. Cite them in your mappi
 | [checklists/per-unit.md](checklists/per-unit.md) | port, fix | all | `per-unit.*` (6) |
 | [checklists/pre-port.md](checklists/pre-port.md) | plan, scaffold | all | `pre-port.*` (5) |
 | [mappings/original.md](mappings/original.md) | plan, scaffold, port | all | `original.*` (8) |
+| [mappings/routing.md](mappings/routing.md) | scaffold, port, fix | routing, headers, errors, auth | `routing.*` (8), `errors.*` (2), `auth.*` (2) |
+| [mappings/runtime.md](mappings/runtime.md) | port, fix | requests, errors, validation | `js.*` (12) |
+| [mappings/data.md](mappings/data.md) | scaffold, port, fix | data | `data.*` (10) |
 
 ---
 

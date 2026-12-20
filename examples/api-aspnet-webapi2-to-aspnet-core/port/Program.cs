@@ -20,6 +20,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
+if (args.Length > 0 && args[0] == "--clock-probe") { ClockProbe(); return; }
 var builder = WebApplication.CreateBuilder(args);
 builder.WebHost.ConfigureKestrel(o => o.AddServerHeader = false);
 builder.Logging.ClearProviders();
@@ -97,8 +98,51 @@ static void LogSchema(WebApplication app, string connectionString)
     {
         Console.WriteLine("schema: " + e.ToString());
     }
-    // clock diagnostics under libfaketime: a 200 ms timed wait, measured with the monotonic Stopwatch
+    // clock diagnostics under libfaketime: the same probe in child processes with libfaketime variants
+    Console.WriteLine("clock: glibc " + GnuLibcVersion() + "; LD_PRELOAD " + Environment.GetEnvironmentVariable("LD_PRELOAD"));
+    var variants = new (string Name, string Key, string Value)[]
+    {
+        ("as-is", null, null),
+        ("force-fix-0", "FAKETIME_FORCE_MONOTONIC_FIX", "0"),
+        ("force-fix-1", "FAKETIME_FORCE_MONOTONIC_FIX", "1"),
+        ("debug", "FAKETIME_DEBUG", "1"),
+        ("no-preload", "LD_PRELOAD", ""),
+        ("running-clock", "FAKETIME", "@2026-06-01 12:00:00"),
+    };
+    foreach (var v in variants)
+    {
+        try
+        {
+            var psi = new System.Diagnostics.ProcessStartInfo("dotnet") { RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false };
+            psi.ArgumentList.Add(typeof(HomeCinemaContext).Assembly.Location);
+            psi.ArgumentList.Add("--clock-probe");
+            if (v.Key != null) psi.Environment[v.Key] = v.Value;
+            using var p = System.Diagnostics.Process.Start(psi);
+            string o = p.StandardOutput.ReadToEnd(), e = p.StandardError.ReadToEnd();
+            p.WaitForExit(20000);
+            Console.WriteLine("clock[" + v.Name + "]: " + o.Replace("\n", " | ") + " ERR " + e.Replace("\n", " | "));
+        }
+        catch (Exception e) { Console.WriteLine("clock[" + v.Name + "]: " + e.Message); }
+    }
+}
+
+static void ClockProbe()
+{
     var sw = System.Diagnostics.Stopwatch.StartNew();
     new System.Threading.ManualResetEventSlim(false).Wait(200);
-    Console.WriteLine("clock: timed wait 200 ms took " + sw.ElapsedMilliseconds + " ms; UtcNow " + DateTime.UtcNow.ToString("o"));
+    long a = sw.ElapsedMilliseconds; sw.Restart();
+    System.Threading.Thread.Sleep(200);
+    long b = sw.ElapsedMilliseconds; sw.Restart();
+    System.Threading.Tasks.Task.Delay(200).Wait();
+    long c = sw.ElapsedMilliseconds; sw.Restart();
+    lock (typeof(Program)) System.Threading.Monitor.Wait(typeof(Program), 200);
+    long d = sw.ElapsedMilliseconds;
+    Console.WriteLine("mres " + a + " sleep " + b + " delay " + c + " monitor " + d + " utc " + DateTime.UtcNow.ToString("o"));
+}
+
+[System.Runtime.InteropServices.DllImport("libc", EntryPoint = "gnu_get_libc_version")]
+static extern IntPtr gnu_get_libc_version();
+static string GnuLibcVersion()
+{
+    try { return System.Runtime.InteropServices.Marshal.PtrToStringAnsi(gnu_get_libc_version()); } catch (Exception e) { return e.Message; }
 }

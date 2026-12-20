@@ -30,4 +30,5 @@ commands:
   - run: npx rewrite-anything doctor
     purpose: Check the machine before the first port.
 # Status is never typed here: it is computed from the proof ledger (docs/proof-ledger.md).
-proof: {}
+proof:
+  report: proof/results/hosted-50684441189.proof-report.v0.json   # the hosted branch run; the ledger entry comes from the run on main

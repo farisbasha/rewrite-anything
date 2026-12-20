@@ -47,6 +47,15 @@ difference, one entry. Card: `harness/contrib/pack/3-port.md`.
     `App`'s layout effect scrolled to the top, and kept the footer's offset. The macOS run passed this state: whether a scroll
     event arrives after the reset is a race. Fix: the state starts at 0 and reads the offset in its effect
     (`src/site/Layout.tsx`).
+12. Second hosted run (run 50684441189, `failOn: any`, the port after entry 11): 58 of 58 results pass. The phone's noise floor
+    was 3 px in this run (the two original captures differed on all three attempts; the measured floor was 3 px); `contact-short` on the phone
+    differed by 3 px and passed within it. Every other result 0 px. The capture job took 26 min 49 s against 8 min 41 s in
+    run 50678571856 with the same flow (the hosted runner, not the port), 3 minutes under the job's 30-minute limit; the judge
+    27 min 54 s of its 45. A ledger run on a slow runner can time out: the answer is a rerun, never fewer states after the
+    pre-registration.
+13. The first planted-defect run (50678885684) was started on the port before entry 11 and cancelled after two hours: its
+    control row includes `blog-newsletter`, so its verdicts would describe a port that is not the one submitted. Rerun on the
+    final port.
 
 ## Turned into rules
 
@@ -66,3 +75,5 @@ difference, one entry. Card: `harness/contrib/pack/3-port.md`.
   capture never sees.
 - Entry 9: the lone `?` is a React Router detail with no visible effect; noted for a future flow that compares addresses.
 - Entry 10: a local machine's load, not the port.
+- Entry 12: runner speed; the time budget is already pre-port.07.
+- Entry 13: the order of runs, not the port.

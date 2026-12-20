@@ -1,0 +1,39 @@
+# From the wanted catalogue (packs/wanted.yaml, entry angular-to-vue): Vue keeps HTML templates like Angular's, without modules and dependency injection.
+# Proof: web. Difficulty M: Templates are close; DI, modules and RxJS-based services need rework.
+# Pack manifest, schema v0 (src/core/schema/pack.v0.json). Packs hold knowledge, never engine code.
+# Run `rwa pack check packs/angular-to-vue` after every change. Each unfinished marker is a warning until you remove it.
+schema_version: 0
+id: angular-to-vue
+title: "Angular to Vue"
+mode: app
+from:
+  framework: angular
+  tested_versions: ["Angular 21.2 (standalone components, signals, zoneless, RxJS 7.8, functional guards and interceptors, reactive forms, path routing)", "headless Chrome (desktop 1280 x 900 and phone 384 x 762)"]
+to:
+  framework: vue
+  platform: web
+  tested_versions: ["Vue 3.5 with Vue Router 5, Pinia 4 and Vite 8 (planned in proof/PREREG.md; set to the built versions with the port)"]
+profiles: []
+driver: web
+comparator: structural
+maintainers:
+  - farisbasha
+targets_schema:
+  proof_report: 0
+entry:
+  skill: SKILL.md
+  poster: poster.json
+examples:
+  licence: MIT
+  source: https://github.com/realworld-apps/angular-realworld-example-app
+commands:
+  - run: npx rewrite-anything web capture <url|built-app-dir> --flow flow.json --device desktop-1280 --out out/desktop/angular
+    purpose: Capture the Angular original in headless Chrome at desktop size, one screenshot and one element tree per state.
+  - run: npx rewrite-anything web capture <url|built-app-dir> --flow flow.json --device desktop-1280 --out out/desktop/vue
+    purpose: Capture the Vue port with the same flow in the same browser.
+  - run: npx rewrite-anything web compare out/desktop/angular out/desktop/vue --pixel --device desktop-1280 --noise out/desktop/angular,out/desktop/angular-b --diff-dir out/desktop/diff
+    purpose: Replica check with the pixel budget measured from the original against itself (0 px when clean), diff images for the failures.
+  - run: npx rewrite-anything web compare out/desktop/angular out/desktop/vue --noise out/desktop/angular,out/desktop/angular-b
+    purpose: Structural check (texts, controls, order, geometry, colours) with the noise floor from a second capture of the original.
+# Status is never typed here: it is computed from the proof ledger (docs/proof-ledger.md).
+proof: {}

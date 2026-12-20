@@ -57,6 +57,8 @@ found a difference, add one entry. Then turn the entries that will happen again 
   on Python 3.12): the same 20 results, exit 0 (every result as the table expects). `DEFECTS.md`.
 - 13. Schema check: `pg_dump -s` of the original's database and of the port's after the local run differ only in the
   random `\restrict` token pg_dump 17 writes. `data.01`.
+- 14. Hosted proof, run 50665908226 (GitHub ubuntu runner, Docker, the image from `rig/Dockerfile.new`, Python
+  3.12.16): 675 of 675, noise 0 of 650, the same numbers as the local run of entry 10. Its report is the one committed.
 
 ## Turned into rules
 
@@ -77,4 +79,4 @@ found a difference, add one entry. Then turn the entries that will happen again 
 ## Not turned into rules
 
 - Entry 7: a start-up self-check of this port, not a behaviour of either side.
-- Entries 10 to 12: results, not behaviour.
+- Entries 10 to 12 and 14: results, not behaviour.

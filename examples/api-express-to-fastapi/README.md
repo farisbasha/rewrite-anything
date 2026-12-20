@@ -3,12 +3,14 @@
 A FastAPI port of an Express backend, compared with the original by `rwa prove api`. Pack:
 [packs/express-to-fastapi](../../packs/express-to-fastapi).
 
-Status: a local run only so far (20 Dec 2026, Mac, both sides native, not the Docker rig): 675 of 675 items pass, no
-finding, noise floor 0 of 650. The hosted run's numbers replace this line when it has run.
+A hosted run on a GitHub ubuntu runner (Docker, the branch of the pull request): run
+[50665908226](https://github.com/farisbasha/rewrite-anything/actions/runs/50665908226). Report:
+[results/proof-report.v0.json](results/proof-report.v0.json), board: [results/report.html](results/report.html), agent
+file: `results/findings.json`. The pack's status comes from the ledger run from `main`, not from this run.
 
 | old | new | items passing | findings (high / medium / low) | noise floor |
 |---|---|---|---|---|
-| Express 5.2 + Sequelize 6 + Postgres 17 | FastAPI 0.168 + SQLAlchemy 2.1 + psycopg 3.3 on Python 3.12, Postgres 17 | 675 of 675 (local) | 0 / 0 / 0 | 0 of 650 (local) |
+| Express 5.2 + Sequelize 6 + Postgres 17 | FastAPI 0.168 + SQLAlchemy 2.1 + psycopg 3.3 on Python 3.12, Postgres 17 | 675 of 675 (verdict `pass`) | 0 / 0 / 0 | 0 of 650 requests differ between two runs of the original |
 
 The original is the `backend/` of [TonyMckes/conduit-realworld-example-app](https://github.com/TonyMckes/conduit-realworld-example-app)
 (MIT) at the commit in `pins.env`, the original of the other express-to-* proofs. The plan was committed before the port:
@@ -39,6 +41,13 @@ the collection, so some requests use a variable neither side could capture. It n
 - SQLAlchemy 2: declarative models create the schema `sequelize.sync()` creates; Core for writes; the statements whose
   text shows in an answer (request values as literals, `LIMIT NaN`, lists without `ORDER BY`) are sent as Sequelize
   writes them (`data.*`).
+
+## Planted defects
+
+Hosted run [50663625555](https://github.com/farisbasha/rewrite-anything/actions/runs/50663625555): a clean baseline,
+then 20 planted defects one at a time; **19 of 20 caught**, each as the table expects. The miss was predicted before
+the port: no request sends a password longer than 72 bytes; `tests/test_libs.py` covers it. Table:
+[DEFECTS.md](../../packs/express-to-fastapi/proof/DEFECTS.md).
 
 ## Reproduce it
 

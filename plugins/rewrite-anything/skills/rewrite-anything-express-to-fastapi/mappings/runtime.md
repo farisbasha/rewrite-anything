@@ -25,4 +25,4 @@ differ in small ways that change those answers. Each row is checked by a unit te
 | js.11 | the query: node's `querystring`, a repeated key an array, a bad escape kept, bad bytes U+FFFD | `query_parse` with `unquote(errors="replace")` | Starlette's `request.query_params` keeps the last value of a repeated key. | `test_query`; `quirks/10` |
 | js.12 | node `bcrypt` 6: "data and salt arguments required", "data and hash must be strings", cost 10, input cut at 72 bytes | `app/passwords.py` raises the same texts and cuts first | The Python `bcrypt` 5 raises `ValueError` over 72 bytes. | `tests/test_libs.py`; defect `bcrypt-long-password-error` |
 
-Calibrated: Node 22.24, body-parser 2.2.2, bcrypt 6.0.0 against Python 3.12 to 3.14, bcrypt 5.1.
+Calibrated: Node 22.24, body-parser 2.2.2, bcrypt 6.0.0 against Python 3.12 (hosted image) and 3.14 (unit tests), bcrypt 5.1.

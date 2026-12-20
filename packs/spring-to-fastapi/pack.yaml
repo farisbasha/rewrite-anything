@@ -1,0 +1,37 @@
+# From the wanted catalogue (packs/wanted.yaml, entry spring-to-fastapi): FastAPI generates the OpenAPI document from type hints, as springdoc does from annotations.
+# Proof: api. Difficulty M: DTO validation maps to Pydantic; error bodies and date formats must match Jackson's.
+# Pack manifest, schema v0 (src/core/schema/pack.v0.json). Packs hold knowledge, never engine code.
+# Run `rwa pack ready spring-to-fastapi` after every change: it lists what is still open. Each unfinished marker is a warning.
+schema_version: 0
+id: spring-to-fastapi
+title: "Spring Boot to FastAPI"
+mode: api
+from:
+  framework: spring
+  tested_versions: ["Spring Boot 2.6.3", "Spring Security 5.6", "MyBatis 3", "SQLite (sqlite-jdbc 3.36)", "Java 11"]
+to:
+  framework: fastapi
+  tested_versions: ["FastAPI 0.168", "Starlette 1.10", "uvicorn 0.58", "SQLAlchemy 2.1", "Python 3.12"]
+profiles: []
+maintainers:
+  - farisbasha
+targets_schema:
+  proof_report: 0
+entry:
+  skill: SKILL.md
+  poster: poster.json
+examples:
+  licence: MIT
+  source: https://github.com/gothinkster/spring-boot-realworld-example-app
+commands:
+  - run: npx rewrite-anything doctor
+    purpose: Check the machine before the first port.
+  - run: npx rewrite-anything prove api --config rewrite-anything.api.json
+    purpose: Replay the corpus against the original and the port, then diff responses, database rows and the access matrix.
+# Status is never typed here: it is computed from the proof ledger (docs/proof-ledger.md).
+# After your proof run: copy out/proof-report.v0.json and out/report.html into examples/api-spring-to-fastapi/results/ and
+# uncomment the next three lines, then run `rwa report validate` on the report (docs/api-proofs.md, "Add another pair").
+# proof:
+#   report: ../../examples/api-spring-to-fastapi/results/proof-report.v0.json
+#   board: ../../examples/api-spring-to-fastapi/results/report.html
+proof: {}

@@ -54,8 +54,10 @@ Not covered on iOS:
 - **The blinking caret.** Both sides show a steady caret in capture mode (`PREREG-IOS.md`).
 - Planted defects d6 and d7, which are on stats: not run on iOS.
 
-Ledger run on main 50417528490 (19 Dec, the port of #738): **1 of 3** (today 98.07 % close, habit 99.47 % pass, new 99.49 % close),
-recorded as `fail`. Newest branch run, 50425916771 (`f2e/ios-next`, not a ledger run): **1 of 3 pass**.
+Newest ledger run on main: 50452693661 (19 Dec, the port of #762), **1 of 3**, recorded as `fail`; its numbers are the table below
+(the same as branch run 50425916771). The earlier ledger run 50417528490 (the port of #738) was today 98.07 % close, habit 99.47 %
+pass, new 99.49 % close. With the frame check clipped to the visible scroll viewport (`docs/trust/frames-scroll-clip.md`), the
+recorded inputs of 50452693661 re-judge to 3 of 3; that counts only after a new ledger run on main.
 
 | Screen | Verdict | Ink match | Largest cluster | What is left |
 |---|---|---|---|---|

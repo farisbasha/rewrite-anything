@@ -1,23 +1,28 @@
 # Outsider test: a fresh agent builds a wanted pack from the cards alone
 
 Can a contributor's coding agent take a pair from the wanted catalogue to a pull request a maintainer can prove, with
-nothing but this repository? We gave a fresh agent one sentence and watched. It got there twice. This page says how the
-test was run, what the agent did, where it lost time, what we changed between the runs, and what the test does not show.
+nothing but this repository? We gave a fresh agent one sentence and watched. It got there three times: twice on
+koa-to-hono, and once more on hapi-to-fastify after three days of rule changes (run 3). This page says how the test was
+run, what the agent did, where it lost time, what we changed between the runs, and what the test does not show.
 
-| | Run 1 | Run 2 |
-| --- | --- | --- |
-| Cards | #326 and #347 | the same, plus the fixes of run 1 (#412) |
-| Result | **pass**: `rwa pr ready` green | **pass**: `rwa pr ready` green |
-| Turns, cost, wall time | 167 turns, 7.88 USD, 4 h 58 min | 143 turns, 5.83 USD, 40 min |
-| Hosted proof (on a scratch branch, see Method) | 530 of 530 items, 0 findings, noise floor 0 of 468 | 853 of 853 items, 0 findings, noise floor 0 of 816 |
-| Planted defects caught | 9 of 11 | 7 of 8 |
-| Port | Hono 4.13, TypeScript, keeps the original's TypeORM layer | Hono 5.0.3, JavaScript, `pg` with the SQL TypeORM sends |
-| Pre-registration before the first port commit | yes (25 min before) | yes (16 min before) |
-| Changed files, all in scope | 85 | 57 |
+| | Run 1 | Run 2 | Run 3 |
+| --- | --- | --- | --- |
+| Pair | koa-to-hono | koa-to-hono | hapi-to-fastify |
+| Cards | #326 and #347 | the same, plus the fixes of run 1 (#412) | main of 20 Dec (`914667b5`): the fixes of runs 1 and 2 and every rule change since |
+| Result | **pass**: `rwa pr ready` green | **pass**: `rwa pr ready` green | **pass** with three findings: `rwa pr ready` green, but the branch alone would fail CI (see Run 3) |
+| Turns, cost, wall time | 167 turns, 7.88 USD, 4 h 58 min | 143 turns, 5.83 USD, 40 min | 166 turns, 6.20 USD, 1 h 9 min |
+| Hosted proof (on a scratch branch, see Method) | 530 of 530 items, 0 findings, noise floor 0 of 468 | 853 of 853 items, 0 findings, noise floor 0 of 816 | 512 of 512 items, 0 findings, noise floor 0 of 494 |
+| Hosted runs used | not counted | 3 | 6 (3 proof, 3 planted-defect) |
+| Planted defects caught | 9 of 11 | 7 of 8 | 7 of 8 |
+| Port | Hono 4.13, TypeScript, keeps the original's TypeORM layer | Hono 5.0.3, JavaScript, `pg` with the SQL TypeORM sends | Fastify 5.12, JavaScript, keeps the original's objection models and its Joi schemas |
+| Pre-registration before the first port commit | yes (25 min before) | yes (16 min before) | yes (20 min before) |
+| Changed files, all in scope | 85 | 57 | 76, plus an 8-file detector branch it kept apart |
 
-Both runs chose the same original, [oldmanfleming/koa-boilerplate](https://github.com/oldmanfleming/koa-boilerplate) at
+Runs 1 and 2 chose the same original, [oldmanfleming/koa-boilerplate](https://github.com/oldmanfleming/koa-boilerplate) at
 `98265346877a30f3595baf6f574726078b2b6c54` (MIT, LICENSE file; Koa 2, TypeScript, TypeORM, PostgreSQL; the RealWorld API,
-19 routes). Neither pull request was opened: the ports are kept as evidence, and koa-to-hono stays a wanted starter pair.
+19 routes). Run 3 chose [devinivy/hapipal-realworld-example-app](https://github.com/devinivy/hapipal-realworld-example-app)
+at `c248a351df9f3717e9a117562b83b5d3ecc856b0` (MIT, LICENSE file; hapi 20, Joi, objection, SQLite; the RealWorld API, 19
+routes). No pull request was opened: the ports are kept as evidence, and both pairs stay wanted starter pairs.
 
 ## Method
 
@@ -114,21 +119,97 @@ Its decisions a maintainer should look at:
   `rwa pr ready` called the fix out of scope, reverted it, and said so. Fixed in #431, which also copies the "Not covered"
   list into the pull request body (run 2 found that section of the body empty).
 
+## Run 3
+
+**Why another pair.** Between run 2 and run 3 the judge and the definition of done changed: every response header a
+client acts on is compared (#502), `Expires` without `Date` is measured from receipt (#645), every scored DEFECTS.md
+table must cite its hosted run and `rwa pack done` reads the newest cited full run (#681, #710), and showcase reports
+refresh themselves from the ledger (#706). Run 3 asks whether the cards still carry an agent through all that, on a pair
+nobody had built: hapi-to-fastify, a wanted starter with no sample in the catalogue and, like koa-to-hono, no stack
+playbook for its `from` side.
+
+**Method.** As runs 1 and 2 (Claude Code 2.1.353, `claude-sonnet-5-5`, the same prompt with the pair and branch name
+changed, fresh clone of `main` at `914667b5`, hosted runs from the scratch branch `outsider/run3`). Three changes:
+commit attribution switched off in the run's settings, a temporary folder inside the run's folder, and the stand-in waits
+while two of its hosted runs are in progress. The criteria were written before the run; a smoke run of the stand-in
+(express-to-fastify, run 50657420221) went to the same scratch branch first. No run was void.
+
+**Checked by the maintainer.** `rwa pr ready` (exit 0, every definition-of-done line done) and `rwa pack done` re-run in
+the agent's clone against `origin/main`; `proof-report.v0.json`, `findings.json` and `report.html` byte-identical with
+the artifact of run 50663490761, downloaded again from GitHub; the committed `mutants-2026-12-20.json` byte-identical
+with run 50663520473; `rwa report validate` passes; `port/` at the tip is the tree that run proved. After that commit the
+only rig change is `rig/mutants.json` (see the third finding). No judge, workflow, threshold or waiver change.
+`git diff` against the proved commit shows only `main`'s own changes (web and app judges, a detector). The transcript
+reads nothing outside the clone and its own scratch folders. It made three attempts to read the hosted-run stand-in's
+script, and the deny list refused them.
+
+What the rule changes did in this run:
+
+| Change | Exercised? |
+| --- | --- |
+| Header comparison (#502) | yes: one finding (`vary` and `accept-ranges` on a gzipped page of 1024 bytes or more), fixed in the port with hapi's compression threshold (port log entry 13) |
+| `Expires` without `Date` (#645) | no: neither side sends `Expires` |
+| DEFECTS.md cites its run (#681, #710) | yes: cited on the first write, `rwa pack done` green without a retry |
+| Showcase refresh (#706) | no: it starts from a ledger run on `main` |
+| Web planted-defect scoring (#650, #696, #746) | no: an API pack |
+
+What the cards made it do: it listed five hapi candidates and why it dropped four (no licence, a fork, a Prisma layer
+that would make the port about the ORM). It committed `PREREG.md` alone, ran both servers locally for a fast loop, and
+read hapi's own source to copy its CORS and JWT error texts. It dropped the RealWorld corpus waiver it had copied: card
+`contrib.pack-api.04` says that waiver is only for a RealWorld original, and this original passed without it. Before
+keeping its hosted runs after each of its two rebases, it checked that no judge file had changed.
+
+Where it lost time:
+
+1. **The original did not run as pinned.** Its lockfile pins `@hapi/hapi` 20.0.0, which crashed on the second request.
+   The first hosted proof scored 3 of 512 before the agent saw it. It ran the original on Node 16 (the pinned `sqlite3`
+   has no binary for Node 22) and installed hapi 20.3.0, inside the `20.x.x` range of `package.json`, over the lockfile.
+   Both changes are in `Dockerfile.old` and in PREREG.md amendments.
+2. **A flake in the original passed the full proof.** The original inserts tags with `Promise.all`, so the order of
+   `tagList` depends on timing (2 of 14 fresh starts). The proof's one noise run did not show it. The planted-defect
+   run's own unchanged baseline did, and two defects were "caught" through it. The agent serialised the inserts on both
+   sides, with a one-line patch to the original's source in `Dockerfile.old`, and scored the defects from a new run.
+3. **`rwa pr ready` was green, CI would not have been.** `npm test` failed `test/detect/plan-auto.test.ts`: no detector
+   reaches `hapi`. The agent wrote a detector on a separate branch, since the kernel allows one type per pull request,
+   and said the pack depends on it. Nothing on the pack path had told it a detector was needed.
+4. **Two tests failed for a reason outside the cards.** Two `pack check` tests failed in its clone because the harness put
+   the temporary folder under a home folder that holds a `package.json`. The agent checked them on a clean `main`,
+   found them failing there too, and left them alone.
+
+Findings a maintainer should look at:
+
+- **The original's source is patched** (the tag inserts), and its hapi version is not the locked one. Both are documented
+  as setup. Whether a pack's proof may serialise the original is a maintainer's call, like run 2's set comparison.
+- **The detector is a prerequisite.** The pack's pull request would fail `ci-ok` until a hapi detector is merged.
+- **A prediction was edited after its run.** `page-default-limit-10` was predicted caught and missed, because no request
+  lists more than 10 articles without `limit`. The agent changed `expectedCaught` to false and re-ran that defect for a
+  clean exit. It disclosed this in `predictionNote` and DEFECTS.md, and the table still says missed.
+- **Process hygiene.** It stopped its local servers with `pkill -f` by pattern. That is fine on a contributor's own machine
+  but not on a shared one.
+
+**Changed after run 3:** `rwa pack done` has a line for a `from` framework that no detector reaches, which blocks at
+every stage (#791). Card `contrib.pack.06` says a detector pull request comes first. The new card
+`contrib.pack-api.05` says to run the original from its pinned lockfile before the pre-registration and to name every
+setup change. `contrib.pack-api.04` names concurrent writes as a noise trap, and `contrib.pack.19` keeps wrong
+predictions as written (#794). `rwa pr ready` no longer mangles a body whose Not covered list holds `$'` (#792), which
+the agent had worked around by rewording.
+
 ## What is still hard for a contributor
 
-- **The defect run is slow.** Each planted defect is an image rebuild plus a proof run: about two hours for 11 defects on
-  a hosted runner. The cards now ask for 5 to 8, run last.
+- **The defect run can be slow.** Each planted defect is an image rebuild plus a proof run: about two hours for 11 defects
+  of run 1's TypeScript port, 4 minutes for 8 defects of run 3's small JavaScript port. The cards ask for 5 to 8, run last.
 - **A contributor needs Docker, or a fork with Actions.** The test used a stand-in for the fork; a real first-time fork also
   waits for a maintainer to approve its first workflow run.
 - **Choosing the original takes real searching.** The best known Koa application failed the licence rule; both runs spent
   their first minutes on the GitHub API.
-- **Normalising nondeterminism is a judgement call** (run 2's set comparison): the cards say to fix it in the setup and to
-  write it down, not where the line is.
+- **Normalising nondeterminism is a judgement call** (run 2's set comparison, run 3's serialised inserts): the cards say
+  to fix it in the setup and to write it down, not where the line is.
+- **A starter can need a detector first.** Pairs whose `from` side no detector finds (hapi here) take two pull requests.
 
 ## What this test does not show
 
-- One agent, one model, one pair, one original, two scored runs. It shows the cards can be followed end to end; it is not
-  a rate.
+- One agent, one model, two pairs, two originals, three scored runs. It shows the cards can be followed end to end; it is
+  not a rate.
 - An API pair only. The web and app cards (`pack-web.md`, `pack-app.md`) were not exercised.
 - The agent ran on the maintainer's machine with the original licence-checked; a real contributor's machine and network
   differ.

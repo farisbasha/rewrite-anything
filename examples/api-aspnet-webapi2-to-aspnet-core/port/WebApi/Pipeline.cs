@@ -153,10 +153,15 @@ namespace HomeCinema.WebApi
         }
     }
 
-    /// <summary>Never matches a URL: the conventional route's endpoints are chosen by WebApiDispatcher, not by routing.</summary>
+    /// <summary>
+    /// Never matches an incoming URL: the conventional route's endpoints are chosen by WebApiDispatcher, not by routing.
+    /// It passes for UrlGeneration, the direction DefaultRoutePatternTransformer.SubstituteRequiredValues checks when
+    /// the conventional endpoints are built; a false there leaves the route without endpoints.
+    /// </summary>
     public sealed class NeverMatchConstraint : IRouteConstraint
     {
-        public bool Match(HttpContext httpContext, IRouter route, string routeKey, RouteValueDictionary values, RouteDirection routeDirection) => false;
+        public bool Match(HttpContext httpContext, IRouter route, string routeKey, RouteValueDictionary values, RouteDirection routeDirection)
+            => routeDirection == RouteDirection.UrlGeneration;
     }
 
     // ------------------------------------------------------------------------------------------------------------

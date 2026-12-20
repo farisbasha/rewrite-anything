@@ -1,0 +1,71 @@
+name: Desktop spike (measurement, never merged)
+on:
+  push:
+    branches: [desktop/spike-aa]
+permissions:
+  contents: read
+jobs:
+  spike:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      FONTCONFIG_FILE: ${{ github.workspace }}/spike/desktop/fonts.conf
+      DISPLAY: ':99'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+      - name: System packages
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q xvfb xdotool imagemagick fonts-dejavu-core libwebkit2gtk-4.1-dev webkit2gtk-driver \
+            build-essential libssl-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev
+          dpkg -l | grep -E 'libwebkit2gtk-4.1-0|webkit2gtk-driver|fonts-dejavu-core|xvfb ' | awk '{print $2, $3}'
+      - name: rwa
+        run: npm ci && npm run build
+      - name: Electron
+        run: |
+          npm i --no-save --prefix "$RUNNER_TEMP/el" electron@latest >/dev/null
+          echo "ELECTRON_BIN=$RUNNER_TEMP/el/node_modules/electron/dist/electron" >> "$GITHUB_ENV"
+          cat "$RUNNER_TEMP/el/node_modules/electron/package.json" | grep '"version"'
+      - name: Tauri app and tauri-driver
+        run: |
+          cd spike/desktop/tauri
+          mkdir -p src-tauri/icons && convert -size 64x64 xc:'#2f6fed' png32:src-tauri/icons/icon.png
+          npm i --no-save @tauri-apps/cli@2 >/dev/null
+          npx tauri --version
+          npx tauri build --no-bundle 2>&1 | tail -5
+          ls -la src-tauri/target/release/spike
+          cargo install tauri-driver --locked 2>&1 | tail -2
+          grep -A1 'name = "tauri"$' src-tauri/Cargo.lock; grep -A1 'name = "wry"$' src-tauri/Cargo.lock
+      - name: Xvfb
+        run: |
+          Xvfb :99 -screen 0 1920x1080x24 -dpi 96 -nolisten tcp &
+          sleep 2
+          mkdir -p /tmp/rwa-desktop-fc-cache && fc-match sans-serif && fc-match system-ui && fc-list | wc -l
+      - name: Capture
+        run: |
+          D=dist
+          for r in a b; do
+            PIPE_PROBE=$([ $r = a ] && echo 1 || echo) node spike/desktop/capture.mjs electron "$PWD/spike/desktop/electron" out/electron-$r $D || true
+            node spike/desktop/capture.mjs tauri "$PWD/spike/desktop/tauri/src-tauri/target/release/spike" out/tauri-$r $D || true
+          done
+          for d in out/*; do mkdir -p "$d/view"; for f in "$d"/*.view.png; do [ -f "$f" ] && cp "$f" "$d/view/$(basename "$f" .view.png).png"; done; for f in "$d"/*.tree.json; do [ -f "$f" ] && cp "$f" "$d/view/"; done; done
+          for f in out/*/*.png; do identify -format '%f %wx%h\n' "$f"; done | sort | uniq -c | head -40
+      - name: Measure
+        run: |
+          R="node dist/src/cli.js"
+          for v in "" /view; do
+            echo "===== captures: ${v:-window grab}"
+            echo "--- A/A electron"; $R web compare out/electron-a$v out/electron-b$v --pixel --device desktop-1280 --max-diff-px 0 || true
+            echo "--- A/A tauri";    $R web compare out/tauri-a$v out/tauri-b$v --pixel --device desktop-1280 --max-diff-px 0 || true
+            echo "--- cross pixel, tolerant (native replica rule)"; $R web compare out/electron-a$v out/tauri-a$v --pixel --device desktop-1280 --tolerant --diff-dir out/diff${v//\//-} || true
+            echo "--- cross structural"; $R web compare out/electron-a$v out/tauri-a$v --noise out/electron-a$v,out/electron-b$v --noise out/tauri-a$v,out/tauri-b$v || true
+          done
+          cat out/*/probe.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: desktop-spike
+          path: out

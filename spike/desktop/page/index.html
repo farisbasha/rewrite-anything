@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Spike</title>
+<style>
+html,body{margin:0;background:#f6f7f9;color:#1d2330;font-family:"DejaVu Sans",sans-serif}
+section{display:none;padding:24px 32px}
+section.on{display:block}
+h1{font-size:26px;margin:0 0 12px}
+h2{font-size:18px;margin:18px 0 8px;color:#3b4456}
+p{font-size:14px;line-height:1.5;max-width:720px;margin:0 0 10px}
+.small{font-size:11px;color:#667085}
+.layout{display:grid;grid-template-columns:240px 1fr;gap:20px}
+nav ul{list-style:none;margin:0;padding:0;border:1px solid #d6dae1;border-radius:8px;background:#fff}
+nav li{padding:10px 14px;border-bottom:1px solid #eceef2;font-size:14px}
+nav li.sel{background:#2f6fed;color:#fff}
+.card{background:#fff;border:1px solid #d6dae1;border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.btn{display:inline-block;padding:8px 16px;border-radius:6px;background:#2f6fed;color:#fff;font-size:14px;border:0}
+.btn.ghost{background:#fff;color:#2f6fed;border:1px solid #2f6fed}
+.field{display:block;width:320px;padding:7px 10px;border:1px solid #b9c0cc;border-radius:6px;background:#fff;font:14px "DejaVu Sans",sans-serif;color:#1d2330;appearance:none}
+.row{display:flex;gap:10px;align-items:center;margin:8px 0}
+code{font-family:"DejaVu Sans Mono",monospace;font-size:13px;background:#eef1f5;padding:1px 4px;border-radius:4px}
+</style></head>
+<body>
+<section id="plain"><div class="layout">
+ <nav><ul><li class="sel">Inbox</li><li>Drafts</li><li>Archive</li><li>Settings</li></ul></nav>
+ <main>
+  <h1>Release notes</h1>
+  <div class="card"><h2>Version 4.2</h2><p>Faster start-up, a new settings window and a menu entry for exporting your notes as Markdown.</p>
+   <p class="small">Published 2 March 2026 &middot; 3 min read</p>
+   <div class="row"><button class="btn">Open</button><button class="btn ghost">Dismiss</button></div></div>
+  <div class="card"><h2>Storage</h2><p>Notes are saved in <code>~/.config/spike/notes.json</code> every time you press <code>Ctrl+S</code>.</p>
+   <input class="field" value="My first note"><div class="row"><span class="small">42 notes, 3 folders</span></div></div>
+ </main></div></section>
+<section id="controls"><h1>Preferences</h1>
+ <div class="row"><label for="n">Name</label><input id="n" type="text" value="Ada"></div>
+ <div class="row"><label><input type="checkbox" checked> Start at login</label></div>
+ <div class="row"><label for="t">Theme</label><select id="t"><option>System</option><option>Light</option><option>Dark</option></select></div>
+ <div class="row"><button>Save</button><button disabled>Reset</button></div>
+ <div class="row"><input type="range" value="40"></div></section>
+<section id="text"><h1>Typography</h1>
+ <p style="font-size:12px">The quick brown fox jumps over the lazy dog. 0123456789 (12 px)</p>
+ <p style="font-size:14px">The quick brown fox jumps over the lazy dog. 0123456789 (14 px)</p>
+ <p style="font-size:16px">The quick brown fox jumps over the lazy dog. 0123456789 (16 px)</p>
+ <p style="font-size:20px;font-weight:bold">The quick brown fox jumps over the lazy dog (20 px bold)</p>
+ <p style="font-size:32px">Rewrite any application (32 px)</p>
+ <p style="font-family:sans-serif;font-size:14px">Generic sans-serif: Sphinx of black quartz, judge my vow.</p>
+ <p style="font-family:system-ui;font-size:14px">system-ui: Sphinx of black quartz, judge my vow.</p></section>
+<script>
+function show(){const id=(location.hash||'#plain').slice(1);for(const s of document.querySelectorAll('section'))s.classList.toggle('on',s.id===id);}
+addEventListener('hashchange',show);show();
+</script>
+</body></html>

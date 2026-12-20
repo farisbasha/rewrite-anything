@@ -1,0 +1,11 @@
+{
+  "productName": "spike",
+  "version": "0.1.0",
+  "identifier": "dev.rwa.spike",
+  "build": { "frontendDist": "../../page" },
+  "app": {
+    "windows": [{ "title": "spike", "width": 1280, "height": 900, "x": 0, "y": 0 }],
+    "security": { "csp": null }
+  },
+  "bundle": { "active": false, "icon": ["icons/icon.png"] }
+}

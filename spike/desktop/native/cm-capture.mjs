@@ -140,7 +140,6 @@ env.NO_AT_BRIDGE = '0';
 const trayFile = path.join(home, 'tray.txt');
 const watcher = spawn('python3', [path.join(here, 'sni-watcher.py'), trayFile], { env, stdio: 'inherit' });
 await sleep(800);
-note('pointer.beforeStart', park());
 const electronBin = path.join(appDir, 'node_modules', 'electron', 'dist', 'electron');
 const app = spawn(electronBin, [appDir, '--remote-debugging-port=9333', '--ozone-platform=x11', '--disable-gpu', '--force-device-scale-factor=1',
   '--font-render-hinting=none', '--disable-lcd-text', '--force-color-profile=srgb', '--no-sandbox', '--force-renderer-accessibility'], { env, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -149,6 +148,8 @@ app.stdout.on('data', (d) => { appLog += d; });
 app.stderr.on('data', (d) => { appLog += d; });
 try {
   await sleep(4000);
+  // Warps are ignored on a fresh Xvfb until a client has connected; the application is running now, no window is mapped yet.
+  note('pointer.parked', park());
   note('trayRegistrations', fs.existsSync(trayFile) ? fs.readFileSync(trayFile, 'utf8') : 'none');
   try {
     const menu = execFileSync('python3', [path.join(here, 'menu-dump.py'), trayFile], { env, timeout: 15000 }).toString();

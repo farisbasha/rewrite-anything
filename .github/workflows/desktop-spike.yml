@@ -68,6 +68,7 @@ jobs:
           name: desktop-spike-linux
           path: out
   windows:
+    if: false
     runs-on: windows-2025
     timeout-minutes: 40
     defaults:

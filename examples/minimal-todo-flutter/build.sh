@@ -15,7 +15,7 @@ cp -R android-overlay/. android/
 rm -f test/widget_test.dart
 flutter pub get
 flutter analyze --no-fatal-infos --no-fatal-warnings
-flutter build apk --release --target-platform "${FLUTTER_TARGET_PLATFORM:-android-arm64}" --dart-define=RWA_DEFECT="${RWA_DEFECT:-}" \
+flutter build apk --release --target-platform "${FLUTTER_TARGET_PLATFORM:-android-arm64}" --dart-define=RWA_DEFECT="${RWA_DEFECT:-}" --dart-define=RWA_DIAG="${RWA_DIAG:-}" \
   || echo "flutter build exit $?"
 if [ ! -f "$APK" ]; then
   F=$(find build -name '*.apk' -path '*release*' 2>/dev/null | head -1)

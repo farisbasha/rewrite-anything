@@ -90,6 +90,17 @@ class _EditScreenState extends State<EditScreen> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    diagEdit = (a) {
+      if (!mounted) return;
+      if (a == 'picker') _openPicker();
+      if (a == 'ok') Navigator.of(context).pop(local(_date!).add(const Duration(days: 5)));
+      if (a == 'save') _save();
+    };
+  }
+
+  @override
   void dispose() {
     _title.dispose();
     _description.dispose();

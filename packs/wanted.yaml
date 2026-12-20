@@ -129,6 +129,17 @@ entries:
     why: "Every jQuery core helper has a standard DOM API today, so the dependency can go."
     source: https://youmightnotneedjquery.com/
     sample: {url: "https://github.com/tastejs/todomvc/tree/master/examples/jquery", licence: MIT}
+  - id: html-to-react
+    category: legacy-web
+    from: {framework: html, name: "HTML, CSS and JavaScript"}
+    to: {framework: react, name: React, stack: react-web}
+    needs_stack: [from]
+    proof: web
+    difficulty: M
+    difficulty_why: "Each page file becomes a route, the header and footer copied into every page become components, and every script that edits the DOM becomes state."
+    why: "Hand-written multi-page sites copy the same header, footer and scripts into every page; React components keep one copy."
+    source: https://react.dev/learn/add-react-to-an-existing-project
+    sample: {url: "https://github.com/muhammad-usman-web-dev/edumaster-multi-page", licence: MIT}
   - id: backbone-to-react
     category: legacy-web
     from: {framework: backbone, name: Backbone.js}

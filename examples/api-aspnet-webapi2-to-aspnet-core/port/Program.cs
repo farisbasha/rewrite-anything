@@ -26,7 +26,13 @@ builder.Logging.ClearProviders();
 builder.Logging.AddSimpleConsole();
 builder.Logging.SetMinimumLevel(LogLevel.Warning);
 
-string connectionString = builder.Configuration.GetConnectionString("HomeCinema");
+// The rig's connection string (env ConnectionStrings__HomeCinema), with MARS off: under the rig's frozen clock
+// (libfaketime) Microsoft.Data.SqlClient's MARS reads time out at once ("Execution Timeout Expired"; timed waits in
+// the managed SNI's MARS path), while plain socket reads use the kernel's timeout. EF6 needed MARS for queries the
+// original streams while lazy loading; the port reads those queries to a list first, so it needs no MARS.
+var csb = new Microsoft.Data.SqlClient.SqlConnectionStringBuilder(builder.Configuration.GetConnectionString("HomeCinema") ?? "");
+csb.MultipleActiveResultSets = false;
+string connectionString = csb.ConnectionString;
 
 // AutofacWebapiConfig.RegisterServices: everything per request
 builder.Services.AddDbContext<HomeCinemaContext>(o => o.UseSqlServer(connectionString, sql => sql.MaxBatchSize(1)));
@@ -89,6 +95,10 @@ static void LogSchema(WebApplication app, string connectionString)
     }
     catch (Exception e)
     {
-        Console.WriteLine("schema: " + e.Message);
+        Console.WriteLine("schema: " + e.ToString());
     }
+    // clock diagnostics under libfaketime: a 200 ms timed wait, measured with the monotonic Stopwatch
+    var sw = System.Diagnostics.Stopwatch.StartNew();
+    new System.Threading.ManualResetEventSlim(false).Wait(200);
+    Console.WriteLine("clock: timed wait 200 ms took " + sw.ElapsedMilliseconds + " ms; UtcNow " + DateTime.UtcNow.ToString("o"));
 }

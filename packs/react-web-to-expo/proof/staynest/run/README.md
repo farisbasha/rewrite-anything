@@ -15,5 +15,5 @@ and these 15 states each start with a demo sign-in and a 2 s wait; two passes ne
 verdict (a download, the build service, the emulator); a time limit of the harness is not listed, so this is recorded as a **fault of the
 registration's run budget**, disclosed here and handled like the tenth sample's install command: one amendment, one more dispatch.
 
-Next (not done here): #778 raises the step to 60 minutes (a workflow change main merges). The amendment in `PREREG.md` will then name the new judge
-commit and what it changes against `fb6601c0`, and the run is dispatched once more; that run is the verdict.
+Next: #778 raises the step to 60 minutes on main (a workflow change main merges). The amendment in `PREREG.md` names the new judge commit `31ce69b8`
+(`fb6601c0` plus that limit only), and the run is dispatched once more; that run is the verdict.

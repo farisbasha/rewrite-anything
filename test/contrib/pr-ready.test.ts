@@ -197,6 +197,24 @@ test('a pack body names the pack, shows only the checklist of its type and the n
   assert.ok(go.body.includes(`What is not covered (copy from \`proof/README.md\`):\n\n${list}`));
 });
 
+test("a Not covered line with `$'` or `$&` reaches the body as written", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rwa-body-'));
+  try {
+    for (const rel of ['harness/contrib', '.github', 'package.json', 'packs/express-to-go'])
+      fs.cpSync(path.join(root, rel), path.join(tmp, rel), { recursive: true });
+    const line =
+      "- Password hashes are compared by prefix only (`$argon2id$v=19$m=65536`, `$'` and `$&` kept).";
+    const readme = path.join(tmp, 'packs/express-to-go/proof/README.md');
+    fs.writeFileSync(readme, `${fs.readFileSync(readme, 'utf8')}\n${line}\n`);
+    assert.ok((notCoveredOf(tmp, 'express-to-go') ?? '').endsWith(line));
+    const r = ready(['packs/express-to-go/pack.yaml', 'changes/x.md'], { root: tmp });
+    assert.ok(r.body.includes(`\n${line}\n`), 'the line is in the body unchanged');
+    assert.equal(r.body.split('## Type').length, 2, 'the rest of the template is not inserted twice');
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
 test('a branch behind main is told to rebase (a warning, not a blocker)', () => {
   const r = ready(['docs/agents.md'], { behind: () => 3 });
   const line = r.branch.find((l) => /behind/.test(l.label));

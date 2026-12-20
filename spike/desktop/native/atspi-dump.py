@@ -5,11 +5,11 @@ gi.require_version('Atspi', '2.0')
 from gi.repository import Atspi
 
 def walk(a, d, out):
-    if d > 6 or a is None:
+    if d > 12 or a is None:
         return
     try:
         out.append('  ' * d + f'{a.get_role_name()} "{(a.get_name() or "")[:60]}"')
-        for i in range(min(a.get_child_count(), 40)):
+        for i in range(min(a.get_child_count(), 60)):
             walk(a.get_child_at_index(i), d + 1, out)
     except Exception as e:
         out.append('  ' * d + f'! {e}')

@@ -58,6 +58,15 @@ function windowId(name) {
   }
   return null;
 }
+function park() {
+  for (let i = 0; i < 10; i++) {
+    execFileSync('xdotool', ['mousemove', '--sync', '1919', '1079'], { env, timeout: 5000 });
+    const at = execFileSync('xdotool', ['getmouselocation'], { env, timeout: 5000 }).toString();
+    if (/x:1919 y:1079/.test(at)) return at.trim();
+    execFileSync('sleep', ['0.2']);
+  }
+  throw new Error('pointer did not park');
+}
 function grab(id, file) {
   note(`pointer.${path.basename(file)}`, execFileSync('xdotool', ['getmouselocation'], { env, timeout: 5000 }).toString().trim());
   execFileSync('import', ['-silent', '-window', id, `png24:${file}`], { env });
@@ -74,6 +83,7 @@ async function page(title) {
   }
   throw new Error(`no page "${title}"`);
 }
+const FREEZE = '*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;caret-color:transparent!important}';
 async function connect(target) {
   const ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((r, j) => {
@@ -95,11 +105,18 @@ async function connect(target) {
     if (r.error || r.result?.exceptionDetails) throw new Error(JSON.stringify(r.error ?? r.result.exceptionDetails));
     return r.result.result.value;
   };
+  // The application's CSP (style-src 'self') refuses an inline <style>; a DevTools style sheet is not subject to it.
+  await send('DOM.enable');
+  await send('CSS.enable');
+  const tree = await send('Page.getFrameTree');
+  const sheet = await send('CSS.createStyleSheet', { frameId: tree.result.frameTree.frame.id });
+  await send('CSS.setStyleSheetText', { styleSheetId: sheet.result.styleSheetId, text: FREEZE });
+  const caret = await ev(`getComputedStyle(document.activeElement || document.body).caretColor`);
+  note(`caret.${target.title}`, caret);
   return { ws, send, ev };
 }
 const SETTLE = `(async () => { await document.fonts.ready; await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); await new Promise((r) => setTimeout(r, 400)); return true; })()`;
 async function capture(name, title, c) {
-  execFileSync('xdotool', ['mousemove', '1919', '1079'], { env, timeout: 5000 });
   await c.ev(SETTLE);
   await sleep(300);
   const raw = await c.ev(EXTRACT_TREE_SCRIPT);
@@ -113,10 +130,14 @@ const key = async (c, k, code, vk) => {
   for (const type of ['rawKeyDown', 'keyUp']) await c.send('Input.dispatchKeyEvent', { type, key: k, code, windowsVirtualKeyCode: vk });
 };
 
+const a11y = spawn('/usr/libexec/at-spi-bus-launcher', ['--launch-immediately'], { env, stdio: 'ignore' });
+await sleep(800);
+env.ACCESSIBILITY_ENABLED = '1';
+env.NO_AT_BRIDGE = '0';
 const trayFile = path.join(home, 'tray.txt');
 const watcher = spawn('python3', [path.join(here, 'sni-watcher.py'), trayFile], { env, stdio: 'inherit' });
 await sleep(800);
-execFileSync('xdotool', ['mousemove', '1919', '1079'], { env, timeout: 5000 });
+note('pointer.beforeStart', park());
 const electronBin = path.join(appDir, 'node_modules', 'electron', 'dist', 'electron');
 const app = spawn(electronBin, [appDir, '--remote-debugging-port=9333', '--ozone-platform=x11', '--disable-gpu', '--force-device-scale-factor=1',
   '--font-render-hinting=none', '--disable-lcd-text', '--force-color-profile=srgb', '--no-sandbox', '--force-renderer-accessibility'], { env, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -131,12 +152,20 @@ try {
     fs.writeFileSync(path.join(outDir, 'tray-menu.json'), menu);
     note('trayMenu', menu.length);
   } catch (e) { note('trayMenuError', String(e.stderr ?? e)); }
-  try { note('atspi', execFileSync('python3', [path.join(here, 'atspi-dump.py')], { env, timeout: 20000 }).toString().slice(0, 3000)); } catch (e) { note('atspiError', String(e.stderr ?? e).slice(0, 500)); }
+  const atspi = (name) => {
+    try {
+      const t = execFileSync('python3', [path.join(here, 'atspi-dump.py')], { env, timeout: 30000 }).toString();
+      fs.writeFileSync(path.join(outDir, `${name}.atspi.txt`), t);
+      note(`atspi.${name}`, t.split('\n').slice(0, 3).join(' | '));
+    } catch (e) { note(`atspiError.${name}`, String(e.stderr ?? e).slice(0, 500)); }
+  };
+  atspi('start');
 
   // Global shortcut: Ctrl+Shift+L opens the history window.
   execFileSync('xdotool', ['key', 'ctrl+shift+l'], { env, timeout: 5000 });
   const hist = await connect(await page('Clipboard history'));
   await capture('history', 'Clipboard history', hist);
+  atspi('history');
   await hist.ev(`(() => { const s = document.getElementById('search'); s.value = 'note'; s.dispatchEvent(new Event('input', { bubbles: true })); return true })()`);
   await sleep(400);
   await capture('search', 'Clipboard history', hist);
@@ -171,6 +200,7 @@ try {
   await sleep(1000);
   app.kill('SIGKILL');
   watcher.kill('SIGKILL');
+  a11y.kill('SIGKILL');
   note('appLogTail', appLog.slice(-1500));
   fs.writeFileSync(path.join(outDir, 'probe.json'), `${JSON.stringify(log, null, 2)}\n`);
 }

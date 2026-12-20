@@ -68,9 +68,8 @@ jobs:
           name: desktop-spike-linux
           path: out
   windows:
-    if: false
     runs-on: windows-2025
-    timeout-minutes: 45
+    timeout-minutes: 40
     defaults:
       run:
         shell: bash
@@ -97,18 +96,30 @@ jobs:
           ls src-tauri/icons | head
           npx tauri build --no-bundle 2>&1 | tail -3
           reg query "HKLM\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}" /v pv 2>/dev/null || true
-      - name: WebView2 runtime
+      - name: WebView2 runtime (diagnose, install if missing)
+        shell: pwsh
+        timeout-minutes: 10
         run: |
-          ls "/c/Program Files (x86)/Microsoft/EdgeWebView/Application" 2>/dev/null || echo "no WebView2 runtime folder"
-          curl -sSL -o "$RUNNER_TEMP/wv2.exe" https://go.microsoft.com/fwlink/p/?LinkId=2124703
-          "$RUNNER_TEMP/wv2.exe" /silent /install || echo "installer exit $?"
-          ls "/c/Program Files (x86)/Microsoft/EdgeWebView/Application" 2>/dev/null || echo "still no WebView2 runtime folder"
+          $keys = 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}',
+                  'HKLM:\SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}',
+                  'HKCU:\SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
+          function Wv2 { foreach ($k in $keys) { $v = (Get-ItemProperty -Path $k -ErrorAction SilentlyContinue).pv; if ($v -and $v -ne '0.0.0.0') { return "$v ($k)" } }; return $null }
+          "WebView2 before: $(Wv2)"
+          "Edge: $((Get-Item 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe' -ErrorAction SilentlyContinue).VersionInfo.ProductVersion)"
+          Get-ChildItem 'C:\Program Files (x86)\Microsoft\EdgeWebView\Application' -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Name
+          if (-not (Wv2)) {
+            Invoke-WebRequest -Uri 'https://go.microsoft.com/fwlink/?linkid=2124701' -OutFile "$env:RUNNER_TEMP\wv2-standalone.exe"
+            $p = Start-Process -FilePath "$env:RUNNER_TEMP\wv2-standalone.exe" -ArgumentList '/silent','/install' -PassThru
+            if (-not $p.WaitForExit(420000)) { 'installer still running after 7 min'; $p.Kill() } else { "installer exit $($p.ExitCode)" }
+            "WebView2 after: $(Wv2)"
+          }
+          "SESSIONNAME=$env:SESSIONNAME"; query session 2>$null
       - name: Capture and measure
         run: |
           D=dist; S=spike/desktop; APP="$PWD/$S/tauri/src-tauri/target/release/spike.exe"
           for r in a b; do
             node $S/capture.mjs electron "$PWD/$S/electron" out/electron-$r $D || true
-            node $S/capture.mjs tauri-cdp "$APP" out/tauri-$r $D || true
+            node $S/capture.mjs tauri-cdp "$APP" out/tauri-$r $D || { echo "tauri $r failed"; pwsh -NoProfile -Command "Add-Type -AssemblyName System.Windows.Forms,System.Drawing; \$b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds; \$i=New-Object System.Drawing.Bitmap \$b.Width,\$b.Height; [System.Drawing.Graphics]::FromImage(\$i).CopyFromScreen(0,0,0,0,\$i.Size); \$i.Save('out/desktop-$r.png')" || true; }
           done
           R="node dist/src/cli.js"
           echo "--- A/A electron"; $R web compare out/electron-a out/electron-b --pixel --device desktop-1280 --max-diff-px 0 || true

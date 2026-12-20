@@ -117,9 +117,13 @@ routes come from a router library with loaders, and data comes from `fetch`.
 | toc-link | toc-link | Component, the Service link of the sidebar | a transition between two models of the same route (the page, the active link, the import example change) |
 | project-link | project-link | `/ember/6.7`, the EmberData link | the project route's redirect chain to the Ember Data overview; the active project link |
 
-Noise measured while preparing this file: see the amendment-free note under "Pass criteria"; the scout run of the final flow is
-50430322226. Every capture of the scout runs was opened: each state shows what the table says (the 404 states show their messages,
-the toggles change the member lists, the version select shows 6.7 and 6.6).
+Noise measured while preparing this file (hosted run 50430322226, GitHub-hosted ubuntu, the original built and captured in both
+slots, so the judge compared the original with itself): **0 px in all 50 results**, both comparators pass 50 of 50, every state captured.
+Captures opened before writing this file: the phone captures of the 18 states captured in run 50426163750 (each shows what the
+table says: the 404 pages their messages, the toggles changed member lists) and local macOS captures, from the build of run
+50428648387, of the version select (open at both sizes, 6.7 and 6.6 listed) and of version-switch-missing (the version message and
+the 6.6 index link). The sidebar states and the desktop captures of the final run were not all opened (a slow network on the day);
+they were captured with every state reached (no "not captured" line in run 50430322226).
 
 ## Pass criteria
 

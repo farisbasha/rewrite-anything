@@ -42,14 +42,7 @@ class _ListScreenState extends State<ListScreen> {
     }
   }
 
-  /// The overflow menu is a popup over the list: the list, its FAB and the FAB's shadow stay on screen under it.
-  bool _menuOpen = false;
-
-  Future<void> _menu() async {
-    setState(() => _menuOpen = true);
-    await Navigator.of(context).push(OverflowMenuRoute(StoreScope.of(context).dark));
-    if (mounted) setState(() => _menuOpen = false);
-  }
+  void _menu() => Navigator.of(context).push(OverflowMenuRoute(StoreScope.of(context).dark));
 
   @override
   Widget build(BuildContext context) {
@@ -97,8 +90,6 @@ class _ListScreenState extends State<ListScreen> {
             right: fabMargin,
             bottom: fabMargin,
             child: Fab(
-              // under another screen the list is not drawn; its FAB's shadow is not drawn either (PORT-LOG entry 23)
-              shadow: _menuOpen || (ModalRoute.of(context)?.isCurrent ?? true),
               icon: 'ic_add_white_24dp',
               color: Palette.manifest.accent,
               onTap: () => Navigator.of(context).push(MinimalApp.page(const EditScreen(), name: '/add')),

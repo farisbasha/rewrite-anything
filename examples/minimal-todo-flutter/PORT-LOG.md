@@ -157,6 +157,20 @@ Flows: 8 of 13 checkpoints.
     Flutter's test renderer shows none after the same push. The list's route is offstage then, so how its shadow reaches the screen
     is not known. Tried: the list's FAB draws no shadow while another screen covers the list (iteration 6 shows whether that is it).
 
+### Iteration 6 (runs 50682924193 dark / 50682936878 light): 6 of 8 screens each
+
+list, menu, date, settings, about and reminder pass in both; add and edit close (flat surface 2225 px² around the FAB). Flows: dark
+8 of 13, light 9 of 13 (edit-date 04, excluded, passed in light and failed in dark). The EditText lines now match the original
+within 2 levels (entry 21 confirmed); the picker is centred (entry 22 confirmed). The FAB-shaped shadow is still there: the change
+tried in entry 23 was not it and is taken out again.
+
+24. **The FAB's shadow at the wrong place, the cause** (entries 20 and 23 were wrong): three diagnostic builds on a separate branch,
+    not proof runs (50686584264: no FAB shadow at all, the stray shadows gone; 50689004580: shadows drawn red, the edit FAB's red
+    shadow sat at the list FAB's place in the flow and about 30 px low on the add screen, hidden where the panel is; 50693206734:
+    the shadow's paint logged) showed `Rect` printing as `Instance of 'Rect'` in a release build. The shadow cache keyed on
+    `'$rect|...'`, so every rect of one elevation and radius shared the first image computed: the list FAB's in a flow, the FAB's
+    position before the keyboard resized the form on the add screen. Fix: the key is built from the numbers. Rule widgets.12.
+
 ## Turned into rules
 
 - screens.04: from entry 1

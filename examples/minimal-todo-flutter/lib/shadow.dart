@@ -158,7 +158,8 @@ final _cache = <String, (ui.Image, Offset)>{};
 Future<(ui.Image, Offset)> shadowImage(Rect rect, double radius, double z, bool circle) async {
   // asked when the first shadow is drawn: the window is laid out by then (before it, its position on the screen is 0, 0)
   if (!Screen.loaded) await Screen.load();
-  final key = '$rect|$radius|$z|$circle|${Screen.viewTop}';
+  // numbers, not objects: a release build's Rect.toString() is "Instance of 'Rect'", which made every rect one key (PORT-LOG 24)
+  final key = [rect.left, rect.top, rect.right, rect.bottom, radius, z, circle, Screen.viewTop].join('|');
   final hit = _cache[key];
   if (hit != null) return hit;
   final ops = _ops(rect, radius, z, circle);
@@ -225,10 +226,6 @@ class _RenderShadow extends RenderProxyBox {
 
   @override
   void paint(PaintingContext context, Offset offset) {
-    if (w.elevationDp <= 0) {
-      super.paint(context, offset);
-      return;
-    }
     // the occluder in the view's device pixels
     final g = localToGlobal(Offset.zero);
     final dev = Rect.fromLTWH(

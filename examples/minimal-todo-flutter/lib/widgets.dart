@@ -121,9 +121,8 @@ class AppToolbar extends StatelessWidget {
 /// design 23.1 FloatingActionButton, normal size: 56 dp, elevation 6 dp (design_fab_elevation), backgroundTint = colorAccent of the
 /// theme it was inflated with, the icon FIT_CENTER in a 24 dp content box. A Material surface: Flutter draws the elevation shadow.
 class Fab extends StatelessWidget {
-  const Fab({super.key, required this.icon, required this.color, required this.onTap, this.shadow = true});
+  const Fab({super.key, required this.icon, required this.color, required this.onTap});
   final String icon;
-  final bool shadow;
   final Color color;
   final VoidCallback onTap;
 
@@ -132,7 +131,7 @@ class Fab extends StatelessWidget {
     dimension: dp(56),
     // the shadow is Android's (point light, shadow.dart), not Material's directional one
     child: ElevationShadow(
-      elevationDp: shadow ? 6 : 0,
+      elevationDp: 6,
       circle: true,
       child: Material(
         color: color,

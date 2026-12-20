@@ -70,7 +70,7 @@ namespace Xappy.Scenarios
             MyMap.Pins.Add(
                  new Pin
                  {
-                     Position = new Location(e.Location.Latitude, e.Location.Longitude),
+                     Location = new Location(e.Location.Latitude, e.Location.Longitude),
                      Label = "Joe's Place"
                  }
                 );

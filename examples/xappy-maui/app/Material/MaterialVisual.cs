@@ -15,7 +15,7 @@ namespace Xappy.Material
         public static bool IsMaterial(Element element)
         {
             for (var e = element; e != null; e = e.Parent)
-                if (e is VisualElement ve && ve.Visual is IVisual v && v is not VisualMarker.MatchParentVisual)
+                if (e is VisualElement ve && ve.Visual is IVisual v && !ReferenceEquals(v, VisualMarker.MatchParent))
                     return v is MaterialVisual;
             return false;
         }

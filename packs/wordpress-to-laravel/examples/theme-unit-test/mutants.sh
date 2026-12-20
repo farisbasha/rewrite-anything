@@ -17,6 +17,9 @@ step() { # log command...: runs the command, prints the end of its log when it f
 }
 step "$work/build-original.log" bash "$here/build-original.sh" "$work/original-dist"
 step "$work/capture-original.log" bash "$root/scripts/web-proof/capture.sh" "$here" "$work/original-dist" original "$work/original-captures"
+# capture.sh stops the original's server in the background: wait until its containers and network are gone, or the content export
+# of the first build-port.sh starts while they are being removed ("network rwa-wp-net not found")
+for i in $(seq 1 60); do docker network inspect rwa-wp-net >/dev/null 2>&1 || break; sleep 1; done
 : > "$work/results.tsv"
 export RWA_ORIGINAL_DIST="$work/original-dist" RWA_PREPARED="$work/prepared"
 judge() { # name dir

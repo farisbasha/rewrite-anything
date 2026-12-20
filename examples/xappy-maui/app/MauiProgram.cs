@@ -46,6 +46,9 @@ namespace Xappy
             // (SetGravity(GravityFlags.Center)); MAUI's MauiPageControl leaves them at the start and top
             Microsoft.Maui.Handlers.IndicatorViewHandler.Mapper.AppendToMapping("FormsIndicatorGravity",
                 (handler, view) => handler.PlatformView.SetGravity(global::Android.Views.GravityFlags.Center));
+            // Switch: the on/off text Xamarin.Forms' SwitchCompat gave accessibility services (see FormsSwitchAccessibility)
+            Microsoft.Maui.Handlers.SwitchHandler.Mapper.AppendToMapping("FormsSwitchText",
+                (handler, view) => Platforms.Android.FormsSwitchAccessibility.Apply(handler.PlatformView));
             return builder.Build();
         }
     }

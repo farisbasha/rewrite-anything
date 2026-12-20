@@ -142,6 +142,29 @@ Written while porting Xappy (`examples/xappy-maui/app`). Each entry: what happen
     Xamanimation `AnimateProgressDouble` behaviours drive its scale and opacity from the scroll position; at scroll 0 the
     last one sets 0.9 in the vendored code. Why the original ends at 1 is not found yet.
 
+32. **Fourth comparison** (run 50682299257, entries 24 to 30): 4 pass (working-file, scenarios, resources, about), 4
+    CLOSE (control-stacklayout 98.22 %, control-button 98.39 %, todo 99.67 %, onboarding 98.98 %), settings 99.11 % ink but
+    failed on the modal's hierarchy (entry 22). Flows: 1 of 11 checkpoints; the port closed after every flyout tap.
+33. **The drawer listener outlived its toolbar.** Shell makes a toolbar and tracker per page and disposes them; the
+    listener of entry 30 still posted to the disposed toolbar when the drawer closed, which closed the app. The tracker
+    now removes its listener when it is disposed, and the listener checks the toolbar.
+34. **Gallery cards 216 wide.** With the size request of entry 24 the `GridLayout` made 216 dp cells: it took the child's
+    minimum to be its request. Xamarin.Forms' `TemplatedView.OnSizeRequest` does not measure the content of a ContentView or
+    Frame that has both size requests and returns an empty minimum, to which `Layout.GetSizeRequest` adds the padding; the
+    port's measure does the same for such children.
+35. **Buttons, second pass.** A 48 dp `MinimumHeightRequest` overrode the product page's CSS `height: 44`, which
+    Xamarin.Forms let win, and its `sans-serif-medium` applied where the original's buttons had a font size and so the
+    regular face (`ButtonRenderer.UpdateFont` uses `Font.ToTypeface()` for anything but `Font.Default`). The minimums and
+    the face are set on the platform view in `FormsButtonHandler` instead, as the native style did, and only for the default
+    font. Default-visual buttons get `BorderDrawable`'s 2 dp corners.
+36. **Material text fields 6.5 dp low.** `Xamarin.Forms.Visual.Material` 5.0.0.2012 depends on material-components-android
+    1.2.1, whose `Widget.MaterialComponents.TextInputEditText.FilledBox` pads the edit text 12 dp at the sides, 28 above and
+    12 below; MAUI 10 brings 1.12 (16, 24, 10). `MaterialTextInput` sets the 1.2.1 paddings.
+37. **Onboarding dots at the start.** Xamarin.Forms' `IndicatorViewRenderer` (a LinearLayout) centred its dots; MAUI's
+    `MauiPageControl` sets no gravity. The IndicatorView mapper centres them.
+38. **Switch text.** The original's hierarchy has "ON" on the switch: AppCompat 1.2's `SwitchCompat` put its on/off text in
+    the accessibility node on every API level, later versions only below API 30. `FormsSwitchAccessibility` adds it.
+
 ## Turned into rules
 
 ## Not turned into rules

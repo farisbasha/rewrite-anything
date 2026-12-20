@@ -59,6 +59,14 @@ in-process check of the ASGI layer (no server, no Docker) ran on the maintainer'
    `routing.06`, `headers.03`, `headers.04`, `auth.04`, `auth.05`, `json.01`, `json.05` to `json.07`, `data.02`
    to `data.07`, `build.01`, `build.02`, `build.04`.
 
+6. **A planted defect that did more than it said** (seeded-defect run
+   [50684065854](https://github.com/farisbasha/rewrite-anything/actions/runs/50684065854), 17 of 20 caught, every
+   result as predicted): `security-headers-everywhere` was meant to add the six headers to the firewall's 401 and
+   Tomcat's 400 only, but its patch also wrapped `send` a second time, so every other answer carried each header
+   twice (first finding: `x-content-type-options` is `nosniff, nosniff`). A caught defect, but not the one the table
+   describes. The patch now wraps only the answers before the filter chain, and the whole table ran again (DEFECTS.md).
+   The table was wrong, not the port. Not a rule.
+
 ## Turned into rules
 
 - `routing.01` to `routing.03`, `headers.01`, `headers.02`, `auth.01` to `auth.03`, `data.01`: from entry 1
@@ -71,3 +79,4 @@ in-process check of the ASGI layer (no server, no Docker) ran on the maintainer'
 ## Not turned into rules
 
 - Entry 3: how this port is written, not a rule of a FastAPI port.
+- Entry 6: a mistake in the defect table, not in the port.

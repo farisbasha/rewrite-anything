@@ -147,6 +147,7 @@ export const KINDS = [
       { from: 'backbone', fromLabel: 'Backbone.js', to: ['react'], packs: ['backbone-to-react'] },
       { from: 'ember', fromLabel: 'Ember.js', to: ['react'], packs: ['ember-to-react'] },
       { from: 'react', fromLabel: 'React (Vite)', to: ['nextjs'], packs: ['react-vite-to-nextjs'] },
+      { from: 'react', to: ['svelte'], packs: ['react-to-svelte'] },
       { from: 'gatsby', to: ['nextjs'], packs: ['gatsby-to-nextjs'] },
       { from: 'react', fromLabel: 'Create React App', to: ['vite'], toLabels: ['Vite'], packs: ['cra-to-vite'] },
       { from: 'nuxt', fromLabel: 'Nuxt 2', to: ['nuxt'], toLabels: ['Nuxt 3'], packs: ['nuxt2-to-nuxt3'] },
@@ -247,11 +248,11 @@ const slot = (id, size, label, lockupH = LOCKUP_H) => techSlot(id, { size, label
 /** The kind poster and what it claims (for the checks). */
 export function kindPoster(k, f, size = { w: 1280, h: 640 }) {
   const n = k.rows.length;
-  const plate = n >= 13 ? 18 : n >= 12 ? 19 : n >= 11 ? 21 : n >= 10 ? 23 : n >= 9 ? 25 : n >= 8 ? 27 : n >= 7 ? 30 : n >= 6 ? 34 : n >= 5 ? 40 : n >= 4 ? 44 : n >= 3 ? 50 : 60;
+  const plate = n >= 14 ? 17 : n >= 13 ? 18 : n >= 12 ? 19 : n >= 11 ? 21 : n >= 10 ? 23 : n >= 9 ? 25 : n >= 8 ? 27 : n >= 7 ? 30 : n >= 6 ? 34 : n >= 5 ? 40 : n >= 4 ? 44 : n >= 3 ? 50 : 60;
   const name = n >= 12 ? 12 : n >= 11 ? 13 : n >= 9 ? 14 : n >= 8 ? 15 : n >= 7 ? 16 : n >= 6 ? 17 : n >= 5 ? 19 : 22;
-  // six or seven rows take about the height of five, nine the height of eight, ten to thirteen the height of nine, so the card still fits the
+  // six or seven rows take about the height of five, nine the height of eight, ten to fourteen the height of nine, so the card still fits the
   // launch sizes (1200 x 627)
-  const base = n >= 13 ? 22 : n >= 12 ? 24 : n >= 11 ? 26 : n >= 10 ? 29 : n >= 9 ? 32 : n >= 8 ? 36 : n >= 7 ? 45 : n >= 6 ? 52 : n >= 5 ? 62 : n >= 4 ? 70 : n >= 3 ? 82 : 100;
+  const base = n >= 14 ? 21 : n >= 13 ? 22 : n >= 12 ? 24 : n >= 11 ? 26 : n >= 10 ? 29 : n >= 9 ? 32 : n >= 8 ? 36 : n >= 7 ? 45 : n >= 6 ? 52 : n >= 5 ? 62 : n >= 4 ? 70 : n >= 3 ? 82 : 100;
   // a footer legend (an owner's wording) takes LEGEND_PX: the rows give it up between them
   const legend = needsLegend(k.rows.flatMap((r) => [r.from, ...r.to]), `${k.head} ${k.sub}`);
   const rowH = legend ? base - Math.ceil(LEGEND_PX / n) : base;
@@ -290,7 +291,7 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
   // the two tallest columns share a grid row, so the grid is as short as it can be
   const GROUPS = [
     [
-      ['Web frontend', ['vue-to-react', 'vue2-to-vue3', 'angular-to-react', 'angular-to-vue', 'angularjs-to-react', 'angularjs-to-angular', 'jquery-to-react', 'backbone-to-react', 'ember-to-react', 'react-vite-to-nextjs', 'gatsby-to-nextjs', 'cra-to-vite', 'nuxt2-to-nuxt3']],
+      ['Web frontend', ['vue-to-react', 'vue2-to-vue3', 'angular-to-react', 'angular-to-vue', 'angularjs-to-react', 'angularjs-to-angular', 'jquery-to-react', 'backbone-to-react', 'ember-to-react', 'react-vite-to-nextjs', 'react-to-svelte', 'gatsby-to-nextjs', 'cra-to-vite', 'nuxt2-to-nuxt3']],
       ['Backend and API', ['express-to-fastify', 'express-to-hono', 'express-to-nestjs', 'nextjs-api-to-express', 'nextjs-api-to-fastify', 'nextjs-api-to-hono', 'spring-to-ktor', 'express-to-fastapi', 'spring-to-fastapi']],
       ['Backend, to Rust and Go', ['express-to-axum', 'spring-to-axum', 'django-to-axum', 'flask-to-axum', 'laravel-to-axum', 'rails-to-axum', 'express-to-go', 'spring-to-go', 'laravel-to-go', 'django-to-go', 'rails-to-go']],
     ],
@@ -310,11 +311,14 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
   // spare pixel (ten web packs next to the CodeIgniter legend; CHROME is an estimate), the gaps around the grid give up the difference.
   // With seventeen rows or more (eleven web packs) 18 px rows no longer fit even then: they go down to 17 px, which still holds the
   // 16 px line of the tight layout; with eighteen (twelve web packs) to 16 px, the height of that line. With nineteen (thirteen web packs)
-  // the rows stay at 16 px and the space around and inside the grid gives up the difference (`dense`).
+  // the rows stay at 16 px and the space around and inside the grid gives up the difference (`dense`). With twenty or more (fourteen
+  // web packs) the headline and the columns also give up some height (`denser`): a 36 px headline instead of 42, no padding above
+  // and below the grids, less padding inside the columns.
   const fit = Math.floor((canvasH - CHROME) / tallest);
   const rowH = Math.max(tallest >= 18 ? 16 : tallest >= 17 ? 17 : 18, Math.min(28, fit));
   const tight = fit < 19;
   const dense = tallest >= 19;
+  const denser = tallest >= 20;
   const plate = rowH - 4;
   const verified = Object.values(f.packs).filter((p) => p.verdict).length;
   const line = (id) => {
@@ -330,7 +334,7 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
   const col = (title, ids) => `<div class="col"><h2>${esc(title)}</h2><ul>${ids.map(line).join('')}</ul></div>`;
   const body = `<style>
 .ov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:${tight ? 10 : 20}px ${20}px;margin-top:${tight ? 8 : 18}px}
-.col{background:var(--card);border:1px solid var(--card-line);border-radius:${T.radius.panel}px;padding:12px 18px 6px;color:var(--ink)}
+.col{background:var(--card);border:1px solid var(--card-line);border-radius:${T.radius.panel}px;padding:${denser ? '8px 18px 4px' : '12px 18px 6px'};color:var(--ink)}
 .col h2{font-size:14px;font-weight:600;color:var(--mute);letter-spacing:0;margin-bottom:2px}
 .col ul{list-style:none}
 .col li{display:flex;align-items:center;gap:7px;height:${rowH}px;border-top:1px solid var(--line);font-size:15px${tight ? ';line-height:16px' : ''}}
@@ -342,8 +346,8 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
 .col .n.none{color:var(--mute);font-weight:500;font-size:14px}
 .col h2+ul{margin-bottom:${dense ? 4 : 8}px}
 </style>${top('Migrations')}
-<div class="mid" style="padding:${dense ? 6 : 14}px 0 ${dense ? 6 : 14}px">
-<h1 data-box="head" style="font-size:42px">${verified} verified migrations, from web to mobile.</h1>
+<div class="mid" style="padding:${denser ? 0 : dense ? 6 : 14}px 0 ${denser ? 0 : dense ? 6 : 14}px">
+<h1 data-box="head" style="font-size:${denser ? 36 : 42}px">${verified} verified migrations, from web to mobile.</h1>
 <div class="ov" data-box="grid">
 ${GROUPS[0].map(([t, ids]) => col(t, ids)).join('\n')}
 </div>

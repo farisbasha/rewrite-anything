@@ -611,6 +611,20 @@
       "reason": "Text only, no logo: the design kit sets how the logo is drawn (the mountains with the wordmark, never recoloured, stretched or redrawn) for Nuxt's own surfaces and grants no third-party use, so the name is shown as text with our own category glyph, unaltered. Every poster carries the no-endorsement line.",
       "owner": "NuxtLabs and Nuxt contributors",
       "clause": "\"The triangular mountains can be used on their own as an icon, profile picture or badge, but the wordmark should never be used without this symbol on the side.\" (design kit); \"never recolor, stretch, or redraw the logo\" (nuxt.com/design.md, written for official Nuxt surfaces)."
+    },
+    {
+      "id": "svelte",
+      "name": "Svelte",
+      "category": "web",
+      "decision": "logo",
+      "simpleIconsSlug": "svelte",
+      "guidelineUrl": "https://github.com/sveltejs/branding",
+      "checked": "2026-12-21",
+      "reason": "The Svelte branding guidelines allow use of the logo that does not imply sponsorship or endorsement and states compatibility accurately. Referential, unmodified simple-icons glyph in its own colour on a white plate, to say which stack a migration goes to; removed on request.",
+      "owner": "Svelte contributors",
+      "clause": "\"Usage of the Svelte logo must not give the impression or implication that the Svelte project (or any contributor to the project) is sponsoring or endorsing any other project, service, product or organization.\" \"Usage of the Svelte logo, to indicate, imply or assert compatibility or operability with the Svelte library, must be accurate and done in good faith.\"",
+      "source": "simple-icons",
+      "logoColour": "official"
     }
   ]
 }

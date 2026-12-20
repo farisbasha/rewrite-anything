@@ -53,6 +53,7 @@ also quotes the clause of the guideline it relies on.
 | Gatsby | text | name as text | [guideline](https://www.gatsbyjs.com/guidelines/logo) | 2026-12-18 |  |
 | Vite | text | name as text | [guideline](https://vite.dev/team) | 2026-12-18 |  |
 | Nuxt | text | name as text | [guideline](https://nuxt.com/design-kit) | 2026-12-19 |  |
+| Svelte | logo | simple-icons 16.41.0 [`svelte`](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/svelte.svg) (CC0 artwork) | [guideline](https://github.com/sveltejs/branding) | 2026-12-21 |  |
 
 ## Why, for decisions made after a closer reading
 

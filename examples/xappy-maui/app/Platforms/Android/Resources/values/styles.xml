@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Maui.MainTheme.Base sets android:textAllCaps to false for the whole theme. Xamarin.Forms' AppCompat theme left
+         it unset, so buttons and toolbar actions took capitals from their text appearances
+         (TextAppearance.AppCompat.Button, ...ActionBar.Menu) and other text did not. @null removes the theme value again. -->
+    <style name="XappyTheme" parent="Maui.MainTheme.NoActionBar">
+        <item name="android:textAllCaps">@null</item>
+    </style>
+</resources>

@@ -8,13 +8,13 @@ using Microsoft.Maui.Platform;
 namespace Xappy
 {
     // Was Xappy.Droid.MainActivity (FormsAppCompatActivity). MauiAppCompatActivity runs what OnCreate did by hand
-    // (Forms.Init, LoadApplication, Essentials.Platform.Init) and switches from the splash theme to Maui.MainTheme. The
-    // original's SplashActivity (a white screen for 1 s, then MainActivity) is not ported: a launch link skips it in the
-    // original too, and the splash is not compared (PREREG.md).
+    // (Forms.Init, LoadApplication, Essentials.Platform.Init). Its theme is XappyTheme (Resources/values/styles.xml).
+    // The original's SplashActivity (a white screen for 1 s, then MainActivity) is not ported: a launch link skips it in
+    // the original too, and the splash is not compared (PREREG.md).
     [Activity(
         Label = "Xappy",
         Icon = "@mipmap/icon",
-        Theme = "@style/Maui.SplashTheme",
+        Theme = "@style/XappyTheme",
         MainLauncher = true,
         LaunchMode = LaunchMode.SingleTop,
         ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation | ConfigChanges.UiMode | ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.Density)]

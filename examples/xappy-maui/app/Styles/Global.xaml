@@ -399,7 +399,10 @@
     </Style>
 
     <!-- ENTRY -->
+    <!-- FontSize: an Entry or Editor without one used the platform's EditText size in Xamarin.Forms
+         (TextAppearance.Widget.EditText, 18 sp); .NET MAUI uses 14 sp for every unset size (FontManager.DefaultFontSize) -->
     <Style TargetType="Entry">
+        <Setter Property="FontSize" Value="18"/>
         <Setter Property="BackgroundColor"
                 Value="{AppThemeBinding Dark={StaticResource BackgroundColor_Dark}, Light={StaticResource BackgroundColor_Light}}"/>
         <Setter Property="PlaceholderColor" Value="{StaticResource NeutralSecondary}"/>
@@ -408,6 +411,7 @@
 
     <!-- EDITOR -->
     <Style TargetType="Editor">
+        <Setter Property="FontSize" Value="18"/>
         <Setter Property="BackgroundColor"
                 Value="{AppThemeBinding Dark={StaticResource BackgroundColor_Dark}, Light={StaticResource BackgroundColor_Light}}"/>
         <Setter Property="PlaceholderColor" Value="{StaticResource NeutralSecondary}"/>

@@ -4,6 +4,7 @@ import { androidViews } from './detectors/android-views.js';
 import { angular } from './detectors/angular.js';
 import { angularjs } from './detectors/angularjs.js';
 import { aspnetCore } from './detectors/aspnet-core.js';
+import { aspnetWebapi } from './detectors/aspnet-webapi.js';
 import { axum } from './detectors/axum.js';
 import { backbone } from './detectors/backbone.js';
 import { codeigniter } from './detectors/codeigniter.js';
@@ -97,6 +98,7 @@ for (const d of [
   rails,
   springBoot,
   aspnetCore,
+  aspnetWebapi,
   gin,
   echo,
   fiber,

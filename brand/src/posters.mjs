@@ -26,7 +26,7 @@ export function useTheme(name) {
   THEME = name;
 }
 const themeVars = () =>
-  `:root{--bg:${TH.bg};--ink:${TH.ink};--mute:${TH.mute};--line:${TH.line};--card:${TH.card};--card-line:${TH.cardLine};--plate-line:${TH.plateLine};--accent:${TH.accent};--accent-text:${TH.accentText};--frame-line:${TH.frameLine};--shadow:${TH.shadow};--bar:${TH.bar};--bar-dot:${TH.barDot};--url:${TH.url}}`;
+  `:root{--bg:${TH.bg};--bg-image:${TH.bgImage};--phone:${TH.phone};--ink:${TH.ink};--mute:${TH.mute};--line:${TH.line};--card:${TH.card};--card-line:${TH.cardLine};--plate-line:${TH.plateLine};--accent:${TH.accent};--accent-text:${TH.accentText};--frame-line:${TH.frameLine};--shadow:${TH.shadow};--bar:${TH.bar};--bar-dot:${TH.barDot};--url:${TH.url}}`;
 export const TM_LINE = 'Logos are trademarks of their owners; no endorsement implied.';
 export const REPO_URL = 'github.com/farisbasha/rewrite-anything';
 /** Lockup height on the posters, and the ink box of our mark inside a lockup of height h (from the mark path: 60 of 64
@@ -44,7 +44,7 @@ const CSS = `
 html,body{overflow:hidden}
 body{font-family:Ins,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-kerning:normal}
 .cv{width:1280px;display:flex;flex-direction:column;padding:56px 64px 44px;position:relative}
-.cv{background:var(--bg);color:var(--ink)}
+.cv{background-color:var(--bg);background-image:var(--bg-image);color:var(--ink)}
 .top{display:flex;align-items:center;justify-content:space-between;min-height:40px}
 .lk{display:block;align-self:flex-start;flex:none}
 .kind{font-size:19px;font-weight:500;letter-spacing:-.005em}
@@ -488,7 +488,7 @@ const heroCss = `
 .dev{display:flex;flex-direction:column;align-items:center;gap:10px}
 .dev .lab{font-size:15px;color:var(--ink);font-weight:560;white-space:nowrap;line-height:20px}
 .dev .lab span{color:var(--mute);font-weight:400}
-.phone{background:#0B1020;border-radius:36px;padding:8px;box-shadow:0 0 0 1px var(--frame-line),var(--shadow)}
+.phone{background:var(--phone);border-radius:36px;padding:8px;box-shadow:0 0 0 1px var(--frame-line),var(--shadow)}
 .phone img{display:block;border-radius:29px}
 .browser{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--frame-line),var(--shadow)}
 .browser .bar{height:26px;background:#E8ECF6;display:flex;align-items:center;gap:6px;padding:0 10px}

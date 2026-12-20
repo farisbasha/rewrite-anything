@@ -77,7 +77,8 @@ writes from the proof ledger. `scripts/check-proofs.mjs` fails when that file an
 | `../launch/*.png` | Launch sizes of the general, overview, hero, illustrated, proof and kind posters (1600 x 900, 1200 x 627), in both themes. |
 
 Every poster is built in two themes from one source: light (white, navy type, brand blue) at `<name>.png` and dark
-(near-black `#0A0B0F`, off-white type, the blue tint `#9DB3FF` for text and the mark, brand blue for fills) at
+(a shaded navy: base `#0B1020` with a soft brand-blue glow at the top right and a vignette at the edges; off-white type,
+the blue tint `#9DB3FF` for text and the mark, brand blue for fills) at
 `<name>-dark.png`. The roles are in `tokens.json` under `poster`; `src/posters.mjs` reads only those. Third-party logos stay
 on their white plate in both themes (TRADEMARKS.md rule 3). The README shows the one that fits the reader's colour scheme
 (`<picture>`), the docs site the one that fits its theme. Files shown where the scheme is unknown have one theme: the social

@@ -2,6 +2,7 @@ using System.Linq;
 using Android.Graphics;
 using Microsoft.Maui;
 using Microsoft.Maui.Controls;
+using Microsoft.Maui.Graphics;
 using Microsoft.Maui.Handlers;
 using Microsoft.Maui.Platform;
 using MaterialButton = Google.Android.Material.Button.MaterialButton;
@@ -17,7 +18,8 @@ namespace Xappy.Platforms.Android
     // minimums to 0 unless MinimumWidthRequest/MinimumHeightRequest is set, and those would also override a smaller
     // HeightRequest, which Xamarin.Forms let win; so the minimums are set on the platform view after MAUI's mapping, as
     // the native style did. A left image stayed a compound drawable at the start padding with the text centred in the rest
-    // (ButtonLayoutManager made with alignIconWithText false); MAUI puts it next to the text (IconGravityTextStart). The
+    // (ButtonLayoutManager made with alignIconWithText false), 10 px from the text; MAUI puts it next to the text
+    // (IconGravityTextStart), 10 dp away. The
     // background Xamarin.Forms drew for a coloured or bordered button (BorderDrawable) had 2 dp corners unless the page set
     // a CornerRadius; MaterialButton's default shape is rounder.
     //
@@ -43,17 +45,21 @@ namespace Xappy.Platforms.Android
             }
         }
 
+        // the drawables come back through JNI; a peer that the runtime made anew has the declared type (Drawable), so the
+        // Java class is checked, not the managed type
         static void SetCorners(global::Android.Graphics.Drawables.Drawable drawable, float radius)
         {
-            switch (drawable)
+            if (drawable == null)
+                return;
+            if (Java.Lang.Class.FromType(typeof(global::Android.Graphics.Drawables.GradientDrawable)).IsInstance(drawable))
             {
-                case global::Android.Graphics.Drawables.GradientDrawable gradient:
-                    gradient.SetCornerRadius(radius);
-                    break;
-                case global::Android.Graphics.Drawables.LayerDrawable layers:
-                    for (var i = 0; i < layers.NumberOfLayers; i++)
-                        SetCorners(layers.GetDrawable(i), radius);
-                    break;
+                global::Android.Runtime.Extensions.JavaCast<global::Android.Graphics.Drawables.GradientDrawable>(drawable).SetCornerRadius(radius);
+            }
+            else if (Java.Lang.Class.FromType(typeof(global::Android.Graphics.Drawables.LayerDrawable)).IsInstance(drawable))
+            {
+                var layers = global::Android.Runtime.Extensions.JavaCast<global::Android.Graphics.Drawables.LayerDrawable>(drawable);
+                for (var i = 0; i < layers.NumberOfLayers; i++)
+                    SetCorners(layers.GetDrawable(i), radius);
             }
         }
 
@@ -69,6 +75,18 @@ namespace Xappy.Platforms.Android
         }
 
         public FormsButtonHandler() : base(FormsMapper) { }
+
+        // Xamarin.Forms' VisualElement.GetSizeRequest returned a width or height request as the request itself; MAUI
+        // measures the platform view at that size and reads back whole pixels (44 dp is 116 px, 44.19 dp, on the 2.625
+        // emulator), so a stack of 44-high buttons grows by a pixel every few buttons
+        public override Size GetDesiredSize(double widthConstraint, double heightConstraint)
+        {
+            var size = base.GetDesiredSize(widthConstraint, heightConstraint);
+            if (VirtualView is not Button button)
+                return size;
+            return new Size(button.WidthRequest >= 0 ? button.WidthRequest : size.Width,
+                button.HeightRequest >= 0 ? button.HeightRequest : size.Height);
+        }
 
         protected override void ConnectHandler(MaterialButton platformView)
         {
@@ -127,6 +145,11 @@ namespace Xappy.Platforms.Android
             {
                 PlatformView.IconGravity = MaterialButton.IconGravityStart;
             }
+
+            // ButtonRenderer made its ButtonLayoutManager with maintainLegacyMeasurements true, which set
+            // CompoundDrawablePadding to the spacing as pixels ((int)layout.Spacing: 10 px), where MAUI converts it to dp
+            if (!material && button.ImageSource != null && !string.IsNullOrEmpty(button.Text))
+                PlatformView.IconPadding = (int)button.ContentLayout.Spacing;
         }
     }
 }

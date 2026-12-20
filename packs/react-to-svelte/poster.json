@@ -1,0 +1,7 @@
+{
+  "title": "React to Svelte",
+  "subtitle": "Hooks to runes, context, routes and forms, checked state by state in the same browser.",
+  "from": { "label": "React" },
+  "to": { "label": "Svelte" },
+  "example": "Conduit (RealWorld)"
+}

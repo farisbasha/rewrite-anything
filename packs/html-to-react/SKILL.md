@@ -23,7 +23,8 @@ Don't: edit the original, a tolerance or an ignore rule to get a pass (K2, K4).
 3. Capture the original twice at a phone and a desktop size, with `--console`, and open every capture (`pre-port.06`).
 4. Scaffold React with Vite and React Router. Keep the stylesheets, images and fonts as they are (`assets-and-css.md`).
 5. Build one layout from the copied header, menu and footer (`layout-and-components.md`), one route per page file at its old
-   address (`pages-and-routes.md`), then port each page by `checklists/per-unit.md`.
+   address (`pages-and-routes.md`), then port each page by `checklists/per-unit.md`; `snippets/html-to-jsx.mjs` converts a page's
+   markup the way the browser parses it.
 6. Turn every script into state and effects (`scripts-to-state.md`) and the forms by `forms.md`.
 7. Capture the port with the same flow, compare with `--pixel` first and structure second, with noise floors.
 8. Plant defects, behaviour ones included, with an unchanged control copy. Write down what is not covered.

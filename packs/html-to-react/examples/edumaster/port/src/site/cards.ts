@@ -9,7 +9,8 @@ export function useCardClick() {
   return (kind: 'course-card' | 'instructor-card' | 'blog-card') => (e: MouseEvent<HTMLElement>) => {
     const t = e.target as Element;
     if (t.closest('a') || t.closest('button') || t.closest('input') || t.closest('form')) return;
-    if (kind === 'course-card') navigate('/pages/course-details.html'); // 'course-details.html' from pages/, 'pages/course-details.html' from the root: one address
+    // 'course-details.html' from pages/ and 'pages/course-details.html' from the root are one address
+    if (kind === 'course-card') navigate('/pages/course-details.html');
     else if (kind === 'instructor-card')
       navigate(pathname.endsWith('instructors.html') ? '/pages/instructor-details.html' : '/pages/instructors.html');
     else navigate('/pages/blog-details.html');

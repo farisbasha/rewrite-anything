@@ -226,3 +226,11 @@ normalisers of the config, `page-facts.mjs` or this list of states after the por
 ## Amendments
 
 <!-- Empty until the port starts. Each change after that: date, what changed, why. Never change a criterion to fit a result. -->
+
+- 20 December 2026. **The numbers of the first complete runs, kept as they are; no criterion changes.** API, the first hosted run
+  of the port (branch run 50426675641): 1,059 of 1,272 addresses; the 213 findings are all HTML bodies (no header finding). Web,
+  the first hosted run (branch run 50426678801, second attempt after the original's database container failed to start in the
+  first): 38 of 54 results. One cause for both (PORT-LOG entry 10). The proofs that count are the runs on `main`.
+- 20 December 2026. **How the defects are run, made precise; the defects and their checks are unchanged.** The web defects named for
+  the web proof (wrong-pagination, missing-category, changed-menu, wrong-date-format, lost-alt-text) are planted by `mutants.sh`
+  (`defects/web-defects.json`); every defect is planted for the API proof (`rig/mutants.json`), as in wordpress-to-nextjs.

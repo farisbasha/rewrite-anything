@@ -1,9 +1,10 @@
 // HomeCinema.Entities (original: HomeCinema.Entities/*.cs). Navigation properties are lazy, as EF6 made them
 // (virtual navigations + proxies): here through EF Core's ILazyLoader, which EF Core injects only into the entities it
 // materialises. An entity the code creates with `new` gets no loader and never loads lazily, which is what an EF6
-// entity created with `new` (not a proxy) does. The loader is a field set by the constructor, not a property: EF Core
-// injects an ILazyLoader service *property* into an entity when it starts tracking it (Add/Attach), so a property
-// would make an added Movie load its Genre, which EF6's non-proxy entity never does.
+// entity created with `new` (not a proxy) does. The loader is kept in a field whose name does not match the
+// constructor parameter: EF Core turns a member it can match to the ILazyLoader parameter (LazyLoader, _lazyLoader, ...)
+// into a service member and injects it into every entity it starts tracking (Add/Attach), so an added Movie would load
+// its Genre, which EF6's non-proxy entity never does.
 
 using System;
 using System.Collections.Generic;
@@ -50,7 +51,7 @@ namespace HomeCinema.Entities
 
     public class Genre : IEntityBase
     {
-        private readonly ILazyLoader LazyLoader;
+        private readonly ILazyLoader _loader;
         private ICollection<Movie> _movies;
 
         public Genre()
@@ -60,21 +61,21 @@ namespace HomeCinema.Entities
 
         private Genre(ILazyLoader lazyLoader) : this()
         {
-            LazyLoader = lazyLoader;
+            _loader = lazyLoader;
         }
 
         public int ID { get; set; }
         public string Name { get; set; }
         public virtual ICollection<Movie> Movies
         {
-            get => Lazy.Load(LazyLoader, this, ref _movies);
+            get => Lazy.Load(_loader, this, ref _movies);
             set => _movies = value;
         }
     }
 
     public class Movie : IEntityBase
     {
-        private readonly ILazyLoader LazyLoader;
+        private readonly ILazyLoader _loader;
         private Genre _genre;
         private ICollection<Stock> _stocks;
 
@@ -85,7 +86,7 @@ namespace HomeCinema.Entities
 
         private Movie(ILazyLoader lazyLoader) : this()
         {
-            LazyLoader = lazyLoader;
+            _loader = lazyLoader;
         }
 
         public int ID { get; set; }
@@ -95,7 +96,7 @@ namespace HomeCinema.Entities
         public int GenreId { get; set; }
         public virtual Genre Genre
         {
-            get => Lazy.Load(LazyLoader, this, ref _genre);
+            get => Lazy.Load(_loader, this, ref _genre);
             set => _genre = value;
         }
         public string Director { get; set; }
@@ -106,21 +107,21 @@ namespace HomeCinema.Entities
         public string TrailerURI { get; set; }
         public virtual ICollection<Stock> Stocks
         {
-            get => Lazy.Load(LazyLoader, this, ref _stocks);
+            get => Lazy.Load(_loader, this, ref _stocks);
             set => _stocks = value;
         }
     }
 
     public class Rental : IEntityBase
     {
-        private readonly ILazyLoader LazyLoader;
+        private readonly ILazyLoader _loader;
         private Stock _stock;
 
         public Rental() { }
 
         private Rental(ILazyLoader lazyLoader) : this()
         {
-            LazyLoader = lazyLoader;
+            _loader = lazyLoader;
         }
 
         public int ID { get; set; }
@@ -128,7 +129,7 @@ namespace HomeCinema.Entities
         public int StockId { get; set; }
         public virtual Stock Stock
         {
-            get => Lazy.Load(LazyLoader, this, ref _stock);
+            get => Lazy.Load(_loader, this, ref _stock);
             set => _stock = value;
         }
         public DateTime RentalDate { get; set; }
@@ -144,7 +145,7 @@ namespace HomeCinema.Entities
 
     public class Stock : IEntityBase
     {
-        private readonly ILazyLoader LazyLoader;
+        private readonly ILazyLoader _loader;
         private Movie _movie;
         private ICollection<Rental> _rentals;
 
@@ -155,28 +156,28 @@ namespace HomeCinema.Entities
 
         private Stock(ILazyLoader lazyLoader) : this()
         {
-            LazyLoader = lazyLoader;
+            _loader = lazyLoader;
         }
 
         public int ID { get; set; }
         public int MovieId { get; set; }
         public virtual Movie Movie
         {
-            get => Lazy.Load(LazyLoader, this, ref _movie);
+            get => Lazy.Load(_loader, this, ref _movie);
             set => _movie = value;
         }
         public Guid UniqueKey { get; set; }
         public bool IsAvailable { get; set; }
         public virtual ICollection<Rental> Rentals
         {
-            get => Lazy.Load(LazyLoader, this, ref _rentals);
+            get => Lazy.Load(_loader, this, ref _rentals);
             set => _rentals = value;
         }
     }
 
     public class User : IEntityBase
     {
-        private readonly ILazyLoader LazyLoader;
+        private readonly ILazyLoader _loader;
         private ICollection<UserRole> _userRoles;
 
         public User()
@@ -186,7 +187,7 @@ namespace HomeCinema.Entities
 
         private User(ILazyLoader lazyLoader) : this()
         {
-            LazyLoader = lazyLoader;
+            _loader = lazyLoader;
         }
 
         public int ID { get; set; }
@@ -198,21 +199,21 @@ namespace HomeCinema.Entities
         public DateTime DateCreated { get; set; }
         public virtual ICollection<UserRole> UserRoles
         {
-            get => Lazy.Load(LazyLoader, this, ref _userRoles);
+            get => Lazy.Load(_loader, this, ref _userRoles);
             set => _userRoles = value;
         }
     }
 
     public class UserRole : IEntityBase
     {
-        private readonly ILazyLoader LazyLoader;
+        private readonly ILazyLoader _loader;
         private Role _role;
 
         public UserRole() { }
 
         private UserRole(ILazyLoader lazyLoader) : this()
         {
-            LazyLoader = lazyLoader;
+            _loader = lazyLoader;
         }
 
         public int ID { get; set; }
@@ -220,7 +221,7 @@ namespace HomeCinema.Entities
         public int RoleId { get; set; }
         public virtual Role Role
         {
-            get => Lazy.Load(LazyLoader, this, ref _role);
+            get => Lazy.Load(_loader, this, ref _role);
             set => _role = value;
         }
     }

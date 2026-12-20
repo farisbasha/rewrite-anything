@@ -30,7 +30,9 @@ builder.Logging.SetMinimumLevel(LogLevel.Warning);
 string connectionString = builder.Configuration.GetConnectionString("HomeCinema");
 
 // AutofacWebapiConfig.RegisterServices: everything per request
-builder.Services.AddDbContext<HomeCinemaContext>(o => o.UseSqlServer(connectionString, sql => sql.MaxBatchSize(1)));
+builder.Services.AddDbContext<HomeCinemaContext>(o => o.UseSqlServer(connectionString, sql => sql.MaxBatchSize(1))
+    // diagnostics: the SQL of ordered TOP queries, to side-new.log
+    .LogTo(m => { if (m.Contains("TOP")) Console.WriteLine("sql: " + m.Replace("\n", " ")); }, new[] { Microsoft.EntityFrameworkCore.Diagnostics.RelationalEventId.CommandExecuted }));
 builder.Services.AddScoped<IDbFactory, DbFactory>();
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped(typeof(IEntityBaseRepository<>), typeof(EntityBaseRepository<>));

@@ -85,5 +85,20 @@ namespace HomeCinema.Data
             if (take < 0) throw new Ef6ArgumentException("Limit must have a non-negative value.", "count");
             return Queryable.Take(Queryable.Skip(source, skip), take);
         }
+
+        /// <summary>
+        /// Queryable.Take(n) with a constant n, as EF6 writes it: the literal "TOP (n)" (EF6 keeps a constant count a
+        /// DbConstantExpression; SqlGenerator writes it into the TOP clause). EF Core sends a Take count as a parameter,
+        /// "TOP(@p)", and SQL Server can then pick another sort, which orders rows with equal keys differently. The count
+        /// is wrapped in EF.Constant inside the expression tree, EF Core's switch to inline a value as a constant.
+        /// </summary>
+        public static IQueryable<T> TakeConstant<T>(this IQueryable<T> source, int count)
+        {
+            var take = new Func<IQueryable<T>, int, IQueryable<T>>(Queryable.Take).Method;
+            var constant = typeof(Microsoft.EntityFrameworkCore.EF).GetMethod(nameof(Microsoft.EntityFrameworkCore.EF.Constant)).MakeGenericMethod(typeof(int));
+            var call = System.Linq.Expressions.Expression.Call(null, take, source.Expression,
+                System.Linq.Expressions.Expression.Call(constant, System.Linq.Expressions.Expression.Constant(count)));
+            return source.Provider.CreateQuery<T>(call);
+        }
     }
 }

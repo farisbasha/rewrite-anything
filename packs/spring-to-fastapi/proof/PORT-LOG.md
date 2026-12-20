@@ -48,12 +48,12 @@ in-process check of the ASGI layer (no server, no Docker) ran on the maintainer'
    virtual environment: `ProgrammingError: You can only execute one statement at a time`). The store opens the file
    once with `sqlite3.connect(...).executescript(schema.sql)` before the engine. Rule `build.03`.
 5. **First judged run: 652 of 652, noise floor 0 of 623** (run
-   [50682906283](https://github.com/farisbasha/rewrite-anything/actions/runs/50682906283), judge = port = dfdf08aa,
+   [50682906283](https://github.com/farisbasha/rewrite-anything/actions/runs/50682906283), judge = port = dfdf08aa, a branch commit before the rebase on `main`,
    stack probes FastAPI 0.168.2, Starlette 1.10.0, SQLAlchemy 2.1.10, Python 3.12.16). The image built the first
    time. Checked by hand in the exchanges that the comparison was not empty: `cors/03` answers
    `Access-Control-Allow-Headers: Content-Type` on both sides, `cors/09` 403 `Invalid CORS request` on both,
    `edge/26` a 401 with no header on both, `edge/18` stores the username `1E2` on both, `edge/19` accepts a
-   no-break-space username on both, `flow/52` stores the numeric password on both. 18 items carry the shared waiver
+   no-break-space username on both, `flow/52` registers with a numeric password (201) on both. 18 items carry the shared waiver
    `corpus-cascade-both-sides`. What made the first run match: the order of checks and the handlers taken from the
    Go port, the Jackson rules written out in `jackson.py`, the mapper's read SQL kept as text. Rules `routing.05`,
    `routing.06`, `headers.03`, `headers.04`, `auth.04`, `auth.05`, `json.01`, `json.05` to `json.07`, `data.02`

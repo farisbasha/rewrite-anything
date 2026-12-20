@@ -9,9 +9,9 @@ built from its pinned commit on Java 11.
 | Spring Boot 2.6.3 + Spring Security + MyBatis + SQLite (Java 11) | FastAPI 0.168.2 + Starlette 1.10.0 + SQLAlchemy 2.1.10 + sqlite3 (Python 3.12), same schema | 652 of 652 (verdict `pass`) | 0 / 0 / 0 (one waiver, below) | 0 of 623 requests differ between two runs of the original |
 
 First judged run [50682906283](https://github.com/farisbasha/rewrite-anything/actions/runs/50682906283) on the branch
-(judge and port commit dfdf08aa): 267 requests and 356 generated probes per side (623), 6 database tables and 23
+(judge and port commit dfdf08aa, a branch commit before the rebase on `main`): 267 requests and 356 generated probes per side (623), 6 database tables and 23
 access-matrix rows; 18 items carry the waiver. The branch run after the rebase on `main`
-([50685168707](https://github.com/farisbasha/rewrite-anything/actions/runs/50685168707), commit f5a1d5d4) gave the same numbers. The report is [results/proof-report.v0.json](results/proof-report.v0.json),
+([50685168707](https://github.com/farisbasha/rewrite-anything/actions/runs/50685168707), branch commit f5a1d5d4, before the squash) gave the same numbers. The report is [results/proof-report.v0.json](results/proof-report.v0.json),
 the board [results/report.html](results/report.html), the agent file `results/findings.json`, the planted defects
 `results/mutants.json`. Pre-registration, port log and defect table: [packs/spring-to-fastapi/proof](../../packs/spring-to-fastapi/proof).
 

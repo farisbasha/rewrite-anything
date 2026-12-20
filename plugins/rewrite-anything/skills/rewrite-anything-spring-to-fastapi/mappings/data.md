@@ -12,8 +12,8 @@ stay visible. No ORM: a mapped class would add identity-map caching and lazy loa
 
 | id | MyBatis in the original | SQLAlchemy port | Why |
 |---|---|---|---|
-| data.01 | an empty `<foreach collection="ids">` renders `in ()`, which SQLite refuses: a 500 | `in_list` raises before the query runs | SQLAlchemy 2.1 renders an empty expanding `IN` as `IN (SELECT 1 FROM (SELECT 1) WHERE 1!=1)` and returns no rows (feed with an empty page: `flow/47`, defect `empty-in-list-false`). |
-| data.02 | `<set>` with nothing to set is invalid SQL: a 500; `<where>` drops a leading `AND` | the same branches written out | `PUT /user` with only empty fields (`flow/09`). |
+| data.01 | an empty `<foreach collection="ids">` renders `in ()`, which SQLite refuses: a 500 | `in_list` raises before the query runs | SQLAlchemy 2.1 renders an empty expanding `IN` as `IN (SELECT 1 FROM (SELECT 1) WHERE 1!=1)` and returns no rows (the feed of a user whose followed authors have no article in the page: `flow/42`, defect `empty-in-list-false`). |
+| data.02 | `UserMapper.update`'s `<set>` keeps a column only when its value is not `""`; `<where>` drops a leading `AND` | the same branches written out; an empty `<set>` raises (the original's SQL would be invalid) | `PUT /user` with only empty strings keeps the old values (`flow/50`); the user always has a username and an email, so the empty `<set>` is not reached in this application. |
 | data.03 | `selectFeed` has no `order by`; `limit #{offset}, #{limit}` counts joined rows (one per tag), not articles | the mapper's text, `limit :offset, :limit` | SQLite answers the same order for the same plan; an `order_by` would differ on the feed. |
 | data.04 | `ArticleMapper.update` writes title, slug, description and body only; `updated_at` stays as created | `update(articles).values(...)` without `updated_at` | Invisible to this corpus (defect `updated-at-written`): timestamps are masked. |
 | data.05 | times as epoch milliseconds in INTEGER columns; comments answer `updatedAt` = `createdAt` | `now_ms()`, written as int | The judge compares the logical tables; a `DateTime` column type would store text. |

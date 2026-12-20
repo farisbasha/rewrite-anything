@@ -30,8 +30,8 @@ unmodified port, run first, had no finding.
 
 How it ran: `scripts/api-proof/mutants.mjs examples/api-spring-to-fastapi --rwa-args "--noise-runs 0"` (probes on)
 through the workflow "API seeded defects (hosted)" on a GitHub-hosted ubuntu runner (Docker), run
-[50685142275](https://github.com/farisbasha/rewrite-anything/actions/runs/50685142275), 20 Dec 2026, port commit
-f5a1d5d4. Result: `examples/api-spring-to-fastapi/results/mutants.json`.
+[50685142275](https://github.com/farisbasha/rewrite-anything/actions/runs/50685142275), 20 Dec 2026, branch commit
+f5a1d5d4, before the squash. Result: `examples/api-spring-to-fastapi/results/mutants.json`.
 
 History of the table: the first run ([50684065854](https://github.com/farisbasha/rewrite-anything/actions/runs/50684065854),
 port commit dfdf08aa) also caught 17 of 20, every result as predicted, but the patch of `security-headers-everywhere`

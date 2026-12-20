@@ -11,8 +11,8 @@
     <!-- the original is C# 5 without nullable annotations: no implicit [Required] for reference types -->
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
-    <!-- the original's culture inside the rig is the invariant one (no LANG in the container) -->
-    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- no InvariantGlobalization: Microsoft.Data.SqlClient needs ICU. Without LANG in the container the current
+         culture is the invariant one, as for the original. -->
     <NoWarn>$(NoWarn);CS1591;CS0618;ASP0014;ASP0019</NoWarn>
   </PropertyGroup>
 

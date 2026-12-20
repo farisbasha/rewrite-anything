@@ -24,12 +24,19 @@ difference, one entry. Card `harness/contrib/pack/3-port.md`.
 - 3. Before the port: the guards read `isAuthenticated`, and the initializer loads the user before the first navigation
   (`app.config.ts`); a port that mounts first would send a signed-in visitor who reloads `/settings` to `/login`. Rule `http.06`,
   state `reload-signed-in`.
+- 4. Before the port, the flow was run against the original on a hosted runner, with the `angular-to-react` port standing in as the
+  port (branch `angular-vue/precheck`, never merged; run 50673440274). Every state shows what PREREG.md says, both captures of the
+  original match at both viewports (0 px). Two quirks: on `unknown-route` the original logs `NG04002` and the address becomes `/`
+  with an empty outlet; on `login-signed-in` the guard's refusal also leaves `/` in the address bar with an empty outlet. Rules
+  `routing.05`, `routing.07`.
 
 ## Turned into rules
 
 - forms.06: from entry 1
 - forms.03: from entry 2
 - http.06: from entry 3
+- routing.05: from entry 4
+- routing.07: from entry 4
 
 ## Not turned into rules
 

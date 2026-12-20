@@ -238,13 +238,16 @@ jobs:
           node -e 'const fs=require("fs");const j=JSON.parse(fs.readFileSync(process.argv[1]));j.appearance=process.env.APPEARANCE;fs.writeFileSync(process.argv[2],JSON.stringify(j,null,2))' "$CONFIG" "$CFGDIR/ci.config.json"
           echo "CI_CONFIG=$GITHUB_WORKSPACE/$CFGDIR/ci.config.json" >> "$GITHUB_ENV"
           echo "CI_DIR=$GITHUB_WORKSPACE/$CFGDIR" >> "$GITHUB_ENV"
+          # the cached original is keyed by the build command too: an original built from another command (a launch check
+          # that builds the port as "the original") must never be restored as the real original
+          echo "ORIG_BUILD_KEY=$(printf %s "$ORIGINAL_BUILD" | shasum -a 256 | cut -c1-16)" >> "$GITHUB_ENV"
 
       - name: Cache the built original (Release .app)
         id: appcache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ${{ runner.temp }}/streakly-app
-          key: streakly-app-${{ env.APP_NAME }}-${{ env.SOURCE_SHA }}-${{ runner.arch }}-${{ inputs.original_build && format('flutter-{0}', hashFiles('examples/*/original/**')) || hashFiles('.github/workflows/ios-proof.yml') }}-${{ steps.sim.outputs.ios }}
+          key: streakly-app-${{ env.APP_NAME }}-${{ env.SOURCE_SHA }}-${{ runner.arch }}-${{ inputs.original_build && format('flutter-{0}-{1}', hashFiles('examples/*/original/**'), env.ORIG_BUILD_KEY) || hashFiles('.github/workflows/ios-proof.yml') }}-${{ steps.sim.outputs.ios }}
 
       - name: Build the original (original_build command, for example a Flutter original)
         if: steps.appcache.outputs.cache-hit != 'true' && env.ORIGINAL_BUILD != ''

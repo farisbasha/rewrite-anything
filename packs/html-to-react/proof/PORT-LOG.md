@@ -11,6 +11,50 @@ difference, one entry. Card: `harness/contrib/pack/3-port.md`.
 
 ## Log
 
+1. Before the port (pre-registration): a 43-state flow ran past the hosted judge job's 45-minute limit (run 50659611992,
+   cancelled while comparing; about 11 s per capture on these long pages with large photographs). Cut to 29 states before the
+   pre-registration was committed. Kept as a planning rule for big static sites.
+2. Before the port: on the phone the first flow clicked the logo instead of the hamburger (`.hamburger, .navbar__logo`: the
+   capture clicks the first visible match in document order, and the logo comes first). Fixed to `.hamburger, .hero h1` (an
+   element after the hamburger that is harmless on the desktop) before the pre-registration. Evidence: run 50659611992,
+   `menu-open` address `/index.html` on both viewports.
+3. Before the port: a click on a submit button does not scroll the page, so on the phone the error messages under a form below
+   the fold were never in the captured viewport (and the structure check reads only the viewport). Every submit became
+   `press: Enter` in a field: the field is focused and scrolled into view, the form submits as a person's Enter does.
+4. Before the port: the capture waits for the page's own timeouts of up to 5 s, so the success message that form-validation.js
+   hides after 5000 ms is already gone in `contact-sent` and `admissions-sent` (run 50670713572). Recorded in PREREG.md as a
+   predicted miss (`success-message-missing`).
+5. Diffing the copies (pre-port.02) with an HTML5 parser: 2 header variants (the home page's has no ARIA roles and carries
+   `aria-expanded="false"` and white space between the hamburger lines) and 4 footer texts (home, about, list pages, detail
+   pages). One `Layout` with props (`src/site/Layout.tsx`). A first quick parser that counted depth by tags put the gallery's
+   footer inside `<main>`; parse5 (the browser's algorithm) does not. Every conversion since uses parse5.
+6. `pages/404.html` links only `style.css` and `animations.css` (no `responsive.css`) and loads no script: no theme attribute,
+   no icons, no scroll-to-top button. In a single-page application every stylesheet of the shell applies to every route: the
+   404 route disables the `responsive.css` link and removes `data-theme` in a layout effect (`src/App.tsx`).
+7. Lucide 0.424.0 names `check-circle` only as an alias of `CircleCheck`; the vendored script resolves aliases, so the port maps
+   the alias to `CircleCheck` (`src/site/Icon.tsx`). `createIcons` keeps every attribute of the `<i>` and puts
+   `lucide lucide-<name>` before its classes.
+8. React renders into `<body>` (`createRoot(document.body)`) with the module script in `<head>`, so `header`, the overlay, the
+   drawer, `main` and `footer` stay children of `<body>` as in the page files (layout.03).
+9. A native GET form whose fields have no `name` (the footer newsletter on pages without the validation script) loads
+   `blog.html?`; React Router drops a lone `?` from the address, so the port shows `/pages/blog.html`. Not visible on the page.
+10. First local run, desktop, macOS Chrome (one machine, not a proof): 28 of 29 states pass both checks at 0 px; `menu-escape`
+    was not captured on either side (a CDP timeout while the Mac was at load 16; the hosted runs captured it).
+
 ## Turned into rules
 
+- pre-port.07: from entry 1
+- pre-port.05: from entry 2 (already written; the entry is its first evidence)
+- pre-port.08: from entry 3
+- pre-port.02: from entry 5 (confirmed)
+- layout.07: from entry 6
+- layout.08: from entry 5
+- asset.03: from entry 7 (confirmed)
+- layout.03: from entry 8 (confirmed)
+
 ## Not turned into rules
+
+- Entry 4: a property of the capture (it waits for short timers), recorded in PREREG.md; no port rule can show a message the
+  capture never sees.
+- Entry 9: the lone `?` is a React Router detail with no visible effect; noted for a future flow that compares addresses.
+- Entry 10: a local machine's load, not the port.

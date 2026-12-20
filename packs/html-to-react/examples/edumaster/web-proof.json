@@ -1,0 +1,21 @@
+{
+  "schema": 0,
+  "id": "html-to-react-edumaster",
+  "title": "EduMaster: a multi-page HTML, CSS and JavaScript site to React 19",
+  "pack": "html-to-react",
+  "from": { "framework": "html", "version": "HTML5, CSS3, ES2017" },
+  "to": { "framework": "react", "version": "19" },
+  "flow": "flow.json",
+  "devices": ["galaxy-a22-5g", "desktop-1280"],
+  "portDir": "port",
+  "buildOriginal": "build-original.sh",
+  "buildPort": "build-port.sh",
+  "pageChecks": { "console": true },
+  "original": { "repo": "https://github.com/muhammad-usman-web-dev/edumaster-multi-page", "sha": "7abac751ef8e1f95b845a60d8a53db7d021cc083" },
+  "failOn": "none",
+  "stack": [
+    { "id": "react", "version": "19", "package": "react" },
+    { "id": "react-router", "version": "7", "package": "react-router" },
+    { "id": "vite", "version": "6", "package": "vite" }
+  ]
+}

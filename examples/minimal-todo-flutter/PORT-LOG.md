@@ -76,6 +76,28 @@ edit-date 01 fail 71.55 / 71.54, 02 pass 98.90 / fail 94.69, 03 fail 98.23 / 98.
    Fix: `shadow.dart` computes Android's ambient and spot shadow pixel by pixel with Skia's formulas (SkDrawShadowInfo.h,
    drawFastShadow, ShadowRRectOp's falloff) and Flutter draws the image; FAB, popup and dialog use it. Rule widgets.12.
 
+### Iteration 2 (runs 50669401634 light / 50669411524 dark): 5 of 8 screens each
+
+menu passes (99.66 / 99.87, 0 dp) with Android's shadow, list, date, settings, about still pass. add and edit still fail on the
+missing keyboard bar; reminder close (98.46 / 98.34). Checkpoints 8 of 13 each (settings 01 passes now).
+
+9. **The send FAB sat 30 px above the panel's edge under the picker**: its position came from a post-frame measurement of the panel,
+   one layout late when the window grew (the keyboard hid before the picker). Fix: the anchor is a render object laid out after the
+   panel in the same pass (CoordinatorLayout's anchor). Rule layout.08.
+10. **The send icon was 18 dp in the port, 24 dp in the original**: design 23.1's FloatingActionButton pads its image to a 24 dp
+    content box (`design_fab_content_size`, `mContentPadding`) and the ImageView's default FIT_CENTER scales the 18 dp bitmap up.
+    Rule widgets.13.
+11. **Reminder's row 1 px high**: MaterialSpinner 1.1.0 adds its spacings as separate `getDimensionPixelSize` values (4, 12 and
+    8 dp: 11 + 32 + 21 = 64 px, not 24 dp = 63 px) and the Snooze TextView is baseline-aligned to it; its line and arrow use
+    `Math.round(dp * density)`. Rule widgets.11.
+12. **"Description" 20 dp off at edit-date 03**: the TextInputLayout's paddingTop is inside its own accessibility box. Rule widgets.08.
+
+### Iteration 3 (runs 50672383455 light / 50672394149 dark): 6 of 8 screens each
+
+reminder passes (99.97 / 99.97). Remaining: add and edit (no keyboard bar on a cold start); flows add 02-03 and edit-date 01 (the
+same); edit-date 03 close (Description, fixed in entry 12 after this run). New: the port's list after the save (edit-date 04, not
+judged) keeps the keyboard bar.
+
 ## Turned into rules
 
 - screens.04: from entry 1
@@ -86,6 +108,10 @@ edit-date 01 fail 71.55 / 71.54, 02 pass 98.90 / fail 94.69, 03 fail 98.23 / 98.
 - widgets.05: from entry 6
 - widgets.11: from entry 7
 - widgets.12: from entry 8
+- layout.08: from entry 9
+- widgets.13: from entry 10
+- widgets.11: from entry 11
+- widgets.08: from entry 12
 
 ## Not turned into rules
 

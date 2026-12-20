@@ -34,7 +34,6 @@ Future<void> main() async {
     TextRequest(text: '', sizePx: textPx(14, px.dpr), face: Face.regular, widthPx: -1, exact: false),
   ]);
   runApp(MinimalApp(store: store));
-  if (const String.fromEnvironment('RWA_DIAG').isNotEmpty) diagnose();
 }
 
 class StoreScope extends InheritedNotifier<Store> {
@@ -80,7 +79,6 @@ class MinimalApp extends StatelessWidget {
     // a layout that arrives after the first frame rebuilds the views that place others by it
     child: TextLayoutsScope(
       child: MaterialApp(
-        navigatorKey: navigatorKey,
         debugShowCheckedModeBanner: false,
         title: 'Minimal',
         theme: ThemeData(useMaterial3: false, splashFactory: NoSplash.splashFactory),
@@ -100,32 +98,3 @@ class Ime {
   static Future<void> forceShow() => Platform.imeForceShow();
   static Future<void> hide() => Platform.imeHide();
 }
-
-/// A diagnostic build only (`RWA_DIAG=1 ./build.sh`, never the proof's build): logs the keyboard's state while the edit screen
-/// opens, the picker opens and closes, and the item is saved, so the keyboard's timeline can be read from logcat.
-Future<void> diagnose() async {
-  Future<void> log(String note) => Platform.call<String>('imeState', {'note': note});
-  Future<void> watch(String note, int ms) async {
-    for (var t = 0; t <= ms; t += 200) {
-      await log('$note +${t}ms');
-      await Future<void>.delayed(const Duration(milliseconds: 200));
-    }
-  }
-
-  await Future<void>.delayed(const Duration(seconds: 1));
-  final nav = navigatorKey.currentState!;
-  await log('list');
-  nav.push(MinimalApp.page(const EditScreen(id: '6f1c2a3e-0b7d-4a51-9f3e-1a2b3c4d5e03'), name: '/edit'));
-  await watch('edit opened', 1600);
-  diagEdit?.call('picker');
-  await watch('picker', 1000);
-  diagEdit?.call('ok');
-  await watch('picker closed', 1000);
-  diagEdit?.call('save');
-  await watch('saved', 1600);
-}
-
-final navigatorKey = GlobalKey<NavigatorState>();
-
-/// Set by the edit screen in a diagnostic build: 'picker', 'ok', 'save'.
-void Function(String)? diagEdit;

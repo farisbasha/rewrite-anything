@@ -56,7 +56,6 @@
                                         JustifyContent="Center"
                                         VerticalOptions="Fill"
                                         toolkit:StateContainer.CurrentState="{Binding MainState}"
-                                        toolkit:StateContainer.ShouldAnimateOnStateChange="True"
                             >
                                 <toolkit:StateContainer.StateViews>
                                         <Label toolkit:StateView.StateKey="Loading"

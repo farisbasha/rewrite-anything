@@ -141,7 +141,6 @@
                             <StackLayout 
                                 Spacing="15" 
                                 toolkit:StateContainer.CurrentState="{Binding MainState}"
-                                toolkit:StateContainer.ShouldAnimateOnStateChange="True"
                                 >
                                 <toolkit:StateContainer.StateViews>
                                         <StackLayout toolkit:StateView.StateKey="Loading" 
@@ -223,8 +222,7 @@
                             d:IsVisible="false">
                             
                             <StackLayout
-                                toolkit:StateContainer.CurrentState="{Binding MainState}"
-                                toolkit:StateContainer.ShouldAnimateOnStateChange="True">
+                                toolkit:StateContainer.CurrentState="{Binding MainState}">
                                 <toolkit:StateContainer.StateViews>
                                         <StackLayout toolkit:StateView.StateKey="Loading" x:Name="DetailsLoader">
                                             <StackLayout.Resources>

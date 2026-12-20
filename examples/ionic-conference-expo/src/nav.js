@@ -129,5 +129,7 @@ export function backOr(navigation, defaultHref) {
     return;
   }
   const target = parseUrl(defaultHref);
-  if (target?.root === 'App') navigation.dispatch(StackActions.replace(target.stack[0].name, target.stack[0].params));
+  const page = target?.root === 'App' ? target.stack[0] : null;
+  if (page && navigation.getState().routeNames.includes(page.name)) navigation.dispatch(StackActions.replace(page.name, page.params));
+  else navigateByUrl(defaultHref);
 }

@@ -1,13 +1,13 @@
 // pages/schedule/schedule.html, schedule.scss, schedule.ts (material design branch: `ios` is false on Android)
 import { useFocusEffect } from '@react-navigation/native';
 import React from 'react';
-import { Pressable, TextInput, View } from 'react-native';
+import { Animated, PanResponder, Pressable, TextInput, View } from 'react-native';
 import { useMenu } from '../AppMenu';
 import { navigateByUrl } from '../nav';
 import { defect } from '../rwaDefect';
 import { onRwaPress } from '../rwaRoute';
 import { getTimeline, getTracks } from '../services/conference';
-import { hasFavorite, onFavoritesChange } from '../services/user';
+import { addFavorite, hasFavorite, onFavoritesChange, removeFavorite } from '../services/user';
 import { trackColor, useTheme } from '../theme';
 import { Icon, SHADOW, T, h } from '../ui/core';
 import { Item, ItemDivider, LabelH3, LabelP, List, ListHeader } from '../ui/list';
@@ -71,6 +71,83 @@ const SessionRow = ({ session, onPress }) => {
   });
 };
 
+/** ion-item-sliding with its end ion-item-options: a swipe towards the start uncovers one option (ion-item-option md:
+ * 0.875rem, weight 500, uppercase, padding 0 0.7em, the option's colour): "Favorite" (color favorite), or "Remove"
+ * (color danger) while only favourites are shown. */
+const SlidingSession = ({ session, favoritesOnly, onPress, overlays }) => {
+  const theme = useTheme();
+  const x = React.useRef(new Animated.Value(0)).current;
+  const [optionWidth, setOptionWidth] = React.useState(0);
+  // ion-item-options is display: none until the item slides (item-options.css)
+  const [active, setActive] = React.useState(false);
+  const widthRef = React.useRef(0);
+  widthRef.current = optionWidth;
+  const close = () => Animated.timing(x, { toValue: 0, duration: 200, useNativeDriver: true }).start(() => setActive(false));
+  const responder = React.useMemo(
+    () =>
+      PanResponder.create({
+        onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dx) > 10 && Math.abs(g.dx) > Math.abs(g.dy),
+        onPanResponderGrant: () => setActive(true),
+        onPanResponderMove: (_, g) => x.setValue(Math.max(-widthRef.current, Math.min(0, g.dx))),
+        onPanResponderRelease: (_, g) => {
+          const open = g.dx < -widthRef.current / 2;
+          Animated.timing(x, { toValue: open ? -widthRef.current : 0, duration: 200, useNativeDriver: true }).start(() => {
+            if (!open) setActive(false);
+          });
+        },
+      }),
+    [],
+  );
+  const removeFav = (title) => {
+    overlays.present('alert', {
+      header: title,
+      message: 'Would you like to remove this session from your favorites?',
+      buttons: [
+        { text: 'Cancel', handler: close },
+        {
+          text: 'Remove',
+          handler: () => {
+            removeFavorite(session.name);
+            close();
+          },
+        },
+      ],
+    });
+  };
+  const addFav = () => {
+    if (hasFavorite(session.name)) {
+      removeFav('Favorite already added');
+      return;
+    }
+    addFavorite(session.name);
+    close();
+    overlays.present('toast', {
+      header: `${session.name} was successfully added as a favorite.`,
+      duration: 3000,
+      buttons: [{ text: 'Close', role: 'cancel' }],
+    });
+  };
+  const option = favoritesOnly ? ['Remove', theme.danger, theme.dark ? '#000000' : '#ffffff', () => removeFav('Remove Favorite')] : ['Favorite', theme.favorite, '#ffffff', addFav];
+  return h(
+    View,
+    { style: { overflow: 'hidden' } },
+    h(
+      View,
+      {
+        style: { position: 'absolute', top: 0, bottom: 0, right: 0, flexDirection: 'row', opacity: active ? 1 : 0 },
+        ...(active ? null : { importantForAccessibility: 'no-hide-descendants' }),
+        onLayout: (e) => setOptionWidth(e.nativeEvent.layout.width),
+      },
+      h(
+        Pressable,
+        { onPress: option[3], accessibilityRole: 'button', accessibilityLabel: option[0].toUpperCase(), style: { backgroundColor: option[1], paddingHorizontal: 9.8, justifyContent: 'center' } },
+        h(T, { size: 14, weight: 500, color: option[2], importantForAccessibility: 'no' }, option[0].toUpperCase()),
+      ),
+    ),
+    h(Animated.View, { ...responder.panHandlers, style: { transform: [{ translateX: x }] } }, h(SessionRow, { session, onPress })),
+  );
+};
+
 /** ion-fab vertical="bottom" horizontal="end" slot="fixed": 10px from the content's end and bottom (fab.css); a 56px
  * fab-button (fab-button.md.css) with schedule.scss's --background --ion-background-color-step-150 and primary colour;
  * its list opens above it with 40px buttons (margin 8px) in the social colours. */
@@ -118,7 +195,7 @@ function ShareFab() {
         accessibilityLabel: 'Share',
         style: { width: 56, height: 56, borderRadius: 28, backgroundColor: theme.fabBackground, boxShadow: SHADOW.fab, alignItems: 'center', justifyContent: 'center' },
       },
-      h(Icon, { name: open ? 'checkmark' : 'share-social', size: 24, color: theme.primary }),
+      h(Icon, { name: open ? 'close' : 'share-social', size: 24, color: theme.primary }),
     ),
   );
 }
@@ -230,7 +307,7 @@ export default function SchedulePage({ navigation }) {
                     group.sessions
                       .filter((s) => !s.hide)
                       .map((session) =>
-                        h(SessionRow, { key: session.id, session, onPress: () => navigateByUrl(`/app/tabs/schedule/session/${session.id}`) }),
+                        h(SlidingSession, { key: session.id, session, favoritesOnly, overlays, onPress: () => navigateByUrl(`/app/tabs/schedule/session/${session.id}`) }),
                       ),
                   ),
                 ),

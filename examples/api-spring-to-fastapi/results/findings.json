@@ -1,6 +1,6 @@
 {
   "schema": "rewrite-anything/api-findings@0",
-  "generated": "2026-12-20T21:38:36.694Z",
+  "generated": "2026-12-20T22:28:55.257Z",
   "title": "RealWorld (Conduit): Spring Boot 2.6 to FastAPI 0.168 (Python)",
   "verdict": "pass",
   "old": {

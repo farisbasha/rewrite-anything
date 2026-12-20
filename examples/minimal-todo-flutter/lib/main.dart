@@ -21,7 +21,8 @@ Future<void> main() async {
   FlutterError.onError = (d) => debugPrint('RWA_FLUTTER_ERROR ${d.exceptionAsString()}\n${d.stack}');
   // keep the accessibility tree on, so `uiautomator dump` (and screen readers) see every node
   SemanticsBinding.instance.ensureSemantics();
-  px.dpr = WidgetsBinding.instance.platformDispatcher.views.first.devicePixelRatio;
+  // the view's devicePixelRatio can still be 1.0 before the first frame: ask the platform for its density
+  px.dpr = await Platform.call<double>('density') ?? WidgetsBinding.instance.platformDispatcher.views.first.devicePixelRatio;
   await Drawables.load(px.dpr);
   final store = await Store.open();
   // text the first frame needs to place other views (label heights, line boxes without font padding): measured before it

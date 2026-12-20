@@ -81,6 +81,8 @@ class MainActivity : FlutterActivity() {
             fun prefs() = getSharedPreferences(call.argument<String>("file") ?: "", Context.MODE_PRIVATE)
             when (call.method) {
                 "filesDir" -> result.success(filesDir.absolutePath)
+                // px per dp, as resources read it (DisplayMetrics.density): known before Flutter's first frame
+                "density" -> result.success(resources.displayMetrics.density.toDouble())
                 "packageName" -> result.success(packageName)
                 "prefsGetString" -> result.success(prefs().getString(call.argument("key"), call.argument<String>("default")))
                 "prefsPutString" -> { prefs().edit().putString(call.argument("key"), call.argument<String>("value")).apply(); result.success(null) }

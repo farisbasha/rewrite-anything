@@ -11,16 +11,10 @@ import type { ElementTree } from '../src/modes/app/structural/types.js';
  * The verdict run failed three states on texts. With the text structure and ownership fixes every text matches; what is left
  * is port geometry (the pack rules stack.03 and text.04). Report only: this is not an independent run.
  */
-const proof = path.resolve(import.meta.dirname, '../../packs/react-web-to-expo/proof/gymlog');
-// the re-capture lives outside the pack (5 MB cap); the verdict run's Android trees stay in it
+// the re-capture and the verdict run's trees live outside the pack (5 MB cap)
 const recaptured = path.resolve(import.meta.dirname, '../../examples/expo-trust/gymlog');
 const load = (rel: string, state: string): ElementTree =>
-  JSON.parse(
-    fs.readFileSync(
-      path.join(rel.startsWith('rerun-inline-runs') ? recaptured : proof, rel, `${state}.tree.json`),
-      'utf8',
-    ),
-  );
+  JSON.parse(fs.readFileSync(path.join(recaptured, rel, `${state}.tree.json`), 'utf8'));
 const STATES = ['home', 'workouts', 'workout-detail', 'records', 'lessons'];
 const TEXT_KINDS = ['missing', 'text', 'color', 'relation', 'order', 'span'];
 

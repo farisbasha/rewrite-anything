@@ -27,7 +27,7 @@ namespace Xappy.Scenarios
                 ScenariosCV.ItemTemplate = new DataTemplate(() =>
                 {
                     var row = (Grid)template.CreateContent();
-                    row.BindingContextChanged += (s, e) => row.Children[1].Opacity = Equals(row.BindingContext, "To Do List") ? 0 : 1;
+                    row.BindingContextChanged += (s, e) => ((View)row.Children[1]).Opacity = Equals(row.BindingContext, "To Do List") ? 0 : 1;
                     return row;
                 });
             }

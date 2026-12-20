@@ -20,20 +20,16 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
-if (args.Length > 0 && args[0] == "--clock-probe") { ClockProbe(); return; }
+// FrozenClockHost: the rig's frozen clock (libfaketime) needs one switch for the .NET runtime's timed waits
+FrozenClockHost.ReexecIfNeeded(args);
 var builder = WebApplication.CreateBuilder(args);
 builder.WebHost.ConfigureKestrel(o => o.AddServerHeader = false);
 builder.Logging.ClearProviders();
 builder.Logging.AddSimpleConsole();
 builder.Logging.SetMinimumLevel(LogLevel.Warning);
 
-// The rig's connection string (env ConnectionStrings__HomeCinema), with MARS off: under the rig's frozen clock
-// (libfaketime) Microsoft.Data.SqlClient's MARS reads time out at once ("Execution Timeout Expired"; timed waits in
-// the managed SNI's MARS path), while plain socket reads use the kernel's timeout. EF6 needed MARS for queries the
-// original streams while lazy loading; the port reads those queries to a list first, so it needs no MARS.
-var csb = new Microsoft.Data.SqlClient.SqlConnectionStringBuilder(builder.Configuration.GetConnectionString("HomeCinema") ?? "");
-csb.MultipleActiveResultSets = false;
-string connectionString = csb.ConnectionString;
+// The rig's connection string (env ConnectionStrings__HomeCinema), as the original's Web.config connection string
+string connectionString = builder.Configuration.GetConnectionString("HomeCinema");
 
 // AutofacWebapiConfig.RegisterServices: everything per request
 builder.Services.AddDbContext<HomeCinemaContext>(o => o.UseSqlServer(connectionString, sql => sql.MaxBatchSize(1)));
@@ -98,51 +94,8 @@ static void LogSchema(WebApplication app, string connectionString)
     {
         Console.WriteLine("schema: " + e.ToString());
     }
-    // clock diagnostics under libfaketime: the same probe in child processes with libfaketime variants
-    Console.WriteLine("clock: glibc " + GnuLibcVersion() + "; LD_PRELOAD " + Environment.GetEnvironmentVariable("LD_PRELOAD"));
-    var variants = new (string Name, string Key, string Value)[]
-    {
-        ("as-is", null, null),
-        ("force-fix-0", "FAKETIME_FORCE_MONOTONIC_FIX", "0"),
-        ("force-fix-1", "FAKETIME_FORCE_MONOTONIC_FIX", "1"),
-        ("debug", "FAKETIME_DEBUG", "1"),
-        ("no-preload", "LD_PRELOAD", ""),
-        ("running-clock", "FAKETIME", "@2026-06-01 12:00:00"),
-    };
-    foreach (var v in variants)
-    {
-        try
-        {
-            var psi = new System.Diagnostics.ProcessStartInfo("dotnet") { RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false };
-            psi.ArgumentList.Add(typeof(HomeCinemaContext).Assembly.Location);
-            psi.ArgumentList.Add("--clock-probe");
-            if (v.Key != null) psi.Environment[v.Key] = v.Value;
-            using var p = System.Diagnostics.Process.Start(psi);
-            string o = p.StandardOutput.ReadToEnd(), e = p.StandardError.ReadToEnd();
-            p.WaitForExit(20000);
-            Console.WriteLine("clock[" + v.Name + "]: " + o.Replace("\n", " | ") + " ERR " + e.Replace("\n", " | "));
-        }
-        catch (Exception e) { Console.WriteLine("clock[" + v.Name + "]: " + e.Message); }
-    }
-}
-
-static void ClockProbe()
-{
+    // clock diagnostics under libfaketime: a 200 ms timed wait, measured with the monotonic Stopwatch
     var sw = System.Diagnostics.Stopwatch.StartNew();
     new System.Threading.ManualResetEventSlim(false).Wait(200);
-    long a = sw.ElapsedMilliseconds; sw.Restart();
-    System.Threading.Thread.Sleep(200);
-    long b = sw.ElapsedMilliseconds; sw.Restart();
-    System.Threading.Tasks.Task.Delay(200).Wait();
-    long c = sw.ElapsedMilliseconds; sw.Restart();
-    lock (typeof(Program)) System.Threading.Monitor.Wait(typeof(Program), 200);
-    long d = sw.ElapsedMilliseconds;
-    Console.WriteLine("mres " + a + " sleep " + b + " delay " + c + " monitor " + d + " utc " + DateTime.UtcNow.ToString("o"));
-}
-
-[System.Runtime.InteropServices.DllImport("libc", EntryPoint = "gnu_get_libc_version")]
-static extern IntPtr gnu_get_libc_version();
-static string GnuLibcVersion()
-{
-    try { return System.Runtime.InteropServices.Marshal.PtrToStringAnsi(gnu_get_libc_version()); } catch (Exception e) { return e.Message; }
+    Console.WriteLine("clock: timed wait 200 ms took " + sw.ElapsedMilliseconds + " ms; UtcNow " + DateTime.UtcNow.ToString("o"));
 }

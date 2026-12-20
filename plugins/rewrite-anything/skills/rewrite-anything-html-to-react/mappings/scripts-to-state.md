@@ -22,3 +22,4 @@ https://react.dev/learn/manipulating-the-dom-with-refs) and the pinned sample's 
 | state.08 | `innerHTML = svgString` to swap an icon | the SVG as JSX chosen by state | an `innerHTML` written by hand is lost on the next render |
 | state.09 | `document.body.style.overflow = 'hidden'` while a drawer is open | an effect on the open state that sets and clears it | `<body>` is outside the React tree |
 | state.10 | `new Date().getFullYear()` written into the footer | computed during render | the page text, not the server's year |
+| state.11 | a listener that reads `window.scrollY` (scroll-to-top button, sticky header) on a page that starts at the top | state that starts at 0 and reads the offset once in its effect, after the route's scroll reset | read during render, the state keeps the previous route's offset when the same page is loaded again, and a button the original hides stays visible (PORT-LOG 11) |

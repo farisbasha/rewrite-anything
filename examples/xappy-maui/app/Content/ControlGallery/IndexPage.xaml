@@ -32,12 +32,14 @@
                         Converter={StaticResource IndexToColorConverter},
                         ConverterParameter='ThemePrimary;ThemeSecondary;NeutralTertiary'}">
                 <Grid ColumnDefinitions="1*,5*">
+                    <!-- 32 wide does not fit the 1* column ((184 - 6) / 6 dp). Xamarin.Forms' Layout.LayoutChildIntoBoundingRegion
+                         cut a child to its cell; .NET MAUI's ComputeFrame keeps the desired width. Filling the column is the
+                         original's size. -->
                     <Image Source="{Binding Icon}"
                                    HeightRequest="32"
-                                   WidthRequest="32"
                                    Aspect="AspectFit"
                                    VerticalOptions="Center"
-                                   HorizontalOptions="Center"
+                                   HorizontalOptions="Fill"
                                    />
                     <Label
                                 Grid.Column="1"
@@ -77,12 +79,14 @@
                         Converter={StaticResource IndexToColorConverter},
                         ConverterParameter='ThemePrimary;ThemeSecondary;NeutralTertiary'}">
                 <Grid ColumnDefinitions="1*,5*">
+                    <!-- 32 wide does not fit the 1* column ((184 - 6) / 6 dp). Xamarin.Forms' Layout.LayoutChildIntoBoundingRegion
+                         cut a child to its cell; .NET MAUI's ComputeFrame keeps the desired width. Filling the column is the
+                         original's size. -->
                     <Image Source="{Binding Icon}"
                                    HeightRequest="32"
-                                   WidthRequest="32"
                                    Aspect="AspectFit"
                                    VerticalOptions="Center"
-                                   HorizontalOptions="Center"
+                                   HorizontalOptions="Fill"
                                    />
                     <Label
                                 Grid.Column="1"

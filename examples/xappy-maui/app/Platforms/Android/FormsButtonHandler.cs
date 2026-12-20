@@ -1,3 +1,4 @@
+using System.Linq;
 using Android.Graphics;
 using Microsoft.Maui;
 using Microsoft.Maui.Controls;
@@ -30,11 +31,10 @@ namespace Xappy.Platforms.Android
 
         static FormsButtonHandler()
         {
-            foreach (var key in new[]
-            {
-                nameof(IButton.Padding), nameof(IView.MinimumHeight), nameof(IView.MinimumWidth), nameof(ITextStyle.CharacterSpacing),
-                nameof(ITextStyle.Font), nameof(Button.ContentLayout), nameof(Button.ImageSource), nameof(Button.CornerRadius),
-            })
+            // after every mapping: MAUI's own mappings (background, stroke, text, visual states) reset the shape, face and
+            // elevation that the native styles of Xamarin.Forms gave, so these are put back whatever changed (run 50685377054:
+            // appended to the font, padding and corner keys only, the face and corners did not survive)
+            foreach (var key in FormsMapper.GetKeys().ToList())
                 FormsMapper.AppendToMapping(key, (h, v) => (h as FormsButtonHandler)?.ApplyForms());
         }
 
@@ -70,6 +70,8 @@ namespace Xappy.Platforms.Android
                     PlatformView.SetPadding(Px(16), Px(8), Px(16), Px(8));
                 if (button.CharacterSpacing == 0)
                     PlatformView.LetterSpacing = 0.0892857143f;
+                // Widget.MaterialComponents.Button rests at 2 dp; MAUI's UnelevatedButton animator would hold it at 0
+                PlatformView.StateListAnimator = null;
                 PlatformView.Elevation = context.ToPixels(2);
             }
             else

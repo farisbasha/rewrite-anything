@@ -43,6 +43,11 @@
       "package": "showdown"
     },
     {
+      "id": "dompurify",
+      "version": "3",
+      "package": "dompurify"
+    },
+    {
       "id": "shiki",
       "version": "1.10",
       "package": "shiki"

@@ -107,7 +107,7 @@ mutate show-param-ignored class-show-all \
 mutate since-dropped class \
   $C "{r.since && (" "{false && ("
 mutate markdown-as-text class \
-  $M "return <div dangerouslySetInnerHTML={{ __html: html ?? '' }} />;" "return <div>{markdown}</div>;"
+  $M "return <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(html ?? '') }} />;" "return <div>{markdown}</div>;"
 mutate code-not-highlighted class-templates-helpers \
   src/lib/markdown.ts "subParser('githubCodeBlocks', (" "subParser('githubCodeBlocksUnused', ("
 mutate import-example-missing class \

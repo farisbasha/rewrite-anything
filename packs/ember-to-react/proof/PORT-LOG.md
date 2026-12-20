@@ -53,6 +53,8 @@ difference, one entry. Entries that will happen again become rules (card `harnes
 - 11. `npm audit` on the port: showdown 2.1.0 has GHSA-22g5-r2x5-97cx (stored XSS through table header ids), no fixed release. The
   original uses the same version with the same default options (tables are off, so the header-id path is not reached). Kept for the
   proof; handled in a separate change.
+- 12. Entry 11 handled: the port passes the converter's HTML through DOMPurify 3.5 before inserting it (`MarkdownToHtml`); showdown
+  stays at 2.1.0. Judged by a hosted run of the proof with the sanitiser (see the proof README). Rule: `tpl.12`.
 
 ## Turned into rules
 
@@ -64,8 +66,8 @@ difference, one entry. Entries that will happen again become rules (card `harnes
 - addon.06: from entry 6
 - state.07: from entry 7
 - addon.07: from entry 8
+- tpl.12: from entries 11 and 12
 
 ## Not turned into rules
 
 - Entry 10 (logos fetched at build time) is a rule of this repository for every pack, not of the pair.
-- Entry 11 (a Markdown converter's advisory) belongs to this application's dependencies.

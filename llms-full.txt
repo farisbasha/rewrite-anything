@@ -779,7 +779,7 @@ Ids are short; the full id is `ember-to-react/<id>`. Cite them in your mapping r
 | [mappings/routes-and-loaders.md](mappings/routes-and-loaders.md) | port, fix | all | `routing.*` (11) |
 | [mappings/data-layer.md](mappings/data-layer.md) | port, fix | all | `data.*` (8) |
 | [mappings/services-and-state.md](mappings/services-and-state.md) | port, fix | all | `state.*` (7) |
-| [mappings/templates-and-helpers.md](mappings/templates-and-helpers.md) | port, fix | all | `tpl.*` (11) |
+| [mappings/templates-and-helpers.md](mappings/templates-and-helpers.md) | port, fix | all | `tpl.*` (12) |
 | [mappings/addons.md](mappings/addons.md) | port, fix | all | `addon.*` (7) |
 
 ## What the check cannot see

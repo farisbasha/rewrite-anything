@@ -66,16 +66,16 @@
                                 </VisualState>
                             </VisualStateGroup>
                         </VisualStateManager.VisualStateGroups>
-                        <Grid
-                            xct:TouchEffect.Command="{Binding PressedCommand,
-                        Source={RelativeSource AncestorType={x:Type pg:PhotoGalleryViewModel}}}"
-                            xct:TouchEffect.CommandParameter="{Binding .}"
-                            xct:TouchEffect.LongPressCommand="{Binding LongPressCommand,
-                        Source={RelativeSource AncestorType={x:Type pg:PhotoGalleryViewModel}}}"
-                            xct:TouchEffect.LongPressCommandParameter="{Binding .}"
-                            xct:TouchEffect.PressedScale="1.2"
-                             xct:TouchEffect.NativeAnimation="True"
-                            >
+                        <Grid>
+                            <!-- Xamarin.CommunityToolkit's TouchEffect (an effect) is the .NET MAUI Community Toolkit's TouchBehavior -->
+                            <Grid.Behaviors>
+                                <toolkit:TouchBehavior
+                                    Command="{Binding PressedCommand, Source={RelativeSource AncestorType={x:Type pg:PhotoGalleryViewModel}}}"
+                                    CommandParameter="{Binding .}"
+                                    LongPressCommand="{Binding LongPressCommand, Source={RelativeSource AncestorType={x:Type pg:PhotoGalleryViewModel}}}"
+                                    LongPressCommandParameter="{Binding .}"
+                                    PressedScale="1.2" />
+                            </Grid.Behaviors>
                             <Image
                                 BackgroundColor="Black"
                             Source="{Binding ImageSrc}"

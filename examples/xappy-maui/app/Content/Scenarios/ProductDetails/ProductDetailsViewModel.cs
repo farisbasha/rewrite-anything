@@ -2,7 +2,6 @@ using System;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 using System.Windows.Input;
-using Xamarin.CommunityToolkit.UI.Views;
 using Microsoft.Maui.Controls;
 using Microsoft.Maui.Graphics;
 
@@ -12,9 +11,9 @@ namespace Xappy.Content.Scenarios.ProductDetails
     {
         private ObservableCollection<string> _images;
         private int _currentImage;
-        private LayoutState _mainState;
+        private string _mainState;
 
-        public LayoutState MainState
+        public string MainState
         {
             get => _mainState;
             set => SetProperty(ref _mainState, value);

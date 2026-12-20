@@ -140,11 +140,11 @@
                             </Frame.Behaviors>
                             <StackLayout 
                                 Spacing="15" 
-                                xct:StateLayout.CurrentState="{Binding MainState}"
-                                xct:StateLayout.AnimateStateChanges="True"
+                                toolkit:StateContainer.CurrentState="{Binding MainState}"
+                                toolkit:StateContainer.ShouldAnimateOnStateChange="True"
                                 >
-                                <xct:StateLayout.StateViews>
-                                    <xct:StateView StateKey="Loading">
+                                <toolkit:StateContainer.StateViews>
+                                    <toolkit:StateView StateKey="Loading">
                                         <StackLayout 
                                             Spacing="15" x:Name="Loader">
                                             <StackLayout.Resources>
@@ -177,8 +177,8 @@
                                             <BoxView HeightRequest="44" BackgroundColor="#CCCCCC" HorizontalOptions="Fill"/>
                                             <BoxView HeightRequest="44" BackgroundColor="#CCCCCC" HorizontalOptions="Fill"/>
                                         </StackLayout>
-                                    </xct:StateView>
-                                </xct:StateLayout.StateViews>
+                                    </toolkit:StateView>
+                                </toolkit:StateContainer.StateViews>
                                 <Label 
                                     HorizontalOptions="Center">
                                     <Label.FormattedText>
@@ -225,10 +225,10 @@
                             d:IsVisible="false">
                             
                             <StackLayout
-                                xct:StateLayout.CurrentState="{Binding MainState}"
-                                xct:StateLayout.AnimateStateChanges="True">
-                                <xct:StateLayout.StateViews>
-                                    <xct:StateView StateKey="Loading">
+                                toolkit:StateContainer.CurrentState="{Binding MainState}"
+                                toolkit:StateContainer.ShouldAnimateOnStateChange="True">
+                                <toolkit:StateContainer.StateViews>
+                                    <toolkit:StateView StateKey="Loading">
                                         <StackLayout x:Name="DetailsLoader">
                                             <StackLayout.Resources>
                                                 <anim:StoryBoard x:Key="LoadingDetails" Target="{x:Reference DetailsLoader}">
@@ -270,8 +270,8 @@
                                                 BackgroundColor="transparent" />
                                         </StackLayout>
 
-                                    </xct:StateView>
-                                </xct:StateLayout.StateViews>
+                                    </toolkit:StateView>
+                                </toolkit:StateContainer.StateViews>
                                 <Label 
                                     HorizontalTextAlignment="Center"
                                     FontSize="16"

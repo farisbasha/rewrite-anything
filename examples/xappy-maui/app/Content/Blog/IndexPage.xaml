@@ -55,18 +55,18 @@
                                         Direction="Column"
                                         JustifyContent="Center"
                                         VerticalOptions="Fill"
-                                        xct:StateLayout.CurrentState="{Binding MainState}"
-                                        xct:StateLayout.AnimateStateChanges="True"
+                                        toolkit:StateContainer.CurrentState="{Binding MainState}"
+                                        toolkit:StateContainer.ShouldAnimateOnStateChange="True"
                             >
-                                <xct:StateLayout.StateViews>
-                                    <xct:StateView StateKey="Loading">
+                                <toolkit:StateContainer.StateViews>
+                                    <toolkit:StateView StateKey="Loading">
                                         <Label
                                             Text="Loading..."
                                             FontSize="48"
                                             Margin="0,0,0,20"
                                     />
-                                    </xct:StateView>
-                                </xct:StateLayout.StateViews>
+                                    </toolkit:StateView>
+                                </toolkit:StateContainer.StateViews>
                                 <Label
                                     Text="Oops, we don't have any blogs to show. Try refreshing."
                                     FontSize="24"

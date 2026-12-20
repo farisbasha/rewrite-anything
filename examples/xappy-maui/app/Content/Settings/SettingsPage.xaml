@@ -143,7 +143,7 @@
                     Value="{StaticResource ThemeRadioTemplate}"/>
                     </Style>
                 </StackLayout.Resources>
-                <RadioButton Value="{x:Static OSAppTheme.Unspecified}"
+                <RadioButton Value="{x:Static AppTheme.Unspecified}"
                              CheckedChanged="RadioButton_CheckedChanged"
                              >
                     <RadioButton.Content>
@@ -164,7 +164,7 @@
                         </Grid>
                     </RadioButton.Content>
                 </RadioButton>
-                <RadioButton Value="{x:Static OSAppTheme.Dark}"
+                <RadioButton Value="{x:Static AppTheme.Dark}"
                              CheckedChanged="RadioButton_CheckedChanged">
                     <RadioButton.Content>
                         <Grid RowDefinitions="4*,1*">
@@ -184,7 +184,7 @@
                         </Grid>
                     </RadioButton.Content>
                 </RadioButton>
-                <RadioButton Value="{x:Static OSAppTheme.Light}"
+                <RadioButton Value="{x:Static AppTheme.Light}"
                              CheckedChanged="RadioButton_CheckedChanged"
                              >
                     <RadioButton.Content>

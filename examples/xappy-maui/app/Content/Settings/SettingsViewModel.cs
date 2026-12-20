@@ -14,7 +14,7 @@ namespace Xappy.Content.Settings
 
         public ICommand ChangeNavigationCommand { get; set; }
 
-        public OSAppTheme SelectedTheme
+        public AppTheme SelectedTheme
         {
             get { return selectedTheme; }
             set
@@ -29,11 +29,11 @@ namespace Xappy.Content.Settings
             //{
             //    if (SelectedTheme.ToLower() == "dark")
             //    {
-            //        Application.Current.UserAppTheme = OSAppTheme.Dark;
+            //        Application.Current.UserAppTheme = AppTheme.Dark;
             //    }
             //    else
             //    {
-            //        Application.Current.UserAppTheme = OSAppTheme.Light;
+            //        Application.Current.UserAppTheme = AppTheme.Light;
             //    }
 
             //    App.AppTheme = SelectedTheme.ToLower();
@@ -108,12 +108,12 @@ namespace Xappy.Content.Settings
 
             if (UseDarkMode && App.AppTheme != "dark")
             {
-                Application.Current.UserAppTheme = OSAppTheme.Dark;
+                Application.Current.UserAppTheme = AppTheme.Dark;
                 App.AppTheme = "dark";
             }
             else if (!UseDarkMode && App.AppTheme == "dark")
             {
-                Application.Current.UserAppTheme = OSAppTheme.Light;
+                Application.Current.UserAppTheme = AppTheme.Light;
                 App.AppTheme = "light";
             }
         }
@@ -124,7 +124,7 @@ namespace Xappy.Content.Settings
             set
             {
                 DependencyService.Get<AppModel>().UseDeviceThemeSettings = value;
-                Application.Current.UserAppTheme = OSAppTheme.Unspecified;
+                Application.Current.UserAppTheme = AppTheme.Unspecified;
                 OnPropertyChanged(nameof(UseDeviceThemeSettings));
             }
         }
@@ -140,7 +140,7 @@ namespace Xappy.Content.Settings
         }
 
         private bool isVisualDefault;
-        private OSAppTheme selectedTheme = App.Current.UserAppTheme;
+        private AppTheme selectedTheme = App.Current.UserAppTheme;
 
     }
 }

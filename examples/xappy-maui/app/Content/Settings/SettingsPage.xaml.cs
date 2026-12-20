@@ -35,7 +35,7 @@ namespace Xappy.Content.Settings
 
         void RadioButton_CheckedChanged(System.Object sender, Microsoft.Maui.Controls.CheckedChangedEventArgs e)
         {
-            OSAppTheme val = (OSAppTheme)((RadioButton)sender).Value;
+            AppTheme val = (AppTheme)((RadioButton)sender).Value;
             if (App.Current.UserAppTheme == val)
                 return;
 

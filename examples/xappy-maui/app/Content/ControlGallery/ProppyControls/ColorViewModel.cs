@@ -10,12 +10,12 @@ namespace Xappy.Content.ControlGallery.ProppyControls
 
     public class ColorViewModel : BaseViewModel
     {
-        private ColorTypeConverter _converter;
+        private Microsoft.Maui.Graphics.Converters.ColorTypeConverter _converter;
 
         public ColorViewModel()
         {
 
-            _converter = new ColorTypeConverter();
+            _converter = new Microsoft.Maui.Graphics.Converters.ColorTypeConverter();
         }
 
         private string _name;

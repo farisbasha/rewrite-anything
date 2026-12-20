@@ -4,7 +4,6 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
-using Xamarin.CommunityToolkit.UI.Views;
 using Microsoft.Maui.ApplicationModel;
 using Microsoft.Maui.Storage;
 using Microsoft.Maui.Devices;
@@ -16,9 +15,9 @@ namespace Xappy.Content.Blog
 {
     public class BlogViewModel : BaseViewModel
     {
-        private LayoutState _mainState;
+        private string _mainState;
 
-        public LayoutState MainState
+        public string MainState
         {
             get => _mainState;
             set => SetProperty(ref _mainState, value);

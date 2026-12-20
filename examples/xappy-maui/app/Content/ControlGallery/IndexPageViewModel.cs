@@ -36,7 +36,7 @@ namespace Xappy.ControlGallery
                 new ControlType{ Title = nameof(Grid), Icon = "layout_grid.png"},
                 new ControlType{ Title = nameof(FlexLayout), Icon = "layout_flexlayout.png"},
                 new ControlType{ Title = nameof(AbsoluteLayout), Icon = "layout_absolutelayout.png"},
-                new ControlType{ Title = nameof(RelativeLayout), Icon = "layout_relativelayout.png"},
+                new ControlType{ Title = "RelativeLayout", Icon = "layout_relativelayout.png"},
                 new ControlType{ Title = nameof(ScrollView), Icon = "layout_scrollview.png"},
                 
             });
@@ -47,7 +47,7 @@ namespace Xappy.ControlGallery
                 new ControlType{ Title = nameof(TabbedPage), GroupIndex = 1},
                 new ControlType{ Title = nameof(FlyoutPage), GroupIndex = 1},
                 new ControlType{ Title = nameof(NavigationPage), GroupIndex = 1},
-                new ControlType{ Title = nameof(CarouselPage), GroupIndex = 1}
+                new ControlType{ Title = "CarouselPage", GroupIndex = 1}
 
             });
 
@@ -71,7 +71,7 @@ namespace Xappy.ControlGallery
                 new ControlType{ Title = nameof(ImageButton), GroupIndex = 2},
                 new ControlType{ Title = nameof(SearchBar), GroupIndex = 2, Icon = "view_searchbar.png"},
                 new ControlType{ Title = nameof(WebView), GroupIndex = 2, Icon = "view_webview.png"},
-                new ControlType{ Title = nameof(Map), GroupIndex = 2, Icon = "view_map.png"},
+                new ControlType{ Title = "Map", GroupIndex = 2, Icon = "view_map.png"},
                 new ControlType{ Title = nameof(RadioButton), GroupIndex = 2},
                 new ControlType{ Title = nameof(CheckBox), GroupIndex = 2},
                 new ControlType{ Title = nameof(CarouselView), GroupIndex = 2},

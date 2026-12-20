@@ -451,13 +451,32 @@ const bordersOf = (st: Props, bg: Rgba, groups: Group[]): LookSurface['borders']
   return out;
 };
 
+/** The host views a fiber renders directly (through components, not into other host views). */
+const hostKids = (f: Fiber, out: Fiber[] = []): Fiber[] => {
+  for (let k = f.child ?? null; k; k = k.sibling ?? null) {
+    if (k.tag === HOST_COMPONENT) out.push(k);
+    else hostKids(k, out);
+  }
+  return out;
+};
+const isFill = (st: Props) =>
+  st.position === 'absolute' && [st.top, st.right, st.bottom, st.left].every((v) => v === 0);
+
+/**
+ * The gradient that paints this view from inside: on Android expo-linear-gradient renders a plain View holding the native
+ * gradient as an absolute-fill first child, and the content as its siblings, so the content sits on the gradient without
+ * being inside it.
+ */
+const gradientFillOf = (f: Fiber): Fiber | undefined =>
+  hostKids(f).find((k) => isGradient(k.type) && !k.child && isFill(flattenStyle((k.memoizedProps as Props | undefined)?.style)));
+
 /** The paint state inside a view, and the box it paints when it paints one. */
-function enter(f: Fiber, st: Props, p: Paint): Paint {
+function enter(f: Fiber, st: Props, p: Paint, filled = false): Paint {
   const opacity = num(st.opacity) ?? 1;
   const groups = opacity < 1 ? [...p.groups, { behind: p.bg, opacity }] : p.groups;
   const own = rgbaOf(st.backgroundColor) ?? { ...BLACK, a: 0 };
   const bg = over(p.bg, own);
-  const gradient = isGradient(f.type);
+  const gradient = filled || isGradient(f.type);
   const image = gradient || (p.image && (own.a < 0.99 || opacity < 1));
   const borders = bordersOf(st, bg, groups);
   const paints = gradient || Object.keys(borders).length > 0 || seen(bg, groups) !== seen(p.bg, p.groups);
@@ -628,6 +647,7 @@ export async function walkHostTree(
 ): Promise<DumpNode[]> {
   const pending: Pending[] = [];
   const boxes: BoxInfo[] = [];
+  const fills = new Set<Fiber>();
   const lookFrom = (paint: Paint): NodeLook => ({
     bg: paint.image ? 'image' : seen(paint.bg, paint.groups),
     ...(paint.control ? { inControl: true } : {}),
@@ -644,9 +664,13 @@ export async function walkHostTree(
       const p = (f.memoizedProps ?? {}) as Props;
       const st = flattenStyle(p.style);
       if (st.display === 'none' || st.opacity === 0) return;
+      // the fill of a gradient view: the view around it is the gradient surface (gradientFillOf)
+      if (fills.has(f)) return;
       const hidden = hiddenAbove || hiddenProp(p);
       const type = String(f.type);
-      const paint = enter(f, st, around);
+      const fill = gradientFillOf(f);
+      if (fill) fills.add(fill);
+      const paint = enter(f, st, around, !!fill);
       if (paint.box && paint.box !== around.box) boxes.push(paint.box);
       const role = roleProp(p);
       const label = (p.accessibilityLabel ?? p['aria-label']) as string | undefined;

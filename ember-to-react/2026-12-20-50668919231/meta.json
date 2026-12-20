@@ -1,0 +1,77 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "ember-to-react",
+  "original": {
+    "repo": "https://github.com/ember-learn/ember-api-docs",
+    "sha": "e750dd04e0eea7641010a38b5ec0977447206228"
+  },
+  "kind": "prove",
+  "mode": "web",
+  "surface": "web",
+  "recorded": "2026-12-20T19:57:47.694Z",
+  "result": "pass",
+  "run": {
+    "id": "50668919231",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/50668919231",
+    "workflow": "Web proof (hosted)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "e9bc4d8d35b63377229c9104cc5f55ed87a77bf9"
+  },
+  "port": {
+    "sha": "e9bc4d8d35b63377229c9104cc5f55ed87a77bf9",
+    "tree": "d90520f295cc4ac0e98f8061485078e986a6d3af"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "2724190b0b5d4080577b3b482ab0baba677b96efa5ab990c2a657301817f41a0",
+    "verdict": "pass",
+    "generated": "2026-12-20T19:55:21.350Z"
+  },
+  "stack": [
+    {
+      "id": "react",
+      "version": "19.3.1"
+    },
+    {
+      "id": "react-router",
+      "version": "7.18.8"
+    },
+    {
+      "id": "showdown",
+      "version": "2.1.0"
+    },
+    {
+      "id": "shiki",
+      "version": "1.10.1"
+    },
+    {
+      "id": "vite",
+      "version": "6.4.6"
+    },
+    {
+      "id": "typescript",
+      "version": "5.8.3"
+    },
+    {
+      "id": "chrome",
+      "version": "Google Chrome 159.0.8154.58"
+    },
+    {
+      "id": "node",
+      "version": "v22.24.0"
+    },
+    {
+      "id": "runner",
+      "version": "ubuntu26 20261214.36.1"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:2724190b0b5d4080577b3b482ab0baba677b96efa5ab990c2a657301817f41a0"
+  },
+  "waivers": 0
+}

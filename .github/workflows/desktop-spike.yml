@@ -27,6 +27,8 @@ jobs:
       - name: Electron
         run: |
           npm i --no-save --prefix "$RUNNER_TEMP/el" electron@latest >/dev/null
+          (cd "$RUNNER_TEMP/el/node_modules/electron" && node install.js)
+          ls "$RUNNER_TEMP/el/node_modules/electron/dist/" | head
           echo "ELECTRON_BIN=$RUNNER_TEMP/el/node_modules/electron/dist/electron" >> "$GITHUB_ENV"
           cat "$RUNNER_TEMP/el/node_modules/electron/package.json" | grep '"version"'
       - name: Tauri app and tauri-driver

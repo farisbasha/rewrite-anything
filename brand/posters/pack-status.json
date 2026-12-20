@@ -4,6 +4,7 @@
   "verified": [
     "android-views-to-compose",
     "angular-to-react",
+    "angular-to-vue",
     "angularjs-to-angular",
     "angularjs-to-react",
     "backbone-to-react",
@@ -37,6 +38,7 @@
     "rails-to-go",
     "react-vite-to-nextjs",
     "spring-to-axum",
+    "spring-to-fastapi",
     "spring-to-go",
     "spring-to-ktor",
     "spring-to-nestjs",

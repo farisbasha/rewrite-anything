@@ -31,10 +31,10 @@ class _AboutScreenState extends State<AboutScreen> {
   Widget build(BuildContext context) {
     final p = Palette(StoreScope.of(context).dark);
     final c = p.viewDefaultText;
-    Widget text(String t, double sp, double top, {Color? color, bool match = true}) => LP(
+    Widget text(String t, double sp, double top, {Color? color, bool match = true, bool link = false}) => LP(
       width: match ? match_ : wrap,
       margin: EdgeInsets.only(top: dp(top)),
-      child: ViewText(t, sizeSp: sp, color: color ?? c, hGravity: HGravity.center, matchWidth: match),
+      child: ViewText(t, sizeSp: sp, color: color ?? c, hGravity: HGravity.center, matchWidth: match, underline: link),
     );
     return ColoredBox(
       color: p.background,
@@ -63,7 +63,7 @@ class _AboutScreenState extends State<AboutScreen> {
                 text('Version: 0.1', 14, 4),
                 text('Made by Avjinder', 20, 16),
                 text('You can contact me at', 16, 4),
-                text('avisekhon2@gmail.com', 16, 4, color: p.accent, match: false),
+                text('avisekhon2@gmail.com', 16, 4, color: p.accent, match: false, link: true),
               ],
             ),
           ),

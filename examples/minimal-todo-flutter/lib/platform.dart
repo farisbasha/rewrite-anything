@@ -28,7 +28,7 @@ class Platform {
   static Future<bool> is24Hour() async => await call<bool>('is24Hour') ?? false;
 
   /// AddToDoFragment.onViewCreated: `imm.toggleSoftInput(SHOW_FORCED, HIDE_IMPLICIT_ONLY)`.
-  static Future<void> imeForceShow() => call<void>('imeForceShow');
+  static Future<void> imeForceShow() => call<bool>('imeForceShow');
 
   /// AddToDoFragment.hideKeyboard: `imm.hideSoftInputFromWindow(token, 0)`.
   static Future<void> imeHide() => call<void>('imeHide');

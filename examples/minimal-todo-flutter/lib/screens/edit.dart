@@ -78,6 +78,7 @@ class _EditScreenState extends State<EditScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _titleFocus.requestFocus();
+      fireAndForget(Ime.forceShow());
       if (widget.openPicker) {
         // the route hook's performClick is posted after onViewCreated: the focus and the forced keyboard come first (layout.15)
         WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _openPicker() : null);

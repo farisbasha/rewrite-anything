@@ -90,10 +90,16 @@ class MainActivity : FlutterActivity() {
                 "prefsPutBool" -> { prefs().edit().putBoolean(call.argument("key"), call.argument<Boolean>("value") ?: false).apply(); result.success(null) }
                 "is24Hour" -> result.success(android.text.format.DateFormat.is24HourFormat(this))
                 "imeForceShow" -> {
-                    @Suppress("DEPRECATION")
-                    (getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager)
-                        .toggleSoftInput(InputMethodManager.SHOW_FORCED, InputMethodManager.HIDE_IMPLICIT_ONLY)
-                    result.success(null)
+                    // the original's toggleSoftInput(SHOW_FORCED) opens a hidden keyboard; Flutter's text input may have opened it
+                    // already, and a second toggle would close it again
+                    val shown = Build.VERSION.SDK_INT >= 30 &&
+                        window.decorView.rootWindowInsets?.isVisible(android.view.WindowInsets.Type.ime()) == true
+                    if (!shown) {
+                        @Suppress("DEPRECATION")
+                        (getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager)
+                            .toggleSoftInput(InputMethodManager.SHOW_FORCED, InputMethodManager.HIDE_IMPLICIT_ONLY)
+                    }
+                    result.success(shown)
                 }
                 "imeHide" -> {
                     (getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager).hideSoftInputFromWindow(window.decorView.windowToken, 0)
@@ -111,6 +117,11 @@ class MainActivity : FlutterActivity() {
                     val fm = p.fontMetricsInt
                     val f = p.fontMetrics
                     result.success(listOf(fm.top, fm.ascent, fm.descent, fm.bottom, f.top.toDouble(), f.ascent.toDouble(), f.descent.toDouble(), f.bottom.toDouble()))
+                }
+                "underline" -> {
+                    // a URLSpan's underline (TextLine.drawStroke): its offset below the baseline and its thickness, px
+                    val p = paint((call.argument<Double>("size") ?: 14.0).toFloat(), call.argument<String>("typeface") ?: "regular", false)
+                    result.success(listOf(p.underlinePosition.toDouble(), p.underlineThickness.toDouble()))
                 }
                 "measureRun" -> {
                     // Canvas.drawText of a library view: the hinted advance of every character and the run's measureText width
@@ -177,10 +188,11 @@ class MainActivity : FlutterActivity() {
                 xs.add(l.getPrimaryHorizontal(k).toDouble())
             }
             lines.add(mapOf("top" to l.getLineTop(i), "bottom" to l.getLineBottom(i), "baseline" to l.getLineBaseline(i), "chars" to chars, "x" to xs,
-                "end" to l.getPrimaryHorizontal(e).toDouble()))
+                "end" to l.getLineRight(i).toDouble()))
         }
         val fm = p.fontMetricsInt
         return mapOf("width" to lw, "desired" to desired, "height" to l.height, "lines" to lines,
-            "lineHeight" to (fm.descent - fm.ascent), "endX" to l.getPrimaryHorizontal(text.length).toDouble())
+            "lineHeight" to (fm.descent - fm.ascent), "endX" to l.getPrimaryHorizontal(text.length).toDouble(),
+            "underline" to listOf(p.underlinePosition.toDouble(), p.underlineThickness.toDouble()))
     }
 }

@@ -48,10 +48,13 @@ double textPx(double sp, double dpr, {bool round = true}) {
 
 /// One line of a StaticLayout: its box and baseline (px, from the layout's top), and each character with its x (px).
 class TextLine {
-  TextLine(this.top, this.bottom, this.baseline, this.chars, this.xs);
+  TextLine(this.top, this.bottom, this.baseline, this.chars, this.xs, [this.end = 0]);
   final int top, bottom, baseline;
   final List<String> chars;
   final List<double> xs;
+
+  /// x after the line's last character.
+  final double end;
 }
 
 class AndroidTextLayout {
@@ -62,8 +65,12 @@ class AndroidTextLayout {
     required this.lines,
     required this.lineHeight,
     required this.endX,
+    this.underline = const [0, 0],
   });
   final int width, desired, height, lineHeight;
+
+  /// Paint.getUnderlinePosition / getUnderlineThickness of this paint (px).
+  final List<double> underline;
   final List<TextLine> lines;
 
   /// x of the offset after the last character (the caret of a focused field).
@@ -75,6 +82,7 @@ class AndroidTextLayout {
     height: m['height']! as int,
     lineHeight: m['lineHeight']! as int,
     endX: (m['endX']! as num).toDouble(),
+    underline: [for (final v in (m['underline'] as List?) ?? const [0, 0]) (v as num).toDouble()],
     lines: [
       for (final l in (m['lines']! as List).cast<Map<Object?, Object?>>())
         TextLine(
@@ -83,6 +91,7 @@ class AndroidTextLayout {
           l['baseline']! as int,
           (l['chars']! as List).cast<String>(),
           [for (final x in l['x']! as List) (x as num).toDouble()],
+          ((l['end'] as num?) ?? 0).toDouble(),
         ),
     ],
   );
@@ -285,7 +294,10 @@ class ViewText extends StatefulWidget {
     this.caret,
     this.semanticsLabel = '',
     this.isTextField = false,
+    this.underline = false,
   });
+
+  /// A URLSpan over the whole text (android:autoLink): underlined.
 
   final String text;
   final double sizeSp;
@@ -319,6 +331,7 @@ class ViewText extends StatefulWidget {
   /// What the accessibility tree reports: '' = the text, null = nothing (a label drawn by another view).
   final String? semanticsLabel;
   final bool isTextField;
+  final bool underline;
 
   @override
   State<ViewText> createState() => _ViewTextState();
@@ -516,6 +529,14 @@ class _RenderTextBox extends RenderBox {
     final origin = offset + Offset(pad.left / dpr, _dy / dpr);
     for (final line in l.lines) {
       paintGlyphs(canvas, origin, line.chars, line.xs, line.baseline.toDouble(), _c.sizePx, _c.widget.face, _c.widget.color, dpr);
+      if (_c.widget.underline && line.xs.isNotEmpty) {
+        // TextLine.drawStroke: a rect from the run's left to its right, top at baseline + underline position, anti-aliased
+        final top = line.baseline + l.underline[0];
+        canvas.drawRect(
+          Rect.fromLTRB(origin.dx + line.xs.first / dpr, origin.dy + top / dpr, origin.dx + line.end / dpr, origin.dy + (top + l.underline[1]) / dpr),
+          Paint()..color = _c.widget.color,
+        );
+      }
     }
     final caret = _c.widget.caret;
     if (caret != null && (_clock.elapsedMilliseconds - _showCursor) % 1000 < 500) {

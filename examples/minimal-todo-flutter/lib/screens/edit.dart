@@ -541,7 +541,7 @@ class _RenderAtBaseline extends RenderShiftedBox {
 }
 
 /// The "Remind me" row: a horizontal LinearLayout (gravity center) with the alarm ImageButton (0 dp, weight .4, padding 8 dp,
-/// FIT_CENTER), "Remind Me" (0 dp, weight 2, padding 8 dp, 16 sp), the SwitchCompat (0 dp, weight 1, padding 8 dp) and the copy
+/// scaleType CENTER from Widget.ImageButton), "Remind Me" (0 dp, weight 2, padding 8 dp, 16 sp), the SwitchCompat (0 dp, weight 1, padding 8 dp) and the copy
 /// Button (0 dp, weight .37, height 28 dp, margin 8 dp, the content_copy vector tinted grey600). The fragment colours the icon and
 /// the text from the app's setting (dark: the white alarm icon and white text).
 class _ReminderRow extends StatelessWidget {
@@ -558,7 +558,7 @@ class _ReminderRow extends StatelessWidget {
       LP(
         width: const Px(0),
         weight: .4,
-        child: FitCenterImage(dark ? 'ic_alarm_add_white_24dp' : 'ic_add_alarm_grey_200_24dp', padPx: pxSize(8)),
+        child: CenterImage(dark ? 'ic_alarm_add_white_24dp' : 'ic_add_alarm_grey_200_24dp', padPx: pxSize(8)),
       ),
       LP(
         width: const Px(0),

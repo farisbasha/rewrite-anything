@@ -111,9 +111,7 @@ class MainActivity : FlutterActivity() {
                             @Suppress("DEPRECATION")
                             imm.toggleSoftInput(InputMethodManager.SHOW_FORCED, InputMethodManager.HIDE_IMPLICIT_ONLY)
                         }
-                        android.util.Log.i("flutter", "RWA imeForceShow: shown before $before")
                     }, 250)
-                    android.util.Log.i("flutter", "RWA imeForceShow called: window focus ${decor.hasWindowFocus()}, ime ${imeShown()}")
                     if (decor.hasWindowFocus()) toggleIfHidden()
                     else decor.viewTreeObserver.addOnWindowFocusChangeListener(object : android.view.ViewTreeObserver.OnWindowFocusChangeListener {
                         override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -124,16 +122,7 @@ class MainActivity : FlutterActivity() {
                     })
                     result.success(null)
                 }
-                "imeState" -> {
-                    val ins = window.decorView.rootWindowInsets
-                    val s = "RWA ime visible=${ins?.isVisible(android.view.WindowInsets.Type.ime())} bottom=${ins?.getInsets(android.view.WindowInsets.Type.ime())?.bottom} " +
-                        "focus=${window.decorView.hasWindowFocus()} served=${window.decorView.findFocus()?.javaClass?.simpleName} " +
-                        "decorH=${window.decorView.height} contentH=${findViewById<android.view.View>(android.R.id.content).height} note=${call.argument<String>("note")}"
-                    android.util.Log.i("flutter", s)
-                    result.success(s)
-                }
                 "imeHide" -> {
-                    android.util.Log.i("flutter", "RWA imeHide")
                     (getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager).hideSoftInputFromWindow(window.decorView.windowToken, 0)
                     result.success(null)
                 }

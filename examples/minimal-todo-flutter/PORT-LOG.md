@@ -98,6 +98,26 @@ reminder passes (99.97 / 99.97). Remaining: add and edit (no keyboard bar on a c
 same); edit-date 03 close (Description, fixed in entry 12 after this run). New: the port's list after the save (edit-date 04, not
 judged) keeps the keyboard bar.
 
+### Iteration 4: the keyboard on a cold start, read from a diagnostic build
+
+13. **A diagnostic build** (run 50675301061, `RWA_DIAG`, removed after it; not a proof run) logged the keyboard's state every
+    200 ms while the edit screen opened from the list, the picker opened and closed and the item was saved. Opened from the list
+    (window focused), the forced show works: the keyboard's bar (126 px from the bottom, the navigation bar included) appears
+    after 0.8 s, the picker's `hideSoftInputFromWindow` hides it, nothing shows it again, the save hides it. On a cold start the
+    window has no input focus yet when the screen asks, and a toggle from an unfocused window is dropped: the port now waits for
+    the window's focus (`OnWindowFocusChangeListener`) before it toggles. Rule screens.03.
+14. **A white band above the keyboard's bar**: with the keyboard shown the system resizes the form's content to 1668 px (the
+    bar and the navigation bar both taken off); what lies between shows the window's background. The original's window background
+    is its application theme's (CustomStyle.DarkTheme, Theme.AppCompat: background_material_dark #303030); Flutter's template
+    theme is white. Fix: the overlay's `LaunchTheme` and `NormalTheme` use the original's window background. Rule layout.10.
+
+15. **The form's alarm icon a quarter too small** (part of edit-date 03's 13395 px² flat-surface finding, the same in iterations 2
+    and 3): the port drew the ImageButton as FIT_CENTER, scaling the 63 px bitmap into the 48 px content box. Widget.ImageButton
+    (the platform style AppCompat's ImageButton inherits) sets `scaleType center`: the bitmap keeps its size, offset by
+    `Math.round((box - bitmap) / 2)`, unclipped. Rule widgets.04.
+16. **The shadow's light was at the wrong height until now**: `Screen.load()` (the view's position on the screen) was never called,
+    so iterations 2 and 3 used a view top of 0 instead of the status bar's 63 px. It is now read when the first shadow is drawn.
+
 ## Turned into rules
 
 - screens.04: from entry 1
@@ -112,6 +132,9 @@ judged) keeps the keyboard bar.
 - widgets.13: from entry 10
 - widgets.11: from entry 11
 - widgets.08: from entry 12
+- screens.03: from entry 13
+- layout.10: from entry 14
+- widgets.04: from entry 15
 
 ## Not turned into rules
 

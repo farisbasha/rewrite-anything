@@ -377,3 +377,41 @@ class _FitPainter extends CustomPainter {
   @override
   bool shouldRepaint(_FitPainter old) => old.b != b || old.pad != pad;
 }
+
+/// An ImageButton: its style (Widget.ImageButton) sets scaleType CENTER, so the bitmap keeps its size, centred in the content box
+/// with `Math.round((box - bitmap) * 0.5f)` (ImageView.configureBounds), and is not clipped to the padding (cropToPadding false).
+/// Without a fixed height it wraps: the bitmap's height plus padding.
+class CenterImage extends StatelessWidget {
+  const CenterImage(this.name, {super.key, required this.padPx});
+  final String name;
+  final int padPx;
+
+  @override
+  Widget build(BuildContext context) {
+    final b = Drawables.get(name);
+    return SizedBox(
+      height: (b.height + 2 * padPx) / _dpr,
+      child: CustomPaint(painter: _CenterPainter(b, padPx), size: Size.infinite),
+    );
+  }
+}
+
+class _CenterPainter extends CustomPainter {
+  _CenterPainter(this.b, this.pad);
+  final Bitmap b;
+  final int pad;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final dpr = _dpr;
+    final cw = (size.width * dpr).round() - 2 * pad, ch = (size.height * dpr).round() - 2 * pad;
+    final dx = ((cw - b.width) * 0.5 + 0.5).floorToDouble(), dy = ((ch - b.height) * 0.5 + 0.5).floorToDouble();
+    canvas.save();
+    canvas.scale(1 / dpr);
+    canvas.drawImage(b.image, Offset(pad + dx, pad + dy), Paint()..filterQuality = FilterQuality.low);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_CenterPainter old) => old.b != b || old.pad != pad;
+}

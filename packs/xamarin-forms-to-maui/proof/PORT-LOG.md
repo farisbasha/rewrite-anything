@@ -123,11 +123,12 @@ Written while porting Xappy (`examples/xappy-maui/app`). Each entry: what happen
     decoration back.
 28. **Buttons.** Buttons were 84 x 36 against 88 x 48: Xamarin.Forms' `AppCompatButton` took
     `android:Widget.Material.Button` (minimum 88 x 48 dp, padding 12/10 dp from `btn_default_mtrl_shape`,
-    `sans-serif-medium`), MAUI's `MaterialButton` has no minimum, 14/10 padding and the regular face; the implicit button
-    styles ask for them. Under the Material visual Xamarin.Forms used `XamarinFormsMaterialButton` (16/8 dp padding, at least
-    88 x 36, 2 dp elevation, Material letter spacing): `MaterialButtonHandler`. A left icon stayed at the start padding in
-    Xamarin.Forms (`ButtonLayoutManager`, `alignIconWithText` false) and sits next to the text in MAUI
-    (`IconGravityTextStart`): Default-visual buttons get `IconGravityStart`.
+    `sans-serif-medium`), MAUI's `MaterialButton` has no minimum, 14/10 padding and the regular face. The implicit button
+    styles give the 12/10 padding; the minimums and the face first went into the styles too and are now set on the
+    platform view by `FormsButtonHandler` (entry 35). Under the Material visual Xamarin.Forms used
+    `XamarinFormsMaterialButton` (16/8 dp padding, at least 88 x 36, 2 dp elevation, Material letter spacing). A left icon
+    stayed at the start padding in Xamarin.Forms (`ButtonLayoutManager`, `alignIconWithText` false) and sits next to the
+    text in MAUI (`IconGravityTextStart`): Default-visual buttons get `IconGravityStart`.
 29. **Settings.** The status bar was blue over the settings page: the original coloured its one window in
     `MainActivity.OnCreate`, MAUI's modal dialog window takes `colorPrimaryDark` from `Maui.MainTheme.NoActionBar`, which the
     app now redefines with the status bar colour. The "Default" theme card was checked in the port only: Xamarin.Forms'
@@ -175,10 +176,37 @@ Written while porting Xappy (`examples/xappy-maui/app`). Each entry: what happen
 41. **Gallery icons 1 dp larger.** The icon asks for 32 dp in a 1* column of (184 - 6) / 6 dp. Xamarin.Forms'
     `Layout.LayoutChildIntoBoundingRegion` cut a child to its cell; MAUI's `LayoutExtensions.ComputeFrame` keeps the
     desired size of a child that is not Fill. The icon fills its column and keeps its height.
-42. **Button face and corners did not hold.** With `FormsButtonHandler` applying after the font, padding and corner
-    mappings only, run 50685377054 still drew the regular face and MaterialButton's corners. It now applies after every
-    mapping. The Material button also drops MAUI's UnelevatedButton animator, which held its elevation at 0 (the
-    original's login button has the 2 dp shadow).
+42. **Sixth comparison** (run 50688727995, entries 40 and 41): the product card is opaque again; controls 94.05 %; the
+    button face, corners and the login shadow had not changed.
+43. **Why the button face did not hold** (diagnostic run 50691633612, a log line per `ApplyForms`): `IsSet(FontSize)`
+    turns true once MAUI has read the default size, so after the first mapping every button counted as having a size and
+    got the regular face. A size equal to the default (14) now counts as none. `MaterialButton.CornerRadius` read 0:
+    MAUI had replaced the button's background with its own ripple and gradient drawables (`MauiRippleDrawableExtensions`),
+    rounded by MAUI's default 4 dp, so `FormsButtonHandler` sets the corners on those drawables.
+44. **Seventh comparison** (run 50692843289, entries 42 and 43 and the `GridLayout` change below): 5 pass (controls
+    now passes at 98.81 %), 7 CLOSE, settings fails; flows 5 of 11 checkpoints.
+45. **`GridLayout` and exact size requests.** A card asking for 76 dp was measured by MAUI as 200 px, 76.19 dp, which
+    grew the layout row by 0.4 dp. Xamarin.Forms did not measure such a card (entry 34); the layout takes the requests.
+    The same holds for buttons: `VisualElement.GetSizeRequest` returned a height request as it was, MAUI reads back whole
+    pixels (44 dp as 44.19), so `FormsButtonHandler.GetDesiredSize` returns the request.
+46. **Toolbar items 8 dp narrower.** The original's manifest has no `android:supportsRtl`; the port's template had it.
+    Without it Android runs the app in RTL compatibility mode (`View.isRtlCompatibilityMode`), where a view's left and
+    right padding win over start and end: AppCompat's `abc_action_menu_item_layout` gives toolbar items `paddingLeft/Right`
+    8dip over the 12 dp `paddingStart/End` of `Widget.AppCompat.ActionButton` (same in AppCompat 1.2.0 and 1.7.0). The
+    port's manifest drops the attribute; this applies to every view.
+47. **Login button shadow.** The Material button's 2 dp elevation cast nothing: MAUI's gradient drawable has a transparent
+    stroke and `GradientDrawable.getOutline` reports alpha 0 when stroke and fill alpha differ. The button gets an outline
+    with MDC's 4 dp corners (`mtrl_btn_corner_radius`).
+48. **Switch 48 dp high.** MAUI's `SwitchCompat` takes the Material Components theme's `switchStyle`
+    (`Widget.MaterialComponents.CompoundButton.Switch`, minimum width and height `minTouchTargetSize`); the original's
+    AppCompat theme gave `Widget.AppCompat.CompoundButton.Switch`, without them. The switch mapper clears the minimums.
+49. **FlexLayout margins count twice.** The share icon of the product page sat 15 dp further left: MAUI's `FlexLayout`
+    adds a child's margin as the flex item's margin and also measures the child with `IView.Measure`, which includes
+    it (`AddFlexItem`, `SelfSizing`); Xamarin.Forms measured without it. Children of a FlexLayout carry half the
+    original's margin, which gives the original's positions and gaps.
+50. **Icon spacing in pixels.** The WATCH text sat 3 dp right: Xamarin.Forms' `ButtonRenderer` made its
+    `ButtonLayoutManager` with `maintainLegacyMeasurements`, which set `CompoundDrawablePadding` to the spacing in pixels
+    (10 px); MAUI converts it to dp. Default-visual buttons get the pixel value.
 
 ## Turned into rules
 

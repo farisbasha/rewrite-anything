@@ -63,6 +63,10 @@ difference, one entry. Entries that will happen again become rules (card `harnes
   each node on its own: the 4 px on every signed-out state were the "Home" link (`<i /> {text}`), the rest the buttons. A
   `Text.svelte` that renders one value gives the same nodes. Rule: `tpl.10`.
   After the fixes, the same local comparison: 34 of 34 states, 0 px on the desktop viewport.
+- 14. First hosted branch run (web-proof, run 50691210215): the port did not build on Linux, "Cannot find native binding"
+  (`@rolldown/binding-linux-x64-gnu`). The lockfile had been written on macOS next to an installed `node_modules` and listed only
+  `@rolldown/binding-darwin-arm64`. Written again in an empty folder (`npm install --package-lock-only`): 16 bindings, the same
+  versions of every direct dependency. Rule: `done-when.06`.
 
 ## Turned into rules
 
@@ -77,6 +81,7 @@ difference, one entry. Entries that will happen again become rules (card `harnes
 - `routing.08` (extended): from entry 11
 - `tpl.05` (extended): from entry 13 (a, b)
 - `tpl.10`: from entry 13 (c)
+- `done-when.06`: from entry 14
 
 ## Not turned into rules
 

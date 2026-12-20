@@ -3,10 +3,12 @@
 A FastAPI port of an Express backend, compared with the original by `rwa prove api`. Pack:
 [packs/express-to-fastapi](../../packs/express-to-fastapi).
 
-A hosted run on a GitHub ubuntu runner (Docker, the branch of the pull request): run
-[50665908226](https://github.com/farisbasha/rewrite-anything/actions/runs/50665908226). Report:
+The ledger run from `main` on a GitHub ubuntu runner (Docker): run
+[50669158972](https://github.com/farisbasha/rewrite-anything/actions/runs/50669158972), entry
+`express-to-fastapi/2026-12-20-50669158972`, attested. The branch run before the merge
+([50665908226](https://github.com/farisbasha/rewrite-anything/actions/runs/50665908226)) gave the same numbers. Report:
 [results/proof-report.v0.json](results/proof-report.v0.json), board: [results/report.html](results/report.html), agent
-file: `results/findings.json`. The pack's status comes from the ledger run from `main`, not from this run.
+file: `results/findings.json`.
 
 | old | new | items passing | findings (high / medium / low) | noise floor |
 |---|---|---|---|---|

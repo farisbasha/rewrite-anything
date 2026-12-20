@@ -2,12 +2,10 @@
 
 Report: [proof-report.v0.json](../../../examples/api-express-to-fastapi/results/proof-report.v0.json) (schema v0), board:
 [report.html](../../../examples/api-express-to-fastapi/results/report.html). Produced by the workflow "API proof
-(hosted)" on a GitHub-hosted ubuntu runner, run
-[50665908226](https://github.com/farisbasha/rewrite-anything/actions/runs/50665908226), 20 Dec 2026, judge and port
-from the pull request branch (commit 18cb551b).
-
-Status: experimental until the proof is run from `main` and written to the ledger. See
-[the style guide](https://github.com/farisbasha/rewrite-anything/blob/main/docs/packs/STYLE.md) for what each status needs.
+(hosted)" on a GitHub-hosted ubuntu runner from `main` (commit d6ce38d4), run
+[50669158972](https://github.com/farisbasha/rewrite-anything/actions/runs/50669158972), 20 Dec 2026; the proof ledger
+holds it as `express-to-fastapi/2026-12-20-50669158972` (attested). The run on the pull request branch before the merge
+([50665908226](https://github.com/farisbasha/rewrite-anything/actions/runs/50665908226)) gave the same numbers.
 
 ## Result
 

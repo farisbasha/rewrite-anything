@@ -30,12 +30,42 @@ difference, one entry. Entries that will happen again become rules (card `harnes
   Enter on its trigger, typed search text and Enter work as for a keyboard user (local capture of run 50428648387's build). Rule:
   `pre-port.06`, `addon.03`.
 
+- 4. First complete local run (macOS, Chrome 159, desktop, 20 December 2026): 16 of 25 replica, 10 of 25 structure. Every state that
+  follows a link failed with React Router's error page "destroy_ is not a function": `useEffect(() => window.scrollTo(0, 0))` returned
+  the promise current Chrome's `scrollTo` returns, and React called it as the cleanup. Block body. Rule: `routing.11`.
+- 5. Same run, structure on the class page: the filter labels "Inherited", "Protected"... measured 5 dp narrower than the original's.
+  The original's label text is one node, " Inherited " after the checkbox; the port wrote `{' '}{label}{' '}`, three nodes, and the
+  first space was measured with the checkbox. Static runs written as one string everywhere (class page, landing pages, footer, error
+  page, sidebar). Rule: `tpl.11`.
+- 6. Same run, footer: the sponsor icons were 300 x 150 boxes. `EsIcon` splices `class="footer-contributor-logo"` in front of `xmlns`
+  with no space, which an HTML parser accepts and an XML parser rejects; the port parsed the string as SVG XML. Parsed as HTML.
+  Rule: `addon.06`.
+- 7. Second run: class-toggle-inherited showed the inherited members again. Unchecking Inherited makes the getter return the default,
+  the address loses `show`, the loader ran again and applied the default `inherited` to the service. A change made by the checkbox is
+  no longer written back. Rule: `state.07`.
+- 8. Second run: version-select-open showed the bottom of the page. The search field was focused before the dropdown was positioned,
+  while it still sat at the end of `<body>`. Focus after positioning. Rule: `addon.07`.
+- 9. Third run (macOS, Chrome 159, both viewports, 20 December 2026): 50 of 50 results pass structure and replica at 0 px, the console
+  check passes; the hosted runs decide.
+- 10. Packs carry no third-party logos: the Ember logo, the sponsor and social icons, the Tomster picture and the favicon were first
+  copied into `public/`; they are now fetched at build time from the ember-styleguide 11.3.1 npm tarball and from the original's pinned
+  commit, each checked against its hash (`scripts/fetch-assets.mjs`).
+- 11. `npm audit` on the port: showdown 2.1.0 has GHSA-22g5-r2x5-97cx (stored XSS through table header ids), no fixed release. The
+  original uses the same version with the same default options (tables are off, so the header-id path is not reached). Kept for the
+  proof; handled in a separate change.
+
 ## Turned into rules
 
 - pre-port.04: from entry 1
 - pre-port.06: from entries 2 and 3
 - addon.03: from entry 3
+- routing.11: from entry 4
+- tpl.11: from entry 5
+- addon.06: from entry 6
+- state.07: from entry 7
+- addon.07: from entry 8
 
 ## Not turned into rules
 
-- None yet.
+- Entry 10 (logos fetched at build time) is a rule of this repository for every pack, not of the pair.
+- Entry 11 (a Markdown converter's advisory) belongs to this application's dependencies.

@@ -39,7 +39,7 @@ namespace Xappy.Content.Scenarios.OtherLogin.Controls
                 .SetShadowOpacity(0.4)
                 .SetShadowRadius(Elevation / 2);
 
-            On<Android>()
+            On<Microsoft.Maui.Controls.PlatformConfiguration.Android>()
                 .SetElevation(Elevation);
         }
 

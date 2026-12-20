@@ -21,7 +21,7 @@ namespace Xappy.Content.ControlGallery.ProppyControls
         public ColorPickerViewModel()
         {
             _colors = new List<string>();
-            foreach (var field in typeof(Microsoft.Maui.Controls.Color).GetFields(BindingFlags.Static | BindingFlags.Public))
+            foreach (var field in typeof(Microsoft.Maui.Graphics.Colors).GetFields(BindingFlags.Static | BindingFlags.Public))
             {
                 if (field != null && !String.IsNullOrEmpty(field.Name))
                     _colors.Add(field.Name);

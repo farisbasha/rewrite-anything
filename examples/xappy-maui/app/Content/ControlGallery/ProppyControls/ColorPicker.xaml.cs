@@ -98,10 +98,10 @@ namespace Xappy.Content.ControlGallery.ProppyControls
 
                     isEditingHex = true;
 
-                    R.Value = Math.Min((int)(c.R * 256), 255);
-                    G.Value = Math.Min((int)(c.G * 256), 255);
-                    B.Value = Math.Min((int)(c.B * 256), 255);
-                    A.Value = c.A * 255;
+                    R.Value = Math.Min((int)(c.Red * 256), 255);
+                    G.Value = Math.Min((int)(c.Green * 256), 255);
+                    B.Value = Math.Min((int)(c.Blue * 256), 255);
+                    A.Value = c.Alpha * 255;
 
                     isEditingHex = false;
 
@@ -116,10 +116,10 @@ namespace Xappy.Content.ControlGallery.ProppyControls
 
             isEditingHex = true;
 
-            R.Value = Math.Min((int)(Color.R * 256), 255);
-            G.Value = Math.Min((int)(Color.G * 256), 255);
-            B.Value = Math.Min((int)(Color.B * 256), 255);
-            A.Value = Color.A * 255;
+            R.Value = Math.Min((int)(Color.Red * 256), 255);
+            G.Value = Math.Min((int)(Color.Green * 256), 255);
+            B.Value = Math.Min((int)(Color.Blue * 256), 255);
+            A.Value = Color.Alpha * 255;
 
             isEditingHex = false;
 
@@ -142,10 +142,10 @@ namespace Xappy.Content.ControlGallery.ProppyControls
 
                 picker.isEditingHex = true;
 
-                picker.R.Value = Math.Min((int)(picker.Color.R * 256), 255);
-                picker.G.Value = Math.Min((int)(picker.Color.G * 256), 255);
-                picker.B.Value = Math.Min((int)(picker.Color.B * 256), 255);
-                picker.A.Value = picker.Color.A * 255;
+                picker.R.Value = Math.Min((int)(picker.Color.Red * 256), 255);
+                picker.G.Value = Math.Min((int)(picker.Color.Green * 256), 255);
+                picker.B.Value = Math.Min((int)(picker.Color.Blue * 256), 255);
+                picker.A.Value = picker.Color.Alpha * 255;
 
                 picker.isEditingHex = false;
             }

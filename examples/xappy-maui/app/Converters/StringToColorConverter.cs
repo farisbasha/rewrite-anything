@@ -28,7 +28,7 @@ namespace Xappy.Converters
                     }
                 default:
                     {
-                        var converter = new ColorTypeConverter();
+                        var converter = new Microsoft.Maui.Graphics.Converters.ColorTypeConverter();
                         var result = converter.ConvertFromInvariantString(valueAsString);
                         return result;
                     }

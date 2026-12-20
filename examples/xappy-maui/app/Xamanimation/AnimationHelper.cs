@@ -22,10 +22,10 @@ namespace Xamanimation.Helpers
         // https://www.alanzucconi.com/2016/01/06/colour-interpolation/
         public static Color GetColorValue(Color from, Color to, double animationProgress)
         {
-            var newR = (to.R - from.R) * animationProgress;
-            var newG = (to.G - from.G) * animationProgress;
-            var newB = (to.B - from.B) * animationProgress;
-            return Color.FromRgb(from.R + newR, from.G + newG, from.B + newB);
+            var newR = (to.Red - from.Red) * animationProgress;
+            var newG = (to.Green - from.Green) * animationProgress;
+            var newB = (to.Blue - from.Blue) * animationProgress;
+            return Color.FromRgb(from.Red + newR, from.Green + newG, from.Blue + newB);
         }
 
         public static CornerRadius GetCornerRadiusValue(CornerRadius from, CornerRadius to, double animationProgress)

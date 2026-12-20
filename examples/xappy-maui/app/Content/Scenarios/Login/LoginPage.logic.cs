@@ -19,7 +19,7 @@ namespace Xappy.Content.Scenarios.Login
             BindingContext = ViewModel;
 
             // set content
-            Visual = VisualMarker.Material;
+            Visual = Xappy.Material.MaterialVisual.Instance;
             Shell.SetTabBarIsVisible(this, false);
             Build();
             LoginControls.IsVisible = ViewModel.Mode == LoginViewModel.Modes.Login;
@@ -39,7 +39,7 @@ namespace Xappy.Content.Scenarios.Login
             // perform entrance animation
             MainGrid.FadeTo(1);
             MainGrid.TranslateTo(0, 0);
-            MainGrid.Children.StaggerIn(50, 0.05);
+            MainGrid.Children.OfType<View>().StaggerIn(50, 0.05);
         }
 
         protected override void OnDisappearing()

@@ -70,11 +70,11 @@ namespace Xappy.Scenarios
             MyMap.Pins.Add(
                  new Pin
                  {
-                     Position = new Position(e.Position.Latitude, e.Position.Longitude),
+                     Position = new Location(e.Location.Latitude, e.Location.Longitude),
                      Label = "Joe's Place"
                  }
                 );
-            DisplayAlert("Joe Says:", $"Last MapClick: {e.Position.Latitude}, {e.Position.Longitude}", "Thanks");
+            DisplayAlert("Joe Says:", $"Last MapClick: {e.Location.Latitude}, {e.Location.Longitude}", "Thanks");
         }
 
         async void SetLocation()
@@ -82,7 +82,7 @@ namespace Xappy.Scenarios
             MyMap.Pins.Add(
                  new Pin
                  {
-                     Position = new Position(42.349344, -71.082504),
+                     Location = new Location(42.349344, -71.082504),
                      Label = "Wired Puppy"
                  }
                 );
@@ -94,7 +94,7 @@ namespace Xappy.Scenarios
                 if (location != null)
                 {
                     Console.WriteLine($"Latitude: {location.Latitude}, Longitude: {location.Longitude}, Altitude: {location.Altitude}");
-                    MyMap.MoveToRegion(MapSpan.FromCenterAndRadius(new Position(42.349344, -71.082504), Distance.FromMiles(0.1)));
+                    MyMap.MoveToRegion(MapSpan.FromCenterAndRadius(new Location(42.349344, -71.082504), Distance.FromMiles(0.1)));
 
                 }
             }

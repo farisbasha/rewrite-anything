@@ -1,5 +1,5 @@
 using CommunityToolkit.Maui;
-using Microsoft.Maui.Controls.Foldable;
+using Microsoft.Maui.Foldable;
 using Microsoft.Maui.Controls.Hosting;
 using Microsoft.Maui.Hosting;
 using SkiaSharp.Views.Maui.Controls.Hosting;

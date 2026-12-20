@@ -35,6 +35,11 @@ export const CASES: DetectCase[] = [
   { fixture: 'jquery', about: 'jQuery page with no manifest (script tag)', expect: ['. jquery web-app'] },
   { fixture: 'jquery-npm', about: 'jQuery from package.json', expect: ['. jquery web-app'] },
   {
+    fixture: 'ember',
+    about: 'Ember CLI application with Ember Data (ember-source in devDependencies, app/router.js)',
+    expect: ['. ember web-app'],
+  },
+  {
     fixture: 'backbone',
     about: 'Backbone page in app/ next to a Node server (script tags)',
     expect: ['. backbone web-app'],

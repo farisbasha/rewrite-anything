@@ -9,6 +9,7 @@ import { backbone } from './detectors/backbone.js';
 import { codeigniter } from './detectors/codeigniter.js';
 import { django } from './detectors/django.js';
 import { echo } from './detectors/echo.js';
+import { ember } from './detectors/ember.js';
 import { expo } from './detectors/expo.js';
 import { express } from './detectors/express.js';
 import { fastapi } from './detectors/fastapi.js';
@@ -75,6 +76,7 @@ for (const d of [
   angular,
   angularjs,
   backbone,
+  ember,
   vue,
   vue2,
   svelte,

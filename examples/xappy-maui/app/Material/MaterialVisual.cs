@@ -1,9 +1,10 @@
 using Microsoft.Maui.Controls;
 
 // Xamarin.Forms 5 shipped a Material visual (Xamarin.Forms.Visual.Material): Visual="Material" on a page or view made
-// its Android renderers Material Components widgets. .NET MAUI keeps the Visual property and its type converter but
-// ships no Material visual, so the port declares one and draws it with its own handlers (Material/*Handler.cs).
-[assembly: Visual("Material", typeof(Xappy.Material.MaterialVisual))]
+// its Android renderers Material Components widgets. .NET MAUI keeps the Visual property, and its type converter still
+// turns "Material" into an internal marker (VisualMarker.MaterialVisual), but nothing draws it: no public
+// VisualMarker.Material, no Material handlers. The port's handlers (Platforms/Android/Material) draw it; this type stands
+// in for the marker where the original set the visual in code.
 
 namespace Xappy.Material
 {
@@ -16,7 +17,7 @@ namespace Xappy.Material
         {
             for (var e = element; e != null; e = e.Parent)
                 if (e is VisualElement ve && ve.Visual is IVisual v && !ReferenceEquals(v, VisualMarker.MatchParent))
-                    return v is MaterialVisual;
+                    return v is MaterialVisual || v.GetType().Name == nameof(MaterialVisual); // or MAUI's internal marker
             return false;
         }
     }

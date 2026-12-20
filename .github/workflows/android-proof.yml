@@ -117,6 +117,10 @@ env:
   LEDGER_MINIMAL_TODO_CONFIG: examples/minimal-todo-compose/rewrite-anything.config.json
   LEDGER_MINIMAL_TODO_REPO: https://github.com/avjinder/Minimal-Todo
   LEDGER_MINIMAL_TODO_SHA: 83bf4c6f56b808149481b0c4b5a88e8a2215e16b
+  # android-views-to-flutter: the same Minimal-Todo original ported to Flutter, recorded only for its pinned source, the pre-registered
+  # emulator profile (pixel_2, examples/minimal-todo-flutter/PREREG.md) and the committed original build script.
+  LEDGER_MINIMAL_TODO_FLUTTER_CONFIG: examples/minimal-todo-flutter/rewrite-anything.config.json
+  LEDGER_MINIMAL_TODO_BUILD: bash examples/minimal-todo-compose/original/build-original.sh
   # react-native-to-expo: coronika (bare React Native 0.63) ported to Expo, recorded only for its pinned source and the
   # pre-registered emulator profile (pixel_6, packs/react-native-to-expo/proof/PREREG.md).
   LEDGER_CORONIKA_CONFIG: examples/coronika-expo/rewrite-anything.config.json
@@ -201,6 +205,10 @@ jobs:
             "$LEDGER_MINIMAL_TODO_CONFIG|jetpack-compose")
               if [ "$SOURCE_REPO" = "$LEDGER_MINIMAL_TODO_REPO" ] && [ "$SOURCE_SHA" = "$LEDGER_MINIMAL_TODO_SHA" ] && [ "$EMU_PROFILE" = "pixel_2" ]; then
                 echo "LEDGER_PACK=android-views-to-compose" >> "$GITHUB_ENV"; echo "LEDGER_PORT_DIR=examples/minimal-todo-compose/app" >> "$GITHUB_ENV"
+              else echo "LEDGER_PACK=" >> "$GITHUB_ENV"; fi ;;
+            "$LEDGER_MINIMAL_TODO_FLUTTER_CONFIG|flutter")
+              if [ "$SOURCE_REPO" = "$LEDGER_MINIMAL_TODO_REPO" ] && [ "$SOURCE_SHA" = "$LEDGER_MINIMAL_TODO_SHA" ] && [ "$EMU_PROFILE" = "pixel_2" ] && [ "$ORIGINAL_BUILD" = "$LEDGER_MINIMAL_TODO_BUILD" ]; then
+                echo "LEDGER_PACK=android-views-to-flutter" >> "$GITHUB_ENV"; echo "LEDGER_PORT_DIR=examples/minimal-todo-flutter" >> "$GITHUB_ENV"
               else echo "LEDGER_PACK=" >> "$GITHUB_ENV"; fi ;;
             "$LEDGER_CORONIKA_CONFIG|react-native-expo")
               if [ "$SOURCE_REPO" = "$LEDGER_CORONIKA_REPO" ] && [ "$SOURCE_SHA" = "$LEDGER_CORONIKA_SHA" ] && [ "$EMU_PROFILE" = "pixel_6" ] && [ "$ORIGINAL_BUILD" = "$LEDGER_CORONIKA_BUILD" ]; then

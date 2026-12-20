@@ -55,6 +55,25 @@ describe('android proof ledger metadata: the stack that was really measured', as
     assert.equal(s.find((e) => e.id === 'android')?.version, 'API 34 google_apis x86_64 (emulator, pixel_2)');
   });
 
+  it('an Android Views original ported to Flutter names the views stack and Flutter, never Expo or Compose', () => {
+    const s = ledgerStack({
+      pack: 'android-views-to-flutter',
+      dep: { expo: '58.0.0', 'react-native': '0.81.5' },
+      originalGradle: fixture('minimal-todo-app.build.gradle'),
+      env,
+    });
+    assert.ok(
+      !ids(s).some((i) => ['expo', 'react-native', 'compose-bom', 'kotlin'].includes(i)),
+      JSON.stringify(s),
+    );
+    assert.deepEqual(s.slice(0, 4), [
+      { id: 'android-support-library', version: '23.1.0' },
+      { id: 'language', version: 'java' },
+      { id: 'original-target-sdk', version: '23' },
+      { id: 'flutter', version: '3.50.3' },
+    ]);
+  });
+
   it('a Kotlin AndroidX original is told apart from a Java Support Library one', () => {
     const g = `apply plugin: 'kotlin-android'\nandroid { defaultConfig { targetSdkVersion 29 } }\ndependencies { implementation 'androidx.appcompat:appcompat:1.1.0' }`;
     assert.deepEqual(viewsOriginalStack(g), [

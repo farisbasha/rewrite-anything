@@ -14,6 +14,8 @@ import path from 'node:path';
 
 /** Kinds of original a pack starts from: decides which stack entries describe it. */
 const VIEWS_PACKS = new Set(['android-views-to-compose']);
+/** An Android Views original ported to Flutter: the original's views library, language and SDK, and the port's Flutter. */
+const VIEWS_FLUTTER_PACKS = new Set(['android-views-to-flutter']);
 const FLUTTER_PACKS = new Set(['expo-to-flutter', 'flutter-to-expo']);
 /** A bare React Native original ported to Expo: the original's React Native and the port's Expo and React Native. */
 const RN_TO_EXPO_PACKS = new Set(['react-native-to-expo']);
@@ -56,6 +58,8 @@ export function resolvedVersion(name, dep = {}, lock) {
 export function ledgerStack({ pack, dep = {}, portDep = {}, lock, originalGradle, portAppGradle, portRootGradle, env = {} }) {
   const head = VIEWS_PACKS.has(pack)
     ? [...viewsOriginalStack(originalGradle), ...composePortStack(portAppGradle, portRootGradle)]
+    : VIEWS_FLUTTER_PACKS.has(pack)
+      ? [...viewsOriginalStack(originalGradle), { id: 'flutter', version: env.FLUTTER_VERSION ?? 'unknown' }]
     : IONIC_PACKS.has(pack)
       ? [
           { id: 'ionic-angular', version: resolvedVersion('@ionic/angular', dep, lock) },

@@ -81,6 +81,11 @@ namespace Xappy.Platforms.Android
                     PlatformView.CornerRadius = Px(2);
             }
 
+            // DIAG (temporary)
+            var pv = PlatformView;
+            global::Android.Util.Log.Warn("XappyDiag", $"apply text={button.Text} material={material} default={defaultFont} fam={button.FontFamily ?? "null"} attrs={button.FontAttributes} sizeSet={button.IsSet(Button.FontSizeProperty)} size={button.FontSize} cr={button.CornerRadius} tfw={pv.Typeface?.Weight} pcr={pv.CornerRadius}");
+            pv.PostDelayed(() => global::Android.Util.Log.Warn("XappyDiag", $"later text={button.Text} tfw={pv.Typeface?.Weight} pcr={pv.CornerRadius} elev={pv.Elevation} bg={pv.Background?.GetType().Name} minh={pv.MinHeight}"), 3000);
+
             if (!material && button.ContentLayout.Position == Button.ButtonContentLayout.ImagePosition.Left &&
                 PlatformView.IconGravity == MaterialButton.IconGravityTextStart)
             {

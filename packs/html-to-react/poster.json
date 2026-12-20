@@ -1,0 +1,7 @@
+{
+  "title": "HTML, CSS and JavaScript to React",
+  "subtitle": "Page files, shared header and footer, menus, filters and forms, checked page by page in the same browser.",
+  "from": { "label": "HTML, CSS and JavaScript" },
+  "to": { "label": "React" },
+  "example": "EduMaster"
+}

@@ -96,6 +96,12 @@ jobs:
           ls src-tauri/icons | head
           npx tauri build --no-bundle 2>&1 | tail -3
           reg query "HKLM\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}" /v pv 2>/dev/null || true
+      - name: WebView2 runtime
+        run: |
+          ls "/c/Program Files (x86)/Microsoft/EdgeWebView/Application" 2>/dev/null || echo "no WebView2 runtime folder"
+          curl -sSL -o "$RUNNER_TEMP/wv2.exe" https://go.microsoft.com/fwlink/p/?LinkId=2124703
+          "$RUNNER_TEMP/wv2.exe" /silent /install || echo "installer exit $?"
+          ls "/c/Program Files (x86)/Microsoft/EdgeWebView/Application" 2>/dev/null || echo "still no WebView2 runtime folder"
       - name: Capture and measure
         run: |
           D=dist; S=spike/desktop; APP="$PWD/$S/tauri/src-tauri/target/release/spike.exe"

@@ -19,7 +19,10 @@ icons parsed as XML, entry 6); the second 23 of 25 (entries 7 and 8).
 Hosted preview on the port's branch ([web-proof.yml run 50664025784](https://github.com/farisbasha/rewrite-anything/actions/runs/50664025784),
 GitHub-hosted ubuntu, Chrome of the image, both viewports, 20 December 2026): **50 of 50**. A run on a branch never writes the ledger.
 
-The hosted proof on `main` decides. Planted defects: [DEFECTS.md](DEFECTS.md), 18 of 19 caught on a hosted runner (run 50664028964).
+Ledger runs from `main`: [web-proof.yml run 50668919231](https://github.com/farisbasha/rewrite-anything/actions/runs/50668919231)
+(the port as merged in #789) and [run 50674701725](https://github.com/farisbasha/rewrite-anything/actions/runs/50674701725) (with the
+sanitiser of #802), both **pass, 50 of 50**, attested; the second report is
+[results/ledger-50674701725.proof-report.v0.json](results/ledger-50674701725.proof-report.v0.json). Planted defects: [DEFECTS.md](DEFECTS.md), 18 of 19 caught on a hosted runner (run 50664028964).
 
 ## Known issue: showdown 2.1.0
 

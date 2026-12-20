@@ -165,6 +165,21 @@ Written while porting Xappy (`examples/xappy-maui/app`). Each entry: what happen
 38. **Switch text.** The original's hierarchy has "ON" on the switch: AppCompat 1.2's `SwitchCompat` put its on/off text in
     the accessibility node on every API level, later versions only below API 30. `FormsSwitchAccessibility` adds it.
 
+39. **Fifth comparison** (run 50685377054, entries 32 to 38): 4 pass (working-file, scenarios, resources, about), 7
+    CLOSE, controls and settings fail. All three flows now run to the end; 3 of 11 checkpoints match.
+40. **Product card at 0.9 opacity** (entry 31): the vendored Xamanimation was taken from the repository's main branch,
+    which has commit f5dc75e7 (April 2021, "Set Target to Min/Max value when progress is lower"). The original uses the
+    1.3.0 package, published 8 August 2019 from commit 64ab2e94, where `AnimateProgressDouble` leaves the target alone
+    outside its range. The second opacity behaviour (0.9 to 0 between 320 and 400) therefore set 0.9 at scroll 0 in the
+    port only. The vendored files are now the 64ab2e94 ones; the other differences are namespaces only.
+41. **Gallery icons 1 dp larger.** The icon asks for 32 dp in a 1* column of (184 - 6) / 6 dp. Xamarin.Forms'
+    `Layout.LayoutChildIntoBoundingRegion` cut a child to its cell; MAUI's `LayoutExtensions.ComputeFrame` keeps the
+    desired size of a child that is not Fill. The icon fills its column and keeps its height.
+42. **Button face and corners did not hold.** With `FormsButtonHandler` applying after the font, padding and corner
+    mappings only, run 50685377054 still drew the regular face and MaterialButton's corners. It now applies after every
+    mapping. The Material button also drops MAUI's UnelevatedButton animator, which held its elevation at 0 (the
+    original's login button has the 2 dp shadow).
+
 ## Turned into rules
 
 ## Not turned into rules

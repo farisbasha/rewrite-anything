@@ -31,6 +31,7 @@ namespace Xappy
                     handlers.AddHandler<Content.Scenarios.OtherLogin.Controls.PressableView, Platforms.Android.PressableViewHandler>();
                     // Xamarin.Forms defaults that .NET MAUI changed, kept where the original relies on them
                     handlers.AddHandler<BoxView, Handlers.FormsBoxViewHandler>();
+                    handlers.AddHandler<Shell, Platforms.Android.XappyShellRenderer>();
                     // Visual="Material" (Xamarin.Forms.Visual.Material): the Material renderers as handlers
                     handlers.AddHandler<Entry, Platforms.Android.Material.MaterialEntryHandler>();
                     handlers.AddHandler<Editor, Platforms.Android.Material.MaterialEditorHandler>();

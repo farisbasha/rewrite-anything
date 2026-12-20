@@ -5,6 +5,15 @@
          (TextAppearance.AppCompat.Button, ...ActionBar.Menu) and other text did not. @null removes the theme value again. -->
     <style name="XappyTheme" parent="Maui.MainTheme.NoActionBar">
         <item name="android:textAllCaps">@null</item>
+        <!-- Xamarin.Forms' toolbar was an AppCompat Toolbar with AppCompat text appearances; MAUI's is a MaterialToolbar,
+             whose title (TextAppearance.MaterialComponents.Headline6) and action items have Material letter spacing.
+             These are the AppCompat values again. -->
+        <item name="toolbarStyle">@style/XappyToolbar</item>
+        <item name="actionMenuTextAppearance">@style/TextAppearance.AppCompat.Widget.ActionBar.Menu</item>
+    </style>
+    <style name="XappyToolbar" parent="Widget.MaterialComponents.Toolbar">
+        <item name="titleTextAppearance">@style/TextAppearance.Widget.AppCompat.Toolbar.Title</item>
+        <item name="subtitleTextAppearance">@style/TextAppearance.Widget.AppCompat.Toolbar.Subtitle</item>
     </style>
 
     <!-- From Xamarin.Forms.Material.Android/Resources/values/styles.xml (Xamarin.Forms 5.0.0): the theme its Material

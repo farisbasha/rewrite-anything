@@ -1,6 +1,6 @@
 # Licence of the sample
 
-TODO(pack): name the sample, its author and its licence, and link the licence text. The sample must
-be this project's own reference or third-party code under a permissive licence (MIT, Apache-2.0,
-BSD, ISC, CC0, CC-BY). No copyleft. Read the licence of fonts, images and brand terms separately.
-Then set `examples.licence` and `examples.source` in `pack.yaml` to match.
+The original is TonyMckes/conduit-realworld-example-app, MIT ("MIT License, Copyright (c) 2021 RealWorld"),
+[LICENSE](https://github.com/TonyMckes/conduit-realworld-example-app/blob/5e127d8569b300e0a21dc2c20ea680da4967b1aa/LICENSE)
+at the pinned commit. The port in `examples/api-express-to-fastapi/port/` is MIT and carries the original's notice as
+`LICENSE-original`. `pack.yaml` names the same licence and source.

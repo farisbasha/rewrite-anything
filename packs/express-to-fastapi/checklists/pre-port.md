@@ -2,11 +2,12 @@
 when: phase=plan|scaffold, mode=api
 level: should
 check: review
-evidence: TODO(pack) a repository path or URL: your proof run or the sample the checks come from
+evidence: packs/express-to-fastapi/proof/PREREG.md
 ---
 # Before the port
 
-- pre-port.01 The original builds and runs on this machine.
-- pre-port.02 Tests of the original pass, or the failing ones are listed.
-- pre-port.03 The same seed data is available to both sides.
-- TODO(pack): add the checks that matter for Express and FastAPI, each line starting with the next id (`pre-port.04`).
+- pre-port.01 The original builds from a pinned commit in a container with its own database and answers the corpus.
+- pre-port.02 You have the schema the original's ORM created at start and the statements it sent in one run.
+- pre-port.03 You know the middleware order: CORS, body parser, routers, the catch-all, the error handler.
+- pre-port.04 You listed the error texts the original answers with: JavaScript TypeErrors, `JSON.parse`, the ORM, the database, jsonwebtoken, bcrypt.
+- pre-port.05 If another proof of the same original exists, its requests are imported (`examples/adapters/config-requests`), not copied.

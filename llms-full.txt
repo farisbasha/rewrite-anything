@@ -1040,37 +1040,53 @@ port names its lock file as `buildCache` so the hosted build reuses its dependen
 
 # Express to FastAPI
 
-TODO(pack): one paragraph in the imperative. Say what you port, what checks it, and when an endpoint
-is done. Copy the shape of `packs/express-to-fastify/SKILL.md`, the gold pack for backends.
+You port a running Express service to FastAPI. The original keeps running as the reference; `rwa prove api` replays
+one request corpus against both and compares status, headers, body, database rows and the permission matrix. An
+endpoint group is done when the same requests return the same responses from both services, the rows each side stored
+are the same, and the access matrix shows no new open door.
+
+The target is Python: FastAPI on uvicorn, SQLAlchemy 2 on the same database, the `bcrypt` package. FastAPI's own
+conveniences answer differently from Express (Pydantic's 422 `{"detail": [...]}`, Starlette's 405, its 307 slash
+redirect, its case-sensitive paths, `CORSMiddleware` only for requests with an `Origin`), so the port keeps Express's
+behaviour in front of FastAPI and reads request values as JavaScript values.
+
+Status: experimental until the proof is in the ledger (see `proof/README.md`). Planned on one application: the
+RealWorld backend on Express 5, Sequelize 6 and Postgres (19 endpoints), the original the other express-to-* packs use.
+It does not cover streaming, uploads, websockets, background jobs, load or other ORMs.
 
 ## Guardrails
 
 - Do not change the original service. It is the reference.
 - An endpoint is done only when the same request returns the same response from both services.
 - Keep a `MAPPING.md` next to the new service: every original file, the new file, every rule used.
-- TODO(pack): add the guardrails that are specific to Express and FastAPI (database, auth, queues).
+- No Pydantic model for a request body or query the original reads without validation (`original.06`).
+- Errors keep the original's envelope and status: never let FastAPI's `HTTPException` or validation answer (`original.05`).
 
 ## Method
 
-1. **Inventory.** TODO(pack): how to list routes, models and background jobs of an Express service.
-2. **Run the original once.** TODO(pack): the exact commands, and the traps you hit.
-3. **Scaffold the FastAPI service.** TODO(pack): what to create first.
-4. **Port one endpoint.** TODO(pack): read the original handler and everything it calls, then use `mappings/`.
-5. **Compare.** TODO(pack): how to send the same request to both and diff the responses and side effects.
-6. **Report.** Keep the comparison output with the port.
+1. **Inventory.** List `app.use` and the routers in registration order, the middleware (CORS, body parser, token),
+   the error handler, the models and every place that reads `req.body`, `req.query`, `req.params`, `req.headers`
+   (`original.*`).
+2. **Run the original once** from its pinned commit with its own database, and keep the schema its ORM created and
+   the statements it sent. Read the answers of a run: many 500 bodies are JavaScript or database error texts.
+3. **Scaffold the FastAPI service** with the original's environment variables, SQLAlchemy models of that schema and
+   one layer in front of FastAPI that runs CORS, the body parser and Express's route matching in Express's order.
+4. **Port one endpoint.** Read the original handler and everything it calls, then use `mappings/`.
+5. **Compare.** `npx rewrite-anything prove api --config <config>`; `--no-probes --noise-runs 0` while fixing, the full
+   run for the result. Fix one cause per run and write it in the port log.
+6. **Report.** Keep the comparison output with the port; plant defects with `node scripts/api-proof/mutants.mjs`.
 
 ## Rules in this pack
 
 Ids are short; the full id is `express-to-fastapi/<id>`. Cite them in your mapping rows. Every file below starts with front matter
 (`when`, `level`, `check`, `evidence`) and every rule has an id; see `docs/rules/STYLE.md`.
-TODO(pack): keep this table in step with the files: the counts, and one row for each file you add.
 
 | File | Phases | Areas | Rule ids |
 |---|---|---|---|
-| [checklists/done-when.md](checklists/done-when.md) | prove, signoff | all | `done-when.*` (3) |
-| [checklists/per-unit.md](checklists/per-unit.md) | port, fix | all | `per-unit.*` (4) |
-| [checklists/pre-port.md](checklists/pre-port.md) | plan, scaffold | all | `pre-port.*` (3) |
-| [mappings/concepts.md](mappings/concepts.md) | port, fix | all | `routing.*` (1) |
+| [checklists/done-when.md](checklists/done-when.md) | prove, signoff | all | `done-when.*` (5) |
+| [checklists/per-unit.md](checklists/per-unit.md) | port, fix | all | `per-unit.*` (6) |
+| [checklists/pre-port.md](checklists/pre-port.md) | plan, scaffold | all | `pre-port.*` (5) |
+| [mappings/original.md](mappings/original.md) | plan, scaffold, port | all | `original.*` (8) |
 
 ---
 

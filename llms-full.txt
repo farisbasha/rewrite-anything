@@ -2836,10 +2836,10 @@ Ids are short; the full id is `react-to-svelte/<id>`. Cite them in your mapping 
 | [checklists/done-when.md](checklists/done-when.md) | prove, signoff | all | `done-when.*` (5) |
 | [checklists/per-unit.md](checklists/per-unit.md) | port, fix | all | `per-unit.*` (6) |
 | [checklists/pre-port.md](checklists/pre-port.md) | plan, scaffold | all | `pre-port.*` (7) |
-| [mappings/routing.md](mappings/routing.md) | port, fix | all | `routing.*` (8) |
+| [mappings/routing.md](mappings/routing.md) | port, fix | all | `routing.*` (10) |
 | [mappings/state-and-effects.md](mappings/state-and-effects.md) | port, fix | all | `state.*` (9) |
 | [mappings/context.md](mappings/context.md) | port, fix | all | `context.*` (5) |
-| [mappings/templates.md](mappings/templates.md) | port, fix | all | `tpl.*` (9) |
+| [mappings/templates.md](mappings/templates.md) | port, fix | all | `tpl.*` (10) |
 | [mappings/libraries.md](mappings/libraries.md) | port, fix | all | `lib.*` (3) |
 
 ## What the check cannot see

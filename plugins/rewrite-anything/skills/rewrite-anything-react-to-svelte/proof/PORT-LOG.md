@@ -35,6 +35,34 @@ difference, one entry. Entries that will happen again become rules (card `harnes
 - 6. Before the port: the mock keeps what the flow writes, so the states read each other's writes in flow order (in the full local
   run the comment state shows "Unfollow chen ( 1 )" from the follow state before it). `reset.sh` restores the seed before each
   capture run. Rule: `pre-port.05`.
+- 7. Port: SvelteKit 3.5.3 stops the build on `svelte.config.js` (`config_file_unsupported`: "Please pass configuration via the
+  `sveltekit(...)` plugin"). The options go to the plugin in `vite.config.js`, without the `kit` key (`router`, `adapter`; the
+  `Config` type and `src/core/config/options.js` of the package). Rule `routing.01` corrected.
+- 8. Port: the next build error, `module_removed_lib`: SvelteKit 3 has no `$lib`. The port declares `"imports": { "#lib/*":
+  "./src/lib/*" }` in `package.json` and imports `#lib/...`. Rule: `routing.09`.
+- 9. Port: `data-sveltekit-noscroll` is gone in SvelteKit 3 (`src/runtime/client/utils.js` reads `data-sveltekit-reset`, and
+  `client-warnings.js` warns for the old name); `goto` takes `reset: false` and `replace` (`replaceState` is deprecated, the
+  `GotoOptions` type). The original has no `<ScrollRestoration>`, so neither side resets scroll or focus. Rule: `routing.10`.
+- 10. Port: `page.state` is `{}` after a navigation without state, where `useLocation().state` is `null`; `if (state) return` would
+  then skip every fetch. A helper treats an empty object as no state (`routeState` in `src/lib/link.js`). Rule `routing.07`
+  extended.
+- 11. Port: React Router's `NavLink` writes `aria-current="page"` on the active link as well as the class; `routing.08` named only
+  the class. Rule `routing.08` extended.
+- 12. Port: `<Link to="#">` (the Logout item) resolves against the current location in React Router, so its `href` is the current
+  hash address and a click stays on the page; the port gives the item the current path. No rule (one item of this application).
+- 13. First complete comparison (local, macOS Chrome, desktop viewport only, the port and the original captured the same way with
+  `rwa web capture`, `rwa web compare` against the original): structure 30 of 34 states pass, the strict pixel check (budget 0 px)
+  20 of 34. Failing: article-from-list, article-signed-in, comment-posted (follow and favourite buttons 2.6 dp narrower) and
+  user-menu (the open menu 3.2 dp wider); pixel differences of 4 to 543 px on 14 states. Three causes, each found in the trees and
+  fixed from the original's JSX, not from the captures:
+  (a) Svelte trims the space at the start of an element's text: `<span class="counter"> ( {n} )</span>` rendered "( 3 )", the
+  original " ( 3 )". Rule `tpl.05` extended.
+  (b) The three dropdown items were on separate template lines: a space between the inline links, which JSX does not write.
+  Rule `tpl.05`.
+  (c) JSX keeps `{" "}`, `{text}` and literal text as separate DOM text nodes; Svelte joined them into one, and Chrome shapes
+  each node on its own: the 4 px on every signed-out state were the "Home" link (`<i /> {text}`), the rest the buttons. A
+  `Text.svelte` that renders one value gives the same nodes. Rule: `tpl.10`.
+  After the fixes, the same local comparison: 34 of 34 states, 0 px on the desktop viewport.
 
 ## Turned into rules
 
@@ -42,9 +70,17 @@ difference, one entry. Entries that will happen again become rules (card `harnes
 - `routing.01`: from entry 3
 - `pre-port.05`: from entry 6
 - `pre-port.06`: from entry 5
+- `routing.01` (corrected): from entry 7
+- `routing.09`: from entry 8
+- `routing.10`: from entry 9
+- `routing.07` (extended): from entry 10
+- `routing.08` (extended): from entry 11
+- `tpl.05` (extended): from entry 13 (a, b)
+- `tpl.10`: from entry 13 (c)
 
 ## Not turned into rules
 
 - Entry 1: the page-index offset is this application's contract with its backend; the general rule (keep the request a service
   sends) is `per-unit.02`.
 - Entry 4: a question for the capture driver (#819), not for a port.
+- Entry 12: one link of this application.

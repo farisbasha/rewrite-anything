@@ -1,4 +1,5 @@
 import type { Element, ElementFilter } from '../../comparators/frames.js';
+import { WEBVIEW_CLASS } from '../../comparators/webview-frames.js';
 
 /** One `<node>` of a `uiautomator dump`, bounds in device pixels. */
 export interface UiNode {
@@ -136,6 +137,17 @@ const matchesIgnore = (label: string, ignore: string[]): boolean =>
   });
 
 /**
+ * The outermost WebView node holding `n` (n itself included), or null. Chromium reports a web node's frame rounded
+ * (comparators/webview-frames.ts); the host's bounds are the origin of that rounding.
+ */
+function webViewHost(nodes: UiNode[], n: UiNode): UiNode | null {
+  let host: UiNode | null = null;
+  for (let k: UiNode | undefined = n; k; k = k.parent >= 0 ? nodes[k.parent] : undefined)
+    if (k.cls === WEBVIEW_CLASS) host = k;
+  return host;
+}
+
+/**
  * Labelled, visible, on-screen elements in dp (px / scale), reading order. Label = content
  * description, else text. System UI nodes and full-screen wrappers are dropped. `filter` is in dp.
  */
@@ -153,7 +165,15 @@ export function extractAndroidElements(
     if (!label) continue;
     if (n.w <= 0 || n.h <= 0 || n.y + n.h <= 0 || n.y >= screen.h || n.x >= screen.w) continue;
     if (n.w >= screen.w && n.h >= screen.h - 1) continue;
-    const e: Element = { label, x: dp(n.x), y: dp(n.y), w: dp(n.w), h: dp(n.h) };
+    const host = webViewHost(nodes, n);
+    const e: Element = {
+      label,
+      x: dp(n.x),
+      y: dp(n.y),
+      w: dp(n.w),
+      h: dp(n.h),
+      ...(host ? { web: { x: host.x, y: host.y, w: host.w, h: host.h, dsf: scale } } : {}),
+    };
     if (e.y < filter.topPt || e.y >= filter.bottomPt) continue;
     if (matchesIgnore(label, filter.ignore ?? [])) continue;
     out.push(e);

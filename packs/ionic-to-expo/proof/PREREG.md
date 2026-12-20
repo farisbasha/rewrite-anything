@@ -227,3 +227,12 @@ only where the faithful port passes the screen; elsewhere "other finding only" (
 ## Amendments
 
 <!-- Empty until the port starts. Each change after that: date, what changed, why. Never change a criterion to fit a result. -->
+
+- 1 (2026-12-21, judge change after iteration 1): the frame check measures the port the way Chromium measures the original.
+  Chromium reports a WebView node's frame as the enclosing rect in whole CSS px, each edge back to pixels and truncated
+  (`web_contents_accessibility_base.cc` GetAbsoluteBoundsForNode, `AccessibilityNodeInfoBuilder.java`
+  convertWebRectToAndroidCoordinates), so a 48 px toolbar button reads 2.3 dp wider and taller than its box and an exact
+  port fails the 2 pt tolerance on nearly every screen. When the original's capture shows its elements inside a WebView,
+  the port's frames now go through the same two steps before the unchanged comparison. The tolerance and every criterion
+  above are unchanged. Iteration 1 (runs 50677401026 light, 50677410980 dark: 0 of 24 screens, 0 of 38 checkpoints) stays
+  recorded as it was judged.

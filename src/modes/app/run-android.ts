@@ -12,6 +12,7 @@ import { readPng, writePng } from '../../core/util/png.js';
 import { colourChanges } from './comparators/colour.js';
 import { compareFrames, type Element, type FrameResult, formatFrames } from './comparators/frames.js';
 import { bestOffset, comparePngs } from './comparators/pixel.js';
+import { measureLikeOriginal } from './comparators/webview-frames.js';
 import { diffWhere } from './comparators/where.js';
 import { Adb, type DeviceState } from './drivers/android/adb.js';
 import { captureScreen, notInFrontReason } from './drivers/android/capture.js';
@@ -311,7 +312,15 @@ export async function parityAndroid(
     const nativeEls = await elementsNow(s, screen);
     fs.writeFileSync(path.join(dir, 'native-elements.json'), JSON.stringify(nativeEls));
     portEls = nativeEls;
-    frames = compareFrames(ref.elements, nativeEls, cfg.thresholds.framePt, { textBoxRule: cfg.textBoxRule });
+    // a WebView original's frames are Chromium's rounding of its boxes: measure the port's the same way
+    frames = compareFrames(
+      ref.elements,
+      measureLikeOriginal(ref.elements, nativeEls),
+      cfg.thresholds.framePt,
+      {
+        textBoxRule: cfg.textBoxRule,
+      },
+    );
     fs.writeFileSync(path.join(dir, 'frames.txt'), `${formatFrames(frames)}\n`);
     timings.frames = Date.now() - t;
   }

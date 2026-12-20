@@ -42,6 +42,7 @@ jobs:
           git -C "$RUNNER_TEMP/cm" checkout -q ec177d289cb772ec945559ba105f903f80277e8c
           (cd "$RUNNER_TEMP/cm" && npm ci --ignore-scripts >/dev/null && cd node_modules/electron && node install.js && grep '"version"' package.json)
           for r in a b; do
+            mkdir -p out
             # a fresh X server and session bus per run: nothing (selection owner, window, tray) carries over
             Xvfb :$((100)) -screen 0 1920x1080x24 -dpi 96 -nolisten tcp & xpid=$!
             sleep 2

@@ -364,7 +364,10 @@ namespace HomeCinema.WebApi
     {
         public Task BindModelAsync(ModelBindingContext bindingContext)
         {
-            bindingContext.Result = ModelBindingResult.Success(new ApiRequest(bindingContext.HttpContext));
+            var request = new ApiRequest(bindingContext.HttpContext);
+            // not a model: MVC's validation must not walk it (HttpContext, Request.Form, ...)
+            bindingContext.ValidationState[request] = new Microsoft.AspNetCore.Mvc.ModelBinding.Validation.ValidationStateEntry { SuppressValidation = true };
+            bindingContext.Result = ModelBindingResult.Success(request);
             return Task.CompletedTask;
         }
     }
@@ -378,6 +381,9 @@ namespace HomeCinema.WebApi
             var modelState = WebApiModelState.For(http);
             object model = await WebApiBody.ReadContentAsync(http, bindingContext.ModelType, prefix, modelState);
             WebApiBody.Validate(model, prefix, modelState);
+            // validated the Web API way above; MVC's own validation stays out
+            if (model != null)
+                bindingContext.ValidationState[model] = new Microsoft.AspNetCore.Mvc.ModelBinding.Validation.ValidationStateEntry { SuppressValidation = true };
             bindingContext.Result = ModelBindingResult.Success(model);
         }
     }

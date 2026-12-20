@@ -144,6 +144,7 @@ export const KINDS = [
       { from: 'angularjs', fromLabel: 'AngularJS', to: ['angular'], packs: ['angularjs-to-angular'] },
       { from: 'jquery', fromLabel: 'jQuery', to: ['react'], packs: ['jquery-to-react'] },
       { from: 'backbone', fromLabel: 'Backbone.js', to: ['react'], packs: ['backbone-to-react'] },
+      { from: 'ember', fromLabel: 'Ember.js', to: ['react'], packs: ['ember-to-react'] },
       { from: 'react', fromLabel: 'React (Vite)', to: ['nextjs'], packs: ['react-vite-to-nextjs'] },
       { from: 'gatsby', to: ['nextjs'], packs: ['gatsby-to-nextjs'] },
       { from: 'react', fromLabel: 'Create React App', to: ['vite'], toLabels: ['Vite'], packs: ['cra-to-vite'] },
@@ -244,18 +245,18 @@ const slot = (id, size, label, lockupH = LOCKUP_H) => techSlot(id, { size, label
 /** The kind poster and what it claims (for the checks). */
 export function kindPoster(k, f, size = { w: 1280, h: 640 }) {
   const n = k.rows.length;
-  const plate = n >= 11 ? 21 : n >= 10 ? 23 : n >= 9 ? 25 : n >= 8 ? 27 : n >= 7 ? 30 : n >= 6 ? 34 : n >= 5 ? 40 : n >= 4 ? 44 : n >= 3 ? 50 : 60;
-  const name = n >= 11 ? 13 : n >= 9 ? 14 : n >= 8 ? 15 : n >= 7 ? 16 : n >= 6 ? 17 : n >= 5 ? 19 : 22;
-  // six or seven rows take about the height of five, nine the height of eight, ten and eleven the height of nine, so the card still fits the
+  const plate = n >= 12 ? 19 : n >= 11 ? 21 : n >= 10 ? 23 : n >= 9 ? 25 : n >= 8 ? 27 : n >= 7 ? 30 : n >= 6 ? 34 : n >= 5 ? 40 : n >= 4 ? 44 : n >= 3 ? 50 : 60;
+  const name = n >= 12 ? 12 : n >= 11 ? 13 : n >= 9 ? 14 : n >= 8 ? 15 : n >= 7 ? 16 : n >= 6 ? 17 : n >= 5 ? 19 : 22;
+  // six or seven rows take about the height of five, nine the height of eight, ten to twelve the height of nine, so the card still fits the
   // launch sizes (1200 x 627)
-  const base = n >= 11 ? 26 : n >= 10 ? 29 : n >= 9 ? 32 : n >= 8 ? 36 : n >= 7 ? 45 : n >= 6 ? 52 : n >= 5 ? 62 : n >= 4 ? 70 : n >= 3 ? 82 : 100;
+  const base = n >= 12 ? 24 : n >= 11 ? 26 : n >= 10 ? 29 : n >= 9 ? 32 : n >= 8 ? 36 : n >= 7 ? 45 : n >= 6 ? 52 : n >= 5 ? 62 : n >= 4 ? 70 : n >= 3 ? 82 : 100;
   // a footer legend (an owner's wording) takes LEGEND_PX: the rows give it up between them
   const legend = needsLegend(k.rows.flatMap((r) => [r.from, ...r.to]), `${k.head} ${k.sub}`);
   const rowH = legend ? base - Math.ceil(LEGEND_PX / n) : base;
   const claims = [];
   const rows = k.rows
     .map((r) => {
-      const res = rowResult(f, r, n >= 11 ? 16 : n >= 10 ? 17 : n >= 9 ? 18 : n >= 8 ? 19 : n >= 7 ? 21 : n >= 6 ? 23 : n >= 5 ? 26 : 32);
+      const res = rowResult(f, r, n >= 12 ? 15 : n >= 11 ? 16 : n >= 10 ? 17 : n >= 9 ? 18 : n >= 8 ? 19 : n >= 7 ? 21 : n >= 6 ? 23 : n >= 5 ? 26 : 32);
       for (const id of r.packs) claims.push({ pack: id, claim: res.claim });
       const tos = r.to.map((t, i) => slot(t, plate, r.toLabels?.[i])).join('');
       return `<div class="row" style="height:${rowH}px;font-size:${name}px"><div class="pair" data-box="pair-${r.packs[0]}">${slot(r.from, plate, r.fromLabel)}${arrow(TH.mute, 30)}<div class="tos">${tos}</div></div>${res.html}</div>`;
@@ -287,7 +288,7 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
   // the two tallest columns share a grid row, so the grid is as short as it can be
   const GROUPS = [
     [
-      ['Web frontend', ['vue-to-react', 'vue2-to-vue3', 'angular-to-react', 'angularjs-to-react', 'angularjs-to-angular', 'jquery-to-react', 'backbone-to-react', 'react-vite-to-nextjs', 'gatsby-to-nextjs', 'cra-to-vite', 'nuxt2-to-nuxt3']],
+      ['Web frontend', ['vue-to-react', 'vue2-to-vue3', 'angular-to-react', 'angularjs-to-react', 'angularjs-to-angular', 'jquery-to-react', 'backbone-to-react', 'ember-to-react', 'react-vite-to-nextjs', 'gatsby-to-nextjs', 'cra-to-vite', 'nuxt2-to-nuxt3']],
       ['Backend and API', ['express-to-fastify', 'express-to-hono', 'express-to-nestjs', 'nextjs-api-to-express', 'nextjs-api-to-fastify', 'nextjs-api-to-hono', 'spring-to-ktor', 'express-to-fastapi']],
       ['Backend, to Rust and Go', ['express-to-axum', 'spring-to-axum', 'django-to-axum', 'flask-to-axum', 'laravel-to-axum', 'rails-to-axum', 'express-to-go', 'spring-to-go', 'laravel-to-go', 'django-to-go', 'rails-to-go']],
     ],
@@ -306,9 +307,9 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
   // rows fit the canvas (down to 18 px for a tall column or a footer legend; the text is a fixed 15 px). When 18 px rows leave no
   // spare pixel (ten web packs next to the CodeIgniter legend; CHROME is an estimate), the gaps around the grid give up the difference.
   // With seventeen rows or more (eleven web packs) 18 px rows no longer fit even then: they go down to 17 px, which still holds the
-  // 16 px line of the tight layout.
+  // 16 px line of the tight layout; with eighteen (twelve web packs) to 16 px, the height of that line.
   const fit = Math.floor((canvasH - CHROME) / tallest);
-  const rowH = Math.max(tallest >= 17 ? 17 : 18, Math.min(28, fit));
+  const rowH = Math.max(tallest >= 18 ? 16 : tallest >= 17 ? 17 : 18, Math.min(28, fit));
   const tight = fit < 19;
   const plate = rowH - 4;
   const verified = Object.values(f.packs).filter((p) => p.verdict).length;

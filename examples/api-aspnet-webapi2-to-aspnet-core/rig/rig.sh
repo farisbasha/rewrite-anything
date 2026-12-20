@@ -37,7 +37,12 @@ conn() { echo "Data Source=$PREFIX-sql;Initial Catalog=$1;User ID=sa;Password=$S
 sql() { # db, T-SQL: run inside the SQL Server container
   docker exec "$PREFIX-sql" /opt/mssql-tools18/bin/sqlcmd -C -b -S localhost -U sa -P "$SA_PASSWORD" -d "$1" -Q "$2" >/dev/null
 }
-CLOCK=(-e "FAKETIME=$FROZEN" -e FAKETIME_DONT_RESET=1 -e FAKETIME_DONT_FAKE_MONOTONIC=1 -e DONT_FAKE_MONOTONIC=1)
+# FAKETIME_FORCE_MONOTONIC_FIX=0: libfaketime 0.9.10 (src/libfaketime.c, needs_forced_monotonic_fix, lines 3573-3623)
+# turns its pthread_cond_timedwait "forced monotonic fix" on by itself for glibc 2.30 or newer (the new image has glibc
+# 2.39). With it on, every timed wait in the .NET runtime returned at once: a 200 ms wait took 0 ms, so SqlClient
+# reported "Execution Timeout Expired". "0" switches it off (line 3585). The clock stays frozen. On the old image
+# (Debian 10, glibc 2.28) the fix is off by default, so this setting changes nothing there.
+CLOCK=(-e "FAKETIME=$FROZEN" -e FAKETIME_DONT_RESET=1 -e FAKETIME_DONT_FAKE_MONOTONIC=1 -e DONT_FAKE_MONOTONIC=1 -e FAKETIME_FORCE_MONOTONIC_FIX=0)
 clone_at() { # repo sha dir
   if [ ! -d "$3/.git" ]; then git clone -q "$1" "$3"; fi
   git -C "$3" fetch -q origin "$2" 2>/dev/null || true

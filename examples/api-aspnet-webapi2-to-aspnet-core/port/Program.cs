@@ -20,8 +20,6 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
-// FrozenClockHost: the rig's frozen clock (libfaketime) needs one switch for the .NET runtime's timed waits
-FrozenClockHost.ReexecIfNeeded(args);
 var builder = WebApplication.CreateBuilder(args);
 builder.WebHost.ConfigureKestrel(o => o.AddServerHeader = false);
 builder.Logging.ClearProviders();
@@ -60,6 +58,15 @@ WebApiDispatcher.MessageHandler = HomeCinemaAuthHandler.SendAsync;
 var app = builder.Build();
 
 LogSchema(app, connectionString);
+
+// request diagnostics to side-new.log: the first requests and any exception the pipeline lets through
+int seen = 0;
+app.Use(async (ctx, next) =>
+{
+    try { await next(); }
+    catch (Exception e) { Console.Error.WriteLine("pipeline: " + e); throw; }
+    finally { if (System.Threading.Interlocked.Increment(ref seen) <= 5) Console.WriteLine("req: " + ctx.Request.Method + " " + ctx.Request.Path + " -> " + ctx.Response.StatusCode); }
+});
 
 // MonoHost: the path routing sees is Mono's HttpRequest.FilePath (UrlUtils.Canonic)
 app.Use((ctx, next) =>

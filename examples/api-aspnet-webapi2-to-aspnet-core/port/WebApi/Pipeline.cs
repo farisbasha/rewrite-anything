@@ -558,7 +558,11 @@ namespace HomeCinema.WebApi
             if (context.Exception is HttpResponseException hre)
                 context.Result = hre.Response;
             else
+            {
+                // the trace Web API writes for an unhandled exception (ITraceWriter), to the host's log
+                Console.Error.WriteLine("unhandled: " + context.Exception);
                 context.Result = ApiResponse.Error(context.HttpContext.Request, 500, new HttpError(SR.ErrorOccurred));
+            }
             context.ExceptionHandled = true;
         }
     }

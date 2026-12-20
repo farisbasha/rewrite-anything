@@ -465,10 +465,13 @@ const isFill = (st: Props) =>
 /**
  * The gradient that paints this view from inside: on Android expo-linear-gradient renders a plain View holding the native
  * gradient as an absolute-fill first child, and the content as its siblings, so the content sits on the gradient without
- * being inside it.
+ * being inside it. Only an empty first host child counts: a gradient with children, or after other children, paints only its own box.
  */
-const gradientFillOf = (f: Fiber): Fiber | undefined =>
-  hostKids(f).find((k) => isGradient(k.type) && !k.child && isFill(flattenStyle((k.memoizedProps as Props | undefined)?.style)));
+const gradientFillOf = (f: Fiber): Fiber | undefined => {
+  const first = hostKids(f)[0];
+  const st = flattenStyle((first?.memoizedProps as Props | undefined)?.style);
+  return first && isGradient(first.type) && !first.child && isFill(st) ? first : undefined;
+};
 
 /** The paint state inside a view, and the box it paints when it paints one. */
 function enter(f: Fiber, st: Props, p: Paint, filled = false): Paint {

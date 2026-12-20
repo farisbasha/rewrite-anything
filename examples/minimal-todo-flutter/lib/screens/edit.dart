@@ -229,8 +229,10 @@ class _EditScreenState extends State<EditScreen> {
                         width: match,
                         child: Padding(
                           key: _belowPanel,
-                          padding: EdgeInsets.only(top: dp(20)),
+                          padding: EdgeInsets.zero,
                           child: TextInputLayout(
+                            // paddingTop 20 dp is the TextInputLayout's own: inside its accessibility box
+                            paddingTopDp: 20,
                             hint: 'Description',
                             controller: _description,
                             focus: _descriptionFocus,
@@ -319,7 +321,9 @@ class TextInputLayout extends StatelessWidget {
     required this.caret,
     required this.focusedLine,
     this.maxLength,
+    this.paddingTopDp = 0,
   });
+  final double paddingTopDp;
   final String hint;
   final TextEditingController controller;
   final FocusNode focus;
@@ -344,6 +348,7 @@ class TextInputLayout extends StatelessWidget {
       label: hint,
       child: Linear(
         vertical: true,
+        padding: EdgeInsets.only(top: dp(paddingTopDp)),
         children: [
           LP(
             width: match,

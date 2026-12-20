@@ -1,0 +1,30 @@
+First comparison of the Vue port, 21 December 2026, before any fix: structure check only (rwa web compare, no --pixel),
+desktop-1280. Port built and captured on macOS (Chrome 159, this Mac); original = capture A of the hosted precheck run 50673440274
+(ubuntu runner). Different machines, so font rasterisation differs: colour findings of dE <= 15 on text are that, not the port.
+state	verdict	findings
+article	fail	link "Gerome" text colour #54b762 vs #79c584 in the original (dE 15)
+article-signed-in-comment	fail	link "plumrx" text colour #50b55e vs #74c380 in the original (dE 15)
+editor-filled	fail	textbox "Article Title" text colour #a1a3a5 vs #b0b2b3 in the original (dE 6); textbox "What's this article about?" text colour #616568 vs #6f7375 in the original (dE 6)
+editor-invalid	fail	textbox "Article Title" text colour #afb1b2 vs #bcbdbe in the original (dE 4)
+editor-signed-out	pass	
+favorite-signed-out	pass	
+feed-signed-out	pass	
+follow-signed-out	pass	
+home	fail	link "HuManIty" text colour #242424 vs #2c2c2c in the original (dE 4); link "abc123 aaaaaaaaaaassssssssss Read mor..." text colour #989999 vs #ababac in the original (dE 7); link "butt" text colour #333333 vs #3a3a3a in the original (dE 3); link "BTS Army Criticising a band Read more..." text colour #858788 vs #969798 in the original (dE 6); link "6969 69 and 69 Read more..." text colour #b7b7b8 vs #c3c4c5 in the original (dE 5)
+home-page-2	fail	link "HuManIty" text colour #242424 vs #2c2c2c in the original (dE 4); link "BTS Army Criticising a band Read more..." text colour #858788 vs #969798 in the original (dE 6); link "butt" text colour #333333 vs #3a3a3a in the original (dE 3); link "6969 69 and 69 Read more..." text colour #b6b7b7 vs #c3c3c4 in the original (dE 5); link "This is a title This is a description..." text colour #7d7f80 vs #8e9091 in the original (dE 7)
+home-signed-in	fail	link "HuManIty" text colour #242424 vs #2c2c2c in the original (dE 4); link "abc123 aaaaaaaaaaassssssssss Read mor..." text colour #989999 vs #ababac in the original (dE 7); link "butt" text colour #343434 vs #3b3b3b in the original (dE 3); link "BTS Army Criticising a band Read more..." text colour #858788 vs #969798 in the original (dE 6); link "6969 69 and 69 Read more..." text colour #b6b7b7 vs #c3c3c4 in the original (dE 5); link "This is a title This is a description..." text colour #7c7e7f vs #8d8f90 in the original (dE 7)
+home-tag	fail	link "HuManIty" text colour #242424 vs #2c2c2c in the original (dE 4); link "mamadi peston tala mamadi chochor taa..." text colour #4f5254 vs #5d5f61 in the original (dE 6); link "butt" text colour #333333 vs #3a3a3a in the original (dE 3); link "Sharing My Project I will share my gi..." text colour #535556 vs #5f6162 in the original (dE 5)
+login	pass	
+login-bad-email	fail	textbox "Email" text colour #787c7e vs #8d9092 in the original (dE 8)
+login-invalid	fail	textbox "Email" text colour #575b5e vs #63676a in the original (dE 5)
+login-signed-in	fail	link "Home" text colour #333333 vs #b2b2b2 in the original (dE 51)
+profile	fail	link "abc123 aaaaaaaaaaassssssssss Read mor..." text colour #a2a3a4 vs #b4b5b5 in the original (dE 7); link "BTS Army Criticising a band Read more..." text colour #8f9091 vs #9fa0a1 in the original (dE 6); link "6969 69 and 69 Read more..." text colour #bdbebf vs #c9caca in the original (dE 4)
+profile-favorites	fail	link "abc123 aaaaaaaaaaassssssssss Read mor..." text colour #a2a3a4 vs #b4b5b5 in the original (dE 7); link "BTS Army Criticising a band Read more..." text colour #8f9091 vs #9fa0a1 in the original (dE 6); link "6969 69 and 69 Read more..." text colour #bdbebf vs #c9caca in the original (dE 4)
+profile-own-signed-in	fail	link "plumrx" text colour #333333 vs #3f3f3f in the original (dE 5); link "abc123 aaaaaaaaaaassssssssss Read mor..." text colour #a2a3a4 vs #b4b5b5 in the original (dE 7); link "BTS Army Criticising a band Read more..." text colour #8f9091 vs #9fa0a1 in the original (dE 6); link "6969 69 and 69 Read more..." text colour #bdbebf vs #c9caca in the original (dE 4)
+register	pass	
+register-blank-password	fail	textbox "Username" text colour #9a9d9e vs #abadae in the original (dE 6); textbox "Email" text colour #575b5e vs #626668 in the original (dE 5)
+reload-signed-in	fail	textbox "URL of profile picture" text colour #565a5d vs #606467 in the original (dE 4); textbox "Username" text colour #a7a8aa vs #b3b5b6 in the original (dE 5); textbox "Email" text colour #575b5e vs #63676a in the original (dE 5)
+settings-filled	fail	textbox "URL of profile picture" text colour #565a5d vs #606467 in the original (dE 4); textbox "Username" text colour #a7a8aa vs #b3b5b6 in the original (dE 5); textbox "Short bio about you" text colour #a4a6a7 vs #b2b3b4 in the original (dE 5); textbox "Email" text colour #575b5e vs #63676a in the original (dE 5)
+settings-signed-out	pass	
+unknown-route	pass	
+your-feed	fail	link "HuManIty" text colour #242424 vs #2c2c2c in the original (dE 4); link "tyui tyui Read more... tuio" text colour #cbcbcc vs #d4d4d4 in the original (dE 3); link "butt" text colour #343434 vs #3b3b3b in the original (dE 3); link "This is a title This is a description..." text colour #7c7e7f vs #8d8f90 in the original (dE 7); link "This is a title This is a description..." text colour #7c7e7f vs #8d8f90 in the original (dE 7); link "1234567QA 1234567QA Read more..." text colour #7b7d7e vs #898b8c in the original (dE 5)

@@ -12,7 +12,7 @@ from:
 to:
   framework: vue
   platform: web
-  tested_versions: ["Vue 3.5 with Vue Router 5, Pinia 4 and Vite 8 (planned in proof/PREREG.md; set to the built versions with the port)"]
+  tested_versions: ["Vue 3.5.48 (<script setup>), Vue Router 5.7, Pinia 4.1, Vite 8.4, marked 17.0.6 with DOMPurify 3.5", "headless Chrome (same build as the original)"]
 profiles: []
 driver: web
 comparator: structural

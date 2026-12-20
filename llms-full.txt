@@ -268,7 +268,7 @@ Ids are short; the full id is `angular-to-vue/<id>`. Cite them in your mapping r
 | [mappings/routing.md](mappings/routing.md) | port, fix | routing | `routing.*` (16) |
 | [mappings/forms.md](mappings/forms.md) | port, fix | forms | `forms.*` (12) |
 | [mappings/http-and-pipes.md](mappings/http-and-pipes.md) | port, fix | data, pipes | `http.*` (6), `pipe.*` (5) |
-| [mappings/what-the-check-sees.md](mappings/what-the-check-sees.md) | prove, fix | proof | `check.*` (10) |
+| [mappings/what-the-check-sees.md](mappings/what-the-check-sees.md) | prove, fix | proof | `check.*` (11) |
 
 ---
 

@@ -1,10 +1,9 @@
 // HomeCinema.Entities (original: HomeCinema.Entities/*.cs). Navigation properties are lazy, as EF6 made them
 // (virtual navigations + proxies): here through EF Core's ILazyLoader, which EF Core injects only into the entities it
 // materialises. An entity the code creates with `new` gets no loader and never loads lazily, which is what an EF6
-// entity created with `new` (not a proxy) does. The loader is kept in a field whose name does not match the
-// constructor parameter: EF Core turns a member it can match to the ILazyLoader parameter (LazyLoader, _lazyLoader, ...)
-// into a service member and injects it into every entity it starts tracking (Add/Attach), so an added Movie would load
-// its Genre, which EF6's non-proxy entity never does.
+// entity created with `new` (not a proxy) does. The loader is kept in a field of type object: EF Core injects an
+// ILazyLoader member it finds on the entity type into every entity it starts tracking (Add/Attach), so an added Movie
+// loaded its Genre (seen in run 50688061715: "Genre":"Sci-fi" where EF6 answers null), which EF6's non-proxy entity never does.
 
 using System;
 using System.Collections.Generic;
@@ -16,9 +15,9 @@ namespace HomeCinema.Entities
     static class Lazy
     {
         /// <summary>Loads the navigation on first use when EF Core injected a loader (a materialised entity).</summary>
-        public static T Load<T>(ILazyLoader loader, object entity, ref T navigationField, [CallerMemberName] string navigationName = null) where T : class
+        public static T Load<T>(object loader, object entity, ref T navigationField, [CallerMemberName] string navigationName = null) where T : class
         {
-            loader?.Load(entity, navigationName);
+            (loader as ILazyLoader)?.Load(entity, navigationName);
             return navigationField;
         }
     }
@@ -51,7 +50,7 @@ namespace HomeCinema.Entities
 
     public class Genre : IEntityBase
     {
-        private readonly ILazyLoader _loader;
+        private readonly object _loader; // an ILazyLoader, set only by the constructor EF Core materialises with
         private ICollection<Movie> _movies;
 
         public Genre()
@@ -75,7 +74,7 @@ namespace HomeCinema.Entities
 
     public class Movie : IEntityBase
     {
-        private readonly ILazyLoader _loader;
+        private readonly object _loader; // an ILazyLoader, set only by the constructor EF Core materialises with
         private Genre _genre;
         private ICollection<Stock> _stocks;
 
@@ -114,7 +113,7 @@ namespace HomeCinema.Entities
 
     public class Rental : IEntityBase
     {
-        private readonly ILazyLoader _loader;
+        private readonly object _loader; // an ILazyLoader, set only by the constructor EF Core materialises with
         private Stock _stock;
 
         public Rental() { }
@@ -145,7 +144,7 @@ namespace HomeCinema.Entities
 
     public class Stock : IEntityBase
     {
-        private readonly ILazyLoader _loader;
+        private readonly object _loader; // an ILazyLoader, set only by the constructor EF Core materialises with
         private Movie _movie;
         private ICollection<Rental> _rentals;
 
@@ -177,7 +176,7 @@ namespace HomeCinema.Entities
 
     public class User : IEntityBase
     {
-        private readonly ILazyLoader _loader;
+        private readonly object _loader; // an ILazyLoader, set only by the constructor EF Core materialises with
         private ICollection<UserRole> _userRoles;
 
         public User()
@@ -206,7 +205,7 @@ namespace HomeCinema.Entities
 
     public class UserRole : IEntityBase
     {
-        private readonly ILazyLoader _loader;
+        private readonly object _loader; // an ILazyLoader, set only by the constructor EF Core materialises with
         private Role _role;
 
         public UserRole() { }

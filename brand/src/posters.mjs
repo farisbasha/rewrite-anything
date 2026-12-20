@@ -217,6 +217,7 @@ export const KINDS = [
       { from: 'symfony', to: ['laravel'], packs: ['symfony-to-laravel'] },
       { from: 'codeigniter', fromLabel: 'CodeIgniter®', to: ['laravel'], packs: ['codeigniter-to-laravel'] },
       { from: 'wordpress', to: ['nextjs'], packs: ['wordpress-to-nextjs'] },
+      { from: 'wordpress', to: ['laravel'], packs: ['wordpress-to-laravel'] },
     ],
   },
 ];
@@ -291,7 +292,7 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
     ],
     [
       ['Mobile', ['expo-to-swiftui', 'expo-to-compose', 'expo-to-flutter', 'flutter-to-expo', 'android-views-to-compose']],
-      ['Full-stack and CMS', ['nextjs-to-laravel', 'symfony-to-laravel', 'wordpress-to-nextjs', 'codeigniter-to-laravel']],
+      ['Full-stack and CMS', ['nextjs-to-laravel', 'symfony-to-laravel', 'wordpress-to-nextjs', 'wordpress-to-laravel', 'codeigniter-to-laravel']],
       ['Backend, other languages', ['django-to-express', 'django-to-fastapi', 'flask-to-fastapi', 'laravel-to-express', 'spring-to-nestjs', 'rails-to-express']],
     ],
   ];

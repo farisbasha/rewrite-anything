@@ -55,8 +55,11 @@ namespace Xappy.Platforms.Android.Material
                 return;
             var index = container.IndexOfChild(editText);
             container.RemoveView(editText);
-            Layout.AddView(editText);
-            container.AddView(Layout, index);
+            // the container gave the edit text its own (plain) layout params; the text field measures its children as a
+            // LinearLayout and cast them (run 50675538407: ClassCastException in LinearLayout.measureVertical)
+            editText.LayoutParameters = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MatchParent, ViewGroup.LayoutParams.WrapContent);
+            Layout.AddView(editText, editText.LayoutParameters);
+            container.AddView(Layout, index, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MatchParent, ViewGroup.LayoutParams.WrapContent));
         }
 
         public void SetHint(string hint, AppCompatEditText editText)

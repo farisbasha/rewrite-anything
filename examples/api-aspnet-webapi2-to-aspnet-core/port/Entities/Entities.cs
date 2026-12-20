@@ -1,7 +1,9 @@
 // HomeCinema.Entities (original: HomeCinema.Entities/*.cs). Navigation properties are lazy, as EF6 made them
 // (virtual navigations + proxies): here through EF Core's ILazyLoader, which EF Core injects only into the entities it
 // materialises. An entity the code creates with `new` gets no loader and never loads lazily, which is what an EF6
-// entity created with `new` (not a proxy) does.
+// entity created with `new` (not a proxy) does. The loader is a field set by the constructor, not a property: EF Core
+// injects an ILazyLoader service *property* into an entity when it starts tracking it (Add/Attach), so a property
+// would make an added Movie load its Genre, which EF6's non-proxy entity never does.
 
 using System;
 using System.Collections.Generic;
@@ -48,7 +50,7 @@ namespace HomeCinema.Entities
 
     public class Genre : IEntityBase
     {
-        private ILazyLoader LazyLoader { get; set; }
+        private readonly ILazyLoader LazyLoader;
         private ICollection<Movie> _movies;
 
         public Genre()
@@ -72,7 +74,7 @@ namespace HomeCinema.Entities
 
     public class Movie : IEntityBase
     {
-        private ILazyLoader LazyLoader { get; set; }
+        private readonly ILazyLoader LazyLoader;
         private Genre _genre;
         private ICollection<Stock> _stocks;
 
@@ -111,7 +113,7 @@ namespace HomeCinema.Entities
 
     public class Rental : IEntityBase
     {
-        private ILazyLoader LazyLoader { get; set; }
+        private readonly ILazyLoader LazyLoader;
         private Stock _stock;
 
         public Rental() { }
@@ -142,7 +144,7 @@ namespace HomeCinema.Entities
 
     public class Stock : IEntityBase
     {
-        private ILazyLoader LazyLoader { get; set; }
+        private readonly ILazyLoader LazyLoader;
         private Movie _movie;
         private ICollection<Rental> _rentals;
 
@@ -174,7 +176,7 @@ namespace HomeCinema.Entities
 
     public class User : IEntityBase
     {
-        private ILazyLoader LazyLoader { get; set; }
+        private readonly ILazyLoader LazyLoader;
         private ICollection<UserRole> _userRoles;
 
         public User()
@@ -203,7 +205,7 @@ namespace HomeCinema.Entities
 
     public class UserRole : IEntityBase
     {
-        private ILazyLoader LazyLoader { get; set; }
+        private readonly ILazyLoader LazyLoader;
         private Role _role;
 
         public UserRole() { }

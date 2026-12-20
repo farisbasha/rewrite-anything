@@ -39,7 +39,7 @@ namespace HomeCinema.Web.Controllers
             return CreateHttpResponse(request, () =>
             {
                 ApiResponse response = null;
-                var movies = _moviesRepository.GetAll().OrderByDescending(m => m.ReleaseDate).Take(6).ToList();
+                var movies = _moviesRepository.GetAll().OrderByDescending(m => m.ReleaseDate).Take(Microsoft.EntityFrameworkCore.EF.Constant(6)).ToList(); // EF6 writes a constant Take as the literal TOP (6); EF Core would send TOP(@p), and SQL Server may order the tied ReleaseDates differently
 
                 IEnumerable<MovieViewModel> moviesVM = Mapper.Map(movies);
 
@@ -258,7 +258,7 @@ namespace HomeCinema.Web.Controllers
             return CreateHttpResponse(request, _requiredRepositories, () =>
             {
                 ApiResponse response = null;
-                var movies = _moviesRepository.GetAll().OrderByDescending(m => m.ReleaseDate).Take(6).ToList();
+                var movies = _moviesRepository.GetAll().OrderByDescending(m => m.ReleaseDate).Take(Microsoft.EntityFrameworkCore.EF.Constant(6)).ToList(); // EF6 writes a constant Take as the literal TOP (6); EF Core would send TOP(@p), and SQL Server may order the tied ReleaseDates differently
 
                 IEnumerable<MovieViewModel> moviesVM = Mapper.Map(movies);
 

@@ -1,0 +1,7 @@
+{
+  "title": "Ember.js to React",
+  "subtitle": "Routes, model hooks, Ember Data and services, checked state by state in the same browser.",
+  "from": { "label": "Ember.js" },
+  "to": { "label": "React" },
+  "example": "Ember API Docs"
+}

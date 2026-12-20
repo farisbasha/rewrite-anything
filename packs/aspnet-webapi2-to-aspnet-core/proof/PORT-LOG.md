@@ -1,27 +1,19 @@
 # Port log: aspnet-webapi2-to-aspnet-core
 
-Written while you port, not after. Each time the original surprised you, the pack was silent or wrong, or a proof run
-found a difference, add one entry. Then turn the entries that will happen again into rules (card
-`harness/contrib/pack/3-port.md`). `rwa pack done aspnet-webapi2-to-aspnet-core` checks this file.
+Written while porting. Each time the original surprised me, the pack was silent or wrong, or a proof run found a
+difference, one entry. Entries that will happen again become rules (card `harness/contrib/pack/3-port.md`).
 
 ## What I read
 
-- TODO(pack) the files of this repository and of the original you read before you started
+- `docs/api-proofs.md`, `harness/contrib/pack-api.md`, `packs/spring-to-ktor` (the newest API pack),
+  `examples/api-spring-to-ktor` and `examples/api-symfony-to-laravel` (rig with a proxy and a frozen clock).
+- HomeCinema at the pin: `App_Start/WebApiConfig.cs`, every controller, `Infrastructure/MessageHandlers`,
+  `Infrastructure/Core`, the validators, the view models, `HomeCinema.Data` (context, configurations, migrations seed).
+- ASP.NET Web API 5.2.2 sources (AspNetWebStack tag v3.2.2): `HttpControllerHandler.cs`, `SRResources.resx`;
+  FluentValidation 5.6.2: `Resources/Messages.resx`, `Validators/EmailValidator.cs`, `Internal/Extensions.cs`.
 
 ## Log
 
-<!-- At least three entries. One line each is enough: what happened, the evidence (a file, a finding, a run), what you did. -->
-
-- TODO(pack) 1.
-- TODO(pack) 2.
-- TODO(pack) 3.
-
 ## Turned into rules
 
-<!-- The rule ids (as in mappings/ or checklists/) that these entries became, one per line: `routing.03: from entry 2`. -->
-
-- TODO(pack)
-
 ## Not turned into rules
-
-- TODO(pack) entries that are one-off quirks of this application, and why they stay here

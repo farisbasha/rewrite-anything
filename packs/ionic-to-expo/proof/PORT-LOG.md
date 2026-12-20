@@ -62,6 +62,22 @@ Written while porting, not after. Card `harness/contrib/pack/3-port.md`.
      card's `<ion-item routerLink>` header, named from content with the avatar's `alt`;
    - added: one node per account row, mirroring `<ion-item (click)>` (account.html), which the original exposes under its
      text; the row's text is inside it, as in the original.
+12. Iteration 2 result, kept as is, judge `be39978b` (runs 50687132181 light, 50687142528 dark, port `ed9626d7`): screens
+   **8 of 24** (login, signup, support, account pass in both appearances; speaker CLOSE, largest cluster 198 / 184 px² in the
+   photo), flow checkpoints **4 of 38**. Remaining causes found: text lines with a set line-height that is not a whole number
+   of device pixels sit up to a pixel low and run half a pixel long (schedule rows, About, tutorial); list headers'
+   boxes; the radio group's name; the WebView and menu host nodes missing in the overlay window. Rows partly under the
+   tab bar read their full height in the original (Chromium clips a node only to the WebView viewport) and their visible
+   strip in the port (Android clips to every ancestor): reported to the coordinator.
+13. Iteration 3: line boxes placed as Blink places them (`ui/core.js` lineMetrics: Blink keeps the line height in 1/64 px
+   and floors the half-leading above the ascent, NGLineHeightMetrics AddLeading; React Native's CustomLineHeightSpan rounds
+   the line up to whole pixels and puts the larger half above); the extra height of each line given back from the bottom
+   margin, measured from the laid-out line count. Within a multi-line paragraph each line stays a whole number of pixels
+   apart (no fractional line pitch in React Native): a known drift. List headers: the text fills `.list-header-inner`, the
+   box Chrome reports under its name. The appearance radio group named by its `aria-labelledby` header's rendered text
+   (APPEARANCE). The overlay window's area carries the WebView's name and the open menu the ion-menu host's
+   (`role="navigation"`, aria-label "menu", `menu.js` render). The speaker photo decoded smaller before the draw
+   (`resizeMethod` resize), nearer to Chromium's mip-level downscale (cc `MipMapUtil::GetLevelForSize`).
 
 ## Turned into rules
 

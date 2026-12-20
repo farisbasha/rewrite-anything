@@ -60,8 +60,10 @@ const MenuHeader = ({ children, minHeight = 45 }) => {
   const theme = useTheme();
   return h(
     View,
-    { style: { minHeight, paddingHorizontal: 18, flexDirection: 'row', alignItems: 'center' } },
-    h(T, { size: 14, weight: 500, color: theme.menuMuted, style: { letterSpacing: 1.4, textTransform: 'uppercase' } }, children),
+    // the header's text sits straight in .list-header-inner (flex 1, min-height inherit); Chrome reports that box under the
+    // text's name (the innermost element holding only text), so the text fills it, centred
+    { style: { minHeight, paddingHorizontal: 18, flexDirection: 'row', alignItems: 'stretch' } },
+    h(T, { size: 14, weight: 500, color: theme.menuMuted, style: { flex: 1, letterSpacing: 1.4, textTransform: 'uppercase' } }, children),
   );
 };
 
@@ -158,7 +160,8 @@ export function SideMenu({ loggedIn, appearance, setAppearance }) {
       h(MenuHeader, { minHeight: 40 }, 'Appearance'),
       h(
         View,
-        { accessibilityRole: 'radiogroup', accessibilityLabel: 'Appearance' },
+        // aria-labelledby="appearance-header": named by the header's rendered text, text-transform included
+        { accessibilityRole: 'radiogroup', accessibilityLabel: 'APPEARANCE' },
         appearances.map((choice) =>
           h(Item, {
             key: choice.value,
@@ -203,7 +206,8 @@ export function MenuOverlay(props) {
   if (!menu.isOpen) return null;
   return h(
     View,
-    { style: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 } },
+    // the ion-menu host: role="navigation", aria-label "menu" by default (menu.js render), the size of the app
+    { accessibilityLabel: 'menu', style: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 } },
     h(Pressable, {
       onPress: menu.close,
       accessible: false,

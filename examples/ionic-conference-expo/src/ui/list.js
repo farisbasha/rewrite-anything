@@ -33,8 +33,9 @@ export const ListHeader = ({ children, minHeight = 45, paddingLeft = 16, padding
   const theme = useTheme();
   return h(
     View,
-    { style: [{ minHeight, paddingLeft, paddingRight, flexDirection: 'row', alignItems: 'center' }, style] },
-    h(T, { size: 14, color: color ?? theme.text, style: textStyle }, children),
+    // the text sits straight in .list-header-inner (flex 1, min-height inherit), the box Chrome reports under its name
+    { style: [{ minHeight, paddingLeft, paddingRight, flexDirection: 'row', alignItems: 'stretch' }, style] },
+    h(T, { size: 14, color: color ?? theme.text, style: [{ flex: 1 }, textStyle] }, children),
   );
 };
 

@@ -1,7 +1,7 @@
 // Shared drawing helpers: text with CSS line heights, ionicons, the material shadows of @ionic/core 9.1.0.
 // Written without JSX so every file can be checked with `node --check` (no Babel on the machine that writes the port).
 import React from 'react';
-import { PixelRatio, Text, View } from 'react-native';
+import { PixelRatio, StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 import { ICONS } from '../icons';
 
@@ -22,6 +22,7 @@ export const normalLineHeight = (size) => {
   return (Math.round(size * dpr * ASCENT) + Math.round(size * dpr * DESCENT)) / dpr;
 };
 
+
 // A CSS border width is zoomed to device pixels and floored, never below 1 (Blink StyleBuilderConverter::ClampLineWidth,
 // via ConvertBorderWidth, style_builder_converter.cc): 1px at 2.625 draws 2 device pixels, 2px draws 5. React Native
 // rounds 1dp to 3 device pixels, so every CSS border goes through this. (Iteration 1 run 50677401026: schedule rows 1
@@ -32,30 +33,79 @@ export const cssBorder = (width) => {
   return (px > 0 && px < 1 ? 1 : Math.floor(px)) / dpr;
 };
 
-/** Text with the CSS defaults of the original: `lineHeight` normal unless given, no font padding. */
-export const T = ({ style, size = 16, lineHeight, weight, color, children, ...rest }) =>
-  h(
-    Text,
-    {
-      // CSS wraps greedily, each line as full as it fits (CSS Text 3, 5.1); Android's default high-quality break
-      // strategy balances a paragraph and breaks earlier (Layout.BREAK_STRATEGY_HIGH_QUALITY). (Iteration 1: the About
-      // paragraph took 10 lines in the port, 9 in the original.)
-      textBreakStrategy: 'simple',
-      ...rest,
-      style: [
-        {
-          fontSize: size,
-          lineHeight: lineHeight ?? normalLineHeight(size),
-          includeFontPadding: false,
-          textAlignVertical: 'center',
-          ...(weight ? { fontWeight: String(weight) } : null),
-          ...(color ? { color } : null),
+// Where the glyphs sit in a line box. Both engines take the font's ascent A and descent D rounded to whole device pixels
+// (Roboto at 14 px: A 34, D 9 in both; iteration 2 run 50687132181, the schedule h3 lines landed on the same pixel row).
+// They differ in the leading of a set line-height L (in device pixels):
+// - Blink keeps L as a LayoutUnit (1/64 px) and adds floor((L - (A + D)) / 2) above the ascent (NGLineHeightMetrics
+//   AddLeading, `ascent += half_leading.Floor()`), so lines are L apart and the baseline is A + that below the line top;
+// - React Native's CustomLineHeightSpan (0.88) makes the line ceil(L) pixels and puts ceil(leading / 2) above the ascent.
+// With `line-height: normal` there is no leading: the line is A + D and the baseline A in both.
+// So a set line height that is not a whole number of device pixels (20px at 2.625 is 52.5) draws its glyphs up to a pixel
+// lower and makes each line half a pixel taller in the port (iteration 2: the schedule's p rows 2px low, every row
+// 0.5px long). T moves the glyphs by the whole-pixel difference and takes the extra height of its lines back from its
+// bottom margin, so the boxes after it start where Blink puts them. Within a paragraph of several lines each line stays
+// ceil(L) apart (React Native has no fractional line pitch); the remaining drift is noted in MAPPING.md.
+export function lineMetrics(size, lineHeight) {
+  const dpr = PixelRatio.get();
+  const fontPx = size * dpr;
+  const A = Math.round(fontPx * ASCENT);
+  const D = Math.round(fontPx * DESCENT);
+  if (lineHeight == null) return { dpr, shiftPx: 0, extraPx: 0, rnLineHeight: (A + D) / dpr - 1e-4 };
+  const f32 = Math.fround;
+  const rnL = Math.ceil(f32(f32(lineHeight) * f32(dpr)));
+  const rnAsc = A + Math.ceil((rnL - (A + D)) / 2);
+  const blinkL = Math.floor(lineHeight * dpr * 64) / 64;
+  const halfLeading = Math.floor(((blinkL - (A + D)) / 2) * 64) / 64;
+  const blinkAsc = A + Math.floor(halfLeading);
+  return { dpr, shiftPx: blinkAsc - rnAsc, extraPx: rnL - blinkL, rnLineHeight: lineHeight };
+}
+
+const InText = React.createContext(false);
+
+/** Text with the CSS defaults of the original: `lineHeight` normal unless given, no font padding, glyphs and line boxes
+ * placed the way Blink places them (lineMetrics). Nested T (inline spans) only style their run. */
+export const T = ({ style, size = 16, lineHeight, weight, color, children, onTextLayout, ...rest }) => {
+  const nested = React.useContext(InText);
+  const [lines, setLines] = React.useState(1);
+  const m = lineMetrics(size, lineHeight);
+  const own = {
+    fontSize: size,
+    lineHeight: m.rnLineHeight,
+    includeFontPadding: false,
+    textAlignVertical: 'center',
+    ...(weight ? { fontWeight: String(weight) } : null),
+    ...(color ? { color } : null),
+  };
+  if (nested) return h(Text, { ...rest, style: [own, style] }, children);
+  const flat = StyleSheet.flatten(style) ?? {};
+  const fix = {};
+  if (m.shiftPx) fix.transform = [{ translateY: m.shiftPx / m.dpr }, ...(flat.transform ?? [])];
+  if (m.extraPx) {
+    const mb = flat.marginBottom ?? flat.marginVertical ?? flat.margin ?? 0;
+    fix.marginBottom = mb - (lines * m.extraPx) / m.dpr;
+  }
+  return h(
+    InText.Provider,
+    { value: true },
+    h(
+      Text,
+      {
+        // CSS wraps greedily, each line as full as it fits (CSS Text 3, 5.1); Android's default high-quality break
+        // strategy balances a paragraph and breaks earlier (Layout.BREAK_STRATEGY_HIGH_QUALITY). (Iteration 1: the About
+        // paragraph took 10 lines in the port, 9 in the original.)
+        textBreakStrategy: 'simple',
+        ...rest,
+        onTextLayout: (e) => {
+          const n = e.nativeEvent.lines.length || 1;
+          if (n !== lines) setLines(n);
+          onTextLayout?.(e);
         },
-        style,
-      ],
-    },
-    children,
+        style: [own, style, fix],
+      },
+      children,
+    ),
   );
+};
 
 const TAGS = { path: Path, circle: Circle, rect: Rect };
 const toNumber = (v) => (/^-?[\d.]+$/.test(v) ? Number(v) : v);

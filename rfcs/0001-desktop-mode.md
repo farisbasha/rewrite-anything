@@ -46,8 +46,13 @@ controls (`controls`), and text at five sizes (`text`). Each application was sta
 So: each side is deterministic to the pixel on a static page; the same engine on both sides passes the strict web judge; Chromium
 against WebKitGTK cannot pass any pixel check on the same page, and passes the structure check only at the cross-renderer floor and
 only with the browser's default form controls styled the same way on both sides. The pointer is an input like the clock: it must be
-parked off every window before a grab (the real application also places its window near the pointer). The A/A of the real
-application (two fresh starts, 0 px) is the next measurement and gates any pre-registration.
+parked off every window before a grab (the real application also places its window near the pointer). Real application A/A (two fresh starts, each with its own X server and
+session bus, pointer parked, [50667172499](https://github.com/farisbasha/rewrite-anything/actions/runs/50667172499)): 3 of 5 screens 0 px
+(search, keyboard navigation, About from the tray menu); `history` differs because a pointer event at the moment the window mapped
+selected row 6 in one run and row 0 in the other; `after-copy` differs by 16 px, the text caret of the focused search field. Both are
+inputs the driver must pin (the web driver already hides the caret with `caret-color: transparent`; the pointer must stay outside
+every window from before the application starts, and never move while one is open). Window grab and web view screenshot agreed in 9
+of 10 captures once the pointer was parked (the tenth is the caret). The 0 px A/A of the real application gates any pre-registration.
 
 ## Design
 

@@ -3,6 +3,20 @@
     <!-- Maui.MainTheme.Base sets android:textAllCaps to false for the whole theme. Xamarin.Forms' AppCompat theme left
          it unset, so buttons and toolbar actions took capitals from their text appearances
          (TextAppearance.AppCompat.Button, ...ActionBar.Menu) and other text did not. @null removes the theme value again. -->
+    <!-- The original set the window's status bar colour in MainActivity.OnCreate (SetStatusBarColor #fd7b38), and its
+         modal pages were views in that window. MAUI shows a modal page in a dialog window themed with
+         Maui.MainTheme.NoActionBar (ModalNavigationManager.Android.cs, ModalFragment), whose status bar is colorPrimaryDark.
+         This is MAUI's Maui.MainTheme.NoActionBar (src/Core/src/Platform/Android/Resources/values/styles.xml) with the
+         app's status bar colour added; an app resource replaces the library's style of the same name. -->
+    <style name="Maui.MainTheme.NoActionBar" parent="Maui.MainTheme">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="windowActionModeOverlay">true</item>
+        <item name="android:actionModeBackground">?attr/colorPrimary</item>
+        <item name="android:actionModeStyle">@style/ActionMode</item>
+        <item name="android:statusBarColor">@color/xappy_status_bar</item>
+    </style>
+
     <style name="XappyTheme" parent="Maui.MainTheme.NoActionBar">
         <item name="android:textAllCaps">@null</item>
         <!-- Xamarin.Forms' toolbar was an AppCompat Toolbar with AppCompat text appearances; MAUI's is a MaterialToolbar,

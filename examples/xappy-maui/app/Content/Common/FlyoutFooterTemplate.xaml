@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!-- Xamarin.Forms applied HeightRequest to the area inside the Padding (Layout.GetSizeRequest); in .NET MAUI it is the
+     whole height: the original's 100 plus 20 + 20 of padding. -->
 <Grid xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="Xappy.Content.Common.FlyoutFooterTemplate"
     RowDefinitions="60,40"
     ColumnDefinitions="40,40,*"
     Padding="20"
-    HeightRequest="100">
+    HeightRequest="140">
 
 
     <Path 

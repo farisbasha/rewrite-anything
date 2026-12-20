@@ -108,10 +108,10 @@
             </BoxView.GestureRecognizers>
         </BoxView>
         
-        <!-- Bottom Drawer -->
+        <!-- Bottom Drawer (HeightRequest: the original's 200 inside Padding 15,6; MAUI counts the padding in) -->
         <Frame
             x:Name="BottomToolbar"
-            HeightRequest="200"
+            HeightRequest="212"
             VerticalOptions="End"
             BackgroundColor="#FFFFFF"
             CornerRadius="20"

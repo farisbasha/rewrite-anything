@@ -14,7 +14,8 @@ namespace Xappy
     // - the original measured children with MeasureFlags.None, which leaves margins out; MAUI's IView.Measure includes
     //   them, so the margin is subtracted again;
     // - the original placed children with VisualElement.Layout(bounds), which sets the frame as given; MAUI's
-    //   IView.Arrange shrinks the rectangle by the margin, so the rectangle is grown by it first.
+    //   IView.Arrange shrinks the rectangle by the margin, so the rectangle is grown by it first, and it sizes the child
+    //   by its WidthRequest, HeightRequest and options inside the rectangle, so the frame is set to the cell after it.
     // The original also measured its children again at the start of LayoutChildren; ArrangeChildren does the same.
     public class GridLayout : Layout
     {
@@ -106,6 +107,14 @@ namespace Xappy
                         var x = (j * boundsWidth) + ((j + 1) * cellSpacing);
                         var mg = item.Margin;
                         item.Arrange(new Rect(x - mg.Left, y - mg.Top, boundsWidth + mg.HorizontalThickness, boundsHeight + mg.VerticalThickness));
+                        // VisualElement.Layout(bounds) also ignored the child's size requests and options; Arrange
+                        // honours them, so the frame is set to the cell afterwards
+                        var cell = new Rect(x, y, boundsWidth, boundsHeight);
+                        if (item.Frame != cell)
+                        {
+                            item.Frame = cell;
+                            item.Handler?.PlatformArrange(cell);
+                        }
                         count++;
                     }
                 }

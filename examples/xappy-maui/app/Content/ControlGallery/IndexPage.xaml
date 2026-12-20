@@ -15,6 +15,9 @@
     </ContentPage.BindingContext>
 
     <ContentPage.Resources>
+        <!-- Xamarin.Forms applied a Layout's WidthRequest and HeightRequest to the area inside its Padding
+             (Layout.GetSizeRequest adds the padding after VisualElement.GetSizeRequest); in .NET MAUI they are the whole
+             size. The original's 200 x 60 with Padding 8 is 216 x 76 here. -->
         <DataTemplate x:Key="ControlTemplate">
 
             <Frame 
@@ -22,8 +25,8 @@
                         VerticalOptions="Start"
                         Padding="8"
                         CornerRadius="8"
-                        WidthRequest="200"
-                        HeightRequest="60"
+                        WidthRequest="216"
+                        HeightRequest="76"
                         BackgroundColor="White"
                         BorderColor="{Binding GroupIndex,
                         Converter={StaticResource IndexToColorConverter},
@@ -68,7 +71,7 @@
                         VerticalOptions="Fill"
                         Padding="8"
                         CornerRadius="8"
-                        WidthRequest="200"
+                        WidthRequest="216"
                         BackgroundColor="White"
                         BorderColor="{Binding GroupIndex,
                         Converter={StaticResource IndexToColorConverter},

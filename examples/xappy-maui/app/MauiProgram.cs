@@ -32,10 +32,15 @@ namespace Xappy
                     // Xamarin.Forms defaults that .NET MAUI changed, kept where the original relies on them
                     handlers.AddHandler<BoxView, Handlers.FormsBoxViewHandler>();
                     handlers.AddHandler<Shell, Platforms.Android.XappyShellRenderer>();
+                    handlers.AddHandler<Frame, Platforms.Android.FormsFrameRenderer>();
                     // Visual="Material" (Xamarin.Forms.Visual.Material): the Material renderers as handlers
                     handlers.AddHandler<Entry, Platforms.Android.Material.MaterialEntryHandler>();
                     handlers.AddHandler<Editor, Platforms.Android.Material.MaterialEditorHandler>();
                 });
+            // CollectionView item spacing as Xamarin.Forms placed it (see FormsItemSpacing)
+            Microsoft.Maui.Controls.Handlers.Items.CollectionViewHandler.Mapper.AppendToMapping(
+                nameof(StructuredItemsView.ItemsLayout),
+                (handler, view) => Platforms.Android.FormsItemSpacing.Apply(handler.PlatformView, view.ItemsLayout));
             return builder.Build();
         }
     }

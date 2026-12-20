@@ -132,12 +132,16 @@
             </Grid>
 
             <!-- Display Settings -->
+            <!-- Xamarin.Forms' RadioButtonGroupController did not check a button added after the group's SelectedValue was
+                 set (AddRadioButton only reads IsChecked), so the bound starting theme showed no card checked; MAUI's
+                 checks the button whose Value equals it. OneWayToSource keeps taps flowing to the view model and leaves
+                 the starting value out, as in the original. -->
 
             <Label Style="{StaticResource TextTitle}" Text="Display Settings"/>
 
             <StackLayout Orientation="Horizontal"
                          RadioButtonGroup.GroupName="AppTheme"
-                         RadioButtonGroup.SelectedValue="{Binding SelectedTheme}">
+                         RadioButtonGroup.SelectedValue="{Binding SelectedTheme, Mode=OneWayToSource}">
                 <StackLayout.Resources>
                     <Style TargetType="RadioButton">
                         <Setter Property="ControlTemplate"

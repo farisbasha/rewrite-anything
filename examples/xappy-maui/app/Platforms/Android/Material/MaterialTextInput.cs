@@ -60,6 +60,19 @@ namespace Xappy.Platforms.Android.Material
             editText.LayoutParameters = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MatchParent, ViewGroup.LayoutParams.WrapContent);
             Layout.AddView(editText, editText.LayoutParameters);
             container.AddView(Layout, index, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MatchParent, ViewGroup.LayoutParams.WrapContent));
+            ApplyFilledPadding(editText);
+        }
+
+        /// <summary>
+        /// The filled box's edit text paddings of material-components-android 1.2.1, the version Xamarin.Forms.Visual.Material
+        /// 5.0.0.2012 depends on (Widget.MaterialComponents.TextInputEditText.FilledBox: 12 dp at the sides, 28 dp above,
+        /// 12 dp below). .NET MAUI 10 brings 1.12, whose style has 16, 24 and 10 dp: a 6 dp lower field with the text further in.
+        /// </summary>
+        static void ApplyFilledPadding(AppCompatEditText editText)
+        {
+            var context = editText.Context;
+            int Px(double dp) => (int)context.ToPixels(dp);
+            editText.SetPaddingRelative(Px(12), Px(28), Px(12), Px(12));
         }
 
         public void SetHint(string hint, AppCompatEditText editText)
@@ -74,6 +87,7 @@ namespace Xappy.Platforms.Android.Material
         public void ApplyBackgroundColor(Color backgroundColor, Color textColor, AppCompatEditText editText)
         {
             editText.Background = null;
+            ApplyFilledPadding(editText);
             var bg = Defects.D15 ? (int)global::Android.Graphics.Color.Transparent : (int)MaterialColors.CreateEntryFilledInputBackgroundColor(backgroundColor, textColor);
             Layout.SetBoxBackgroundColorStateList(new ColorStateList(s_colorStates, new[] { bg, bg }));
         }

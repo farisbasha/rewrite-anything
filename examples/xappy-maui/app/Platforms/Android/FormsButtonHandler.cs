@@ -16,7 +16,9 @@ namespace Xappy.Platforms.Android
     // minimums to 0 unless MinimumWidthRequest/MinimumHeightRequest is set, and those would also override a smaller
     // HeightRequest, which Xamarin.Forms let win; so the minimums are set on the platform view after MAUI's mapping, as
     // the native style did. A left image stayed a compound drawable at the start padding with the text centred in the rest
-    // (ButtonLayoutManager made with alignIconWithText false); MAUI puts it next to the text (IconGravityTextStart).
+    // (ButtonLayoutManager made with alignIconWithText false); MAUI puts it next to the text (IconGravityTextStart). The
+    // background Xamarin.Forms drew for a coloured or bordered button (BorderDrawable) had 2 dp corners unless the page set
+    // a CornerRadius; MaterialButton's default shape is rounder.
     //
     // Visual="Material": Xamarin.Forms' MaterialButtonRenderer used XamarinFormsMaterialButton (Resources/values/styles.xml
     // here), parent Widget.MaterialComponents.Button (material-components-android 1.0.0): 16 dp side padding, 8 dp top and
@@ -31,7 +33,7 @@ namespace Xappy.Platforms.Android
             foreach (var key in new[]
             {
                 nameof(IButton.Padding), nameof(IView.MinimumHeight), nameof(IView.MinimumWidth), nameof(ITextStyle.CharacterSpacing),
-                nameof(ITextStyle.Font), nameof(Button.ContentLayout), nameof(Button.ImageSource),
+                nameof(ITextStyle.Font), nameof(Button.ContentLayout), nameof(Button.ImageSource), nameof(Button.CornerRadius),
             })
                 FormsMapper.AppendToMapping(key, (h, v) => (h as FormsButtonHandler)?.ApplyForms());
         }
@@ -70,7 +72,14 @@ namespace Xappy.Platforms.Android
                     PlatformView.LetterSpacing = 0.0892857143f;
                 PlatformView.Elevation = context.ToPixels(2);
             }
-            else if (button.ContentLayout.Position == Button.ButtonContentLayout.ImagePosition.Left &&
+            else
+            {
+                // BorderDrawable.DefaultCornerRadius: 2 dp when the page sets none
+                if (button.CornerRadius < 0)
+                    PlatformView.CornerRadius = Px(2);
+            }
+
+            if (!material && button.ContentLayout.Position == Button.ButtonContentLayout.ImagePosition.Left &&
                 PlatformView.IconGravity == MaterialButton.IconGravityTextStart)
             {
                 PlatformView.IconGravity = MaterialButton.IconGravityStart;

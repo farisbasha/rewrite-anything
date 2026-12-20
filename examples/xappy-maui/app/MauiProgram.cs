@@ -42,6 +42,10 @@ namespace Xappy
             Microsoft.Maui.Controls.Handlers.Items.CollectionViewHandler.Mapper.AppendToMapping(
                 nameof(StructuredItemsView.ItemsLayout),
                 (handler, view) => Platforms.Android.FormsItemSpacing.Apply(handler.PlatformView, view.ItemsLayout));
+            // IndicatorView: Xamarin.Forms' Android IndicatorViewRenderer, a LinearLayout, centred its dots
+            // (SetGravity(GravityFlags.Center)); MAUI's MauiPageControl leaves them at the start and top
+            Microsoft.Maui.Handlers.IndicatorViewHandler.Mapper.AppendToMapping("FormsIndicatorGravity",
+                (handler, view) => handler.PlatformView.SetGravity(global::Android.Views.GravityFlags.Center));
             return builder.Build();
         }
     }

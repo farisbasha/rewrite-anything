@@ -24,7 +24,24 @@ namespace Xappy.Platforms.Android
         public XappyShellToolbarTracker(IShellContext shellContext, Toolbar toolbar, AndroidX.DrawerLayout.Widget.DrawerLayout drawerLayout)
             : base(shellContext, toolbar, drawerLayout)
         {
-            drawerLayout?.AddDrawerListener(new OkDescriptionListener(toolbar));
+            _drawerLayout = drawerLayout;
+            _listener = new OkDescriptionListener(toolbar);
+            _drawerLayout?.AddDrawerListener(_listener);
+        }
+
+        readonly AndroidX.DrawerLayout.Widget.DrawerLayout _drawerLayout;
+        readonly OkDescriptionListener _listener;
+
+        // Shell makes a toolbar and a tracker per page and disposes them; the listener goes with its tracker
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                _listener.Toolbar = null;
+                if (_drawerLayout is { Handle: var handle } && handle != System.IntPtr.Zero)
+                    _drawerLayout.RemoveDrawerListener(_listener);
+            }
+            base.Dispose(disposing);
         }
 
         protected override void UpdateToolbarIconAccessibilityText(Toolbar toolbar, Shell shell)
@@ -50,13 +67,25 @@ namespace Xappy.Platforms.Android
     // the description is put back once the toggle is done
     class OkDescriptionListener : Java.Lang.Object, AndroidX.DrawerLayout.Widget.DrawerLayout.IDrawerListener
     {
-        readonly Toolbar _toolbar;
+        public OkDescriptionListener(Toolbar toolbar) => Toolbar = toolbar;
 
-        public OkDescriptionListener(Toolbar toolbar) => _toolbar = toolbar;
+        public Toolbar Toolbar { get; set; }
 
-        public void OnDrawerClosed(global::Android.Views.View drawerView) => _toolbar.Post(() => XappyShellToolbarTracker.KeepOk(_toolbar));
+        public void OnDrawerClosed(global::Android.Views.View drawerView) => Later();
 
-        public void OnDrawerOpened(global::Android.Views.View drawerView) => _toolbar.Post(() => XappyShellToolbarTracker.KeepOk(_toolbar));
+        public void OnDrawerOpened(global::Android.Views.View drawerView) => Later();
+
+        void Later()
+        {
+            var toolbar = Toolbar;
+            if (toolbar == null || toolbar.Handle == System.IntPtr.Zero)
+                return;
+            toolbar.Post(() =>
+            {
+                if (Toolbar is { } t && t.Handle != System.IntPtr.Zero)
+                    XappyShellToolbarTracker.KeepOk(t);
+            });
+        }
 
         public void OnDrawerSlide(global::Android.Views.View drawerView, float slideOffset) { }
 

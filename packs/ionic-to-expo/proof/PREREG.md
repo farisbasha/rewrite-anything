@@ -236,3 +236,14 @@ only where the faithful port passes the screen; elsewhere "other finding only" (
   the port's frames now go through the same two steps before the unchanged comparison. The tolerance and every criterion
   above are unchanged. Iteration 1 (runs 50677401026 light, 50677410980 dark: 0 of 24 screens, 0 of 38 checkpoints) stays
   recorded as it was judged.
+- 2 (2026-12-21, judge change after iteration 2): the frame check clips a WebView original's nodes to the original's own
+  scroll containers, the rule of #786 ("element frames clipped to scroll viewports on both sides"). Chromium reports a web
+  node unclipped by its scroll containers (`GetUnclippedRootFrameBoundsRect`, clamped only to the WebView's viewport in
+  `AccessibilityNodeInfoBuilder.java`), while an Android View's bounds are clipped to its ancestors
+  (`View#getBoundsOnScreen(bounds, true)`), so a row half under the tab bar read its full height in the original and its
+  visible strip in a port. Each node inside the original's WebView is now clipped to every ancestor its capture marks
+  `scrollable="true"` (the ion-content scroll node), and left out when they hide it completely. A capture that marks no
+  scroll container is left as it is; the port's frames are never used to clip the original. A scroll container that runs
+  under the bars (`ion-content fullscreen`, the schedule and speakers pages) clips nothing there. The tolerance and every
+  criterion above are unchanged. Iteration 2 (runs 50687132181 light, 50687142528 dark: 8 of 24 screens, 4 of 38
+  checkpoints) stays recorded as it was judged.

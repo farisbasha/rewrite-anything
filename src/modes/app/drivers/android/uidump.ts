@@ -16,6 +16,8 @@ export interface UiNode {
   parent: number;
   /** The node has input focus (`focused="true"`). */
   focused?: boolean;
+  /** The node scrolls (`scrollable="true"`). */
+  scrollable?: boolean;
 }
 
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
@@ -62,6 +64,7 @@ export function parseUiDump(xml: string): UiNode[] {
       h: bt - t,
       parent,
       ...(attrs.focused === 'true' ? { focused: true } : {}),
+      ...(attrs.scrollable === 'true' ? { scrollable: true } : {}),
     });
     if (!selfClosing) stack.push(nodes.length - 1);
   }
@@ -148,6 +151,39 @@ function webViewHost(nodes: UiNode[], n: UiNode): UiNode | null {
 }
 
 /**
+ * A web node's bounds clipped to the scroll viewports it sits in, in screen px; null when they hide it completely.
+ *
+ * Chromium reports a web node unclipped by its scroll containers: `GetUnclippedRootFrameBoundsRect`
+ * (web_contents_accessibility_base.cc), clamped only to the WebView's viewport (AccessibilityNodeInfoBuilder.java,
+ * convertWebRectToAndroidCoordinates). An Android View's boundsInScreen is clipped to its ancestors
+ * (`View#getBoundsOnScreen(bounds, true)` in onInitializeAccessibilityNodeInfoInternal). So a row half under a tab bar,
+ * cut by the scroll container it sits in, reads its full height in a WebView original and its visible strip in a native
+ * port. The rule of frames-scroll-clip (#786), "element frames clipped to scroll viewports on both sides", applied to the
+ * WebView's own tree: each scrollable ancestor between the node and its WebView host, as the original's capture marks it
+ * (`scrollable="true"`), clips it. Nothing else does: a capture that marks no scroll container leaves the frame as it is,
+ * and the port's side is never consulted.
+ */
+function clipToWebScrollers(
+  nodes: UiNode[],
+  n: UiNode,
+  host: UiNode,
+): { x: number; y: number; w: number; h: number } | null {
+  let [l, t, r, b] = [n.x, n.y, n.x + n.w, n.y + n.h];
+  for (
+    let k = n.parent >= 0 ? nodes[n.parent] : undefined;
+    k && k !== host;
+    k = k.parent >= 0 ? nodes[k.parent] : undefined
+  ) {
+    if (!k.scrollable || k.w <= 0 || k.h <= 0) continue;
+    l = Math.max(l, k.x);
+    t = Math.max(t, k.y);
+    r = Math.min(r, k.x + k.w);
+    b = Math.min(b, k.y + k.h);
+  }
+  return r > l && b > t ? { x: l, y: t, w: r - l, h: b - t } : null;
+}
+
+/**
  * Labelled, visible, on-screen elements in dp (px / scale), reading order. Label = content
  * description, else text. System UI nodes and full-screen wrappers are dropped. `filter` is in dp.
  */
@@ -166,12 +202,14 @@ export function extractAndroidElements(
     if (n.w <= 0 || n.h <= 0 || n.y + n.h <= 0 || n.y >= screen.h || n.x >= screen.w) continue;
     if (n.w >= screen.w && n.h >= screen.h - 1) continue;
     const host = webViewHost(nodes, n);
+    const box = host && host !== n ? clipToWebScrollers(nodes, n, host) : n;
+    if (!box) continue; // scrolled out of its viewport, as a native view would be
     const e: Element = {
       label,
-      x: dp(n.x),
-      y: dp(n.y),
-      w: dp(n.w),
-      h: dp(n.h),
+      x: dp(box.x),
+      y: dp(box.y),
+      w: dp(box.w),
+      h: dp(box.h),
       ...(host ? { web: { x: host.x, y: host.y, w: host.w, h: host.h, dsf: scale } } : {}),
     };
     if (e.y < filter.topPt || e.y >= filter.bottomPt) continue;

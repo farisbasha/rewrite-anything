@@ -16,7 +16,15 @@ Flutter-versus-native comparison, while the visible part matched.
   scroll content: a SwiftUI `List` lists no indicator nodes).
 
 Plain views do not clip: UIKit draws a subview that sticks out (a floating field label 9 pt above its box), so it keeps its full
-frame. Android hierarchies are flat (uiautomator already reports visible bounds) and are unchanged.
+frame. Android hierarchies are flat (uiautomator already reports visible bounds) and are unchanged, except a WebView's nodes (below).
+
+**WebView originals** (`clipToWebScrollers`, `src/modes/app/drivers/android/uidump.ts`, 2026-12-21). Chromium reports a web
+node unclipped by its scroll containers (`GetUnclippedRootFrameBoundsRect` in `web_contents_accessibility_base.cc`, clamped
+only to the WebView's viewport in `AccessibilityNodeInfoBuilder.java` convertWebRectToAndroidCoordinates), so a row half
+under a tab bar reads its full height while a native port's view reads its visible strip (`View#getBoundsOnScreen(bounds,
+true)`). Each node inside a WebView is clipped to every ancestor between it and the WebView that the same capture marks
+`scrollable="true"`, and left out when they hide it completely. A capture that marks no scroll container is left as it is,
+and the other side of the comparison is never used. Tests: `test/webview-scroll-clip.test.ts`.
 
 **Tests** (`test/frames-scroll-clip.test.ts`, written first; main's judge fails 3 of them): an element half out of view gets the
 same clipped frame on both sides; a real 6 pt offset inside the visible area is still `off`; an element scrolled fully out is

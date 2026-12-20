@@ -118,6 +118,26 @@ judged) keeps the keyboard bar.
 16. **The shadow's light was at the wrong height until now**: `Screen.load()` (the view's position on the screen) was never called,
     so iterations 2 and 3 used a view top of 0 instead of the status bar's 63 px. It is now read when the first shadow is drawn.
 
+### Iteration 4 (runs 50676410276 light / 50676422291 dark): 6 of 8 screens; add and edit close, date failing
+
+The keyboard's bar now shows on add and edit (ink 99.59 / 98.99 light), the flows' add 02-03 and edit-date 01 are close; date fails
+(18.14 %) because the cold-started picker screen now shows the keyboard's bar the original does not show; settings 01, edit-date 02
+(dark) and 04 (dark) pass.
+
+17. **The EditText line's anti-aliased rows differ** (rows 750 and 753 of add: 73 / 51 against 60 / 65): Flutter's resize at decode
+    (`instantiateImageCodec(targetWidth:)`) filters otherwise than BitmapFactory's density scaling, a canvas scaled to
+    (int)(w x 420 / 480 + 0.5) px with a bilinear filter on premultiplied pixels. Fix: the port scales every bitmap that way itself.
+    Rule widgets.03.
+18. **The date screen shows the keyboard's bar** (cold start): the original's forced show (onViewCreated) runs before the posted
+    click on the date field, whose hideKeyboard closes it. The port's show waits for the window's focus and so came after the hide.
+    Fix: a hide cancels a show that is still waiting. Rule screens.03.
+19. **"Dismiss" only in the port** (the picker screen): a dismissible Flutter barrier is an accessibility node labelled "Dismiss";
+    the area around Android's dialog window is no node. Fix: the barrier is not dismissible; a full-screen tap target without
+    semantics cancels the dialog, as `setCanceledOnTouchOutside` does. Rule widgets.06.
+20. **A FAB-shaped shadow without its FAB** at the bottom right of the form in every flow checkpoint (13395 px² of edit-date 03's
+    flat-surface finding): the shadow image was drawn at the absolute position it had been computed for. Fix: it is drawn relative
+    to its view and only for a view of the same size. Rule widgets.12.
+
 ## Turned into rules
 
 - screens.04: from entry 1
@@ -135,6 +155,10 @@ judged) keeps the keyboard bar.
 - screens.03: from entry 13
 - layout.10: from entry 14
 - widgets.04: from entry 15
+- widgets.03: from entry 17
+- screens.03: from entry 18
+- widgets.06: from entry 19
+- widgets.12: from entry 20
 
 ## Not turned into rules
 

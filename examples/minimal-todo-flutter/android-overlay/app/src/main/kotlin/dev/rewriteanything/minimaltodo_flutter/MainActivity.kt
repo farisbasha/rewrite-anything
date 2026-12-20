@@ -58,6 +58,9 @@ class MainActivity : FlutterActivity() {
 
     private val typefaces = HashMap<String, Typeface>()
 
+    /** Counts the keyboard hides: a forced show that is still waiting for the window's focus is dropped by a hide after it. */
+    private var imeGeneration = 0
+
     /** regular, medium (sans-serif-medium), bold (Typeface.DEFAULT_BOLD), or asset:<path> (a font file of the Flutter assets). */
     private fun typeface(name: String): Typeface = typefaces.getOrPut(name) {
         when {
@@ -105,7 +108,11 @@ class MainActivity : FlutterActivity() {
                     val decor = window.decorView
                     fun imeShown() = decor.rootWindowInsets?.isVisible(android.view.WindowInsets.Type.ime()) == true
                     // a toggle from a window without input focus is dropped: wait for the window's focus first (a cold start)
+                    // a later hide (the date picker's hideKeyboard, the save) wins over a show still waiting, as it does in the
+                    // original, whose toggle runs before them
+                    val gen = imeGeneration
                     fun toggleIfHidden() = decor.postDelayed({
+                        if (gen != imeGeneration) return@postDelayed
                         val before = imeShown()
                         if (!before) {
                             @Suppress("DEPRECATION")
@@ -117,12 +124,13 @@ class MainActivity : FlutterActivity() {
                         override fun onWindowFocusChanged(hasFocus: Boolean) {
                             if (!hasFocus) return
                             decor.viewTreeObserver.removeOnWindowFocusChangeListener(this)
-                            toggleIfHidden()
+                            if (gen == imeGeneration) toggleIfHidden()
                         }
                     })
                     result.success(null)
                 }
                 "imeHide" -> {
+                    imeGeneration++
                     (getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager).hideSoftInputFromWindow(window.decorView.windowToken, 0)
                     result.success(null)
                 }

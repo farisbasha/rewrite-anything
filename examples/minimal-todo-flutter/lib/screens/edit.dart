@@ -114,12 +114,24 @@ class _EditScreenState extends State<EditScreen> {
   Future<void> _openPicker() async {
     fireAndForget(Ime.hide());
     setState(() => _picker = true);
+    // the dialog window: dimmed 0.6 behind, a touch outside cancels it (Dialog.setCanceledOnTouchOutside), and the area outside
+    // is not an accessibility node (a dismissible Flutter barrier is one, labelled "Dismiss")
+    final dark = StoreScope.of(context).dark;
     final picked = await showDialog<DateTime>(
       context: context,
       barrierColor: Defect.on('d14-barrier-default') ? Colors.black54 : const Color(0x99000000),
+      barrierDismissible: false,
       requestFocus: false,
-      builder: (_) =>
-          MinimalDatePicker(initial: local(_date ?? DateTime.now().millisecondsSinceEpoch), dark: StoreScope.of(context).dark),
+      builder: (ctx) => Stack(
+        children: [
+          Positioned.fill(
+            child: ExcludeSemantics(
+              child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => Navigator.of(ctx).pop()),
+            ),
+          ),
+          MinimalDatePicker(initial: local(_date ?? DateTime.now().millisecondsSinceEpoch), dark: dark),
+        ],
+      ),
     );
     if (!mounted) return;
     setState(() {

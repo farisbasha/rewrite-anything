@@ -6,7 +6,9 @@
 // 1-pixel border out of the bitmap; its stretch, padding and optical (layout) bounds are read from the border and scaled the same
 // way (NinePatch chunk scaling, (int)(v * scale + 0.5)). Flutter does the same here: decode at the scaled size, draw in device
 // pixels (packs/android-views-to-flutter/mappings/widgets.md).
+import 'dart:async';
 import 'dart:math' as math;
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
@@ -82,8 +84,54 @@ class Drawables {
 
   static Future<Bitmap> _plain(Uint8List bytes) async {
     final full = await _decode(bytes, null, null);
-    final img = await _decode(bytes, scaled(full.width), scaled(full.height));
+    final data = (await full.toByteData(format: ui.ImageByteFormat.rawRgba))!.buffer.asUint8List();
+    final img = await _scale(data, full.width, 0, 0, full.width, full.height);
     return Bitmap(img, null);
+  }
+
+  /// BitmapFactory's density scaling (inScaled): the decoded bitmap drawn on a canvas scaled to (int)(w * scale + 0.5) px with a
+  /// bilinear filter (premultiplied, edges clamped). Flutter's own resize at decode (`targetWidth`) filters differently and moved
+  /// the anti-aliased rows of the EditText's line (PORT-LOG entry 17).
+  static Future<ui.Image> _scale(Uint8List rgba, int stride, int x0, int y0, int w, int h) {
+    final tw = scaled(w), th = scaled(h);
+    final sx = tw / w, sy = th / h;
+    // premultiply once
+    final pm = Float64List(w * h * 4);
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        final i = ((y0 + y) * stride + x0 + x) * 4, o = (y * w + x) * 4;
+        final a = rgba[i + 3] / 255;
+        pm[o] = rgba[i] * a;
+        pm[o + 1] = rgba[i + 1] * a;
+        pm[o + 2] = rgba[i + 2] * a;
+        pm[o + 3] = rgba[i + 3].toDouble();
+      }
+    }
+    final out = Uint8List(tw * th * 4);
+    for (var j = 0; j < th; j++) {
+      final v = ((j + 0.5) / sy - 0.5).clamp(0.0, h - 1.0);
+      final y1 = v.floor(), y2 = math.min(h - 1, y1 + 1), fy = v - y1;
+      for (var i = 0; i < tw; i++) {
+        final u = ((i + 0.5) / sx - 0.5).clamp(0.0, w - 1.0);
+        final x1 = u.floor(), x2 = math.min(w - 1, x1 + 1), fx = u - x1;
+        final o = (j * tw + i) * 4;
+        final c = List<double>.filled(4, 0);
+        for (var k = 0; k < 4; k++) {
+          double at(int x, int y) => pm[(y * w + x) * 4 + k];
+          c[k] = (at(x1, y1) * (1 - fx) + at(x2, y1) * fx) * (1 - fy) + (at(x1, y2) * (1 - fx) + at(x2, y2) * fx) * fy;
+        }
+        final a = c[3];
+        out[o + 3] = a.round().clamp(0, 255);
+        if (a > 0) {
+          out[o] = (c[0] / (a / 255)).round().clamp(0, 255);
+          out[o + 1] = (c[1] / (a / 255)).round().clamp(0, 255);
+          out[o + 2] = (c[2] / (a / 255)).round().clamp(0, 255);
+        }
+      }
+    }
+    final done = Completer<ui.Image>();
+    ui.decodeImageFromPixels(out, tw, th, ui.PixelFormat.rgba8888, done.complete);
+    return done.future;
   }
 
   static Future<Bitmap> _nine(Uint8List bytes) async {
@@ -110,18 +158,8 @@ class Drawables {
     int lead(List<int> l) => l.takeWhile(red).length;
     int trail(List<int> l) => l.reversed.takeWhile(red).length;
     final iw = w - 2, ih = h - 2;
-    // the bitmap without its border, scaled for the density
-    final sw = scaled(iw), sh = scaled(ih);
-    final cut = ui.PictureRecorder();
-    Canvas(cut).drawImageRect(
-      full,
-      Rect.fromLTWH(1, 1, iw.toDouble(), ih.toDouble()),
-      Rect.fromLTWH(0, 0, iw.toDouble(), ih.toDouble()),
-      Paint(),
-    );
-    final inner = await cut.endRecording().toImage(iw, ih);
-    final innerBytes = (await inner.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List();
-    final img = await _decode(innerBytes, sw, sh);
+    // the bitmap without its border (aapt strips it when it compiles a 9-patch), scaled for the density
+    final img = await _scale(data.buffer.asUint8List(), w, 1, 1, iw, ih);
     int s(int v) => scaled(v);
     return Bitmap(
       img,

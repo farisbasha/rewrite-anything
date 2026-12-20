@@ -9,6 +9,8 @@
 // the screen its shadow is a band 16 dp low that Android's is not (PORT-LOG, iteration 1). So the port computes Android's shadow
 // itself, pixel by pixel, with the same formulas (skia src/core/SkDrawShadowInfo.h, src/gpu/ganesh/SurfaceDrawContext.cpp
 // drawFastShadow, src/gpu/ganesh/ops/ShadowRRectOp.cpp), and Flutter draws the result as an image.
+// An approximation, measured: against the original's popup the band below matches (29 against 30 levels at the edge), the sides
+// come out about 3 times darker (23 against 7). Something of Android's shadow (HWUI's light per window, the falloff) is not modelled.
 import 'dart:async';
 import 'dart:math' as math;
 import 'dart:typed_data';
@@ -216,7 +218,9 @@ class ElevationShadow extends SingleChildRenderObjectWidget {
 class _RenderShadow extends RenderProxyBox {
   _RenderShadow(this.w);
   ElevationShadow w;
-  (ui.Image, Offset)? _img;
+
+  /// The shadow image, its top-left relative to the occluder (device px), and the occluder rect it was computed for.
+  (ui.Image, Offset, Rect)? _img;
   Rect? _for;
 
   @override
@@ -231,20 +235,19 @@ class _RenderShadow extends RenderProxyBox {
     );
     if (_for != dev) {
       _for = dev;
-      _img = null;
       shadowImage(dev, w.radiusDp * dpr, w.elevationDp * dpr, w.circle).then((v) {
         if (attached && _for == dev) {
-          _img = v;
+          _img = (v.$1, v.$2 - dev.topLeft, dev);
           markNeedsPaint();
         }
       });
     }
     final img = _img;
-    if (img != null) {
+    // drawn relative to the occluder, so a shadow never shows away from its view while a newer one is computed
+    if (img != null && img.$3.size == dev.size) {
       final c = context.canvas;
       c.save();
-      // device px of the view -> this box's local logical px
-      c.translate(offset.dx - g.dx, offset.dy - g.dy);
+      c.translate(offset.dx, offset.dy);
       c.scale(1 / dpr);
       c.drawImage(img.$1, img.$2, Paint());
       c.restore();

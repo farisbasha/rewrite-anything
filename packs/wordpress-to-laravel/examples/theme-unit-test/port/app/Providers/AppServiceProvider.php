@@ -20,12 +20,17 @@ class AppServiceProvider extends ServiceProvider
                 if ($t === '') {
                     continue;
                 }
-                // a directive after a word needs a separator (Blade reads `@endif@if` as one word); PHP drops the one newline
-                // right after the closing tag a directive compiles to, so the newline adds nothing to the page
-                if ($t[0] === '@' && preg_match('/[\w@]$/', $out)) {
+                $directive = $t[0] === '@';
+                // a directive needs a non-word character before it (Blade reads `@endif@if` as one word)
+                if ($directive && preg_match('/[\w@]$/', $out)) {
                     $out .= "\n";
                 }
                 $out .= $t;
+                // and one after it, or the text that follows becomes part of its name (`@elseYear`) or an escaped echo
+                // (`@{!!`); PHP drops the one newline right after the closing tag a directive compiles to
+                if ($directive) {
+                    $out .= "\n";
+                }
             }
 
             return $out;

@@ -66,11 +66,12 @@ function writeTree(base, raw, fonts) {
   fs.writeFileSync(`${base}.tree.json`, `${JSON.stringify(tree, null, 2)}\n`);
 }
 
-async function electron() {
-  const bin = process.env.ELECTRON_BIN;
+async function electron(chrome = false) {
+  const bin = chrome ? process.env.CHROME_BIN : process.env.ELECTRON_BIN;
   const fontFlags = (process.env.ELECTRON_FONT_FLAGS ?? '--font-render-hinting=none --disable-lcd-text').split(' ').filter(Boolean);
   const plat = process.platform === 'linux' ? ['--ozone-platform=x11', '--no-sandbox'] : [];
-  const child = spawn(bin, [app, '--remote-debugging-port=9333', ...plat, '--disable-gpu', '--force-device-scale-factor=1',
+  const first = chrome ? ['--headless=new', `--user-data-dir=${home}/chrome`, '--window-size=960,640', '--hide-scrollbars', `file://${app}`] : [app];
+  const child = spawn(bin, [...first, '--remote-debugging-port=9333', ...plat, '--disable-gpu', '--force-device-scale-factor=1',
     ...fontFlags, '--force-color-profile=srgb', '--disable-dev-shm-usage'], { env, stdio: ['ignore', 'ignore', 'ignore'] });
   try {
     let target;
@@ -93,11 +94,12 @@ async function electron() {
       if (r.error || r.result?.exceptionDetails) throw new Error(JSON.stringify(r.error ?? r.result.exceptionDetails));
       return r.result.result.value;
     };
+    if (chrome) await send('Emulation.setDeviceMetricsOverride', { width: 960, height: 640, deviceScaleFactor: 1, mobile: false });
     for (let i = 0; i < 40 && (await ev('document.readyState')) !== 'complete'; i++) await sleep(250);
     note('userAgent', await ev('navigator.userAgent'));
     note('dpr', await ev('devicePixelRatio'));
     note('inner', await ev('[innerWidth, innerHeight]'));
-    const win = process.platform === 'linux' ? windowId() : null;
+    const win = process.platform === 'linux' && !chrome ? windowId() : null;
     for (const s of states) {
       await ev(`location.hash = '#${s}'`);
       await ev(SETTLE);
@@ -234,6 +236,7 @@ async function tauriCdp() {
 
 try {
   if (side === 'tauri-cdp') await tauriCdp();
+  else if (side === 'chrome') await electron(true);
   else if (side === 'electron') {
     await electron();
     if (process.env.PIPE_PROBE) await electronPipeProbe();

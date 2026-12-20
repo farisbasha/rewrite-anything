@@ -6,7 +6,6 @@ permissions:
   contents: read
 jobs:
   spike:
-    if: false
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
@@ -32,42 +31,31 @@ jobs:
           ls "$RUNNER_TEMP/el/node_modules/electron/dist/" | head
           echo "ELECTRON_BIN=$RUNNER_TEMP/el/node_modules/electron/dist/electron" >> "$GITHUB_ENV"
           cat "$RUNNER_TEMP/el/node_modules/electron/package.json" | grep '"version"'
-      - name: Tauri app and tauri-driver
-        run: |
-          cd spike/desktop/tauri
-          mkdir -p src-tauri/icons && convert -size 64x64 xc:'#2f6fed' png32:src-tauri/icons/icon.png
-          npm i --no-save @tauri-apps/cli@2 >/dev/null
-          npx tauri --version
-          npx tauri build --no-bundle 2>&1 | tail -5
-          ls -la src-tauri/target/release/spike
-          cargo install tauri-driver --locked 2>&1 | tail -2
-          grep -A1 'name = "tauri"$' src-tauri/Cargo.lock; grep -A1 'name = "wry"$' src-tauri/Cargo.lock
       - name: Xvfb
         run: |
           Xvfb :99 -screen 0 1920x1080x24 -dpi 96 -nolisten tcp &
           sleep 2
-          mkdir -p /tmp/rwa-desktop-fc-cache && fc-match sans-serif && fc-match system-ui && fc-list | wc -l
-      - name: Capture font variants
+      - name: Chrome (web) against Electron
         run: |
           D=dist; S=spike/desktop
-          variant() { # name fontconfig electron-flags
-            export FONTCONFIG_FILE="$PWD/$S/$2"
-            ELECTRON_FONT_FLAGS="$3" node $S/capture.mjs electron "$PWD/$S/electron" out/$1/electron $D >/dev/null 2>&1 || echo "electron $1 failed"
-            node $S/capture.mjs tauri "$PWD/$S/tauri/src-tauri/target/release/spike" out/$1/tauri $D >/dev/null 2>&1 || echo "tauri $1 failed"
-            echo "=== variant $1: fontconfig $2, electron flags '$3'"
-            node dist/src/cli.js web compare out/$1/electron out/$1/tauri --pixel --device desktop-1280 --tolerant --diff-dir out/$1/diff 2>&1 | grep -E "^(PASS|FAIL)" || true
-          }
-          variant v1 fonts.conf "--font-render-hinting=none --disable-lcd-text"
-          variant v2 fonts.conf ""
-          variant v3 fonts-slight.conf "--font-render-hinting=slight --disable-lcd-text"
-          variant v4 fonts-slight.conf ""
-          variant v5 fonts.conf "--font-render-hinting=none --disable-lcd-text --enable-font-subpixel-positioning"
+          export CHROME_BIN=$(command -v google-chrome); $CHROME_BIN --version
+          for r in a b; do
+            node $S/capture.mjs chrome "$PWD/$S/page/index.html" out/chrome-$r $D >/dev/null 2>&1 || echo "chrome failed"
+            node $S/capture.mjs electron "$PWD/$S/electron" out/electron-$r $D >/dev/null 2>&1 || echo "electron failed"
+          done
+          for d in out/chrome-*; do for f in $d/*.view.png; do cp $f ${f%.view.png}.png; done; done
+          R="node dist/src/cli.js"
+          echo "--- A/A chrome"; $R web compare out/chrome-a out/chrome-b --pixel --device desktop-1280 --max-diff-px 0 --state plain,controls,text 2>&1 | grep -E "^(PASS|FAIL|all|[0-9]+ of)"
+          echo "--- web (Chrome) vs Electron, budget from the original's noise"; $R web compare out/chrome-a out/electron-a --pixel --device desktop-1280 --noise out/chrome-a,out/chrome-b --state plain,controls,text --diff-dir out/diff 2>&1 | grep -E "^(PASS|FAIL|all|[0-9]+ of|\s+)" | head -30
+          echo "--- structural"; $R web compare out/chrome-a out/electron-a --noise out/chrome-a,out/chrome-b --noise out/electron-a,out/electron-b --state plain,controls,text 2>&1 | grep -E "^(PASS|FAIL|all|[0-9]+ of|\s+[a-z]+:)" | head -30
+          cat out/chrome-a/probe.json | grep -E "userAgent|inner"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: desktop-spike-linux
           path: out
   windows:
+    if: false
     runs-on: windows-2025
     timeout-minutes: 45
     defaults:

@@ -4,7 +4,7 @@ import React from 'react';
 import { Pressable, TextInput, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { useTheme, rgba } from '../theme';
-import { Icon, SHADOW, T, h, normalLineHeight } from './core';
+import { Icon, SHADOW, T, h, normalLineHeight, cssBorder } from './core';
 
 /**
  * The field state Angular forms give the original (ng-valid / ng-touched, mirrored as ion-valid / ion-touched on the host
@@ -32,14 +32,17 @@ function fieldColors(theme, { focused, valid, touched }) {
 const StackedLabel = ({ text, color }) =>
   h(
     View,
-    { importantForAccessibility: 'no-hide-descendants', style: { alignSelf: 'stretch' } },
+    // translateY(50%) on the wrapper, scale(0.75) from the top left on the text: Chrome reports the label's text node with
+    // its glyph width and the transformed box (iteration 1: the port's node was the line's width, and clipped by its
+    // untransformed parent, Android clips a node's bounds to its parent's)
+    { importantForAccessibility: 'no-hide-descendants', style: { alignSelf: 'stretch', transform: [{ translateY: normalLineHeight(16) / 2 }] } },
     h(
       T,
       {
         size: 16,
         color,
         numberOfLines: 1,
-        style: { transform: [{ translateY: normalLineHeight(16) / 2 }, { scale: 0.75 }], transformOrigin: 'left top' },
+        style: { alignSelf: 'flex-start', transform: [{ scale: 0.75 }], transformOrigin: 'left top' },
       },
       text,
     ),
@@ -88,7 +91,7 @@ export const StackedInput = ({ label, value, onChangeText, secure, errorText, to
           backgroundColor: c.background,
           borderTopLeftRadius: 4,
           borderTopRightRadius: 4,
-          borderBottomWidth: 1,
+          borderBottomWidth: cssBorder(1),
           borderBottomColor: c.border,
         },
       },
@@ -149,7 +152,7 @@ export const StackedTextarea = ({ label, value, onChangeText, rows, errorText, t
           backgroundColor: c.background,
           borderTopLeftRadius: 4,
           borderTopRightRadius: 4,
-          borderBottomWidth: 1,
+          borderBottomWidth: cssBorder(1),
           borderBottomColor: c.border,
         },
       },
@@ -248,7 +251,7 @@ export const CheckboxRow = ({ label, checked, onChange, vars }) => {
         style: {
           width: 18,
           height: 18,
-          borderWidth: 2,
+          borderWidth: cssBorder(2),
           borderColor: border,
           borderRadius: 2.25,
           backgroundColor: bg,
@@ -289,8 +292,8 @@ export const RadioIosRow = ({ label, checked, onPress, weight }) => {
             style: {
               width: 15 * 0.33,
               height: 12,
-              borderRightWidth: 2,
-              borderBottomWidth: 2,
+              borderRightWidth: cssBorder(2),
+              borderBottomWidth: cssBorder(2),
               borderColor: theme.primary,
               transform: [{ rotate: '45deg' }],
             },

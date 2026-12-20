@@ -25,9 +25,10 @@ const IMAGE_SIZE = 420;
 const P = ({ children }) => {
   const theme = useTheme();
   return h(
-    View,
-    { style: { paddingHorizontal: 40, marginVertical: 14, alignSelf: 'stretch' } },
-    h(T, { size: 14, lineHeight: 21, color: theme.tutorialP, style: { textAlign: 'center' } }, children),
+    T,
+    // the padding is the p's own: its box, and so the node Chrome reports, spans the slide
+    { size: 14, lineHeight: 21, color: theme.tutorialP, style: { paddingHorizontal: 40, marginVertical: 14, alignSelf: 'stretch', textAlign: 'center' } },
+    children,
   );
 };
 const B = ({ children }) => {
@@ -57,9 +58,10 @@ export default function TutorialPage() {
   );
 
   // .slide-title: margin-top 2.8rem (44.8px), the h2's margin-bottom 10px, 1.5rem, weight 500, line-height 1.2
-  // (typography.css h2; tutorial.scss b weight 500)
+  // (typography.css h2; tutorial.scss b weight 500). The .slide is a centred flex column (align-items: center), so the
+  // h2 is as wide as its text, not the slide (CSS Flexbox 9.4: no stretch)
   const title = (children) =>
-    h(T, { size: 24, lineHeight: 28.8, weight: 500, color: theme.text, accessibilityRole: 'header', style: { marginTop: 44.8, marginBottom: 10, alignSelf: 'stretch', textAlign: 'center' } }, children);
+    h(T, { size: 24, lineHeight: 28.8, weight: 500, color: theme.text, accessibilityRole: 'header', style: { marginTop: 44.8, marginBottom: 10, textAlign: 'center' } }, children);
 
   const slide = (i, children) => {
     const w = size.width;
@@ -99,20 +101,20 @@ export default function TutorialPage() {
             slide(
               0,
               [
-                h(View, { key: 't', style: { alignSelf: 'stretch' } }, title(['Welcome to ', h(B, { key: 'b' }, 'ICA')])),
+                h(View, { key: 't' }, title(['Welcome to ', h(B, { key: 'b' }, 'ICA')])),
                 h(P, { key: 'p' }, 'The ', h(B, null, 'ionic conference app'), ' is a practical preview of the ionic framework in action, and a demonstration of proper code use.'),
               ],
             ),
             slide(1, [
-              h(View, { key: 't', style: { alignSelf: 'stretch' } }, title('What is Ionic?')),
+              h(View, { key: 't' }, title('What is Ionic?')),
               h(P, { key: 'p' }, h(B, null, 'Ionic Framework'), ' is an open source SDK that enables developers to build high quality mobile apps with web technologies like HTML, CSS, and JavaScript.'),
             ]),
             slide(2, [
-              h(View, { key: 't', style: { alignSelf: 'stretch' } }, title('What is Ionic Appflow?')),
+              h(View, { key: 't' }, title('What is Ionic Appflow?')),
               h(P, { key: 'p' }, h(B, null, 'Ionic Appflow'), ' is a powerful set of services and features built on top of Ionic Framework that brings a totally new level of app development agility to mobile dev teams.'),
             ]),
             slide(3, [
-              h(View, { key: 't', style: { alignSelf: 'stretch' } }, title('Ready to Play?')),
+              h(View, { key: 't' }, title('Ready to Play?')),
               // ion-button fill="clear": margin 4px 2px, min-height 36px, padding 8px 1.1em, 0.875rem weight 500, 0.06em,
               // uppercase, primary; its end icon 1.35em with margins 0.3em / -0.2em (button.md.css, button.css)
               h(

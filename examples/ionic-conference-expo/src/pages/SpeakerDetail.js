@@ -74,17 +74,17 @@ export default function SpeakerDetailPage({ navigation, route }) {
       h(
         View,
         { style: { padding: 16 } },
-        h(T, { size: 16, color: theme.text, style: { marginVertical: 16, marginHorizontal: 6 } }, `${speaker?.about ?? 'Loading biography...'} Say hello on social media!`),
+        // the p's 16px bottom margin collapses with the hr's 20px top margin (CSS 2.2 8.3.1): 20px between them
+        h(T, { size: 16, color: theme.text, style: { marginTop: 16, marginBottom: 0, marginHorizontal: 6 } }, `${speaker?.about ?? 'Loading biography...'} Say hello on social media!`),
         h(View, { style: { height: 1, marginVertical: 20, backgroundColor: theme.rule } }),
         speaker
           ? h(
               View,
               { style: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' } },
               h(Chip, { icon: 'logo-twitter', text: 'Twitter', base: theme.twitter, shade: '#1a8ed7', label: 'Visit Twitter profile', onPress: () => openExternalUrl(`https://twitter.com/${speaker.twitter}`) }),
-              // the space between the inline-flex chips: one 1rem space of the div's font
-              h(T, { size: 16, importantForAccessibility: 'no' }, ' '),
+              // no space between the inline-flex chips: the Angular compiler drops whitespace-only text nodes between
+              // elements (preserveWhitespaces defaults to false; the app does not set it)
               h(Chip, { icon: 'logo-github', text: 'GitHub', base: theme.darkColor, shade: theme.dark ? '#d7d8da' : '#1e2023', label: 'Visit GitHub profile', onPress: () => openExternalUrl('https://github.com/ionic-team/ionic-framework') }),
-              h(T, { size: 16, importantForAccessibility: 'no' }, ' '),
               h(Chip, { icon: 'logo-instagram', text: 'Instagram', base: theme.instagram, shade: '#8330a5', label: 'Visit Instagram profile', onPress: () => openExternalUrl(`https://instagram.com/${speaker.instagram}`) }),
             )
           : null,

@@ -3,7 +3,7 @@
 import React from 'react';
 import { Pressable, View } from 'react-native';
 import { useTheme } from '../theme';
-import { T, h } from './core';
+import { T, h, cssBorder } from './core';
 
 const ListLines = React.createContext('default');
 
@@ -80,7 +80,7 @@ export const Item = ({
       minHeight,
       backgroundColor: background ?? theme.itemBackground,
     },
-    full ? { borderBottomWidth: 1, borderBottomColor: theme.itemBorder } : null,
+    full ? { borderBottomWidth: cssBorder(1), borderBottomColor: theme.itemBorder } : null,
     borderRadius ? { borderTopRightRadius: borderRadius, borderBottomRightRadius: borderRadius, overflow: 'hidden' } : null,
     marginRight ? { marginRight } : null,
     style,
@@ -93,7 +93,7 @@ export const Item = ({
         key: 'inner',
         style: [
           { flex: 1, flexDirection: 'row', alignItems: 'center', alignSelf: 'stretch', minHeight, paddingRight: innerPaddingEnd },
-          inner ? { borderBottomWidth: 1, borderBottomColor: theme.itemBorder } : null,
+          inner ? { borderBottomWidth: cssBorder(1), borderBottomColor: theme.itemBorder } : null,
         ],
         ...(hideChildren ? { importantForAccessibility: 'no-hide-descendants' } : null),
       },
@@ -102,7 +102,10 @@ export const Item = ({
     ),
   ];
   const a11y = {
-    accessibilityLabel,
+    // a clickable ion-item (an <a> or <button> inside) is named from its contents in Chrome (accessible name from
+    // content, img alt included), one node over the whole item, the texts below it as well (iteration 1: the schedule
+    // rows and the speaker card headers were missing from the port's tree)
+    accessibilityLabel: accessibilityLabel ?? (onPress ? textOf([start, children, end]) || undefined : undefined),
     accessibilityRole,
     accessibilityState,
   };
@@ -121,6 +124,18 @@ export const Item = ({
   }
   return h(View, { style: outerStyle, ...(accessibilityLabel ? { accessible: true, ...a11y } : null) }, content);
 };
+
+/** The text of a React subtree the way an accessible name from content reads it: strings in order, an accessible
+ * element's own label (an img's alt) in place of its subtree, joined by single spaces. */
+export function textOf(node) {
+  if (node == null || typeof node === 'boolean') return '';
+  if (typeof node === 'string' || typeof node === 'number') return String(node).replace(/\s+/g, ' ').trim();
+  if (Array.isArray(node)) return node.map(textOf).filter(Boolean).join(' ');
+  const props = node.props ?? {};
+  if (props.importantForAccessibility === 'no-hide-descendants') return '';
+  if (props.accessible && props.accessibilityLabel) return props.accessibilityLabel;
+  return textOf(props.children);
+}
 
 const ItemColor = React.createContext('#000');
 export const useItemColor = () => React.useContext(ItemColor);
@@ -163,12 +178,13 @@ export const ItemDivider = ({ children }) => {
         paddingLeft: 16,
         paddingRight: 16,
         backgroundColor: theme.background,
-        borderBottomWidth: 1,
+        borderBottomWidth: cssBorder(1),
         borderBottomColor: theme.itemBorder,
         flexDirection: 'row',
         alignItems: 'center',
       },
     },
-    h(View, { style: { flex: 1, marginTop: 13, marginBottom: 10 } }, h(T, { size: 14, color: theme.dividerColor }, children)),
+    // the divider's ion-label text is a static-text node as wide as its glyphs (inline text in a generic element)
+    h(View, { style: { flex: 1, marginTop: 13, marginBottom: 10 } }, h(T, { size: 14, color: theme.dividerColor, style: { alignSelf: 'flex-start' } }, children)),
   );
 };

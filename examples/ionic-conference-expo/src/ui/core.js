@@ -22,11 +22,25 @@ export const normalLineHeight = (size) => {
   return (Math.round(size * dpr * ASCENT) + Math.round(size * dpr * DESCENT)) / dpr;
 };
 
+// A CSS border width is zoomed to device pixels and floored, never below 1 (Blink StyleBuilderConverter::ClampLineWidth,
+// via ConvertBorderWidth, style_builder_converter.cc): 1px at 2.625 draws 2 device pixels, 2px draws 5. React Native
+// rounds 1dp to 3 device pixels, so every CSS border goes through this. (Iteration 1 run 50677401026: schedule rows 1
+// device pixel taller each, the 1px item border 3px thick in the port, 2px in the original.)
+export const cssBorder = (width) => {
+  const dpr = PixelRatio.get();
+  const px = width * dpr;
+  return (px > 0 && px < 1 ? 1 : Math.floor(px)) / dpr;
+};
+
 /** Text with the CSS defaults of the original: `lineHeight` normal unless given, no font padding. */
 export const T = ({ style, size = 16, lineHeight, weight, color, children, ...rest }) =>
   h(
     Text,
     {
+      // CSS wraps greedily, each line as full as it fits (CSS Text 3, 5.1); Android's default high-quality break
+      // strategy balances a paragraph and breaks earlier (Layout.BREAK_STRATEGY_HIGH_QUALITY). (Iteration 1: the About
+      // paragraph took 10 lines in the port, 9 in the original.)
+      textBreakStrategy: 'simple',
       ...rest,
       style: [
         {

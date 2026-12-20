@@ -5,7 +5,7 @@ import { StackActions } from '@react-navigation/native';
 import React from 'react';
 import { Pressable, View } from 'react-native';
 import { useTheme } from '../theme';
-import { Icon, T, h } from './core';
+import { Icon, T, h, cssBorder } from './core';
 
 const TABS = {
   ScheduleTab: { title: 'Schedule', icon: 'calendar' },
@@ -22,7 +22,7 @@ export function TabBar({ state, navigation }) {
       accessibilityRole: 'tablist',
       style: {
         height: 57,
-        borderTopWidth: 1,
+        borderTopWidth: cssBorder(1),
         borderTopColor: theme.tabBarBorder,
         backgroundColor: theme.tabBarBackground,
         flexDirection: 'row',

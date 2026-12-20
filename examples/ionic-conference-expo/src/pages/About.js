@@ -65,11 +65,16 @@ function AboutPopover({ dismiss }) {
  * typography.css margin-bottom 10px), 1.375rem, weight 500, line-height 1.2. */
 const H3 = ({ children }) => {
   const theme = useTheme();
-  return h(
-    View,
-    { style: { paddingTop: 16, paddingLeft: 16, marginBottom: 10 } },
-    h(T, { size: 22, lineHeight: 26.4, weight: 500, color: theme.text, accessibilityRole: 'header' }, children),
-  );
+  // the paddings are the h3's own, so its box (the heading node Chrome reports) spans the page from the top padding
+  return h(T, {
+    size: 22,
+    lineHeight: 26.4,
+    weight: 500,
+    color: theme.text,
+    accessibilityRole: 'header',
+    style: { paddingTop: 16, paddingLeft: 16, marginBottom: 10 },
+    children,
+  });
 };
 
 export default function AboutPage() {
@@ -150,10 +155,11 @@ export default function AboutPage() {
           View,
           { style: { marginTop: -10, borderRadius: 10, backgroundColor: theme.background, zIndex: 2 } },
           h(H3, null, 'About'),
-          // p: padding 0 16px, margin 1em 0, line-height 130%, --ion-color-dark
+          // p: padding 0 16px, margin 1em 0, line-height 130%, --ion-color-dark. Its 16px top margin collapses with the
+          // h3's 10px bottom margin (CSS 2.2 8.3.1, adjoining block margins): 16px between them, not 26
           h(
             T,
-            { size: 16, lineHeight: 20.8, color: theme.darkColor, style: { paddingHorizontal: 16, marginVertical: 16 } },
+            { size: 16, lineHeight: 20.8, color: theme.darkColor, style: { paddingHorizontal: 16, marginTop: 16 - 10, marginBottom: 16 } },
             `The Ionic Conference is a one-day event happening on ${date}, featuring talks from the Ionic team. The conference focuses on building applications with Ionic Framework, including topics such as app migration to the latest version, Angular best practices, Webpack, Sass, and other technologies commonly used in the Ionic ecosystem. Tickets are completely sold out, and we're expecting over 1,000 developers \u2014 making this the largest Ionic conference to date!`,
           ),
           // the p's 16px bottom margin, then the h3 (margin-top 0, padding-top 16px)

@@ -75,10 +75,12 @@ export default function SessionDetailPage({ navigation, route }) {
             { style: { padding: 16 } },
             // h1: margin 0 (session-detail.scss), 1.625rem, weight 500, line-height 1.2 (typography.css)
             h(T, { size: 26, lineHeight: 31.2, weight: 500, color: theme.text, accessibilityRole: 'header' }, session.name),
-            // the track spans, inline after the h1: 1rem, line-height normal, `.session-track-<track>` colour
+            // the track spans, inline after the h1: 1rem, line-height normal, `.session-track-<track>` colour. Inline text
+            // in a generic block is a static-text node in Chrome with the box of its glyphs, not of the line (the h1 and
+            // p are nodes of their own with the block's box), so this line is as wide as its text
             h(
               T,
-              { size: 16, color: theme.text },
+              { size: 16, color: theme.text, style: { alignSelf: 'flex-start' } },
               session.tracks.map((track, i) =>
                 h(
                   T,
@@ -95,8 +97,8 @@ export default function SessionDetailPage({ navigation, route }) {
             // p: the browser's 1em margins, 1rem, the content colour
             h(T, { size: 16, color: theme.text, style: { marginVertical: 16 } }, session.description),
             // ion-text color="medium": "start – end", a <br>, the location
-            h(T, { size: 16, color: theme.medium }, `${session.timeStart} \u2013 ${session.timeEnd}`),
-            defect('d08-session-location') ? null : h(T, { size: 16, color: theme.medium }, session.location),
+            h(T, { size: 16, color: theme.medium, style: { alignSelf: 'flex-start' } }, `${session.timeStart} \u2013 ${session.timeEnd}`),
+            defect('d08-session-location') ? null : h(T, { size: 16, color: theme.medium, style: { alignSelf: 'flex-start' } }, session.location),
           )
         : null,
       h(

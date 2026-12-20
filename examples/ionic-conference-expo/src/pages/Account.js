@@ -78,8 +78,9 @@ export default function AccountPage() {
               { style: { height: 144 } },
               h(Image, { source: { uri: AVATAR }, accessible: true, accessibilityLabel: 'User avatar', style: { width: 140, height: 140, borderRadius: 70 } }),
             ),
-            // h2: margin 18px 0 10px, 1.5rem, weight 500, line-height 1.2; d16-account-bold: bold
-            h(T, { size: 24, lineHeight: 28.8, weight: defect('d16-account-bold') ? 700 : 500, color: theme.text, accessibilityRole: 'header', style: { marginTop: 18, marginBottom: 10, alignSelf: 'stretch', textAlign: 'center' } }, username),
+            // h2: margin 18px 0 10px, 1.5rem, weight 500, line-height 1.2; d16-account-bold: bold. Its 10px bottom margin collapses
+            // with the inset list's 16px top margin (CSS 2.2 8.3.1, adjoining block margins): the gap is 16px, the list's
+            h(T, { size: 24, lineHeight: 28.8, weight: defect('d16-account-bold') ? 700 : 500, color: theme.text, accessibilityRole: 'header', style: { marginTop: 18, marginBottom: 0, alignSelf: 'stretch', textAlign: 'center' } }, username),
             // ion-list inset: margin 16px, radius 2px; the items (text-align: initial) are not buttons (no button attribute)
             h(
               List,
@@ -90,7 +91,13 @@ export default function AccountPage() {
                   { key: text, onPress },
                   h(Item, {
                     last: i === rows.length - 1,
-                    children: h(T, { size: 16, color: theme.text }, text),
+                    // the clickable ion-item's text fills the item's inner box (.input-wrapper, flex 1) and Chrome
+                    // reports that box under the item's name
+                    children: h(
+                      View,
+                      { accessible: true, accessibilityLabel: text, style: { flex: 1, alignSelf: 'stretch', justifyContent: 'center' } },
+                      h(T, { size: 16, color: theme.text }, text),
+                    ),
                   }),
                 ),
               ),

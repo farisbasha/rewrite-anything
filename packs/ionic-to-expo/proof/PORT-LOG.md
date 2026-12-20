@@ -35,6 +35,23 @@ Written while porting, not after. Card `harness/contrib/pack/3-port.md`.
    screen 62,052 px²: the band behind the navigation bar, black in the port, the theme's window background in the original.
 9. Iteration 1: the navigation-bar band painted with the AppCompat DayNight window background (MAPPING "Window"), and CSS
    `line-height: normal` rounded in device pixels, not dp (the session text ran 0.3dp a line long; `src/ui/core.js`).
+10. Iteration 1 result, kept as is (runs 50677401026 light, 50677410980 dark, port `b41a57c9`): screens **0 of 24**, flow
+   checkpoints **0 of 38** (no failed step). The band cluster is gone (largest light 3,234 px², dark 1,277 px²); light ink
+   57 to 99 %, dark 71 to 99 %. Login, signup and support pass ink in both appearances and fail only on element frames.
+   Every 48 px toolbar button reads 2.3 dp wider and taller in the original than its CSS box: Chromium rounds a WebView
+   node's bounds twice (enclosing rect in physical px, then `ScaleToEnclosingRect` to whole CSS px in
+   `web_contents_accessibility_base.cc`, then `(int)(css * dpr)` in `AccessibilityNodeInfoBuilder.java`). A 48 px button at
+   CSS 4..52 reads 7..139 px (2.7 dp, 50.3 dp wide), as captured. Reported to the coordinator; the port is not inflated.
+11. Iteration 2, each change from source or a platform rule: CSS border widths floored in device pixels (Blink
+   `ClampLineWidth`: 1px draws 2 device pixels at 2.625, React Native drew 3; schedule rows ran 1px long each); adjoining
+   block margins collapsed (CSS 2.2 8.3.1: account h2/list, About h3/p, speaker p/hr); greedy line breaking (`textBreakStrategy`
+   simple; Android's high-quality strategy wrapped the About paragraph onto a 10th line); no space between the speaker chips
+   (Angular drops whitespace-only text nodes, `preserveWhitespaces` false by default); the tutorial h2 as wide as its text
+   (a centred flex column does not stretch); inline text in generic elements at glyph width (session track, time, place;
+   divider labels; the textarea's stacked label, unclipped); clickable items named from their content; open overlays and the
+   open menu drawn in their own window, so the page under them leaves the element tree as Ionic's `aria-hidden` takes it out
+   of Chrome's (`utils/overlays.js` applyRootLock, `menu.js`; a uiautomator dump lists views hidden only by
+   `importantForAccessibility`).
 
 ## Turned into rules
 

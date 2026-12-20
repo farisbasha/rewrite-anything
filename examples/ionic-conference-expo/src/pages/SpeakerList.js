@@ -6,7 +6,7 @@ import { navigateByUrl } from '../nav';
 import { defect } from '../rwaDefect';
 import { getSpeakers } from '../services/conference';
 import { useTheme } from '../theme';
-import { SHADOW, T, h } from '../ui/core';
+import { SHADOW, T, h, cssBorder } from '../ui/core';
 import { Item } from '../ui/list';
 import { Content, Page } from '../ui/page';
 import { Header, MenuButtonView, Title, Toolbar } from '../ui/toolbar';
@@ -63,7 +63,7 @@ function SpeakerCard({ speaker, last, index }) {
       // --ion-background-color-step-150 (speaker-list.scss .md ion-list)
       h(
         View,
-        { style: { borderTopWidth: 1, borderTopColor: theme.rule, backgroundColor: theme.itemBackground } },
+        { style: { borderTopWidth: cssBorder(1), borderTopColor: theme.rule, backgroundColor: theme.itemBackground } },
         [...(speaker.sessions ?? []).map((s) => ({ key: s.id, text: s.name, url: `/app/tabs/speakers/session/${s.id}` })), { key: 'about', text: `About ${speaker.name}`, url: `/app/tabs/speakers/speaker-details/${speaker.id}` }].map((row) =>
           h(Item, {
             key: row.key,

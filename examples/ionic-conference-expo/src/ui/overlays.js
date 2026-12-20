@@ -3,16 +3,36 @@
 // (Ionic appends overlays to ion-app). Every overlay but a toast hides the page from accessibility while it is open
 // (utils/overlays.js setRootAriaHidden; a toast is skipped, `el.tagName !== 'ION-TOAST'`).
 import React from 'react';
-import { ActivityIndicator, BackHandler, Pressable, ScrollView, TextInput, View } from 'react-native';
+import { ActivityIndicator, BackHandler, Modal, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { useTheme } from '../theme';
-import { SHADOW, T, h } from './core';
+import { SHADOW, T, h, cssBorder } from './core';
+
+/**
+ * The window an open overlay or the open menu is drawn in. While one is open Ionic takes the page out of the
+ * accessibility tree: `aria-hidden="true"` on the view container for every overlay but a toast (utils/overlays.js
+ * applyRootLock / setRootAriaHidden) and on the menu's content element (menu/menu.js, `contentEl.setAttribute('aria-hidden',
+ * 'true')`), and Chrome leaves aria-hidden nodes out of the tree it gives Android. `importantForAccessibility` only hides
+ * views from services that skip unimportant views; a uiautomator dump (FLAG_INCLUDE_NOT_IMPORTANT_VIEWS) still lists them,
+ * after the overlay when their bounds tie (ViewGroup.ViewLocationHolder.compareTo). A separate window does what the
+ * WebView does: the active window's tree holds the overlay alone, the page stays visible under it. Transparent, no
+ * animation of its own, drawn over both system bars, with the overlay laid out in the same area as the page (`area`: the
+ * root view's insets). Back goes to `onRequestClose` (a dialog window takes the key before BackHandler). (Iteration 1, run
+ * 50677401026: the menu and the filter modal were missing from the port's element tree, the page under them was there.)
+ */
+export function OverlayWindow({ area, onRequestClose, children }) {
+  return h(
+    Modal,
+    { visible: true, transparent: true, animationType: 'none', statusBarTranslucent: true, navigationBarTranslucent: true, onRequestClose },
+    h(View, { style: { position: 'absolute', top: area.top, left: area.left, right: area.right, bottom: area.bottom, overflow: 'hidden' } }, children),
+  );
+}
 
 const OverlayContext = React.createContext(null);
 export const useOverlays = () => React.useContext(OverlayContext);
 
 let nextId = 1;
 
-export function OverlayProvider({ children, renderApp }) {
+export function OverlayProvider({ children, renderApp, area }) {
   const [stack, setStack] = React.useState([]);
   const stackRef = React.useRef(stack);
   stackRef.current = stack;
@@ -44,16 +64,18 @@ export function OverlayProvider({ children, renderApp }) {
     [remove],
   );
 
-  // hardware back closes the top overlay (Ionic's overlay back-button handler, priority 100)
-  React.useEffect(() => {
-    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      const top = [...stackRef.current].reverse().find((o) => o.kind !== 'toast' && o.kind !== 'loading');
-      if (!top) return false;
-      top.dismiss(undefined, 'backdrop');
-      return true;
-    });
-    return () => sub.remove();
+  // hardware back closes the top overlay (Ionic's overlay back-button handler, priority 100); while the overlay window
+  // is open the key reaches it through onRequestClose
+  const backTop = React.useCallback(() => {
+    const top = [...stackRef.current].reverse().find((o) => o.kind !== 'toast' && o.kind !== 'loading');
+    if (!top) return false;
+    top.dismiss(undefined, 'backdrop');
+    return true;
   }, []);
+  React.useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', backTop);
+    return () => sub.remove();
+  }, [backTop]);
 
   const api = React.useMemo(
     () => ({
@@ -69,7 +91,15 @@ export function OverlayProvider({ children, renderApp }) {
     OverlayContext.Provider,
     { value: api },
     renderApp(blocking, children),
-    stack.map((o) => h(OverlayView, { key: o.id, overlay: o })),
+    // a toast leaves the page in the tree (Ionic skips ION-TOAST), so it stays in the page's window
+    stack.filter((o) => o.kind === 'toast').map((o) => h(OverlayView, { key: o.id, overlay: o })),
+    blocking
+      ? h(
+          OverlayWindow,
+          { key: 'overlays', area, onRequestClose: backTop },
+          stack.filter((o) => o.kind !== 'toast').map((o) => h(OverlayView, { key: o.id, overlay: o })),
+        )
+      : null,
   );
 }
 
@@ -267,7 +297,7 @@ function AlertView({ overlay, theme, fill }) {
                 placeholderTextColor: theme.textRgba(0.6),
                 accessibilityLabel: inp.placeholder,
                 onChangeText: (v) => setValues((s) => ({ ...s, [inp.name]: v })),
-                style: { paddingVertical: 10, paddingHorizontal: 0, marginVertical: 5, fontSize: 14, color: theme.text, borderBottomWidth: 1, borderBottomColor: theme.dark ? '#363636' : '#d9d9d9' },
+                style: { paddingVertical: 10, paddingHorizontal: 0, marginVertical: 5, fontSize: 14, color: theme.text, borderBottomWidth: cssBorder(1), borderBottomColor: theme.dark ? '#363636' : '#d9d9d9' },
               }),
             ),
           )

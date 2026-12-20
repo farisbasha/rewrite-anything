@@ -15,7 +15,7 @@ import * as Preferences from './services/storage';
 import { isLoggedIn, onUserEvent } from './services/user';
 import { PALETTES, ThemeContext } from './theme';
 import { ViewportContext, a11yHidden, h } from './ui/core';
-import { OverlayProvider } from './ui/overlays';
+import { OverlayProvider, OverlayWindow } from './ui/overlays';
 import { TabBar } from './ui/tabs';
 import AboutPage from './pages/About';
 import AccountPage from './pages/Account';
@@ -171,6 +171,7 @@ function Shell() {
               onLayout: (e) => setViewport({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height }),
             },
             h(OverlayProvider, {
+              area: { top: insets.top, left: insets.left, right: insets.right, bottom: insets.bottom },
               renderApp: (blocking) => [
                 h(
                   View,
@@ -181,7 +182,10 @@ function Shell() {
                     h(RootNavigator, { initialRouteName }),
                   ),
                 ),
-                h(View, { key: 'menu', style: { position: 'absolute', top: 0, left: 0, right: 0, bottom: menuOpen ? 0 : undefined }, pointerEvents: 'box-none', ...a11yHidden(blocking) }, h(MenuOverlay, { loggedIn, appearance, setAppearance })),
+                // the open menu in its own window, like an overlay (ui/overlays.js OverlayWindow)
+                menuOpen
+                  ? h(OverlayWindow, { key: 'menu', area: { top: insets.top, left: insets.left, right: insets.right, bottom: insets.bottom }, onRequestClose: menu.close }, h(MenuOverlay, { loggedIn, appearance, setAppearance }))
+                  : null,
               ],
             }),
           ),

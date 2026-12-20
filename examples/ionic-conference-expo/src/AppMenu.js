@@ -8,7 +8,7 @@ import { currentUrl, navigateByUrl, navigationRef } from './nav';
 import * as Preferences from './services/storage';
 import { logout } from './services/user';
 import { useTheme } from './theme';
-import { Icon, SHADOW, T, h } from './ui/core';
+import { Icon, SHADOW, T, h, cssBorder } from './ui/core';
 import { RadioIosRow } from './ui/forms';
 import { Item } from './ui/list';
 
@@ -45,7 +45,7 @@ const MenuList = ({ last, children }) => {
     {
       style: [
         { paddingVertical: 20, backgroundColor: theme.itemBackground },
-        last ? null : { borderBottomWidth: 1, borderBottomColor: theme.rule },
+        last ? null : { borderBottomWidth: cssBorder(1), borderBottomColor: theme.rule },
       ],
     },
     children,

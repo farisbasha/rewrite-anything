@@ -9,7 +9,7 @@ import { onRwaPress } from '../rwaRoute';
 import { getTimeline, getTracks } from '../services/conference';
 import { addFavorite, hasFavorite, onFavoritesChange, removeFavorite } from '../services/user';
 import { trackColor, useTheme } from '../theme';
-import { Icon, SHADOW, T, h } from '../ui/core';
+import { Icon, SHADOW, T, h, cssBorder } from '../ui/core';
 import { Item, ItemDivider, LabelH3, LabelP, List, ListHeader } from '../ui/list';
 import { useOverlays } from '../ui/overlays';
 import { Content, Page } from '../ui/page';
@@ -64,7 +64,7 @@ const SessionRow = ({ session, onPress }) => {
       : null,
     children: h(
       View,
-      { style: { flex: 1, marginVertical: 10, paddingLeft: 10, borderLeftWidth: 2, borderLeftColor: bar } },
+      { style: { flex: 1, marginVertical: 10, paddingLeft: 10, borderLeftWidth: cssBorder(2), borderLeftColor: bar } },
       h(LabelH3, null, session.name),
       h(LabelP, null, `${session.timeStart} ${dash} ${session.timeEnd}: ${session.location}`),
     ),

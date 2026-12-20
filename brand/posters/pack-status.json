@@ -13,16 +13,19 @@
     "django-to-express",
     "django-to-fastapi",
     "django-to-go",
+    "ember-to-react",
     "expo-to-compose",
     "expo-to-flutter",
     "expo-to-swiftui",
     "express-to-axum",
+    "express-to-fastapi",
     "express-to-fastify",
     "express-to-go",
     "express-to-hono",
     "express-to-nestjs",
     "flask-to-axum",
     "flask-to-fastapi",
+    "flutter-to-expo",
     "gatsby-to-nextjs",
     "jquery-to-react",
     "laravel-to-axum",
@@ -39,6 +42,7 @@
     "spring-to-nestjs",
     "symfony-to-laravel",
     "vue-to-react",
-    "vue2-to-vue3"
+    "vue2-to-vue3",
+    "wordpress-to-laravel"
   ]
 }

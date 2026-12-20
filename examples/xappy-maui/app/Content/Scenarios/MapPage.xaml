@@ -153,8 +153,6 @@
                                     Text="Opens at 7:00 AM" />
                             </StackLayout>
                         </StackLayout>
-                        <!-- the app's Button style asks for the 48 dp minimum of Android's button; Xamarin.Forms let a
-                             HeightRequest under it win, MAUI's minimum would not, so the minimum follows the request -->
                         <Button
                             Margin="0,20"
                             HorizontalOptions="Center"
@@ -165,7 +163,6 @@
                             BorderWidth="1"
                             CornerRadius="20"
                             HeightRequest="40"
-                            MinimumHeightRequest="40"
                             TextColor="Black"
                             BackgroundColor="White" />
                     </StackLayout>

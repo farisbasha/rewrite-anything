@@ -323,10 +323,7 @@
     <!-- BUTTON -->
     <Style x:Key="PrimaryButton" TargetType="Button">
         <Setter Property="TextTransform" Value="Uppercase" />
-        <Setter Property="MinimumHeightRequest" Value="48" />
-        <Setter Property="MinimumWidthRequest" Value="88" />
         <Setter Property="Padding" Value="12,10" />
-        <Setter Property="FontFamily" Value="sans-serif-medium" />
         <Setter Property="TextColor" Value="{StaticResource White}" />
         <Setter Property="BorderColor" Value="Transparent"/>
         <Setter Property="VisualStateManager.VisualStateGroups">
@@ -356,16 +353,13 @@
     <!-- TextTransform: Xamarin.Forms' Android buttons (AppCompatButton, and MaterialButton under the Material visual) drew
          their text in capitals through the text appearance of the button style; MAUI's button does not (its theme turns
          textAllCaps off and the button's own context theme keeps it off), so the port asks for capitals.
-         Size and font: Xamarin.Forms' AppCompatButton took android:Widget.Material.Button (styles_material.xml): at least
-         88 x 48 dp, the padding of btn_default_mtrl_shape (4 dp inset + 8 dp horizontally, 6 dp inset + 4 dp vertically,
-         kept when Xamarin.Forms swapped in its BorderDrawable) and TextAppearance.Material.Button's sans-serif-medium.
-         MAUI's MaterialButton (MauiMaterialButton) has no minimum size, 14,10 padding and the regular face. -->
+         Padding: Xamarin.Forms' AppCompatButton took android:Widget.Material.Button (styles_material.xml) and kept the
+         padding of its btn_default_mtrl_shape (4 dp inset + 8 dp horizontally, 6 dp inset + 4 dp vertically) when it
+         swapped in its BorderDrawable; MAUI's MaterialButton has 14,10. The style's 88 x 48 dp minimum and medium face
+         are set on the platform view (Platforms/Android/Material/MaterialButtonHandler.cs). -->
     <Style TargetType="Button">
         <Setter Property="TextTransform" Value="Uppercase" />
-        <Setter Property="MinimumHeightRequest" Value="48" />
-        <Setter Property="MinimumWidthRequest" Value="88" />
         <Setter Property="Padding" Value="12,10" />
-        <Setter Property="FontFamily" Value="sans-serif-medium" />
         <Setter Property="BackgroundColor" Value="{StaticResource White}" />
         <Setter Property="TextColor" Value="{StaticResource NeutralPrimary}" />
         <Setter Property="BorderColor" Value="{StaticResource NeutralSecondaryAlt}"/>

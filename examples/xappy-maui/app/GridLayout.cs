@@ -47,10 +47,15 @@ namespace Xappy
                         continue;
                     var m = child.Measure(double.PositiveInfinity, double.PositiveInfinity);
                     var request = new Size(m.Width - child.Margin.HorizontalThickness, m.Height - child.Margin.VerticalThickness);
-                    // Xamarin.Forms' SizeRequest.Minimum equals the request unless a minimum is requested
-                    var minimum = new Size(
-                        child.MinimumWidth >= 0 ? Math.Min(child.MinimumWidth, request.Width) : request.Width,
-                        child.MinimumHeight >= 0 ? Math.Min(child.MinimumHeight, request.Height) : request.Height);
+                    // Xamarin.Forms' SizeRequest.Minimum: a ContentView or Frame with both size requests did not measure
+                    // its content (TemplatedView.OnSizeRequest), so its minimum was its padding alone (Layout.GetSizeRequest
+                    // adds the padding to the request and the minimum); otherwise the minimum equals the request unless a
+                    // minimum is requested
+                    var minimum = child is TemplatedView tv && tv.WidthRequest >= 0 && tv.HeightRequest >= 0
+                        ? new Size(tv.Padding.HorizontalThickness, tv.Padding.VerticalThickness)
+                        : new Size(
+                            child.MinimumWidth >= 0 ? Math.Min(child.MinimumWidth, request.Width) : request.Width,
+                            child.MinimumHeight >= 0 ? Math.Min(child.MinimumHeight, request.Height) : request.Height);
                     childHeight = Math.Max(minimum.Height, (request.Height - (cellSpacing * 2)));
                     childWidth = Math.Max(minimum.Width, (request.Width - (cellSpacing * 2)));
                 }

@@ -54,6 +54,14 @@ Written while porting, not after. Card `harness/contrib/pack/3-port.md`.
    `importantForAccessibility`).
    First dispatch of iteration 2 (runs 50683528231, 50683539699) cancelled before a result: its branch predated the judge
    change (amendment 1). Rebased on `be39978b` and dispatched again.
+   Accessibility nodes touched in iteration 2, each one a node the original's own tree has (checked against the original's
+   captured element list, run 50677401026). No node exists only to line frames up:
+   - resized, not added (glyph width): the session's track `<span>`, its `<ion-text>` time and place (two text runs around
+     a `<br>`), the divider's `<ion-label>` text, the textarea's `label` (stacked), the tutorial's `<h2 class="slide-title">`;
+   - named, not added (an existing clickable view): the schedule's `<ion-item routerLink>` rows (an `<a>`), the speaker
+     card's `<ion-item routerLink>` header, named from content with the avatar's `alt`;
+   - added: one node per account row, mirroring `<ion-item (click)>` (account.html), which the original exposes under its
+     text; the row's text is inside it, as in the original.
 
 ## Turned into rules
 

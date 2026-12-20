@@ -30,10 +30,10 @@
     },
     {
       "id": "modelstate-key-without-prefix",
-      "defect": "ModelState keys without the parameter name (`Title` for `movie.Title`), as ASP.NET Core writes them",
+      "defect": "validation errors in ModelState under the property name alone (`Title` for `movie.Title`), as ASP.NET Core writes them",
       "file": "WebApi/Pipeline.cs",
-      "old": "        static string ConcatenateKeys(string prefix, string suffix)\n        {\n",
-      "new": "        static string ConcatenateKeys(string prefix, string suffix)\n        {\n            prefix = null; // the property name alone, as ASP.NET Core's model state keys\n",
+      "old": "        static string CreatePropertyModelName(string prefix, string propertyName)\n        {\n",
+      "new": "        static string CreatePropertyModelName(string prefix, string propertyName)\n        {\n            prefix = null; // the property name alone, as ASP.NET Core's model state keys\n",
       "expectedCaught": true
     },
     {

@@ -10,7 +10,7 @@ prefix = os.environ.get("RWA_RIG_PREFIX", "rwa-wa")
 query = sys.stdin.read().strip().rstrip(";")
 out = subprocess.run(
     ["docker", "exec", f"{prefix}-sql", "/opt/mssql-tools18/bin/sqlcmd", "-C", "-b", "-S", "localhost", "-U", "sa",
-     "-P", "Rwa-proof-2026!", "-d", sys.argv[1], "-h", "-1", "-y", "0",
+     "-P", "Rwa-proof-2026!", "-d", sys.argv[1], "-y", "0",
      "-Q", f"SET NOCOUNT ON; SELECT ({query} FOR JSON PATH, INCLUDE_NULL_VALUES) AS rows_json"],
     capture_output=True, text=True)
 with open(os.path.join(tempfile.gettempdir(), f"{prefix}-sqlq.log"), "a") as log:
@@ -18,9 +18,11 @@ with open(os.path.join(tempfile.gettempdir(), f"{prefix}-sqlq.log"), "a") as log
                           "stdout": out.stdout[:400], "stderr": out.stderr[:400]}) + "\n")
 if out.returncode != 0:
     sys.exit(f"sqlcmd failed ({out.returncode}): {out.stdout.strip()} {out.stderr.strip()}")
-# -h -1: no column header; the value is the JSON text (FOR JSON in a scalar subquery: one nvarchar(max) value),
-# or NULL when the query returns no row
-text = "".join(l.rstrip("\r") for l in out.stdout.splitlines()).strip()
+# -y 0 (no width limit) prints the column name, a line of dashes, then the value: the JSON text (FOR JSON in a scalar
+# subquery is one nvarchar(max) value) or NULL when the query returns no row. Anything else is an error, never [].
+lines = [l.rstrip("\r") for l in out.stdout.splitlines()]
+dashes = next((i for i, l in enumerate(lines) if l.strip() and set(l.strip()) == {"-"}), None)
+text = "".join(lines[dashes + 1:]).strip() if dashes is not None else ""
 if text == "NULL":
     print("[]")
 elif text.startswith("["):

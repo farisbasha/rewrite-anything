@@ -61,7 +61,9 @@ function windowId(name) {
 function park() {
   let at = '';
   for (let i = 0; i < 10; i++) {
-    execFileSync('xdotool', ['mousemove', '1919', '1079'], { env, timeout: 5000 });
+    // An absolute warp is ignored on a fresh Xvfb before the first input event; a relative XTEST motion is not.
+    if (i % 2) execFileSync('xdotool', ['mousemove_relative', '--', '2000', '2000'], { env, timeout: 5000 });
+    else execFileSync('xdotool', ['mousemove', '1919', '1079'], { env, timeout: 5000 });
     execFileSync('sleep', ['0.2']);
     at = execFileSync('xdotool', ['getmouselocation'], { env, timeout: 5000 }).toString().trim();
     if (/x:1919 y:1079/.test(at)) return at;

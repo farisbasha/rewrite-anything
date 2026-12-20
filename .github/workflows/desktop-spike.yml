@@ -127,6 +127,27 @@ jobs:
           if ($ok) { Expand-Archive "$env:RUNNER_TEMP\edgedriver.zip" -DestinationPath "$env:RUNNER_TEMP\edgedriver" -Force; & "$env:RUNNER_TEMP\edgedriver\msedgedriver.exe" --version
             "NATIVE_DRIVER=$env:RUNNER_TEMP\edgedriver\msedgedriver.exe" >> $env:GITHUB_ENV }
           cargo install tauri-driver --locked 2>&1 | Select-Object -Last 2
+      - name: Why WebView2 does not start (diagnosis)
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
+          "job process session: $((Get-Process -Id $PID).SessionId), user: $env:USERNAME, LOCALAPPDATA=$env:LOCALAPPDATA"
+          $app = "$PWD\spike\desktop\tauri\src-tauri\target\release\spike.exe"
+          $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = "--enable-logging --v=0 --log-file=$env:RUNNER_TEMP\wv2.log --remote-debugging-port=9334"
+          $p = Start-Process -FilePath $app -PassThru -RedirectStandardError "$env:RUNNER_TEMP\spike.err" -RedirectStandardOutput "$env:RUNNER_TEMP\spike.out"
+          Start-Sleep 20
+          "spike alive: $(-not $p.HasExited) exit: $($p.ExitCode)"
+          Get-Process | Where-Object { $_.ProcessName -match 'webview|spike' } | Format-Table ProcessName,Id,SessionId -AutoSize | Out-String
+          Get-ChildItem "$env:LOCALAPPDATA\dev.rwa.spike" -Recurse -Depth 2 -ErrorAction SilentlyContinue | Select-Object -First 15 -ExpandProperty FullName
+          try { (Invoke-WebRequest -UseBasicParsing http://127.0.0.1:9334/json/version).Content } catch { "no CDP on 9334" }
+          "--- stderr"; Get-Content "$env:RUNNER_TEMP\spike.err" -ErrorAction SilentlyContinue | Select-Object -Last 20
+          "--- wv2 log"; Get-Content "$env:RUNNER_TEMP\wv2.log" -ErrorAction SilentlyContinue | Select-Object -Last 20
+          Get-ChildItem "$env:LOCALAPPDATA\dev.rwa.spike\EBWebView" -Filter *.log -Recurse -ErrorAction SilentlyContinue | ForEach-Object { "--- $($_.FullName)"; Get-Content $_.FullName -Tail 15 }
+          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; "screen $($b.Width)x$($b.Height)"
+          $i = New-Object System.Drawing.Bitmap $b.Width,$b.Height; [System.Drawing.Graphics]::FromImage($i).CopyFromScreen(0,0,0,0,$i.Size); New-Item -ItemType Directory -Force out | Out-Null; $i.Save("$PWD\out\desktop-diag.png")
+          Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+          Get-Process | Where-Object { $_.ProcessName -match 'msedgewebview2' } | Stop-Process -Force -ErrorAction SilentlyContinue
       - name: Capture and measure
         run: |
           D=dist; S=spike/desktop; APP="$PWD/$S/tauri/src-tauri/target/release/spike.exe"

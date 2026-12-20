@@ -140,8 +140,7 @@ GET requests by anonymous, the seeded admin and a second registered user. Header
 
 <!-- Empty until the port starts. Each change after that: date, what changed, why. Never change a criterion to fit a result. -->
 
-No request, table, criterion or planted defect changed. Two changes to the setup and the design, both before the
-first judged run:
+No request, table, criterion or planted defect changed. Changes to the setup and the design:
 
 1. 2026-12-20, port design. The port keeps controllers and routing, but MVC does not select the actions, bind the
    bodies, negotiate the formats or write the errors, and Json.NET is not plugged in through `AddNewtonsoftJson`.
@@ -158,3 +157,11 @@ first judged run:
    fix on, every timed wait in .NET returned at once, and SqlClient timed out before it connected. The old image
    (glibc 2.28) already has the fix off, so the switch changes nothing there. The clock stays frozen at the same
    instant on both sides. See PORT-LOG.md.
+3. 2026-12-21, rig. **The database reads were empty until this date**, on both sides, in the A/A run 50659649676 and
+   in every proof run before 50695314172. The rig's query helper (`rig/sqlq.py`) skipped two header lines that
+   `sqlcmd -y 0` does not print, so the JSON was never read, and it answered "no rows" instead of failing. The seven
+   `db:*` items passed with 0 rows each: the A/A result "587 of 587" above covers the answers and the access matrix,
+   not the tables. The helper now fails on any output it cannot read and logs each read (`sqlq.log` in the run's
+   logs). From run 50695314172 on, the tables are read (4 users, 101 customers, 17 movies, 17 stock rows, 2 rentals,
+   4 error messages, 7 genres on each side) and compared. Found through the planted defect `errors-not-logged`,
+   which the first defect run (50691379482) missed with 0 rows on both sides.

@@ -29,7 +29,7 @@ machine.
   - the web targets from the `MSBuild.Microsoft.VisualStudio.Web.targets` package.
 - **A/A.** The first A/A run gave 580 of 587: seven database reads failed in the rig's own query helper, not in the
   original (run 50655099499). After the helper was rewritten (`rig/sqlq.py`, `FOR JSON PATH`), the next run gave
-  587 of 587 with noise floor 0 of 537 (run 50659649676).
+  587 of 587 with noise floor 0 of 537 (run 50659649676), though without any table rows: see entry 10.
 - **Mono against IIS.** 32 of the 109 requests differ. Apart from the clock and the GUIDs, all differences come from
   the host. They are listed in PREREG.md and in `mappings/original.md` (`host.*`). The Mono host is the reference;
   the port keeps its answers in one file, `port/MonoHost.cs`.
@@ -75,6 +75,22 @@ machine.
    50690113815). Rules `webapi.02`, `webapi.03`, `webapi.05` to `webapi.09`, `auth.01`
    to `auth.04`, `validation.01` to `validation.05`, `data.03` to `data.06`, `build.01`, `build.02`.
 
+10. **The first planted-defect run missed `errors-not-logged`** (run 50691379482) and its report showed why: every
+    `db:*` item had 0 rows on both sides, `genres` included, which the seed fills. The rig's query helper skipped two
+    header lines and answered `[]` for output it could not read. Three runs to fix it, one change each:
+    - 50693953105: `-h -1` to drop the header; sqlcmd refuses it with `-y 0` ("mutually exclusive"), and the helper now
+      fails loudly instead of answering `[]`, so all seven reads failed.
+    - 50694638086: skip a header only when a line of dashes is there. The new log showed that `sqlcmd -y 0` prints the
+      JSON from the first line: no header at all.
+    - 50695314172: the value read as printed. **159 of 159 with the tables compared**: 4 users, 101 customers, 17
+      movies, 17 stock rows, 2 rentals, 4 error messages, 7 genres on each side, the port unchanged.
+    The earlier "587 of 587" results (A/A 50659649676, port 50690113815, 50690938258) compared no rows; PREREG
+    amendment 3. Not a rule for ports; for proofs: a database read that returns nothing must be checked once by hand.
+11. **The planted `modelstate-key-without-prefix` missed in the same run.** The patch removed the prefix in
+    `ConcatenateKeys`, which only names Json.NET read errors. The validation keys (`movie.Title`) come from
+    `CreatePropertyModelName`, and the only requests with a Json.NET error are probes, which that run left out. The
+    patch now changes `CreatePropertyModelName`, the defect PREREG describes.
+
 ## Turned into rules
 
 - `build.04`: from entry 1
@@ -90,3 +106,4 @@ machine.
 
 - Entries 3 and 4: the frozen clock is the rig's, not something a port meets in production.
 - Entry 5: a step of the debugging, no behaviour of its own.
+- Entries 10 and 11: the proof rig and the planted-defect table, not the port.

@@ -51,11 +51,20 @@ type Box = [number, number, number, number];
 /** UIKit's scroll indicators, which XCUITest lists as direct children of their UIScrollView ("Vertical scroll bar, 2 pages"). */
 const SCROLL_INDICATOR = /^(Vertical|Horizontal) scroll bar\b/;
 
-/** A node is a scroll viewport when one of its direct children is a scroll indicator (iOS hierarchies; Android's are flat). */
-function isScrollViewport(n: HierNode): boolean {
-  return (n.children ?? []).some((c) =>
-    SCROLL_INDICATOR.test((c.attributes?.accessibilityText ?? '').trim()),
-  );
+/**
+ * A node is a scroll viewport when one of its direct children is a scroll indicator (UIKit), or is its scroll content: as wide
+ * as the node and running past it vertically, or as high and running past it horizontally (SwiftUI lists show no indicator
+ * nodes). A narrower child that sticks out (a floating label) does not make a viewport. Android hierarchies are flat.
+ */
+function isScrollViewport(n: HierNode, own: Box): boolean {
+  return (n.children ?? []).some((c) => {
+    if (SCROLL_INDICATOR.test((c.attributes?.accessibilityText ?? '').trim())) return true;
+    const k = parseBounds(c.attributes?.bounds);
+    if (!k) return false;
+    const spansX = k[0] <= own[0] && k[2] >= own[2];
+    const spansY = k[1] <= own[1] && k[3] >= own[3];
+    return (spansX && (k[1] < own[1] || k[3] > own[3])) || (spansY && (k[0] < own[0] || k[2] > own[2]));
+  });
 }
 
 function intersect(p: Box, q: Box): Box | null {
@@ -111,7 +120,7 @@ export function extractElements(json: unknown, filter: ElementFilter): Element[]
     // children of a scroll view are seen through its bounds (a degenerate viewport does not clip; one outside its own
     // viewport hides everything in it)
     let inner = clip;
-    if (raw && raw[2] > raw[0] && raw[3] > raw[1] && isScrollViewport(n))
+    if (raw && raw[2] > raw[0] && raw[3] > raw[1] && isScrollViewport(n, raw))
       inner = clip ? (intersect(clip, raw) ?? [0, 0, 0, 0]) : raw;
     for (const c of n.children ?? []) walk(c, inner);
   })(root, null);

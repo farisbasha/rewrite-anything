@@ -99,4 +99,23 @@ describe('element frames clipped to the visible scroll viewport', () => {
       [['Card', 150, 320, 50, 60]],
     );
   });
+
+  it('a SwiftUI List without indicator nodes: its content, as wide as it and taller, marks it as the viewport', () => {
+    // driftnote search (recorded): the RN side lists scroll indicators, the SwiftUI side does not; both must clip the same
+    const swiftui = screen([
+      box(0, 316, 393, 476, [box(0, 316, 393, 602, [el('Untitled Note, Quick idea', 16, 738, 361, 95)])]),
+    ]);
+    const rn = screen([
+      box(0, 316, 393, 476, [
+        bar([0, 316, 393, 476]),
+        box(0, 316, 393, 726, [el('Untitled Note, Quick idea', 16, 738, 361, 95)]),
+      ]),
+    ]);
+    const f = { topPt: 62, bottomPt: 852 - 34 };
+    for (const t of [swiftui, rn])
+      assert.deepEqual(
+        extractElements(t, f).map((e) => [e.label, e.x, e.y, e.w, e.h]),
+        [['Untitled Note, Quick idea', 16, 738, 361, 54]],
+      );
+  });
 });

@@ -113,7 +113,7 @@ namespace Xappy
         public Size ArrangeChildren(Rect bounds)
         {
             var size = _inner.ArrangeChildren(bounds);
-            var children = ((ILayout)_layout).ToList();
+            var children = ((Microsoft.Maui.ILayout)_layout).ToList();
             // a stack with an AndExpand child is laid out by MAUI's AndExpandLayoutManager in a grid of its own
             if (children.OfType<View>().Any(v => v.HorizontalOptions.Expands || v.VerticalOptions.Expands))
                 return size;

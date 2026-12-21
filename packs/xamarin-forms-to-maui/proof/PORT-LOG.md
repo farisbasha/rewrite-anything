@@ -232,6 +232,9 @@ Written while porting Xappy (`examples/xappy-maui/app`). Each entry: what happen
     which Xamarin.Forms keeps in the same window; MAUI shows the modal in a dialog window of its own, and its dump
     lists the modal. The comparator looks for the 21 elements of the page behind in the port and does not find them.
     Nothing in the port can make it list a page that is hidden; the state stays failing (contrib.pack.23).
+57. **Tenth comparison** (run 50698426308, entries 53 and 54): 11 of 13 pass; control-stacklayout at 98.50 % and
+    control-button at 98.52 % now pass, both with every element in place. Onboarding stays CLOSE (entry 55), settings
+    fails (entry 56). All three flows pass, 11 of 11 checkpoints. control-stacklayout passes at the threshold itself.
 
 ## Turned into rules
 

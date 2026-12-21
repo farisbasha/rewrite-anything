@@ -116,6 +116,7 @@ await check('tools/list', async () => {
     'prove_app',
     'report_summary',
     'rules_for',
+    'start_migration',
     'status',
     'validate_artifact',
     'waivers_audit',
@@ -200,7 +201,12 @@ const mig = path.join(work, 'mig');
 fs.mkdirSync(mig);
 fs.writeFileSync(path.join(mig, 'package.json'), JSON.stringify({ name: 'm', dependencies: { express: '4' } }));
 const cliRun = (...a) => spawnSync(process.execPath, [path.join(root, 'dist/src/cli.js'), ...a], { cwd: mig, encoding: 'utf8' });
-cliRun('start');
+await check('start_migration (opens the migration, returns the first step)', async () => {
+  const r = await call('start_migration', { cwd: mig, to: 'fastify' });
+  expect(!r.isError && r.json.next.phase === 'discover', r.text.slice(0, 200));
+  expect(fs.existsSync(path.join(mig, '.rewrite-anything/journal.jsonl')), 'no journal');
+  return `phase ${r.json.next.phase}`;
+});
 await check('next_step (equals rwa next --json)', async () => {
   const r = await call('next_step', { cwd: mig });
   const cli = JSON.parse(cliRun('next', '--json').stdout);

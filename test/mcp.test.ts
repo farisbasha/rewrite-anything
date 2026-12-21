@@ -43,7 +43,7 @@ describe('mcp server', () => {
     else process.env.RWA_MCP_CLI = saved;
   });
 
-  it('initializes, negotiates the protocol version and lists the sixteen tools', async () => {
+  it('initializes, negotiates the protocol version and lists the seventeen tools', async () => {
     const c = connect();
     const init = await c.request('initialize', {
       protocolVersion: '2025-06-18',
@@ -69,6 +69,7 @@ describe('mcp server', () => {
       'prove_app',
       'report_summary',
       'rules_for',
+      'start_migration',
       'status',
       'validate_artifact',
       'waivers_audit',

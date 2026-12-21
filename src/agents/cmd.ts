@@ -3,11 +3,12 @@ import path from 'node:path';
 
 import { c, info } from '../core/util/log.js';
 import { initAuto } from './auto.js';
+import { chooseAgents } from './detect-agent.js';
 import { type Action, packageRoot } from './files.js';
-import { initAgents, parseAgents } from './init.js';
+import { initAgents } from './init.js';
 import { syncAgents } from './sync.js';
 
-const icon: Record<Action['kind'], string> = {
+export const icon: Record<Action['kind'], string> = {
   created: c.green('created  '),
   updated: c.cyan('updated  '),
   unchanged: c.dim('unchanged'),
@@ -15,7 +16,7 @@ const icon: Record<Action['kind'], string> = {
 };
 
 /** Pack folders hold dozens of files: show one line per folder. */
-function collapse(actions: Action[]): Action[] {
+export function collapse(actions: Action[]): Action[] {
   const out: Action[] = [];
   const groups = new Map<string, Action[]>();
   for (const a of actions) {
@@ -50,7 +51,7 @@ export function initCommand(o: {
       .map((s) => s.trim())
       .filter(Boolean),
     dir: o.dir ?? process.cwd(),
-    agents: parseAgents(o.agent),
+    agents: chooseAgents(o.agent ?? 'all', o.dir ?? process.cwd()).agents,
     packs: o.pack
       ? o.pack
           .split(',')

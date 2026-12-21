@@ -34,6 +34,7 @@
     "rules",
     "seed",
     "selftest",
+    "setup",
     "shutdown",
     "signoff",
     "start",
@@ -183,6 +184,7 @@
     "workflow": "string"
   },
   "usage": [
+    "rwa setup [--to <target>] [--agent auto|claude|cursor|codex|copilot|gemini|all] [--dir <project>] [--dry-run] [--json]",
     "rwa detect [dir] [--json] [--to <target>] [--detector <command>]",
     "rwa validate <file>... [--dir <root>] [--json]",
     "rwa start [--to <target>] [--pack <id>] [--approvals human|auto]",
@@ -251,7 +253,7 @@
     "rwa docs check [--dir <repo>] [--json]",
     "rwa poster <pack> [--out f.png] [--size 1280x640] [--theme light|dark]",
     "rwa web capture <url|dir> --flow <f>",
-    "rwa init [--agent claude|cursor|codex|copilot|all] [--pack <id,...>] [--dir <project>] [--dry-run] [--force]",
+    "rwa init [--agent claude|cursor|codex|copilot|gemini|auto|all] [--pack <id,...>] [--dir <project>] [--dry-run] [--force]",
     "rwa init --agent claude --guard [--original <dir,...>]",
     "rwa init --auto [stack-dir] [--to <target>] [--from-discovery <file>] [--agent ...] [--dir <project>] [--dry-run] [--force] [--json]",
     "rwa agents sync [--check]",

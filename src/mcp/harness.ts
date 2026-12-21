@@ -34,7 +34,7 @@ const cwdProp = {
 const rootOf = (args: Record<string, any>) => findRoot(path.resolve(args.cwd ?? process.cwd()));
 const noMigration = (root: string) =>
   text(
-    `No migration in ${root}. Start one in the project folder: rwa start (then call next_step).`,
+    `No migration in ${root}. Start one: call start_migration with the target (or run rwa start --to <target> in the project folder), then call next_step.`,
     undefined,
     true,
   );
@@ -48,6 +48,44 @@ export function nextStepJson(root: string, unit?: string): Record<string, unknow
 
 export function buildHarnessTools(): ToolDef[] {
   return [
+    {
+      name: 'start_migration',
+      title: 'Start a migration',
+      description:
+        'Opens a migration in the project folder, the same as `rwa start --to <target>`: detects the stack, writes the journal and .rewrite-anything/detect.json, and returns the first step (next_step). Take the target from the request ("migrate this app to Fastify" -> fastify); if none is named, ask the user once. Call assess first to see the stack and its packs. A migration that is already started is left as it is.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          cwd: {
+            type: 'string',
+            description: 'The project folder (absolute). Default: the folder the server was started in.',
+          },
+          to: { type: 'string', description: 'Target framework id: fastify, nextjs, swiftui, ...' },
+          pack: {
+            type: 'string',
+            description: 'Pack id, when the pair has more than one (from assess or plan).',
+          },
+        },
+        required: ['to'],
+      },
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true },
+      async handler(args, ctx) {
+        const cwd = path.resolve(args.cwd ?? process.cwd());
+        if (!fs.existsSync(cwd)) return text(`Folder not found: ${cwd}`, undefined, true);
+        if (typeof args.to !== 'string' || !args.to.trim())
+          return text(
+            'Name the target (to): ask the user which framework if the request does not say.',
+            undefined,
+            true,
+          );
+        const a = ['start', '--to', args.to.trim()];
+        if (args.pack) a.push('--pack', String(args.pack));
+        const r = await runCli(a, { cwd, signal: ctx.signal, timeoutMs: 120_000 });
+        const output = `${r.stdout}${r.stderr}`.trim().split('\n').slice(-20).join('\n');
+        if (r.code !== 0 || !hasMigration(cwd)) return json({ exit: r.code, output }, true);
+        return json({ exit: r.code, output, next: nextStepJson(cwd) });
+      },
+    },
     {
       name: 'next_step',
       title: 'The step to do now',
@@ -216,7 +254,7 @@ export function buildHarnessResources(cwd: string): {
 }
 
 const START = `Migrate this project with rewrite-anything. A script decides when each step is done, not you.
-1. If there is no .rewrite-anything/journal.jsonl yet, run \`rwa start\` in the project folder (ask me which target framework if it is not clear).
+1. If there is no .rewrite-anything/journal.jsonl yet, call assess, then start_migration with the target (or run \`rwa start --to <target>\`). Ask me which target framework only if it is not clear.
 2. Call the next_step tool and do exactly what it says: the action, the file to produce, the check. Follow the rules it lists.
 3. Call next_step again after each step. Stop and ask me when it says a person must decide (approve the plan, a waiver, a relock).`;
 

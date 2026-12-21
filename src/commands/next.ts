@@ -14,7 +14,9 @@ import { rootOf } from './harness-util.js';
 export function cmdNext(values: Values, _rest: string[]): number {
   const root = rootOf(values);
   if (!hasMigration(root)) {
-    console.error('no migration here. Start one in the project folder with: rwa start');
+    console.error(
+      'no migration here. Start one in the project folder: rwa assess, then rwa start --to <target> (the framework the user asked for)',
+    );
     return 1;
   }
   const ctx = loadContext(root);

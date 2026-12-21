@@ -15,6 +15,7 @@ import { cmdNext } from './next.js';
 import { cmdPr } from './pr.js';
 import { cmdProve } from './prove.js';
 import { cmdRules } from './rules.js';
+import { cmdSetup } from './setup.js';
 import { cmdSignoff } from './signoff.js';
 import { cmdStart } from './start.js';
 import { cmdStatus } from './status.js';
@@ -43,6 +44,7 @@ export const COMMANDS: Record<string, Handler> = {
   pr: cmdPr,
   validate: cmdValidate,
   status: cmdStatus,
+  setup: cmdSetup,
   start: cmdStart,
   next: cmdNext,
   claim: cmdClaim,

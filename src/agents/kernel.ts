@@ -10,14 +10,28 @@ import { packageRoot } from './files.js';
  */
 
 export const LOOP_DESCRIPTION =
-  'Migrate, rewrite or port an app or backend with rewrite-anything: run rwa next, do the step it names, prove each unit with rwa prove. Use when asked to rewrite, migrate or port an app or backend, or to check that a port still behaves like the original.';
+  'Migrate, rewrite or port an app or backend with rewrite-anything: run rwa next, do the step it names, prove each unit with rwa prove. Use when asked to rewrite, migrate or port an app or backend, or to check that a port still behaves like the original, also before anything is installed or started ("migrate this app to Fastify with rewrite-anything").';
 
 export function kernelText(root = packageRoot()): string {
   return `${fs.readFileSync(path.join(root, 'harness', 'kernel.md'), 'utf8').trim()}\n`;
 }
 
+/**
+ * How an agent gets from one sentence ("migrate this app to Fastify with rewrite-anything") to the loop: no install
+ * assumed, no migration yet. Not a kernel rule: the skill, `rwa setup` and the MCP server carry it, the instruction
+ * files stay the kernel alone.
+ */
+export const COLD_START = `## Starting from one sentence
+
+Asked to migrate, port or rewrite an app with rewrite-anything:
+
+1. \`rwa\` not on PATH: use \`npx -y rewrite-anything\` in its place (\`npx -y rewrite-anything next\`).
+2. No \`.rewrite-anything/\` folder yet: run \`rwa assess\`, then \`rwa start --to <target>\` with the target the request names (fastify, nextjs, swiftui, ...). If the request names no target, ask the user once.
+3. Then K1: run \`rwa next\` and do what it says. Ask the user only when it says a person decides: approving the plan, a waiver, a relock.
+`;
+
 export function loopSkill(root = packageRoot()): string {
-  return `---\nname: rwa-loop\ndescription: ${LOOP_DESCRIPTION}\n---\n\n${kernelText(root)}`;
+  return `---\nname: rwa-loop\ndescription: ${LOOP_DESCRIPTION}\n---\n\n${COLD_START}\n${kernelText(root)}`;
 }
 
 /**

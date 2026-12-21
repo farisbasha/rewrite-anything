@@ -57,18 +57,62 @@ export function fillBlock(text: string, file: string, body: string): string {
 
 const BLOB = 'https://github.com/farisbasha/rewrite-anything/blob/main';
 
+// The steps for a coding agent that was only told "migrate this app with rewrite-anything" have one source too, in
+// docs/agents.md, copied to the top of README.md (also the npm page) and llms.txt, the files an agent fetches first.
+export const AGENT_SOURCE = 'docs/agents.md';
+export const AGENT_COPIES = ['README.md', 'llms.txt'];
+const AGENT = {
+  srcStart: '<!-- rwa:for-agents:source:start -->',
+  srcEnd: '<!-- rwa:for-agents:source:end -->',
+  start: '<!-- rwa:for-agents:start -->',
+  end: '<!-- rwa:for-agents:end -->',
+  note: `<!-- Generated from ${AGENT_SOURCE} by \`rwa agents sync\`. Edit that file, not this block. -->`,
+};
+
+/** The text between the for-agents source markers of docs/agents.md. */
+export function forAgents(root: string): string {
+  const text = fs.readFileSync(path.join(root, AGENT_SOURCE), 'utf8');
+  const a = text.indexOf(AGENT.srcStart);
+  const b = text.indexOf(AGENT.srcEnd);
+  if (a < 0 || b < a)
+    throw new Error(`${AGENT_SOURCE} has no "${AGENT.srcStart}" ... "${AGENT.srcEnd}" markers`);
+  return text.slice(a + AGENT.srcStart.length, b).trim();
+}
+
+function fillAgentBlock(text: string, file: string, body: string): string {
+  const a = text.indexOf(AGENT.start);
+  const b = text.indexOf(AGENT.end);
+  if (a < 0 || b < a)
+    throw new Error(`${file} has no "${AGENT.start}" ... "${AGENT.end}" markers: put them back near the top`);
+  return `${text.slice(0, a + AGENT.start.length)}\n${AGENT.note}\n\n${body}\n\n${text.slice(b)}`;
+}
+
 /** Every copy, as it should be on disk. llms.txt is read outside the repository, so its links are absolute. */
 export function docsBlockOutputs(root: string): Map<string, string> {
   const out = new Map<string, string>();
-  if (!fs.existsSync(path.join(root, HOW_SOURCE))) return out;
-  const src = howItWorks(root);
-  const fromDir = path.posix.dirname(HOW_SOURCE);
-  for (const rel of HOW_COPIES) {
-    const f = path.join(root, rel);
-    if (!fs.existsSync(f)) continue;
-    const toDir = path.posix.dirname(rel);
-    const body = rebaseLinks(src, fromDir, toDir, rel === 'llms.txt' ? BLOB : undefined);
-    out.set(rel, fillBlock(fs.readFileSync(f, 'utf8'), rel, body));
-  }
+  const current = (rel: string) => out.get(rel) ?? fs.readFileSync(path.join(root, rel), 'utf8');
+  const copy = (
+    src: string,
+    from: string,
+    rels: string[],
+    fill: (t: string, rel: string, body: string) => string,
+  ) => {
+    for (const rel of rels) {
+      if (!fs.existsSync(path.join(root, rel))) continue;
+      const body = rebaseLinks(
+        src,
+        path.posix.dirname(from),
+        path.posix.dirname(rel),
+        rel === 'llms.txt' ? BLOB : undefined,
+      );
+      out.set(rel, fill(current(rel), rel, body));
+    }
+  };
+  if (fs.existsSync(path.join(root, HOW_SOURCE))) copy(howItWorks(root), HOW_SOURCE, HOW_COPIES, fillBlock);
+  if (
+    fs.existsSync(path.join(root, AGENT_SOURCE)) &&
+    fs.readFileSync(path.join(root, AGENT_SOURCE), 'utf8').includes(AGENT.srcStart)
+  )
+    copy(forAgents(root), AGENT_SOURCE, AGENT_COPIES, fillAgentBlock);
   return out;
 }

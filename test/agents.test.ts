@@ -25,6 +25,8 @@ describe('rwa init', () => {
       'AGENTS.md',
       '.github/copilot-instructions.md',
       '.vscode/mcp.json',
+      'GEMINI.md',
+      '.gemini/settings.json',
     ])
       assert.ok(fs.existsSync(path.join(d, f)), f);
     assert.deepEqual(kinds(r), ['created']);
@@ -171,7 +173,7 @@ describe('generated agent files in the repo', () => {
 
   it('the agent files hold no text that is not in harness/kernel.md (rwa init --agent all)', () => {
     const d = tmp();
-    const r = initAgents({ dir: d, agents: ['claude', 'cursor', 'codex', 'copilot'] });
+    const r = initAgents({ dir: d, agents: ['claude', 'cursor', 'codex', 'copilot', 'gemini'] });
     const kernel = new Set(
       read(repo, 'harness/kernel.md')
         .split('\n')

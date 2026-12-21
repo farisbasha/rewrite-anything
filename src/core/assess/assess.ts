@@ -474,12 +474,15 @@ function assessBackendOrOther(abs: string, kind: SourceKind, stackKind?: string)
     risks: [],
     effort: [],
     notes,
-    steps: [
-      'Check PACKS.md: a pack for your pair may exist or be in progress',
-      isBackend
-        ? 'Backend ports are checked by comparing responses and side effects; this mode is on the roadmap'
-        : 'Not supported yet: request this migration',
-    ],
+    steps: isBackend
+      ? [
+          'Start the migration with the target you want (one of the packs above, or any other): rwa start --to <target>, then follow rwa next',
+          'Backend ports are proved by replaying requests on both and comparing responses, database rows and side effects (API mode, alpha)',
+        ]
+      : [
+          'Check PACKS.md: a pack for your pair may exist or be in progress',
+          'Not supported yet: request this migration',
+        ],
   };
 }
 

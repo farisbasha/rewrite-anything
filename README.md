@@ -10,6 +10,33 @@
 <p align="center">A migration harness for coding agents: rules for every phase, a state file that says what to do next, and a
 deterministic judge that decides when a step is done.</p>
 
+<!-- rwa:for-agents:start -->
+<!-- Generated from docs/agents.md by `rwa agents sync`. Edit that file, not this block. -->
+
+**If you are a coding agent** asked to migrate an app with rewrite-anything, run these in the app's folder:
+
+```sh
+rwa setup --to <target>     # rules, skills and MCP for the agent you run in; prints the next steps
+rwa assess                  # what the app is and which packs cover it
+rwa start --to <target>     # open the migration; the target from the request: fastify, nextjs, swiftui, ...
+rwa next                    # do the step it prints, then run it again
+```
+
+No `rwa` on PATH: write `npx -y rewrite-anything` in its place (`npx -y rewrite-anything setup --to fastify`). Ask the
+person only where `rwa next` says a person decides: approving the plan, a waiver, a relock.
+
+<!-- rwa:for-agents:end -->
+
+## Quick start
+
+- **A.** `npm i -g rewrite-anything`, then tell your agent: *"Migrate this app to Fastify with rewrite-anything."*
+- **B.** Tell your agent: *"Install rewrite-anything from npm and use it to migrate this app to Fastify."*
+- **C.** Or drive it yourself: `rwa setup --to fastify`, `rwa start --to fastify`, then `rwa next` ([Try it](#try-it)).
+
+Any agent with a shell: Claude Code, Codex, Cursor, Copilot, Gemini CLI and others. The agent runs `rwa setup`, which
+finds the agent it runs in and writes its rules, skills and MCP entry, then follows `rwa next` and asks you only at the
+decisions (the plan, a waiver, a relock). Per agent: [docs/agents.md](docs/agents.md).
+
 <p align="center">
   <a href="#verified-packs"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/posters/overview-dark.png"><img src="brand/posters/overview.png" alt="Rewrite any application: Vue, Angular and React to React and Next.js; Express, Spring Boot, Django, Flask, Laravel and Rails to Fastify, Hono, NestJS, FastAPI, Go and Rust; Expo and Flutter to SwiftUI, Compose, Flutter and Expo; WordPress, Symfony and Next.js to Next.js and Laravel. Stacks with a pack in this repository; verified migrations, every one proved." width="100%"></picture></a>
 </p>
@@ -147,12 +174,12 @@ without it 96.8, but the two were equal in three of five rounds ([result](docs/t
 ```sh
 npx rewrite-anything assess ../my-app      # no build: framework, screens or routes, risky modules, packs
 rwa detect                                 # every app and service in a repo, with the file behind each guess
-rwa init --agent claude                    # or codex | cursor | copilot | all: the kernel, MCP config
-rwa start                                  # then tell your agent: "port this with rewrite-anything, follow rwa next"
+rwa setup --to fastify                     # the agent it runs in (or --agent claude|codex|cursor|copilot|gemini|all)
+rwa start --to fastify                     # then tell your agent: "port this with rewrite-anything, follow rwa next"
 ```
 
-`rwa init` writes the kernel rules into `CLAUDE.md`, `AGENTS.md`, a Cursor rule or the Copilot instructions, plus
-the MCP server entry; it never overwrites your files. Only Claude Code has been run live against the server so far;
+`rwa setup` (and `rwa init`) write the kernel rules into `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, a Cursor rule or the
+Copilot instructions, plus the MCP server entry; they never overwrite your files. Only Claude Code has been run live against the server so far;
 the per-agent table is in [docs/agents.md](docs/agents.md). To see a finished proof first, open the
 [Streakly board](examples/streakly-swiftui/proof/index.html).
 
@@ -348,7 +375,8 @@ rwa doctor
 ```
 
 Claude Code can also install the plugin (the rwa-loop skill, one skill per pack and the MCP server):
-`/plugin marketplace add farisbasha/rewrite-anything`.
+`/plugin marketplace add farisbasha/rewrite-anything`, then `/plugin install rewrite-anything@rewrite-anything`.
+`rwa setup` makes the plugin optional: it copies the rwa-loop skill and the skill of your pack into `.claude/skills/`.
 
 ## Configuration
 

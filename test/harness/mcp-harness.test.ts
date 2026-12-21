@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { describe, it } from 'node:test';
 
@@ -61,6 +63,48 @@ describe('MCP mirror of the harness', () => {
     assert.match(bad.error.message, /unit/);
     c.close();
     p.done();
+  });
+
+  it('start_migration opens a migration with the target from the request and returns the first step', async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'rwa-start-'));
+    fs.writeFileSync(
+      path.join(root, 'package.json'),
+      JSON.stringify({
+        name: 'notes',
+        scripts: { start: 'node server.js' },
+        dependencies: { express: '4.21.2' },
+      }),
+    );
+    fs.writeFileSync(path.join(root, 'server.js'), "const app = require('express')();\napp.listen(3000);\n");
+    const c = connect(root);
+    const none = await c.request('tools/call', { name: 'next_step', arguments: { cwd: root } });
+    assert.match(none.result.content[0].text, /start_migration/);
+    const bad = await c.request('tools/call', { name: 'start_migration', arguments: { cwd: root, to: ' ' } });
+    assert.equal(bad.result.isError, true);
+    assert.ok(!fs.existsSync(path.join(root, '.rewrite-anything')));
+
+    const r = await c.request('tools/call', {
+      name: 'start_migration',
+      arguments: { cwd: root, to: 'fastify' },
+    });
+    assert.equal(r.result.isError, undefined, r.result.content[0].text);
+    const out = JSON.parse(r.result.content[0].text);
+    assert.equal(out.exit, 0);
+    assert.match(out.output, /Migration started/);
+    assert.ok(fs.existsSync(path.join(root, '.rewrite-anything/journal.jsonl')));
+    const viaCli = JSON.parse(
+      spawnSync(process.execPath, [cli, 'next', '--json'], { cwd: root, encoding: 'utf8' }).stdout,
+    );
+    assert.deepEqual(out.next, viaCli);
+    assert.equal(out.next.phase, 'discover');
+
+    const again = await c.request('tools/call', {
+      name: 'start_migration',
+      arguments: { cwd: root, to: 'fastify' },
+    });
+    assert.match(JSON.parse(again.result.content[0].text).output, /already started/);
+    c.close();
+    fs.rmSync(root, { recursive: true, force: true });
   });
 
   it('URI templates take ids with a slash', () => {

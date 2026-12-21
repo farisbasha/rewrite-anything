@@ -10,8 +10,9 @@ import { type DiscoveryExtras, discoveryCorpus, discoveryReport } from '../core/
 import { discoverRoutes, discoveryToOpenApi, ROUTE_READERS } from '../core/frameworks/index.js';
 import { packDir } from '../mcp/packs.js';
 import { scanProject, starterConfig } from '../modes/app/profiles/rn-expo/inventory/scan.js';
+import { chooseAgents, detectAgents } from './detect-agent.js';
 import type { Action } from './files.js';
-import { AGENTS, type Agent, initAgents, parseAgents } from './init.js';
+import { type Agent, initAgents } from './init.js';
 
 /** File `rwa init --auto` writes. The old config name is still read by rwa, never written. */
 export const AUTO_CONFIG = 'rewrite-anything.config.json';
@@ -137,17 +138,6 @@ export function writeGenerated(
     return { file: rel, kind: 'updated' };
   }
   return { file: rel, kind: 'skipped', note: 'edited by you: kept (use --force to replace it)' };
-}
-
-/** Agents whose files already exist in the project. */
-export function detectAgents(root: string): Agent[] {
-  const has = (f: string) => fs.existsSync(path.join(root, f));
-  const found = new Set<Agent>();
-  if (has('CLAUDE.md') || has('.claude') || has('.mcp.json')) found.add('claude');
-  if (has('.cursor') || has('.cursorrules')) found.add('cursor');
-  if (has('AGENTS.md') || has('.codex')) found.add('codex');
-  if (has('.github/copilot-instructions.md') || has('.vscode/mcp.json')) found.add('copilot');
-  return AGENTS.filter((a) => found.has(a));
 }
 
 const rel = (s: Stack, f: string) => path.posix.join(s.dir, f);
@@ -433,7 +423,7 @@ export function initAuto(o: AutoOptions): AutoResult {
     if (body) actions.unshift(writeGenerated(root, AUTO_CONFIG, body, o, { stack: s.dir, mode: t.mode }));
   }
 
-  const explicit = o.agent ? parseAgents(o.agent) : undefined;
+  const explicit = o.agent ? chooseAgents(o.agent, root).agents : undefined;
   const found = detectAgents(root);
   const agents: Agent[] = explicit ?? (found.length ? found : ['codex']);
   if (!explicit && !found.length)

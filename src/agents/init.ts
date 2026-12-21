@@ -15,9 +15,9 @@ import {
   walk,
   writeManaged,
 } from './files.js';
-import { guardRules } from './kernel.js';
+import { guardRules, loopSkill } from './kernel.js';
 
-export const AGENTS = ['claude', 'cursor', 'codex', 'copilot'] as const;
+export const AGENTS = ['claude', 'cursor', 'codex', 'copilot', 'gemini'] as const;
 export type Agent = (typeof AGENTS)[number];
 
 export interface InitOptions {
@@ -33,6 +33,11 @@ export interface InitOptions {
   guard?: boolean;
   /** The original's folders for the guard; default plan.json or discovery.json of a started migration. */
   original?: string[];
+  /**
+   * Claude Code: also write the rwa-loop skill to `.claude/skills/rwa-loop/` (`rwa setup`), so a project needs no
+   * plugin. The instruction file stays the kernel alone; the skill adds how to start from one sentence.
+   */
+  loopSkill?: boolean;
 }
 
 export interface InitResult {
@@ -78,7 +83,7 @@ function copyPack(w: Writer, id: string, dest: string): void {
     fs.writeFileSync(path.join(dest, '.rwa-managed'), 'files here are refreshed by `rwa init`\n');
 }
 
-/** `rwa init --agent claude|cursor|codex|copilot|all`: writes the agent files into a user's project. */
+/** `rwa init --agent claude|cursor|codex|copilot|gemini|all`: writes the agent files into a user's project. */
 export function initAgents(o: InitOptions): InitResult {
   const dir = path.resolve(o.dir);
   if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) throw new Error(`not a folder: ${dir}`);
@@ -94,6 +99,12 @@ export function initAgents(o: InitOptions): InitResult {
     if (a === 'claude') {
       upsertBlock(w, path.join(dir, 'CLAUDE.md'), block);
       mergeMcp(w, path.join(dir, '.mcp.json'), 'mcpServers', mcpEntry(o, false));
+      if (o.loopSkill)
+        writeManaged(
+          w,
+          path.join(dir, '.claude/skills/rwa-loop/SKILL.md'),
+          loopSkill().replace(/^(---\n[\s\S]*?\n---\n)/, `$1${marker('md')}\n`),
+        );
       for (const id of packs) {
         const src = packDir(id);
         if (!src) throw new Error(`pack "${id}" is not available in this install`);
@@ -130,6 +141,11 @@ export function initAgents(o: InitOptions): InitResult {
     if (a === 'copilot') {
       upsertBlock(w, path.join(dir, '.github/copilot-instructions.md'), block);
       mergeMcp(w, path.join(dir, '.vscode/mcp.json'), 'servers', mcpEntry(o, true));
+    }
+    if (a === 'gemini') {
+      // Gemini CLI reads GEMINI.md and the project's .gemini/settings.json (mcpServers), gemini-cli docs/reference
+      upsertBlock(w, path.join(dir, 'GEMINI.md'), block);
+      mergeMcp(w, path.join(dir, '.gemini/settings.json'), 'mcpServers', mcpEntry(o, false));
     }
   }
   if (packs.length && o.agents.some((a) => a !== 'claude'))

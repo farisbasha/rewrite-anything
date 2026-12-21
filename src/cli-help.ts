@@ -6,10 +6,24 @@ export const VERSION: string = JSON.parse(
   readFileSync(new URL('../../package.json', import.meta.url), 'utf8'),
 ).version;
 
+/** The first lines an agent reads (help, the README, the npm page, llms.txt): from a bare install to the loop. */
+export const AGENT_START = `If you are a coding agent asked to migrate an app with rewrite-anything, in the app's folder:
+  1. rwa setup --to <target>      rules, skills and MCP for the agent you run in; prints the next steps
+  2. rwa assess                   what the app is and which packs cover it
+  3. rwa start --to <target>      open the migration (the target from the request: fastify, nextjs, swiftui, ...)
+  4. rwa next                     do the step it prints, then run it again; ask the person only when it says so
+  No rwa on PATH: write npx -y rewrite-anything in its place.`;
+
 export const HELP = `rewrite-anything ${VERSION} (alias: rwa): rewrite an app with any agent, then prove it still works the same.
 App mode (iOS, Android, web), API mode, upgrade checks and RewriteBench (pre-release).
 
+${AGENT_START}
+
 Usage
+  rwa setup [--to <target>] [--agent auto|claude|cursor|codex|copilot|gemini|all] [--dir <project>] [--dry-run] [--json]
+                                          the first command an agent runs: finds the agent it runs in (else the
+                                          project's agents, else all), writes the kernel, the MCP entry and, for
+                                          Claude Code, the rwa-loop skill and the pack skill; prints what to run next
   rwa detect [dir] [--json] [--to <target>] [--detector <command>]
                                           every project in a folder: language, framework, kind (mobile/web/backend/
                                           library), build/run/test commands, ports, database, auth, with evidence;
@@ -164,7 +178,7 @@ ${BENCH_HELP}
                                           poster of a pack (.png), numbers from the proof ledger (needs a checkout, npm ci in brand/,
                                           Chrome and Node 22 or later)
   rwa web capture <url|dir> --flow <f>    screenshots + element trees of a web app at phone size (rwa web -h)
-  rwa init [--agent claude|cursor|codex|copilot|all] [--pack <id,...>] [--dir <project>] [--dry-run] [--force]
+  rwa init [--agent claude|cursor|codex|copilot|gemini|auto|all] [--pack <id,...>] [--dir <project>] [--dry-run] [--force]
                                           write agent instructions, skills and MCP config into your project
                                           (never overwrites your files: marked sections, merged JSON); the
                                           instructions are the kernel (harness/kernel.md), the rest comes from rwa next
@@ -178,7 +192,9 @@ ${BENCH_HELP}
   rwa agents sync [--check]               regenerate the Claude Code plugin, marketplace, llms-full.txt and the contributor
                                           files (AGENTS.md, CLAUDE.md, Cursor, Copilot, marked blocks) (repo only)
   rwa mcp                                 MCP server on stdio: detect, plan, init_auto, assess, inventory, prove_app,
-                                          prove_api, report_summary, pack_list, pack_show, waivers_audit (docs/agents.md)
+                                          prove_api, report_summary, pack_list, pack_show, waivers_audit; the loop:
+                                          start_migration, next_step, rules_for, validate_artifact, prove, status
+                                          (docs/agents.md)
   rwa shutdown                            shut the simulator down (Android: restore night mode, font, demo mode)
 
 Options

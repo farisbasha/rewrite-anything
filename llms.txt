@@ -2,6 +2,25 @@
 
 > Pre-release. Rewrite any application. Prove nothing changed. A migration harness for coding agents: rules for every phase, a state file that says what to do next (`rwa next`), and a deterministic judge (`rwa prove`) that decides when a step is done. It is not an agent: your agent writes the port, a script decides pass or fail. Modes: app (iOS simulator, Android device, web), API (two backends compared on responses, database rows, emails and webhooks, access).
 
+## For coding agents
+
+<!-- rwa:for-agents:start -->
+<!-- Generated from docs/agents.md by `rwa agents sync`. Edit that file, not this block. -->
+
+**If you are a coding agent** asked to migrate an app with rewrite-anything, run these in the app's folder:
+
+```sh
+rwa setup --to <target>     # rules, skills and MCP for the agent you run in; prints the next steps
+rwa assess                  # what the app is and which packs cover it
+rwa start --to <target>     # open the migration; the target from the request: fastify, nextjs, swiftui, ...
+rwa next                    # do the step it prints, then run it again
+```
+
+No `rwa` on PATH: write `npx -y rewrite-anything` in its place (`npx -y rewrite-anything setup --to fastify`). Ask the
+person only where `rwa next` says a person decides: approving the plan, a waiver, a relock.
+
+<!-- rwa:for-agents:end -->
+
 ## How it works
 
 <!-- rwa:how-it-works:start -->
@@ -38,7 +57,7 @@ only stopped by the CI run, where the judge comes from the base commit ([how str
 ## Docs
 
 - [llms-full.txt](https://github.com/farisbasha/rewrite-anything/blob/main/llms-full.txt): the kernel rules, the rwa-loop skill, every pack's method and the agent guide in one file
-- [Use it with your agent](https://github.com/farisbasha/rewrite-anything/blob/main/docs/agents.md): `rwa init --agent claude|cursor|codex|copilot|all`, the MCP server (`rwa mcp`), the Claude Code plugin, what is checked live
+- [Use it with your agent](https://github.com/farisbasha/rewrite-anything/blob/main/docs/agents.md): `rwa setup`, `rwa init --agent claude|cursor|codex|copilot|gemini|all`, the MCP server (`rwa mcp`), the Claude Code plugin, what is checked live
 - [The migration loop](https://github.com/farisbasha/rewrite-anything/blob/main/docs/loop.md): every command (`rwa start`, `next`, `validate`, `approve plan`, `judge lock`, `claim`, `prove`, `waiver`, `block`, `status`, `signoff`)
 - [The migration harness](https://github.com/farisbasha/rewrite-anything/blob/main/docs/harness.md): phases, gates, rule layers and how strong each guardrail is
 - [Kernel](https://github.com/farisbasha/rewrite-anything/blob/main/harness/kernel.md): the ten rules an agent always follows
@@ -48,7 +67,8 @@ only stopped by the CI run, where the judge comes from the base commit ([how str
 
 ## Commands
 
-- `rwa start`: open a migration in `.rewrite-anything/`
+- `rwa setup [--to <target>]`: rules, skills and MCP for the agent it runs in, then the next steps
+- `rwa start --to <target>`: open a migration in `.rewrite-anything/`
 - `rwa next [--json]`: the one step to do now, with its rules, the file to produce and the check
 - `rwa validate <file>`: check discovery.json, plan.json or mapping.json; errors carry a fix
 - `rwa prove <unit>|--all`: compare old and new on fresh captures and record the run; only PASS marks a unit passed

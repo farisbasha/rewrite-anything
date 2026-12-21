@@ -1,8 +1,50 @@
 # Use rewrite-anything with your agent
 
+<!-- The block between the for-agents source markers is copied to the top of README.md (also the npm page) and
+llms.txt by `rwa agents sync`. Edit it here only. -->
+
+<!-- rwa:for-agents:source:start -->
+**If you are a coding agent** asked to migrate an app with rewrite-anything, run these in the app's folder:
+
+```sh
+rwa setup --to <target>     # rules, skills and MCP for the agent you run in; prints the next steps
+rwa assess                  # what the app is and which packs cover it
+rwa start --to <target>     # open the migration; the target from the request: fastify, nextjs, swiftui, ...
+rwa next                    # do the step it prints, then run it again
+```
+
+No `rwa` on PATH: write `npx -y rewrite-anything` in its place (`npx -y rewrite-anything setup --to fastify`). Ask the
+person only where `rwa next` says a person decides: approving the plan, a waiver, a relock.
+<!-- rwa:for-agents:source:end -->
+
 Your coding agent does the migration; rewrite-anything tells it what to do next and judges the result. Every agent
 talks to it the same way: the plain CLI (any agent with a shell can run `rwa next`) or the **MCP server** (`rwa mcp`,
 stdio), which mirrors the same commands.
+
+## Start with one sentence
+
+Two ways, both from npm. Nothing else to install: the agent sets itself up.
+
+- **A.** `npm i -g rewrite-anything`, then tell your agent: *"Migrate this app to Fastify with rewrite-anything."*
+- **B.** Tell your agent: *"Install rewrite-anything from npm and use it to migrate this app to Fastify."*
+
+The agent finds the steps above in `rwa --help`, the npm page or llms.txt. `rwa setup` finds which agent runs it,
+writes that agent's files and prints what to run next, so the work goes on in the same session: the CLI works at once,
+the MCP tools and skills are there after the next restart. Checked live with Claude Code, see
+[the live runs](#checking-it-yourself-works-with-agents-is-a-test-not-a-claim).
+
+**How `rwa setup` finds your agent.** From a variable the agent documents for the commands it runs, exact names only:
+
+| Agent | Variable | Source |
+|---|---|---|
+| Claude Code | `CLAUDECODE` | [env vars](https://code.claude.com/docs/en/env-vars): "Set to `1` in subprocesses Claude Code spawns" |
+| Gemini CLI | `GEMINI_CLI` | gemini-cli `docs/tools/shell.md`: "sets the `GEMINI_CLI=1` environment variable" |
+| OpenAI Codex | `CODEX_THREAD_ID`, `CODEX_SANDBOX`, `CODEX_SANDBOX_NETWORK_DISABLED` | openai/codex `protocol/src/shell_environment.rs`, `core/src/spawn.rs` |
+| Cursor | `CURSOR_AGENT` | Cursor docs, agent terminal: "Use the `CURSOR_AGENT` environment variable ... to detect" |
+
+None set: the agents whose files are already in the project (`CLAUDE.md`, `.cursor/`, `AGENTS.md`, `GEMINI.md`,
+`.github/copilot-instructions.md`, ...). None of those either: the files of every agent. `TERM_PROGRAM=vscode` never
+decides, because every editor built on VS Code sets it. `--agent <name>` overrides all of this.
 
 <!-- rwa:how-it-works:start -->
 <!-- Generated from docs/how-it-works.md by `rwa agents sync`. Edit that file, not this block. -->
@@ -35,15 +77,16 @@ only stopped by the CI run, where the judge comes from the base commit ([how str
 
 <!-- rwa:how-it-works:end -->
 
-## Set it up
+## Set it up yourself
 
 ```
-npx rewrite-anything init --agent claude      # or cursor | codex | copilot | all
+npx rewrite-anything setup --to fastify       # the agent it runs in, else the project's agents, else all
+npx rewrite-anything init --agent claude      # or cursor | codex | copilot | gemini | auto | all
 npx rewrite-anything init --agent claude --guard --original ../old-app   # Claude Code: also deny edits to the original
 ```
 
 `rwa init` writes the kernel ([`harness/kernel.md`](../harness/kernel.md)) as a marked section into files you own
-(`AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, a Cursor rule) and one server
+(`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`, a Cursor rule) and one server
 entry in your MCP JSON files. It never overwrites your own text. Run it again to refresh; `--dry-run` shows what
 would happen; `--force` replaces a file or server entry of yours that differs. `--cli <path>` points the MCP entry at
 a local build (`node <path> mcp`) instead of `npx`.
@@ -67,10 +110,11 @@ gives the stack playbooks as the rules, and each `rwa rules add` grows a draft p
 | Agent | What `rwa init --agent ...` writes | MCP server (exact snippet) | Checked how |
 |---|---|---|---|
 | **Claude Code** | `CLAUDE.md` section, `.mcp.json` (+ one skill per `--pack`) | `.mcp.json`: `{"mcpServers":{"rewrite-anything":{"command":"npx","args":["-y","rewrite-anything","mcp"]}}}` or `claude mcp add rewrite-anything -- npx -y rewrite-anything mcp` | Live: `claude -p` called `pack_list` and `report_summary` through the server (Claude Code 2.1.347). `claude plugin validate` passes on the marketplace and the plugin. |
-| **OpenAI Codex CLI** | `AGENTS.md` section | `codex mcp add rewrite-anything -- npx -y rewrite-anything mcp` (printed by `init`) | Not run end to end: the test account has no usable model. Server side proven by the smoke test. |
-| **Cursor** | `.cursor/rules/rewrite-anything.mdc`, `.cursor/mcp.json` | `.cursor/mcp.json`: `{"mcpServers":{"rewrite-anything":{"command":"npx","args":["-y","rewrite-anything","mcp"]}}}` | Not run end to end (Cursor not installed on the test machines). Server side proven by the smoke test. |
-| **GitHub Copilot (VS Code)** | `.github/copilot-instructions.md` section, `.vscode/mcp.json` | `.vscode/mcp.json`: `{"servers":{"rewrite-anything":{"type":"stdio","command":"npx","args":["-y","rewrite-anything","mcp"]}}}` | Not run end to end. Server side proven by the smoke test. |
-| Any other MCP client | `AGENTS.md` (read by many agents) | command `npx`, args `-y rewrite-anything mcp` over stdio | Smoke test (below). |
+| **OpenAI Codex CLI** | `AGENTS.md` section | `codex mcp add rewrite-anything -- npx -y rewrite-anything mcp` (printed by `init` and `setup`) | Not run end to end: the test account has no usable model. Server side proven by the smoke test. |
+| **Cursor** | `.cursor/rules/rewrite-anything.mdc`, `.cursor/mcp.json` | `.cursor/mcp.json`: `{"mcpServers":{"rewrite-anything":{"command":"npx","args":["-y","rewrite-anything","mcp"]}}}`, or open the install link `cursor://anysphere.cursor-deeplink/mcp/install?name=rewrite-anything&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsInJld3JpdGUtYW55dGhpbmciLCJtY3AiXX0%3D` (the config is base64 of `{"command":"npx","args":["-y","rewrite-anything","mcp"]}`) | Not run end to end (Cursor not installed on the test machines). Server side proven by the smoke test. |
+| **GitHub Copilot (VS Code)** | `.github/copilot-instructions.md` section, `.vscode/mcp.json` | `code --add-mcp '{"name":"rewrite-anything","type":"stdio","command":"npx","args":["-y","rewrite-anything","mcp"]}'` (your VS Code profile), or `.vscode/mcp.json`: `{"servers":{"rewrite-anything":{"type":"stdio","command":"npx","args":["-y","rewrite-anything","mcp"]}}}` | Not run end to end. Server side proven by the smoke test. VS Code marks `.vscode/mcp.json` deprecated (removal planned for February 2027); its successor is a workspace `.mcp.json` with `mcpServers`, the file `--agent claude` writes. |
+| **Gemini CLI** | `GEMINI.md` section, `.gemini/settings.json` | `.gemini/settings.json`: `{"mcpServers":{"rewrite-anything":{"command":"npx","args":["-y","rewrite-anything","mcp"]}}}` or `gemini mcp add rewrite-anything npx -- -y rewrite-anything mcp` | Not run end to end (Gemini CLI not installed on the test machine). Formats from gemini-cli `docs/reference/configuration.md` and `docs/tools/mcp-server.md`. |
+| Windsurf, Cline, other agents | `AGENTS.md` (`--agent codex`; Windsurf and Cline read it as rules) | command `npx`, args `-y rewrite-anything mcp` over stdio, in the agent's own MCP settings | Smoke test (below). |
 
 "Server side proven" means the scripted test below passes: it speaks the MCP protocol to the real server exactly as
 a client does. What it cannot show is whether a given client's model chooses to call the tools; that is what the
@@ -80,8 +124,12 @@ live column is for, and only Claude Code has one so far.
 
 ```
 /plugin marketplace add farisbasha/rewrite-anything
-/plugin install rewrite-anything --marketplace farisbasha/rewrite-anything
+/plugin install rewrite-anything@rewrite-anything
 ```
+
+From a shell (the same, and the only way in `claude -p`):
+`claude plugin marketplace add farisbasha/rewrite-anything && claude plugin install rewrite-anything@rewrite-anything`.
+No plugin needed with `rwa setup`: it copies the `rwa-loop` skill and the skill of your pack into `.claude/skills/`.
 
 The plugin (`plugins/rewrite-anything`) holds the `rwa-loop` skill, one skill per pack in this repository
 (`rewrite-anything-<pack>`) and `.mcp.json`. It is generated from the kernel and the packs:
@@ -106,6 +154,7 @@ In a migration (docs/loop.md) the same server mirrors the harness:
 
 | Tool | What it does | Long run |
 |---|---|---|
+| `start_migration` | `rwa start --to <target>` (`to`, optional `pack`): opens the migration and returns the first step | no |
 | `next_step` | the step to do now, its rules, the file to produce and the check; the same JSON as `rwa next --json` | no |
 | `rules_for` | the rule bundle for the step, or one rule by `id` | no |
 | `validate_artifact` | `rwa validate <file>`: schema, quotes, coverage; recorded on success | no |
@@ -123,8 +172,9 @@ Long runs go through the CLI as a child process, so the server and the command l
 ## One source for the agent's instructions
 
 The kernel, [`harness/kernel.md`](../harness/kernel.md), is the only text `rwa init` writes into AGENTS.md,
-CLAUDE.md, the Cursor rule, the Copilot instructions and the plugin's `rwa-loop` skill (a project gets no skill: the
-kernel in its instruction file is the same text, always loaded). Everything else reaches the agent through `rwa next`
+CLAUDE.md, GEMINI.md, the Cursor rule and the Copilot instructions. The `rwa-loop` skill (in the plugin, and in
+`.claude/skills/` after `rwa setup`) is the kernel plus a short section on starting from one sentence: no `rwa` on
+PATH, no migration yet, a target named or not (`COLD_START` in `src/agents/kernel.ts`; not a kernel rule). Everything else reaches the agent through `rwa next`
 or the `next_step` tool, one step at a time: the mode page (`rwa rules show api`), the stack playbooks, the pack and
 local rules ([loop.md](loop.md)). `rwa agents sync` regenerates `templates/agents/`, the plugin and llms-full.txt
 from the kernel, and the loop description above from [how-it-works.md](how-it-works.md); `rwa agents sync --check`

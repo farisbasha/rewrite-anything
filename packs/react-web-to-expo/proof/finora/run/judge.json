@@ -1,0 +1,11 @@
+{
+  "judgeRef": "23499e1cd5038fc158b70922a1ec049e6500f090",
+  "judgeCommit": "23499e1cd5038fc158b70922a1ec049e6500f090",
+  "runCommit": "117a02b2a5320556173e17350eb29118429ecfee",
+  "fromTheRun": ["packs/react-web-to-expo/examples/finora-expo", "packs/react-web-to-expo/proof/finora"],
+  "outsideEqualsJudge": true,
+  "walkerSha256": "9a4940aa7f8e0ddb8c223bedeff3208211d453eee4683da5fb9a8587119b2b94",
+  "walkerEqualsJudgeSnippet": true,
+  "flowSha256": "f00e07d4156d01c6a8e9dca020344a5bc505d2f46891df0ee3b741bf25104d2f",
+  "workflowSameAsJudge": true
+}

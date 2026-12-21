@@ -11,7 +11,7 @@ list Plus Jakarta Sans; both native captures have all 15 states; nothing failed 
 |---|---|---|---|
 | host | 26/26 | 2.9 dp | only the top bar (below) and the "New listing" button's gradient not painted |
 | settings | 34/34 | 2.2 dp | the top bar; an extra "Corner radius: 14px" label; the "Reset" button's background not painted |
-| insights | 28/28 | 3.4 dp | the top bar; a chart axis label "₹0k" that the original keeps for screen readers only |
+| insights | 28/28 | 3.4 dp | the top bar; "₹0k", which this row first read as a label kept for screen readers: it is recharts' `aria-hidden` measurement span, a judge fault (correction 21 Dec 2026, [`proof/finora/run`](../../finora/run/README.md), kind A) |
 | wishlist | 29/29 | 2.7 dp | the top bar; the hotel cards' image boxes (corners, border, height) |
 | profile | 31/32 | 7.4 dp | the top bar; the avatar choices' emoji colour (#171a2b against the button default #000000, `form.14`); the role badge "host" joined into the line |
 | host-new | 53/53 | 4.5 dp | the top bar; gradients; three relations in the dialog |

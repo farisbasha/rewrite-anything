@@ -1,0 +1,77 @@
+FAIL add  [text frames: lines]  coverage 100%  matched 62/62  worst: position 2.9 dp, text size 3%, colour dE 1
+     missing: accessibility label "₹0" (visually hidden in the original) is not in the port
+       fix: Add accessibilityLabel="₹0" to the control or view it names; the original hides this text from sight but a screen reader reads it. Do not render it as visible text.
+     missing: text "Add Transaction" on button "Add Transaction" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     missing: text "Income" on button "Income" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     extra: text "Add Transaction Income" on button "Income" is in the port but not in the original
+       fix: The original does not draw this on the control: remove it or correct it.
+FAIL add-invalid  [text frames: lines]  coverage 100%  matched 67/67  worst: position 3.1 dp, text size 3%, colour dE 1
+     missing: accessibility label "₹0" (visually hidden in the original) is not in the port
+       fix: Add accessibilityLabel="₹0" to the control or view it names; the original hides this text from sight but a screen reader reads it. Do not render it as visible text.
+     order: "Add a short description." appears in a different reading order
+       fix: Original order index 21, port 22. Reorder the sibling views to match the web DOM order.
+     missing: text "Add Transaction" on button "Add Transaction" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     missing: text "Income" on button "Income" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     extra: text "Add Transaction Income" on button "Income" is in the port but not in the original
+       fix: The original does not draw this on the control: remove it or correct it.
+FAIL analytics  [text frames: lines]  coverage 100%  matched 28/28  worst: position 2.9 dp, text size 12%, colour dE 0
+     missing: accessibility label "₹15K" (visually hidden in the original) is not in the port
+       fix: Add accessibilityLabel="₹15K" to the control or view it names; the original hides this text from sight but a screen reader reads it. Do not render it as visible text.
+FAIL budgets  [text frames: lines]  coverage 100%  matched 49/49  worst: position 5.9 dp, text size 2%, colour dE 0
+     missing: accessibility label "₹0" (visually hidden in the original) is not in the port
+       fix: Add accessibilityLabel="₹0" to the control or view it names; the original hides this text from sight but a screen reader reads it. Do not render it as visible text.
+FAIL budgets-create  [text frames: lines]  coverage 100%  matched 65/65  worst: position 5.9 dp, text size 2%, colour dE 1
+     missing: accessibility label "₹0" (visually hidden in the original) is not in the port
+       fix: Add accessibilityLabel="₹0" to the control or view it names; the original hides this text from sight but a screen reader reads it. Do not render it as visible text.
+FAIL budgets-delete  [text frames: lines]  coverage 100%  matched 56/56  worst: position 5.9 dp, text size 3%, colour dE 1
+     missing: accessibility label "₹0" (visually hidden in the original) is not in the port
+       fix: Add accessibilityLabel="₹0" to the control or view it names; the original hides this text from sight but a screen reader reads it. Do not render it as visible text.
+FAIL dashboard  [text frames: lines]  coverage 100%  matched 35/35  worst: position 1.9 dp, text size 2%, colour dE 0
+     missing: accessibility label "₹0" (visually hidden in the original) is not in the port
+       fix: Add accessibilityLabel="₹0" to the control or view it names; the original hides this text from sight but a screen reader reads it. Do not render it as visible text.
+FAIL menu  [text frames: lines]  coverage 100%  matched 57/57  worst: position 2.0 dp, text size 2%, colour dE 0
+     missing: accessibility label "₹0" (visually hidden in the original) is not in the port
+       fix: Add accessibilityLabel="₹0" to the control or view it names; the original hides this text from sight but a screen reader reads it. Do not render it as visible text.
+     missing: text "Budgets" on link "Budgets" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     extra: text "Budgets" on button "Selected month: March 2026. Change mo..." is in the port but not in the original
+       fix: The original does not draw this on the control: remove it or correct it.
+     extra: text "Add Transaction" on link "Analytics" is in the port but not in the original
+       fix: The original does not draw this on the control: remove it or correct it.
+     missing: text "Add Transaction" on button "Add Transaction" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+FAIL recurring  [text frames: lines]  coverage 100%  matched 53/53  worst: position 5.9 dp, text size 20%, colour dE 0
+     missing: accessibility label "₹0" (visually hidden in the original) is not in the port
+       fix: Add accessibilityLabel="₹0" to the control or view it names; the original hides this text from sight but a screen reader reads it. Do not render it as visible text.
+     extra: text "Generate next occurrence" is in the port but not in the original
+       fix: Remove it, or add it to the ignore list if it is system UI (dev banner, debug overlay).
+FAIL settings  [text frames: lines]  coverage 100%  matched 27/27  worst: position 4.3 dp, text size 3%, colour dE 0
+     missing: accessibility label "₹0" (visually hidden in the original) is not in the port
+       fix: Add accessibilityLabel="₹0" to the control or view it names; the original hides this text from sight but a screen reader reads it. Do not render it as visible text.
+FAIL transactions  [text frames: lines]  coverage 96%  matched 47/49  worst: position 2.6 dp, text size 7%, colour dE 0
+     missing: accessibility label "₹0" (visually hidden in the original) is not in the port
+       fix: Add accessibilityLabel="₹0" to the control or view it names; the original hides this text from sight but a screen reader reads it. Do not render it as visible text.
+     missing: textbox "From" is in the original but not in the port
+       fix: Add a pressable with accessibilityLabel/text "From" at about y=320.
+     missing: textbox "To" is in the original but not in the port
+       fix: Add a pressable with accessibilityLabel/text "To" at about y=320.
+     extra: textbox "" is in the port but not in the original
+       fix: Remove it, or add it to the ignore list if it is system UI (dev banner, debug overlay).
+     extra: textbox "" is in the port but not in the original
+       fix: Remove it, or add it to the ignore list if it is system UI (dev banner, debug overlay).
+FAIL transactions-no-match  [text frames: lines]  coverage 94%  matched 34/36  worst: position 3.3 dp, text size 3%, colour dE 0
+     missing: accessibility label "₹0" (visually hidden in the original) is not in the port
+       fix: Add accessibilityLabel="₹0" to the control or view it names; the original hides this text from sight but a screen reader reads it. Do not render it as visible text.
+     missing: textbox "From" is in the original but not in the port
+       fix: Add a pressable with accessibilityLabel/text "From" at about y=320.
+     missing: textbox "To" is in the original but not in the port
+       fix: Add a pressable with accessibilityLabel/text "To" at about y=320.
+     extra: textbox "" is in the port but not in the original
+       fix: Remove it, or add it to the ignore list if it is system UI (dev banner, debug overlay).
+     extra: textbox "" is in the port but not in the original
+       fix: Remove it, or add it to the ignore list if it is system UI (dev banner, debug overlay).
+12 of 12 states fail

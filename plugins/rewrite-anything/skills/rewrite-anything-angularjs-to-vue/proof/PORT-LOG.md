@@ -1,0 +1,48 @@
+# Port log: angularjs-to-vue
+
+Written while the port is written, not after. Each time the original surprises, the pack is silent or wrong, or a proof run finds a
+difference, one entry. Card `harness/contrib/pack/3-port.md`.
+
+## What I read
+
+- This repository: `harness/contrib/pack.md` and its step cards, `harness/contrib/pack-web.md`, `docs/web-proofs.md`,
+  `packs/angularjs-to-angular/` (its PREREG, rig, mock API, flow, `mutants.sh` and mappings), `packs/angularjs-to-react/mappings/`,
+  `packs/angular-to-vue/` (its PREREG, PORT-LOG and mappings: the Vue 3 side measured on another Conduit).
+- The original at `08755ca5`: every file under `src/js/` (configs with their `resolve`s, controllers, templates, services, the
+  interceptor, the directive, the components), `src/index.html`, `package.json`, `gulpfile.js`, `LICENSE`.
+- Upstream: the Vue compiler options (`whitespace`), the Vue Router navigation-guard and history-mode guides, the Vue 3 filters
+  migration page, Pinia's core concepts, the marked v8.0.0 release notes (`sanitize` removed), angular.js 1.5.11 `input.js` and
+  `a.js`, the ui-router 0.4 wiki on `resolve`.
+
+## Log
+
+- 1. Before the port, the 26-state flow was run against the original on a hosted runner, with the `angularjs-to-angular` port
+  standing in as the port (branch `angularjs-vue/precheck`, never merged; web-proof.yml run 50736830816). Both captures of the
+  original match in all 52 results (0 px at both viewports), no console message. Every state shows what PREREG.md says and ends
+  at the expected address: `settings-signed-out`, `editor-signed-out`, `login-signed-in` and both unknown routes at `/#/`,
+  `follow-signed-out` and `favorite-signed-out` at `/#/register`, `reload-signed-in` at `/?reload=1#/settings` with the form
+  prefilled, `editor-edit-own` at `/#/editor/sample-article` with the article's fields and the tags foo and bar. On
+  `editor-edit-own` the New Article link is drawn active although the address has a slug: `ui-sref-active` of ui-router 0.4 matches
+  the state. Rule `routing.12`, defect `new-article-active-exact`.
+- 2. Before the port, reading the original: Vue's default `whitespace: 'condense'` removes a whitespace-only text node with a newline
+  between two elements; AngularJS keeps it, and on the article page it is the space between the Follow and Favorite buttons. Rule
+  `check.01`, defect `buttons-whitespace-dropped`.
+- 3. Before the port, reading the original: the abstract `app` state resolves `User.verifyAuth()` before any child state, and
+  `ensureAuthIs` sends a visitor who fails it to the home page (not to sign-in). A port that enters the route before the stored token
+  is checked would send a signed-in visitor who reloads `/#/settings` home. Rules `routing.03` to `routing.05`, state
+  `reload-signed-in`.
+- 4. Before the port, reading the original: the tabs and tags are `<a href="" ng-click>`; AngularJS's `a` directive cancels the click
+  on an empty `href`. In Vue nothing does, and the browser follows `href=""`, the page's address without its hash. Rule `forms.08`,
+  defect `click-not-prevented`.
+
+## Turned into rules
+
+- routing.12: from entry 1
+- check.01: from entry 2
+- routing.03: from entry 3
+- routing.04: from entry 3
+- forms.08: from entry 4
+
+## Not turned into rules
+
+- None yet.

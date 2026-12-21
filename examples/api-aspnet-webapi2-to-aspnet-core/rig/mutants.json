@@ -54,7 +54,7 @@
     },
     {
       "id": "scheme-case-insensitive",
-      "defect": "the scheme matched case-insensitively, as AuthenticationHeaderValue parsing does, so `basic ...` signs in",
+      "defect": "the scheme matched case-insensitively, so `basic ...` signs in (the original's `Replace(\"Basic\",\"\")` is case-sensitive)",
       "file": "Web/Infrastructure/HomeCinemaAuthHandler.cs",
       "old": "tokens = tokens.Replace(\"Basic\", \"\").Trim();",
       "new": "tokens = tokens.Replace(\"Basic\", \"\", StringComparison.OrdinalIgnoreCase).Trim();",
@@ -110,7 +110,7 @@
     },
     {
       "id": "head-on-get",
-      "defect": "HEAD answered for GET actions, as ASP.NET Core's GET endpoints often are (Web API 2 answers 405)",
+      "defect": "HEAD added to the methods of GET actions (Web API 2 answers 405)",
       "file": "WebApi/Pipeline.cs",
       "old": "                    methods = new[] { conv ?? \"POST\" };",
       "new": "                    methods = conv == \"GET\" ? new[] { \"GET\", \"HEAD\" } : new[] { conv ?? \"POST\" };",

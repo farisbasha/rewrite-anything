@@ -23,8 +23,7 @@ IIS is measured there.
 - Keep Web API's pipeline order: route matching, then message handlers, then action selection (404, 405), then
   authorization filters, body binding, validation and the action (`webapi.01` to `webapi.04`). MVC's own selection,
   binding, formatters and `ProblemDetails` answer differently; put a small Web API layer in front of the actions.
-- Read authentication headers with the original's own string handling, not `AuthenticationHeaderValue` or an
-  ASP.NET Core authentication handler (`auth.01`).
+- Read authentication headers with the original's own string handling, case-sensitive where it is (`auth.01`).
 - Check what EF6 did that EF Core does not: a literal `TOP`, no lazy loading of an entity created with `new`,
   validation on save, its exception texts (`data.01` to `data.05`).
 - Take every message text from the source of the version the original pins (Web API, FluentValidation, EF6), never

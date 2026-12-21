@@ -1,0 +1,28 @@
+{
+  "schema": 0,
+  "id": "django-to-nestjs",
+  "title": "RealWorld (Conduit): Django Ninja to NestJS (node-postgres)",
+  "pack": "django-to-nestjs",
+  "config": "django-vs-nestjs.api.json",
+  "newImage": "rwa-dn-new",
+  "portDir": "port",
+  "outDir": "results",
+  "failOn": "any",
+  "stack": [
+    {
+      "id": "node",
+      "version": "22",
+      "probe": "node -p process.versions.node"
+    },
+    {
+      "id": "nestjs",
+      "version": "11.x",
+      "probe": "node -p \"require('/app/node_modules/@nestjs/core/package.json').version\""
+    },
+    {
+      "id": "pg",
+      "version": "8.x",
+      "probe": "node -p \"require('/app/node_modules/pg/package.json').version\""
+    }
+  ]
+}

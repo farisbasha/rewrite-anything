@@ -1,0 +1,65 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "html-to-react",
+  "original": {
+    "repo": "https://github.com/muhammad-usman-web-dev/edumaster-multi-page",
+    "sha": "7abac751ef8e1f95b845a60d8a53db7d021cc083"
+  },
+  "kind": "prove",
+  "mode": "web",
+  "surface": "web",
+  "recorded": "2026-12-21T06:42:40.093Z",
+  "result": "pass",
+  "run": {
+    "id": "50740629187",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/50740629187",
+    "workflow": "Web proof (hosted)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "a011c28b914f2f156bd361fde9330c8c9c0037d3"
+  },
+  "port": {
+    "sha": "a011c28b914f2f156bd361fde9330c8c9c0037d3",
+    "tree": "4bd813194ac854202848b6fdfbae8d2bf71f9c17"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "12db8d2c9aeb839cd535497d3cddf165061d2a27483f48405c8326debf76c08d",
+    "verdict": "pass",
+    "generated": "2026-12-21T06:41:51.521Z"
+  },
+  "stack": [
+    {
+      "id": "react",
+      "version": "19.3.1"
+    },
+    {
+      "id": "react-router",
+      "version": "7.18.8"
+    },
+    {
+      "id": "vite",
+      "version": "6.4.6"
+    },
+    {
+      "id": "chrome",
+      "version": "Google Chrome 159.0.8154.58"
+    },
+    {
+      "id": "node",
+      "version": "v22.24.0"
+    },
+    {
+      "id": "runner",
+      "version": "ubuntu26 20261214.36.1"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:12db8d2c9aeb839cd535497d3cddf165061d2a27483f48405c8326debf76c08d"
+  },
+  "waivers": 0
+}

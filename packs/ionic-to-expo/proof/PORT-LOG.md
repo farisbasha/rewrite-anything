@@ -121,7 +121,10 @@ Written while porting, not after. Card `harness/contrib/pack/3-port.md`.
    form now matches). What fails, by cause, every screen in both appearances: text ink on all eight failing screens
    (glyph advances; font sizes rounded up to whole device pixels, which explains the 20px and 14px toolbar titles and
    buttons of the filter, the 14px menu headers and the 12px error texts; the fractional line pitch of the About, tutorial, session
-   and speaker paragraphs), the photos' resampling on tutorial, about and speakers (open: not yet tied to a source rule),
+   and speaker paragraphs), the photos on tutorial, about and speakers (open; on the first tutorial slide the port's
+   image is a plain bilinear 420 to 864 px upscale at (108, 590), mean error 0.03 against that model, while the original
+   fits best as about 865.5 px at (108.25, 589.75), error 0.2: a geometry difference of about 1.5 px, not a filter, cause
+   not found yet; `.slide-image { max-width: 80% }` of a 411.43px slide gives 864),
    and the rows behind the tab bar on schedule and speakers. Elements otherwise match. The error texts' 16 dp boxes in
    the original (14.1 in the port, both centred on the line) are not explained yet.
 

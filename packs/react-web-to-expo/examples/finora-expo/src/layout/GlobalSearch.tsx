@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { BackHandler, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native'
+import type { HostInstance } from 'react-native'
 import { useEffect } from 'react'
 import { useRouter } from 'expo-router'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -38,7 +39,7 @@ export function GlobalSearch() {
   const [query, setQuery] = useState('')
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [anchor, setAnchor] = useState<{ x: number; y: number; w: number } | null>(null)
-  const buttonRef = useRef<View>(null)
+  const buttonRef = useRef<HostInstance>(null)
 
   const results = useMemo(() => {
     const q = query.trim()

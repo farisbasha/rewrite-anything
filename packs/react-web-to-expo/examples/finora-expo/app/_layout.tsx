@@ -23,11 +23,11 @@ const RwaTree = __DEV__ && process.env.EXPO_PUBLIC_RWA_TREE === '1' ? require('.
  * current route (routing.12). One route is mounted at a time (`Slot`), as react-router renders one `<Outlet/>`.
  */
 export default function RootLayout() {
-  const [fontsLoaded] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold })
+  const [fontsLoaded, fontError] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold })
   const root = (
     <SafeAreaProvider>
       <FinanceProvider>
-        {(ready) => (ready && fontsLoaded ? <Themed /> : null)}
+        {(ready) => (ready && (fontsLoaded || fontError) ? <Themed /> : null)}
       </FinanceProvider>
     </SafeAreaProvider>
   )

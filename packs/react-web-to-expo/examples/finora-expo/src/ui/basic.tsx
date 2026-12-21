@@ -64,7 +64,7 @@ function variantStyle(v: Variant, c: Palette): { box: ViewStyle; fg: string } {
 }
 
 /** SIZE_CLASSES of Button.tsx: sm h-8 px-3 text-xs gap-1.5, md h-9.5 px-4 text-sm gap-2, lg h-11 px-5 text-sm gap-2. */
-const SIZES: Record<Size, { height: number; px: number; gap: number; text: typeof TEXT.sm; icon: number }> = {
+const SIZES: Record<Size, { height: number; px: number; gap: number; text: { fontSize: number; lineHeight: number }; icon: number }> = {
   sm: { height: 32, px: 12, gap: 6, text: TEXT.xs, icon: 14 },
   md: { height: 38, px: 16, gap: 8, text: TEXT.sm, icon: 16 },
   lg: { height: 44, px: 20, gap: 8, text: TEXT.sm, icon: 16 },

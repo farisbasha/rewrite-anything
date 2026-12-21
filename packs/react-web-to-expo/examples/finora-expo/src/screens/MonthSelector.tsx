@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
+import type { HostInstance } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Portal } from '../ui/Portal'
 import { Calendar, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react-native'
@@ -19,7 +20,7 @@ export function MonthSelector({ value, onChange }: { value: string; onChange: (m
   const c = useColors()
   const [open, setOpen] = useState(false)
   const [anchor, setAnchor] = useState<{ x: number; y: number } | null>(null)
-  const rowRef = useRef<View>(null)
+  const rowRef = useRef<HostInstance>(null)
   const insets = useSafeAreaInsets()
   const currentMonth = currentMonthKey()
 

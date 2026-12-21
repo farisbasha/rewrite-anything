@@ -625,6 +625,30 @@
       "clause": "\"Usage of the Svelte logo must not give the impression or implication that the Svelte project (or any contributor to the project) is sponsoring or endorsing any other project, service, product or organization.\" \"Usage of the Svelte logo, to indicate, imply or assert compatibility or operability with the Svelte library, must be accurate and done in good faith.\"",
       "source": "simple-icons",
       "logoColour": "official"
+    },
+    {
+      "id": "aspnet-webapi",
+      "name": "ASP.NET Web API",
+      "category": "backend",
+      "decision": "text",
+      "simpleIconsSlug": null,
+      "guidelineUrl": "https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks",
+      "checked": "2026-12-21",
+      "reason": "Microsoft trademark guidelines: no use of Microsoft logos, icons or designs; the word marks may be used without alteration in text to refer to the products. Text only.",
+      "owner": "Microsoft Corporation",
+      "clause": "\"Don't use Microsoft's logos, icons, or designs, in any manner.\"; \"Use without alteration in text to refer to Microsoft and its products and services.\""
+    },
+    {
+      "id": "aspnet-core",
+      "name": "ASP.NET Core",
+      "category": "backend",
+      "decision": "text",
+      "simpleIconsSlug": null,
+      "guidelineUrl": "https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks",
+      "checked": "2026-12-21",
+      "reason": "Microsoft trademark guidelines: no use of Microsoft logos, icons or designs; the word marks may be used without alteration in text to refer to the products. Text only.",
+      "owner": "Microsoft Corporation",
+      "clause": "\"Don't use Microsoft's logos, icons, or designs, in any manner.\"; \"Use without alteration in text to refer to Microsoft and its products and services.\""
     }
   ]
 }

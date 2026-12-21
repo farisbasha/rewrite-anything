@@ -161,6 +161,7 @@ export const KINDS = [
     rows: [
       { from: 'express', to: ['fastify', 'hono', 'nestjs'], packs: ['express-to-fastify', 'express-to-hono', 'express-to-nestjs'], each: true },
       { from: 'nextjs', fromLabel: 'Next.js API', to: ['express', 'fastify', 'hono'], packs: ['nextjs-api-to-express', 'nextjs-api-to-fastify', 'nextjs-api-to-hono'], each: true },
+      { from: 'aspnet-webapi', fromLabel: 'ASP.NET Web API 2', to: ['aspnet-core'], packs: ['aspnet-webapi2-to-aspnet-core'] },
     ],
   },
   {
@@ -283,6 +284,8 @@ const OVERVIEW_LABELS = {
   'codeigniter-to-laravel': { from: 'CodeIgniter®' },
   // the Rust column is the narrowest; "experimental" needs the room the long names take
   'rails-to-axum': { from: 'Rails', to: 'Axum' },
+  // "ASP.NET Web API" and "ASP.NET Web API 2" spill out of the column next to "ASP.NET Core" and the result
+  'aspnet-webapi2-to-aspnet-core': { from: 'Web API 2' },
 };
 
 /** The overview: every verified migration by kind, in one poster. */
@@ -292,7 +295,7 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
   const GROUPS = [
     [
       ['Web frontend', ['vue-to-react', 'vue2-to-vue3', 'angular-to-react', 'angular-to-vue', 'angularjs-to-react', 'angularjs-to-angular', 'jquery-to-react', 'backbone-to-react', 'ember-to-react', 'react-vite-to-nextjs', 'react-to-svelte', 'gatsby-to-nextjs', 'cra-to-vite', 'nuxt2-to-nuxt3']],
-      ['Backend and API', ['express-to-fastify', 'express-to-hono', 'express-to-nestjs', 'nextjs-api-to-express', 'nextjs-api-to-fastify', 'nextjs-api-to-hono', 'spring-to-ktor', 'express-to-fastapi', 'spring-to-fastapi']],
+      ['Backend and API', ['express-to-fastify', 'express-to-hono', 'express-to-nestjs', 'nextjs-api-to-express', 'nextjs-api-to-fastify', 'nextjs-api-to-hono', 'spring-to-ktor', 'express-to-fastapi', 'spring-to-fastapi', 'aspnet-webapi2-to-aspnet-core']],
       ['Backend, to Rust and Go', ['express-to-axum', 'spring-to-axum', 'django-to-axum', 'flask-to-axum', 'laravel-to-axum', 'rails-to-axum', 'express-to-go', 'spring-to-go', 'laravel-to-go', 'django-to-go', 'rails-to-go']],
     ],
     [

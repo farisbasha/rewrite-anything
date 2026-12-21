@@ -54,6 +54,8 @@ also quotes the clause of the guideline it relies on.
 | Vite | text | name as text | [guideline](https://vite.dev/team) | 2026-12-18 |  |
 | Nuxt | text | name as text | [guideline](https://nuxt.com/design-kit) | 2026-12-19 |  |
 | Svelte | logo | simple-icons 16.41.0 [`svelte`](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/svelte.svg) (CC0 artwork) | [guideline](https://github.com/sveltejs/branding) | 2026-12-21 |  |
+| ASP.NET Web API | text | name as text | [guideline](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks) | 2026-12-21 |  |
+| ASP.NET Core | text | name as text | [guideline](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks) | 2026-12-21 |  |
 
 ## Why, for decisions made after a closer reading
 

@@ -49,6 +49,8 @@ export const TECH = {
   ktor: 'kotlin',
   nuxt2: 'nuxt',
   nuxt: 'nuxt',
+  'aspnet-webapi': 'aspnet-webapi',
+  'aspnet-core': 'aspnet-core',
 };
 
 // poster names: the framework, not its parts ("Android Views (XML layouts, Activities, Fragments)" is "Android Views")

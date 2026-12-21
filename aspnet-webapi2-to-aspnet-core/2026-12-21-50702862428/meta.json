@@ -1,0 +1,57 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "aspnet-webapi2-to-aspnet-core",
+  "original": {
+    "repo": "https://github.com/chsakell/spa-webapi-angularjs",
+    "sha": "eab08c8c4003f9c4054b4656849d59b57510c57c"
+  },
+  "kind": "prove",
+  "mode": "api",
+  "surface": "api",
+  "recorded": "2026-12-21T01:06:25.093Z",
+  "result": "pass",
+  "run": {
+    "id": "50702862428",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/50702862428",
+    "workflow": "API proof (hosted)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "117a02b2a5320556173e17350eb29118429ecfee"
+  },
+  "port": {
+    "sha": "117a02b2a5320556173e17350eb29118429ecfee",
+    "tree": "1028c3a7ec30aa924ef7db9e9de31fb6a6955d6e"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "50cdd04547a2c0f985c2f254ad1a1194a54a0ed0da3ed0faaa40e5417acb053a",
+    "verdict": "pass",
+    "generated": "2026-12-21T01:05:38.002Z"
+  },
+  "stack": [
+    {
+      "id": "dotnet",
+      "version": "10.0.405"
+    },
+    {
+      "id": "aspnet-core",
+      "version": "10.0.x"
+    },
+    {
+      "id": "ef-core",
+      "version": "10.0.16"
+    },
+    {
+      "id": "newtonsoft-json",
+      "version": "13.0.4"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:50cdd04547a2c0f985c2f254ad1a1194a54a0ed0da3ed0faaa40e5417acb053a"
+  },
+  "waivers": 0
+}

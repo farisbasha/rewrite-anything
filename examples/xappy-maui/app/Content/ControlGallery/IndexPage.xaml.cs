@@ -11,7 +11,8 @@ namespace Xappy.ControlGallery
         public IndexPage()
         {
             InitializeComponent();
-            if (Defects.D04) ViewsHeading.Style = (Style)Application.Current.Resources["TextSubHead"];
+            // TryGetValue: the indexer does not reach a style two merged dictionaries deep (ResourceDictionary.ContainsKey)
+            if (Defects.D04 && Application.Current.Resources.TryGetValue("TextSubHead", out var subHead)) ViewsHeading.Style = (Style)subHead;
 
             BindingContext = new IndexPageViewModel();
         }

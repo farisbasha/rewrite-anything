@@ -2,6 +2,26 @@
 
 ## Unreleased
 
+## 0.5.0 (2026-12-21)
+
+### Added
+
+- `rwa setup [--to <target>]`: the first command an agent runs. It finds the agent it runs in (Claude Code, Codex, Cursor, Gemini CLI by their documented variables; else the agent files in the project; else all), writes its rules, MCP entry and, for Claude Code, the rwa-loop skill and the pack skill into `.claude/skills/`, and prints what to run next in the same session. `rwa --help`, the README (the npm page) and llms.txt now open with the steps for an agent, so "install rewrite-anything from npm and use it to migrate this app to Fastify" is enough to start. Also: `rwa init --agent gemini|auto` (the default `all` now also writes `GEMINI.md` and `.gemini/settings.json`), the MCP tool `start_migration` (`rwa start --to <target>` for MCP-only agents), and the rwa-loop skill says how to start without an install or a migration.
+- `django-to-nestjs` pack (Django to NestJS): pre-registration of its API proof on the Django Ninja RealWorld original.
+
+### Fixed
+
+- Shared RealWorld edge corpus: the article with two tags is now the middle one of the feed. On an original that pages the
+  rows of an article-and-tag join (the Spring Boot RealWorld original), page two of the feed started inside the first
+  article's tags, so the tag it showed followed random tag ids and spring-to-nestjs failed one run in four
+  (scheduled run 50784041375). The feed, list, prefix-tag and favourite cases are unchanged otherwise.
+- App check: an `aria-hidden` text that is also off screen (a chart library's measuring span) is no longer asked for as a screen-reader label; a text inside a control belongs to the control the tree puts it in, not to a smaller control of a dialog or drawer lying over it; and the Android capture no longer reads an empty labelled field's name from the screen as its typed value.
+
+### Docs
+
+- Posters: `html-to-react` (a hand-written HTML site to React) in the web frontend kind and the overview; HTML is named as text (an
+  open standard, no logo).
+
 ## 0.4.0 (2026-12-21)
 
 ### Added

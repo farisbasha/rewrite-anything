@@ -1,0 +1,49 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "spring-to-go",
+  "original": {
+    "repo": "https://github.com/gothinkster/spring-boot-realworld-example-app",
+    "sha": "ee17e31aafe733d98c4853c8b9a74d7f2f6c924a"
+  },
+  "kind": "repro",
+  "mode": "api",
+  "surface": "api",
+  "recorded": "2026-12-21T13:25:01.658Z",
+  "result": "pass",
+  "run": {
+    "id": "50784041375",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/50784041375",
+    "workflow": "Proof schedule",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "4c19105f5d236733baf76ad044457ccd354eef38"
+  },
+  "port": {
+    "sha": "4c19105f5d236733baf76ad044457ccd354eef38",
+    "tree": "2ac777b62a7fe58db5f45ebb6dd8aeda54b2e3e8"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "91da1692b6d37ebab907807089e6eedce34a7f195f40698f5a4950f95ab11027",
+    "verdict": "pass",
+    "generated": "2026-12-21T13:02:56.124Z"
+  },
+  "stack": [
+    {
+      "id": "go",
+      "version": "go1.26.12"
+    },
+    {
+      "id": "modernc-sqlite",
+      "version": "v1.64.0"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:91da1692b6d37ebab907807089e6eedce34a7f195f40698f5a4950f95ab11027"
+  },
+  "waivers": 1
+}

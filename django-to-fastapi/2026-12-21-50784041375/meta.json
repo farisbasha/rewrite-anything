@@ -1,0 +1,49 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "django-to-fastapi",
+  "original": {
+    "repo": "https://github.com/c4ffein/realworld-django-ninja",
+    "sha": "33b88f12b9d1b67bf26c330d5d293478fc97d797"
+  },
+  "kind": "repro",
+  "mode": "api",
+  "surface": "api",
+  "recorded": "2026-12-21T13:24:57.129Z",
+  "result": "pass",
+  "run": {
+    "id": "50784041375",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/50784041375",
+    "workflow": "Proof schedule",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "4c19105f5d236733baf76ad044457ccd354eef38"
+  },
+  "port": {
+    "sha": "4c19105f5d236733baf76ad044457ccd354eef38",
+    "tree": "0041d02cb6f41aef54fc4c197fe07adfe6b22294"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "fb64ac256d095462a5159e05a6c74813a35f4f782b91d06868da9085550f919d",
+    "verdict": "pass",
+    "generated": "2026-12-21T11:57:26.573Z"
+  },
+  "stack": [
+    {
+      "id": "fastapi",
+      "version": "0.168.1"
+    },
+    {
+      "id": "python",
+      "version": "3.12.16"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:fb64ac256d095462a5159e05a6c74813a35f4f782b91d06868da9085550f919d"
+  },
+  "waivers": 0
+}

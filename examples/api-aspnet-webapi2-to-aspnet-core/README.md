@@ -22,8 +22,10 @@ lists them, with the IIS answer next to each. A judge job on Windows would need 
 |---|---|---|---|---|
 | Web API 5.2.2 + EF 6.1.3 + Json.NET 6 on Mono 6.12 (xsp4), SQL Server 2022 | ASP.NET Core 10 + EF Core 10.0.16 + Json.NET 13, same schema and SQL Server | 587 of 587 (verdict `pass`) | 0 / 0 / 0, no waiver | 0 of 537 requests differ between two runs of the original |
 
-The branch run is [50695846513](https://github.com/farisbasha/rewrite-anything/actions/runs/50695846513) (port and
-rig at commit 43c0cfe5). It covered 109 requests and 428 generated probes per side (537), 7 database tables and 43
+The ledger run is [50702862428](https://github.com/farisbasha/rewrite-anything/actions/runs/50702862428), from `main`
+(commit 117a02b2, entry `aspnet-webapi2-to-aspnet-core/2026-12-21-50702862428` on the `proofs` branch, attested). The
+branch run before the merge ([50695846513](https://github.com/farisbasha/rewrite-anything/actions/runs/50695846513))
+gave the same numbers. The ledger run covered 109 requests and 428 generated probes per side (537), 7 database tables and 43
 access-matrix rows. The tables hold 4 users, 101 customers, 17 movies, 17 stock rows, 2 rentals, 4 logged errors and
 7 genres on each side. Results:
 - the report: [results/proof-report.v0.json](results/proof-report.v0.json);

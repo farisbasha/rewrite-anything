@@ -5,9 +5,10 @@
 - Board: [report.html](../../../examples/api-aspnet-webapi2-to-aspnet-core/results/report.html).
 - Agent file: `findings.json`, next to them.
 
-They come from the hosted workflow "API proof (hosted)" on a GitHub-hosted ubuntu runner: branch run
-[50695846513](https://github.com/farisbasha/rewrite-anything/actions/runs/50695846513), port and rig at commit
-43c0cfe5. The ledger run from `main` follows the merge.
+They come from the hosted workflow "API proof (hosted)" from `main`, on a GitHub-hosted ubuntu runner: ledger run
+[50702862428](https://github.com/farisbasha/rewrite-anything/actions/runs/50702862428). Its entry is
+`aspnet-webapi2-to-aspnet-core/2026-12-21-50702862428` on the `proofs` branch (attested, judge and port commit
+117a02b2).
 
 Status: computed from the proof ledger, never written here. See
 [the style guide](https://github.com/farisbasha/rewrite-anything/blob/main/docs/packs/STYLE.md).
@@ -20,7 +21,8 @@ Status: computed from the proof ledger, never written here. See
   side;
 - 43 access-matrix rows.
 
-Noise floor: 0 of 537 requests differ between two runs of the original.
+Noise floor: 0 of 537 requests differ between two runs of the original. The branch run before the merge
+([50695846513](https://github.com/farisbasha/rewrite-anything/actions/runs/50695846513), commit 43c0cfe5) gave the same numbers.
 
 **The original is the Mono-hosted one** (xsp4 4.7.1 on Mono 6.12), not IIS. The answers that belong to that host
 are listed in [mappings/original.md](../mappings/original.md) with the IIS answer next to each.

@@ -59,6 +59,8 @@ namespace Xappy
                 handler.PlatformView.SetMinimumWidth(0);
                 handler.PlatformView.SetMinimumHeight(0);
             });
+            // Grid and StackLayout place children that are not Fill as Xamarin.Forms did (FormsLayoutManagers.cs)
+            Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddSingleton<Microsoft.Maui.Controls.ILayoutManagerFactory, FormsLayoutManagerFactory>(builder.Services);
             return builder.Build();
         }
     }

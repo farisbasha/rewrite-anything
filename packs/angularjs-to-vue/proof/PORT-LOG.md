@@ -57,6 +57,18 @@ difference, one entry. Card `harness/contrib/pack/3-port.md`.
 - 11. While porting (PORT-NOTES 9): the original logs the resolved profile (`profile.controller.js:8`, `console.log`) when someone
   is signed in. Kept, since the console is compared.
 
+- 12. First complete run, web-proof.yml 50846478597 on `feeaeaa2` (the port before any fix): **50 of 52 pass**. Structure,
+  pixel (budget 0 px, the original's noise floor) and console pass in 25 of 26 states at both viewports; `home-page-2` fails at
+  both (desktop-1280: structure 76/81 matched, pixel 8,938 px; galaxy-a22-5g: structure 37/40, pixel 3,054 px), with page 1's
+  list where page 2's should be. Cause, found by running the judge's capture of that one state locally with the mock's requests
+  logged: no `offset=10` request is made. The pagination's `<a class="page-link" href="">` had a Vue `@click.prevent` and its
+  `<li>` the `changePage` handler; Vue 3.5 runtime-dom (`runtime-dom.esm-bundler.js:832-873`) stamps the event with `Date.now()`
+  at the first Vue handler and skips an ancestor's handler attached at that same time or later. Under the proof's frozen clock
+  every `Date.now()` is equal, so the `<li>` handler never ran. Fix from the original: AngularJS cancels the empty-`href` click
+  with the `a` directive's own native listener (`htmlAnchorDirective`, angular.js 1.5.11), so the port does the same
+  (`src/lib/emptyHref.js`, `v-empty-href` on the pagination link). Only the pagination nests an empty-`href` link in an element
+  with a click handler (checked: every `ng-click` of the original's templates). Rule `forms.08` amended.
+
 ## Turned into rules
 
 - routing.12: from entry 1
@@ -69,6 +81,7 @@ difference, one entry. Card `harness/contrib/pack/3-port.md`.
 - routing.13: amended from entry 7
 - routing.08: amended from entry 8
 - routing.12: amended from entry 9
+- forms.08: amended from entry 12
 
 ## Not turned into rules
 

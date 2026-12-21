@@ -25,7 +25,7 @@ function changePage(number) {
       v-for="pageNumber in pageRange(totalPages)" :key="pageNumber"
       @click="changePage(pageNumber)">
 
-      <a class="page-link" href="" @click.prevent>{{ pageNumber }}</a>
+      <a class="page-link" href="" v-empty-href>{{ pageNumber }}</a>
 
     </li>
 

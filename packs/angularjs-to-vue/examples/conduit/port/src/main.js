@@ -11,6 +11,7 @@ import App from './App.vue';
 import { createAppRouter } from './router/index.js';
 import { vNgModel } from './lib/ngModel.js';
 import { vSref } from './lib/sref.js';
+import { vEmptyHref } from './lib/emptyHref.js';
 
 const pinia = createPinia();
 const router = createAppRouter(pinia);
@@ -20,6 +21,7 @@ app.use(pinia);
 app.use(router);
 app.directive('ng-model', vNgModel);
 app.directive('sref', vSref);
+app.directive('empty-href', vEmptyHref);
 
 const host = document.querySelector('body > div[ui-view]');
 app.mount(host);

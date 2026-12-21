@@ -43,8 +43,14 @@ Planted defects ([DEFECTS.md](DEFECTS.md), run 50710696272, light): **3 of 4 jud
 faithful port passes; d16, the user name in bold, missed). The other 14 sit on screens the faithful port already fails and are not
 judged; three of them (d05, d10, d12) score caught on the faithful build too and are reported as not evidence.
 
-Open items: the tutorial, About and speakers photos; the error texts' 16 dp boxes; whether TalkBack announces a
-field's label through `accessibilityLabelledBy` (not checked on a device).
+Ledger run [50745238898](https://github.com/farisbasha/rewrite-anything/actions/runs/50745238898) (`main` at `9bae036a`,
+the same port, light, recorded on the `proofs` branch): **fail**, 4 of 12 screens pass (the same screens and scores as
+iteration 5 light) and 2 of 19 flow checkpoints; about-popover stopped on the port before its second checkpoint once
+(PORT-LOG 20). The pack stays experimental.
+
+Open items (PORT-LOG 19, 20): the tutorial, About and speakers photos (a layout viewport about 0.6 CSS px wider than the
+window fits the tutorial image, not shown from source); the error texts' 16 dp boxes; whether TalkBack announces a
+field's label through `accessibilityLabelledBy` (not checked on a device); the about-popover stop in the ledger run.
 
 ## Known differences
 

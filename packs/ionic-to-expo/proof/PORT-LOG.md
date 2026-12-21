@@ -128,6 +128,37 @@ Written while porting, not after. Card `harness/contrib/pack/3-port.md`.
    and the rows behind the tab bar on schedule and speakers. Elements otherwise match. The error texts' 16 dp boxes in
    the original (14.1 in the port, both centred on the line) are not explained yet.
 
+19. After iteration 5, the three open items checked against source before any change (no port change, no run).
+   - Tutorial photo: fitting the original's first slide with bilinear, Mitchell and Catmull-Rom models of the 420 px asset
+     gives the lowest error with bilinear in every geometry (at 864 px at (108, 590): 1.66, 1.67, 1.74; at 865.5 px at
+     (108.25, 589.75): 0.20, 0.28, 0.45), so the difference is the drawn size, not the filter. Not a page-wide scale: the
+     image top is where the port puts it (589.75 against 590), and on the login page (ledger run 50745238898) the
+     left-anchored Login button has the same edges in both captures (55 and 525 px) while the centred logo and the
+     right-hand Signup button sit 1 px further right in the original (logo ink 344 to 737 against 343 to 736, Signup 558
+     to 1020 against 557 to 1019). That fits a layout viewport about 0.6 CSS px wider than the 411.43 dp window: 80 % of
+     412 is 865.2 px, centred at 540.75. Chromium on Android does size the page in whole DIPs in places
+     (`ViewAndroid::OnSizeChangedInternal`: `std::ceil(size_device_px.width() / scale)`, 1080 / 2.625 gives 412;
+     `PhysicalDisplayAndroid`: display bounds by `scaleToEnclosingRect`, so `screen.width` 412), but current Blink lays the
+     main frame out at the device-pixel size the browser sends (`new_size_device_px` from
+     `RenderWidgetHostViewAndroid::GetRequestedRendererSizeDevicePx`, 1080 px; `WebViewImpl::UpdateMainFrameLayoutSize`),
+     and the WebView version on the emulator image is not recorded. Without that version's source the port keeps
+     411.43: a lead, not a change.
+   - Error texts' 16 dp boxes: the node is the `.error-text` div with `role="alert"` (`renderHintText` in @ionic/core
+     9.1.0 components/ion-input.js), 12px (`.input-bottom { font-size: 0.75rem }`), no line-height set on it or on any
+     ancestor in Ionic 9.1's CSS or the app's SCSS, so `line-height: normal`: about 14.1 CSS px (37 device px) from
+     Roboto's hhea metrics. Chromium reports CSS px 332 to 348, so the box is more than 15 CSS px. Not explained; no
+     change.
+   - `accessibilityLabelledBy`: in React Native 0.88.2 ReactEditText always installs a ReactAccessibilityDelegate
+     (ReactEditText.kt), whose `onInitializeAccessibilityNodeInfo` looks the label view up by `nativeID` and calls
+     `setLabeledBy` (ReactAccessibilityDelegate.kt). That TalkBack then reads the label was not checked on a device.
+20. Ledger run [50745238898](https://github.com/farisbasha/rewrite-anything/actions/runs/50745238898), `main` at
+   `9bae036a` (judge and port; the port is unchanged since iteration 5's `2ed3c9cd`), light, recorded on the `proofs`
+   branch (`ionic-to-expo/2026-12-21-50745238898`, attested): verdict **fail**. Screens 4 of 12 pass (login, signup,
+   support, account), speaker close, 7 fail, the same as iteration 5 light (About 90.31 % against 90.34 %). Flow
+   checkpoints 2 of 19, against 3 of 19 in iteration 5 light: on the port, about-popover stopped at step 9 (tap "More
+   options", which is in the port's 01-about elements) with an empty Maestro log, so 02-popover and 03-support were not
+   reached; in iteration 5 the same port reached both. One occurrence, cause not known; the run was not repeated.
+
 ## Turned into rules
 
 - pre-port.04: from entry 1
@@ -143,6 +174,8 @@ Written while porting, not after. Card `harness/contrib/pack/3-port.md`.
 
 ## Not turned into rules
 
-- The tutorial, About and speakers photos (entry 18): measured, cause not found.
-- The error texts' 16 dp boxes in the original (entry 18): not explained.
+- The tutorial, About and speakers photos (entries 18, 19): measured; a wider layout viewport fits, not shown from source.
+- The error texts' 16 dp boxes in the original (entries 18, 19): not explained.
+- `accessibilityLabelledBy` (entry 19): the code path is read, TalkBack not checked on a device.
+- The about-popover stop in the ledger run (entry 20): one occurrence, cause not known.
 - The speaker photo decode change (entry 13): it changed nothing and was taken out.

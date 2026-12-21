@@ -107,3 +107,6 @@ See `proof/finora/LAUNCH.md` for the last table and its run id; fixes between la
    Also checked in the screenshots: add-invalid shows the three messages; transactions-no-match shows "Showing 0 of 159" and
    the empty state; the drawer, budgets dialogs, analytics, recurring and settings draw. The Rent rows' shirt icon is the
    original's fallback for a category that is not in the list (`categories.ts`).
+2. Run 50697595781 (commit bb883408): every route opens and all 12 states are reached. With a dialog open the header is now
+   under the scrim (add, add-invalid, budgets-create, budgets-delete); the other states unchanged; no error in the log. This is
+   the table in `proof/finora/LAUNCH.md`.

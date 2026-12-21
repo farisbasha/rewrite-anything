@@ -208,6 +208,7 @@ export const KINDS = [
       { from: 'expo', to: ['swiftui'], packs: ['expo-to-swiftui'] },
       { from: 'expo', to: ['jetpack-compose'], packs: ['expo-to-compose'] },
       { from: 'android', fromLabel: 'Android Views', to: ['jetpack-compose'], packs: ['android-views-to-compose'] },
+      { from: 'android', fromLabel: 'Android Views', to: ['flutter'], packs: ['android-views-to-flutter'] },
       { from: 'expo', to: ['flutter'], packs: ['expo-to-flutter'] },
       { from: 'flutter', to: ['expo'], packs: ['flutter-to-expo'] },
       { from: 'react-native', fromLabel: 'React Native (bare)', to: ['expo'], packs: ['react-native-to-expo'] },
@@ -280,6 +281,7 @@ export function kindPoster(k, f, size = { w: 1280, h: 640 }) {
 /** Overview rows whose names do not fit a column: "Android" alone would hide that the original is Android Views. */
 const OVERVIEW_LABELS = {
   'android-views-to-compose': { from: 'Android Views', to: 'Compose' },
+  'android-views-to-flutter': { from: 'Android Views', to: 'Flutter' },
   // the owner's guideline asks for the registration symbol (brand/tech/allowlist.json)
   'codeigniter-to-laravel': { from: 'CodeIgniter®' },
   // the Rust column is the narrowest; "experimental" needs the room the long names take
@@ -299,7 +301,7 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
       ['Backend, to Rust and Go', ['express-to-axum', 'spring-to-axum', 'django-to-axum', 'flask-to-axum', 'laravel-to-axum', 'rails-to-axum', 'express-to-go', 'spring-to-go', 'laravel-to-go', 'django-to-go', 'rails-to-go']],
     ],
     [
-      ['Mobile', ['expo-to-swiftui', 'expo-to-compose', 'expo-to-flutter', 'flutter-to-expo', 'android-views-to-compose']],
+      ['Mobile', ['expo-to-swiftui', 'expo-to-compose', 'expo-to-flutter', 'flutter-to-expo', 'android-views-to-compose', 'android-views-to-flutter']],
       ['Full-stack and CMS', ['nextjs-to-laravel', 'symfony-to-laravel', 'wordpress-to-nextjs', 'wordpress-to-laravel', 'codeigniter-to-laravel']],
       ['Backend, other languages', ['django-to-express', 'django-to-fastapi', 'flask-to-fastapi', 'laravel-to-express', 'spring-to-nestjs', 'rails-to-express']],
     ],

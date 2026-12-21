@@ -212,6 +212,14 @@
     {
       "report": "plugins/rewrite-anything/skills/rewrite-anything-android-views-to-flutter/proof/proof-report.dark.v0.json",
       "reason": "Branch run report of the Minimal-Todo Flutter port (hosted android-proof run 50701837583, counted run 2, dark); the ledger run on main replaces it. Its captures were not committed, so it is shown as recorded and not re-judged here. (plugin copy of packs/android-views-to-flutter/proof/proof-report.dark.v0.json)"
+    },
+    {
+      "report": "packs/xamarin-forms-to-maui/proof/proof-report.v0.json",
+      "reason": "Branch run report of the Xappy .NET MAUI port (hosted android-proof run 50701157857, light, noise floor on, red: 11 of 13 screens pass, 11 of 11 flow checkpoints); the ledger run on main replaces it. Its captures were not committed, so it is shown as recorded and not re-judged here."
+    },
+    {
+      "report": "plugins/rewrite-anything/skills/rewrite-anything-xamarin-forms-to-maui/proof/proof-report.v0.json",
+      "reason": "Branch run report of the Xappy .NET MAUI port (hosted android-proof run 50701157857, light, noise floor on, red: 11 of 13 screens pass, 11 of 11 flow checkpoints); the ledger run on main replaces it. Its captures were not committed, so it is shown as recorded and not re-judged here. (plugin copy of packs/xamarin-forms-to-maui/proof/proof-report.v0.json)"
     }
   ]
 }

@@ -5,7 +5,8 @@
 // Usage: node scripts/rejudge-expo.mjs [--origin recorded|measured] [--only <sample>] [--json <file>] [--rwa dist/src/cli.js]
 //          [--run <folder>]
 //   --origin measured (default)  where the raw dump and the uiautomator tree were kept (`raw/`), the frames of the port are placed
-//                                with the current `calibrateOrigin`; the other recordings keep the origin they were placed with
+//                                with the current `calibrateOrigin` and its fields' typed texts read with the current `fieldTexts`;
+//                                the other recordings keep the origin they were placed with
 //   --origin recorded            every recording as it was judged
 //   --run <folder>               instead of the committed samples: a downloaded expo-dev-proof artifact (web-a, web-b, native-a,
 //                                native-b). Only these hold screenshots; without them painted colours are not measured, and the
@@ -30,6 +31,32 @@ const { values } = parseArgs({
 const rwa = path.resolve(values.rwa);
 const { calibrateOrigin, rnTreeToTree } = await import(
   pathToFileURL(path.join(path.dirname(rwa), 'modes/app/structural/adapters/rn-tree.js')).href
+);
+/**
+ * The capture's step after `rnTreeToTree`: an uncontrolled field's typed text, from the screen. From the checker's own dist when it has
+ * `field-texts.js`; a checker before that kept the step in the capture snippet, copied here as it was (snippets/capture-android.mjs,
+ * #324 until #838).
+ */
+const fieldTexts = await import(
+  pathToFileURL(path.join(path.dirname(rwa), 'modes/app/drivers/android/field-texts.js')).href
+).then(
+  (m) => m.fieldTexts,
+  () => (tree, uia) => {
+    const inside = (a, b) => {
+      const x = a.rect.x + a.rect.w / 2;
+      const y = a.rect.y + a.rect.h / 2;
+      return x >= b.rect.x && x <= b.rect.x + b.rect.w && y >= b.rect.y && y <= b.rect.y + b.rect.h;
+    };
+    for (const it of tree.items) {
+      const l = it.look;
+      if (it.role !== 'textbox' || !l || l.value !== '') continue;
+      const on = uia.items.find((u) => u.role === 'textbox' && u.text && (inside(u, it) || inside(it, u)));
+      if (!on || on.text === l.placeholder?.text) continue;
+      l.value = on.text;
+      if (l.runs?.[0]) l.runs[0].text = on.text;
+      it.text = on.text;
+    }
+  },
 );
 const P = path.join(root, 'packs/react-web-to-expo/proof');
 /** web, port, [second web, second port] (noise pairs), and the raw native recordings when they were kept. */
@@ -69,6 +96,7 @@ function placed(dir, keptRaw) {
       navBarDp: uia.viewport.h - uia.contentBottom,
       origin,
     });
+    fieldTexts(tree, uia);
     fs.writeFileSync(path.join(out, `${name}.tree.json`), JSON.stringify(tree));
   }
   return { dir: out, how: 'measured again' };

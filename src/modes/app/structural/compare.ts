@@ -273,7 +273,12 @@ function coalesce(texts: Norm[], controls: Norm[]): Norm[] {
  * Gives every control the texts drawn on it (`inner`) and returns the texts that are on none. A text belongs to a control because
  * it is inside it in the tree, whatever the control's accessible name is: the "✕" of a button named "Delete" is drawn too.
  */
-function ownTexts(texts: Norm[], controls: Norm[], contentTop: number, parentOf?: Map<TreeItem, TreeItem>): Norm[] {
+function ownTexts(
+  texts: Norm[],
+  controls: Norm[],
+  contentTop: number,
+  parentOf?: Map<TreeItem, TreeItem>,
+): Norm[] {
   const held = new Map<Norm, Norm[]>();
   const free: Norm[] = [];
   for (const t of texts) {

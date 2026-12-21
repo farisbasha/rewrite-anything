@@ -29,13 +29,13 @@ person only where `rwa next` says a person decides: approving the plan, a waiver
 
 ## Quick start
 
-- **A.** `npm i -g rewrite-anything`, then tell your agent: *"Migrate this app to Fastify with the rewrite-anything CLI."*
-- **B.** Tell your agent: *"Install rewrite-anything from npm and use it to migrate this app to Fastify."*
+- **A.** Tell your agent: *"Install rewrite-anything from npm and use it to migrate this app to Fastify."*
+- **B.** Or `npm i -g rewrite-anything`, then tell your agent: *"Migrate this app to Fastify with the rewrite-anything CLI."*
 - **C.** Or drive it yourself: `rwa setup --to fastify`, `rwa start --to fastify`, then `rwa next` ([Try it](#try-it)).
 
 Any agent with a shell: Claude Code, Codex, Cursor, Copilot, Gemini CLI and others. The agent runs `rwa setup`, which
 finds the agent it runs in and writes its rules, skills and MCP entry, then follows `rwa next` and asks you only at the
-decisions (the plan, a waiver, a relock). Say "CLI" in A: told only "with rewrite-anything", Claude Code looked for a
+decisions (the plan, a waiver, a relock). Say "CLI" in B: told only "with rewrite-anything", Claude Code looked for a
 skill, found none and ported by hand in both live runs. Per agent and the live runs: [docs/agents.md](docs/agents.md).
 
 <p align="center">

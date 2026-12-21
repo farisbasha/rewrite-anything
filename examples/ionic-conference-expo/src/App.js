@@ -5,7 +5,7 @@ import { DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createStackNavigator } from '@react-navigation/stack';
 import React from 'react';
-import { Easing, StatusBar, View, useColorScheme } from 'react-native';
+import { Easing, Keyboard, StatusBar, View, useColorScheme } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MenuContext, MenuOverlay } from './AppMenu';
@@ -16,7 +16,7 @@ import { isLoggedIn, onUserEvent } from './services/user';
 import { PALETTES, ThemeContext } from './theme';
 import { ViewportContext, a11yHidden, h } from './ui/core';
 import { OverlayProvider, OverlayWindow } from './ui/overlays';
-import { TAB_BAR_HEIGHT, TabBar } from './ui/tabs';
+import { TabBar } from './ui/tabs';
 import AboutPage from './pages/About';
 import AccountPage from './pages/Account';
 import LoginPage from './pages/Login';
@@ -28,7 +28,6 @@ import SpeakerDetailPage from './pages/SpeakerDetail';
 import SpeakerListPage from './pages/SpeakerList';
 import SupportPage from './pages/Support';
 import TutorialPage from './pages/Tutorial';
-import { TabInset } from './ui/page';
 
 // utils/transition/md.transition.js: the entering page rises 40px and fades in (280ms, cubic-bezier(0.36,0.66,0.04,1));
 // going back the leaving page falls 40px and fades out (200ms, cubic-bezier(0.47,0,0.745,0.715))
@@ -75,16 +74,12 @@ const SpeakersTab = () =>
 // its own stack)
 const TabsPage = () =>
   h(
-    TabInset.Provider,
-    { value: TAB_BAR_HEIGHT },
-    h(
-      Tabs.Navigator,
-      { backBehavior: 'none', tabBar: (props) => h(TabBar, props), screenOptions: { headerShown: false, animation: 'none' } },
-      h(Tabs.Screen, { name: 'ScheduleTab', component: ScheduleTab }),
-      h(Tabs.Screen, { name: 'SpeakersTab', component: SpeakersTab }),
-      h(Tabs.Screen, { name: 'MapTab', component: MapPage }),
-      h(Tabs.Screen, { name: 'AboutTab', component: AboutPage }),
-    ),
+    Tabs.Navigator,
+    { backBehavior: 'none', tabBar: (props) => h(TabBar, props), screenOptions: { headerShown: false, animation: 'none' } },
+    h(Tabs.Screen, { name: 'ScheduleTab', component: ScheduleTab }),
+    h(Tabs.Screen, { name: 'SpeakersTab', component: SpeakersTab }),
+    h(Tabs.Screen, { name: 'MapTab', component: MapPage }),
+    h(Tabs.Screen, { name: 'AboutTab', component: AboutPage }),
   );
 
 const RootNavigator = ({ initialRouteName }) =>
@@ -101,8 +96,24 @@ const RootNavigator = ({ initialRouteName }) =>
 
 const toAppearance = (value) => ['system', 'light', 'dark'].find((choice) => choice === value);
 
+// The part of the IME above the navigation bar, 0 while it is hidden. RN's keyboardDidShow height is the IME inset minus
+// the system bars' (ReactRootView checkForKeyboardEvents), so the IME's top is this plus the navigation bar's inset.
+function useKeyboardHeight() {
+  const [height, setHeight] = React.useState(0);
+  React.useEffect(() => {
+    const show = Keyboard.addListener('keyboardDidShow', (e) => setHeight(Math.max(0, e.endCoordinates?.height ?? 0)));
+    const hide = Keyboard.addListener('keyboardDidHide', () => setHeight(0));
+    return () => {
+      show.remove();
+      hide.remove();
+    };
+  }, []);
+  return height;
+}
+
 function Shell() {
   const insets = useSafeAreaInsets();
+  const keyboardHeight = useKeyboardHeight();
   const systemScheme = useColorScheme();
   const [appearance, setAppearanceState] = React.useState(() => toAppearance(Preferences.getCached('appearance')) ?? 'system');
   const dark = appearance === 'dark' || (appearance === 'system' && systemScheme === 'dark');
@@ -194,7 +205,9 @@ function Shell() {
               ],
             }),
           ),
-          h(View, { style: { height: insets.bottom, backgroundColor: systemScheme === 'dark' ? '#303030' : '#fafafa' } }),
+          // With the IME shown the WebView ends at its top: Capacitor pads the decor view by the IME inset
+          // (SystemBars.java initWindowInsetsListener, `keyboardVisible ? imeInsets.bottom : ...`).
+          h(View, { style: { height: insets.bottom + keyboardHeight, backgroundColor: systemScheme === 'dark' ? '#303030' : '#fafafa' } }),
         ),
       ),
     ),

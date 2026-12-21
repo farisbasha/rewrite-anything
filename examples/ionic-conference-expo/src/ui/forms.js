@@ -321,7 +321,8 @@ export const SelectRow = ({ label, text, onPress }) => {
       onPress,
       accessibilityRole: 'button',
       accessibilityLabel: `${label}, ${text}`,
-      style: { flex: 1, minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', alignSelf: 'stretch' },
+      // ion-select: min-height 44px (select.scss), centred in the 48px item (item.scss `align-items: center`, inherited)
+      style: { flex: 1, minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', alignSelf: 'center' },
     },
     h(View, { importantForAccessibility: 'no-hide-descendants', style: { marginRight: 16 } }, h(T, { size: 16, color: theme.text, numberOfLines: 1 }, label)),
     h(

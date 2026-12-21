@@ -98,6 +98,8 @@ export default function SpeakerDetailPage({ navigation, route }) {
         transparent: true,
         color: '#ffffff',
         start: h(BackButton, { onPress: () => backOr(navigation, '/app/tabs/speakers') }),
+        // the end buttons sit in `@if (speaker())`, rendered after confService.load(): no .buttons-last-slot
+        endLastSlot: false,
         end: speaker
           ? [
               // [md]="'call-sharp'", [md]="'share-sharp'"

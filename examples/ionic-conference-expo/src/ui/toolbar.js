@@ -30,8 +30,10 @@ export const Header = ({ noBorder, overlay, children }) =>
 export const Footer = ({ children }) => h(View, { style: { zIndex: 10, boxShadow: SHADOW.header } }, children);
 
 /** ion-toolbar: min-height 56px, flex row, items centred (toolbar.md.css). `transparent`: --background transparent;
- * `color`: --color (white over the photos). */
-export const Toolbar = ({ start, end, children, transparent, color }) => {
+ * `color`: --color (white over the photos). `endLastSlot`: the end buttons carry `.buttons-last-slot` (4px end margin,
+ * toolbar.md.scss); the toolbar sets that class once, in componentWillLoad (toolbar.tsx), so end buttons rendered later
+ * (inside an `@if` that waits for data) never get it. */
+export const Toolbar = ({ start, end, children, transparent, color, endLastSlot = true }) => {
   const theme = useTheme();
   return h(
     ToolbarColor.Provider,
@@ -49,7 +51,7 @@ export const Toolbar = ({ start, end, children, transparent, color }) => {
       // slot="start" (order 2), the title (order 3, flex 1), slot="end" (order 6)
       start ? h(View, { style: { flexDirection: 'row', alignItems: 'center', marginLeft: 4 } }, start) : null,
       h(View, { style: { flex: 1, minWidth: 0 } }, children ?? null),
-      end ? h(View, { style: { flexDirection: 'row', alignItems: 'center', marginRight: 4 } }, end) : null,
+      end ? h(View, { style: { flexDirection: 'row', alignItems: 'center', marginRight: endLastSlot ? 4 : 0 } }, end) : null,
     ),
   );
 };

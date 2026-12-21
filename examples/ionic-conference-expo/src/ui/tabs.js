@@ -23,12 +23,7 @@ export function TabBar({ state, navigation }) {
     View,
     {
       accessibilityRole: 'tablist',
-      // laid over the bottom of the tab pages (ui/page.js TabInset): pages end above it, fullscreen content runs under it
       style: {
-        position: 'absolute',
-        left: 0,
-        right: 0,
-        bottom: 0,
         // content-box: 56px inside a 1px top border drawn in device pixels (cssBorder)
         height: TAB_BAR_HEIGHT,
         borderTopWidth: cssBorder(1),

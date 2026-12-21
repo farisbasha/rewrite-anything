@@ -3,7 +3,7 @@
 import React from 'react';
 import { Pressable, View } from 'react-native';
 import { useTheme } from '../theme';
-import { T, h, cssBorder } from './core';
+import { Icon, T, h, cssBorder } from './core';
 
 const ListLines = React.createContext('default');
 
@@ -135,6 +135,8 @@ export function textOf(node) {
   const props = node.props ?? {};
   if (props.importantForAccessibility === 'no-hide-descendants') return '';
   if (props.accessible && props.accessibilityLabel) return props.accessibilityLabel;
+  // a labelled ion-icon (aria-label, as the schedule's favourite star): Chrome adds it to the item's name
+  if (node.type === Icon) return props.label ?? '';
   return textOf(props.children);
 }
 

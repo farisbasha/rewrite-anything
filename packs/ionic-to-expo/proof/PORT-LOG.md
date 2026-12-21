@@ -99,6 +99,22 @@ Written while porting, not after. Card `harness/contrib/pack/3-port.md`.
    overlay window's WebView area) kept out of view flattening (`collapsable: false`). The Blink citation for the
    half-leading corrected to `CalculateLeadingSpace` (line_utils.cc).
 
+16. Iteration 4 result, kept as is, judge `71c5fbc2` (runs 50697347074 light, 50697358189 dark, port `96926cbb`): screens
+   **8 of 24** (login, signup, support, account in both; menu CLOSE in dark), flow checkpoints **4 of 38**. The fullscreen
+   content brought the schedule's last row back, but the full-height tab scene then came before the tab bar in the
+   dump's location-sorted child order, and the judge's covered-node rule dropped the bar's four tabs on every tab page.
+   A judge change reading z order was ruled out: the platform `uiautomator dump` (AOSP android14
+   AccessibilityNodeInfoDumper) writes no `drawing-order`. Coordinator's decision: back to a tab bar in flow, rows behind
+   the bar recorded as a finding (proof README).
+17. Iteration 5 (judge `71c5fbc2`): the tab bar in flow again, pages ending above it as Ionic's outlet does, height still
+   56px plus a device-pixel border. The speaker toolbar's end buttons without the 4px end margin: Ionic adds
+   `.buttons-last-slot` once, in the toolbar's `componentWillLoad` (toolbar.tsx), and the speaker's buttons render later
+   inside `@if (speaker())`. The About location select at its 44px min-height, centred in the 48px item (select.scss,
+   item.scss `align-items: center`). With the keyboard up the page ends at the IME's top, as Capacitor pads the decor view
+   by the IME inset (SystemBars.java `initWindowInsetsListener`); RN's `keyboardDidShow` height is that inset minus the
+   bars' (ReactRootView `checkForKeyboardEvents`). A labelled icon inside a clickable item adds its label to the item's
+   name (the schedule's favourite star, `aria-label="Favorite"`).
+
 ## Turned into rules
 
 - pre-port.04: from entry 1

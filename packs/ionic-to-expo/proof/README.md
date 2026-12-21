@@ -24,6 +24,12 @@ None yet. The original against itself on the hosted emulator, as registered (run
   than a native text view added only to match Chrome. The text-heavy screens it caps stay failing: no waiver, no
   threshold change.
 
+- Rows behind the tab bar. The schedule and speakers use `ion-content fullscreen`: the scroll element runs under the tab
+  bar, and the WebView exposes a row the bar covers with its whole box. An Android view's accessibility bounds are
+  clipped to every ancestor, so the port would need a full-height tab scene, which the dump (child order sorted by
+  location, no drawing order) then reports ahead of the bar, and the bar's tabs are dropped as covered. The port keeps
+  the bar in flow; the covered row is missing from the port's elements on those two screens.
+
 ## Not covered
 
 - Everything listed under "Not compared" in PREREG.md: the map, the production web build, scrolling, swipes, search, the

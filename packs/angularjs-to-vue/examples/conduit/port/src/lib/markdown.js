@@ -67,6 +67,26 @@ md.use({
     },
   },
   renderer: {
+    // 0.3.19 with sanitize drops a link whose protocol is javascript:, vbscript: or data: and keeps its text
+    // (lib/marked.js:900-912); any other link is left to marked's own renderer.
+    link({ href, tokens }) {
+      let prot;
+      try {
+        prot = decodeURIComponent(unescape03(href))
+          .replace(/[^\w:]/g, '')
+          .toLowerCase();
+      } catch (e) {
+        return this.parser.parseInline(tokens);
+      }
+      if (prot.indexOf('javascript:') === 0 || prot.indexOf('vbscript:') === 0 || prot.indexOf('data:') === 0) {
+        return this.parser.parseInline(tokens);
+      }
+      return false;
+    },
+    // 0.3.19 has no GFM task lists: `[ ]` and `[x]` stay text
+    checkbox({ checked }) {
+      return checked ? '[x] ' : '[ ] ';
+    },
     table(token) {
       let header = '';
       for (const cell of token.header) header += this.tablecell(cell);
@@ -100,6 +120,14 @@ md.use({
   },
 });
 
+// 0.3.19's Lexer.lex() normalises the source first (lib/marked.js:142-147): line endings, tabs to four spaces, U+00A0 to
+// a space, U+2424 to a newline.
 export function renderMarkdown(src) {
-  return md.parse(src);
+  return md.parse(
+    String(src)
+      .replace(/\r\n|\r/g, '\n')
+      .replace(/\t/g, '    ')
+      .replace(/\u00a0/g, ' ')
+      .replace(/\u2424/g, '\n'),
+  );
 }

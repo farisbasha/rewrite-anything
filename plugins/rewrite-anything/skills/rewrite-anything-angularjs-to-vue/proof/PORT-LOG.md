@@ -35,6 +35,28 @@ difference, one entry. Card `harness/contrib/pack/3-port.md`.
   on an empty `href`. In Vue nothing does, and the browser follows `href=""`, the page's address without its hash. Rule `forms.08`,
   defect `click-not-prevented`.
 
+- 5. While porting (PORT-NOTES 1): `whitespace: 'preserve'` is not enough. `@vue/compiler-core` 3.5.48 `condenseWhitespace`
+  (`compiler-core.cjs.prod.js:2875-2900`) drops a whitespace-only text node that is the first or last child of its parent and
+  turns the others into one space in `preserve` mode too; AngularJS puts the template string in the DOM as it is. The port keeps
+  each such run with a Vite pre-transform (`vite/ng-whitespace.js`). Rule `check.01` amended.
+- 6. While porting (PORT-NOTES 6): ui-router 0.4.3 `transitionTo` starts every resolve of the entered states at once, the abstract
+  `app` state's `verifyAuth` included, and `verifyAuth` keeps no promise, so a full load of `/#/settings` with a token sends
+  `GET /user` twice. The port follows the original with one global `beforeEach` that plays `transitionTo`. Rule `http.06` was wrong
+  for this original (it said one shared request); amended.
+- 7. While porting (PORT-NOTES 7, found by the porter's own smoke run of the port, not by the judge): `$state.go` to the state
+  already shown still writes its URL (`state.js:1038-1055`). In `login-signed-in` the address must return from `#/login` to `#/`;
+  Vue Router answered "duplicated" and left `#/login`. `go()` pushes with `force: true`. Rule `routing.13` amended.
+- 8. While porting (PORT-NOTES 8): ui-router 0.4.3 URLs are strict and case-sensitive (`urlMatcherFactory.js:592`); `/#/editor/`
+  matches with an empty slug and `/#/editor` goes home. Rule `routing.08` (`:slug?`, non-strict) was wrong; amended.
+- 9. While porting (PORT-NOTES 4): `ui-sref-active` removes a static `active` class when its state is not included
+  (`stateDirectives.js:382-399`); profile.html's "My Articles" has `class="nav-link active"`. Rule `routing.12` amended.
+- 10. While porting (PORT-NOTES 16): marked 18 has no `sanitize`. The port escapes raw HTML with 0.3.19's `escape()`, turns block
+  HTML into an escaped paragraph as 0.3.19's lexer did, and writes 0.3.19's heading ids and code markup. The porter ran marked
+  0.3.19 and the port's function on 49 inputs (every fixture body of the mock API and 28 edge cases): 42 identical; the 7 that
+  differ are list, emphasis and autolink edge cases outside the flow's data, all escaped. Rule `http.05` holds.
+- 11. While porting (PORT-NOTES 9): the original logs the resolved profile (`profile.controller.js:8`, `console.log`) when someone
+  is signed in. Kept, since the console is compared.
+
 ## Turned into rules
 
 - routing.12: from entry 1
@@ -42,7 +64,13 @@ difference, one entry. Card `harness/contrib/pack/3-port.md`.
 - routing.03: from entry 3
 - routing.04: from entry 3
 - forms.08: from entry 4
+- check.01: amended from entry 5
+- http.06: amended from entry 6
+- routing.13: amended from entry 7
+- routing.08: amended from entry 8
+- routing.12: amended from entry 9
 
 ## Not turned into rules
 
-- None yet.
+- Entry 10: rule `http.05` already says what to do; the entry records how the port meets it.
+- Entry 11: a fact of this original, not of AngularJS.

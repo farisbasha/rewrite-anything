@@ -14,7 +14,7 @@ import { createRouter, createWebHashHistory } from 'vue-router';
 import { useUserStore } from '../stores/user.js';
 import { Articles } from '../services/articles.js';
 import { Profile } from '../services/profile.js';
-import { AppConstants } from '../config.js';
+import { setPageTitle } from '../lib/pageTitle.js';
 import { go, setRouter, takeReloadRequest } from './state.js';
 
 import HomePage from '../home/HomePage.vue';
@@ -179,12 +179,14 @@ export function createAppRouter(pinia) {
     for (let i = keep; i < toPath.length; i++) views[i] = ++viewSeq;
     to.meta.$views = views;
     to.meta.$locals = locals;
+    // same state, same params, no reload: ui-router's shouldSkipReload, no $stateChangeSuccess
+    to.meta.$skipped = keep === toPath.length && keep === fromPath.length;
     return true;
   });
 
   // app.run.js: the page title on $stateChangeSuccess (rule routing.15)
   router.afterEach((to, from, failure) => {
-    if (failure) return;
+    if (failure || to.meta.$skipped) return;
     const state = to.matched[to.matched.length - 1];
     setPageTitle(state && state.meta.title);
   });
@@ -194,13 +196,3 @@ export function createAppRouter(pinia) {
 
 let viewSeq = 0;
 
-// $rootScope.setPageTitle
-export function setPageTitle(title) {
-  let pageTitle = '';
-  if (title) {
-    pageTitle += title;
-    pageTitle += ' \u2014 ';
-  }
-  pageTitle += AppConstants.appName;
-  document.title = pageTitle;
-}

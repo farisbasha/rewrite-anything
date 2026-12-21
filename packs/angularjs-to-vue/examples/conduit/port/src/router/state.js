@@ -72,10 +72,14 @@ export function stateUrl(name, params) {
 }
 
 // $state.go(name, params): a new transition; a pending one is superseded (Vue Router cancels it).
+// `force`: ui-router 0.4.3 transitionTo() with the current state and params (shouldSkipReload) changes nothing but still
+// writes the state's URL and cancels the pending transition, e.g. ensureAuthIs(false) on a hash change to #/login while
+// the home page is shown: the address goes back to #/. Without `force` Vue Router would answer "duplicated" and leave
+// the address at #/login. The router's guard sees that nothing changes and keeps every view (router/index.js).
 export function go(name, params) {
   const current = router.currentRoute.value;
   const href = stateHref(current, name, params);
-  return router.push(href.slice(1));
+  return router.push({ path: href.slice(1), force: true });
 }
 
 let reloadRequested = false;

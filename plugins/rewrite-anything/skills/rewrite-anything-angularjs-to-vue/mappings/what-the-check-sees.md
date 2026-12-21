@@ -16,7 +16,7 @@ between element nodes that contain newlines are removed") and the angular-to-vue
 
 | id | AngularJS output | What the Vue port must do | How it shows |
 |---|---|---|---|
-| check.01 | A template's whitespace is kept: newlines and indentation between elements are text nodes and draw a space between inline boxes (`<follow-btn>` and `<favorite-btn>` on the article page) | `compilerOptions.whitespace: 'preserve'` in `@vitejs/plugin-vue` | Seeded defect `buttons-whitespace-dropped` |
+| check.01 | A template's whitespace is kept: newlines and indentation between elements are text nodes and draw a space between inline boxes (`<follow-btn>` and `<favorite-btn>` on the article page) | `compilerOptions.whitespace: 'preserve'` in `@vitejs/plugin-vue` **and** a pre-transform that keeps whitespace-only runs as they are: even in `preserve` mode `@vue/compiler-core` 3.5 `condenseWhitespace` drops a whitespace-only node that is a first or last child and turns the others into one space (port `vite/ng-whitespace.js`, PORT-LOG entry 5) | Seeded defect `buttons-whitespace-dropped` |
 | check.02 | `&nbsp;` is U+00A0 | keep `&nbsp;` in the template | Seeded defect `nbsp-removed` |
 | check.03 | `ng-show` / `ng-hide` add the class `ng-hide`; AngularJS injects `.ng-hide:not(.ng-hide-animate){display:none !important}` at start-up | put that rule in `index.html` and bind the class (comp.17) | The app's stylesheet does not have it. |
 | check.04 | Every component's element stays (`<article-list>`, `<favorite-btn>`, `<list-errors>`, `<ng-transclude>`), and `<div ui-view>` holds each state's template | draw the same custom elements as each component's root and a `<div ui-view>` around each `<RouterView>`; `isCustomElement` for those tags | angularjs-to-angular check.05 |

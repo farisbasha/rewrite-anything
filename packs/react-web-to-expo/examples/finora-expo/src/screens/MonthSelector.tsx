@@ -80,7 +80,7 @@ export function MonthSelector({ value, onChange }: { value: string; onChange: (m
       </View>
 
       {open && anchor ? (
-        <Portal>
+        <Portal z={30}>
           <Pressable style={StyleSheet.absoluteFill} onPress={() => setOpen(false)} accessible={false} />
         <View
           style={[styles.list, { left: anchor.x, top: anchor.y, borderColor: c.border, backgroundColor: c.surface }]}

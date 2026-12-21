@@ -98,3 +98,12 @@ layout.05/.09; tw.01 (tokens from the built CSS in `src/theme.tsx`). pre-port.07
 ## Launches
 
 See `proof/finora/LAUNCH.md` for the last table and its run id; fixes between launches are listed below.
+
+1. Run 50695029996 (commit a3c64c5f): every route opens and all 12 states are reached. Screenshots read: with a dialog open
+   (add, add-invalid, budgets-create, budgets-delete) the header was not dimmed by the scrim. Cause: the header carries
+   `zIndex: 30` (the web's `sticky z-30`) and the overlays of `src/ui/Portal.tsx` carried none, so the header was drawn over
+   them. Fix: each overlay takes the original's z (Modal `z-50` by default, the search panel `z-40`, the month list `z-30`, later
+   than the header in the tree). No pack rule covers z-index between a sticky header and a portal; stack.09 is the nearest.
+   Also checked in the screenshots: add-invalid shows the three messages; transactions-no-match shows "Showing 0 of 159" and
+   the empty state; the drawer, budgets dialogs, analytics, recurring and settings draw. The Rent rows' shirt icon is the
+   original's fallback for a category that is not in the list (`categories.ts`).

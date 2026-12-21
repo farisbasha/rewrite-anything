@@ -93,7 +93,7 @@ export function GlobalSearch() {
       </Pressable>
 
       {open && anchor ? (
-        <Portal>
+        <Portal z={40}>
           <Pressable style={StyleSheet.absoluteFill} onPress={() => setOpen(false)} accessible={false} />
           <View style={{ position: 'absolute', top: anchor.y, left: anchor.x, width: anchor.w, zIndex: 40 }}>
             <View style={{ overflow: 'hidden', borderRadius: R.xl, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface, elevation: 8 }}>

@@ -8,20 +8,20 @@ import { StyleSheet, View } from 'react-native'
  * safe-area insets (stack.09), and draws the registered overlays after the app, in the order they opened.
  */
 interface PortalApi {
-  mount: (key: string, node: ReactNode) => void
+  mount: (key: string, node: ReactNode, z: number) => void
   unmount: (key: string) => void
 }
 
 const PortalContext = createContext<PortalApi | null>(null)
 
 export function PortalHost({ children }: { children: ReactNode }) {
-  const [nodes, setNodes] = useState<Array<[string, ReactNode]>>([])
-  const mount = useCallback((key: string, node: ReactNode) => {
+  const [nodes, setNodes] = useState<Array<[string, ReactNode, number]>>([])
+  const mount = useCallback((key: string, node: ReactNode, z: number) => {
     setNodes((list) => {
       const i = list.findIndex(([k]) => k === key)
-      if (i === -1) return [...list, [key, node]]
+      if (i === -1) return [...list, [key, node, z]]
       const next = list.slice()
-      next[i] = [key, node]
+      next[i] = [key, node, z]
       return next
     })
   }, [])
@@ -30,8 +30,8 @@ export function PortalHost({ children }: { children: ReactNode }) {
   return (
     <PortalContext.Provider value={api}>
       {children}
-      {nodes.map(([key, node]) => (
-        <View key={key} style={StyleSheet.absoluteFill} pointerEvents="box-none">
+      {nodes.map(([key, node, z]) => (
+        <View key={key} style={[StyleSheet.absoluteFill, { zIndex: z }]} pointerEvents="box-none">
           {node}
         </View>
       ))}
@@ -39,12 +39,16 @@ export function PortalHost({ children }: { children: ReactNode }) {
   )
 }
 
-/** Renders its children in the root host while mounted. */
-export function Portal({ children }: { children: ReactNode }) {
+/**
+ * Renders its children in the root host while mounted, at the stacking level of the original's class: the header is
+ * `sticky z-30` (Header.tsx), so a dialog (`z-50`, Modal.tsx), the search panel (`z-40`) and the month list (`z-30`, later in
+ * the tree than the header) must carry their own z to be drawn over it (stack.09).
+ */
+export function Portal({ children, z = 50 }: { children: ReactNode; z?: number }) {
   const api = useContext(PortalContext)
   const key = useId()
   useEffect(() => {
-    api?.mount(key, children)
+    api?.mount(key, children, z)
   })
   useEffect(() => () => api?.unmount(key), [api, key])
   return null

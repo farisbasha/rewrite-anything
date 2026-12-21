@@ -28,7 +28,7 @@ machine.
     "System.Web.Helpers missing";
   - the web targets from the `MSBuild.Microsoft.VisualStudio.Web.targets` package.
 - **A/A.** The first A/A run gave 580 of 587: seven database reads failed in the rig's own query helper, not in the
-  original (run 50655099499). After the helper was rewritten (`rig/sqlq.py`, `FOR JSON PATH`), the next run gave
+  original (run 50655099499). After the helper was rewritten (`rig/sqlq.py`, now `rig/mssql.py`, `FOR JSON PATH`), the next run gave
   587 of 587 with noise floor 0 of 537 (run 50659649676), though without any table rows: see entry 10.
 - **Mono against IIS.** 32 of the 109 requests differ. Apart from the clock and the GUIDs, all differences come from
   the host. They are listed in PREREG.md and in `mappings/original.md` (`host.*`). The Mono host is the reference;

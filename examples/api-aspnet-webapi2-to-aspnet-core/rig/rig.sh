@@ -139,7 +139,7 @@ case "${1:-}" in
   logs)
     out=${2:?usage: rig.sh logs <dir>}; mkdir -p "$out"
     for s in old new proxy sql; do docker logs "$PREFIX-$s" > "$out/side-$s.log" 2>&1 || true; done
-    q="${TMPDIR:-/tmp}/$PREFIX-sqlq.log"; [ -f "$q" ] && cp "$q" "$out/sqlq.log" || true ;;
+    q="${TMPDIR:-/tmp}/$PREFIX-mssql.log"; [ -f "$q" ] && cp "$q" "$out/mssql.log" || true ;;
   down)
     for s in old new proxy sql; do docker rm -f -v "$PREFIX-$s" >/dev/null 2>&1 || true; done
     docker network rm "$NET" >/dev/null 2>&1 || true ;;

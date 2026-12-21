@@ -1069,7 +1069,7 @@
     "old": {
       "connection": {
         "kind": "command",
-        "command": "python3 ${PAIR_DIR}/rig/sqlq.py HomeCinema_old"
+        "command": "python3 ${PAIR_DIR}/rig/mssql.py HomeCinema_old"
       },
       "tables": {
         "users": "select u.Username as username, u.Email as email, u.IsLocked as locked, u.DateCreated as created, (select string_agg(r.Name, ',') from UserRole ur join Role r on r.ID = ur.RoleId where ur.UserId = u.ID) as roles from [User] u",
@@ -1084,7 +1084,7 @@
     "new": {
       "connection": {
         "kind": "command",
-        "command": "python3 ${PAIR_DIR}/rig/sqlq.py HomeCinema_new"
+        "command": "python3 ${PAIR_DIR}/rig/mssql.py HomeCinema_new"
       },
       "tables": {
         "users": "select u.Username as username, u.Email as email, u.IsLocked as locked, u.DateCreated as created, (select string_agg(r.Name, ',') from UserRole ur join Role r on r.ID = ur.RoleId where ur.UserId = u.ID) as roles from [User] u",

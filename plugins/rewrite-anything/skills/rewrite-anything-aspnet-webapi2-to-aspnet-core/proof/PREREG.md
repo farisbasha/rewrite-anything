@@ -158,10 +158,10 @@ No request, table, criterion or planted defect changed. Changes to the setup and
    (glibc 2.28) already has the fix off, so the switch changes nothing there. The clock stays frozen at the same
    instant on both sides. See PORT-LOG.md.
 3. 2026-12-21, rig. **The database reads were empty until this date**, on both sides, in the A/A run 50659649676 and
-   in every proof run before 50695314172. The rig's query helper (`rig/sqlq.py`) skipped two header lines that
+   in every proof run before 50695314172. The rig's query helper (`rig/sqlq.py`, renamed `rig/mssql.py` because the shared SQLite rig test reads every `rig/sqlq.py`) skipped two header lines that
    `sqlcmd -y 0` does not print, so the JSON was never read, and it answered "no rows" instead of failing. The seven
    `db:*` items passed with 0 rows each: the A/A result "587 of 587" above covers the answers and the access matrix,
-   not the tables. The helper now fails on any output it cannot read and logs each read (`sqlq.log` in the run's
+   not the tables. The helper now fails on any output it cannot read and logs each read (`mssql.log` in the run's
    logs). From run 50695314172 on, the tables are read (4 users, 101 customers, 17 movies, 17 stock rows, 2 rentals,
    4 error messages, 7 genres on each side) and compared. Found through the planted defect `errors-not-logged`,
    which the first defect run (50691379482) missed with 0 rows on both sides.

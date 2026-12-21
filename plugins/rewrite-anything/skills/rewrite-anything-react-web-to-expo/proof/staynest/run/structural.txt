@@ -1,0 +1,574 @@
+FAIL explore  [text frames: lines]  coverage 97%  matched 38/39  worst: position 30.4 dp, text size 92%, colour dE 58
+     missing: text "Casa Homestay" is in the original but not in the port
+       fix: Render this exact string in a <Text> near y=773 (check it is not clipped, hidden or split differently).
+     extra: text "3" is in the port but not in the original
+       fix: Remove it, or add it to the ignore list if it is system UI (dev banner, debug overlay).
+     background: the box behind "Hey Bharath, where to next? ✈" (352x554 dp, image) is not painted in the port
+       fix: Give the view around it the original background, its border and borderRadius: 19.6.
+     position: "Destination" is lower by 9.4 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=246 x=90.
+     position: "Check-in" is lower by 11 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=307 x=90.
+     position: "Check-out" is lower by 9.1 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=370 x=90.
+     position: "Deal of the day · ends in 14:59:59" is lower by 8.2 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=739 x=38.
+     order: "🌴 🏔 🏖 🏰" appears in a different reading order
+       fix: Original order index 5, port 3. Reorder the sibling views to match the web DOM order.
+     position: "🌴 🏔 🏖 🏰" is higher by 236.4 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=80 x=16.
+     size: "🌴 🏔 🏖 🏰" is 222x45 dp, original 352x554 dp (-37% wide, -92% tall)
+       fix: Check fontSize/letterSpacing and the container width. Original font-size is 15px: use fontSize: 15.
+     type-scale: "🌴 🏔 🏖 🏰" font size 30 vs 15 in the original (+100%)
+       fix: Use fontSize: 15.
+     size: "Search city hotel or area..." is 7x41 dp, original 16x41 dp (-54% wide, +1% tall)
+       fix: Check width/height/padding of this control.
+     missing: text "3" on button "Notifications" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     position: "" is lower by 10.2 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=264 x=90.
+     position: "" is left by 26.8 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=324 x=90.
+     size: "" is 98x27 dp, original 152x29 dp (-35% wide, -5% tall)
+       fix: Check width/height/padding of this control.
+     size: "" is 91x27 dp, original 152x29 dp (-40% wide, -5% tall)
+       fix: Check width/height/padding of this control.
+     style: the box behind "Search" has corners of 14 dp in the port, 9.8 dp in the original
+       fix: Use borderRadius: 9.8.
+     position: the box behind "Search" is at (44, 239) in the port, (54, 551) in the original
+       fix: Check margin, padding and gap of the views around it.
+     size: the box behind "Search" is 296x374 dp in the port, 109x45 dp in the original
+       fix: Check its padding, width and what is inside it.
+     position: "Search" on button "Search" is at (95, 569) in the port, (95, 561) in the original
+       fix: Check padding, alignItems, justifyContent and textAlign of the control.
+     background: control "Search" background #ffffff vs #4896dc in the original (dE 58)
+       fix: Use backgroundColor: '#4896dc'.
+     position: "🌏 All" on button "🌏 All" is at (33, 669) in the port, (33, 661) in the original
+       fix: Check padding, alignItems, justifyContent and textAlign of the control.
+     position: "🏖Goa" on button "🏖 Goa" is at (108, 669) in the port, (108, 661) in the original
+       fix: Check padding, alignItems, justifyContent and textAlign of the control.
+     position: "🏰 Jaipur" is lower by 8 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=654 x=180.
+     position: the box behind "🏰 Jaipur" is at (181, 662) in the port, (180, 654) in the original
+       fix: Check margin, padding and gap of the views around it.
+     position: "🏰Jaipur" on button "🏰 Jaipur" is at (196, 669) in the port, (195, 661) in the original
+       fix: Check padding, alignItems, justifyContent and textAlign of the control.
+     position: "🛶 Udaipur" is lower by 8 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=654 x=277.
+     position: the box behind "🛶 Udaipur" is at (279, 662) in the port, (277, 654) in the original
+       fix: Check margin, padding and gap of the views around it.
+     position: "🛶Udaipur" on button "🛶 Udaipur" is at (294, 669) in the port, (292, 661) in the original
+       fix: Check padding, alignItems, justifyContent and textAlign of the control.
+     size: "image" is 16x16 dp, original 8x16 dp (+99% wide, +0% tall)
+       fix: Check width/height/padding of this image.
+     position: "image" is lower by 9.8 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=321 x=66.
+     position: "image" is lower by 10 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=259 x=66.
+     relation: "🌴 🏔 🏖 🏰" is below "" in the original but above it in the port
+       fix: Check flexDirection (row vs column) and flexWrap on the shared parent.
+FAIL explore-no-match  [text frames: lines]  coverage 100%  matched 39/39  worst: position 30.4 dp, text size 92%, colour dE 13
+     extra: text "3" is in the port but not in the original
+       fix: Remove it, or add it to the ignore list if it is system UI (dev banner, debug overlay).
+     background: the box behind "Hey Bharath, where to next? ✈" (352x554 dp, image) is not painted in the port
+       fix: Give the view around it the original background, its border and borderRadius: 19.6.
+     position: "Destination" is lower by 9.4 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=246 x=90.
+     position: "Check-in" is lower by 11 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=307 x=90.
+     position: "Check-out" is lower by 9.1 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=370 x=90.
+     position: "0 stays · 2 nights · 2 guests" is lower by 8.3 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=728 x=128.
+     order: "🌴 🏔 🏖 🏰" appears in a different reading order
+       fix: Original order index 5, port 3. Reorder the sibling views to match the web DOM order.
+     position: "🌴 🏔 🏖 🏰" is higher by 236.4 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=80 x=16.
+     size: "🌴 🏔 🏖 🏰" is 222x45 dp, original 352x554 dp (-37% wide, -92% tall)
+       fix: Check fontSize/letterSpacing and the container width. Original font-size is 15px: use fontSize: 15.
+     type-scale: "🌴 🏔 🏖 🏰" font size 30 vs 15 in the original (+100%)
+       fix: Use fontSize: 15.
+     size: "Search city hotel or area..." is 7x41 dp, original 16x41 dp (-54% wide, +1% tall)
+       fix: Check width/height/padding of this control.
+     missing: text "3" on button "Notifications" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     position: "" is lower by 10.2 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=264 x=90.
+     position: "" is left by 26.8 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=324 x=90.
+     size: "" is 98x27 dp, original 152x29 dp (-35% wide, -5% tall)
+       fix: Check width/height/padding of this control.
+     size: "" is 91x27 dp, original 152x29 dp (-40% wide, -5% tall)
+       fix: Check width/height/padding of this control.
+     style: the box behind "Search" has corners of 14 dp in the port, 9.8 dp in the original
+       fix: Use borderRadius: 9.8.
+     position: the box behind "Search" is at (44, 239) in the port, (54, 551) in the original
+       fix: Check margin, padding and gap of the views around it.
+     size: the box behind "Search" is 296x374 dp in the port, 109x45 dp in the original
+       fix: Check its padding, width and what is inside it.
+     position: "Search" on button "Search" is at (95, 569) in the port, (95, 561) in the original
+       fix: Check padding, alignItems, justifyContent and textAlign of the control.
+     position: "🌏 All" on button "🌏 All" is at (33, 669) in the port, (33, 661) in the original
+       fix: Check padding, alignItems, justifyContent and textAlign of the control.
+     position: "🏖Goa" on button "🏖 Goa" is at (108, 669) in the port, (108, 661) in the original
+       fix: Check padding, alignItems, justifyContent and textAlign of the control.
+     position: "🏰 Jaipur" is lower by 8 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=654 x=180.
+     position: the box behind "🏰 Jaipur" is at (181, 662) in the port, (180, 654) in the original
+       fix: Check margin, padding and gap of the views around it.
+     position: "🏰Jaipur" on button "🏰 Jaipur" is at (196, 669) in the port, (195, 661) in the original
+       fix: Check padding, alignItems, justifyContent and textAlign of the control.
+     position: "🛶 Udaipur" is lower by 8 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=654 x=277.
+     position: the box behind "🛶 Udaipur" is at (279, 662) in the port, (277, 654) in the original
+       fix: Check margin, padding and gap of the views around it.
+     position: "🛶Udaipur" on button "🛶 Udaipur" is at (294, 669) in the port, (292, 661) in the original
+       fix: Check padding, alignItems, justifyContent and textAlign of the control.
+     position: "Filters" on button "Filters" is at (57, 735) in the port, (57, 727) in the original
+       fix: Check padding, alignItems, justifyContent and textAlign of the control.
+     size: "image" is 16x16 dp, original 8x16 dp (+99% wide, +0% tall)
+       fix: Check width/height/padding of this image.
+     position: "image" is lower by 9.8 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=321 x=66.
+     position: "image" is lower by 10 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=259 x=66.
+     relation: "🌴 🏔 🏖 🏰" is below "" in the original but above it in the port
+       fix: Check flexDirection (row vs column) and flexWrap on the shared parent.
+FAIL host  [text frames: lines]  coverage 100%  matched 26/26  worst: position 2.9 dp, text size 2%, colour dE 7
+     extra: text "3" is in the port but not in the original
+       fix: Remove it, or add it to the ignore list if it is system UI (dev banner, debug overlay).
+     size: "Search city hotel or area..." is 7x41 dp, original 16x41 dp (-54% wide, +1% tall)
+       fix: Check width/height/padding of this control.
+     missing: text "3" on button "Notifications" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     background: the box behind "New listing" (137x45 dp, image) is not painted in the port
+       fix: Give the view around it the original background, its border and borderRadius: 9.8.
+     size: "image" is 16x16 dp, original 8x16 dp (+99% wide, +0% tall)
+       fix: Check width/height/padding of this image.
+FAIL host-new  [text frames: lines]  coverage 100%  matched 53/53  worst: position 4.5 dp, text size 12%, colour dE 51
+     extra: text "3" is in the port but not in the original
+       fix: Remove it, or add it to the ignore list if it is system UI (dev banner, debug overlay).
+     size: "Search city hotel or area..." is 7x41 dp, original 16x41 dp (-54% wide, +1% tall)
+       fix: Check width/height/padding of this control.
+     missing: text "3" on button "Notifications" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     background: control "Notifications" background #72747b vs #ffffff in the original (dE 51)
+       fix: Use backgroundColor: '#ffffff'.
+     background: the box behind "New listing" (137x45 dp, image) is not painted in the port
+       fix: Give the view around it the original background, its border and borderRadius: 9.8.
+     size: "image" is 16x16 dp, original 8x16 dp (+99% wide, +0% tall)
+       fix: Check width/height/padding of this image.
+     relation: "Host rating" is beside "❄ Air conditioning" in the original but above it in the port
+       fix: Check flexDirection (row vs column) and flexWrap on the shared parent.
+     relation: "🌄 Scenic view" is beside "Host rating" in the original but below it in the port
+       fix: Check flexDirection (row vs column) and flexWrap on the shared parent.
+     relation: "—" is below "🌄 Scenic view" in the original but beside it in the port
+       fix: Check flexDirection (row vs column) and flexWrap on the shared parent.
+FAIL insights  [text frames: lines]  coverage 100%  matched 28/28  worst: position 3.4 dp, text size 3%, colour dE 1
+     missing: accessibility label "₹0k" (visually hidden in the original) is not in the port
+       fix: Add accessibilityLabel="₹0k" to the control or view it names; the original hides this text from sight but a screen reader reads it. Do not render it as visible text.
+     extra: text "3" is in the port but not in the original
+       fix: Remove it, or add it to the ignore list if it is system UI (dev banner, debug overlay).
+     size: "Search city hotel or area..." is 7x41 dp, original 16x41 dp (-54% wide, +1% tall)
+       fix: Check width/height/padding of this control.
+     missing: text "3" on button "Notifications" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     size: "image" is 16x16 dp, original 8x16 dp (+99% wide, +0% tall)
+       fix: Check width/height/padding of this image.
+FAIL login  [text frames: lines]  coverage 86%  matched 18/21  worst: position 8.4 dp, text size 13%, colour dE 0
+     missing: text "✓" is in the original but not in the port
+       fix: Render this exact string in a <Text> near y=319 (check it is not clipped, hidden or split differently).
+     missing: text "✓" is in the original but not in the port
+       fix: Render this exact string in a <Text> near y=363 (check it is not clipped, hidden or split differently).
+     missing: text "✓" is in the original but not in the port
+       fix: Render this exact string in a <Text> near y=395 (check it is not clipped, hidden or split differently).
+     extra: text "Remember me" is in the port but not in the original
+       fix: Remove it, or add it to the ignore list if it is system UI (dev banner, debug overlay).
+     background: the box behind "Find stays you will remember." (384x476 dp, image) is not painted in the port
+       fix: Give the view around it the original background, its border and borderRadius: 0.
+     text: text differs: original "Real-time room availability & instant...", port "✓ Real-time room availability & insta..."
+       fix: Use the original string exactly (copy from the web source or i18n file).
+     position: "Real-time room availability & instant..." is left by 8.6 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=308 x=24.
+     text: text differs: original "Smart filters, map view and price ins...", port "✓ Smart filters, map view and price i..."
+       fix: Use the original string exactly (copy from the web source or i18n file).
+     text: text differs: original "Loyalty rewards on every night you stay", port "✓ Loyalty rewards on every night you ..."
+       fix: Use the original string exactly (copy from the web source or i18n file).
+FAIL map  [text frames: lines]  coverage 100%  matched 61/61  worst: position 10.4 dp, text size 16%, colour dE 1
+     extra: text "3" is in the port but not in the original
+       fix: Remove it, or add it to the ignore list if it is system UI (dev banner, debug overlay).
+     size: "Search city hotel or area..." is 7x41 dp, original 16x41 dp (-54% wide, +1% tall)
+       fix: Check width/height/padding of this control.
+     missing: text "3" on button "Notifications" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     missing: text "₹6.3k" on button "₹6.3k" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     extra: text "₹6.3k" on button "₹9.6k" is in the port but not in the original
+       fix: The original does not draw this on the control: remove it or correct it.
+     extra: text "₹10.3k" on button "₹9.6k" is in the port but not in the original
+       fix: The original does not draw this on the control: remove it or correct it.
+     extra: text "₹5.7k" on button "₹9.6k" is in the port but not in the original
+       fix: The original does not draw this on the control: remove it or correct it.
+     missing: text "₹5.7k" on button "₹5.7k" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     missing: text "₹10.3k" on button "₹10.3k" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     extra: text "₹5.8k" on button "₹7.8k" is in the port but not in the original
+       fix: The original does not draw this on the control: remove it or correct it.
+     extra: text "₹6.4k" on button "₹7.8k" is in the port but not in the original
+       fix: The original does not draw this on the control: remove it or correct it.
+     missing: text "₹5.8k" on button "₹5.8k" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     missing: text "₹10.9k" on button "₹10.9k" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     extra: text "₹10.9k" on button "₹7.5k" is in the port but not in the original
+       fix: The original does not draw this on the control: remove it or correct it.
+     missing: text "₹10.8k" on button "₹10.8k" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     extra: text "₹10.8k" on button "₹8.8k" is in the port but not in the original
+       fix: The original does not draw this on the control: remove it or correct it.
+     missing: text "₹10.6k" on button "₹10.6k" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     missing: text "₹4.8k" on button "₹4.8k" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     missing: text "₹8.6k" on button "₹8.6k" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     extra: text "₹10.6k" on button "₹9.4k" is in the port but not in the original
+       fix: The original does not draw this on the control: remove it or correct it.
+     extra: text "₹4.8k" on button "₹9.4k" is in the port but not in the original
+       fix: The original does not draw this on the control: remove it or correct it.
+     extra: text "₹8.6k" on button "₹9.4k" is in the port but not in the original
+       fix: The original does not draw this on the control: remove it or correct it.
+     missing: text "₹8.7k" on button "₹8.7k" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     extra: text "₹8.7k" on button "₹8.7k" is in the port but not in the original
+       fix: The original does not draw this on the control: remove it or correct it.
+     position: "₹8.7k" on button "₹8.7k" is at (103, 490) in the port, (114, 497) in the original
+       fix: Check padding, alignItems, justifyContent and textAlign of the control.
+     missing: text "₹11.3k" on button "₹11.3k" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     missing: text "₹10.3k" on button "₹10.3k" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     extra: text "₹11.3k" on button "₹7.5k" is in the port but not in the original
+       fix: The original does not draw this on the control: remove it or correct it.
+     extra: text "₹10.3k" on button "₹7.5k" is in the port but not in the original
+       fix: The original does not draw this on the control: remove it or correct it.
+     extra: text "₹8.3k" on button "₹7.3k" is in the port but not in the original
+       fix: The original does not draw this on the control: remove it or correct it.
+     missing: text "₹11.3k" on button "₹11.3k" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     missing: text "₹8.3k" on button "₹8.3k" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     extra: text "₹11.3k" on button "₹9.1k" is in the port but not in the original
+       fix: The original does not draw this on the control: remove it or correct it.
+     missing: text "₹6.5k" on button "₹6.5k" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     missing: text "₹6.4k" on button "₹6.4k" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     extra: text "₹6.5k" on button "₹7.6k" is in the port but not in the original
+       fix: The original does not draw this on the control: remove it or correct it.
+     extra: text "₹6.4k" on button "₹7.6k" is in the port but not in the original
+       fix: The original does not draw this on the control: remove it or correct it.
+     extra: text "₹6.3k" on button "₹7.6k" is in the port but not in the original
+       fix: The original does not draw this on the control: remove it or correct it.
+     missing: text "₹6.3k" on button "₹6.3k" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     extra: text "₹10.3k" on button "₹7.2k" is in the port but not in the original
+       fix: The original does not draw this on the control: remove it or correct it.
+     extra: text "₹9.2k" on button "₹7.2k" is in the port but not in the original
+       fix: The original does not draw this on the control: remove it or correct it.
+     extra: text "₹6.9k" on button "₹7.2k" is in the port but not in the original
+       fix: The original does not draw this on the control: remove it or correct it.
+     missing: text "₹9.2k" on button "₹9.2k" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     missing: text "₹10.3k" on button "₹10.3k" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     missing: text "₹6.9k" on button "₹6.9k" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     order: "₹6.4k" appears in a different reading order
+       fix: Original order index 26, port 25. Reorder the sibling views to match the web DOM order.
+     missing: text "₹6.4k" on button "₹6.4k" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     size: "image" is 16x16 dp, original 8x16 dp (+99% wide, +0% tall)
+       fix: Check width/height/padding of this image.
+FAIL menu  [text frames: lines]  coverage 98%  matched 59/60  worst: position 30.4 dp, text size 92%, colour dE 2
+     missing: text "Casa Homestay" is in the original but not in the port
+       fix: Render this exact string in a <Text> near y=773 (check it is not clipped, hidden or split differently).
+     extra: text "3" is in the port but not in the original
+       fix: Remove it, or add it to the ignore list if it is system UI (dev banner, debug overlay).
+     style: the box behind "🏨" has corners of 0 dp in the port, 12 dp in the original
+       fix: Use borderRadius: 12.
+     style: the box behind "🏨": right border is 1 dp #e3e5f0 in the port, none in the original
+       fix: Give the view the same borderWidth and borderColor on each side.
+     position: the box behind "🏨" is at (0, 0) in the port, (22, 26) in the original
+       fix: Check margin, padding and gap of the views around it.
+     size: the box behind "🏨" is 248x808 dp in the port, 40x40 dp in the original
+       fix: Check its padding, width and what is inside it.
+     background: the box behind "Hey Bharath, where to next? ✈" (352x554 dp, image) is not painted in the port
+       fix: Give the view around it the original background, its border and borderRadius: 19.6.
+     position: "Destination" is lower by 9.4 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=246 x=90.
+     position: "Check-in" is lower by 11 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=307 x=90.
+     position: "Check-out" is lower by 9.1 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=370 x=90.
+     position: "Deal of the day · ends in 14:59:59" is lower by 8.2 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=739 x=38.
+     order: "🌴 🏔 🏖 🏰" appears in a different reading order
+       fix: Original order index 8, port 6. Reorder the sibling views to match the web DOM order.
+     position: "🌴 🏔 🏖 🏰" is higher by 236.4 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=80 x=16.
+     size: "🌴 🏔 🏖 🏰" is 222x45 dp, original 352x554 dp (-37% wide, -92% tall)
+       fix: Check fontSize/letterSpacing and the container width. Original font-size is 15px: use fontSize: 15.
+     type-scale: "🌴 🏔 🏖 🏰" font size 30 vs 15 in the original (+100%)
+       fix: Use fontSize: 15.
+     size: "Search city hotel or area..." is 7x41 dp, original 16x41 dp (-54% wide, +1% tall)
+       fix: Check width/height/padding of this control.
+     missing: text "3" on button "Notifications" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     position: "" is lower by 10.2 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=264 x=90.
+     position: "" is left by 26.8 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=324 x=90.
+     size: "" is 98x27 dp, original 152x29 dp (-35% wide, -5% tall)
+       fix: Check width/height/padding of this control.
+     size: "" is 91x27 dp, original 152x29 dp (-40% wide, -5% tall)
+       fix: Check width/height/padding of this control.
+     style: the box behind "Search" has corners of 14 dp in the port, 9.8 dp in the original
+       fix: Use borderRadius: 9.8.
+     position: the box behind "Search" is at (44, 239) in the port, (54, 551) in the original
+       fix: Check margin, padding and gap of the views around it.
+     size: the box behind "Search" is 296x374 dp in the port, 109x45 dp in the original
+       fix: Check its padding, width and what is inside it.
+     position: "Search" on button "Search" is at (95, 569) in the port, (95, 561) in the original
+       fix: Check padding, alignItems, justifyContent and textAlign of the control.
+     position: "🌏 All" on button "🌏 All" is at (33, 669) in the port, (33, 661) in the original
+       fix: Check padding, alignItems, justifyContent and textAlign of the control.
+     position: "🏖Goa" on button "🏖 Goa" is at (108, 669) in the port, (108, 661) in the original
+       fix: Check padding, alignItems, justifyContent and textAlign of the control.
+     position: "🏰 Jaipur" is lower by 8 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=654 x=180.
+     position: the box behind "🏰 Jaipur" is at (181, 662) in the port, (180, 654) in the original
+       fix: Check margin, padding and gap of the views around it.
+     position: "🏰Jaipur" on button "🏰 Jaipur" is at (196, 669) in the port, (195, 661) in the original
+       fix: Check padding, alignItems, justifyContent and textAlign of the control.
+     position: "🛶 Udaipur" is lower by 8 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=654 x=277.
+     position: the box behind "🛶 Udaipur" is at (279, 662) in the port, (277, 654) in the original
+       fix: Check margin, padding and gap of the views around it.
+     position: "🛶Udaipur" on button "🛶 Udaipur" is at (294, 669) in the port, (292, 661) in the original
+       fix: Check padding, alignItems, justifyContent and textAlign of the control.
+     size: "image" is 16x16 dp, original 8x16 dp (+99% wide, +0% tall)
+       fix: Check width/height/padding of this image.
+     position: "image" is lower by 9.8 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=321 x=66.
+     position: "image" is lower by 10 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=259 x=66.
+     relation: "Host studio" is below "Check-in" in the original but beside it in the port
+       fix: Check flexDirection (row vs column) and flexWrap on the shared parent.
+     relation: "" is beside "Host studio" in the original but below it in the port
+       fix: Check flexDirection (row vs column) and flexWrap on the shared parent.
+     relation: "🌴 🏔 🏖 🏰" is below "" in the original but above it in the port
+       fix: Check flexDirection (row vs column) and flexWrap on the shared parent.
+FAIL profile  [text frames: lines]  coverage 97%  matched 31/32  worst: position 7.4 dp, text size 21%, colour dE 1
+     missing: text "host" is in the original but not in the port
+       fix: Render this exact string in a <Text> near y=244 (check it is not clipped, hidden or split differently).
+     extra: text "3" is in the port but not in the original
+       fix: Remove it, or add it to the ignore list if it is system UI (dev banner, debug overlay).
+     text: text differs: original "demo@staynest.app · · Joined Mar 2026", port "demo@staynest.app · host · Joined Mar..."
+       fix: Use the original string exactly (copy from the web source or i18n file).
+     size: "Search city hotel or area..." is 7x41 dp, original 16x41 dp (-54% wide, +1% tall)
+       fix: Check width/height/padding of this control.
+     missing: text "3" on button "Notifications" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     color: "😎" on button "😎": text colour #171a2b in the port, #000000 in the original (dE 16)
+       fix: Use color: '#000000' (a Text without a colour is black in React Native, and colour is inherited from a parent Text only).
+     color: "🙂" on button "🙂": text colour #171a2b in the port, #000000 in the original (dE 16)
+       fix: Use color: '#000000' (a Text without a colour is black in React Native, and colour is inherited from a parent Text only).
+     color: "🦊" on button "🦊": text colour #171a2b in the port, #000000 in the original (dE 16)
+       fix: Use color: '#000000' (a Text without a colour is black in React Native, and colour is inherited from a parent Text only).
+     color: "🐼" on button "🐼": text colour #171a2b in the port, #000000 in the original (dE 16)
+       fix: Use color: '#000000' (a Text without a colour is black in React Native, and colour is inherited from a parent Text only).
+     color: "🦁" on button "🦁": text colour #171a2b in the port, #000000 in the original (dE 16)
+       fix: Use color: '#000000' (a Text without a colour is black in React Native, and colour is inherited from a parent Text only).
+     color: "🐯" on button "🐯": text colour #171a2b in the port, #000000 in the original (dE 16)
+       fix: Use color: '#000000' (a Text without a colour is black in React Native, and colour is inherited from a parent Text only).
+     color: "🚀" on button "🚀": text colour #171a2b in the port, #000000 in the original (dE 16)
+       fix: Use color: '#000000' (a Text without a colour is black in React Native, and colour is inherited from a parent Text only).
+     color: "🌟" on button "🌟": text colour #171a2b in the port, #000000 in the original (dE 16)
+       fix: Use color: '#000000' (a Text without a colour is black in React Native, and colour is inherited from a parent Text only).
+     color: "🎧" on button "🎧": text colour #171a2b in the port, #000000 in the original (dE 16)
+       fix: Use color: '#000000' (a Text without a colour is black in React Native, and colour is inherited from a parent Text only).
+     color: "🧑💻" on button "🧑💻": text colour #171a2b in the port, #000000 in the original (dE 16)
+       fix: Use color: '#000000' (a Text without a colour is black in React Native, and colour is inherited from a parent Text only).
+     color: "👩🎨" on button "👩🎨": text colour #171a2b in the port, #000000 in the original (dE 16)
+       fix: Use color: '#000000' (a Text without a colour is black in React Native, and colour is inherited from a parent Text only).
+     color: "🏄" on button "🏄": text colour #171a2b in the port, #000000 in the original (dE 16)
+       fix: Use color: '#000000' (a Text without a colour is black in React Native, and colour is inherited from a parent Text only).
+     size: "image" is 16x16 dp, original 8x16 dp (+99% wide, +0% tall)
+       fix: Check width/height/padding of this image.
+FAIL register  [text frames: lines]  coverage 82%  matched 14/17  worst: position 8.4 dp, text size 13%, colour dE 0
+     missing: text "✓" is in the original but not in the port
+       fix: Render this exact string in a <Text> near y=319 (check it is not clipped, hidden or split differently).
+     missing: text "✓" is in the original but not in the port
+       fix: Render this exact string in a <Text> near y=363 (check it is not clipped, hidden or split differently).
+     missing: text "✓" is in the original but not in the port
+       fix: Render this exact string in a <Text> near y=395 (check it is not clipped, hidden or split differently).
+     background: the box behind "Find stays you will remember." (384x476 dp, image) is not painted in the port
+       fix: Give the view around it the original background, its border and borderRadius: 0.
+     text: text differs: original "Real-time room availability & instant...", port "✓ Real-time room availability & insta..."
+       fix: Use the original string exactly (copy from the web source or i18n file).
+     position: "Real-time room availability & instant..." is left by 8.6 dp than in the original
+       fix: Check margin/padding/gap on the parents above it; the original is at y=308 x=24.
+     text: text differs: original "Smart filters, map view and price ins...", port "✓ Smart filters, map view and price i..."
+       fix: Use the original string exactly (copy from the web source or i18n file).
+     text: text differs: original "Loyalty rewards on every night you stay", port "✓ Loyalty rewards on every night you ..."
+       fix: Use the original string exactly (copy from the web source or i18n file).
+FAIL register-mismatch  [text frames: lines]  coverage 100%  matched 28/28  worst: position 5.4 dp, text size 22%, colour dE 7
+     extra: link "Log in" is in the port but not in the original
+       fix: Remove it, or add it to the ignore list if it is system UI (dev banner, debug overlay).
+     text: text differs: original "Already have an account? Log in", port "Already have an account?"
+       fix: Use the original string exactly (copy from the web source or i18n file).
+     size: "Already have an account? Log in" is 186x23 dp, original 224x23 dp (-17% wide, +1% tall)
+       fix: Check fontSize/letterSpacing and the container width. Original font-size is 15px: use fontSize: 15.
+     style: the box behind "Create account" has corners of 14 dp in the port, 9.8 dp in the original
+       fix: Use borderRadius: 9.8.
+     style: the box behind "Create account": border is 1 dp #e3e5f0 in the port, none in the original
+       fix: Give the view the same borderWidth and borderColor on each side.
+     position: the box behind "Create account" is at (20, 29) in the port, (53, 709) in the original
+       fix: Check margin, padding and gap of the views around it.
+     size: the box behind "Create account" is 344x797 dp in the port, 278x45 dp in the original
+       fix: Check its padding, width and what is inside it.
+FAIL settings  [text frames: lines]  coverage 100%  matched 34/34  worst: position 2.2 dp, text size 2%, colour dE 1
+     extra: text "3" is in the port but not in the original
+       fix: Remove it, or add it to the ignore list if it is system UI (dev banner, debug overlay).
+     extra: text "Corner radius: 14px" is in the port but not in the original
+       fix: Remove it, or add it to the ignore list if it is system UI (dev banner, debug overlay).
+     size: "Search city hotel or area..." is 7x41 dp, original 16x41 dp (-54% wide, +1% tall)
+       fix: Check width/height/padding of this control.
+     missing: text "3" on button "Notifications" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     background: the box behind "Reset" (100x45 dp, #d4eaf9) is not painted in the port
+       fix: Give the view around it backgroundColor: '#d4eaf9', its border and borderRadius: 9.8.
+     size: "image" is 16x16 dp, original 8x16 dp (+99% wide, +0% tall)
+       fix: Check width/height/padding of this image.
+FAIL trips  [text frames: lines]  coverage 100%  matched 34/34  worst: position 3.3 dp, text size 4%, colour dE 38
+     extra: text "3" is in the port but not in the original
+       fix: Remove it, or add it to the ignore list if it is system UI (dev banner, debug overlay).
+     style: the box behind "🏝": border is 1 dp #e3e5f0 in the port, none in the original
+       fix: Give the view the same borderWidth and borderColor on each side.
+     position: the box behind "🏝" is at (16, 225) in the port, (31, 239) in the original
+       fix: Check margin, padding and gap of the views around it.
+     size: the box behind "🏝" is 352x359 dp in the port, 322x100 dp in the original
+       fix: Check its padding, width and what is inside it.
+     text: text differs: original "Booking BKYZAW197C00 · ₹46,771", port "Booking BK4XHFTN7C00 · ₹46,771"
+       fix: Use the original string exactly (copy from the web source or i18n file).
+     color: "Booking BKYZAW197C00 · ₹46,771" text colour #6b7088 vs #171a2b in the original (dE 38)
+       fix: Use color: '#171a2b'.
+     size: "Search city hotel or area..." is 7x41 dp, original 16x41 dp (-54% wide, +1% tall)
+       fix: Check width/height/padding of this control.
+     missing: text "3" on button "Notifications" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     style: the box behind "Invoice" has corners of 14 dp in the port, 9.8 dp in the original
+       fix: Use borderRadius: 9.8.
+     position: the box behind "Invoice" is at (16, 225) in the port, (31, 532) in the original
+       fix: Check margin, padding and gap of the views around it.
+     size: the box behind "Invoice" is 352x359 dp in the port, 92x34 dp in the original
+       fix: Check its padding, width and what is inside it.
+     style: the box behind "Calendar" has corners of 14 dp in the port, 9.8 dp in the original
+       fix: Use borderRadius: 9.8.
+     position: the box behind "Calendar" is at (16, 225) in the port, (133, 532) in the original
+       fix: Check margin, padding and gap of the views around it.
+     size: the box behind "Calendar" is 352x359 dp in the port, 104x34 dp in the original
+       fix: Check its padding, width and what is inside it.
+     background: the box behind "Cancel" is #ffffff in the port, #fde5e5 in the original (dE 11)
+       fix: Use backgroundColor: '#fde5e5'.
+     style: the box behind "Cancel" has corners of 14 dp in the port, 9.8 dp in the original
+       fix: Use borderRadius: 9.8.
+     style: the box behind "Cancel": border is 1 dp #e3e5f0 in the port, none in the original
+       fix: Give the view the same borderWidth and borderColor on each side.
+     position: the box behind "Cancel" is at (16, 225) in the port, (246, 532) in the original
+       fix: Check margin, padding and gap of the views around it.
+     size: the box behind "Cancel" is 352x359 dp in the port, 90x34 dp in the original
+       fix: Check its padding, width and what is inside it.
+     size: "image" is 16x16 dp, original 8x16 dp (+99% wide, +0% tall)
+       fix: Check width/height/padding of this image.
+FAIL trips-cancel  [text frames: lines]  coverage 100%  matched 41/41  worst: position 3.3 dp, text size 4%, colour dE 38
+     extra: text "3" is in the port but not in the original
+       fix: Remove it, or add it to the ignore list if it is system UI (dev banner, debug overlay).
+     style: the box behind "🏝": border is 1 dp #e3e5f0 in the port, none in the original
+       fix: Give the view the same borderWidth and borderColor on each side.
+     position: the box behind "🏝" is at (16, 225) in the port, (31, 239) in the original
+       fix: Check margin, padding and gap of the views around it.
+     size: the box behind "🏝" is 352x359 dp in the port, 322x100 dp in the original
+       fix: Check its padding, width and what is inside it.
+     text: text differs: original "Banyan Resort & Spa · BKYZAW197C00", port "Banyan Resort & Spa · BK4XHFTN7C00"
+       fix: Use the original string exactly (copy from the web source or i18n file).
+     text: text differs: original "Booking BKYZAW197C00 · ₹46,771", port "Booking BK4XHFTN7C00 · ₹46,771"
+       fix: Use the original string exactly (copy from the web source or i18n file).
+     color: "Booking BKYZAW197C00 · ₹46,771" text colour #6b7088 vs #171a2b in the original (dE 38)
+       fix: Use color: '#171a2b'.
+     size: "Search city hotel or area..." is 7x41 dp, original 16x41 dp (-54% wide, +1% tall)
+       fix: Check width/height/padding of this control.
+     missing: text "3" on button "Notifications" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     background: the box behind "Yes cancel" is #ffffff in the port, #fde5e5 in the original (dE 11)
+       fix: Use backgroundColor: '#fde5e5'.
+     style: the box behind "Yes cancel" has corners of 18.2 dp in the port, 9.8 dp in the original
+       fix: Use borderRadius: 9.8.
+     style: the box behind "Yes cancel": border is 1 dp #e3e5f0 in the port, none in the original
+       fix: Give the view the same borderWidth and borderColor on each side.
+     position: the box behind "Yes cancel" is at (16, 282) in the port, (37, 460) in the original
+       fix: Check margin, padding and gap of the views around it.
+     size: the box behind "Yes cancel" is 352x244 dp in the port, 115x45 dp in the original
+       fix: Check its padding, width and what is inside it.
+     style: the box behind "Keep booking" has corners of 18.2 dp in the port, 9.8 dp in the original
+       fix: Use borderRadius: 9.8.
+     position: the box behind "Keep booking" is at (16, 282) in the port, (162, 460) in the original
+       fix: Check margin, padding and gap of the views around it.
+     size: the box behind "Keep booking" is 352x244 dp in the port, 135x45 dp in the original
+       fix: Check its padding, width and what is inside it.
+     style: the box behind "Invoice" has corners of 14 dp in the port, 9.8 dp in the original
+       fix: Use borderRadius: 9.8.
+     position: the box behind "Invoice" is at (16, 225) in the port, (31, 532) in the original
+       fix: Check margin, padding and gap of the views around it.
+     size: the box behind "Invoice" is 352x359 dp in the port, 92x34 dp in the original
+       fix: Check its padding, width and what is inside it.
+     style: the box behind "Calendar" has corners of 14 dp in the port, 9.8 dp in the original
+       fix: Use borderRadius: 9.8.
+     position: the box behind "Calendar" is at (16, 225) in the port, (133, 532) in the original
+       fix: Check margin, padding and gap of the views around it.
+     size: the box behind "Calendar" is 352x359 dp in the port, 104x34 dp in the original
+       fix: Check its padding, width and what is inside it.
+     background: the box behind "Cancel" is #ffffff in the port, #fde5e5 in the original (dE 11)
+       fix: Use backgroundColor: '#fde5e5'.
+     style: the box behind "Cancel" has corners of 14 dp in the port, 9.8 dp in the original
+       fix: Use borderRadius: 9.8.
+     style: the box behind "Cancel": border is 1 dp #e3e5f0 in the port, none in the original
+       fix: Give the view the same borderWidth and borderColor on each side.
+     position: the box behind "Cancel" is at (16, 225) in the port, (246, 532) in the original
+       fix: Check margin, padding and gap of the views around it.
+     size: the box behind "Cancel" is 352x359 dp in the port, 90x34 dp in the original
+       fix: Check its padding, width and what is inside it.
+     size: "image" is 16x16 dp, original 8x16 dp (+99% wide, +0% tall)
+       fix: Check width/height/padding of this image.
+FAIL wishlist  [text frames: lines]  coverage 100%  matched 29/29  worst: position 2.7 dp, text size 3%, colour dE 2
+     extra: text "3" is in the port but not in the original
+       fix: Remove it, or add it to the ignore list if it is system UI (dev banner, debug overlay).
+     style: the box behind "🛖" has corners of 14 dp in the port, 0 dp in the original
+       fix: Use borderRadius: 0.
+     style: the box behind "🛖": border is 1 dp #e3e5f0 in the port, none in the original
+       fix: Give the view the same borderWidth and borderColor on each side.
+     size: the box behind "🛖" is 352x321 dp in the port, 350x170 dp in the original
+       fix: Check its padding, width and what is inside it.
+     style: the box behind "🏡" has corners of 14 dp in the port, 0 dp in the original
+       fix: Use borderRadius: 0.
+     style: the box behind "🏡": border is 1 dp #e3e5f0 in the port, none in the original
+       fix: Give the view the same borderWidth and borderColor on each side.
+     size: "Search city hotel or area..." is 7x41 dp, original 16x41 dp (-54% wide, +1% tall)
+       fix: Check width/height/padding of this control.
+     missing: text "3" on button "Notifications" is in the original but not in the port
+       fix: Draw this string on the control: an accessibility label is read, not seen.
+     size: "image" is 16x16 dp, original 8x16 dp (+99% wide, +0% tall)
+       fix: Check width/height/padding of this image.
+15 of 15 states fail

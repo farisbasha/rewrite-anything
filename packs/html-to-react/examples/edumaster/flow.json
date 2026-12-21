@@ -1,0 +1,518 @@
+{
+  "start": "/",
+  "now": "2026-03-02T09:00:00Z",
+  "clock": "running",
+  "states": [
+    {
+      "name": "home",
+      "actions": [
+        {
+          "wait": 300
+        }
+      ],
+      "note": "page load of index.html: transparent navbar over the hero, Home active, the stat counters still at 0 below the fold, footer year from the clock"
+    },
+    {
+      "name": "home-scrolled",
+      "actions": [
+        {
+          "scroll": 1100
+        },
+        {
+          "wait": 2600
+        }
+      ],
+      "note": "scrolled 1100 px: the navbar turns solid, scroll-reveal sections shown, the counters run to 25,000+ / 500+ / 150+ / 30, the scroll-to-top button visible"
+    },
+    {
+      "name": "home-search",
+      "actions": [
+        {
+          "type": {
+            "selector": ".hero__search input[name=search]",
+            "text": "Design"
+          }
+        },
+        {
+          "click": ".hero__search button[type=submit]"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "note": "hero search: 'Design' typed, Search pressed: the GET form loads courses.html?search=Design, the search script fills the field and hides the other courses"
+    },
+    {
+      "name": "menu-open",
+      "actions": [
+        {
+          "click": ".hamburger, .hero h1"
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "note": "phone: the hamburger opens the drawer and the overlay, aria-expanded true, page scroll locked. The desktop hides the hamburger, so the same selector clicks the hero heading, which does nothing (the desktop result is the home page)"
+    },
+    {
+      "name": "menu-escape",
+      "actions": [
+        {
+          "click": ".hamburger, .hero h1"
+        },
+        {
+          "wait": 400
+        },
+        {
+          "press": "Escape"
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "note": "phone: drawer opened, then Escape closes it (document keydown). Desktop: the hero heading, then Escape, nothing changes"
+    },
+    {
+      "name": "theme-dark",
+      "actions": [
+        {
+          "click": "#theme-toggle"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "note": "the theme button: data-theme=dark on <html>, the sun icon replaces the moon, the dark logo shown"
+    },
+    {
+      "name": "theme-persists",
+      "actions": [
+        {
+          "click": "#theme-toggle"
+        },
+        {
+          "wait": 200
+        },
+        {
+          "goto": "/pages/courses.html"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "note": "dark chosen on the home page, then courses.html loaded: the choice is read from localStorage on the next page"
+    },
+    {
+      "name": "courses-filter",
+      "start": "/pages/courses.html",
+      "actions": [
+        {
+          "click": "[data-filter=design]"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "note": "the Design filter: Design active, only the design courses left after the 400 ms fade"
+    },
+    {
+      "name": "courses-search",
+      "start": "/pages/courses.html",
+      "actions": [
+        {
+          "type": {
+            "selector": "[data-search]",
+            "text": "Design"
+          }
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "note": "'Design' typed in the search box (input event): matches case-insensitively on the card's keywords"
+    },
+    {
+      "name": "courses-search-url",
+      "start": "/pages/courses.html?search=marketing",
+      "actions": [
+        {
+          "wait": 300
+        }
+      ],
+      "note": "deep link courses.html?search=marketing: the query fills the field and filters on load"
+    },
+    {
+      "name": "courses-card",
+      "start": "/pages/courses.html",
+      "actions": [
+        {
+          "click": ".course-card .card__text"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "note": "a click on a course card's text: course-details.html (the card script, relative to /pages/)"
+    },
+    {
+      "name": "instructors",
+      "start": "/pages/instructors.html",
+      "actions": [
+        {
+          "wait": 300
+        }
+      ],
+      "note": "instructors.html: four instructor cards"
+    },
+    {
+      "name": "instructor-card",
+      "start": "/pages/instructors.html",
+      "actions": [
+        {
+          "click": ".instructor-card"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "note": "a click on an instructor card on instructors.html: instructor-details.html, Instructors active"
+    },
+    {
+      "name": "about",
+      "start": "/pages/about.html",
+      "actions": [
+        {
+          "wait": 300
+        }
+      ],
+      "note": "about.html"
+    },
+    {
+      "name": "events",
+      "start": "/pages/events.html",
+      "actions": [
+        {
+          "wait": 300
+        }
+      ],
+      "note": "events.html, Events active"
+    },
+    {
+      "name": "event-details",
+      "start": "/pages/event-details.html",
+      "actions": [
+        {
+          "wait": 300
+        }
+      ],
+      "note": "event-details.html: Events active, a registration form"
+    },
+    {
+      "name": "blog-card",
+      "start": "/pages/blog.html",
+      "actions": [
+        {
+          "click": ".blog-card .card__text"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "note": "a click on a blog card's text on blog.html: blog-details.html"
+    },
+    {
+      "name": "blog-newsletter",
+      "start": "/pages/blog.html",
+      "actions": [
+        {
+          "keys": {
+            "selector": ".footer__newsletter-form input",
+            "text": "a@b"
+          }
+        },
+        {
+          "press": "Enter"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "note": "blog.html does not load the validation script: 'a@b' typed in the footer's newsletter field (valid for the browser's type=email check) and Enter: the form is submitted natively and blog.html? loads again, at the top"
+    },
+    {
+      "name": "gallery",
+      "start": "/pages/gallery.html",
+      "actions": [
+        {
+          "wait": 300
+        }
+      ],
+      "note": "gallery.html: the campus photo grid"
+    },
+    {
+      "name": "faq-open",
+      "start": "/pages/faq.html",
+      "actions": [
+        {
+          "click": ".faq-item__question"
+        },
+        {
+          "wait": 400
+        }
+      ],
+      "note": "the first question opened: faq-item--open, aria-expanded true"
+    },
+    {
+      "name": "admissions-empty",
+      "start": "/pages/admissions.html",
+      "actions": [
+        {
+          "press": "Enter",
+          "selector": "#fullname"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "note": "Enter in the empty Full Name field: the required errors under each field (no native required attribute, so the script validates)"
+    },
+    {
+      "name": "admissions-sent",
+      "start": "/pages/admissions.html",
+      "actions": [
+        {
+          "type": {
+            "selector": "#fullname",
+            "text": "Amina Okafor"
+          }
+        },
+        {
+          "type": {
+            "selector": "#appemail",
+            "text": "amina.okafor@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "#phone2",
+            "text": "+1 555 010 2030"
+          }
+        },
+        {
+          "select": {
+            "selector": "#program",
+            "value": "Data Science"
+          }
+        },
+        {
+          "type": {
+            "selector": "#statement",
+            "text": "I want to study data science because I enjoy statistics."
+          }
+        },
+        {
+          "press": "Enter",
+          "selector": "#fullname"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "note": "every field valid, a program chosen in the select, Enter in Full Name: the form is reset, the select back to 'Select a program'; the success message has hidden again before the capture (5 s timer, as contact-sent)"
+    },
+    {
+      "name": "contact-empty",
+      "start": "/pages/contact.html",
+      "actions": [
+        {
+          "press": "Enter",
+          "selector": "#subject"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "note": "Enter in the empty Subject field (the form is submitted as a person does, and the field is scrolled into view): 'This field is required.' under name, email, subject and message; phone is optional"
+    },
+    {
+      "name": "contact-blur",
+      "start": "/pages/contact.html",
+      "actions": [
+        {
+          "keys": {
+            "selector": "#email",
+            "text": "amina@example"
+          }
+        },
+        {
+          "press": "Tab"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "note": "an e-mail without a dot after the @ typed key by key, then Tab: the blur check shows 'Please enter a valid email address.'"
+    },
+    {
+      "name": "contact-short",
+      "start": "/pages/contact.html",
+      "actions": [
+        {
+          "type": {
+            "selector": "#name",
+            "text": "Amina Okafor"
+          }
+        },
+        {
+          "type": {
+            "selector": "#email",
+            "text": "amina.okafor@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "#phone",
+            "text": "+1 (555) 010-2030"
+          }
+        },
+        {
+          "type": {
+            "selector": "#subject",
+            "text": "Campus visit"
+          }
+        },
+        {
+          "type": {
+            "selector": "#msg",
+            "text": "Hello"
+          }
+        },
+        {
+          "press": "Enter",
+          "selector": "#subject"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "note": "a 5-character message and the rest valid, Enter in Subject: 'Must be at least 10 characters.' under the message"
+    },
+    {
+      "name": "contact-native-email",
+      "start": "/pages/contact.html",
+      "actions": [
+        {
+          "type": {
+            "selector": "#name",
+            "text": "Amina Okafor"
+          }
+        },
+        {
+          "type": {
+            "selector": "#email",
+            "text": "not-an-email"
+          }
+        },
+        {
+          "type": {
+            "selector": "#phone",
+            "text": "+1 (555) 010-2030"
+          }
+        },
+        {
+          "type": {
+            "selector": "#subject",
+            "text": "Campus visit"
+          }
+        },
+        {
+          "type": {
+            "selector": "#msg",
+            "text": "I would like to visit the campus in April."
+          }
+        },
+        {
+          "press": "Enter",
+          "selector": "#subject"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "note": "every field valid except an e-mail with no @, Enter in Subject: the browser's type=email check stops the submit before the script, focuses the field and draws its own message bubble"
+    },
+    {
+      "name": "contact-sent",
+      "start": "/pages/contact.html",
+      "actions": [
+        {
+          "type": {
+            "selector": "#name",
+            "text": "Amina Okafor"
+          }
+        },
+        {
+          "type": {
+            "selector": "#email",
+            "text": "amina.okafor@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "#phone",
+            "text": "+1 (555) 010-2030"
+          }
+        },
+        {
+          "type": {
+            "selector": "#subject",
+            "text": "Campus visit"
+          }
+        },
+        {
+          "type": {
+            "selector": "#msg",
+            "text": "I would like to visit the campus in April."
+          }
+        },
+        {
+          "press": "Enter",
+          "selector": "#subject"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "note": "every field valid, Enter in Subject: the form is emptied. The success message is shown and hidden again by the script's 5 s timer before the capture (the capture waits for the page's own timeouts of up to 5 s), so the state shows the emptied form"
+    },
+    {
+      "name": "contact-newsletter",
+      "start": "/pages/contact.html",
+      "actions": [
+        {
+          "keys": {
+            "selector": ".footer__newsletter-form input",
+            "text": "a@b"
+          }
+        },
+        {
+          "press": "Enter"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "note": "contact.html loads the validation script: the same 'a@b' and Enter: the script's e-mail rule fails, the submit is stopped, the page stays at the footer (the year from the clock in view); the error class has no style on this field"
+    },
+    {
+      "name": "not-found",
+      "start": "/pages/404.html",
+      "actions": [
+        {
+          "wait": 300
+        }
+      ],
+      "note": "pages/404.html: the site's own not-found page (no scripts)"
+    }
+  ]
+}

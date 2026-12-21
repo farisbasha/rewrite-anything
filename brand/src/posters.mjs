@@ -26,7 +26,7 @@ export function useTheme(name) {
   THEME = name;
 }
 const themeVars = () =>
-  `:root{--bg:${TH.bg};--ink:${TH.ink};--mute:${TH.mute};--line:${TH.line};--card:${TH.card};--card-line:${TH.cardLine};--plate-line:${TH.plateLine};--accent:${TH.accent};--accent-text:${TH.accentText};--frame-line:${TH.frameLine};--shadow:${TH.shadow};--bar:${TH.bar};--bar-dot:${TH.barDot};--url:${TH.url}}`;
+  `:root{--bg:${TH.bg};--bg-image:${TH.bgImage};--phone:${TH.phone};--ink:${TH.ink};--mute:${TH.mute};--line:${TH.line};--card:${TH.card};--card-line:${TH.cardLine};--plate-line:${TH.plateLine};--accent:${TH.accent};--accent-text:${TH.accentText};--frame-line:${TH.frameLine};--shadow:${TH.shadow};--bar:${TH.bar};--bar-dot:${TH.barDot};--url:${TH.url}}`;
 export const TM_LINE = 'Logos are trademarks of their owners; no endorsement implied.';
 export const REPO_URL = 'github.com/farisbasha/rewrite-anything';
 /** Lockup height on the posters, and the ink box of our mark inside a lockup of height h (from the mark path: 60 of 64
@@ -44,7 +44,7 @@ const CSS = `
 html,body{overflow:hidden}
 body{font-family:Ins,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-kerning:normal}
 .cv{width:1280px;display:flex;flex-direction:column;padding:56px 64px 44px;position:relative}
-.cv{background:var(--bg);color:var(--ink)}
+.cv{background-color:var(--bg);background-image:var(--bg-image);color:var(--ink)}
 .top{display:flex;align-items:center;justify-content:space-between;min-height:40px}
 .lk{display:block;align-self:flex-start;flex:none}
 .kind{font-size:19px;font-weight:500;letter-spacing:-.005em}
@@ -140,11 +140,14 @@ export const KINDS = [
       { from: 'vue', to: ['react'], packs: ['vue-to-react'] },
       { from: 'vue', fromLabel: 'Vue 2', to: ['vue'], toLabels: ['Vue 3'], packs: ['vue2-to-vue3'] },
       { from: 'angular', to: ['react'], packs: ['angular-to-react'] },
+      { from: 'angular', to: ['vue'], packs: ['angular-to-vue'] },
       { from: 'angularjs', fromLabel: 'AngularJS', to: ['react'], packs: ['angularjs-to-react'] },
       { from: 'angularjs', fromLabel: 'AngularJS', to: ['angular'], packs: ['angularjs-to-angular'] },
       { from: 'jquery', fromLabel: 'jQuery', to: ['react'], packs: ['jquery-to-react'] },
       { from: 'backbone', fromLabel: 'Backbone.js', to: ['react'], packs: ['backbone-to-react'] },
+      { from: 'ember', fromLabel: 'Ember.js', to: ['react'], packs: ['ember-to-react'] },
       { from: 'react', fromLabel: 'React (Vite)', to: ['nextjs'], packs: ['react-vite-to-nextjs'] },
+      { from: 'react', to: ['svelte'], packs: ['react-to-svelte'] },
       { from: 'gatsby', to: ['nextjs'], packs: ['gatsby-to-nextjs'] },
       { from: 'react', fromLabel: 'Create React App', to: ['vite'], toLabels: ['Vite'], packs: ['cra-to-vite'] },
       { from: 'nuxt', fromLabel: 'Nuxt 2', to: ['nuxt'], toLabels: ['Nuxt 3'], packs: ['nuxt2-to-nuxt3'] },
@@ -158,6 +161,7 @@ export const KINDS = [
     rows: [
       { from: 'express', to: ['fastify', 'hono', 'nestjs'], packs: ['express-to-fastify', 'express-to-hono', 'express-to-nestjs'], each: true },
       { from: 'nextjs', fromLabel: 'Next.js API', to: ['express', 'fastify', 'hono'], packs: ['nextjs-api-to-express', 'nextjs-api-to-fastify', 'nextjs-api-to-hono'], each: true },
+      { from: 'aspnet-webapi', fromLabel: 'ASP.NET Web API 2', to: ['aspnet-core'], packs: ['aspnet-webapi2-to-aspnet-core'] },
     ],
   },
   {
@@ -168,9 +172,11 @@ export const KINDS = [
     rows: [
       { from: 'django', to: ['express', 'fastapi'], packs: ['django-to-express', 'django-to-fastapi'], each: true },
       { from: 'flask', to: ['fastapi'], packs: ['flask-to-fastapi'] },
+      { from: 'express', to: ['fastapi'], packs: ['express-to-fastapi'] },
       { from: 'laravel', to: ['express'], packs: ['laravel-to-express'] },
       { from: 'spring-boot', to: ['nestjs'], packs: ['spring-to-nestjs'] },
       { from: 'spring-boot', to: ['kotlin'], toLabels: ['Kotlin (Ktor)'], packs: ['spring-to-ktor'] },
+      { from: 'spring-boot', to: ['fastapi'], packs: ['spring-to-fastapi'] },
       { from: 'rails', to: ['express'], packs: ['rails-to-express'] },
     ],
   },
@@ -217,6 +223,7 @@ export const KINDS = [
       { from: 'symfony', to: ['laravel'], packs: ['symfony-to-laravel'] },
       { from: 'codeigniter', fromLabel: 'CodeIgniter®', to: ['laravel'], packs: ['codeigniter-to-laravel'] },
       { from: 'wordpress', to: ['nextjs'], packs: ['wordpress-to-nextjs'] },
+      { from: 'wordpress', to: ['laravel'], packs: ['wordpress-to-laravel'] },
     ],
   },
 ];
@@ -242,18 +249,18 @@ const slot = (id, size, label, lockupH = LOCKUP_H) => techSlot(id, { size, label
 /** The kind poster and what it claims (for the checks). */
 export function kindPoster(k, f, size = { w: 1280, h: 640 }) {
   const n = k.rows.length;
-  const plate = n >= 11 ? 21 : n >= 10 ? 23 : n >= 9 ? 25 : n >= 8 ? 27 : n >= 7 ? 30 : n >= 6 ? 34 : n >= 5 ? 40 : n >= 4 ? 44 : n >= 3 ? 50 : 60;
-  const name = n >= 11 ? 13 : n >= 9 ? 14 : n >= 8 ? 15 : n >= 7 ? 16 : n >= 6 ? 17 : n >= 5 ? 19 : 22;
-  // six or seven rows take about the height of five, nine the height of eight, ten and eleven the height of nine, so the card still fits the
+  const plate = n >= 14 ? 17 : n >= 13 ? 18 : n >= 12 ? 19 : n >= 11 ? 21 : n >= 10 ? 23 : n >= 9 ? 25 : n >= 8 ? 27 : n >= 7 ? 30 : n >= 6 ? 34 : n >= 5 ? 40 : n >= 4 ? 44 : n >= 3 ? 50 : 60;
+  const name = n >= 12 ? 12 : n >= 11 ? 13 : n >= 9 ? 14 : n >= 8 ? 15 : n >= 7 ? 16 : n >= 6 ? 17 : n >= 5 ? 19 : 22;
+  // six or seven rows take about the height of five, nine the height of eight, ten to fourteen the height of nine, so the card still fits the
   // launch sizes (1200 x 627)
-  const base = n >= 11 ? 26 : n >= 10 ? 29 : n >= 9 ? 32 : n >= 8 ? 36 : n >= 7 ? 45 : n >= 6 ? 52 : n >= 5 ? 62 : n >= 4 ? 70 : n >= 3 ? 82 : 100;
+  const base = n >= 14 ? 21 : n >= 13 ? 22 : n >= 12 ? 24 : n >= 11 ? 26 : n >= 10 ? 29 : n >= 9 ? 32 : n >= 8 ? 36 : n >= 7 ? 45 : n >= 6 ? 52 : n >= 5 ? 62 : n >= 4 ? 70 : n >= 3 ? 82 : 100;
   // a footer legend (an owner's wording) takes LEGEND_PX: the rows give it up between them
   const legend = needsLegend(k.rows.flatMap((r) => [r.from, ...r.to]), `${k.head} ${k.sub}`);
   const rowH = legend ? base - Math.ceil(LEGEND_PX / n) : base;
   const claims = [];
   const rows = k.rows
     .map((r) => {
-      const res = rowResult(f, r, n >= 11 ? 16 : n >= 10 ? 17 : n >= 9 ? 18 : n >= 8 ? 19 : n >= 7 ? 21 : n >= 6 ? 23 : n >= 5 ? 26 : 32);
+      const res = rowResult(f, r, n >= 13 ? 14 : n >= 12 ? 15 : n >= 11 ? 16 : n >= 10 ? 17 : n >= 9 ? 18 : n >= 8 ? 19 : n >= 7 ? 21 : n >= 6 ? 23 : n >= 5 ? 26 : 32);
       for (const id of r.packs) claims.push({ pack: id, claim: res.claim });
       const tos = r.to.map((t, i) => slot(t, plate, r.toLabels?.[i])).join('');
       return `<div class="row" style="height:${rowH}px;font-size:${name}px"><div class="pair" data-box="pair-${r.packs[0]}">${slot(r.from, plate, r.fromLabel)}${arrow(TH.mute, 30)}<div class="tos">${tos}</div></div>${res.html}</div>`;
@@ -277,6 +284,8 @@ const OVERVIEW_LABELS = {
   'codeigniter-to-laravel': { from: 'CodeIgniter®' },
   // the Rust column is the narrowest; "experimental" needs the room the long names take
   'rails-to-axum': { from: 'Rails', to: 'Axum' },
+  // "ASP.NET Web API" and "ASP.NET Web API 2" spill out of the column next to "ASP.NET Core" and the result
+  'aspnet-webapi2-to-aspnet-core': { from: 'Web API 2' },
 };
 
 /** The overview: every verified migration by kind, in one poster. */
@@ -285,13 +294,13 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
   // the two tallest columns share a grid row, so the grid is as short as it can be
   const GROUPS = [
     [
-      ['Web frontend', ['vue-to-react', 'vue2-to-vue3', 'angular-to-react', 'angularjs-to-react', 'angularjs-to-angular', 'jquery-to-react', 'backbone-to-react', 'react-vite-to-nextjs', 'gatsby-to-nextjs', 'cra-to-vite', 'nuxt2-to-nuxt3']],
-      ['Backend and API', ['express-to-fastify', 'express-to-hono', 'express-to-nestjs', 'nextjs-api-to-express', 'nextjs-api-to-fastify', 'nextjs-api-to-hono', 'spring-to-ktor']],
+      ['Web frontend', ['vue-to-react', 'vue2-to-vue3', 'angular-to-react', 'angular-to-vue', 'angularjs-to-react', 'angularjs-to-angular', 'jquery-to-react', 'backbone-to-react', 'ember-to-react', 'react-vite-to-nextjs', 'react-to-svelte', 'gatsby-to-nextjs', 'cra-to-vite', 'nuxt2-to-nuxt3']],
+      ['Backend and API', ['express-to-fastify', 'express-to-hono', 'express-to-nestjs', 'nextjs-api-to-express', 'nextjs-api-to-fastify', 'nextjs-api-to-hono', 'spring-to-ktor', 'express-to-fastapi', 'spring-to-fastapi', 'aspnet-webapi2-to-aspnet-core']],
       ['Backend, to Rust and Go', ['express-to-axum', 'spring-to-axum', 'django-to-axum', 'flask-to-axum', 'laravel-to-axum', 'rails-to-axum', 'express-to-go', 'spring-to-go', 'laravel-to-go', 'django-to-go', 'rails-to-go']],
     ],
     [
       ['Mobile', ['expo-to-swiftui', 'expo-to-compose', 'expo-to-flutter', 'flutter-to-expo', 'android-views-to-compose']],
-      ['Full-stack and CMS', ['nextjs-to-laravel', 'symfony-to-laravel', 'wordpress-to-nextjs', 'codeigniter-to-laravel']],
+      ['Full-stack and CMS', ['nextjs-to-laravel', 'symfony-to-laravel', 'wordpress-to-nextjs', 'wordpress-to-laravel', 'codeigniter-to-laravel']],
       ['Backend, other languages', ['django-to-express', 'django-to-fastapi', 'flask-to-fastapi', 'laravel-to-express', 'spring-to-nestjs', 'rails-to-express']],
     ],
   ];
@@ -304,10 +313,15 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
   // rows fit the canvas (down to 18 px for a tall column or a footer legend; the text is a fixed 15 px). When 18 px rows leave no
   // spare pixel (ten web packs next to the CodeIgniter legend; CHROME is an estimate), the gaps around the grid give up the difference.
   // With seventeen rows or more (eleven web packs) 18 px rows no longer fit even then: they go down to 17 px, which still holds the
-  // 16 px line of the tight layout.
+  // 16 px line of the tight layout; with eighteen (twelve web packs) to 16 px, the height of that line. With nineteen (thirteen web packs)
+  // the rows stay at 16 px and the space around and inside the grid gives up the difference (`dense`). With twenty or more (fourteen
+  // web packs) the headline and the columns also give up some height (`denser`): a 36 px headline instead of 42, no padding above
+  // and below the grids, less padding inside the columns.
   const fit = Math.floor((canvasH - CHROME) / tallest);
-  const rowH = Math.max(tallest >= 17 ? 17 : 18, Math.min(28, fit));
+  const rowH = Math.max(tallest >= 18 ? 16 : tallest >= 17 ? 17 : 18, Math.min(28, fit));
   const tight = fit < 19;
+  const dense = tallest >= 19;
+  const denser = tallest >= 20;
   const plate = rowH - 4;
   const verified = Object.values(f.packs).filter((p) => p.verdict).length;
   const line = (id) => {
@@ -323,7 +337,7 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
   const col = (title, ids) => `<div class="col"><h2>${esc(title)}</h2><ul>${ids.map(line).join('')}</ul></div>`;
   const body = `<style>
 .ov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:${tight ? 10 : 20}px ${20}px;margin-top:${tight ? 8 : 18}px}
-.col{background:var(--card);border:1px solid var(--card-line);border-radius:${T.radius.panel}px;padding:12px 18px 6px;color:var(--ink)}
+.col{background:var(--card);border:1px solid var(--card-line);border-radius:${T.radius.panel}px;padding:${denser ? '8px 18px 4px' : '12px 18px 6px'};color:var(--ink)}
 .col h2{font-size:14px;font-weight:600;color:var(--mute);letter-spacing:0;margin-bottom:2px}
 .col ul{list-style:none}
 .col li{display:flex;align-items:center;gap:7px;height:${rowH}px;border-top:1px solid var(--line);font-size:15px${tight ? ';line-height:16px' : ''}}
@@ -333,14 +347,14 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
 .col .to{color:var(--mute);font-size:14px}
 .col .n{margin-left:auto;font-weight:620;color:var(--accent-text);font-variant-numeric:tabular-nums;font-size:15.5px}
 .col .n.none{color:var(--mute);font-weight:500;font-size:14px}
-.col h2+ul{margin-bottom:8px}
+.col h2+ul{margin-bottom:${dense ? 4 : 8}px}
 </style>${top('Migrations')}
-<div class="mid" style="padding:14px 0 14px">
-<h1 data-box="head" style="font-size:42px">${verified} verified migrations, from web to mobile.</h1>
+<div class="mid" style="padding:${denser ? 0 : dense ? 6 : 14}px 0 ${denser ? 0 : dense ? 6 : 14}px">
+<h1 data-box="head" style="font-size:${denser ? 36 : 42}px">${verified} verified migrations, from web to mobile.</h1>
 <div class="ov" data-box="grid">
 ${GROUPS[0].map(([t, ids]) => col(t, ids)).join('\n')}
 </div>
-<div class="ov" style="margin-top:10px">
+<div class="ov" style="margin-top:${dense ? 6 : 10}px">
 ${GROUPS[1].map(([t, ids]) => col(t, ids)).join('\n')}
 </div>
 </div>${foot('Numbers are checks, page states or screens that match, from attested runs in the proof ledger.')}`;
@@ -488,7 +502,7 @@ const heroCss = `
 .dev{display:flex;flex-direction:column;align-items:center;gap:10px}
 .dev .lab{font-size:15px;color:var(--ink);font-weight:560;white-space:nowrap;line-height:20px}
 .dev .lab span{color:var(--mute);font-weight:400}
-.phone{background:#0B1020;border-radius:36px;padding:8px;box-shadow:0 0 0 1px var(--frame-line),var(--shadow)}
+.phone{background:var(--phone);border-radius:36px;padding:8px;box-shadow:0 0 0 1px var(--frame-line),var(--shadow)}
 .phone img{display:block;border-radius:29px}
 .browser{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--frame-line),var(--shadow)}
 .browser .bar{height:26px;background:#E8ECF6;display:flex;align-items:center;gap:6px;padding:0 10px}

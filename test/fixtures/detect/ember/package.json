@@ -1,0 +1,13 @@
+{
+  "name": "ember-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": { "build": "ember build --environment=production", "start": "ember serve", "test": "ember test" },
+  "devDependencies": {
+    "@embroider/core": "^3.5.9",
+    "ember-cli": "~6.7.0",
+    "ember-data": "~4.12.8",
+    "ember-source": "~6.7.0",
+    "ember-cli-fastboot": "^4.1.5"
+  }
+}

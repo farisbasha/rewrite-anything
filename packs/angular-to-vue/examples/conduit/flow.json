@@ -1,0 +1,466 @@
+{
+  "start": "/",
+  "states": [
+    {
+      "name": "home",
+      "note": "global feed, page 1 of 50, popular tags (rxLet), signed-out banner (*ifAuthenticated=false)"
+    },
+    {
+      "name": "home-tag",
+      "actions": [
+        {
+          "tap": "dragons"
+        }
+      ],
+      "note": "tap on a popular tag: client-side navigation to /tag/dragons, the tag tab shown, the tag feed fetched"
+    },
+    {
+      "name": "home-page-2",
+      "actions": [
+        {
+          "click": ".pagination .page-item:nth-child(2) .page-link"
+        }
+      ],
+      "note": "tap on page link 2: pageChange, the address gets ?page=2, page 2 fetched with offset 10, link 2 active"
+    },
+    {
+      "name": "feed-signed-out",
+      "start": "/?feed=following",
+      "note": "/?feed=following while signed out: the home page sends the visitor to /login"
+    },
+    {
+      "name": "unknown-route",
+      "start": "/no/such/page",
+      "note": "an address no route matches: the sample has no ** route, so only the header and the footer are drawn"
+    },
+    {
+      "name": "article",
+      "start": "/article/sample-article",
+      "note": "article page: markdown body (markdown pipe, sanitised), tags, comments (date pipe), signed-out comment prompt"
+    },
+    {
+      "name": "follow-signed-out",
+      "start": "/article/sample-article",
+      "actions": [
+        {
+          "tap": "Follow plumrx",
+          "nth": 0
+        }
+      ],
+      "note": "Follow tapped on the article page while signed out: the follow button sends the visitor to /login"
+    },
+    {
+      "name": "profile",
+      "start": "/profile/plumrx",
+      "note": "profile page and its first child route (the author's articles)"
+    },
+    {
+      "name": "profile-favorites",
+      "start": "/profile/plumrx/favorites",
+      "note": "the second child route of the profile (favorited articles), its tab active"
+    },
+    {
+      "name": "favorite-signed-out",
+      "actions": [
+        {
+          "click": ".article-preview .btn-outline-primary"
+        }
+      ],
+      "note": "heart on the first preview tapped while signed out: the favourite button sends the visitor to /register"
+    },
+    {
+      "name": "login",
+      "start": "/login",
+      "note": "sign-in page: reactive form, submit button disabled while the form is invalid"
+    },
+    {
+      "name": "register",
+      "start": "/register",
+      "note": "sign-up page: the same component with the username control added"
+    },
+    {
+      "name": "login-invalid",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[name=email]",
+            "text": "plumrx@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "wrong-password"
+          }
+        },
+        {
+          "tap": "Sign in",
+          "nth": 1
+        }
+      ],
+      "note": "sign-in with a wrong password: the API's 422 shown by the error list, typed values kept"
+    },
+    {
+      "name": "login-bad-email",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[name=email]",
+            "text": "not-an-email"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "secret-password"
+          }
+        },
+        {
+          "tap": "Sign in",
+          "nth": 1
+        }
+      ],
+      "note": "sign-in with a malformed e-mail: the component's own Validators.email check, no request, 'email is invalid'"
+    },
+    {
+      "name": "register-blank-password",
+      "start": "/register",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[name=username]",
+            "text": "newuser"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=email]",
+            "text": "newuser@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "   "
+          }
+        },
+        {
+          "tap": "Sign up",
+          "nth": 1
+        }
+      ],
+      "note": "sign-up with a password of three spaces: Validators.required lets it through, the API answers 'password can't be blank'"
+    },
+    {
+      "name": "settings-signed-out",
+      "start": "/settings",
+      "note": "/settings while signed out: the requireAuth guard sends the visitor to /login"
+    },
+    {
+      "name": "editor-signed-out",
+      "start": "/editor",
+      "note": "/editor while signed out: the requireAuth guard sends the visitor to /login"
+    },
+    {
+      "name": "home-signed-in",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[name=email]",
+            "text": "plumrx@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "secret-password"
+          }
+        },
+        {
+          "tap": "Sign in",
+          "nth": 1
+        }
+      ],
+      "note": "signed in through the form: the token interceptor, the signed-in navigation, the Your Feed tab, Global Feed active"
+    },
+    {
+      "name": "your-feed",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[name=email]",
+            "text": "plumrx@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "secret-password"
+          }
+        },
+        {
+          "tap": "Sign in",
+          "nth": 1
+        },
+        {
+          "tap": "Your Feed"
+        }
+      ],
+      "note": "signed in, Your Feed tapped: /?feed=following, the visitor's feed (4 articles) with the token"
+    },
+    {
+      "name": "reload-signed-in",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[name=email]",
+            "text": "plumrx@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "secret-password"
+          }
+        },
+        {
+          "tap": "Sign in",
+          "nth": 1
+        },
+        {
+          "goto": "/settings"
+        }
+      ],
+      "note": "signed in, then a full page load of /settings: the app initializer checks the stored token (GET /user) before the guard runs"
+    },
+    {
+      "name": "login-signed-in",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[name=email]",
+            "text": "plumrx@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "secret-password"
+          }
+        },
+        {
+          "tap": "Sign in",
+          "nth": 1
+        },
+        {
+          "goto": "/login"
+        }
+      ],
+      "note": "signed in, then a full page load of /login: the guard of the sign-in route refuses, the first navigation is cancelled and the outlet stays empty"
+    },
+    {
+      "name": "settings-filled",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[name=email]",
+            "text": "plumrx@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "secret-password"
+          }
+        },
+        {
+          "tap": "Sign in",
+          "nth": 1
+        },
+        {
+          "tap": "Settings"
+        },
+        {
+          "type": {
+            "selector": "textarea[name=bio]",
+            "text": "I port Angular applications to Vue."
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "new-password"
+          }
+        }
+      ],
+      "note": "signed in, Settings, form prefilled from the signed-in user, bio and new password typed"
+    },
+    {
+      "name": "editor-filled",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[name=email]",
+            "text": "plumrx@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "secret-password"
+          }
+        },
+        {
+          "tap": "Sign in",
+          "nth": 1
+        },
+        {
+          "tap": "New Article"
+        },
+        {
+          "type": {
+            "selector": "input[name=title]",
+            "text": "Ported to Vue"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=description]",
+            "text": "Angular services become composables"
+          }
+        },
+        {
+          "type": {
+            "selector": "textarea[name=body]",
+            "text": "# Hello\n\nSame page, other framework."
+          }
+        },
+        {
+          "keys": {
+            "selector": "input[placeholder='Enter tags']",
+            "text": "vue"
+          }
+        },
+        {
+          "press": "Enter",
+          "selector": "input[placeholder='Enter tags']"
+        },
+        {
+          "keys": {
+            "selector": "input[placeholder='Enter tags']",
+            "text": "angular"
+          }
+        },
+        {
+          "press": "Enter",
+          "selector": "input[placeholder='Enter tags']"
+        }
+      ],
+      "note": "signed in, New Article, three fields typed, two tags typed and added with Enter (keyup.enter)"
+    },
+    {
+      "name": "editor-invalid",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[name=email]",
+            "text": "plumrx@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "secret-password"
+          }
+        },
+        {
+          "tap": "Sign in",
+          "nth": 1
+        },
+        {
+          "tap": "New Article"
+        },
+        {
+          "type": {
+            "selector": "input[name=title]",
+            "text": "Only a title"
+          }
+        },
+        {
+          "tap": "Publish Article"
+        }
+      ],
+      "note": "signed in, New Article, only the title typed, Publish Article: the API's errors for the blank fields, the title kept"
+    },
+    {
+      "name": "article-signed-in-comment",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[name=email]",
+            "text": "plumrx@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "secret-password"
+          }
+        },
+        {
+          "tap": "Sign in",
+          "nth": 1
+        },
+        {
+          "goto": "/article/sample-article"
+        },
+        {
+          "type": {
+            "selector": "textarea[placeholder='Write a comment...']",
+            "text": "A comment from the flow."
+          }
+        },
+        {
+          "tap": "Post Comment"
+        }
+      ],
+      "note": "signed in, own article (Edit and Delete instead of Follow and Favorite), a comment typed and posted: the new comment on top, the box emptied"
+    },
+    {
+      "name": "profile-own-signed-in",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[name=email]",
+            "text": "plumrx@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "secret-password"
+          }
+        },
+        {
+          "tap": "Sign in",
+          "nth": 1
+        },
+        {
+          "tap": "plumrx"
+        }
+      ],
+      "note": "signed in, own name in the navigation: own profile with Edit Profile Settings instead of Follow"
+    }
+  ]
+}

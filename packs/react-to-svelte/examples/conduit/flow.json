@@ -1,0 +1,640 @@
+{
+  "start": "/",
+  "states": [
+    {
+      "name": "home",
+      "note": "global feed page 1 (three previews, keyed by slug), popular tags from the effect that fetches them, the signed-out banner, the pagination of 7 articles (3 pages)"
+    },
+    {
+      "name": "home-tag",
+      "actions": [
+        {
+          "tap": "dragons"
+        }
+      ],
+      "note": "a tap on a popular tag: FeedContext switches the tab to the tag (no navigation), the tag tab appears, the list refetches"
+    },
+    {
+      "name": "home-page-2",
+      "actions": [
+        {
+          "tap": "Page 2"
+        }
+      ],
+      "note": "the pagination's page 2: the page index is sent as `offset` (the backend multiplies it), the list is replaced, the active page moves"
+    },
+    {
+      "name": "article",
+      "start": "/#/article/how-to-train-your-dragon",
+      "note": "article route with a slug param: Markdown body (heading, lists, quote, code, table, link), tags, both meta blocks, the signed-out comment prompt, two comments"
+    },
+    {
+      "name": "article-from-list",
+      "actions": [
+        {
+          "click": "a.preview-link[href$=\"/notes-on-sourdough\"]"
+        }
+      ],
+      "note": "a click on a preview: the Link passes the article as route state, the article page renders from it without a request"
+    },
+    {
+      "name": "article-missing",
+      "start": "/#/article/no-such-article",
+      "note": "an unknown slug: the API answers 404, the page replaces the address with /not-found"
+    },
+    {
+      "name": "profile",
+      "start": "/#/profile/anna",
+      "note": "profile route, My Articles child route: avatar, Markdown bio, the signed-out Followers button, the author's articles"
+    },
+    {
+      "name": "profile-favorites",
+      "start": "/#/profile/anna/favorites",
+      "note": "the Favorited Articles child route of the same profile"
+    },
+    {
+      "name": "profile-empty",
+      "start": "/#/profile/dora",
+      "note": "a profile without articles: the empty text of the child route"
+    },
+    {
+      "name": "profile-no-image",
+      "start": "/#/profile/ben",
+      "note": "a user without a picture or bio: the default avatar asset, no bio paragraph"
+    },
+    {
+      "name": "profile-missing",
+      "start": "/#/profile/nobody",
+      "note": "an unknown user: the profile request fails and the page replaces the address with /not-found"
+    },
+    {
+      "name": "login",
+      "start": "/#/login",
+      "note": "the sign-in form"
+    },
+    {
+      "name": "register",
+      "start": "/#/register",
+      "note": "the sign-up form"
+    },
+    {
+      "name": "login-error",
+      "start": "/#/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[name=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "wrong-password"
+          }
+        },
+        {
+          "tap": "Login",
+          "nth": 1
+        }
+      ],
+      "note": "a wrong password: the API's 422 message in the error list above the form"
+    },
+    {
+      "name": "register-error",
+      "start": "/#/register",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[name=username]",
+            "text": "jake2"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "secret-password"
+          }
+        },
+        {
+          "tap": "Sign up",
+          "nth": 1
+        }
+      ],
+      "note": "an e-mail that is taken: the API's 422 message"
+    },
+    {
+      "name": "not-found",
+      "start": "/#/no-such-page",
+      "note": "the catch-all route, outside the page shell"
+    },
+    {
+      "name": "editor-signed-out",
+      "start": "/#/editor",
+      "note": "the editor's guard: signed out, the effect redirects to the home page"
+    },
+    {
+      "name": "settings-signed-out",
+      "start": "/#/settings",
+      "note": "the settings guard: signed out, the page sends the visitor home"
+    },
+    {
+      "name": "home-signed-in",
+      "start": "/#/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[name=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "jakejake"
+          }
+        },
+        {
+          "tap": "Login",
+          "nth": 1
+        }
+      ],
+      "note": "sign-in form submitted: the auth context is set, the home page shows Your Feed (articles of followed authors) and the signed-in navigation"
+    },
+    {
+      "name": "home-signed-in-global",
+      "start": "/#/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[name=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "jakejake"
+          }
+        },
+        {
+          "tap": "Login",
+          "nth": 1
+        },
+        {
+          "tap": "Global Feed"
+        }
+      ],
+      "note": "signed in, a tap on Global Feed: favourite counts and states of the signed-in user"
+    },
+    {
+      "name": "user-menu",
+      "start": "/#/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[name=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "jakejake"
+          }
+        },
+        {
+          "tap": "Login",
+          "nth": 1
+        },
+        {
+          "click": ".dropdown-toggle"
+        }
+      ],
+      "note": "signed in, the user menu opened (a div with a click handler)"
+    },
+    {
+      "name": "logout",
+      "start": "/#/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[name=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "jakejake"
+          }
+        },
+        {
+          "tap": "Login",
+          "nth": 1
+        },
+        {
+          "click": ".dropdown-toggle"
+        },
+        {
+          "tap": "Logout"
+        }
+      ],
+      "note": "signed in, user menu, Logout: the auth context is cleared, the signed-out navigation and banner come back"
+    },
+    {
+      "name": "article-signed-in",
+      "start": "/#/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[name=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "jakejake"
+          }
+        },
+        {
+          "tap": "Login",
+          "nth": 1
+        },
+        {
+          "goto": "/#/article/how-to-train-your-dragon"
+        }
+      ],
+      "note": "signed in, someone else's article: Follow and Favorite buttons with text, the comment form, a delete button only on the user's own comment"
+    },
+    {
+      "name": "article-own",
+      "start": "/#/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[name=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "jakejake"
+          }
+        },
+        {
+          "tap": "Login",
+          "nth": 1
+        },
+        {
+          "goto": "/#/article/notes-on-sourdough"
+        }
+      ],
+      "note": "signed in, the user's own article: Delete Article and Edit Article instead of Follow and Favorite"
+    },
+    {
+      "name": "profile-self",
+      "start": "/#/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[name=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "jakejake"
+          }
+        },
+        {
+          "tap": "Login",
+          "nth": 1
+        },
+        {
+          "goto": "/#/profile/jake"
+        }
+      ],
+      "note": "signed in, the user's own profile: Edit Profile Settings instead of Follow"
+    },
+    {
+      "name": "settings",
+      "start": "/#/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[name=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "jakejake"
+          }
+        },
+        {
+          "tap": "Login",
+          "nth": 1
+        },
+        {
+          "goto": "/#/settings"
+        }
+      ],
+      "note": "signed in, the settings form filled from the auth context"
+    },
+    {
+      "name": "editor",
+      "start": "/#/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[name=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "jakejake"
+          }
+        },
+        {
+          "tap": "Login",
+          "nth": 1
+        },
+        {
+          "tap": "New Article"
+        }
+      ],
+      "note": "signed in, New Article: the empty editor"
+    },
+    {
+      "name": "editor-edit",
+      "start": "/#/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[name=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "jakejake"
+          }
+        },
+        {
+          "tap": "Login",
+          "nth": 1
+        },
+        {
+          "goto": "/#/article/notes-on-sourdough"
+        },
+        {
+          "tap": "Edit Article",
+          "nth": 1
+        }
+      ],
+      "note": "signed in, own article, the Edit Article link (inside a button): the editor filled from the route state, Update Article"
+    },
+    {
+      "name": "editor-error",
+      "start": "/#/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[name=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "jakejake"
+          }
+        },
+        {
+          "tap": "Login",
+          "nth": 1
+        },
+        {
+          "tap": "New Article"
+        },
+        {
+          "type": {
+            "selector": "input[name=title]",
+            "text": "Notes on sourdough"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=description]",
+            "text": "Again"
+          }
+        },
+        {
+          "type": {
+            "selector": "textarea[name=body]",
+            "text": "Same title."
+          }
+        },
+        {
+          "tap": "Publish Article"
+        }
+      ],
+      "note": "signed in, editor submitted with a title that exists: the API's 422 message"
+    },
+    {
+      "name": "favorite",
+      "start": "/#/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[name=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "jakejake"
+          }
+        },
+        {
+          "tap": "Login",
+          "nth": 1
+        },
+        {
+          "tap": "Global Feed"
+        },
+        {
+          "click": ".article-preview button.btn-outline-primary"
+        }
+      ],
+      "note": "signed in, Global Feed, a tap on the first preview's heart: the API's article replaces that item of the keyed list (count and active class)"
+    },
+    {
+      "name": "follow",
+      "start": "/#/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[name=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "jakejake"
+          }
+        },
+        {
+          "tap": "Login",
+          "nth": 1
+        },
+        {
+          "goto": "/#/profile/chen"
+        },
+        {
+          "click": ".user-info button.action-btn"
+        }
+      ],
+      "note": "signed in, chen's profile, Follow: the button flips to Unfollow and the count rises"
+    },
+    {
+      "name": "comment-posted",
+      "start": "/#/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[name=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "jakejake"
+          }
+        },
+        {
+          "tap": "Login",
+          "nth": 1
+        },
+        {
+          "goto": "/#/article/a-field-guide-to-moths"
+        },
+        {
+          "type": {
+            "selector": "textarea.form-control",
+            "text": "Seen three of them last night."
+          }
+        },
+        {
+          "tap": "Post Comment"
+        }
+      ],
+      "note": "signed in, a comment typed and posted: the list refetches and shows it last (the backend lists comments in the order they were written) with its delete button, the field is emptied"
+    },
+    {
+      "name": "settings-saved",
+      "start": "/#/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[name=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "jakejake"
+          }
+        },
+        {
+          "tap": "Login",
+          "nth": 1
+        },
+        {
+          "goto": "/#/settings"
+        },
+        {
+          "type": {
+            "selector": "textarea[name=bio]",
+            "text": "I bake bread and cakes."
+          }
+        },
+        {
+          "tap": "Update Settings"
+        }
+      ],
+      "note": "signed in, settings: bio changed and submitted, the button disappears until the next edit"
+    },
+    {
+      "name": "editor-published",
+      "start": "/#/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[name=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=password]",
+            "text": "jakejake"
+          }
+        },
+        {
+          "tap": "Login",
+          "nth": 1
+        },
+        {
+          "tap": "New Article"
+        },
+        {
+          "type": {
+            "selector": "input[name=title]",
+            "text": "My first loaf"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=description]",
+            "text": "It was flat."
+          }
+        },
+        {
+          "type": {
+            "selector": "textarea[name=body]",
+            "text": "Next time **more** starter."
+          }
+        },
+        {
+          "type": {
+            "selector": "input[name=tags]",
+            "text": "baking,fails"
+          }
+        },
+        {
+          "tap": "Publish Article"
+        }
+      ],
+      "note": "signed in, a new article published: the editor navigates to the new article's page"
+    }
+  ]
+}

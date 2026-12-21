@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    HomeCinema (chsakell/spa-webapi-angularjs at eab08c8c, MIT) ported from ASP.NET Web API 2 (5.2.2) on .NET Framework
+    to ASP.NET Core 10. One project replaces the original's four (HomeCinema.Entities, .Data, .Services, .Web).
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>HomeCinema</AssemblyName>
+    <RootNamespace>HomeCinema</RootNamespace>
+    <!-- the original is C# 5 without nullable annotations: no implicit [Required] for reference types -->
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <!-- no InvariantGlobalization: Microsoft.Data.SqlClient needs ICU. Without LANG in the container the current
+         culture is the invariant one, as for the original. -->
+    <NoWarn>$(NoWarn);CS1591;CS0618;ASP0014;ASP0019</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.16" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Mono's exception page fragments, byte for byte (MIT, see MonoHost/README.md) -->
+    <EmbeddedResource Include="MonoHost\*.html" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

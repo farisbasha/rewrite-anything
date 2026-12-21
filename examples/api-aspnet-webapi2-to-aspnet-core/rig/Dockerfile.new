@@ -1,0 +1,21 @@
+# The port (C#, ASP.NET Core 10 controllers, EF Core 10 on SQL Server, Json.NET), built with the .NET 10 SDK. Context:
+# port/. This Dockerfile always comes from the judge checkout. libfaketime: the rig's frozen clock, as for the original.
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+# the project file first, in its own layer: restoring the packages does not depend on the sources
+COPY HomeCinema.csproj ./
+RUN dotnet restore HomeCinema.csproj
+COPY . .
+RUN dotnet publish HomeCinema.csproj -c Release --no-restore -o /app \
+ && mkdir -p /app/versions \
+ && dotnet --version > /app/versions/dotnet \
+ && sed -n 's/.*"Microsoft.AspNetCore.App\/\([0-9.]*\)".*/\1/p;s/.*"name": "Microsoft.AspNetCore.App",.*"version": "\([0-9.]*\)".*/\1/p' /app/HomeCinema.runtimeconfig.json | head -n 1 > /app/versions/aspnetcore \
+ && sed -n 's/.*"Microsoft.EntityFrameworkCore\/\([0-9.]*\)".*/\1/p' /app/HomeCinema.deps.json | head -n 1 > /app/versions/efcore \
+ && sed -n 's/.*"Newtonsoft.Json\/\([0-9.]*\)".*/\1/p' /app/HomeCinema.deps.json | head -n 1 > /app/versions/newtonsoft
+
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
+RUN apt-get update && apt-get install -y --no-install-recommends libfaketime && rm -rf /var/lib/apt/lists/*
+COPY --from=build /app /app
+WORKDIR /app
+ENV ASPNETCORE_URLS=http://0.0.0.0:80
+ENTRYPOINT ["sh", "-c", "LD_PRELOAD=${RWA_FAKETIME_LIB:-} exec dotnet /app/HomeCinema.dll"]

@@ -1,0 +1,7 @@
+{
+  "title": "ASP.NET Web API 2 to ASP.NET Core",
+  "subtitle": "An ASP.NET Web API 2 service rewritten on ASP.NET Core: every answer, header, row and permission checked against the original",
+  "from": { "label": "ASP.NET Web API 2" },
+  "to": { "label": "ASP.NET Core" },
+  "status": "experimental"
+}

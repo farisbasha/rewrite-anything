@@ -46,19 +46,53 @@ export function matchesIgnore(label: string, ignore: string[]): boolean {
   });
 }
 
-/** Labelled, visible, on-screen elements in reading order (top to bottom, then left to right). */
+type Box = [number, number, number, number];
+
+/** UIKit's scroll indicators, which XCUITest lists as direct children of their UIScrollView ("Vertical scroll bar, 2 pages"). */
+const SCROLL_INDICATOR = /^(Vertical|Horizontal) scroll bar\b/;
+
+/**
+ * A node is a scroll viewport when one of its direct children is a scroll indicator (UIKit), or is its scroll content: as wide
+ * as the node and running past it vertically, or as high and running past it horizontally (SwiftUI lists show no indicator
+ * nodes). A narrower child that sticks out (a floating label) does not make a viewport. Android hierarchies are flat.
+ */
+function isScrollViewport(n: HierNode, own: Box): boolean {
+  return (n.children ?? []).some((c) => {
+    if (SCROLL_INDICATOR.test((c.attributes?.accessibilityText ?? '').trim())) return true;
+    const k = parseBounds(c.attributes?.bounds);
+    if (!k) return false;
+    const spansX = k[0] <= own[0] && k[2] >= own[2];
+    const spansY = k[1] <= own[1] && k[3] >= own[3];
+    return (spansX && (k[1] < own[1] || k[3] > own[3])) || (spansY && (k[0] < own[0] || k[2] > own[2]));
+  });
+}
+
+function intersect(p: Box, q: Box): Box | null {
+  const r: Box = [Math.max(p[0], q[0]), Math.max(p[1], q[1]), Math.min(p[2], q[2]), Math.min(p[3], q[3])];
+  return r[2] > r[0] && r[3] > r[1] ? r : null;
+}
+
+/**
+ * Labelled, visible, on-screen elements in reading order (top to bottom, then left to right).
+ *
+ * Each frame is clipped to the scroll viewports it sits in, which is what a user sees: Flutter's iOS semantics report a
+ * rect clipped to its scroll viewport and leave out nodes clipped away (`_SemanticsGeometry`, rendering/object.dart),
+ * while UIKit reports a view's full frame. Clipping both sides the same way compares the visible part; an element a
+ * scroll view hides completely is not on screen. Plain views do not clip (UIKit draws overflowing subviews).
+ */
 export function extractElements(json: unknown, filter: ElementFilter): Element[] {
   const root = json as HierNode;
   const size = screenSize(root);
   const out: Element[] = [];
-  (function walk(n: HierNode) {
+  (function walk(n: HierNode, clip: Box | null) {
     const a = n.attributes ?? {};
     const own = (a.accessibilityText || a.text || a.title || '').trim();
     // an empty text field is named by its placeholder (`hintText`), as uiautomator reports it in `text` on Android (#469)
     const label = own || (a.hintText ?? '').trim();
     const placeholder = !own && label !== '';
-    const b = parseBounds(a.bounds);
-    if (label && b) {
+    const raw = parseBounds(a.bounds);
+    const b = raw && clip ? intersect(raw, clip) : raw;
+    if (label && raw && b) {
       const e: Element = {
         label,
         x: b[0],
@@ -67,7 +101,8 @@ export function extractElements(json: unknown, filter: ElementFilter): Element[]
         h: b[3] - b[1],
         ...(placeholder ? { placeholder: true as const } : {}),
       };
-      const fullScreen = e.w >= size.w && e.h >= size.h - 1;
+      // the window itself (judged on its own bounds, not the clipped ones)
+      const fullScreen = raw[2] - raw[0] >= size.w && raw[3] - raw[1] >= size.h - 1;
       const onScreen = e.y + e.h > filter.topPt && e.y < size.h - (size.h - filter.bottomPt) && e.x < size.w;
       const visible = e.w > 0 && e.h > 0 && e.y + e.h > 0 && e.y < size.h;
       if (
@@ -82,8 +117,13 @@ export function extractElements(json: unknown, filter: ElementFilter): Element[]
         out.push(e);
       }
     }
-    (n.children ?? []).forEach(walk);
-  })(root);
+    // children of a scroll view are seen through its bounds (a degenerate viewport does not clip; one outside its own
+    // viewport hides everything in it)
+    let inner = clip;
+    if (raw && raw[2] > raw[0] && raw[3] > raw[1] && isScrollViewport(n, raw))
+      inner = clip ? (intersect(clip, raw) ?? [0, 0, 0, 0]) : raw;
+    for (const c of n.children ?? []) walk(c, inner);
+  })(root, null);
   // de-duplicate identical nodes reported twice (wrappers), keep reading order
   const seen = new Set<string>();
   return out

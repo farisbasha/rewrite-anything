@@ -1,0 +1,28 @@
+{
+  "schema": 0,
+  "id": "express-to-fastapi",
+  "title": "RealWorld (Conduit): Express 5 to FastAPI (SQLAlchemy, psycopg)",
+  "pack": "express-to-fastapi",
+  "config": "express-vs-fastapi.api.json",
+  "newImage": "rwa-ef2-new",
+  "portDir": "port",
+  "outDir": "results",
+  "failOn": "any",
+  "stack": [
+    {
+      "id": "fastapi",
+      "version": "0.168",
+      "probe": "python -c \"import fastapi;print(fastapi.__version__)\""
+    },
+    {
+      "id": "sqlalchemy",
+      "version": "2.1",
+      "probe": "python -c \"import sqlalchemy;print(sqlalchemy.__version__)\""
+    },
+    {
+      "id": "python",
+      "version": "3.12",
+      "probe": "python -c \"import platform;print(platform.python_version())\""
+    }
+  ]
+}

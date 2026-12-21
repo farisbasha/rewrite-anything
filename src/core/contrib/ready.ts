@@ -484,14 +484,15 @@ function fillTemplate(
     const own = sections.filter((x) => x.split('\n')[0].includes(`(\`${typeId}\`)`));
     return `${head}${[intro, ...(own.length ? own : sections)].join('\n\n')}${tail}`;
   });
-  for (const [k, v] of Object.entries(captures)) out = out.replaceAll(`{${k}}`, v);
+  // Replacer functions, never replacement strings: text from a contributor's files may hold `$'`, `$&` or `$1`.
+  for (const [k, v] of Object.entries(captures)) out = out.replaceAll(`{${k}}`, () => v);
   const id = captures.name;
   if (id && (typeId === 'pack' || typeId === 'pack-rule')) {
-    out = out.replaceAll('<id>', id);
+    out = out.replaceAll('<id>', () => id);
     const numbers = proofNumbers(root, id);
-    if (numbers) out = out.replace('<the MATCH line of your run>', numbers);
+    if (numbers) out = out.replace('<the MATCH line of your run>', () => numbers);
     const notCovered = notCoveredOf(root, id);
-    if (notCovered) out = out.replace(NOT_COVERED_LINE, `${NOT_COVERED_LINE}\n\n${notCovered}`);
+    if (notCovered) out = out.replace(NOT_COVERED_LINE, () => `${NOT_COVERED_LINE}\n\n${notCovered}`);
   }
   return out;
 }

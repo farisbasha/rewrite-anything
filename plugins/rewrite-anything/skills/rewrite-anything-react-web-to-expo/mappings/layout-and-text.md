@@ -10,6 +10,8 @@ How the web original's CSS maps to React Native styles, and what the compare run
 Measured on Expo SDK 58 (React Native 0.88) in Expo Go on a 1080x2408 phone at 450 dpi, against
 headless Chrome emulating the same size in dp (384 wide). Numbers marked **calibrated** hold for that setup only.
 
+`layout.18`: twelfth sample, [run](../proof/staynest/run/README.md) and `structural.txt` (explore, host, login), [CSS Images 3, linear gradients](https://www.w3.org/TR/css-images-3/#linear-gradients), [expo-linear-gradient](https://docs.expo.dev/versions/latest/sdk/linear-gradient/) and its 58.0.4 source (`NativeLinearGradient.android.js`: a `View` with the native gradient as an absolute-fill child).
+
 ## Box and type
 
 | id | Web | Expo | Why |
@@ -19,7 +21,8 @@ headless Chrome emulating the same size in dp (384 wide). Numbers marked **calib
 | layout.03 | `line-height: 1.12` | `lineHeight: fontSize * 1.12` | React Native needs an absolute line height. Without it, rows come out a few dp taller than the web. |
 | layout.04 | `font-weight: 800` or `900` | `fontWeight: '800'` | Android system fonts have no weight above bold, so 800 and 900 render as 700. Keep the web value in code. |
 | layout.05 | `box-shadow` | `elevation` plus `shadow*` props | Android draws elevation; iOS draws the shadow props. Shadows are not compared. |
-| layout.06 | Body `linear-gradient` | A solid colour | Page backgrounds are ignored by the compare. Use `expo-linear-gradient` if the gradient matters. |
+| layout.06 | Body `linear-gradient` | A solid colour | Page backgrounds are ignored by the compare. A gradient on any other box is `layout.18`. |
+| layout.18 | `linear-gradient(<angle>, a, b)` on a card, hero or button (also a `style={{ background: ... }}` in JSX) | `LinearGradient` from `expo-linear-gradient` **as the box itself**, with the box's style and its content as children; `colors` and `locations` from the stops (`a 0%, b 100%` is `colors={[a, b]}`); `start`/`end` from the angle: CSS 0deg points up and turns clockwise, so `start = {x: .5 - sin/2, y: .5 + cos/2}`, `end = {x: .5 + sin/2, y: .5 - cos/2}` (90deg is left to right, 180deg top to bottom; exact for a square box, close for others); compute `color-mix()` and `var()` stops from the theme by hand | The check reads a gradient box as `image` on both sides and reports `not painted` when the port draws a flat colour or nothing. The web paints the content on the gradient, so the content goes inside it (on Android the walker finds it from the fill child the library renders). A `radial-gradient` layer has no `expo-linear-gradient` equivalent: draw the linear layer and write the radial one in your log. Twelfth sample: the Explore hero, the primary buttons and the login hero were reported `not painted`. |
 | layout.07 | `gap` | `gap` | Supported in React Native. Use it instead of margins on children. |
 
 ## Text engines differ

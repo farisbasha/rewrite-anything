@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The window's background is the original's: its application theme is CustomStyle.DarkTheme (Theme.AppCompat), whose
+     windowBackground is background_material_dark #303030. It shows where the content does not reach, as below a form whose window
+     the keyboard has resized. -->
+<resources>
+    <style name="LaunchTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@color/rwa_window_background</item>
+    </style>
+    <style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@color/rwa_window_background</item>
+    </style>
+    <color name="rwa_window_background">#FF303030</color>
+</resources>

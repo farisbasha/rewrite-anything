@@ -1,0 +1,274 @@
+{
+  "schema": "rewrite-anything/seeded-defects@0",
+  "pair": "spring->fastapi",
+  "mutants": [
+    {
+      "id": "baseline-unmodified",
+      "defect": "no defect (the run must stay green; a finding here is flakiness)",
+      "expectedCaught": false,
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    },
+    {
+      "id": "starlette-cors-middleware",
+      "defect": "Starlette's CORSMiddleware (any origin, the six methods, the three headers) instead of the Spring-shaped CORS of the layer",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "OPTIONS /user returns 400 on fastapi; spring returns 200",
+      "findings": 573,
+      "top": [
+        "OPTIONS /user returns 400 on fastapi; spring returns 200",
+        "OPTIONS /tags returns 200 on fastapi; spring returns 403",
+        "OPTIONS /users: content type is \"text/plain\" on fastapi, \"none\" on spring",
+        "OPTIONS /users: header access-control-allow-headers is \"Accept, Accept-Language, Authorization, Cache-Control, Content-Language, Content-Type\" on fastapi, \"content-type\" on spring"
+      ]
+    },
+    {
+      "id": "security-headers-everywhere",
+      "defect": "the security headers also on the firewall's 401 and Tomcat's 400",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /articles//comments: header x-content-type-options is \"nosniff\" on fastapi, \"(absent)\" on spring",
+      "findings": 350,
+      "top": [
+        "GET /articles//comments: header x-content-type-options is \"nosniff\" on fastapi, \"(absent)\" on spring",
+        "GET /articles//comments: header x-frame-options is \"deny\" on fastapi, \"(absent)\" on spring",
+        "GET /articles//comments: header x-content-type-options is \"nosniff\" on fastapi, \"(absent)\" on spring",
+        "GET /articles//comments: header x-frame-options is \"deny\" on fastapi, \"(absent)\" on spring"
+      ]
+    },
+    {
+      "id": "bearer-scheme-only",
+      "defect": "only the Bearer scheme is read from Authorization (FastAPI's HTTPBearer), not any scheme as split(\" \")[1]",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "articles: 3 row(s) stored by spring are not stored by fastapi after the same requests",
+      "findings": 382,
+      "top": [
+        "articles: 3 row(s) stored by spring are not stored by fastapi after the same requests",
+        "comments: 1 row(s) stored by spring are not stored by fastapi after the same requests",
+        "favorites: 1 row(s) stored by spring are not stored by fastapi after the same requests",
+        "follows: 1 row(s) stored by spring are not stored by fastapi after the same requests"
+      ]
+    },
+    {
+      "id": "bad-token-401",
+      "defect": "a bad or expired token answers 401, as a get_current_user dependency that raises does, instead of reading the request as anonymous",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /articles/{{slug}}/comments (Authorization is a malformed token) returns 401 on fastapi; spring returns 200",
+      "findings": 6,
+      "top": [
+        "GET /articles/{{slug}}/comments (Authorization is a malformed token) returns 401 on fastapi; spring returns 200",
+        "GET /profiles/ann_{{uid}} (Authorization is a malformed token) returns 401 on fastapi; spring returns 200",
+        "GET /articles/{{slug}}/comments (Authorization is a malformed token): content type is \"none\" on fastapi, \"application/json\" on spring",
+        "GET /articles/edge-null-tag-{{uid}} (Authorization is a malformed token): content type is \"none\" on fastapi, \"application/json\" on spring"
+      ]
+    },
+    {
+      "id": "pydantic-register-body",
+      "defect": "a Pydantic model with str fields reads the registration body",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "users: 3 row(s) stored by spring are not stored by fastapi after the same requests",
+      "findings": 21,
+      "top": [
+        "users: 3 row(s) stored by spring are not stored by fastapi after the same requests",
+        "POST /users returns 422 on fastapi; spring returns 201",
+        "POST /users returns 422 on fastapi; spring returns 201",
+        "POST /users returns 422 on fastapi; spring returns 201"
+      ]
+    },
+    {
+      "id": "starlette-405",
+      "defect": "a known path with another method goes to Starlette's router, which answers 405 with a JSON body",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "PATCH /tags: content type is \"application/json\" on fastapi, \"none\" on spring",
+      "findings": 2,
+      "top": [
+        "PATCH /tags: content type is \"application/json\" on fastapi, \"none\" on spring",
+        "PATCH /tags (Authorization uses the scheme Bearer): content type is \"application/json\" on fastapi, \"none\" on spring"
+      ]
+    },
+    {
+      "id": "http-exception-detail",
+      "defect": "a missing record answers FastAPI's HTTPException body ({\"detail\": \"Not Found\"}) instead of Spring Boot's error JSON",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /articles/{{slug}}: error body shape differs (status 404)",
+      "findings": 117,
+      "top": [
+        "GET /articles/{{slug}}: error body shape differs (status 404)",
+        "POST /articles/{{slug}}/comments: error body shape differs (status 404)",
+        "GET /articles/{{slug}}/comments: error body shape differs (status 404)",
+        "GET /articles/{{slug}}/comments: error body shape differs (status 404)"
+      ]
+    },
+    {
+      "id": "slash-stripped-before-gate",
+      "defect": "the URL rules see the path without its trailing slash, so GET /tags/ is public",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /tags/ anonymously: spring denied (401), fastapi allowed (200) - NEW OPENED A DOOR",
+      "findings": 14,
+      "top": [
+        "GET /tags/ anonymously: spring denied (401), fastapi allowed (200) - NEW OPENED A DOOR",
+        "GET /tags/ with the credentials the corpus uses: spring denied (401), fastapi allowed (200) - NEW OPENED A DOOR",
+        "GET /tags/ returns 200 on fastapi; spring returns 401",
+        "GET /tags/ (limit=0) returns 200 on fastapi; spring returns 401"
+      ]
+    },
+    {
+      "id": "empty-in-list-false",
+      "defect": "SQLAlchemy's empty expanding IN is kept, so the feed with no article in the page answers 200",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /articles/feed returns 200 on fastapi; spring returns 500",
+      "findings": 4,
+      "top": [
+        "GET /articles/feed returns 200 on fastapi; spring returns 500",
+        "GET /articles/feed returns 200 on fastapi; spring returns 500",
+        "GET /articles/feed returns 200 on fastapi; spring returns 500",
+        "GET /articles/feed returns 200 on fastapi; spring returns 500"
+      ]
+    },
+    {
+      "id": "tags-in-request-order",
+      "defect": "tags stored in request order instead of java.util.HashSet order",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /tags: value of `tags[3]`, `tags[4]`, `tags[5]`, `tags[6]`, `tags[7]`, `tags[9]` (+1) differs",
+      "findings": 23,
+      "top": [
+        "GET /tags: value of `tags[3]`, `tags[4]`, `tags[5]`, `tags[6]`, `tags[7]`, `tags[9]` (+1) differs",
+        "POST /articles: value of `article.tagList[0]`, `article.tagList[1]` differs",
+        "POST /articles: value of `article.tagList[0]`, `article.tagList[1]`, `article.tagList[2]`, `article.tagList[3]`, `article.tagList[4]` differs",
+        "POST /articles: value of `article.tagList[0]`, `article.tagList[1]` differs"
+      ]
+    },
+    {
+      "id": "password-hashed-on-update",
+      "defect": "PUT /user hashes the new password (the original stores it as sent)",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /users/login returns 200 on fastapi; spring returns 422",
+      "findings": 2,
+      "top": [
+        "POST /users/login returns 200 on fastapi; spring returns 422",
+        "users.password: stored value differs for 2 row(s), e.g. {username=ea_dup_r1}: \"other(64)\" vs \"bcrypt10\""
+      ]
+    },
+    {
+      "id": "anonymous-favorites-count",
+      "defect": "an anonymous reader gets the real favoritesCount of one article (the original answers 0)",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /articles/{{slug}}: value of `article.favoritesCount` differs",
+      "findings": 1,
+      "top": [
+        "GET /articles/{{slug}}: value of `article.favoritesCount` differs"
+      ]
+    },
+    {
+      "id": "comment-delete-any-user",
+      "defect": "any signed-in user can delete any comment",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "DELETE /articles/{{slug}}/comments/{{cid}} returns 204 on fastapi; spring returns 403",
+      "findings": 4,
+      "top": [
+        "DELETE /articles/{{slug}}/comments/{{cid}} returns 204 on fastapi; spring returns 403",
+        "DELETE /articles/{{slug}}/comments/{{cid}} returns 404 on fastapi; spring returns 204",
+        "DELETE /articles/{{slug}}/comments/{{cid}}: content type is \"none\" on fastapi, \"application/json\" on spring",
+        "DELETE /articles/{{slug}}/comments/{{cid}}: content type is \"application/json\" on fastapi, \"none\" on spring"
+      ]
+    },
+    {
+      "id": "415-without-accept",
+      "defect": "the 415 answer leaves out Accept: application/json, application/*+json",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /users: header accept is \"(absent)\" on fastapi, \"application/*+json, application/json\" on spring",
+      "findings": 23,
+      "top": [
+        "POST /users: header accept is \"(absent)\" on fastapi, \"application/*+json, application/json\" on spring",
+        "POST /users (sent without Content-Type): header accept is \"(absent)\" on fastapi, \"application/*+json, application/json\" on spring",
+        "POST /users (JSON body sent as text/plain): header accept is \"(absent)\" on fastapi, \"application/*+json, application/json\" on spring",
+        "POST /articles (sent without Content-Type): header accept is \"(absent)\" on fastapi, \"application/*+json, application/json\" on spring"
+      ]
+    },
+    {
+      "id": "python-strip-for-trim",
+      "defect": "@NotBlank with Python's str.strip() instead of Java's String.trim()",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "users: 1 row(s) stored by spring are not stored by fastapi after the same requests",
+      "findings": 2,
+      "top": [
+        "users: 1 row(s) stored by spring are not stored by fastapi after the same requests",
+        "POST /users returns 422 on fastapi; spring returns 201"
+      ]
+    },
+    {
+      "id": "python-int-for-param",
+      "defect": "@RequestParam int read with Python's int() instead of Spring's conversion",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /articles returns 400 on fastapi; spring returns 200",
+      "findings": 8,
+      "top": [
+        "GET /articles returns 400 on fastapi; spring returns 200",
+        "GET /articles returns 400 on fastapi; spring returns 200",
+        "GET /articles returns 400 on fastapi; spring returns 200",
+        "GET /articles returns 200 on fastapi; spring returns 400"
+      ]
+    },
+    {
+      "id": "isoformat-dates",
+      "defect": "timestamps written with datetime.isoformat() (+00:00, six digits) instead of Jackson's .SSSZ",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /articles: value of `article.createdAt`, `article.cursor.data`, `article.updatedAt` differs",
+      "findings": 59,
+      "top": [
+        "POST /articles: value of `article.createdAt`, `article.cursor.data`, `article.updatedAt` differs",
+        "GET /articles: value of `articles[0].createdAt`, `articles[0].cursor.data`, `articles[0].updatedAt` differs",
+        "GET /articles: value of `articles[0].createdAt`, `articles[0].cursor.data`, `articles[0].updatedAt` differs",
+        "GET /articles: value of `articles[0].createdAt`, `articles[0].cursor.data`, `articles[0].updatedAt` differs"
+      ]
+    },
+    {
+      "id": "unicode-whitespace-slug",
+      "defect": "the slug pattern's \\s left to Python's Unicode-aware re (Java's \\s is ASCII only)",
+      "expectedCaught": false,
+      "missReason": "No title in the corpus has a whitespace character outside ASCII, where Python's \\s and Java's \\s differ.",
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    },
+    {
+      "id": "updated-at-written",
+      "defect": "PUT /articles/{slug} also writes updated_at (the original's mapper never does)",
+      "expectedCaught": false,
+      "missReason": "The judge masks timestamp values (it keeps their shape, which this patch does not change), and updated_at is not a column of the logical tables.",
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    },
+    {
+      "id": "pagination-limit-cap",
+      "defect": "a limit above 100 is not capped",
+      "expectedCaught": false,
+      "missReason": "Too few rows: no request of the corpus lists more than 100 articles, so a cap of 100 and no cap give the same answer.",
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    }
+  ]
+}

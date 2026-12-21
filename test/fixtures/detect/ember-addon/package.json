@@ -1,0 +1,1 @@
+{ "name": "ember-some-addon", "version": "1.0.0", "keywords": ["ember-addon"], "devDependencies": { "ember-source": "~6.7.0", "ember-cli": "~6.7.0" } }

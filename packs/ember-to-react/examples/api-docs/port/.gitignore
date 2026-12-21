@@ -1,0 +1,6 @@
+node_modules
+dist
+public/fonts
+public/images
+public/assets/images
+src/vendor/styleguide-icons.ts

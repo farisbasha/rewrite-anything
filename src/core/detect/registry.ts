@@ -4,11 +4,13 @@ import { androidViews } from './detectors/android-views.js';
 import { angular } from './detectors/angular.js';
 import { angularjs } from './detectors/angularjs.js';
 import { aspnetCore } from './detectors/aspnet-core.js';
+import { aspnetWebapi } from './detectors/aspnet-webapi.js';
 import { axum } from './detectors/axum.js';
 import { backbone } from './detectors/backbone.js';
 import { codeigniter } from './detectors/codeigniter.js';
 import { django } from './detectors/django.js';
 import { echo } from './detectors/echo.js';
+import { ember } from './detectors/ember.js';
 import { expo } from './detectors/expo.js';
 import { express } from './detectors/express.js';
 import { fastapi } from './detectors/fastapi.js';
@@ -20,6 +22,7 @@ import { gatsby } from './detectors/gatsby.js';
 import { gin } from './detectors/gin.js';
 import { go } from './detectors/go.js';
 import { hono } from './detectors/hono.js';
+import { html } from './detectors/html.js';
 import { ionic } from './detectors/ionic.js';
 import { jetpackCompose } from './detectors/jetpack-compose.js';
 import { jquery } from './detectors/jquery.js';
@@ -75,6 +78,7 @@ for (const d of [
   angular,
   angularjs,
   backbone,
+  ember,
   vue,
   vue2,
   svelte,
@@ -95,6 +99,7 @@ for (const d of [
   rails,
   springBoot,
   aspnetCore,
+  aspnetWebapi,
   gin,
   echo,
   fiber,
@@ -102,6 +107,7 @@ for (const d of [
   actixWeb,
   // generic fallbacks
   jquery,
+  html,
   node,
   python,
   php,

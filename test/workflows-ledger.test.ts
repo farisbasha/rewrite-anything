@@ -71,3 +71,18 @@ test('no workflow uploads the whole runner temp folder (checkout writes credenti
     assert.doesNotMatch(text, /path:\s*\$\{\{\s*runner\.temp\s*\}\}\s*$/m, `${f} uploads all of runner.temp`);
   }
 });
+
+test('a cached original built by original_build is keyed by the build command, so another command never restores it', () => {
+  for (const f of ['android-proof.yml', 'ios-proof.yml']) {
+    const text = wf(f);
+    assert.match(
+      text,
+      /ORIG_BUILD_KEY=\$\(printf %s "\$ORIGINAL_BUILD" \| (sha256sum|shasum -a 256) \| cut -c1-16\)/,
+      `${f} hashes the command`,
+    );
+    const keys = [...text.matchAll(/^\s+key: (.*original_build.*)$/gm)].map((m) => m[1]);
+    assert.ok(keys.length > 0, `${f} has a cache key for the original`);
+    for (const k of keys)
+      assert.ok(k.includes('env.ORIG_BUILD_KEY'), `${f}: ${k} lacks the build command hash`);
+  }
+});

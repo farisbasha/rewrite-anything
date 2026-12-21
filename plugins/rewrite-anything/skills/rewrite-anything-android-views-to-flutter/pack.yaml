@@ -1,0 +1,35 @@
+# Pack manifest, schema v0 (src/core/schema/pack.v0.json). Packs hold knowledge, never engine code.
+# Run `rwa pack check packs/android-views-to-flutter` after every change.
+schema_version: 0
+id: android-views-to-flutter
+title: Android Views (XML layouts, Activities, Fragments) to Flutter
+mode: app
+from:
+  framework: android-views
+  tested_versions: ["Android Support Library 23.1 views, targetSdk 23, Java (Minimal-Todo original on the API 34 emulator)"]
+to:
+  framework: flutter
+  platform: android
+  tested_versions: ["Flutter 3.50.3, Dart 3.14.3 (Minimal-Todo port)"]
+driver: android
+comparator: replica
+profiles: [flutter]
+maintainers:
+  - farisbasha
+targets_schema:
+  proof_report: 0
+entry:
+  skill: SKILL.md
+  poster: poster.json
+examples:
+  licence: MIT
+  source: https://github.com/avjinder/Minimal-Todo (83bf4c6f), port in this repository (examples/minimal-todo-flutter)
+commands:
+  - run: npx rewrite-anything doctor --platform android
+    purpose: Check adb and that an emulator or device is online.
+  - run: npx rewrite-anything prove <screen>
+    purpose: Build the Flutter screen, capture it and the original on the device, and compare them.
+# Status is never typed here: it is computed from the proof ledger (docs/proof-ledger.md).
+proof:
+  # counted run 2 (50697664937), light; dark next to it: proof/proof-report.dark.v0.json (50701837583)
+  report: proof/proof-report.v0.json

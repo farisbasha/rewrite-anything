@@ -1,0 +1,571 @@
+{
+  "schema": "rewrite-anything/proof-report@0",
+  "generated": "2026-12-21 00:16",
+  "tool": {
+    "name": "rewrite-anything",
+    "version": "0.4.0-alpha.15"
+  },
+  "title": "Minimal-Todo: Android Views (Java) to Flutter",
+  "mode": "app",
+  "direction": {
+    "from": {
+      "framework": "android-views"
+    },
+    "to": {
+      "framework": "flutter"
+    }
+  },
+  "boundary": {
+    "unit": "screen, first viewport, still frame",
+    "covers": [
+      "Pixel \"ink\" match: pixels that are not a flat surface colour, status bar and navigation bar masked",
+      "Solid diff clusters (missing or moved elements)",
+      "Labelled element frames (x, y, height) from the accessibility tree"
+    ],
+    "excludes": [
+      "Anything below the first viewport (scrolling content)",
+      "Dark mode, Dynamic Type, RTL, other locales and other device sizes",
+      "Animations, gestures and any behaviour (still frames only)",
+      "Network, storage and side effects"
+    ]
+  },
+  "corpus": {
+    "kind": "routes",
+    "count": 8,
+    "items": [
+      {
+        "id": "list",
+        "locator": "/",
+        "note": "To-do list (RecyclerView), 6 seeded to-dos, 3 with a reminder"
+      },
+      {
+        "id": "menu",
+        "locator": "/menu",
+        "note": "Overflow menu open over the list (Settings, About)"
+      },
+      {
+        "id": "add",
+        "locator": "/add",
+        "note": "New to-do form, empty"
+      },
+      {
+        "id": "edit",
+        "locator": "/edit?id=6f1c2a3e-0b7d-4a51-9f3e-1a2b3c4d5e01",
+        "note": "Edit form of a to-do with a reminder (date and time fields shown)"
+      },
+      {
+        "id": "date",
+        "locator": "/date?id=6f1c2a3e-0b7d-4a51-9f3e-1a2b3c4d5e01",
+        "note": "Date picker dialog over the edit form"
+      },
+      {
+        "id": "settings",
+        "locator": "/settings",
+        "note": "Settings: the Night mode checkbox"
+      },
+      {
+        "id": "about",
+        "locator": "/about",
+        "note": "About screen"
+      },
+      {
+        "id": "reminder",
+        "locator": "/reminder?id=6f1c2a3e-0b7d-4a51-9f3e-1a2b3c4d5e03",
+        "note": "Reminder screen of a to-do (snooze spinner, Remove button)"
+      }
+    ]
+  },
+  "noiseFloor": {
+    "status": "measured",
+    "method": "Each original state captured 3 times; all 3 pair(s) per screen compared with the same pixel and frame comparators as the judge.",
+    "mode": "light",
+    "runs": 3,
+    "captures": 3,
+    "pairs": 3,
+    "worstInkMatch": 100,
+    "worstClusterPx": 0,
+    "worstFrameDeltaPt": 0,
+    "unstable": [],
+    "items": [
+      {
+        "id": "list",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0,
+        "worstFrameDeltaPt": 0
+      },
+      {
+        "id": "menu",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0,
+        "worstFrameDeltaPt": 0
+      },
+      {
+        "id": "add",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0,
+        "worstFrameDeltaPt": 0
+      },
+      {
+        "id": "edit",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0,
+        "worstFrameDeltaPt": 0
+      },
+      {
+        "id": "date",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0,
+        "worstFrameDeltaPt": 0
+      },
+      {
+        "id": "settings",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0,
+        "worstFrameDeltaPt": 0
+      },
+      {
+        "id": "about",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0,
+        "worstFrameDeltaPt": 0
+      },
+      {
+        "id": "reminder",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0,
+        "worstFrameDeltaPt": 0
+      }
+    ],
+    "thresholds": {
+      "inkMatch": 98.5,
+      "framePt": 2,
+      "maxClusterPx": 150,
+      "closeInkMatch": 96.5,
+      "closeFrameShare": 0.8,
+      "textColourDelta": 64
+    },
+    "note": "The defaults already clear the floor; thresholds unchanged."
+  },
+  "comparator": {
+    "id": "replica",
+    "description": "Pixel ink match + solid diff clusters + element frames; the script decides PASS, no model is involved. Flat surfaces were detected per screen (no flat colours in the config).",
+    "thresholds": {
+      "inkMatch": 98.5,
+      "framePt": 2,
+      "maxClusterPx": 150,
+      "closeInkMatch": 96.5,
+      "closeFrameShare": 0.8,
+      "textColourDelta": 64
+    },
+    "flats": []
+  },
+  "results": [
+    {
+      "id": "list",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 99.94,
+        "firstInkMatch": 99.94,
+        "contentMatch": 99.98,
+        "rawMatch": 99.89,
+        "largestClusterPx": 0,
+        "frames": {
+          "rnElements": 11,
+          "nativeElements": 11,
+          "matched": 11,
+          "missing": 0,
+          "withinPt": 11,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-21T00:14:32.743Z"
+    },
+    {
+      "id": "menu",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 99.66,
+        "firstInkMatch": 99.66,
+        "contentMatch": 99.89,
+        "rawMatch": 99.85,
+        "largestClusterPx": 0,
+        "frames": {
+          "rnElements": 2,
+          "nativeElements": 2,
+          "matched": 2,
+          "missing": 0,
+          "withinPt": 2,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-21T00:14:51.659Z"
+    },
+    {
+      "id": "add",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 99.84,
+        "firstInkMatch": 99.84,
+        "contentMatch": 99.99,
+        "rawMatch": 99.89,
+        "largestClusterPx": 0,
+        "frames": {
+          "rnElements": 5,
+          "nativeElements": 5,
+          "matched": 5,
+          "missing": 0,
+          "withinPt": 5,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-21T00:15:11.563Z"
+    },
+    {
+      "id": "edit",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 99.2,
+        "firstInkMatch": 99.2,
+        "contentMatch": 99.92,
+        "rawMatch": 99.82,
+        "largestClusterPx": 22,
+        "frames": {
+          "rnElements": 11,
+          "nativeElements": 11,
+          "matched": 11,
+          "missing": 0,
+          "withinPt": 11,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-21T00:15:34.407Z"
+    },
+    {
+      "id": "date",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 99.39,
+        "firstInkMatch": 99.39,
+        "contentMatch": 99.92,
+        "rawMatch": 96.69,
+        "largestClusterPx": 3,
+        "frames": {
+          "rnElements": 39,
+          "nativeElements": 39,
+          "matched": 39,
+          "missing": 0,
+          "withinPt": 39,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-21T00:15:54.082Z"
+    },
+    {
+      "id": "settings",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 99.98,
+        "firstInkMatch": 99.98,
+        "contentMatch": 99.98,
+        "rawMatch": 99.9,
+        "largestClusterPx": 0,
+        "frames": {
+          "rnElements": 4,
+          "nativeElements": 4,
+          "matched": 4,
+          "missing": 0,
+          "withinPt": 4,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-21T00:16:12.630Z"
+    },
+    {
+      "id": "about",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 99.65,
+        "firstInkMatch": 99.65,
+        "contentMatch": 99.65,
+        "rawMatch": 99.85,
+        "largestClusterPx": 0,
+        "frames": {
+          "rnElements": 7,
+          "nativeElements": 7,
+          "matched": 7,
+          "missing": 0,
+          "withinPt": 7,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-21T00:16:32.312Z"
+    },
+    {
+      "id": "reminder",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 99.97,
+        "firstInkMatch": 99.97,
+        "contentMatch": 100,
+        "rawMatch": 99.9,
+        "largestClusterPx": 0,
+        "frames": {
+          "rnElements": 5,
+          "nativeElements": 5,
+          "matched": 5,
+          "missing": 0,
+          "withinPt": 5,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-21T00:16:51.167Z"
+    }
+  ],
+  "summary": {
+    "total": 8,
+    "pass": 8,
+    "candidate": 0,
+    "close": 0,
+    "fail": 0,
+    "verdict": "pass"
+  },
+  "waivers": [
+    {
+      "id": "text-box-rule",
+      "scope": "all",
+      "rule": "An element passes when its origin (or centre or trailing edge) and height match.",
+      "reason": "React Native reports a stretched text box, SwiftUI, Compose and Flutter the glyph box, so widths differ by design; counted separately as textBox. Off (`textBoxRule: false`) when both sides are React Native."
+    }
+  ],
+  "environment": {
+    "device": "emulator-5554",
+    "appearance": "light",
+    "tools": {
+      "runner": "ubuntu-latest",
+      "emulator": "api34-google_apis-x86_64",
+      "profile": "pixel_2",
+      "appearance": "light"
+    }
+  },
+  "flows": {
+    "schema": "rewrite-anything/flows@0",
+    "comparator": {
+      "id": "flow",
+      "description": "The same Maestro flow on original and port; screen and element tree compared at every checkpoint."
+    },
+    "summary": {
+      "flows": 4,
+      "pass": 3,
+      "fail": 1,
+      "invalid": 0,
+      "checkpoints": 13,
+      "checkpointsPass": 12,
+      "flowsMatched": "3/4",
+      "verdict": "fail"
+    },
+    "results": [
+      {
+        "id": "about",
+        "verdict": "pass",
+        "checkpoints": [
+          {
+            "name": "01-about",
+            "status": "pass",
+            "inkMatch": 99.65,
+            "largestClusterPx": 0,
+            "fired": [],
+            "reasons": []
+          },
+          {
+            "name": "02-list",
+            "status": "pass",
+            "inkMatch": 99.94,
+            "largestClusterPx": 0,
+            "fired": [],
+            "reasons": []
+          }
+        ],
+        "findings": [],
+        "steps": {
+          "original": {
+            "ok": true
+          },
+          "native": {
+            "ok": true
+          }
+        }
+      },
+      {
+        "id": "add",
+        "verdict": "pass",
+        "checkpoints": [
+          {
+            "name": "01-list",
+            "status": "pass",
+            "inkMatch": 99.94,
+            "largestClusterPx": 0,
+            "fired": [],
+            "reasons": []
+          },
+          {
+            "name": "02-add-empty",
+            "status": "pass",
+            "inkMatch": 99.84,
+            "largestClusterPx": 0,
+            "fired": [],
+            "reasons": []
+          },
+          {
+            "name": "03-title-typed",
+            "status": "pass",
+            "inkMatch": 99.83,
+            "largestClusterPx": 0,
+            "fired": [],
+            "reasons": []
+          }
+        ],
+        "findings": [],
+        "steps": {
+          "original": {
+            "ok": true
+          },
+          "native": {
+            "ok": true
+          }
+        }
+      },
+      {
+        "id": "edit-date",
+        "verdict": "fail",
+        "checkpoints": [
+          {
+            "name": "01-edit",
+            "status": "pass",
+            "inkMatch": 99.12,
+            "largestClusterPx": 22,
+            "fired": [],
+            "reasons": []
+          },
+          {
+            "name": "02-picker",
+            "status": "pass",
+            "inkMatch": 99.44,
+            "largestClusterPx": 3,
+            "fired": [],
+            "reasons": []
+          },
+          {
+            "name": "03-edit-new-date",
+            "status": "pass",
+            "inkMatch": 98.89,
+            "largestClusterPx": 22,
+            "fired": [],
+            "reasons": []
+          },
+          {
+            "name": "04-list-updated",
+            "status": "fail",
+            "inkMatch": 45.7,
+            "largestClusterPx": 59870,
+            "fired": [
+              "ink",
+              "cluster",
+              "surface",
+              "frames-off",
+              "colour"
+            ],
+            "reasons": [
+              "ink match 45.7% < 98.5%",
+              "largest diff cluster 59870 px² > 150 px² at [1,1795 1078x61] px",
+              "flat surface in the wrong colour: 55464 px² of background or card fill differ from the original by more than the flat-colour tolerance",
+              "9 element(s) more than 2 pt off: \"Buy groceries for the we\" d=24, \"Mar 14, 2030  6:30 PM\" d=24, \"Call the dentist about m\" d=24, \"Water the plants\" d=24",
+              "ink colour differs in 9 element(s) by more than 64 levels: \"Mar 14, 2030  6:30 PM\" #03A9F4 in the original, not found in the port (background there: moved, changed or gone); \"Mar 20, 2030  8:00 AM\" #03A9F4 in the original, not found in the port (background there: moved, changed or gone); \"Jun 1, 2030  9:15 AM\" #03A9F4 in the original, not found in the port (background there: moved, changed or gone); \"Call the dentist about moving the appoin…\" #727272 in the original, not found in the port (background there: moved, changed or gone) and 5 more"
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "rule": "checkpoint-differs",
+            "severity": "error",
+            "where": "04-list-updated",
+            "message": "At checkpoint 04-list-updated the port screen differs from the original: ink match 45.7% < 98.5%; largest diff cluster 59870 px² > 150 px² at [1,1795 1078x61] px; flat surface in the wrong colour: 55464 px² of background or card fill differ from the original by more than the flat-colour tolerance; 9 element(s) more than 2 pt off: \"Buy groceries for the we\" d=24, \"Mar 14, 2030  6:30 PM\" d=24, \"Call the dentist about m\" d=24, \"Water the plants\" d=24; ink colour differs in 9 element(s) by more than 64 levels: \"Mar 14, 2030  6:30 PM\" #03A9F4 in the original, not found in the port (background there: moved, changed or gone); \"Mar 20, 2030  8:00 AM\" #03A9F4 in the original, not found in the port (background there: moved, changed or gone); \"Jun 1, 2030  9:15 AM\" #03A9F4 in the original, not found in the port (background there: moved, changed or gone); \"Call the dentist about moving the appoin…\" #727272 in the original, not found in the port (background there: moved, changed or gone) and 5 more (ink 45.7%).",
+            "hint": "Open the original and port captures of this checkpoint side by side; the difference is what the user sees after these steps.",
+            "scope": "regression"
+          }
+        ],
+        "steps": {
+          "original": {
+            "ok": true
+          },
+          "native": {
+            "ok": true
+          }
+        }
+      },
+      {
+        "id": "settings",
+        "verdict": "pass",
+        "checkpoints": [
+          {
+            "name": "01-menu",
+            "status": "pass",
+            "inkMatch": 99.66,
+            "largestClusterPx": 0,
+            "fired": [],
+            "reasons": []
+          },
+          {
+            "name": "02-settings",
+            "status": "pass",
+            "inkMatch": 99.98,
+            "largestClusterPx": 0,
+            "fired": [],
+            "reasons": []
+          },
+          {
+            "name": "03-settings-switched",
+            "status": "pass",
+            "inkMatch": 99.97,
+            "largestClusterPx": 0,
+            "fired": [],
+            "reasons": []
+          },
+          {
+            "name": "04-list-switched",
+            "status": "pass",
+            "inkMatch": 99.88,
+            "largestClusterPx": 0,
+            "fired": [],
+            "reasons": []
+          }
+        ],
+        "findings": [],
+        "steps": {
+          "original": {
+            "ok": true
+          },
+          "native": {
+            "ok": true
+          }
+        }
+      }
+    ],
+    "note": "A flow passes only when every checkpoint passes the same judge as a screen and every step ran on both apps. A flow that fails on the original is invalid (nothing compared). Covers only what the listed flows do."
+  }
+}

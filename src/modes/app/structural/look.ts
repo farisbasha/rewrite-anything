@@ -332,6 +332,14 @@ export function surfaceFindings(r: LookNode, c: LookNode, x: SurfaceContext): Lo
       message: `${on} is ${b.bg} in the port, ${a.bg} in the original (dE ${Math.round(x.dE(a.bg, b.bg))})`,
       hint: `Use backgroundColor: '${a.bg}'.`,
     });
+  // A gradient or picture in the port where the original paints one flat colour. (The other way round, a picture in the
+  // original and a colour in the port, is not judged: a colour can stand in for a picture's average.)
+  if (b.bg === 'image' && known(a.bg))
+    out.push({
+      kind: 'background',
+      message: `${on} is a gradient or picture in the port, ${a.bg} in the original`,
+      hint: `Use backgroundColor: '${a.bg}' instead of the gradient or image.`,
+    });
   // What is drawn: a corner larger than half the shorter side is a pill or circle on both platforms (Tailwind's rounded-full is
   // 33554400 px, a port writes 9999).
   const drawn = (s: LookSurface) => Math.min(s.radius, Math.min(s.rect.w, s.rect.h) / 2);

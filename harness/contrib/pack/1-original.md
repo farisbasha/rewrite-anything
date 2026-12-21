@@ -8,7 +8,7 @@ step depends on it.
 - level: should
 - check: review
 
-Pick a pair from the wanted catalogue: `rwa wanted` lists the open ones (`packs/wanted.yaml`), `rwa new pack <from>-to-<to>` with its id fills in what the entry knows. Check `packs/` and the open pull requests: nobody may have it.
+Pick a pair from the wanted catalogue: `rwa wanted` lists the open ones (`packs/wanted.yaml`), `rwa new pack <from>-to-<to>` with its id fills in what the entry knows. Check `packs/` and the open pull requests: nobody may have it. When no detector finds the `from` framework (`rwa pack done <id>` says so), a detector pull request comes first (`harness/contrib/detector.md`): CI fails the pack until one is merged.
 Do:    claim it on its `pack-wanted` issue first.
 Don't: start a pair someone else is building.
 Why:   two half packs help nobody.

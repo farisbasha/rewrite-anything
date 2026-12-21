@@ -4,6 +4,7 @@ import { judge, type Status, type Thresholds } from '../../../core/scoring.js';
 import { colourChanges } from '../comparators/colour.js';
 import { compareFrames, type Element } from '../comparators/frames.js';
 import { comparePngs } from '../comparators/pixel.js';
+import { measureLikeOriginal } from '../comparators/webview-frames.js';
 
 /** What the production judge needs besides the two captures. */
 export interface PairContext {
@@ -59,7 +60,9 @@ export function judgePair(
     countFlatSwaps: ctx.countFlatSwaps,
   });
   const frames =
-    originalEls && nativeEls ? compareFrames(originalEls, nativeEls, ctx.thresholds.framePt) : null;
+    originalEls && nativeEls
+      ? compareFrames(originalEls, measureLikeOriginal(originalEls, nativeEls), ctx.thresholds.framePt)
+      : null;
   const colours = colourChanges(
     original,
     native,

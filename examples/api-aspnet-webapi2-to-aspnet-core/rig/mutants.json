@@ -1,0 +1,138 @@
+{
+  "schema": "rewrite-anything/seeded-defect-patches@0",
+  "pair": "aspnet-webapi2->aspnet-core",
+  "root": ".",
+  "note": "One planted defect per entry: in port/<file> the text `old` (exactly once) becomes `new`. Run with scripts/api-proof/mutants.mjs. Ids, meanings and predictions are the ones pre-registered in packs/aspnet-webapi2-to-aspnet-core/proof/PREREG.md (Pass criteria). Each is a mistake an ASP.NET Core port of a Web API 2 service makes: a framework default, a tidier rewrite of a quirk, a missing host detail.",
+  "defects": [
+    {
+      "id": "stj-camel-case",
+      "defect": "System.Text.Json, ASP.NET Core's default, writes the JSON bodies instead of Json.NET: camelCase property names",
+      "file": "WebApi/Formatting.cs",
+      "old": "                using (var sw = new StreamWriter(ms, n.Encoding, 1024, leaveOpen: true))\n                using (var jw = new JsonTextWriter(sw) { CloseOutput = false })\n                {\n                    JsonSerializer.Create(JsonSettings()).Serialize(jw, value);\n                    jw.Flush();\n                }",
+      "new": "                byte[] json = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(value, value == null ? typeof(object) : value.GetType(),\n                    new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web));\n                ms.Write(json, 0, json.Length);",
+      "expectedCaught": true
+    },
+    {
+      "id": "no-xml-formatter",
+      "defect": "the XML formatters left out: `Accept: application/xml` gets JSON",
+      "file": "WebApi/Formatting.cs",
+      "old": "public static readonly Formatter[] All = { Json, Xml, Form, JQueryForm };",
+      "new": "public static readonly Formatter[] All = { Json, Form, JQueryForm };",
+      "expectedCaught": true
+    },
+    {
+      "id": "fluentvalidation-new-texts",
+      "defect": "FluentValidation's current NotEmpty message (\"must not be empty\") instead of 5.6's (\"should not be empty\")",
+      "file": "Web/Infrastructure/Validators/FluentValidation56.cs",
+      "old": "const string NotEmptyError = \"'{PropertyName}' should not be empty.\";",
+      "new": "const string NotEmptyError = \"'{PropertyName}' must not be empty.\";",
+      "expectedCaught": true
+    },
+    {
+      "id": "modelstate-key-without-prefix",
+      "defect": "validation errors in ModelState under the property name alone (`Title` for `movie.Title`), as ASP.NET Core writes them",
+      "file": "WebApi/Pipeline.cs",
+      "old": "        static string CreatePropertyModelName(string prefix, string propertyName)\n        {\n",
+      "new": "        static string CreatePropertyModelName(string prefix, string propertyName)\n        {\n            prefix = null; // the property name alone, as ASP.NET Core's model state keys\n",
+      "expectedCaught": true
+    },
+    {
+      "id": "handler-only-on-authorize",
+      "defect": "the Basic credentials read only after action selection and only for actions that need authorization ([Authorize] without [AllowAnonymous]), on the conventional route: bad credentials on a public action pass",
+      "file": "WebApi/Pipeline.cs",
+      "old": "                if (RunMessageHandler(ctx, out var handlerResponse)) { await handlerResponse.WriteAsync(ctx); return; }\n                string controller = ControllerNames.FirstOrDefault(n => string.Equals(n, segs[1], StringComparison.OrdinalIgnoreCase));\n                var values = new RouteValueDictionary { [\"controller\"] = segs[1] };\n                if (segs.Length == 3) values[\"id\"] = segs[2];\n                // actions with an attribute route are not reachable through a conventional route\n                var actions = controller == null ? new List<RouteEndpoint>()\n                    : _conventional.Where(e => string.Equals(e.Metadata.GetMetadata<ControllerActionDescriptor>().ControllerName, controller, StringComparison.OrdinalIgnoreCase)).ToList();\n                var candidates = actions.Where(a => RequiredPresent(ctx, a, values)).ToList();\n                var byVerb = candidates.Where(a => Methods(a).Contains(ctx.Request.Method, StringComparer.OrdinalIgnoreCase)).ToList();\n                if (byVerb.Count == 0)\n                {\n                    await SelectionError(ctx, candidates.Cast<Endpoint>().ToList());\n                    return;\n                }\n                var cad = byVerb[0].Metadata.GetMetadata<ControllerActionDescriptor>();\n",
+      "new": "                string controller = ControllerNames.FirstOrDefault(n => string.Equals(n, segs[1], StringComparison.OrdinalIgnoreCase));\n                var values = new RouteValueDictionary { [\"controller\"] = segs[1] };\n                if (segs.Length == 3) values[\"id\"] = segs[2];\n                // actions with an attribute route are not reachable through a conventional route\n                var actions = controller == null ? new List<RouteEndpoint>()\n                    : _conventional.Where(e => string.Equals(e.Metadata.GetMetadata<ControllerActionDescriptor>().ControllerName, controller, StringComparison.OrdinalIgnoreCase)).ToList();\n                var candidates = actions.Where(a => RequiredPresent(ctx, a, values)).ToList();\n                var byVerb = candidates.Where(a => Methods(a).Contains(ctx.Request.Method, StringComparer.OrdinalIgnoreCase)).ToList();\n                if (byVerb.Count == 0)\n                {\n                    await SelectionError(ctx, candidates.Cast<Endpoint>().ToList());\n                    return;\n                }\n                var cad = byVerb[0].Metadata.GetMetadata<ControllerActionDescriptor>();\n                // credentials are read only where the action needs authorization\n                bool needsAuthorization = cad.ControllerTypeInfo.IsDefined(typeof(AuthorizeAttribute), true)\n                    && !cad.MethodInfo.IsDefined(typeof(AllowAnonymousAttribute), true);\n                if (needsAuthorization && RunMessageHandler(ctx, out var handlerResponse)) { await handlerResponse.WriteAsync(ctx); return; }\n",
+      "expectedCaught": true
+    },
+    {
+      "id": "malformed-credentials-401",
+      "defect": "malformed or empty Basic credentials answered 401, as ASP.NET Core's authentication handlers do, instead of 403",
+      "file": "Web/Infrastructure/HomeCinemaAuthHandler.cs",
+      "old": "                else\n                {\n                    return new ApiResponse { StatusCode = (int)HttpStatusCode.Forbidden };\n                }\n                return null;\n            }\n            catch\n            {\n                return new ApiResponse { StatusCode = (int)HttpStatusCode.Forbidden };\n            }",
+      "new": "                else\n                {\n                    return new ApiResponse { StatusCode = (int)HttpStatusCode.Unauthorized };\n                }\n                return null;\n            }\n            catch\n            {\n                return new ApiResponse { StatusCode = (int)HttpStatusCode.Unauthorized };\n            }",
+      "expectedCaught": true
+    },
+    {
+      "id": "scheme-case-insensitive",
+      "defect": "the scheme matched case-insensitively, so `basic ...` signs in (the original's `Replace(\"Basic\",\"\")` is case-sensitive)",
+      "file": "Web/Infrastructure/HomeCinemaAuthHandler.cs",
+      "old": "tokens = tokens.Replace(\"Basic\", \"\").Trim();",
+      "new": "tokens = tokens.Replace(\"Basic\", \"\", StringComparison.OrdinalIgnoreCase).Trim();",
+      "expectedCaught": true
+    },
+    {
+      "id": "no-webhost-cache-headers",
+      "defect": "Web API's `Cache-Control`, `Pragma` and `Expires` headers left out (ASP.NET Core writes none)",
+      "file": "WebApi/Messages.cs",
+      "old": "            res.Headers[\"Cache-Control\"] = \"no-cache\";\n            res.Headers[\"Pragma\"] = \"no-cache\";\n            res.Headers[\"Expires\"] = \"-1\";\n",
+      "new": "",
+      "expectedCaught": true
+    },
+    {
+      "id": "missing-movie-404",
+      "defect": "a missing movie answered 404 instead of 200 with `null`",
+      "file": "Web/Controllers/MoviesControllers.cs",
+      "old": "            return CreateHttpResponse(request, () =>\n            {\n                ApiResponse response = null;\n                var movie = _moviesRepository.GetSingle(id);\n",
+      "new": "            return CreateHttpResponse(request, () =>\n            {\n                ApiResponse response = null;\n                var movie = _moviesRepository.GetSingle(id);\n                if (movie == null)\n                    return request.CreateResponse(HttpStatusCode.NotFound);\n",
+      "expectedCaught": true
+    },
+    {
+      "id": "total-pages-floor",
+      "defect": "`TotalPages` rounded down (integer division) instead of up",
+      "file": "Web/Controllers/CustomersController.cs",
+      "old": "TotalPages = (int)Math.Ceiling((decimal)totalCustomers / currentPageSize),",
+      "new": "TotalPages = totalCustomers / currentPageSize,",
+      "expectedCaught": true
+    },
+    {
+      "id": "rent-taken-stock",
+      "defect": "renting a stock that is already rented out succeeds",
+      "file": "Web/Controllers/RentalsControllers.cs",
+      "old": "            return CreateHttpResponse(request, () =>\n            {\n                ApiResponse response = null;\n\n                var customer = _customersRepository.GetSingle(customerId);\n                var stock = _stocksRepository.GetSingle(stockId);\n\n                if (customer == null || stock == null)\n                {\n                    response = request.CreateErrorResponse(HttpStatusCode.NotFound, \"Invalid Customer or Stock\");\n                }\n                else\n                {\n                    if (stock.IsAvailable)",
+      "new": "            return CreateHttpResponse(request, () =>\n            {\n                ApiResponse response = null;\n\n                var customer = _customersRepository.GetSingle(customerId);\n                var stock = _stocksRepository.GetSingle(stockId);\n\n                if (customer == null || stock == null)\n                {\n                    response = request.CreateErrorResponse(HttpStatusCode.NotFound, \"Invalid Customer or Stock\");\n                }\n                else\n                {\n                    if (stock != null)",
+      "expectedCaught": true
+    },
+    {
+      "id": "duplicate-user-400",
+      "defect": "a duplicate user name answered 400 with the message instead of the original's 500 with the exception text",
+      "file": "Web/Controllers/AccountGenresStocks.cs",
+      "old": "                    Entities.User _user = _membershipService.CreateUser(user.Username, user.Email, user.Password, new int[] { 1 });",
+      "new": "                    Entities.User _user;\n                    try\n                    {\n                        _user = _membershipService.CreateUser(user.Username, user.Email, user.Password, new int[] { 1 });\n                    }\n                    catch (System.Exception ex)\n                    {\n                        return request.CreateErrorResponse(HttpStatusCode.BadRequest, ex.Message);\n                    }",
+      "expectedCaught": true
+    },
+    {
+      "id": "errors-not-logged",
+      "defect": "exceptions not written to the `Error` table (ApiControllerBase.LogError builds the row but never saves it)",
+      "file": "Web/Infrastructure/Core/Core.cs",
+      "old": "                _errorsRepository.Add(_error);\n                _unitOfWork.Commit();\n            }\n            catch { }\n        }\n    }\n\n    public class ApiControllerBaseExtended",
+      "new": "            }\n            catch { }\n        }\n    }\n\n    public class ApiControllerBaseExtended",
+      "expectedCaught": true
+    },
+    {
+      "id": "head-on-get",
+      "defect": "HEAD added to the methods of GET actions (Web API 2 answers 405)",
+      "file": "WebApi/Pipeline.cs",
+      "old": "                    methods = new[] { conv ?? \"POST\" };",
+      "new": "                    methods = conv == \"GET\" ? new[] { \"GET\", \"HEAD\" } : new[] { conv ?? \"POST\" };",
+      "expectedCaught": true
+    },
+    {
+      "id": "expires-zero",
+      "defect": "`Expires: 0` instead of `-1`",
+      "file": "WebApi/Messages.cs",
+      "old": "res.Headers[\"Expires\"] = \"-1\";",
+      "new": "res.Headers[\"Expires\"] = \"0\";",
+      "expectedCaught": false,
+      "missReason": "both are invalid dates, which a client reads as \"already expired\"; the judge compares `Expires` as a relative date (#645)"
+    },
+    {
+      "id": "utc-now",
+      "defect": "`DateTime.UtcNow` where the original writes `DateTime.Now` (a new customer's registration date)",
+      "file": "Web/Infrastructure/Extensions/EntitiesExtensions.cs",
+      "old": "customer.RegistrationDate = (customer.RegistrationDate == DateTime.MinValue ? DateTime.Now : customerVm.RegistrationDate);",
+      "new": "customer.RegistrationDate = (customer.RegistrationDate == DateTime.MinValue ? DateTime.UtcNow : customerVm.RegistrationDate);",
+      "expectedCaught": false,
+      "missReason": "both containers run in UTC, so the two clocks agree"
+    }
+  ]
+}

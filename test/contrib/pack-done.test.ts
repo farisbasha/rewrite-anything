@@ -273,3 +273,25 @@ test('the scaffold writes the proof notes with markers that rwa pack done report
   );
   assert.ok(sections(readme).has('not covered'));
 });
+
+test('a pack that no detector reaches blocks at every stage, the scaffold included', (t) => {
+  const dir = setup('prereg-first');
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const manifest = path.join(dir, 'packs', ID, 'pack.yaml');
+  const reached = packDone(dir, ID, { base: 'base' }).lines.find((l) => /detector/.test(l.label));
+  assert.ok(reached?.ok, 'the gold pack starts from a framework a detector reaches');
+  git(dir, 'checkout', '-q', 'base');
+  const text = fs.readFileSync(manifest, 'utf8');
+  fs.writeFileSync(manifest, text.replace(/^(from:\s*\n\s*framework:\s*)\S+/m, '$1hapi-nobody-detects'));
+  fs.writeFileSync(
+    path.join(dir, 'packs', ID, 'proof', 'PREREG.md'),
+    PREREG.replace('- uploads', '- TODO(pack)'),
+  );
+  const r = packDone(dir, ID, { base: 'base' });
+  assert.equal(r.stage, 'scaffold');
+  const line = r.lines.find((l) => /detector/.test(l.label));
+  assert.equal(line?.ok, false);
+  assert.equal(line?.blocking, true);
+  assert.match(line?.label ?? '', /no detector reaches "hapi-nobody-detects"/);
+  assert.match(line?.fix ?? '', /harness\/contrib\/detector\.md/);
+});

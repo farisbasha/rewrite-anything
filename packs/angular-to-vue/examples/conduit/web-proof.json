@@ -1,0 +1,23 @@
+{
+  "schema": 0,
+  "id": "angular-to-vue-conduit",
+  "title": "RealWorld (Conduit): Angular 21 to Vue 3.5",
+  "pack": "angular-to-vue",
+  "from": { "framework": "angular", "version": "21" },
+  "to": { "framework": "vue", "version": "3.5" },
+  "flow": "flow.json",
+  "devices": ["galaxy-a22-5g", "desktop-1280"],
+  "portDir": "port",
+  "buildOriginal": "build-original.sh",
+  "buildPort": "build-port.sh",
+  "mockApi": { "script": "mock-api/server.mjs", "port": 18095 },
+  "original": { "repo": "https://github.com/realworld-apps/angular-realworld-example-app", "sha": "a7a19c511b0b25aab1d929a4c0fe6ba55aaeff5c" },
+  "pageChecks": { "console": true },
+  "stack": [
+    { "id": "vue", "version": "3.5", "package": "vue" },
+    { "id": "vue-router", "version": "5", "package": "vue-router" },
+    { "id": "pinia", "version": "4", "package": "pinia" },
+    { "id": "vite", "version": "8", "package": "vite" }
+  ],
+  "failOn": "any"
+}

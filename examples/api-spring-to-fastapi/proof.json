@@ -1,0 +1,33 @@
+{
+  "schema": 0,
+  "id": "spring-to-fastapi",
+  "title": "RealWorld (Conduit): Spring Boot 2.6 to FastAPI 0.168 (Python)",
+  "pack": "spring-to-fastapi",
+  "config": "spring-vs-fastapi.api.json",
+  "newImage": "rwa-sf-new",
+  "portDir": "port",
+  "outDir": "results",
+  "failOn": "any",
+  "stack": [
+    {
+      "id": "fastapi",
+      "version": "0.168",
+      "probe": "python -c \"import fastapi;print(fastapi.__version__)\""
+    },
+    {
+      "id": "starlette",
+      "version": "1.10",
+      "probe": "python -c \"import starlette;print(starlette.__version__)\""
+    },
+    {
+      "id": "sqlalchemy",
+      "version": "2.1",
+      "probe": "python -c \"import sqlalchemy;print(sqlalchemy.__version__)\""
+    },
+    {
+      "id": "python",
+      "version": "3.12",
+      "probe": "python -c \"import platform;print(platform.python_version())\""
+    }
+  ]
+}

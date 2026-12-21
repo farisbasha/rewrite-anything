@@ -129,6 +129,17 @@ entries:
     why: "Every jQuery core helper has a standard DOM API today, so the dependency can go."
     source: https://youmightnotneedjquery.com/
     sample: {url: "https://github.com/tastejs/todomvc/tree/master/examples/jquery", licence: MIT}
+  - id: html-to-react
+    category: legacy-web
+    from: {framework: html, name: "HTML, CSS and JavaScript"}
+    to: {framework: react, name: React, stack: react-web}
+    needs_stack: [from]
+    proof: web
+    difficulty: M
+    difficulty_why: "Each page file becomes a route, the header and footer copied into every page become components, and every script that edits the DOM becomes state."
+    why: "Hand-written multi-page sites copy the same header, footer and scripts into every page; React components keep one copy."
+    source: https://react.dev/learn/add-react-to-an-existing-project
+    sample: {url: "https://github.com/muhammad-usman-web-dev/edumaster-multi-page", licence: MIT}
   - id: backbone-to-react
     category: legacy-web
     from: {framework: backbone, name: Backbone.js}
@@ -1118,11 +1129,12 @@ entries:
     to: {framework: aspnet-core, name: ASP.NET Core}
     needs_stack: [from]
     proof: api
-    gap: "The .NET Framework original needs Windows; the proof workflows run on Linux and none has a Windows runner yet."
+    note: "The .NET Framework original runs on Mono 6.12 (xsp4) in the Linux proof workflows; the host differences from IIS are measured in the pack's PREREG.md."
     difficulty: M
     difficulty_why: "Controllers carry over; JSON serialisation defaults (Newtonsoft to System.Text.Json) change responses."
     why: "Web API 2 runs only on .NET Framework; ASP.NET Core is cross-platform."
     source: https://learn.microsoft.com/en-us/aspnet/core/migration/webapi
+    sample: {url: "https://github.com/chsakell/spa-webapi-angularjs", licence: MIT}
   - id: wcf-to-aspnet-core
     category: backend
     from: {framework: wcf, name: WCF}

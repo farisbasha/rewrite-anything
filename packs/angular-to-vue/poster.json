@@ -1,0 +1,7 @@
+{
+  "title": "Angular to Vue",
+  "subtitle": "Same browser on both sides: guards, forms and streams compared page by page.",
+  "from": { "label": "Angular" },
+  "to": { "label": "Vue" },
+  "example": "Conduit"
+}

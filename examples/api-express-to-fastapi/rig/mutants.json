@@ -1,0 +1,169 @@
+{
+  "schema": "rewrite-anything/seeded-defect-patches@0",
+  "pair": "express->fastapi",
+  "root": ".",
+  "note": "One planted defect per entry: in port/<file> the text `old` (exactly once) becomes `new`. Run with scripts/api-proof/mutants.mjs. `expectedCaught: false` needs a `missReason`. Planned in packs/express-to-fastapi/proof/PREREG.md before the port.",
+  "defects": [
+    {
+      "id": "article-delete-any-author",
+      "defect": "any logged-in user can delete any article",
+      "file": "app/routes/articles.py",
+      "old": "    if ctx.user[\"id\"] != art[\"author\"][\"id\"]:",
+      "new": "    if ctx.method != \"DELETE\" and ctx.user[\"id\"] != art[\"author\"][\"id\"]:",
+      "expectedCaught": true
+    },
+    {
+      "id": "comment-delete-any-author",
+      "defect": "any logged-in user can delete someone else's comment",
+      "file": "app/routes/articles.py",
+      "old": "if row.userId is None or row.userId != ctx.user[\"id\"]:",
+      "new": "if row.userId is None:",
+      "expectedCaught": true
+    },
+    {
+      "id": "password-stored-plain",
+      "defect": "the password is stored without hashing at registration",
+      "file": "app/routes/users.py",
+      "old": "    hashed = passwords.hash_password(password)\n    vals = {",
+      "new": "    hashed = password if isinstance(password, str) else passwords.hash_password(password)\n    vals = {",
+      "expectedCaught": true
+    },
+    {
+      "id": "unauthorized-403",
+      "defect": "a missing login answers 403 instead of 401",
+      "file": "app/js.py",
+      "old": "return AppError(401, \"You need to login first!\")",
+      "new": "return AppError(403, \"You need to login first!\")",
+      "expectedCaught": true
+    },
+    {
+      "id": "count-distinct",
+      "defect": "articlesCount counts distinct articles instead of the original's article-tag rows",
+      "file": "app/routes/articles.py",
+      "old": "count_sql = 'SELECT count(\"Article\".\"id\")",
+      "new": "count_sql = 'SELECT count(DISTINCT \"Article\".\"id\")",
+      "expectedCaught": true
+    },
+    {
+      "id": "tag-list-missing-is-empty",
+      "defect": "an article sent without tagList is created with no tags (the original answers 500 and leaves an author-less article)",
+      "file": "app/routes/articles.py",
+      "old": "for tag in iterate(tag_list, \"tagList\"):",
+      "new": "for tag in [] if tag_list is UNDEFINED else iterate(tag_list, \"tagList\"):",
+      "expectedCaught": true
+    },
+    {
+      "id": "favorite-without-lookup",
+      "defect": "favoriting inserts without looking for the pair first, so a second favorite hits the primary key",
+      "file": "app/routes/articles.py",
+      "old": "if not exists(conn, Favorite, **key):",
+      "new": "if True:",
+      "expectedCaught": true
+    },
+    {
+      "id": "pagination-default-limit",
+      "defect": "the list default limit is 20, not 3",
+      "file": "app/routes/articles.py",
+      "old": "        limit_v = 3.0",
+      "new": "        limit_v = 20.0",
+      "expectedCaught": true
+    },
+    {
+      "id": "password-guard-fixed",
+      "defect": "PUT /api/user without a password keeps the old hash (the original always hashes and fails with 500)",
+      "file": "app/routes/users.py",
+      "old": "    hashed = passwords.hash_password(password)\n    string_violation(changed, u)",
+      "new": "    hashed = passwords.hash_password(password) if password is not UNDEFINED else ctx.user[\"password\"]\n    string_violation(changed, u)",
+      "expectedCaught": true
+    },
+    {
+      "id": "pydantic-register-body",
+      "defect": "registration reads a Pydantic body model (username, email, password as str), so FastAPI validates the body first",
+      "file": "app/routes/users.py",
+      "old": "@router.post(\"/api/users\")\ndef sign_up(ctx: Ctx = Depends(express_request), conn=Depends(connection)):",
+      "new": "from pydantic import BaseModel\n\n\nclass UserIn(BaseModel):\n    username: str\n    email: str\n    password: str\n    bio: str | None = None\n    image: str | None = None\n\n\nclass SignUpIn(BaseModel):\n    user: UserIn\n\n\n@router.post(\"/api/users\")\ndef sign_up(payload: SignUpIn, ctx: Ctx = Depends(express_request), conn=Depends(connection)):",
+      "expectedCaught": true
+    },
+    {
+      "id": "http-exception-detail",
+      "defect": "\"Article not found\" raised as FastAPI's HTTPException, answered as {\"detail\": ...}",
+      "file": "app/routes/articles.py",
+      "old": "        raise not_found(\"Article\")\n    return res_json(200, {\"article\"",
+      "new": "        raise __import__(\"fastapi\").HTTPException(404, \"Article not found \")\n    return res_json(200, {\"article\"",
+      "expectedCaught": true
+    },
+    {
+      "id": "starlette-405",
+      "defect": "a known path with another method is handed to FastAPI, whose router answers 405 with Allow",
+      "file": "app/express.py",
+      "old": "        if chosen is None and layer_error is None and len(path) > 1:",
+      "new": "        if chosen is None and layer_error is None:\n            for rt in ROUTES:\n                raw = match(rt.pattern, path)\n                if raw is not None:\n                    chosen, params = rt, {k: decode_param(v) for k, v in raw.items()}\n                    break\n        if chosen is None and layer_error is None and len(path) > 1:",
+      "expectedCaught": true
+    },
+    {
+      "id": "redirect-slashes",
+      "defect": "a path with a trailing slash answered with a 307 redirect to the path without it, as Starlette's redirect_slashes does",
+      "file": "app/express.py",
+      "old": "        path = scope.get(\"raw_path\", scope[\"path\"].encode()).decode(\"latin-1\").split(\"?\", 1)[0]\n",
+      "new": "        path = scope.get(\"raw_path\", scope[\"path\"].encode()).decode(\"latin-1\").split(\"?\", 1)[0]\n        if len(path) > 1 and path.endswith(\"/\"):\n            from starlette.responses import RedirectResponse\n\n            return await RedirectResponse(path[:-1], 307)(scope, receive, send)\n",
+      "expectedCaught": true
+    },
+    {
+      "id": "case-sensitive-routes",
+      "defect": "routes become case-sensitive, as Starlette's router is",
+      "file": "app/express.py",
+      "old": "elif p.lower() != x.lower():",
+      "new": "elif p != x:",
+      "expectedCaught": true
+    },
+    {
+      "id": "starlette-cors-middleware",
+      "defect": "Access-Control-Allow-Origin only on requests with an Origin header, as Starlette's CORSMiddleware sends it",
+      "file": "app/express.py",
+      "old": "base = [(b\"x-powered-by\", b\"Express\"), (b\"access-control-allow-origin\", b\"*\")]",
+      "new": "base = [(b\"x-powered-by\", b\"Express\")] + ([(b\"access-control-allow-origin\", b\"*\")] if \"origin\" in headers else [])",
+      "expectedCaught": true
+    },
+    {
+      "id": "python-slugify",
+      "defect": "slugify with Python's str.strip, str.lower and a Unicode-aware \\W",
+      "file": "app/js.py",
+      "old": "    for c in js_lower(js_trim(v)):\n        if c.isascii() and c.isalnum():\n            out.append(c)\n        else:\n            out.append(\"--\" if ord(c) > 0xFFFF else \"-\")\n    return \"\".join(out)",
+      "new": "    return re.sub(r\"\\W|_\", \"-\", v.strip().lower())",
+      "expectedCaught": true
+    },
+    {
+      "id": "dates-isoformat",
+      "defect": "createdAt and updatedAt written with datetime.isoformat() (+00:00, six fraction digits)",
+      "file": "app/js.py",
+      "old": "return '\"' + iso(v) + '\"'",
+      "new": "return '\"' + v.isoformat() + '\"'",
+      "expectedCaught": true
+    },
+    {
+      "id": "html-404-as-json",
+      "defect": "an unknown route with another method answers the JSON 404",
+      "file": "app/express.py",
+      "old": "if route_method == \"GET\" and path != \"/\":",
+      "new": "if path != \"/\":",
+      "expectedCaught": true
+    },
+    {
+      "id": "json-charset-dropped",
+      "defect": "JSON answered as application/json without charset=utf-8",
+      "file": "app/deps.py",
+      "old": "media_type=\"application/json; charset=utf-8\")",
+      "new": "media_type=\"application/json\")",
+      "expectedCaught": true
+    },
+    {
+      "id": "bcrypt-long-password-error",
+      "defect": "a password over 72 bytes is passed to the bcrypt package as it is (bcrypt 5 raises ValueError where node's bcrypt cuts at 72 bytes)",
+      "file": "app/passwords.py",
+      "old": "return password.encode(\"utf-8\", \"surrogatepass\")[:72]",
+      "new": "return password.encode(\"utf-8\", \"surrogatepass\")",
+      "expectedCaught": false,
+      "missReason": "No request of the corpus or of the probes sends a password longer than 72 bytes; tests/test_libs.py test_bcrypt_cuts_at_72_bytes covers it."
+    }
+  ]
+}

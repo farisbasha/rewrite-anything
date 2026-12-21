@@ -1,0 +1,281 @@
+{
+  "schema": "rewrite-anything/seeded-defects@0",
+  "pair": "express->fastapi",
+  "mutants": [
+    {
+      "id": "baseline-unmodified",
+      "defect": "no defect (the run must stay green; a finding here is flakiness)",
+      "expectedCaught": false,
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    },
+    {
+      "id": "article-delete-any-author",
+      "defect": "any logged-in user can delete any article",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "DELETE /api/articles/{{slug}} returns 200 on fastapi; express returns 403",
+      "findings": 2,
+      "top": [
+        "DELETE /api/articles/{{slug}} returns 200 on fastapi; express returns 403",
+        "DELETE /api/articles/{{slug}} returns 404 on fastapi; express returns 200"
+      ]
+    },
+    {
+      "id": "comment-delete-any-author",
+      "defect": "any logged-in user can delete someone else's comment",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "DELETE /api/articles/{{slug}}/comments/{{cid}} returns 200 on fastapi; express returns 403",
+      "findings": 2,
+      "top": [
+        "DELETE /api/articles/{{slug}}/comments/{{cid}} returns 200 on fastapi; express returns 403",
+        "DELETE /api/articles/{{slug}}/comments/{{cid}} returns 404 on fastapi; express returns 200"
+      ]
+    },
+    {
+      "id": "password-stored-plain",
+      "defect": "the password is stored without hashing at registration",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /api/users/login returns 422 on fastapi; express returns 200",
+      "findings": 3,
+      "top": [
+        "POST /api/users/login returns 422 on fastapi; express returns 200",
+        "POST /api/users/login returns 422 on fastapi; express returns 200",
+        "users.password: stored value differs for 20 row(s), e.g. {username=role_other_r1}: \"bcrypt10\" vs \"other(11)\""
+      ]
+    },
+    {
+      "id": "unauthorized-403",
+      "defect": "a missing login answers 403 instead of 401",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /api/articles returns 403 on fastapi; express returns 401",
+      "findings": 13,
+      "top": [
+        "POST /api/articles returns 403 on fastapi; express returns 401",
+        "PUT /api/articles/some-slug returns 403 on fastapi; express returns 401",
+        "DELETE /api/articles/some-slug returns 403 on fastapi; express returns 401",
+        "GET /api/articles/feed returns 403 on fastapi; express returns 401"
+      ]
+    },
+    {
+      "id": "count-distinct",
+      "defect": "articlesCount counts distinct articles instead of the original's article-tag rows",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /api/articles: value of `articlesCount` differs",
+      "findings": 8,
+      "top": [
+        "GET /api/articles: value of `articlesCount` differs",
+        "GET /api/articles: value of `articlesCount` differs",
+        "GET /api/articles: value of `articlesCount` differs",
+        "GET /api/articles: value of `articlesCount` differs"
+      ]
+    },
+    {
+      "id": "tag-list-missing-is-empty",
+      "defect": "an article sent without tagList is created with no tags (the original answers 500 and leaves an author-less article)",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /api/articles returns 201 on fastapi; express returns 500",
+      "findings": 49,
+      "top": [
+        "POST /api/articles returns 201 on fastapi; express returns 500",
+        "POST /api/articles/{{slug}}/comments returns 201 on fastapi; express returns 404",
+        "GET /api/articles/{{slug}}/comments returns 200 on fastapi; express returns 404",
+        "GET /api/articles/{{slug}}/comments returns 200 on fastapi; express returns 404"
+      ]
+    },
+    {
+      "id": "favorite-without-lookup",
+      "defect": "favoriting inserts without looking for the pair first, so a second favorite hits the primary key",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /api/articles/h-llo-w-rld-{{uid}}/favorite returns 500 on fastapi; express returns 200",
+      "findings": 1,
+      "top": [
+        "POST /api/articles/h-llo-w-rld-{{uid}}/favorite returns 500 on fastapi; express returns 200"
+      ]
+    },
+    {
+      "id": "pagination-default-limit",
+      "defect": "the list default limit is 20, not 3",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /api/articles: fastapi adds field(s) `articles[3]` that express does not return",
+      "findings": 2,
+      "top": [
+        "GET /api/articles: fastapi adds field(s) `articles[3]` that express does not return",
+        "GET /api/articles: fastapi omits field(s) `articles[0]` that express returns"
+      ]
+    },
+    {
+      "id": "password-guard-fixed",
+      "defect": "PUT /api/user without a password keeps the old hash (the original always hashes and fails with 500)",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "users.email: 2 row(s) with values that do not match /@/ in fastapi, 1 in express",
+      "findings": 28,
+      "top": [
+        "users.email: 2 row(s) with values that do not match /@/ in fastapi, 1 in express",
+        "users: 1 row(s) stored by fastapi that express does not store",
+        "users: 1 row(s) stored by express are not stored by fastapi after the same requests",
+        "PUT /api/user returns 200 on fastapi; express returns 500"
+      ]
+    },
+    {
+      "id": "pydantic-register-body",
+      "defect": "registration reads a Pydantic body model (username, email, password as str), so FastAPI validates the body first",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "users: 1 row(s) stored by express are not stored by fastapi after the same requests",
+      "findings": 15,
+      "top": [
+        "users: 1 row(s) stored by express are not stored by fastapi after the same requests",
+        "POST /api/users returns 422 on fastapi; express returns 201",
+        "POST /api/users returns 422 on fastapi; express returns 500",
+        "POST /api/users returns 422 on fastapi; express returns 500"
+      ]
+    },
+    {
+      "id": "http-exception-detail",
+      "defect": "\"Article not found\" raised as FastAPI's HTTPException, answered as {\"detail\": ...}",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /api/articles/{{slug}}: error body shape differs (status 404)",
+      "findings": 12,
+      "top": [
+        "GET /api/articles/{{slug}}: error body shape differs (status 404)",
+        "GET /api/articles/-dge-spaced-tags-{{uid}}----: error body shape differs (status 404)",
+        "GET /api/articles/unknown-slug-{{uid}}: error body shape differs (status 404)",
+        "GET /api/articles/{{slug}}: error body shape differs (status 404)"
+      ]
+    },
+    {
+      "id": "starlette-405",
+      "defect": "a known path with another method is handed to FastAPI, whose router answers 405 with Allow",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "PATCH /api/tags: content type is \"application/json\" on fastapi, \"text/html\" on express",
+      "findings": 5,
+      "top": [
+        "PATCH /api/tags: content type is \"application/json\" on fastapi, \"text/html\" on express",
+        "PATCH /api/tags: header content-security-policy is \"(absent)\" on fastapi, \"default-src 'none'\" on express",
+        "PATCH /api/tags: header x-content-type-options is \"(absent)\" on fastapi, \"nosniff\" on express",
+        "PATCH /api/tags returns 405 on fastapi; express returns 404"
+      ]
+    },
+    {
+      "id": "redirect-slashes",
+      "defect": "a path with a trailing slash answered with a 307 redirect to the path without it, as Starlette's redirect_slashes does",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /api/tags/ returns 307 on fastapi; express returns 200",
+      "findings": 8,
+      "top": [
+        "GET /api/tags/ returns 307 on fastapi; express returns 200",
+        "GET /api/tags/ returns 307 on fastapi; express returns 200",
+        "GET /api/tags/: content type is \"none\" on fastapi, \"application/json\" on express",
+        "GET /api/tags/: header access-control-allow-origin is \"(absent)\" on fastapi, \"*\" on express"
+      ]
+    },
+    {
+      "id": "case-sensitive-routes",
+      "defect": "routes become case-sensitive, as Starlette's router is",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /API/TAGS returns 404 on fastapi; express returns 200",
+      "findings": 12,
+      "top": [
+        "GET /API/TAGS returns 404 on fastapi; express returns 200",
+        "GET /API/Tags returns 404 on fastapi; express returns 200",
+        "GET /api/Articles/Feed returns 404 on fastapi; express returns 200",
+        "GET /api/Articles/Feed with the credentials the corpus uses: express allowed (200), fastapi rejected (404)"
+      ]
+    },
+    {
+      "id": "starlette-cors-middleware",
+      "defect": "Access-Control-Allow-Origin only on requests with an Origin header, as Starlette's CORSMiddleware sends it",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /api/users: header access-control-allow-origin is \"(absent)\" on fastapi, \"*\" on express",
+      "findings": 264,
+      "top": [
+        "POST /api/users: header access-control-allow-origin is \"(absent)\" on fastapi, \"*\" on express",
+        "POST /api/articles: header access-control-allow-origin is \"(absent)\" on fastapi, \"*\" on express",
+        "GET /api/articles: header access-control-allow-origin is \"(absent)\" on fastapi, \"*\" on express",
+        "GET /api/articles: header access-control-allow-origin is \"(absent)\" on fastapi, \"*\" on express"
+      ]
+    },
+    {
+      "id": "python-slugify",
+      "defect": "slugify with Python's str.strip, str.lower and a Unicode-aware \\W",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "favorites: 1 row(s) stored by express are not stored by fastapi after the same requests",
+      "findings": 4,
+      "top": [
+        "favorites: 1 row(s) stored by express are not stored by fastapi after the same requests",
+        "PUT /api/articles/h-llo-w-rld-{{uid}} returns 404 on fastapi; express returns 200",
+        "POST /api/articles/h-llo-w-rld-{{uid}}/favorite returns 404 on fastapi; express returns 200",
+        "POST /api/articles/h-llo-w-rld-{{uid}}/favorite returns 404 on fastapi; express returns 200"
+      ]
+    },
+    {
+      "id": "dates-isoformat",
+      "defect": "createdAt and updatedAt written with datetime.isoformat() (+00:00, six fraction digits)",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /api/articles: value of `article.createdAt`, `article.updatedAt` differs",
+      "findings": 48,
+      "top": [
+        "POST /api/articles: value of `article.createdAt`, `article.updatedAt` differs",
+        "GET /api/articles: value of `articles[0].createdAt`, `articles[0].updatedAt` differs",
+        "GET /api/articles: value of `articles[0].createdAt`, `articles[0].updatedAt` differs",
+        "GET /api/articles: value of `articles[0].createdAt`, `articles[0].updatedAt` differs"
+      ]
+    },
+    {
+      "id": "html-404-as-json",
+      "defect": "an unknown route with another method answers the JSON 404",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /api/users/no-such-route: content type is \"application/json\" on fastapi, \"text/html\" on express",
+      "findings": 6,
+      "top": [
+        "POST /api/users/no-such-route: content type is \"application/json\" on fastapi, \"text/html\" on express",
+        "POST /api/users/no-such-route: header content-security-policy is \"(absent)\" on fastapi, \"default-src 'none'\" on express",
+        "POST /api/users/no-such-route: header x-content-type-options is \"(absent)\" on fastapi, \"nosniff\" on express",
+        "PATCH /api/tags: content type is \"application/json\" on fastapi, \"text/html\" on express"
+      ]
+    },
+    {
+      "id": "json-charset-dropped",
+      "defect": "JSON answered as application/json without charset=utf-8",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /api/users: content type parameters are \"(none)\" on fastapi, \"charset=utf-8\" on express",
+      "findings": 257,
+      "top": [
+        "POST /api/users: content type parameters are \"(none)\" on fastapi, \"charset=utf-8\" on express",
+        "POST /api/articles: content type parameters are \"(none)\" on fastapi, \"charset=utf-8\" on express",
+        "GET /api/articles: content type parameters are \"(none)\" on fastapi, \"charset=utf-8\" on express",
+        "GET /api/articles: content type parameters are \"(none)\" on fastapi, \"charset=utf-8\" on express"
+      ]
+    },
+    {
+      "id": "bcrypt-long-password-error",
+      "defect": "a password over 72 bytes is passed to the bcrypt package as it is (bcrypt 5 raises ValueError where node's bcrypt cuts at 72 bytes)",
+      "expectedCaught": false,
+      "missReason": "No request of the corpus or of the probes sends a password longer than 72 bytes; tests/test_libs.py test_bcrypt_cuts_at_72_bytes covers it.",
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "judgeRef": "fb6601c068da7ed120e1f79ed7452f6390e681ec",
+  "judgeCommit": "fb6601c068da7ed120e1f79ed7452f6390e681ec",
+  "runCommit": "ec6ee9d8209e6d4c0cc5f9ea2714a62333e0ee21",
+  "fromTheRun": ["packs/react-web-to-expo/examples/staynest-expo", "packs/react-web-to-expo/proof/staynest"],
+  "outsideEqualsJudge": true,
+  "walkerSha256": "3a9937224c0066e60af8c3e6373e83efc5a0afac5c9f62e8ecfff6e5ff8459e7",
+  "walkerEqualsJudgeSnippet": true,
+  "flowSha256": "5ae41fe96742483c09e198acecf5d08ac11d3a072fbb3bddc51f68d6655f1fae",
+  "workflowSameAsJudge": true
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Spring Boot to FastAPI",
+  "subtitle": "A Spring Boot backend rewritten in Python on FastAPI: every answer, row and permission checked against the original",
+  "from": { "label": "Spring Boot" },
+  "to": { "label": "FastAPI" },
+  "status": "experimental"
+}

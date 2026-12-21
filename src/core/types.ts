@@ -92,6 +92,17 @@ export interface Element {
   h: number;
   /** iOS: the label is the empty field's placeholder (`hintText`), not text of its own. */
   placeholder?: true;
+  /** Android: the element was read inside a WebView, so Chromium rounded its frame (comparators/webview-frames.ts). */
+  web?: WebViewHost;
+}
+
+/** The outermost `android.webkit.WebView` node an element was read in: bounds in screen px, and px per CSS px. */
+export interface WebViewHost {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  dsf: number;
 }
 
 export type RowStatus = 'ok' | 'text-box' | 'off' | 'missing';

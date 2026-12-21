@@ -13,6 +13,16 @@ Do:    keep the contract commands of `rig.sh`.
 Don't: change the container names and ports the scaffold chose.
 Why:   two proofs on one machine must not collide.
 
+## contrib.pack-api.05 Run the original as pinned before you pre-register
+- when: type=pack, step=choose
+- level: must
+- check: review
+
+Build `rig/Dockerfile.old` from the pinned lockfile and send a few requests before PREREG.md: a locked dependency may not install or may crash on the second request. Allowed setup: the oldest runtime that works, a release inside the range `package.json` allows, a host or port. Comment each in `Dockerfile.old` and name it in PREREG.md.
+Do:    "node:16: the pinned sqlite3 has no binary for Node 22".
+Don't: change what the original answers.
+Why:   a reviewer must see every change to the reference; a crash found by a hosted run costs a run.
+
 ## contrib.pack-api.02 Write requests for what users do
 - when: type=pack, step=implement
 - level: must
@@ -38,7 +48,7 @@ Why:   a judge change on `main` means a new run; a patch that does not build cos
 - level: should
 - check: review
 
-Timestamp normalisation can hide a dropped millisecond (a planted defect in the Rails pack was missed this way); keep a request that shows raw times. Unordered queries need a stable order in the original's setup. A RealWorld corpus waiver applies only to a RealWorld original: delete it otherwise.
+Timestamp normalisation can hide a dropped millisecond (a planted defect in the Rails pack was missed this way); keep a request that shows raw times. Unordered queries need a stable order in the original's setup. Concurrent writes (`Promise.all` over inserts) order rows by timing: one noise run can miss a flake that shows in 2 of 14 starts, so read the original for them. A RealWorld corpus waiver applies only to a RealWorld original: delete it otherwise.
 Do:    write each masked defect as missed, with the reason.
 Don't: keep a copied waiver you cannot explain.
 Why:   these are the misses earlier backend packs found.

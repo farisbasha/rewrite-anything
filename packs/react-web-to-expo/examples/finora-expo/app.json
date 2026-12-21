@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "finora-expo",
+    "slug": "finora-expo",
+    "version": "1.0.0",
+    "scheme": "finora-expo",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "plugins": [
+      "expo-router"
+    ],
+    "ios": {
+      "bundleIdentifier": "dev.rewriteanything.finora"
+    },
+    "android": {
+      "package": "dev.rewriteanything.finora",
+      "predictiveBackGestureEnabled": false
+    }
+  }
+}

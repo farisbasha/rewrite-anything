@@ -451,13 +451,35 @@ const bordersOf = (st: Props, bg: Rgba, groups: Group[]): LookSurface['borders']
   return out;
 };
 
+/** The host views a fiber renders directly (through components, not into other host views). */
+const hostKids = (f: Fiber, out: Fiber[] = []): Fiber[] => {
+  for (let k = f.child ?? null; k; k = k.sibling ?? null) {
+    if (k.tag === HOST_COMPONENT) out.push(k);
+    else hostKids(k, out);
+  }
+  return out;
+};
+const isFill = (st: Props) =>
+  st.position === 'absolute' && [st.top, st.right, st.bottom, st.left].every((v) => v === 0);
+
+/**
+ * The gradient that paints this view from inside: on Android expo-linear-gradient renders a plain View holding the native
+ * gradient as an absolute-fill first child, and the content as its siblings, so the content sits on the gradient without
+ * being inside it. Only an empty first host child counts: a gradient with children, or after other children, paints only its own box.
+ */
+const gradientFillOf = (f: Fiber): Fiber | undefined => {
+  const first = hostKids(f)[0];
+  const st = flattenStyle((first?.memoizedProps as Props | undefined)?.style);
+  return first && isGradient(first.type) && !first.child && isFill(st) ? first : undefined;
+};
+
 /** The paint state inside a view, and the box it paints when it paints one. */
-function enter(f: Fiber, st: Props, p: Paint): Paint {
+function enter(f: Fiber, st: Props, p: Paint, filled = false): Paint {
   const opacity = num(st.opacity) ?? 1;
   const groups = opacity < 1 ? [...p.groups, { behind: p.bg, opacity }] : p.groups;
   const own = rgbaOf(st.backgroundColor) ?? { ...BLACK, a: 0 };
   const bg = over(p.bg, own);
-  const gradient = isGradient(f.type);
+  const gradient = filled || isGradient(f.type);
   const image = gradient || (p.image && (own.a < 0.99 || opacity < 1));
   const borders = bordersOf(st, bg, groups);
   const paints = gradient || Object.keys(borders).length > 0 || seen(bg, groups) !== seen(p.bg, p.groups);
@@ -582,6 +604,8 @@ interface Pending {
   look: NodeLook;
   surface?: BoxInfo;
   marks?: BoxInfo[];
+  /** A control that paints nothing itself: the painted view that is its first host child (its skin, `Pressable > View`). */
+  skin?: BoxInfo;
 }
 
 /** One line as `onTextLayout` reports it (dp, relative to the Text's content box). */
@@ -628,6 +652,7 @@ export async function walkHostTree(
 ): Promise<DumpNode[]> {
   const pending: Pending[] = [];
   const boxes: BoxInfo[] = [];
+  const fills = new Set<Fiber>();
   const lookFrom = (paint: Paint): NodeLook => ({
     bg: paint.image ? 'image' : seen(paint.bg, paint.groups),
     ...(paint.control ? { inControl: true } : {}),
@@ -644,10 +669,19 @@ export async function walkHostTree(
       const p = (f.memoizedProps ?? {}) as Props;
       const st = flattenStyle(p.style);
       if (st.display === 'none' || st.opacity === 0) return;
+      // the fill of a gradient view: the view around it is the gradient surface (gradientFillOf)
+      if (fills.has(f)) return;
       const hidden = hiddenAbove || hiddenProp(p);
       const type = String(f.type);
-      const paint = enter(f, st, around);
+      const fill = gradientFillOf(f);
+      if (fill) fills.add(fill);
+      const paint = enter(f, st, around, !!fill);
       if (paint.box && paint.box !== around.box) boxes.push(paint.box);
+      // the first host child of a control that paints nothing itself: where the web's button paints its own box
+      const ctl = around.control;
+      if (ctl && !ctl.skin && ctl.node.depth === depth - 1 && ctl.surface?.fiber !== ctl.fiber) {
+        ctl.skin = paint.box && paint.box !== around.box ? paint.box : { fiber: f, radius: 0, borders: {}, filled: true };
+      }
       const role = roleProp(p);
       const label = (p.accessibilityLabel ?? p['aria-label']) as string | undefined;
       const base = {
@@ -833,6 +867,9 @@ export async function walkHostTree(
       b.frame = await env.frameOf(b.fiber);
     }),
   );
+  /** A skin stands for its control when each of its edges is within 2 dp of the control's. */
+  const covers = (r: Frame, c: Frame) =>
+    Math.abs(r.x - c.x) <= 2 && Math.abs(r.y - c.y) <= 2 && Math.abs(r.x + r.w - c.x - c.w) <= 2 && Math.abs(r.y + r.h - c.y - c.h) <= 2;
   const isPage = (r: Frame) => !!env.window && r.w >= env.window.w * 0.99 && r.h >= env.window.h * 0.8;
   const surfaceOf = (box: BoxInfo | undefined): NodeLook => {
     for (let b = box; b; b = b.up) {
@@ -858,7 +895,9 @@ export async function walkHostTree(
       continue;
     }
     const textRect = p.node.kind === 'text' ? textRectOf(frame, p.box ?? {}, p.lines) : undefined;
-    const look: NodeLook = { ...p.look, ...surfaceOf(p.surface) };
+    const skin = p.skin?.bg || (p.skin && Object.keys(p.skin.borders).length) ? p.skin : undefined;
+    const own = skin?.frame && covers(skin.frame, frame) ? skin : p.surface;
+    const look: NodeLook = { ...p.look, ...surfaceOf(own) };
     if (p.node.kind === 'control' && p.lines) {
       const r = textRectOf(frame, p.box ?? {}, p.lines);
       if (r) look.textRect = r;

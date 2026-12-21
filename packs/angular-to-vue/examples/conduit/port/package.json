@@ -1,0 +1,24 @@
+{
+  "name": "vue-angular-conduit",
+  "private": true,
+  "version": "0.0.0",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/fetch-assets.mjs && vite --port 4176",
+    "build": "node scripts/fetch-assets.mjs && vue-tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "dompurify": "^3.5.2",
+    "marked": "17.0.6",
+    "pinia": "^4.1.1",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.6"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.4",
+    "vue-tsc": "^3.4.4"
+  }
+}

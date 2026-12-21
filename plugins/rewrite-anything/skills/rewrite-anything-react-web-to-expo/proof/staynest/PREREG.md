@@ -102,3 +102,13 @@ that is not all "yes" does not stop the run.
 ## What the porter does not see
 
 [`docs/trust/expo-sample12-limits.md`](../../../../docs/trust/expo-sample12-limits.md), written now and kept out of the pack.
+
+## Amendment (20 December 2026, after the first dispatch, before any comparison)
+
+The first dispatch ([50459921934](https://github.com/farisbasha/rewrite-anything/actions/runs/50459921934)) stopped at the native capture step's
+30-minute limit before the comparison: the first native capture had all 15 states (18.7 minutes), the second 9. Nothing was compared (`run/README.md`).
+This is a fault of the registration's run budget, not of the port or the infrastructure. **The judge commit becomes
+`31ce69b84e250100d1e825d7bee8f1f3120cb8b7`** (branch `judge/staynest-amendment`): the registered `fb6601c0` plus one change, the capture step's
+limit raised from 30 to 60 minutes in `.github/workflows/expo-dev-proof.yml` (the same change as #778 on main). Nothing that captures or compares
+changes; #758 (relation tolerance, merged on main after this registration) is **not** in this judge. Flow hash, states, criteria and rules are
+unchanged. The run is dispatched once more on main (after #778, so the workflow equals the judge's) with `judge_ref` `31ce69b8`; that run is the verdict.

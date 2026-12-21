@@ -1,0 +1,58 @@
+
+desktop-1280
+state | structure | pixels | ink | diff px | cluster | default thresholds | console
+class | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+class-not-found | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+class-private-empty | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+class-show-all | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+class-templates-helpers | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+class-toggle-inherited | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+class-toggle-private | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+ember-cli | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+ember-data | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+function | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+home | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+landing-link | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+legacy-class | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+module | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+module-functions | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+module-private-toggle | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+namespace | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+not-found | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+project-link | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+sidebar-private | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+toc-link | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+version-index | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+version-select-open | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+version-switch | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+version-switch-missing | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+
+galaxy-a22-5g
+state | structure | pixels | ink | diff px | cluster | default thresholds | console
+class | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+class-not-found | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+class-private-empty | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+class-show-all | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+class-templates-helpers | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+class-toggle-inherited | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+class-toggle-private | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+ember-cli | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+ember-data | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+function | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+home | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+landing-link | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+legacy-class | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+module | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+module-functions | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+module-private-toggle | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+namespace | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+not-found | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+project-link | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+sidebar-private | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+toc-link | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+version-index | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+version-select-open | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+version-switch | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+version-switch-missing | PASS | PASS | 100% | 0 | 0 | PASS | PASS
+
+0 failing state(s)

@@ -39,6 +39,13 @@ structure the port has to keep: `RUN` (one `Text` with nested spans), `TEXT` (a 
 `CTRL` (a control with its accessible name), and which neighbours sit in a row or a stack. It reads the tree only; it
 changes nothing. Rules: `mappings/text-structure.md`, `mappings/stacking.md`, `mappings/forms.md`; checklist: `checklists/fidelity.md`.
 
+## Rules the original touches (the porter's self-check list)
+
+`node snippets/rule-triggers.mjs <original src> [--json]` reads the original's CSS and code (never a capture) and prints a table: each
+rule of this pack that a pattern in the source touches (a `linear-gradient`, a badge inside a `<button>`, `Math.random`, a glyph
+before a label, a `<select>`), how often, and the first places. Save it as `RULES.md` and fill in where the port applies each rule
+(`checklists/fidelity.md`, `fidelity.09`). A trigger is a hint that a rule may apply, not proof that it does.
+
 ## Capture the port on a phone or emulator
 
 `capture-android.mjs` writes `<state>.png` and `<state>.tree.json` for every state of the flow from a port running against Metro: in Expo Go

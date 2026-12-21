@@ -1,0 +1,41 @@
+# From the wanted catalogue (packs/wanted.yaml, entry react-to-svelte): Svelte compiles components away, which gives smaller bundles for the same screens.
+# Proof: web. Difficulty M: Hooks become runes; component libraries the React app uses often have no Svelte twin.
+# Pack manifest, schema v0 (src/core/schema/pack.v0.json). Packs hold knowledge, never engine code.
+# Run `rwa pack check packs/react-to-svelte` after every change. Each unfinished marker is a warning until you remove it.
+schema_version: 0
+id: react-to-svelte
+title: "React to Svelte"
+mode: app
+from:
+  framework: react
+  tested_versions: ["React 19.2 with Vite 7, react-router-dom 7.13 (HashRouter, nested routes, route state), axios 1.13, markdown-to-jsx 9.7, react-paginate 8.3", "headless Chrome (desktop 1280 x 900 and phone 384 x 762)"]
+to:
+  framework: svelte
+  platform: web
+  tested_versions: ["Svelte 5 (runes) with SvelteKit 3 (hash router, adapter-static) and Vite 8: the versions are fixed by the port", "headless Chrome (same build as the original)"]
+profiles: []
+driver: web
+comparator: structural
+maintainers:
+  - farisbasha
+targets_schema:
+  proof_report: 0
+entry:
+  skill: SKILL.md
+  poster: poster.json
+examples:
+  licence: MIT
+  source: https://github.com/TonyMckes/conduit-realworld-example-app
+commands:
+  - run: npx rewrite-anything doctor
+    purpose: Check the machine before the first port.
+  - run: npx rewrite-anything web capture <url|built-app-dir> --flow flow.json --device desktop-1280 --console --out out/desktop/react
+    purpose: Capture the React original in headless Chrome at desktop size, one screenshot, one element tree and one console log per state.
+  - run: npx rewrite-anything web capture <url|built-app-dir> --flow flow.json --device galaxy-a22-5g --console --out out/phone/react
+    purpose: Capture the original at phone size (384 x 762 dp, touch emulation).
+  - run: npx rewrite-anything web compare out/desktop/react out/desktop/svelte --pixel --device desktop-1280 --flow flow.json --noise out/desktop/react,out/desktop/react-b --diff-dir out/desktop/diff
+    purpose: Replica check, same browser on both sides, with the budget measured from the original against itself (0 px when clean).
+  - run: npx rewrite-anything web compare out/desktop/react out/desktop/svelte --flow flow.json --noise out/desktop/react,out/desktop/react-b
+    purpose: Structural check (texts, controls, order, geometry, colours) with the noise floor from a second capture of the original.
+# Status is never typed here: it is computed from the proof ledger (docs/proof-ledger.md).
+proof: {}

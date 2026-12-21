@@ -1,5 +1,6 @@
 import { loadPackIndex, type PackIndexEntry } from '../packs/catalog.js';
 import { sh } from './lib.js';
+import { DETECTORS } from './registry.js';
 import type { DetectReport, Stack } from './types.js';
 
 /**
@@ -88,6 +89,19 @@ export function packSources(s: Stack): string[] {
     ...(PACK_ALIASES[s.frameworkId] ?? [s.frameworkId]),
     ...s.features.map((f) => FEATURE_ALIASES[f]).filter((x): x is string => !!x),
   ];
+}
+
+/**
+ * The `from` frameworks `rwa detect` can lead to a pack from: every detector's framework, its aliases and the features
+ * that pick a pack. A pack whose `from` is not here is never offered, and CI fails it (test/detect/plan-auto.test.ts).
+ */
+export function reachableFrameworks(): Set<string> {
+  const features = Object.keys(FEATURE_ALIASES);
+  return new Set(
+    DETECTORS.list().flatMap((d) =>
+      packSources({ frameworkId: d.frameworkId, features } as unknown as Stack),
+    ),
+  );
 }
 
 const norm = (to: string) => (to === 'react-web' ? 'react' : to);

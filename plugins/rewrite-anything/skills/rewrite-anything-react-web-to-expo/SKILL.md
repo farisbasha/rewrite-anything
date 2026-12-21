@@ -42,6 +42,8 @@ With `rwa next` the step and this pack's rules for the unit are printed; otherwi
    they are a reference to read and to check against, not a source of numbers (see "No copying the answer").
 3. **Scaffold the Expo app.** Port the theme tokens first (colours, radii, type scale) with the names
    the web code uses. Reuse data files and pure TypeScript (`utils/`, `types/`, data) unchanged.
+   Then list the rules this app touches: `node packs/react-web-to-expo/snippets/rule-triggers.mjs <original src>` into `RULES.md`
+   (`fidelity.09`), and fill in where the port applies each one as you go.
 4. **Port one state at a time.** First read the state's web tree (`snippets/web-outline.mjs`): which texts are runs, which are
    blocks, what sits in a row or a stack. Then use `mappings/text-structure.md`, `stacking.md`, `forms.md`, `layout-and-text.md`,
    `accessibility.md` and `routing.md`, and `tailwind.md` when the web code uses Tailwind. Every control gets the web's accessible name.
@@ -50,7 +52,7 @@ With `rwa next` the step and this pack's rules for the unit are printed; otherwi
 6. **Launch your port** before a registered run (`contrib.pack-app.05`): dispatch `.github/workflows/port-launch.yml` with your `ci.json`.
    It builds the port, opens every route of the flow and reaches every state on the hosted emulator, and returns screenshots of the port and
    `opens.md` (opens and reached, yes or no). Fix what does not open or is not reached; copy the table into the sample's `LAUNCH.md`. You see
-   only your port: no original, no comparison.
+   only your port: no original, no comparison. Before you dispatch it, go through `RULES.md` once more: no empty row.
 7. **Capture the port** on the phone with the same flow, into `native-out/` (adb steps in `examples/*/gate`: launch, tap by name,
    type, screenshot, tree dump; in-app tree source: `docs/rn-tree.md`).
 8. **Compare.** `npx rewrite-anything web compare web-ref native-out`. Each finding names the element,
@@ -73,7 +75,7 @@ Ids are short; the full id is `react-web-to-expo/<id>`. Cite them in your mappin
 | [mappings/accessibility.md](mappings/accessibility.md) | port, fix | all | `a11y.*` (10) |
 | [mappings/bootstrap-pages.md](mappings/bootstrap-pages.md) | port, fix | all | `layout.*` (7) |
 | [mappings/determinism.md](mappings/determinism.md) | scaffold, port, fix | all | `determinism.*` (9) |
-| [checklists/fidelity.md](checklists/fidelity.md) | port, fix, prove | all | `fidelity.*` (8) |
+| [checklists/fidelity.md](checklists/fidelity.md) | port, fix, prove | all | `fidelity.*` (9) |
 | [mappings/forms.md](mappings/forms.md) | port, fix | forms | `form.*` (14) |
 | [mappings/layout-and-text.md](mappings/layout-and-text.md) | port, fix | all | `layout.*` (10) |
 | [mappings/routing.md](mappings/routing.md) | port, fix | navigation, routing | `routing.*` (13) |

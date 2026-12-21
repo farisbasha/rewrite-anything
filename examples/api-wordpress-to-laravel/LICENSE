@@ -1,0 +1,10 @@
+Licences of this folder (examples/api-wordpress-to-laravel/)
+
+- The port this proof judges (packs/wordpress-to-laravel/examples/theme-unit-test/port/) is GPL-2.0-or-later: it ports the markup,
+  styles, icons and feed whitespace of Twenty Twenty-One and of WordPress's own templates (GPL-2.0-or-later). Full text in that
+  folder's LICENSE.
+- The files of this folder (proof.json, pins.env, rig/, README.md, results/): MIT, as the rest of rewrite-anything.
+- The original (WordPress, the theme, the importer: GPL-2.0-or-later; the Theme Unit Test content: no licence file) is never copied
+  here: it is fetched at its pins when the proof runs.
+
+SPDX-License-Identifier: GPL-2.0-or-later (the port) AND MIT (this folder)

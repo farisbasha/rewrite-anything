@@ -1,0 +1,171 @@
+{
+  "schema": "rewrite-anything/seeded-defect-patches@0",
+  "pair": "spring->fastapi",
+  "root": ".",
+  "note": "One planted defect per entry: in port/<file> the text `old` (exactly once) becomes `new`. Run with scripts/api-proof/mutants.mjs. Each is a mistake a FastAPI port of a Spring service makes: a Starlette or FastAPI default where Spring answers differently, a Python built-in where Java behaves otherwise, a tidier rewrite of a quirk. Pre-registered in packs/spring-to-fastapi/proof/PREREG.md.",
+  "defects": [
+    {
+      "id": "starlette-cors-middleware",
+      "defect": "Starlette's CORSMiddleware (any origin, the six methods, the three headers) instead of the Spring-shaped CORS of the layer",
+      "file": "app/spring.py",
+      "old": "        self.cors = SpringCors(self.secured)\n",
+      "new": "        from starlette.middleware.cors import CORSMiddleware\n\n        self.cors = CORSMiddleware(self.secured, allow_origins=[\"*\"], allow_methods=CORS_METHODS, allow_headers=CORS_HEADERS)\n",
+      "expectedCaught": true
+    },
+    {
+      "id": "security-headers-everywhere",
+      "defect": "the security headers also on the firewall's 401 and Tomcat's 400",
+      "file": "app/spring.py",
+      "old": "        bare = send\n",
+      "new": "        bare = with_headers(send, SECURITY_HEADERS)\n",
+      "expectedCaught": true
+    },
+    {
+      "id": "bearer-scheme-only",
+      "defect": "only the Bearer scheme is read from Authorization (FastAPI's HTTPBearer), not any scheme as split(\" \")[1]",
+      "file": "app/auth.py",
+      "old": "    parts = header.split(\" \")\n",
+      "new": "    parts = header.split(\" \") if header.startswith(\"Bearer \") else []\n",
+      "expectedCaught": true
+    },
+    {
+      "id": "bad-token-401",
+      "defect": "a bad or expired token answers 401, as a get_current_user dependency that raises does, instead of reading the request as anonymous",
+      "file": "app/spring.py",
+      "old": "        if user is None and not permitted_anonymously(method, raw):\n",
+      "new": "        if user is None and (authorization is not None or not permitted_anonymously(method, raw)):\n",
+      "expectedCaught": true
+    },
+    {
+      "id": "pydantic-register-body",
+      "defect": "a Pydantic model with str fields reads the registration body",
+      "file": "app/handlers.py",
+      "old": "@router.post(\"/users\")\ndef register(request: Request, raw: bytes = Depends(raw_body), s: db.Store = Depends(store)):\n    call = call_of(request)\n    p = read_bean(call, raw, \"user\", {\"email\": STRING, \"username\": STRING, \"password\": STRING})\n    email, username, password = p.get(\"email\"), p.get(\"username\"), p.get(\"password\")\n",
+      "new": "import pydantic\n\n\nclass RegisterUser(pydantic.BaseModel):\n    email: str | None = None\n    username: str | None = None\n    password: str | None = None\n\n\nclass RegisterBody(pydantic.BaseModel):\n    user: RegisterUser\n\n\n@router.post(\"/users\")\ndef register(body: RegisterBody, s: db.Store = Depends(store)):\n    email, username, password = body.user.email, body.user.username, body.user.password\n",
+      "expectedCaught": true
+    },
+    {
+      "id": "starlette-405",
+      "defect": "a known path with another method goes to Starlette's router, which answers 405 with a JSON body",
+      "file": "app/spring.py",
+      "old": "            return await respond_fail(send, SpringFail(405, headers={\"Allow\": \",\".join(known)}), raw)\n",
+      "new": "            return await self.app(dict(scope, path=unquote(routed), state=dict(scope.get(\"state\") or {})), receive, send)\n",
+      "expectedCaught": true
+    },
+    {
+      "id": "http-exception-detail",
+      "defect": "a missing record answers FastAPI's HTTPException body ({\"detail\": \"Not Found\"}) instead of Spring Boot's error JSON",
+      "file": "app/spring.py",
+      "old": "def not_found() -> SpringFail:\n    return boot_error(404)\n",
+      "new": "def not_found() -> SpringFail:\n    return SpringFail(404, {\"detail\": \"Not Found\"})\n",
+      "expectedCaught": true
+    },
+    {
+      "id": "slash-stripped-before-gate",
+      "defect": "the URL rules see the path without its trailing slash, so GET /tags/ is public",
+      "file": "app/spring.py",
+      "old": "        if user is None and not permitted_anonymously(method, raw):\n",
+      "new": "        if user is None and not permitted_anonymously(method, raw.rstrip(\"/\") or \"/\"):\n",
+      "expectedCaught": true
+    },
+    {
+      "id": "empty-in-list-false",
+      "defect": "SQLAlchemy's empty expanding IN is kept, so the feed with no article in the page answers 200",
+      "file": "app/store.py",
+      "old": "    if not ids:\n        raise EmptyForeach(name)\n",
+      "new": "",
+      "expectedCaught": true
+    },
+    {
+      "id": "tags-in-request-order",
+      "defect": "tags stored in request order instead of java.util.HashSet order",
+      "file": "app/store.py",
+      "old": "    for name in hash_set_order(tag_list):\n",
+      "new": "    for name in dict.fromkeys(tag_list):\n",
+      "expectedCaught": true
+    },
+    {
+      "id": "password-hashed-on-update",
+      "defect": "PUT /user hashes the new password (the original stores it as sent)",
+      "file": "app/handlers.py",
+      "old": "                setattr(user, k, val[k])\n",
+      "new": "                setattr(user, k, hash_password(val[k]) if k == \"password\" else val[k])\n",
+      "expectedCaught": true
+    },
+    {
+      "id": "anonymous-favorites-count",
+      "defect": "an anonymous reader gets the real favoritesCount of one article (the original answers 0)",
+      "file": "app/store.py",
+      "old": "    a = list_[0]\n    if user is None:\n        return a\n",
+      "new": "    a = list_[0]\n    a.favorites_count = c.execute(text(\"select count(1) c from article_favorites where article_id = :a\"), {\"a\": a.id}).scalar()\n    if user is None:\n        return a\n",
+      "expectedCaught": true
+    },
+    {
+      "id": "comment-delete-any-user",
+      "defect": "any signed-in user can delete any comment",
+      "file": "app/handlers.py",
+      "old": "        if not (a.user_id is not None and uid == a.user_id) and not (found.user_id is not None and uid == found.user_id):\n            raise forbidden()\n",
+      "new": "",
+      "expectedCaught": true
+    },
+    {
+      "id": "415-without-accept",
+      "defect": "the 415 answer leaves out Accept: application/json, application/*+json",
+      "file": "app/spring.py",
+      "old": "    return SpringFail(415, headers={\"Accept\": \"application/json, application/*+json\"})\n",
+      "new": "    return SpringFail(415)\n",
+      "expectedCaught": true
+    },
+    {
+      "id": "python-strip-for-trim",
+      "defect": "@NotBlank with Python's str.strip() instead of Java's String.trim()",
+      "file": "app/java.py",
+      "old": "    return v is None or java_trim(v) == \"\"\n",
+      "new": "    return v is None or v.strip() == \"\"\n",
+      "expectedCaught": true
+    },
+    {
+      "id": "python-int-for-param",
+      "defect": "@RequestParam int read with Python's int() instead of Spring's conversion",
+      "file": "app/spring.py",
+      "old": "    n = parse_spring_int(vs[0])\n",
+      "new": "    try:\n        n = int(vs[0])\n    except ValueError:\n        n = None\n",
+      "expectedCaught": true
+    },
+    {
+      "id": "isoformat-dates",
+      "defect": "timestamps written with datetime.isoformat() (+00:00, six digits) instead of Jackson's .SSSZ",
+      "file": "app/java.py",
+      "old": "    return d.strftime(\"%Y-%m-%dT%H:%M:%S.\") + f\"{ms % 1000:03d}Z\"\n",
+      "new": "    return datetime.fromtimestamp(ms / 1000, UTC).isoformat()\n",
+      "expectedCaught": true
+    },
+    {
+      "id": "unicode-whitespace-slug",
+      "defect": "the slug pattern's \\s left to Python's Unicode-aware re (Java's \\s is ASCII only)",
+      "file": "app/java.py",
+      "old": "_SLUG = re.compile(\"[&|\\ufe30-\\uffa0\\u2019\\u201d \\t\\n\\x0b\\f\\r?,.]+\")\n",
+      "new": "_SLUG = re.compile(\"[&|\\ufe30-\\uffa0\\u2019\\u201d\\\\s?,.]+\")\n",
+      "expectedCaught": false,
+      "missReason": "No title in the corpus has a whitespace character outside ASCII, where Python's \\s and Java's \\s differ."
+    },
+    {
+      "id": "updated-at-written",
+      "defect": "PUT /articles/{slug} also writes updated_at (the original's mapper never does)",
+      "file": "app/store.py",
+      "old": "values(title=a.title, slug=a.slug, description=a.description, body=a.body))\n",
+      "new": "values(title=a.title, slug=a.slug, description=a.description, body=a.body, updated_at=now_ms()))\n",
+      "expectedCaught": false,
+      "missReason": "The judge masks timestamp values (it keeps their shape, which this patch does not change), and updated_at is not a column of the logical tables."
+    },
+    {
+      "id": "pagination-limit-cap",
+      "defect": "a limit above 100 is not capped",
+      "file": "app/store.py",
+      "old": "    lim = 100 if limit > 100 else (limit if limit > 0 else 20)\n",
+      "new": "    lim = limit if limit > 0 else 20\n",
+      "expectedCaught": false,
+      "missReason": "Too few rows: no request of the corpus lists more than 100 articles, so a cap of 100 and no cap give the same answer."
+    }
+  ]
+}

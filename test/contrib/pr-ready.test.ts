@@ -178,14 +178,13 @@ test('a pack body names the pack, shows only the checklist of its type and the n
   assert.match(r.body, /## Not tested/);
   assert.match(r.body, /`rwa pack ready express-to-fastify`/);
   assert.doesNotMatch(r.body, /Add or fix a rule or mapping in one pack \(`pack-rule`\)/);
+  // the numbers come from the committed report, which the Ledger facts workflow refreshes: check the shape, not one run's totals
+  const numbers = proofNumbers(root, 'express-to-fastify') ?? '';
   assert.match(
-    r.body,
-    /numbers: MATCH: 436\/436 items pass; 0 high, 0 medium, 0 low finding\(s\); noise floor 0\/419 differ$/m,
+    numbers,
+    /^MATCH: (\d+)\/\1 items pass; 0 high, 0 medium, 0 low finding\(s\); noise floor 0\/\d+ differ$/,
   );
-  assert.equal(
-    proofNumbers(root, 'express-to-fastify'),
-    'MATCH: 436/436 items pass; 0 high, 0 medium, 0 low finding(s); noise floor 0/419 differ',
-  );
+  assert.ok(r.body.split('\n').some((l) => l.endsWith(`numbers: ${numbers}`)));
   // a pack without a report keeps the hint, never an empty field
   const none = ready(['packs/nextjs-to-expo/pack.yaml', 'changes/x.md']);
   assert.match(none.body, /numbers: <the MATCH line of your run>$/m);

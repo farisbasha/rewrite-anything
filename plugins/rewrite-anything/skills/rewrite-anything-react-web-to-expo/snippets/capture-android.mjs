@@ -37,6 +37,8 @@ const { rnTreeToTree, calibrateOrigin } = await import(
   pathToFileURL(path.join(dist, 'src/modes/app/structural/adapters/rn-tree.js')).href
 );
 const { planTap, planReveal } = await import(pathToFileURL(path.join(dist, 'src/modes/app/drivers/android/flow-target.js')).href);
+// an uncontrolled field's typed text, from the screen (field-texts.ts)
+const { fieldTexts } = await import(pathToFileURL(path.join(dist, 'src/modes/app/drivers/android/field-texts.js')).href);
 // The web window of the run (`web.device` in ci.json): a field is centred in the same area the web driver centres it in. An edge-to-edge
 // app's window also covers the gesture area, which the web window leaves out (hosted emulator: 856 dp window, 808 dp web window).
 const { PROFILES: WEB_PROFILES } = await import(pathToFileURL(path.join(dist, 'src/modes/app/drivers/web/capture.js')).href);
@@ -264,28 +266,6 @@ async function typeInto(tree, selector, text) {
   adb('shell', 'input', 'tap', ...plan.tap.map(String));
   await sleep(500);
   await hideKeyboard();
-}
-
-/**
- * A TextInput without a `value` prop (uncontrolled) keeps what was typed in the native view, where the in-app tree cannot read it. The
- * screen can: take the text of the field from the UI dump. An empty field shows its placeholder there, which is not a value.
- */
-function fieldTexts(tree, uia) {
-  const inside = (a, b) => {
-    const x = a.rect.x + a.rect.w / 2;
-    const y = a.rect.y + a.rect.h / 2;
-    return x >= b.rect.x && x <= b.rect.x + b.rect.w && y >= b.rect.y && y <= b.rect.y + b.rect.h;
-  };
-  for (const it of tree.items) {
-    const l = it.look;
-    if (it.role !== 'textbox' || !l || l.value !== '') continue;
-    const on = uia.items.find((u) => u.role === 'textbox' && u.text && (inside(u, it) || inside(it, u)));
-    if (!on || on.text === l.placeholder?.text) continue;
-    l.value = on.text;
-    l.valueFrom = 'screen';
-    if (l.runs?.[0]) l.runs[0].text = on.text;
-    it.text = on.text;
-  }
 }
 
 async function captureState(state, dir = outDir) {

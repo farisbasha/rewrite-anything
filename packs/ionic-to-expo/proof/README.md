@@ -39,6 +39,10 @@ The original against itself on the hosted emulator, as registered (runs 50427949
 12 of 12 screens pass in both appearances (noise floor of 5 captures: 100 % ink, 0 px, except one photo drawn twice), and
 19 of 19 flow checkpoints in both.
 
+Planted defects ([DEFECTS.md](DEFECTS.md), run 50710696272, light): **3 of 4 judged defects caught** (the four on screens the
+faithful port passes; d16, the user name in bold, missed). The other 14 sit on screens the faithful port already fails and are not
+judged; three of them (d05, d10, d12) score caught on the faithful build too and are reported as not evidence.
+
 Open items: the tutorial, About and speakers photos; the error texts' 16 dp boxes; whether TalkBack announces a
 field's label through `accessibilityLabelledBy` (not checked on a device).
 

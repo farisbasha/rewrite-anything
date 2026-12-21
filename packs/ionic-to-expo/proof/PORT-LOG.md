@@ -120,7 +120,7 @@ Written while porting, not after. Card `harness/contrib/pack/3-port.md`.
    (speaker now CLOSE in both, largest cluster 36 px²; menu CLOSE in dark), flow checkpoints **6 of 38** (the filled login
    form now matches). What fails, by cause, every screen in both appearances: text ink on all eight failing screens
    (glyph advances; font sizes rounded up to whole device pixels, which explains the 20px and 14px toolbar titles and
-   buttons of the filter, the 12px error texts and menu labels; the fractional line pitch of the About, tutorial, session
+   buttons of the filter, the 14px menu headers and the 12px error texts; the fractional line pitch of the About, tutorial, session
    and speaker paragraphs), the photos' resampling on tutorial, about and speakers (open: not yet tied to a source rule),
    and the rows behind the tab bar on schedule and speakers. Elements otherwise match. The error texts' 16 dp boxes in
    the original (14.1 in the port, both centred on the line) are not explained yet.

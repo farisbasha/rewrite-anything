@@ -627,6 +627,17 @@
       "logoColour": "official"
     },
     {
+      "id": "html",
+      "name": "HTML",
+      "category": "web",
+      "decision": "text",
+      "guidelineUrl": "https://html.spec.whatwg.org/multipage/",
+      "checked": "2026-12-21",
+      "reason": "Text only, no logo: HTML is an open standard (the WHATWG Living Standard), not a product, so the poster names the language in plain text with our own category glyph. The W3C HTML5 badge is not used.",
+      "owner": "WHATWG (the HTML Living Standard)",
+      "clause": "\"HTML Standard ... Living Standard\" (the specification's title); the standard publishes no logo or trademark guideline."
+    },
+    {
       "id": "aspnet-webapi",
       "name": "ASP.NET Web API",
       "category": "backend",

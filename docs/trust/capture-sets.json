@@ -166,6 +166,14 @@
   ],
   "displayOnly": [
     {
+      "report": "packs/ionic-to-expo/proof/proof-report.v0.json",
+      "reason": "Branch run report of the ionic-conference-app Expo port (hosted android-proof run 50702720416, iteration 5, light: 4 of 12 screens pass); the ledger run on main replaces it. Its captures were not committed, so it is shown as recorded and not re-judged here."
+    },
+    {
+      "report": "plugins/rewrite-anything/skills/rewrite-anything-ionic-to-expo/proof/proof-report.v0.json",
+      "reason": "Branch run report of the ionic-conference-app Expo port (hosted android-proof run 50702720416, iteration 5, light: 4 of 12 screens pass); the ledger run on main replaces it. Its captures were not committed, so it is shown as recorded and not re-judged here. (plugin copy of packs/ionic-to-expo/proof/proof-report.v0.json)"
+    },
+    {
       "report": "examples/streakly-swiftui/proof-hosted/light/proof-report.v0.json",
       "reason": "Report of the hosted macOS re-run of the local Streakly SwiftUI set (its own reproduction.json compares it with that set within 0.05 ink). The full-resolution captures of that run were not kept and the workflow artifact could not be found, so it is shown as recorded and not re-judged here; the set it re-ran is checked as streakly-swiftui-local. Re-run ios-proof.yml and commit the captures to promote it to a set."
     },

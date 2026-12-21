@@ -24,8 +24,8 @@ deterministic judge that decides when a step is done.</p>
   <picture><source media="(prefers-color-scheme: dark)" srcset="brand/posters/hero/mobile-illustrated-dark.png"><img src="brand/posters/hero/mobile-illustrated.png" alt="Illustration: an invented banking application on three phones, Expo original and Flutter rewrite. Your mobile application, on a new platform." width="32%"></picture>
 </p>
 
-> **Pre-release, not announced yet.** App mode (iOS, Android, web), API mode, upgrade checks and RewriteBench are
-> alpha. A pack is experimental unless the proof ledger marks it verified. Interfaces and the report format may still change (`0.4.0-alpha.15`).
+> App mode (iOS, Android, web), API mode, upgrade checks and RewriteBench are
+> alpha. A pack is experimental unless the proof ledger marks it verified. Interfaces and the report format may still change (`0.4.0`).
 
 <p align="center">
   <a href="#verified-packs"><img src="docs/badges/verified-packs.svg" alt="Packs the proof ledger counts as verified"></a>
@@ -213,7 +213,7 @@ is in the [proof ledger](docs/proof-ledger.md). This table is generated from the
 | [WordPress to Laravel](packs/wordpress-to-laravel) | app | verified | 2026-12-20 | [report](packs/wordpress-to-laravel/proof/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/50665280416) | Web ✓, API ✓ |
 <!-- readme:packs:end -->
 
-The npm package ships every pack the proof ledger counts as verified when it is packed (all of the above as of `0.4.0-alpha.15`). Experimental packs (web to Expo, Next.js to Expo and more)
+The npm package ships every pack the proof ledger counts as verified when it is packed (all of the above as of `0.4.0`). Experimental packs (web to Expo, Next.js to Expo and more)
 stay in the repository; `rwa pack catalog` lists all of them.
 
 ### Pick a migration to build

@@ -165,3 +165,7 @@ No request, table, criterion or planted defect changed. Changes to the setup and
    logs). From run 50695314172 on, the tables are read (4 users, 101 customers, 17 movies, 17 stock rows, 2 rentals,
    4 error messages, 7 genres on each side) and compared. Found through the planted defect `errors-not-logged`,
    which the first defect run (50691379482) missed with 0 rows on both sides.
+4. 2026-12-21, result, not a change. The prediction for `utc-now` was wrong: it is caught (run 50695849455). Json.NET
+   writes a `DateTime` of kind Local with an offset (`+00:00`) and one of kind Utc with `Z`, and the judge keeps a
+   timestamp's shape. The table above and `expectedCaught: false` in `rig/mutants.json` stay as predicted, so the
+   defect workflow reports this one row as unexpected (exit 2) on every rerun.

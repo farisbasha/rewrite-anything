@@ -1,0 +1,61 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "android-views-to-flutter",
+  "kind": "prove",
+  "mode": "app",
+  "surface": "android",
+  "recorded": "2026-12-21T06:45:05.999Z",
+  "result": "pass",
+  "run": {
+    "id": "50741468999",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/50741468999",
+    "workflow": "Android proof (hosted emulator)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "4c38e00cbcfbab16ebeb2061dea0e5f480daf65a"
+  },
+  "port": {
+    "sha": "4c38e00cbcfbab16ebeb2061dea0e5f480daf65a",
+    "tree": "98992aba2138cc7e6eb864b4178ad3b1a06b540b"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "b333067fea2667893b440f0b0f6656668c7ac68cb526138d1202ec655cd58d61",
+    "verdict": "pass",
+    "generated": "2026-12-21 06:35"
+  },
+  "stack": [
+    {
+      "id": "android-support-library",
+      "version": "23.1.0"
+    },
+    {
+      "id": "language",
+      "version": "java"
+    },
+    {
+      "id": "original-target-sdk",
+      "version": "23"
+    },
+    {
+      "id": "flutter",
+      "version": "3.50.3"
+    },
+    {
+      "id": "android",
+      "version": "API 34 google_apis x86_64 (emulator, pixel_2)"
+    },
+    {
+      "id": "runner",
+      "version": "ubuntu26 20261214.36.1"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:b333067fea2667893b440f0b0f6656668c7ac68cb526138d1202ec655cd58d61"
+  },
+  "waivers": 1
+}

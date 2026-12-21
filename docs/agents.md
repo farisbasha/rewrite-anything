@@ -25,13 +25,17 @@ stdio), which mirrors the same commands.
 
 Two ways, both from npm. Nothing else to install: the agent sets itself up.
 
-- **A.** `npm i -g rewrite-anything`, then tell your agent: *"Migrate this app to Fastify with rewrite-anything."*
+- **A.** `npm i -g rewrite-anything`, then tell your agent: *"Migrate this app to Fastify with the rewrite-anything CLI."*
 - **B.** Tell your agent: *"Install rewrite-anything from npm and use it to migrate this app to Fastify."*
 
 The agent finds the steps above in `rwa --help`, the npm page or llms.txt. `rwa setup` finds which agent runs it,
 writes that agent's files and prints what to run next, so the work goes on in the same session: the CLI works at once,
-the MCP tools and skills are there after the next restart. Checked live with Claude Code, see
-[the live runs](#checking-it-yourself-works-with-agents-is-a-test-not-a-claim).
+the MCP tools and skills are there after the next restart.
+
+Say "CLI" (or "rwa") in A. After a global install nothing of rewrite-anything is in the agent's context (the package
+has no install script, on purpose), so the words are all it has: told only *"... with rewrite-anything"*, Claude Code
+looked for a skill or a workflow of that name, found none and ported by hand in both live runs. With "CLI" it ran
+`rewrite-anything --help` first. The runs are in the table [below](#checking-it-yourself-works-with-agents-is-a-test-not-a-claim).
 
 **How `rwa setup` finds your agent.** From a variable the agent documents for the commands it runs, exact names only:
 
@@ -109,7 +113,7 @@ gives the stack playbooks as the rules, and each `rwa rules add` grows a draft p
 
 | Agent | What `rwa init --agent ...` writes | MCP server (exact snippet) | Checked how |
 |---|---|---|---|
-| **Claude Code** | `CLAUDE.md` section, `.mcp.json` (+ one skill per `--pack`) | `.mcp.json`: `{"mcpServers":{"rewrite-anything":{"command":"npx","args":["-y","rewrite-anything","mcp"]}}}` or `claude mcp add rewrite-anything -- npx -y rewrite-anything mcp` | Live: `claude -p` called `pack_list` and `report_summary` through the server (Claude Code 2.1.347). `claude plugin validate` passes on the marketplace and the plugin. |
+| **Claude Code** | `CLAUDE.md` section, `.mcp.json` (+ one skill per `--pack`; `rwa setup` adds the `rwa-loop` skill and the pack of `--to`) | `.mcp.json`: `{"mcpServers":{"rewrite-anything":{"command":"npx","args":["-y","rewrite-anything","mcp"]}}}` or `claude mcp add rewrite-anything -- npx -y rewrite-anything mcp` | Live: `claude -p` called `pack_list` and `report_summary` through the server (Claude Code 2.1.347). `claude plugin validate` passes on the marketplace and the plugin. |
 | **OpenAI Codex CLI** | `AGENTS.md` section | `codex mcp add rewrite-anything -- npx -y rewrite-anything mcp` (printed by `init` and `setup`) | Not run end to end: the test account has no usable model. Server side proven by the smoke test. |
 | **Cursor** | `.cursor/rules/rewrite-anything.mdc`, `.cursor/mcp.json` | `.cursor/mcp.json`: `{"mcpServers":{"rewrite-anything":{"command":"npx","args":["-y","rewrite-anything","mcp"]}}}`, or open the install link `cursor://anysphere.cursor-deeplink/mcp/install?name=rewrite-anything&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsInJld3JpdGUtYW55dGhpbmciLCJtY3AiXX0%3D` (the config is base64 of `{"command":"npx","args":["-y","rewrite-anything","mcp"]}`) | Not run end to end (Cursor not installed on the test machines). Server side proven by the smoke test. |
 | **GitHub Copilot (VS Code)** | `.github/copilot-instructions.md` section, `.vscode/mcp.json` | `code --add-mcp '{"name":"rewrite-anything","type":"stdio","command":"npx","args":["-y","rewrite-anything","mcp"]}'` (your VS Code profile), or `.vscode/mcp.json`: `{"servers":{"rewrite-anything":{"type":"stdio","command":"npx","args":["-y","rewrite-anything","mcp"]}}}` | Not run end to end. Server side proven by the smoke test. VS Code marks `.vscode/mcp.json` deprecated (removal planned for February 2027); its successor is a workspace `.mcp.json` with `mcpServers`, the file `--agent claude` writes. |
@@ -213,7 +217,9 @@ prints PASS/FAIL with the agent version; record a PASS (agent, version, date) in
 | `live-agent-check claude` | PASS, Claude Code 2.1.347 |
 | `live-agent-check claude --next-step` | PASS, Claude Code 2.1.348, 16 Dec 2026: called `next_step` on a started migration and named phase `discover` |
 | `live-agent-check claude --guard` | PASS, Claude Code 2.1.348, 16 Dec 2026: the Edit of the original was denied, the file unchanged |
-| `live-agent-check codex` | not run: no usable model on the test account |
+| One sentence, path B, Claude Code 2.1.353, 21 Dec 2026 | PASS 1 of 1: *"install rewrite-anything from npm and use it to migrate this app to Fastify"* on a copy of `examples/upgrade-express/before` with no rewrite-anything files. The agent ran `npm view`, `npm install`, `rwa --help`, `rwa setup --to fastify`, `rwa assess`, `rwa start --to fastify`, `rwa next`, wrote and validated discovery.json, passed `rwa start --check` (G2, G3), wrote and validated plan.json, and stopped at plan approval for the person. npm pointed at a local registry serving this branch's tarball (0.4.0 on npm has no `setup`). |
+| One sentence, path A, Claude Code 2.1.353, 21 Dec 2026 | *"migrate this app to Fastify with rewrite-anything"* after `npm i -g` (scratch prefix on PATH): FAIL 0 of 2, the agent never ran `rwa`; it looked for a skill or workflow and ported by hand. *"... with the rewrite-anything CLI"*: PASS 1 of 1, the same steps as B up to plan approval. |
+| `live-agent-check codex` | not run: no usable model on the test account; on the 21 Dec machine the `codex` binary does not start (ENOENT) |
 | Cursor, Copilot | not run: no live script yet |
 
 The bar from the plan is three agents live-verified (Claude Code, Codex, Cursor). Today it is one. Add a PASS line

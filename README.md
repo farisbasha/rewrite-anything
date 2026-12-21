@@ -29,13 +29,14 @@ person only where `rwa next` says a person decides: approving the plan, a waiver
 
 ## Quick start
 
-- **A.** `npm i -g rewrite-anything`, then tell your agent: *"Migrate this app to Fastify with rewrite-anything."*
+- **A.** `npm i -g rewrite-anything`, then tell your agent: *"Migrate this app to Fastify with the rewrite-anything CLI."*
 - **B.** Tell your agent: *"Install rewrite-anything from npm and use it to migrate this app to Fastify."*
 - **C.** Or drive it yourself: `rwa setup --to fastify`, `rwa start --to fastify`, then `rwa next` ([Try it](#try-it)).
 
 Any agent with a shell: Claude Code, Codex, Cursor, Copilot, Gemini CLI and others. The agent runs `rwa setup`, which
 finds the agent it runs in and writes its rules, skills and MCP entry, then follows `rwa next` and asks you only at the
-decisions (the plan, a waiver, a relock). Per agent: [docs/agents.md](docs/agents.md).
+decisions (the plan, a waiver, a relock). Say "CLI" in A: told only "with rewrite-anything", Claude Code looked for a
+skill, found none and ported by hand in both live runs. Per agent and the live runs: [docs/agents.md](docs/agents.md).
 
 <p align="center">
   <a href="#verified-packs"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/posters/overview-dark.png"><img src="brand/posters/overview.png" alt="Rewrite any application: Vue, Angular and React to React and Next.js; Express, Spring Boot, Django, Flask, Laravel and Rails to Fastify, Hono, NestJS, FastAPI, Go and Rust; Expo and Flutter to SwiftUI, Compose, Flutter and Expo; WordPress, Symfony and Next.js to Next.js and Laravel. Stacks with a pack in this repository; verified migrations, every one proved." width="100%"></picture></a>

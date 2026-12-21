@@ -117,7 +117,7 @@ export function buildTools(): ToolDef[] {
           agent: {
             type: 'string',
             description:
-              'claude, cursor, codex, copilot or all (comma list). Default: the agents already in the project, else AGENTS.md.',
+              'claude, cursor, codex, copilot, gemini, auto (the agent running the server) or all (comma list). Default: the agents already in the project, else AGENTS.md.',
           },
           dryRun: { type: 'boolean', description: 'Only report what would be written.' },
           fromDiscovery: {

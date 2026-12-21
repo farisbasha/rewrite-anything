@@ -273,7 +273,7 @@ function coalesce(texts: Norm[], controls: Norm[]): Norm[] {
  * Gives every control the texts drawn on it (`inner`) and returns the texts that are on none. A text belongs to a control because
  * it is inside it in the tree, whatever the control's accessible name is: the "✕" of a button named "Delete" is drawn too.
  */
-function ownTexts(texts: Norm[], controls: Norm[], contentTop: number): Norm[] {
+function ownTexts(texts: Norm[], controls: Norm[], contentTop: number, parentOf?: Map<TreeItem, TreeItem>): Norm[] {
   const held = new Map<Norm, Norm[]>();
   const free: Norm[] = [];
   for (const t of texts) {
@@ -284,10 +284,22 @@ function ownTexts(texts: Norm[], controls: Norm[], contentTop: number): Norm[] {
     if (t.item.look.inRun) continue; // already in the text of its control
     const cx = t.rect.x + t.rect.w / 2;
     const cy = t.rect.y + t.rect.h / 2;
-    const around = controls
+    const holding = controls
       .filter((c) => c.item.role !== 'textbox')
       .filter(({ rect: r }) => cx >= r.x - 1 && cx <= r.x + r.w + 1 && cy >= r.y - 1 && cy <= r.y + r.h + 1)
-      .sort((a, b) => a.rect.w * a.rect.h - b.rect.w * b.rect.h)[0];
+      .sort((a, b) => a.rect.w * a.rect.h - b.rect.w * b.rect.h);
+    // The control the text is in, when the tree says so: under a dialog or a drawer the text of a page button also lies inside a
+    // smaller control of the overlay (Finora, run 50702843977). Else the smallest control that holds the text's centre.
+    let around = holding[0];
+    if (parentOf && holding.length > 1) {
+      for (let a = parentOf.get(t.item); a; a = parentOf.get(a)) {
+        const own = holding.find((c) => c.item === a);
+        if (own) {
+          around = own;
+          break;
+        }
+      }
+    }
     if (around) held.set(around, [...(held.get(around) ?? []), t]);
     else free.push(t);
   }
@@ -311,6 +323,19 @@ function ownTexts(texts: Norm[], controls: Norm[], contentTop: number): Norm[] {
     c.inner = coalesce(inner, []);
   }
   return free;
+}
+
+/** Each item's parent, from the items' order and depth (both drivers list items depth first); none when a tree has no depths. */
+function parentsOf(tree: ElementTree): Map<TreeItem, TreeItem> | undefined {
+  if (!tree.items.length || tree.items.some((i) => typeof i.depth !== 'number')) return undefined;
+  const parent = new Map<TreeItem, TreeItem>();
+  const stack: TreeItem[] = [];
+  for (const item of tree.items) {
+    while (stack.length && (stack[stack.length - 1].depth as number) >= (item.depth as number)) stack.pop();
+    if (stack.length) parent.set(item, stack[stack.length - 1]);
+    stack.push(item);
+  }
+  return parent;
 }
 
 /** Filters to what is visible in the content area and classifies every item. */
@@ -382,7 +407,7 @@ export function normalise(
       others.push(mk('box', 'box', 'box'));
     }
   }
-  const free = look ? ownTexts(texts, controls, tree.contentTop) : texts;
+  const free = look ? ownTexts(texts, controls, tree.contentTop, parentsOf(tree)) : texts;
   const out = [...readingOrder(coalesce(free, controls), useLines), ...readingOrder(controls), ...others];
   out.forEach((n, i) => {
     n.index = i;
@@ -645,11 +670,14 @@ function cssHint(n: Norm, prop: 'fontSize'): string {
   return '';
 }
 
-/** Texts a tree draws for assistive technology only (sr-only, 1 px, clipped, font-size 0): what a user cannot see but a screen reader says. */
+/**
+ * Texts a tree draws for assistive technology only (sr-only, 1 px, clipped, font-size 0): what a user cannot see but a screen reader says.
+ * A text that is also `aria-hidden` is not said either (a chart library's off-screen measuring span): nobody sees or hears it.
+ */
 export function hiddenLabels(tree: ElementTree, ignoreText: string[] = []): string[] {
   const out: string[] = [];
   for (const item of tree.items) {
-    if (!item.visuallyHidden) continue;
+    if (!item.visuallyHidden || item.hidden) continue;
     const t = normText(item.text || item.name);
     if (!t || matchesIgnore(t, ignoreText) || out.includes(t)) continue;
     out.push(t);

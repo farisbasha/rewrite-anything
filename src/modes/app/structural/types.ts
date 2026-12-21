@@ -122,6 +122,8 @@ export interface ItemLook {
   placeholder?: { text: string; color?: string };
   /** Text field or select: the value it shows. */
   value?: string;
+  /** The value was read from the screen (an uncontrolled field: `field-texts.ts`), not from the app's tree. */
+  valueFrom?: 'screen';
   /** Line colour (else fill colour) of a vector icon. */
   icon?: string;
   /** The item is a descendant of a button, link or other control. */

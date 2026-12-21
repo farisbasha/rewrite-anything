@@ -1,0 +1,53 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "xamarin-forms-to-maui",
+  "kind": "prove",
+  "mode": "app",
+  "surface": "android",
+  "recorded": "2026-12-21T07:06:41.136Z",
+  "result": "fail",
+  "run": {
+    "id": "50743397124",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/50743397124",
+    "workflow": "Android proof (hosted emulator)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "97d2baa696b5871ca32bb0206981e6f94611dd96"
+  },
+  "port": {
+    "sha": "97d2baa696b5871ca32bb0206981e6f94611dd96",
+    "tree": "ac5b215d77dacdf058a9ab415b7275ab20ed70a8"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "c0056dac98786d7cb88eddb6921631b9686cc9787f326ec80c36c7e0a6e48608",
+    "verdict": "fail",
+    "generated": "2026-12-21 06:58"
+  },
+  "stack": [
+    {
+      "id": "xamarin-forms",
+      "version": "5.0.0.2012"
+    },
+    {
+      "id": "maui",
+      "version": "10.0.130"
+    },
+    {
+      "id": "android",
+      "version": "API 34 google_apis x86_64 (emulator, pixel_6)"
+    },
+    {
+      "id": "runner",
+      "version": "ubuntu26 20261214.36.1"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:c0056dac98786d7cb88eddb6921631b9686cc9787f326ec80c36c7e0a6e48608"
+  },
+  "waivers": 1
+}

@@ -1,0 +1,219 @@
+{
+  "schema": "rewrite-anything/seeded-defects@0",
+  "pair": "aspnet-webapi2->aspnet-core",
+  "mutants": [
+    {
+      "id": "baseline-unmodified",
+      "defect": "no defect (the run must stay green; a finding here is flakiness)",
+      "expectedCaught": false,
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    },
+    {
+      "id": "stj-camel-case",
+      "defect": "System.Text.Json, ASP.NET Core's default, writes the JSON bodies instead of Json.NET: camelCase property names",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "rentals: 2 row(s) stored by aspnetcore that webapi2 does not store",
+      "findings": 87,
+      "top": [
+        "rentals: 2 row(s) stored by aspnetcore that webapi2 does not store",
+        "rentals: 2 row(s) stored by webapi2 are not stored by aspnetcore after the same requests",
+        "GET /api/customers/details/1: aspnetcore adds field(s) `dateOfBirth`, `email`, `firstName`, `id`, `identityCard`, `lastName` (+3) that webapi2 does not return (possible data exposure)",
+        "GET /api/customers: aspnetcore adds field(s) `[0].dateOfBirth`, `[0].email`, `[0].firstName`, `[0].id`, `[0].identityCard`, `[0].lastName` (+21) that webapi2 does not return (possible data exposure)"
+      ]
+    },
+    {
+      "id": "no-xml-formatter",
+      "defect": "the XML formatters left out: `Accept: application/xml` gets JSON",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /api/genres: content type is \"application/json\" on aspnetcore, \"application/xml\" on webapi2",
+      "findings": 3,
+      "top": [
+        "GET /api/genres: content type is \"application/json\" on aspnetcore, \"application/xml\" on webapi2",
+        "GET /api/movies/latest: content type is \"application/json\" on aspnetcore, \"application/xml\" on webapi2",
+        "GET /api/movies/details/2: content type is \"application/json\" on aspnetcore, \"text/xml\" on webapi2"
+      ]
+    },
+    {
+      "id": "fluentvalidation-new-texts",
+      "defect": "FluentValidation's current NotEmpty message (\"must not be empty\") instead of 5.6's (\"should not be empty\")",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /api/customers/register: error body wording differs (status 400)",
+      "findings": 3,
+      "top": [
+        "POST /api/customers/register: error body wording differs (status 400)",
+        "POST /api/movies/add: error body wording differs (status 400)",
+        "POST /api/movies/update: error body wording differs (status 400)"
+      ]
+    },
+    {
+      "id": "modelstate-key-without-prefix",
+      "defect": "validation errors in ModelState under the property name alone (`Title` for `movie.Title`), as ASP.NET Core writes them",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /api/movies/add: error body shape differs (status 400)",
+      "findings": 3,
+      "top": [
+        "POST /api/movies/add: error body shape differs (status 400)",
+        "POST /api/movies/add: error body shape differs (status 400)",
+        "POST /api/movies/update: error body shape differs (status 400)"
+      ]
+    },
+    {
+      "id": "handler-only-on-authorize",
+      "defect": "the Basic credentials read only after action selection and only for actions that need authorization ([Authorize] without [AllowAnonymous]), on the conventional route: bad credentials on a public action pass",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /api/genres returns 200 on aspnetcore; webapi2 returns 401",
+      "findings": 2,
+      "top": [
+        "GET /api/genres returns 200 on aspnetcore; webapi2 returns 401",
+        "GET /api/genres: content type is \"application/json\" on aspnetcore, \"text/html\" on webapi2"
+      ]
+    },
+    {
+      "id": "malformed-credentials-401",
+      "defect": "malformed or empty Basic credentials answered 401, as ASP.NET Core's authentication handlers do, instead of 403",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /api/movies/details/1 returns 401 on aspnetcore; webapi2 returns 403",
+      "findings": 6,
+      "top": [
+        "GET /api/movies/details/1 returns 401 on aspnetcore; webapi2 returns 403",
+        "GET /api/movies/details/1 returns 401 on aspnetcore; webapi2 returns 403",
+        "GET /api/movies/details/1 returns 401 on aspnetcore; webapi2 returns 403",
+        "GET /api/movies/details/1 returns 401 on aspnetcore; webapi2 returns 403"
+      ]
+    },
+    {
+      "id": "scheme-case-insensitive",
+      "defect": "the scheme matched case-insensitively, as AuthenticationHeaderValue parsing does, so `basic ...` signs in",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /api/movies/details/1 returns 200 on aspnetcore; webapi2 returns 403",
+      "findings": 2,
+      "top": [
+        "GET /api/movies/details/1 returns 200 on aspnetcore; webapi2 returns 403",
+        "GET /api/movies/details/1: content type is \"application/json\" on aspnetcore, \"text/html\" on webapi2"
+      ]
+    },
+    {
+      "id": "no-webhost-cache-headers",
+      "defect": "Web API's `Cache-Control`, `Pragma` and `Expires` headers left out (ASP.NET Core writes none)",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /api/Account/authenticate: header cache-control is \"(absent)\" on aspnetcore, \"no-cache\" on webapi2",
+      "findings": 315,
+      "top": [
+        "POST /api/Account/authenticate: header cache-control is \"(absent)\" on aspnetcore, \"no-cache\" on webapi2",
+        "POST /api/Account/authenticate: header expires is \"(absent)\" on aspnetcore, \"expired\" on webapi2",
+        "POST /api/Account/authenticate: header pragma is \"(absent)\" on aspnetcore, \"no-cache\" on webapi2",
+        "POST /api/Account/authenticate: header cache-control is \"(absent)\" on aspnetcore, \"no-cache\" on webapi2"
+      ]
+    },
+    {
+      "id": "missing-movie-404",
+      "defect": "a missing movie answered 404 instead of 200 with `null`",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /api/movies/details/9999 returns 404 on aspnetcore; webapi2 returns 200",
+      "findings": 4,
+      "top": [
+        "GET /api/movies/details/9999 returns 404 on aspnetcore; webapi2 returns 200",
+        "GET /api/movies/details/9999 with the credentials the corpus uses: webapi2 allowed (200), aspnetcore rejected (404)",
+        "GET /api/movies/details/9999 as other-admin: webapi2 allowed (200), aspnetcore rejected (404)",
+        "GET /api/movies/details/9999: content type is \"text/html\" on aspnetcore, \"application/json\" on webapi2"
+      ]
+    },
+    {
+      "id": "total-pages-floor",
+      "defect": "`TotalPages` rounded down (integer division) instead of up",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /api/customers/search/1/10/o: value of `TotalPages` differs",
+      "findings": 1,
+      "top": [
+        "GET /api/customers/search/1/10/o: value of `TotalPages` differs"
+      ]
+    },
+    {
+      "id": "rent-taken-stock",
+      "defect": "renting a stock that is already rented out succeeds",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "rentals: 1 row(s) stored by aspnetcore that webapi2 does not store",
+      "findings": 6,
+      "top": [
+        "rentals: 1 row(s) stored by aspnetcore that webapi2 does not store",
+        "POST /api/rentals/rent/2/1 returns 201 on aspnetcore; webapi2 returns 400",
+        "GET /api/rentals/1/rentalhistory: aspnetcore adds field(s) `[1]` that webapi2 does not return",
+        "GET /api/rentals/rentalhistory: value of `[0].Rentals[0].TotalRentals` differs"
+      ]
+    },
+    {
+      "id": "duplicate-user-400",
+      "defect": "a duplicate user name answered 400 with the message instead of the original's 500 with the exception text",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "errors: 1 row(s) stored by webapi2 are not stored by aspnetcore after the same requests",
+      "findings": 3,
+      "top": [
+        "errors: 1 row(s) stored by webapi2 are not stored by aspnetcore after the same requests",
+        "POST /api/Account/register returns 400 on aspnetcore; webapi2 returns 500",
+        "POST /api/Account/register returns 400 on aspnetcore; webapi2 returns 500"
+      ]
+    },
+    {
+      "id": "errors-not-logged",
+      "defect": "exceptions not written to the `Error` table (ApiControllerBase.LogError builds the row but never saves it)",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "errors: 4 row(s) stored by webapi2 are not stored by aspnetcore after the same requests",
+      "findings": 1,
+      "top": [
+        "errors: 4 row(s) stored by webapi2 are not stored by aspnetcore after the same requests"
+      ]
+    },
+    {
+      "id": "head-on-get",
+      "defect": "HEAD answered for GET actions, as ASP.NET Core's GET endpoints often are (Web API 2 answers 405)",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "HEAD /api/genres returns 200 on aspnetcore; webapi2 returns 405",
+      "findings": 5,
+      "top": [
+        "HEAD /api/genres returns 200 on aspnetcore; webapi2 returns 405",
+        "DELETE /api/movies/latest: header allow is \"GET, HEAD\" on aspnetcore, \"GET\" on webapi2",
+        "PUT /api/genres: header allow is \"GET, HEAD\" on aspnetcore, \"GET\" on webapi2",
+        "HEAD /api/genres: header allow is \"(absent)\" on aspnetcore, \"GET\" on webapi2"
+      ]
+    },
+    {
+      "id": "expires-zero",
+      "defect": "`Expires: 0` instead of `-1`",
+      "expectedCaught": false,
+      "missReason": "both are invalid dates, which a client reads as \"already expired\"; the judge compares `Expires` as a relative date (#645)",
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    },
+    {
+      "id": "utc-now",
+      "defect": "`DateTime.UtcNow` where the original writes `DateTime.Now` (a new customer's registration date)",
+      "expectedCaught": false,
+      "missReason": "both containers run in UTC, so the two clocks agree",
+      "caught": true,
+      "firstFinding": "POST /api/customers/register: value of `RegistrationDate` differs",
+      "findings": 1,
+      "top": [
+        "POST /api/customers/register: value of `RegistrationDate` differs"
+      ]
+    }
+  ]
+}

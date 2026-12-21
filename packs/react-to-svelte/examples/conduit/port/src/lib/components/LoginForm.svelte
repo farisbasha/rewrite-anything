@@ -17,14 +17,11 @@
       .catch(onError);
   };
 
-  const inputHandler = (e) => {
-    form[e.target.name] = e.target.value;
-  };
 </script>
 
 <form onsubmit={handleSubmit}>
-  <FormFieldset type="email" name="email" required placeholder="Email" value={form.email} handler={inputHandler} autoFocus></FormFieldset>
+  <FormFieldset type="email" name="email" required placeholder="Email" bind:value={form.email} autoFocus></FormFieldset>
 
-  <FormFieldset name="password" type="password" required placeholder="Password" value={form.password} handler={inputHandler} minLength="5"></FormFieldset>
+  <FormFieldset name="password" type="password" required placeholder="Password" bind:value={form.password} minLength="5"></FormFieldset>
   <button class="btn btn-lg btn-primary pull-xs-right">Login</button>
 </form>

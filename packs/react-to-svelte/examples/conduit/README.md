@@ -5,7 +5,9 @@ The React 19 + Vite RealWorld application of TonyMckes (https://github.com/TonyM
 `rwa web compare` in the same browser. Pack: [packs/react-to-svelte](../..). The contract of this folder is
 [docs/web-proofs.md](../../../../docs/web-proofs.md).
 
-Status: pre-registered ([PREREG.md](../../proof/PREREG.md)), port not written yet.
+Status: ported ([port/](port/)): Svelte 5.63 with runes, SvelteKit 3.5 (hash router, `adapter-static`), Vite 8. The hosted run of
+the port branch (web-proof, run 50691707876) passed 68 of 68 results, 0 px on both viewports, console check included. The
+pack stays experimental until the run on `main` is in the ledger. Pre-registration: [PREREG.md](../../proof/PREREG.md).
 
 ## What is compared
 
@@ -20,7 +22,8 @@ the order of the flow file, and the mock keeps what earlier states wrote: the or
 
 ```bash
 npm ci && npm run build
-RWA=$PWD/dist/src/cli.js packs/react-to-svelte/examples/conduit/gate.sh /tmp/conduit-work   # gate.sh comes with the port
+RWA=$PWD/dist/src/cli.js packs/react-to-svelte/examples/conduit/gate.sh /tmp/conduit-work
 ```
 
-`build-original.sh` needs node 22 and the network for the original's dependencies.
+`build-original.sh` needs node 22 and the network for the original's dependencies. [mutants.sh](mutants.sh) plants the defects
+of the pre-registration one at a time (after `gate.sh`, same work folder).

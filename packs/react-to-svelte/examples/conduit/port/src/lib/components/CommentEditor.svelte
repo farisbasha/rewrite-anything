@@ -20,15 +20,12 @@
     request.then(updateComments).catch(console.error);
   };
 
-  const handleChange = (e) => {
-    body = e.target.value;
-  };
 </script>
 
 {#if auth.isAuth}
   <form class="card comment-form" onsubmit={handleSubmit}>
     <div class="card-block">
-      <textarea class="form-control" oninput={handleChange} placeholder="Write a comment..." rows="3" value={body}></textarea>
+      <textarea class="form-control" bind:value={body} placeholder="Write a comment..." rows="3"></textarea>
     </div>
 
     <div class="card-footer">

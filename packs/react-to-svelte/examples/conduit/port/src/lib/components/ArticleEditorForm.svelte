@@ -49,10 +49,6 @@
     return () => setForm(emptyForm);
   });
 
-  const inputHandler = (e) => {
-    form[e.target.name] = e.target.value;
-  };
-
   const tagsInputHandler = (e) => {
     form.tagList = e.target.value.split(/,| /);
   };
@@ -72,12 +68,12 @@
 <form onsubmit={formSubmit}>
   <fieldset>
     {#if errorMessage}<span class="error-messages">{errorMessage}</span>{/if}
-    <FormFieldset placeholder="Article Title" name="title" required value={form.title} handler={inputHandler}></FormFieldset>
+    <FormFieldset placeholder="Article Title" name="title" required bind:value={form.title}></FormFieldset>
 
-    <FormFieldset normal placeholder="What's this article about?" name="description" required value={form.description} handler={inputHandler}></FormFieldset>
+    <FormFieldset normal placeholder="What's this article about?" name="description" required bind:value={form.description}></FormFieldset>
 
     <fieldset class="form-group">
-      <textarea class="form-control" rows="8" placeholder="Write your article (in markdown)" name="body" required value={form.body} oninput={inputHandler}></textarea>
+      <textarea class="form-control" rows="8" placeholder="Write your article (in markdown)" name="body" required bind:value={form.body}></textarea>
     </fieldset>
 
     <FormFieldset normal placeholder="Enter tags" name="tags" value={form.tagList} handler={tagsInputHandler}>

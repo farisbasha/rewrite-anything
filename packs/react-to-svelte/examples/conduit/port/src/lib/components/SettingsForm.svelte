@@ -21,8 +21,8 @@
     if (!auth.isAuth) navigate('/');
   });
 
-  const inputHandler = (e) => {
-    form[e.target.name] = e.target.value;
+  // the field itself is bound; a change also brings the submit button back
+  const inputHandler = () => {
     inactive = false;
   };
 
@@ -41,17 +41,17 @@
 {#if auth.isAuth}
   <form onsubmit={formSubmit}>
     <fieldset>
-      <FormFieldset placeholder="URL of profile picture" name="image" value={form.image} handler={inputHandler}></FormFieldset>
+      <FormFieldset placeholder="URL of profile picture" name="image" bind:value={form.image} handler={inputHandler}></FormFieldset>
 
-      <FormFieldset placeholder="Your Name" name="username" required value={form.username} handler={inputHandler}></FormFieldset>
+      <FormFieldset placeholder="Your Name" name="username" required bind:value={form.username} handler={inputHandler}></FormFieldset>
 
       <fieldset class="form-group">
-        <textarea class="form-control form-control-lg" rows="8" placeholder="Short bio about you" name="bio" value={form.bio} oninput={inputHandler}></textarea>
+        <textarea class="form-control form-control-lg" rows="8" placeholder="Short bio about you" name="bio" bind:value={form.bio} oninput={inputHandler}></textarea>
       </fieldset>
 
-      <FormFieldset placeholder="Email" name="email" required value={form.email} handler={inputHandler}></FormFieldset>
+      <FormFieldset placeholder="Email" name="email" required bind:value={form.email} handler={inputHandler}></FormFieldset>
 
-      <FormFieldset type="password" name="password" value={form.password} placeholder="Password" handler={inputHandler}></FormFieldset>
+      <FormFieldset type="password" name="password" bind:value={form.password} placeholder="Password" handler={inputHandler}></FormFieldset>
 
       {#if !inactive}
         <button type="submit" class="btn btn-lg btn-primary pull-xs-right">Update Settings</button>

@@ -198,3 +198,11 @@ rendering (the port is a static single-page build, as the original), the address
 ## Amendments
 
 <!-- Empty until the port starts. Each change after that: date, what changed, why. Never change a criterion to fit a result. -->
+
+- 2026-12-21, during the port, no criterion changed: (1) SvelteKit 3 deprecates `goto`'s `replaceState` option for `replace`
+  (the `GotoOptions` type of 3.5.3); the port passes `replace`, where the criterion above says `replaceState` (PORT-LOG entry 9).
+  (2) The original renders the same `ArticleEditor` element for `editor` and `editor/:slug`; the port has one route folder for both,
+  `editor/[[slug]]` (an optional parameter), so the form keeps its state as in the original.
+  (3) The first hosted run of the planted defects (web-mutants, run 50692454292) was on a port whose forms used `value` with an
+  input handler; the criterion asks for `bind:value`. The forms were changed to `bind:value` (the tag field keeps its handler,
+  which splits the text) and the defects and the proof were run again on that port; the table in DEFECTS.md is the second run.

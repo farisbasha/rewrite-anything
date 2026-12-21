@@ -68,6 +68,10 @@ difference, one entry. Entries that will happen again become rules (card `harnes
   (`@rolldown/binding-linux-x64-gnu`). The lockfile had been written on macOS next to an installed `node_modules` and listed only
   `@rolldown/binding-darwin-arm64`. Written again in an empty folder (`npm install --package-lock-only`): 16 bindings, the same
   versions of every direct dependency. Rule: `done-when.06`.
+- 15. Review against the pass criteria after the first hosted runs: the forms used `value={...}` with an `oninput` handler (allowed
+  by `tpl.06`), the criterion asks for `bind:value`. `FormFieldset` now takes a `$bindable` value; the sign-in, sign-up, settings,
+  editor and comment fields are bound (settings keeps a handler that brings the button back, the tag field keeps the handler that
+  splits its text). Local desktop comparison after the change: 34 of 34, 0 px. Rule `tpl.06` unchanged (it already names both).
 
 ## Turned into rules
 
@@ -90,3 +94,4 @@ difference, one entry. Entries that will happen again become rules (card `harnes
   sends) is `per-unit.02`.
 - Entry 4: a question for the capture driver (#819), not for a port.
 - Entry 12: one link of this application.
+- Entry 15: a check of the port against its own criteria; `tpl.06` already covers both forms.

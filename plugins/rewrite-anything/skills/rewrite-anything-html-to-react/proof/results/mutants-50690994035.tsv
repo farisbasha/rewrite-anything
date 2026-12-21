@@ -1,0 +1,22 @@
+mutant	states	structural	pixel-default	pixel-strict	console
+control-unchanged	home home-scrolled home-search menu-escape theme-dark theme-persists courses-filter courses-search courses-search-url courses-card blog-newsletter faq-open contact-empty contact-short contact-native-email contact-sent contact-newsletter	pass	pass	pass	pass
+detail-nav-unmapped	courses-card	fail	fail	fail	pass
+scroll-top-missing	home-scrolled	fail	fail	fail	pass
+counter-no-suffix	home-scrolled	fail	fail	fail	pass
+year-hard-coded	contact-newsletter	fail	fail	fail	pass
+search-param-renamed	home-search	error	error	error	fail
+search-url-ignored	courses-search-url	error	error	error	error
+search-case-sensitive	courses-search	fail	fail	fail	pass
+filter-shows-all	courses-filter	fail	fail	fail	pass
+card-click-dead	courses-card	fail	fail	fail	pass
+drawer-ignores-escape	menu-escape	fail	fail	fail	pass
+theme-not-stored	theme-persists	fail	fail	fail	pass
+theme-icon-stale	theme-dark	pass	fail	fail	pass
+faq-no-toggle	faq-open	fail	fail	fail	pass
+required-message-changed	contact-empty	fail	fail	fail	pass
+min-length-off	contact-short	fail	fail	fail	pass
+form-not-reset	contact-sent	pass	fail	fail	pass
+novalidate-added	contact-native-email	fail	fail	fail	pass
+validation-everywhere	blog-newsletter	fail	fail	fail	pass
+optional-phone-checked	contact-empty	fail	fail	fail	pass
+success-message-missing	contact-sent	pass	pass	pass	pass

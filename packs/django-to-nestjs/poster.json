@@ -1,0 +1,7 @@
+{
+  "title": "Django to NestJS",
+  "subtitle": "A Django backend rewritten in NestJS (TypeScript): every answer, row, mail and permission checked against the original",
+  "from": { "label": "Django" },
+  "to": { "label": "NestJS" },
+  "status": "experimental"
+}

@@ -55,6 +55,11 @@ namespace Xappy.Platforms.Android
             {
                 global::Android.Runtime.Extensions.JavaCast<global::Android.Graphics.Drawables.GradientDrawable>(drawable).SetCornerRadius(radius);
             }
+            else if (Java.Lang.Class.FromType(typeof(global::Android.Graphics.Drawables.DrawableWrapper)).IsInstance(drawable))
+            {
+                // MAUI's layers sit in an InsetDrawable inside the ripple
+                SetCorners(global::Android.Runtime.Extensions.JavaCast<global::Android.Graphics.Drawables.DrawableWrapper>(drawable).Drawable, radius);
+            }
             else if (Java.Lang.Class.FromType(typeof(global::Android.Graphics.Drawables.LayerDrawable)).IsInstance(drawable))
             {
                 var layers = global::Android.Runtime.Extensions.JavaCast<global::Android.Graphics.Drawables.LayerDrawable>(drawable);

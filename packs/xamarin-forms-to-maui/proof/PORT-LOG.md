@@ -235,6 +235,10 @@ Written while porting Xappy (`examples/xappy-maui/app`). Each entry: what happen
 57. **Tenth comparison** (run 50698426308, entries 53 and 54): 11 of 13 pass; control-stacklayout at 98.50 % and
     control-button at 98.52 % now pass, both with every element in place. Onboarding stays CLOSE (entry 55), settings
     fails (entry 56). All three flows pass, 11 of 11 checkpoints. control-stacklayout passes at the threshold itself.
+58. **Registered run** (50701157857, port `bba9a9c0`, noise floor on): the same verdicts as entry 57, 11 of 13 screens and
+    11 of 11 checkpoints; the original against itself differed in nothing (ink 100 %, 0 px², 0 pt).
+59. **Planted defects** (50705902749): 14 of 15 caught. d04's first plant closed the app (`DEFECTS.md`); d15 changed no
+    pixel and is missed.
 
 ## Turned into rules
 

@@ -55,7 +55,7 @@ finding between it and this run, and the rules they became.
 
 ## Planted defects
 
-[DEFECTS.md](DEFECTS.md).
+**14 of 15 caught** (run 50705902749); d15 changed no pixel and is missed: [DEFECTS.md](DEFECTS.md).
 
 ## Not covered
 

@@ -48,7 +48,7 @@ CSS (`dist/assets/index-*.css` of the registered `npx vite build`), never from a
 ## Web features out of scope (pre-port.07)
 
 - Import CSV: there is no file picker without a new native module; the control's name is kept (a11y.06), choosing a file does nothing.
-  The import report dialog is ported but no state reaches it.
+  The import report dialog draws the three counts only (the "Failed rows" list is not ported); no state reaches it.
 - Export CSV: the browser download becomes the system share sheet with the same CSV text; the toast is the same.
 - Keyboard shortcuts (Ctrl/Cmd+K for search, arrow keys and Enter in the results, Escape) are dropped; the Android back button
   closes a dialog and the search panel as Escape does.

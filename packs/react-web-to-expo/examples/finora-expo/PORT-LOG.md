@@ -1,7 +1,9 @@
 # PORT-LOG: Finora to Expo
 
 The port of the thirteenth sample (`packs/react-web-to-expo/proof/finora/PREREG.md`), made with `packs/react-web-to-expo` only.
-No number was taken from a capture, a screenshot, an element tree's rectangles or a judge's output; the web-ref screenshots and
+No number in the port was taken from a capture, a screenshot, an element tree's rectangles or a judge's output (the one
+exception in the other direction: I sampled pixel colours of the port's own launch screenshots to see whether the scrim covered
+the header; the fix's values, z 30/40/50, come from the source's classes); the web-ref screenshots and
 trees were opened for structure only (which elements, which names, which states). No other example port of this pack was opened.
 
 ## Files read
@@ -28,6 +30,11 @@ analytics and settings: the names of controls, their roles and declared states, 
 
 Also: `/Users/basha/rwa-local/expogate7/s13/check.sh` and `launch.sh`.
 
+Launch results (the port only): run 50695029996: `opens.md`, the screenshots of dashboard, menu, add-invalid,
+transactions, transactions-no-match, budgets-create, budgets-delete, analytics, recurring, settings (opened); run 50697595781:
+`opens.md`, `metro.log` (grep for errors), the screenshots of budgets-create, add, budgets (opened), every state screenshot
+pixel-sampled at one point, `root.png` compared with `state-dashboard.png` (the same file).
+
 Out of scope by mistake: one `grep -rn` over `packs/react-web-to-expo` for "package.json / app.json" printed matching lines from
 other folders under `proof/` (grocery, staynest, expenseflow, fitpulse: search and registration prose about `package.json`
 pre-filters). Nothing in them is about the port and nothing was used.
@@ -45,9 +52,12 @@ pre-filters). Nothing in them is about the port and nothing was used.
   `git archive HEAD packs/react-web-to-expo/examples/finora-expo | tar -x --strip-components=3` keeps the `finora-expo/` folder,
   so `shasum $C/package.json` finds no file (`set -e` exits; nothing was typechecked). I did not edit the script. I ran a copy,
   `/Users/basha/rwa-local/expogate7/tmp/check4.sh`, that differs only in `--strip-components=4` (same lock, same folder, same
-  `npm install --ignore-scripts` and `npx tsc --noEmit`). First run: 20 errors (refs typed `View` in RN 0.88, where `View` is
-  a function component: now `HostInstance`; the button size table typed `typeof TEXT.sm`). Second run: `TSC-OK`.
-- Launch: `/Users/basha/rwa-local/expogate7/s13/launch.sh`, results in `proof/finora/LAUNCH.md`.
+  `npm install --ignore-scripts` and `npx tsc --noEmit`). First run: 13 error lines (refs typed `View` in RN 0.88, where `View` is
+  a function component: now `HostInstance`; the button size table typed `typeof TEXT.sm`). Second run (416b3a64): `TSC-OK`. Third run (bb883408, after the stacking fix): `TSC-OK`.
+- Launch: `/Users/basha/rwa-local/expogate7/s13/launch.sh` twice, one at a time; results in `proof/finora/LAUNCH.md`.
+- On the launch results: `python3` with PIL to sample pixel colours of the screenshots and to compare `root.png` with
+  `state-dashboard.png`; `grep -ciE "FATAL|ReactNativeJS.*Error|Something went wrong" metro.log` (0).
+- `rmdir src/state` (an empty folder of the port).
 - `node dist/src/cli.js pack check packs/react-web-to-expo`, `node dist/src/cli.js agents sync`, `git`.
 
 ## Pack rules applied
@@ -86,13 +96,18 @@ layout.05/.09; tw.01 (tokens from the built CSS in `src/theme.tsx`). pre-port.07
 12. **Selects and dates.** form.13 for selects (an options sheet of my own). Date fields are TextInputs with the ISO value, as
     the web tree lists them; no date picker.
 13. **Import / export.** No file picker without a new native module: Import CSV keeps its name as a label and does nothing.
-    Export hands the CSV text to the system share sheet (React Native `Share`); the toast is the source's.
-14. **Validation.** The original's `validate()` on an empty Add Transaction form gives three messages (amount, category,
-    description); the port gives the same three.
+    Export hands the CSV text to the system share sheet (React Native `Share`); the toast is the source's. The import report
+    dialog draws the three counts only: the original's "Failed rows" list (`result.failed > 0`) and `handleImport` are not
+    ported, since no file can be chosen and no state reaches the dialog.
+14. **Validation.** `PREREG.md` describes add-invalid as "the two messages"; the original's `validate()` on an empty Add
+    Transaction form gives three (amount, category, description). The port follows the source: three messages. In the launch
+    screenshot two are in the first viewport and the third is under the scroll, below the Description field.
 15. **CSS margin collapse.** A PageHeader's `mb-6` inside a `space-y-6` parent collapses to 24: `PageHeader flush` drops the margin
     where the parent's gap gives it.
 16. **Not drawn:** `backdrop-blur` (header, scrim), `ring-*` (box-shadow), hover and focus styles, transitions.
-17. **Highlight ring** of a transaction opened from search (`ring-2 ring-brand`): drawn as the card's border colour, the width
+17. **List heights.** The month list's `max-h-64` (MonthSelector.tsx:78) is not applied: the port's list takes its full
+    height (no registered state opens it). The search results keep `max-h-80` (320 dp) and dialogs `max-h-[92vh]` (92 %).
+18. **Highlight ring** of a transaction opened from search (`ring-2 ring-brand`): drawn as the card's border colour, the width
     unchanged so the layout stays.
 
 ## Launches

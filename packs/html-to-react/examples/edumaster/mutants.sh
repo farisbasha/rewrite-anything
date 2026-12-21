@@ -97,7 +97,7 @@ mutate year-hard-coded contact-newsletter \
 mutate search-param-renamed home-search \
   src/pages/Home.tsx 'name="search" placeholder="Search courses..."' 'name="q" placeholder="Search courses..."'
 mutate search-url-ignored courses-search-url \
-  $I "const initial = params.get('search') ?? '';" "const initial = '' && params.get('search');"
+  $I "const initial = params.get('search') ?? '';" "const initial = params.get('search-ignored') ?? '';"
 mutate search-case-sensitive courses-search \
   $I "const phrase = queryRef.current.toLowerCase().trim();" "const phrase = queryRef.current.trim();"
 mutate filter-shows-all courses-filter \

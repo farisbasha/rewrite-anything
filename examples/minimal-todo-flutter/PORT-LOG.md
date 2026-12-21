@@ -171,6 +171,28 @@ tried in entry 23 was not it and is taken out again.
     `'$rect|...'`, so every rect of one elevation and radius shared the first image computed: the list FAB's in a flow, the FAB's
     position before the keyboard resized the form on the add screen. Fix: the key is built from the numbers. Rule widgets.12.
 
+### Iteration 7 (runs 50694769135 light / 50694786441 dark, commit 9a7de3b7): 8 of 8 screens each
+
+Every screen and every judgeable checkpoint passes in both appearances: light 12 of 12, dark 12 of 12 (edit-date 04, excluded, failed
+in light with the original's first row at y 69 dp, the state without the system-bar inset, and passed in dark). No step failed.
+
+## The counted runs (commit 9a7de3b7, the bar of PREREG.md)
+
+| Run | Screens | Judgeable checkpoints | edit-date 04 (excluded) |
+|---|---|---|---|
+| first complete run (50664556979 / 50664567956) | 8 of 16 | 13 of 24 | passed / passed |
+| 1 (50694769135 light / 50694786441 dark) | **16 of 16** | **24 of 24** | failed / passed (original at y 69 dp in light) |
+| 2 (50697664937 light / 50701837583 dark) | **16 of 16** | **24 of 24** | failed / failed (original at y 69 dp in both) |
+
+Both runs on the same commit, light and dark, original built by the committed script, noise floor of the original 100 % / 0 px² /
+0 dp on every screen, no step failed on either app. Each time edit-date 04 failed, the original had landed without its system-bar
+inset (its first row at y 69 dp, the port's at 93 dp, as in the Compose proof's A/A data); it is excluded by the same rule as there.
+
+Planted defects: run 50701560135 (light, `defects=true`, commit 9a7de3b7), scored by `scripts/android-defects.mjs`: **14 of 14
+caught**, against a prediction of 13 of 14. d14 (the barrier's dim) was predicted missed; its screen fails on a flat surface of
+299940 px² in the wrong colour, and the pre-registered region (the whole screen) overlaps its solid clusters, so the rule scores it
+caught. Table: `packs/android-views-to-flutter/proof/DEFECTS.md`.
+
 ## Turned into rules
 
 - screens.04: from entry 1
@@ -191,8 +213,11 @@ tried in entry 23 was not it and is taken out again.
 - widgets.03: from entry 17
 - screens.03: from entry 18
 - widgets.06: from entry 19
-- widgets.12: from entry 20
+- widgets.12: from entry 20 (its cause was wrong; entry 24)
+- widgets.03: from entry 21
+- widgets.06: from entry 22
+- widgets.12: from entry 24
 
 ## Not turned into rules
 
-- none yet
+- entry 23: a change tried for a cause that was not it, taken out again (entry 24)

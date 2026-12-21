@@ -1,0 +1,7 @@
+{
+  "title": "Android Views to Flutter",
+  "subtitle": "Classic XML layouts, Activities and Fragments rewritten in Flutter, checked screen by screen against the original on an Android emulator",
+  "from": { "label": "Android Views" },
+  "to": { "label": "Flutter" },
+  "example": "Minimal-Todo (Java, Support Library 23)"
+}

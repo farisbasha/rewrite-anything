@@ -1,0 +1,871 @@
+{
+  "schema": "rewrite-anything/proof-report@0",
+  "generated": "2026-12-21 01:02",
+  "tool": {
+    "name": "rewrite-anything",
+    "version": "0.4.0-alpha.15"
+  },
+  "title": "ionic-conference-app: Ionic Angular 9 + Capacitor 8 to Expo SDK 58",
+  "mode": "app",
+  "direction": {
+    "from": {
+      "framework": "ionic"
+    },
+    "to": {
+      "framework": "react-native-expo"
+    }
+  },
+  "boundary": {
+    "unit": "screen, first viewport, still frame",
+    "covers": [
+      "Pixel \"ink\" match: pixels that are not a flat surface colour, status bar and navigation bar masked",
+      "Solid diff clusters (missing or moved elements)",
+      "Labelled element frames (x, y, height) from the accessibility tree"
+    ],
+    "excludes": [
+      "Anything below the first viewport (scrolling content)",
+      "Dark mode, Dynamic Type, RTL, other locales and other device sizes",
+      "Animations, gestures and any behaviour (still frames only)",
+      "Network, storage and side effects"
+    ]
+  },
+  "corpus": {
+    "kind": "routes",
+    "count": 12,
+    "items": [
+      {
+        "id": "tutorial",
+        "locator": "/tutorial"
+      },
+      {
+        "id": "schedule",
+        "locator": "/schedule"
+      },
+      {
+        "id": "schedule-filter",
+        "locator": "/schedule-filter"
+      },
+      {
+        "id": "menu",
+        "locator": "/menu"
+      },
+      {
+        "id": "session",
+        "locator": "/session"
+      },
+      {
+        "id": "speakers",
+        "locator": "/speakers"
+      },
+      {
+        "id": "speaker",
+        "locator": "/speaker"
+      },
+      {
+        "id": "about",
+        "locator": "/about"
+      },
+      {
+        "id": "login",
+        "locator": "/login"
+      },
+      {
+        "id": "signup",
+        "locator": "/signup"
+      },
+      {
+        "id": "support",
+        "locator": "/support"
+      },
+      {
+        "id": "account",
+        "locator": "/account"
+      }
+    ]
+  },
+  "noiseFloor": {
+    "status": "not-measured",
+    "note": "The original was not captured repeatedly to measure its own run-to-run difference (run `rwa prove --noise-floor`)."
+  },
+  "comparator": {
+    "id": "replica",
+    "description": "Pixel ink match + solid diff clusters + element frames; the script decides PASS, no model is involved. Flat surfaces were detected per screen (no flat colours in the config).",
+    "thresholds": {
+      "inkMatch": 98.5,
+      "framePt": 2,
+      "maxClusterPx": 150,
+      "closeInkMatch": 96.5,
+      "closeFrameShare": 0.8,
+      "textColourDelta": 64
+    },
+    "flats": []
+  },
+  "results": [
+    {
+      "id": "tutorial",
+      "status": "fail",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 82.45,
+        "firstInkMatch": 82.45,
+        "contentMatch": 82.14,
+        "rawMatch": 98.82,
+        "largestClusterPx": 39,
+        "frames": {
+          "rnElements": 4,
+          "nativeElements": 5,
+          "matched": 4,
+          "missing": 0,
+          "withinPt": 4,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-21T00:58:44.006Z"
+    },
+    {
+      "id": "schedule",
+      "status": "fail",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 91.09,
+        "firstInkMatch": 91.09,
+        "contentMatch": 90.75,
+        "rawMatch": 99.29,
+        "largestClusterPx": 18,
+        "frames": {
+          "rnElements": 42,
+          "nativeElements": 46,
+          "matched": 39,
+          "missing": 3,
+          "withinPt": 39,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-21T00:59:06.121Z"
+    },
+    {
+      "id": "schedule-filter",
+      "status": "fail",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 93.16,
+        "firstInkMatch": 93.16,
+        "contentMatch": 92.6,
+        "rawMatch": 99.71,
+        "largestClusterPx": 25,
+        "frames": {
+          "rnElements": 18,
+          "nativeElements": 33,
+          "matched": 18,
+          "missing": 0,
+          "withinPt": 17,
+          "textBox": 1,
+          "worstDeltaPt": 0
+        }
+      },
+      "waivers": [
+        "text-box-rule"
+      ],
+      "at": "2026-12-21T00:59:28.309Z"
+    },
+    {
+      "id": "menu",
+      "status": "fail",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 94.71,
+        "firstInkMatch": 94.71,
+        "contentMatch": 98.31,
+        "rawMatch": 99.49,
+        "largestClusterPx": 2,
+        "frames": {
+          "rnElements": 24,
+          "nativeElements": 29,
+          "matched": 24,
+          "missing": 0,
+          "withinPt": 24,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-21T00:59:51.595Z"
+    },
+    {
+      "id": "session",
+      "status": "fail",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 89.92,
+        "firstInkMatch": 89.92,
+        "contentMatch": 89.69,
+        "rawMatch": 99.1,
+        "largestClusterPx": 99,
+        "frames": {
+          "rnElements": 18,
+          "nativeElements": 27,
+          "matched": 18,
+          "missing": 0,
+          "withinPt": 18,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-21T01:00:13.029Z"
+    },
+    {
+      "id": "speakers",
+      "status": "fail",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 86.6,
+        "firstInkMatch": 86.6,
+        "contentMatch": 84.87,
+        "rawMatch": 98.89,
+        "largestClusterPx": 40,
+        "frames": {
+          "rnElements": 39,
+          "nativeElements": 40,
+          "matched": 36,
+          "missing": 3,
+          "withinPt": 35,
+          "textBox": 0,
+          "worstDeltaPt": 57.099999999999994
+        }
+      },
+      "at": "2026-12-21T01:00:36.342Z"
+    },
+    {
+      "id": "speaker",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 97.56,
+        "firstInkMatch": 97.56,
+        "contentMatch": 97.55,
+        "rawMatch": 99.24,
+        "largestClusterPx": 36,
+        "frames": {
+          "rnElements": 17,
+          "nativeElements": 21,
+          "matched": 17,
+          "missing": 0,
+          "withinPt": 16,
+          "textBox": 1,
+          "worstDeltaPt": 0
+        }
+      },
+      "waivers": [
+        "text-box-rule"
+      ],
+      "at": "2026-12-21T01:00:58.936Z"
+    },
+    {
+      "id": "about",
+      "status": "fail",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 90.34,
+        "firstInkMatch": 90.34,
+        "contentMatch": 90.32,
+        "rawMatch": 96.94,
+        "largestClusterPx": 64,
+        "frames": {
+          "rnElements": 18,
+          "nativeElements": 25,
+          "matched": 18,
+          "missing": 0,
+          "withinPt": 18,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-21T01:01:21.178Z"
+    },
+    {
+      "id": "login",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 99,
+        "firstInkMatch": 99,
+        "contentMatch": 99.69,
+        "rawMatch": 99.94,
+        "largestClusterPx": 0,
+        "frames": {
+          "rnElements": 6,
+          "nativeElements": 10,
+          "matched": 6,
+          "missing": 0,
+          "withinPt": 6,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-21T01:01:42.817Z"
+    },
+    {
+      "id": "signup",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 99.42,
+        "firstInkMatch": 99.42,
+        "contentMatch": 99.77,
+        "rawMatch": 99.96,
+        "largestClusterPx": 0,
+        "frames": {
+          "rnElements": 5,
+          "nativeElements": 8,
+          "matched": 5,
+          "missing": 0,
+          "withinPt": 5,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-21T01:02:03.997Z"
+    },
+    {
+      "id": "support",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 99.26,
+        "firstInkMatch": 99.26,
+        "contentMatch": 99.75,
+        "rawMatch": 99.94,
+        "largestClusterPx": 1,
+        "frames": {
+          "rnElements": 6,
+          "nativeElements": 7,
+          "matched": 6,
+          "missing": 0,
+          "withinPt": 6,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-21T01:02:26.074Z"
+    },
+    {
+      "id": "account",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 99.54,
+        "firstInkMatch": 99.54,
+        "contentMatch": 99.53,
+        "rawMatch": 99.98,
+        "largestClusterPx": 0,
+        "frames": {
+          "rnElements": 10,
+          "nativeElements": 15,
+          "matched": 10,
+          "missing": 0,
+          "withinPt": 10,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-21T01:02:47.077Z"
+    }
+  ],
+  "summary": {
+    "total": 12,
+    "pass": 4,
+    "candidate": 0,
+    "close": 1,
+    "fail": 7,
+    "verdict": "fail"
+  },
+  "waivers": [
+    {
+      "id": "text-box-rule",
+      "scope": "all",
+      "rule": "An element passes when its origin (or centre or trailing edge) and height match.",
+      "reason": "React Native reports a stretched text box, SwiftUI, Compose and Flutter the glyph box, so widths differ by design; counted separately as textBox. Off (`textBoxRule: false`) when both sides are React Native."
+    }
+  ],
+  "environment": {
+    "device": "emulator-5554",
+    "appearance": "light",
+    "tools": {
+      "runner": "ubuntu-latest",
+      "emulator": "api34-google_apis-x86_64",
+      "profile": "pixel_6",
+      "appearance": "light"
+    }
+  },
+  "flows": {
+    "schema": "rewrite-anything/flows@0",
+    "comparator": {
+      "id": "flow",
+      "description": "The same Maestro flow on original and port; screen and element tree compared at every checkpoint."
+    },
+    "summary": {
+      "flows": 6,
+      "pass": 0,
+      "fail": 6,
+      "invalid": 0,
+      "checkpoints": 19,
+      "checkpointsPass": 3,
+      "flowsMatched": "0/6",
+      "verdict": "fail"
+    },
+    "results": [
+      {
+        "id": "about-popover",
+        "verdict": "fail",
+        "checkpoints": [
+          {
+            "name": "01-about",
+            "status": "fail",
+            "inkMatch": 90.31,
+            "largestClusterPx": 64,
+            "fired": [
+              "ink"
+            ],
+            "reasons": [
+              "ink match 90.31% < 98.5%"
+            ]
+          },
+          {
+            "name": "02-popover",
+            "status": "fail",
+            "inkMatch": 90.94,
+            "largestClusterPx": 110,
+            "fired": [
+              "ink"
+            ],
+            "reasons": [
+              "ink match 90.94% < 98.5%"
+            ]
+          },
+          {
+            "name": "03-support",
+            "status": "pass",
+            "inkMatch": 99.26,
+            "largestClusterPx": 1,
+            "fired": [],
+            "reasons": []
+          }
+        ],
+        "findings": [
+          {
+            "rule": "checkpoint-differs",
+            "severity": "error",
+            "where": "01-about",
+            "message": "At checkpoint 01-about the port screen differs from the original: ink match 90.31% < 98.5% (ink 90.31%).",
+            "hint": "Open the original and port captures of this checkpoint side by side; the difference is what the user sees after these steps.",
+            "scope": "regression"
+          },
+          {
+            "rule": "checkpoint-differs",
+            "severity": "error",
+            "where": "02-popover",
+            "message": "At checkpoint 02-popover the port screen differs from the original: ink match 90.94% < 98.5% (ink 90.94%).",
+            "hint": "Open the original and port captures of this checkpoint side by side; the difference is what the user sees after these steps.",
+            "scope": "regression"
+          }
+        ],
+        "steps": {
+          "original": {
+            "ok": true
+          },
+          "native": {
+            "ok": true
+          }
+        }
+      },
+      {
+        "id": "favorites-empty",
+        "verdict": "fail",
+        "checkpoints": [
+          {
+            "name": "01-no-sessions",
+            "status": "fail",
+            "inkMatch": 95.98,
+            "largestClusterPx": 2,
+            "fired": [
+              "ink"
+            ],
+            "reasons": [
+              "ink match 95.98% < 98.5%"
+            ]
+          },
+          {
+            "name": "02-all-sessions",
+            "status": "fail",
+            "inkMatch": 91.09,
+            "largestClusterPx": 18,
+            "fired": [
+              "ink",
+              "frames-missing"
+            ],
+            "reasons": [
+              "ink match 91.09% < 98.5%",
+              "3 RN element(s) missing in the native hierarchy: \"Ionic Workshop 11:00 am — 11:45 am: Hall…\", \"Ionic Workshop\", \"11:00 am — 11:45 am: Hall 1\"; the port has \"Favorites\", \"Tracks\", \"Share\", \"Schedule\" and 3 more"
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "rule": "checkpoint-differs",
+            "severity": "error",
+            "where": "01-no-sessions",
+            "message": "At checkpoint 01-no-sessions the port screen differs from the original: ink match 95.98% < 98.5% (ink 95.98%).",
+            "hint": "Open the original and port captures of this checkpoint side by side; the difference is what the user sees after these steps.",
+            "scope": "regression"
+          },
+          {
+            "rule": "checkpoint-differs",
+            "severity": "error",
+            "where": "02-all-sessions",
+            "message": "At checkpoint 02-all-sessions the port screen differs from the original: ink match 91.09% < 98.5%; 3 RN element(s) missing in the native hierarchy: \"Ionic Workshop 11:00 am — 11:45 am: Hall…\", \"Ionic Workshop\", \"11:00 am — 11:45 am: Hall 1\"; the port has \"Favorites\", \"Tracks\", \"Share\", \"Schedule\" and 3 more (ink 91.09%).",
+            "hint": "Open the original and port captures of this checkpoint side by side; the difference is what the user sees after these steps.",
+            "scope": "regression"
+          }
+        ],
+        "steps": {
+          "original": {
+            "ok": true
+          },
+          "native": {
+            "ok": true
+          }
+        }
+      },
+      {
+        "id": "filter-tracks",
+        "verdict": "fail",
+        "checkpoints": [
+          {
+            "name": "01-filter",
+            "status": "fail",
+            "inkMatch": 93.16,
+            "largestClusterPx": 25,
+            "fired": [
+              "ink"
+            ],
+            "reasons": [
+              "ink match 93.16% < 98.5%"
+            ]
+          },
+          {
+            "name": "02-angular-only",
+            "status": "fail",
+            "inkMatch": 93.99,
+            "largestClusterPx": 25,
+            "fired": [
+              "ink"
+            ],
+            "reasons": [
+              "ink match 93.99% < 98.5%"
+            ]
+          },
+          {
+            "name": "03-schedule-filtered",
+            "status": "fail",
+            "inkMatch": 92.86,
+            "largestClusterPx": 2,
+            "fired": [
+              "ink"
+            ],
+            "reasons": [
+              "ink match 92.86% < 98.5%"
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "rule": "checkpoint-differs",
+            "severity": "error",
+            "where": "01-filter",
+            "message": "At checkpoint 01-filter the port screen differs from the original: ink match 93.16% < 98.5% (ink 93.16%).",
+            "hint": "Open the original and port captures of this checkpoint side by side; the difference is what the user sees after these steps.",
+            "scope": "regression"
+          },
+          {
+            "rule": "checkpoint-differs",
+            "severity": "error",
+            "where": "02-angular-only",
+            "message": "At checkpoint 02-angular-only the port screen differs from the original: ink match 93.99% < 98.5% (ink 93.99%).",
+            "hint": "Open the original and port captures of this checkpoint side by side; the difference is what the user sees after these steps.",
+            "scope": "regression"
+          },
+          {
+            "rule": "checkpoint-differs",
+            "severity": "error",
+            "where": "03-schedule-filtered",
+            "message": "At checkpoint 03-schedule-filtered the port screen differs from the original: ink match 92.86% < 98.5% (ink 92.86%).",
+            "hint": "Open the original and port captures of this checkpoint side by side; the difference is what the user sees after these steps.",
+            "scope": "regression"
+          }
+        ],
+        "steps": {
+          "original": {
+            "ok": true
+          },
+          "native": {
+            "ok": true
+          }
+        }
+      },
+      {
+        "id": "login-required",
+        "verdict": "fail",
+        "checkpoints": [
+          {
+            "name": "01-required",
+            "status": "fail",
+            "inkMatch": 97.39,
+            "largestClusterPx": 3,
+            "fired": [
+              "ink",
+              "frames-off"
+            ],
+            "reasons": [
+              "ink match 97.39% < 98.5%",
+              "2 element(s) more than 2 pt off: \"Username is required\" d=3.0999999999999943, \"Password is required\" d=2.700000000000003"
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "rule": "checkpoint-differs",
+            "severity": "error",
+            "where": "01-required",
+            "message": "At checkpoint 01-required the port screen differs from the original: ink match 97.39% < 98.5%; 2 element(s) more than 2 pt off: \"Username is required\" d=3.0999999999999943, \"Password is required\" d=2.700000000000003 (ink 97.39%).",
+            "hint": "Open the original and port captures of this checkpoint side by side; the difference is what the user sees after these steps.",
+            "scope": "regression"
+          }
+        ],
+        "steps": {
+          "original": {
+            "ok": true
+          },
+          "native": {
+            "ok": true
+          }
+        }
+      },
+      {
+        "id": "logout-login",
+        "verdict": "fail",
+        "checkpoints": [
+          {
+            "name": "01-menu",
+            "status": "fail",
+            "inkMatch": 95.85,
+            "largestClusterPx": 2,
+            "fired": [
+              "ink"
+            ],
+            "reasons": [
+              "ink match 95.85% < 98.5%"
+            ]
+          },
+          {
+            "name": "02-menu-logged-out",
+            "status": "fail",
+            "inkMatch": 95.88,
+            "largestClusterPx": 2,
+            "fired": [
+              "ink"
+            ],
+            "reasons": [
+              "ink match 95.88% < 98.5%"
+            ]
+          },
+          {
+            "name": "03-login",
+            "status": "pass",
+            "inkMatch": 99,
+            "largestClusterPx": 0,
+            "fired": [],
+            "reasons": []
+          },
+          {
+            "name": "04-filled",
+            "status": "pass",
+            "inkMatch": 99.39,
+            "largestClusterPx": 0,
+            "fired": [],
+            "reasons": []
+          },
+          {
+            "name": "05-schedule",
+            "status": "fail",
+            "inkMatch": 91.09,
+            "largestClusterPx": 18,
+            "fired": [
+              "ink",
+              "frames-missing"
+            ],
+            "reasons": [
+              "ink match 91.09% < 98.5%",
+              "3 RN element(s) missing in the native hierarchy: \"Ionic Workshop 11:00 am — 11:45 am: Hall…\", \"Ionic Workshop\", \"11:00 am — 11:45 am: Hall 1\"; the port has \"Favorites\", \"Tracks\", \"Share\", \"Schedule\" and 3 more"
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "rule": "checkpoint-differs",
+            "severity": "error",
+            "where": "01-menu",
+            "message": "At checkpoint 01-menu the port screen differs from the original: ink match 95.85% < 98.5% (ink 95.85%).",
+            "hint": "Open the original and port captures of this checkpoint side by side; the difference is what the user sees after these steps.",
+            "scope": "regression"
+          },
+          {
+            "rule": "checkpoint-differs",
+            "severity": "error",
+            "where": "02-menu-logged-out",
+            "message": "At checkpoint 02-menu-logged-out the port screen differs from the original: ink match 95.88% < 98.5% (ink 95.88%).",
+            "hint": "Open the original and port captures of this checkpoint side by side; the difference is what the user sees after these steps.",
+            "scope": "regression"
+          },
+          {
+            "rule": "checkpoint-differs",
+            "severity": "error",
+            "where": "05-schedule",
+            "message": "At checkpoint 05-schedule the port screen differs from the original: ink match 91.09% < 98.5%; 3 RN element(s) missing in the native hierarchy: \"Ionic Workshop 11:00 am — 11:45 am: Hall…\", \"Ionic Workshop\", \"11:00 am — 11:45 am: Hall 1\"; the port has \"Favorites\", \"Tracks\", \"Share\", \"Schedule\" and 3 more (ink 91.09%).",
+            "hint": "Open the original and port captures of this checkpoint side by side; the difference is what the user sees after these steps.",
+            "scope": "regression"
+          }
+        ],
+        "steps": {
+          "original": {
+            "ok": true
+          },
+          "native": {
+            "ok": true
+          }
+        }
+      },
+      {
+        "id": "tutorial-to-session",
+        "verdict": "fail",
+        "checkpoints": [
+          {
+            "name": "01-tutorial",
+            "status": "fail",
+            "inkMatch": 82.45,
+            "largestClusterPx": 39,
+            "fired": [
+              "ink"
+            ],
+            "reasons": [
+              "ink match 82.45% < 98.5%"
+            ]
+          },
+          {
+            "name": "02-schedule",
+            "status": "fail",
+            "inkMatch": 91.09,
+            "largestClusterPx": 18,
+            "fired": [
+              "ink",
+              "frames-missing"
+            ],
+            "reasons": [
+              "ink match 91.09% < 98.5%",
+              "3 RN element(s) missing in the native hierarchy: \"Ionic Workshop 11:00 am — 11:45 am: Hall…\", \"Ionic Workshop\", \"11:00 am — 11:45 am: Hall 1\"; the port has \"Favorites\", \"Tracks\", \"Share\", \"Schedule\" and 3 more"
+            ]
+          },
+          {
+            "name": "03-session",
+            "status": "fail",
+            "inkMatch": 90.2,
+            "largestClusterPx": 98,
+            "fired": [
+              "ink"
+            ],
+            "reasons": [
+              "ink match 90.2% < 98.5%"
+            ]
+          },
+          {
+            "name": "04-favorite",
+            "status": "fail",
+            "inkMatch": 90.31,
+            "largestClusterPx": 98,
+            "fired": [
+              "ink"
+            ],
+            "reasons": [
+              "ink match 90.31% < 98.5%"
+            ]
+          },
+          {
+            "name": "05-schedule-star",
+            "status": "fail",
+            "inkMatch": 91.09,
+            "largestClusterPx": 18,
+            "fired": [
+              "ink",
+              "frames-missing"
+            ],
+            "reasons": [
+              "ink match 91.09% < 98.5%",
+              "3 RN element(s) missing in the native hierarchy: \"Ionic Workshop 11:00 am — 11:45 am: Hall…\", \"Ionic Workshop\", \"11:00 am — 11:45 am: Hall 1\"; the port has \"Favorites\", \"Tracks\", \"Share\", \"Schedule\" and 3 more"
+            ]
+          }
+        ],
+        "findings": [
+          {
+            "rule": "checkpoint-differs",
+            "severity": "error",
+            "where": "01-tutorial",
+            "message": "At checkpoint 01-tutorial the port screen differs from the original: ink match 82.45% < 98.5% (ink 82.45%).",
+            "hint": "Open the original and port captures of this checkpoint side by side; the difference is what the user sees after these steps.",
+            "scope": "regression"
+          },
+          {
+            "rule": "checkpoint-differs",
+            "severity": "error",
+            "where": "02-schedule",
+            "message": "At checkpoint 02-schedule the port screen differs from the original: ink match 91.09% < 98.5%; 3 RN element(s) missing in the native hierarchy: \"Ionic Workshop 11:00 am — 11:45 am: Hall…\", \"Ionic Workshop\", \"11:00 am — 11:45 am: Hall 1\"; the port has \"Favorites\", \"Tracks\", \"Share\", \"Schedule\" and 3 more (ink 91.09%).",
+            "hint": "Open the original and port captures of this checkpoint side by side; the difference is what the user sees after these steps.",
+            "scope": "regression"
+          },
+          {
+            "rule": "checkpoint-differs",
+            "severity": "error",
+            "where": "03-session",
+            "message": "At checkpoint 03-session the port screen differs from the original: ink match 90.2% < 98.5% (ink 90.2%).",
+            "hint": "Open the original and port captures of this checkpoint side by side; the difference is what the user sees after these steps.",
+            "scope": "regression"
+          },
+          {
+            "rule": "checkpoint-differs",
+            "severity": "error",
+            "where": "04-favorite",
+            "message": "At checkpoint 04-favorite the port screen differs from the original: ink match 90.31% < 98.5% (ink 90.31%).",
+            "hint": "Open the original and port captures of this checkpoint side by side; the difference is what the user sees after these steps.",
+            "scope": "regression"
+          },
+          {
+            "rule": "checkpoint-differs",
+            "severity": "error",
+            "where": "05-schedule-star",
+            "message": "At checkpoint 05-schedule-star the port screen differs from the original: ink match 91.09% < 98.5%; 3 RN element(s) missing in the native hierarchy: \"Ionic Workshop 11:00 am — 11:45 am: Hall…\", \"Ionic Workshop\", \"11:00 am — 11:45 am: Hall 1\"; the port has \"Favorites\", \"Tracks\", \"Share\", \"Schedule\" and 3 more (ink 91.09%).",
+            "hint": "Open the original and port captures of this checkpoint side by side; the difference is what the user sees after these steps.",
+            "scope": "regression"
+          }
+        ],
+        "steps": {
+          "original": {
+            "ok": true
+          },
+          "native": {
+            "ok": true
+          }
+        }
+      }
+    ],
+    "note": "A flow passes only when every checkpoint passes the same judge as a screen and every step ran on both apps. A flow that fails on the original is invalid (nothing compared). Covers only what the listed flows do."
+  }
+}

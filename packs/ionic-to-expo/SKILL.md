@@ -39,3 +39,5 @@ Ids are short; the full id is `ionic-to-expo/<id>`. Cite them in your mapping ro
 | [checklists/per-unit.md](checklists/per-unit.md) | port, fix | all | `per-unit.*` (4) |
 | [checklists/pre-port.md](checklists/pre-port.md) | plan, scaffold | all | `pre-port.*` (9) |
 | [mappings/concepts.md](mappings/concepts.md) | port, fix | all | `routing.*` (1) |
+| [mappings/text-and-layout.md](mappings/text-and-layout.md) | port, fix | all | `css.*` (3), `text.*` (4), `layout.*` (4), `icon.*` (1) |
+| [mappings/accessibility.md](mappings/accessibility.md) | port, fix | all | `a11y.*` (6) |

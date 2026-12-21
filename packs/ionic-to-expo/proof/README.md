@@ -1,17 +1,46 @@
 # Proof
 
 The proof of this pack is pre-registered in [PREREG.md](PREREG.md): ionic-team/ionic-conference-app (Ionic Angular 9.1,
-Capacitor 8.7, MIT) against its Expo SDK 58 port on the hosted Android emulator. No report yet: the port is the next pull
-request.
+Capacitor 8.7, MIT) against its Expo SDK 58 port ([`examples/ionic-conference-expo`](../../../examples/ionic-conference-expo))
+on the hosted Android emulator. How the port got here, run by run: [PORT-LOG.md](PORT-LOG.md).
 
 Status: experimental until the report is reproduced in this project's CI. See
 [the style guide](https://github.com/farisbasha/rewrite-anything/blob/main/docs/packs/STYLE.md) for what each status needs.
 
 ## Result
 
-None yet. The original against itself on the hosted emulator, as registered (runs 50427949035 light, 50427956876 dark):
+Iteration 5 of the port (PORT-LOG 18), judged with `main` at `71c5fbc2` (PREREG amendment 2): GitHub runs
+[50702720416](https://github.com/farisbasha/rewrite-anything/actions/runs/50702720416) (light, its report is
+[`proof-report.v0.json`](proof-report.v0.json)) and [50702729311](https://github.com/farisbasha/rewrite-anything/actions/runs/50702729311)
+(dark), branch `ionic-expo/port` at `2ed3c9cd`, hosted emulator API 34. **This is an emulator capture, not a phone.**
+
+| Screen | Light | Dark | Elements matched (of the original's), within 2 pt | What differs |
+|---|---|---|---|---|
+| tutorial | fail 82.45 % | fail 92.87 % | 4 of 4, 4 | text (advances, pitch); slide image about 1.5 px larger in the original (open) |
+| schedule | fail 91.09 % | fail 92.69 % | 39 of 42, 39 | text (advances, sizes); the row behind the tab bar |
+| schedule-filter | fail 93.16 % | fail 95.02 % | 18 of 18, 17 | text (advances; 20px and 14px sizes) |
+| menu | fail 94.71 % | close 96.69 % | 24 of 24, 24 | text (advances, 14px headers) |
+| session | fail 89.92 % | fail 90.97 % | 18 of 18, 18 | text (advances, pitch) |
+| speakers | fail 86.6 % | fail 84.86 % | 36 of 39, 35 | text (advances); avatars (open); the row behind the tab bar |
+| speaker | close 97.56 % | close 97.87 % | 17 of 17, 16 | text (advances, pitch) |
+| about | fail 90.34 % | fail 90.81 % | 18 of 18, 18 | text (advances, pitch); header photo (open) |
+| login | pass 99 % | pass 99.08 % | 6 of 6, 6 | - |
+| signup | pass 99.42 % | pass 98.81 % | 5 of 5, 5 | - |
+| support | pass 99.26 % | pass 99.08 % | 6 of 6, 6 | - |
+| account | pass 99.54 % | pass 99.78 % | 10 of 10, 10 | - |
+
+**8 of 24 screens pass** (login, signup, support and account in both appearances; the line is 98.5 % ink), and **6 of 38**
+flow checkpoints. Every failing screen fails on text ink, from the known differences below (glyph advances, whole-pixel
+font sizes, line pitch), plus the open image items and the tab-bar rows. Elements: the only misses are the rows behind
+the tab bar, and the few boxes more than 2 pt off are text boxes whose width follows the glyphs ("Filter Sessions" 2.2 pt and
+"Visit GitHub profile" 2.3 pt, both accepted by the text-box rule) or a row cut by the tab bar ("Eva Eagle").
+
+The original against itself on the hosted emulator, as registered (runs 50427949035 light, 50427956876 dark):
 12 of 12 screens pass in both appearances (noise floor of 5 captures: 100 % ink, 0 px, except one photo drawn twice), and
 19 of 19 flow checkpoints in both.
+
+Open items: the tutorial, About and speakers photos; the error texts' 16 dp boxes; whether TalkBack announces a
+field's label through `accessibilityLabelledBy` (not checked on a device).
 
 ## Known differences
 

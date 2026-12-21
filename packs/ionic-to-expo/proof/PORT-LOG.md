@@ -136,6 +136,13 @@ Written while porting, not after. Card `harness/contrib/pack/3-port.md`.
 - pre-port.07: from entry 4
 - pre-port.09: from entry 5
 
+- text-and-layout css.01: entry 11 (iteration 2); css.02, css.03, text.03: entry 11; text.01, text.02: entries 10, 13;
+  text.04: entries 14, 18; layout.01, layout.02, layout.04: entries 17, 18; layout.03: entries 15, 16; icon.01: entry 15
+- accessibility a11y.01: entries 11, 17; a11y.02, a11y.03: entries 11, 13; a11y.04: entry 15; a11y.05, a11y.06: entries
+  11, 13, 15
+
 ## Not turned into rules
 
-- None yet: the port has not started.
+- The tutorial, About and speakers photos (entry 18): measured, cause not found.
+- The error texts' 16 dp boxes in the original (entry 18): not explained.
+- The speaker photo decode change (entry 13): it changed nothing and was taken out.

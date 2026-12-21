@@ -13,7 +13,7 @@ from:
 to:
   framework: expo
   platform: android
-  tested_versions: ["Expo SDK 58 (React Native 0.88): not ported yet"]
+  tested_versions: ["Expo SDK 58.1 (React Native 0.88.2): examples/ionic-conference-expo, 8 of 24 screens and 6 of 38 flow checkpoints on the hosted emulator (proof/README.md)"]
 driver: android
 platforms: [android]
 comparator: replica

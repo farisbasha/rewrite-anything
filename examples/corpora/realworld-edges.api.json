@@ -1,6 +1,6 @@
 {
   "title": "Shared RealWorld (Conduit) edge corpus",
-  "about": "Requests every RealWorld proof replays after its own flow (examples/adapters/config-requests, options.pathPrefix). Each block separates a correct port from a realistic porting mistake that the RealWorld collection and the older flows could not tell apart (issue 468): credentials with upper-case letters, a feed and list of three articles in a known order, a tag that is a prefix of another, an unfavourite of an article that is favourited, and two protocol answers (a method the route does not allow: 405 with Allow; a JSON body sent as text/plain: 415 with Accept), so they are reached even when a run switches the probes off. Self-contained: its own users and articles, names with {{uid}}, captures under their own names. Paths have no /api prefix. Email addresses use example.com subdomains, not the .test top-level domain: email-validator (behind pydantic EmailStr in the Django Ninja original) refuses special-use domains such as .test, and a refused registration leaves every later request of its block without a token.",
+  "about": "Requests every RealWorld proof replays after its own flow (examples/adapters/config-requests, options.pathPrefix). Each block separates a correct port from a realistic porting mistake that the RealWorld collection and the older flows could not tell apart (issue 468): credentials with upper-case letters, a feed and list of three articles in a known order (the one with two tags is the middle one, so a page of the feed never starts or ends inside its tags on an original that pages the rows of an article-and-tag join, such as the Spring Boot original's findArticlesOfAuthors: there the order of one article's tag rows follows random tag ids), a tag that is a prefix of another, an unfavourite of an article that is favourited, and two protocol answers (a method the route does not allow: 405 with Allow; a JSON body sent as text/plain: 415 with Accept), so they are reached even when a run switches the probes off. Self-contained: its own users and articles, names with {{uid}}, captures under their own names. Paths have no /api prefix. Email addresses use example.com subdomains, not the .test top-level domain: email-validator (behind pydantic EmailStr in the Django Ninja original) refuses special-use domains such as .test, and a refused registration leaves every later request of its block without a token.",
   "corpus": [
     {
       "kind": "requests",
@@ -155,8 +155,7 @@
               "description": "first",
               "body": "first body",
               "tagList": [
-                "ord{{uid}}",
-                "ord{{uid}}x"
+                "ord{{uid}}"
               ]
             }
           },
@@ -180,6 +179,7 @@
               "description": "second",
               "body": "second body",
               "tagList": [
+                "ord{{uid}}",
                 "ord{{uid}}x"
               ]
             }
@@ -204,7 +204,7 @@
               "description": "third",
               "body": "third body",
               "tagList": [
-                "ord{{uid}}"
+                "ord{{uid}}x"
               ]
             }
           },

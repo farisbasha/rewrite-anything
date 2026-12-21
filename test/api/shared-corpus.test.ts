@@ -131,6 +131,25 @@ describe('shared request corpora (config-requests importer)', () => {
         rs.some((r) => r.path === '/articles?tag=ord{{uid}}x'),
       'prefix tags',
     );
+    // The Spring Boot original pages the feed over the rows of an article-and-tag join, and the rows of one
+    // article come in the order of random tag ids. A page that starts or ends inside an article's rows shows a
+    // random tag on every run (scheduled run 50784041375).
+    const feedRows = rs
+      .filter((r) => r.method === 'POST' && r.path === '/articles')
+      .flatMap((r, i) => {
+        const tags = (r.json as { article?: { tagList?: string[] } } | undefined)?.article?.tagList ?? [];
+        return tags.length ? tags.map(() => i) : [i];
+      });
+    for (const r of rs.filter((x) => x.path.startsWith('/articles/feed?'))) {
+      const q = new URL(r.path, 'http://x').searchParams;
+      const from = Number(q.get('offset') ?? 0);
+      const to = from + Number(q.get('limit') ?? 20);
+      for (const edge of [from, to])
+        assert.ok(
+          edge <= 0 || edge >= feedRows.length || feedRows[edge - 1] !== feedRows[edge],
+          `${r.id} cuts inside one article's tag rows`,
+        );
+    }
     const fav = rs.findIndex((r) => r.method === 'POST' && r.path.endsWith('/favorite'));
     const unfav = rs.findIndex((r) => r.method === 'DELETE' && r.path.endsWith('/favorite'));
     assert.ok(fav >= 0 && unfav > fav, 'unfavourite after a favourite');

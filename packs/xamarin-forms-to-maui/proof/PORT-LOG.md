@@ -207,6 +207,31 @@ Written while porting Xappy (`examples/xappy-maui/app`). Each entry: what happen
 50. **Icon spacing in pixels.** The WATCH text sat 3 dp right: Xamarin.Forms' `ButtonRenderer` made its
     `ButtonLayoutManager` with `maintainLegacyMeasurements`, which set `CompoundDrawablePadding` to the spacing in pixels
     (10 px); MAUI converts it to dp. Default-visual buttons get the pixel value.
+51. **Eighth comparison** (run 50695093346, entries 46 to 50): 8 pass (working-file, controls, scenarios, todo,
+    todo-add, resources, about, login); CLOSE: control-stacklayout 98.29 %, control-button 98.39 %, product-details
+    97.68 %, onboarding 99.25 % with one 263 px² cluster; settings fails. Flows 9 of 11 checkpoints.
+52. **Ninth comparison** (run 50695794022, button requests from entry 45, entry 50, corners on MAUI's drawables):
+    product-details passes at 99.38 %; the scenario-product flow passes 3 of 3. control-button and control-stacklayout
+    stay at 98.39 % and 98.29 %; flows 10 of 11 checkpoints.
+53. **Button corners still round.** In the ninth run the transparent button of the control pages still drew MAUI's
+    4 dp corners, the original's `ButtonRenderer` 2 dp ones. MAUI puts its layers in an `InsetDrawable` inside the
+    `RippleDrawable` (`MauiRippleDrawableExtensions.UpdateMauiRippleDrawableBackground`), which the corner walk of
+    entry 43 did not enter; it now goes through drawable wrappers too.
+54. **Labels one pixel off centre.** In control-stacklayout the card title sits 1 px lower and the row chevrons 2 to
+    3 px to the right in the port, every one a child that is not Fill. Xamarin.Forms placed such a child with
+    `Layout.LayoutChildIntoBoundingRegion`, which truncates the aligning offset to whole units (`(int)(diff * 0.5)`)
+    and cuts the child to its cell; MAUI's `LayoutExtensions.ComputeFrame` keeps the exact offset. The port registers
+    an `ILayoutManagerFactory` (`FormsLayoutManagers.cs`) whose Grid and stack managers let MAUI's managers arrange and
+    then move each child that is not Fill to where Xamarin.Forms put it.
+55. **Onboarding cluster.** The 263 px² cluster is the second page's image edge: the original draws the carousel in
+    the content window from 128 px, CarouselView at -2 px; the port is edge to edge, its RecyclerView from 126 px. The
+    image drifts from 0 to -2 px down the screen. A scale from rounding the -1 dp margins is likely but not shown;
+    left open (contrib.pack.22).
+56. **Settings fails on the hierarchy.** Both captures show the same settings modal (ink 99.11 %). The original's
+    uiautomator dump lists the Style Guide page behind the modal ("OK", "Style Guide", "Colors", the colour swatches),
+    which Xamarin.Forms keeps in the same window; MAUI shows the modal in a dialog window of its own, and its dump
+    lists the modal. The comparator looks for the 21 elements of the page behind in the port and does not find them.
+    Nothing in the port can make it list a page that is hidden; the state stays failing (contrib.pack.23).
 
 ## Turned into rules
 

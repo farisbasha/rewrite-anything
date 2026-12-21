@@ -44,4 +44,6 @@ Ids are short; the full id is `xamarin-forms-to-maui/<id>`. Cite them in your ma
 | [mappings/project.md](mappings/project.md) | scaffold, port, fix | project, startup, APIs | `project.*` (9) |
 | [mappings/defaults.md](mappings/defaults.md) | port, fix | layout, text, toolbar | `defaults.*` (7) |
 | [mappings/renderers.md](mappings/renderers.md) | port, fix | renderers, effects, Material | `renderers.*` (6) |
+| [mappings/layout.md](mappings/layout.md) | port, fix | layout arithmetic | `layout.*` (8) |
+| [mappings/controls.md](mappings/controls.md) | port, fix | buttons, text fields, switches | `controls.*` (7) |
 | [mappings/libraries.md](mappings/libraries.md) | plan, port | packages | `libraries.*` (5) |

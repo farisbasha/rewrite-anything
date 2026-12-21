@@ -238,4 +238,45 @@ Written while porting Xappy (`examples/xappy-maui/app`). Each entry: what happen
 
 ## Turned into rules
 
+- project.01: from entry 2
+- project.02: from entry 3
+- project.03: from entry 4
+- project.04: from entry 5
+- project.06, project.07, project.08, project.09: from entries 6 and 7
+- libraries.01, libraries.02, libraries.03, libraries.05: from entry 6
+- libraries.04: from entries 6, 31 and 40
+- renderers.01: from entry 8
+- renderers.06: from entries 9 and 25
+- renderers.02: from entries 10 and 21
+- renderers.03: from entry 14
+- renderers.04, renderers.05: from entry 6
+- defaults.01: from entry 16
+- defaults.02: from entry 11
+- defaults.03: from entry 13
+- defaults.04: from entries 12 and 18
+- defaults.05: from entries 17 and 30
+- defaults.06: from entry 20
+- defaults.07: from entries 22, 29 and 56
+- layout.01: from entry 24
+- layout.02: from entry 34
+- layout.03: from entries 25, 41 and 54
+- layout.04: from entry 45
+- layout.05: from entry 49
+- layout.06: from entry 26
+- layout.07: from entry 27
+- layout.08: from entry 46
+- controls.01: from entries 28, 35, 43, 50 and 53
+- controls.02: from entries 28 and 47
+- controls.03: from entry 36
+- controls.04: from entry 37
+- controls.05: from entries 38 and 48
+- controls.06: from entry 29
+- controls.07: from entries 30 and 33
+
 ## Not turned into rules
+
+- Entry 1 (the port's toolchain) is the build script's setup, not a mapping: `examples/xappy-maui/build.sh`.
+- Entries 15, 19, 23, 32, 39, 42, 44, 51, 52 and 57 are comparison results, not findings.
+- Entry 29's status bar colour: the original coloured its window in its own `MainActivity.OnCreate`; that is this
+  application's code, carried over as it was.
+- Entry 55 (onboarding cluster) stays open: the cause is not shown (contrib.pack.22).

@@ -93,7 +93,8 @@ Written while porting, not after. Card `harness/contrib/pack/3-port.md`.
    bar with its height added to their bottom padding (content.css `.inner-scroll`, content.js readDimensions; the tab bar
    is laid over the tab pages, other pages end above it, the schedule's fixed fab stays above it); the tab bar 56px plus a
    1px border in device pixels. Fields named by their label's text node (`accessibilityLabelledBy`), not by a content
-   description, so a filled field reads its value as Chrome's does and TalkBack still announces the label; error texts at
+   description, so a filled field reads its value as Chrome's does; that TalkBack still announces the label (the label
+   text sits in a `no-hide-descendants` wrapper) is NOT verified on a device, an open item; error texts at
    glyph width (the `.error-text` div's own text). Icon shapes given the icon colour each (ionicons `.ionicon { fill:
    currentColor }`; the filled star drew black). Label-only host views (the ion-menu host, the appearance radio group, the
    overlay window's WebView area) kept out of view flattening (`collapsable: false`). The Blink citation for the
@@ -114,6 +115,15 @@ Written while porting, not after. Card `harness/contrib/pack/3-port.md`.
    by the IME inset (SystemBars.java `initWindowInsetsListener`); RN's `keyboardDidShow` height is that inset minus the
    bars' (ReactRootView `checkForKeyboardEvents`). A labelled icon inside a clickable item adds its label to the item's
    name (the schedule's favourite star, `aria-label="Favorite"`).
+
+18. Iteration 5 result, judge `71c5fbc2` (runs 50702720416 light, 50702729311 dark, port `2ed3c9cd`): screens **8 of 24**
+   (speaker now CLOSE in both, largest cluster 36 px²; menu CLOSE in dark), flow checkpoints **6 of 38** (the filled login
+   form now matches). What fails, by cause, every screen in both appearances: text ink on all eight failing screens
+   (glyph advances; font sizes rounded up to whole device pixels, which explains the 20px and 14px toolbar titles and
+   buttons of the filter, the 12px error texts and menu labels; the fractional line pitch of the About, tutorial, session
+   and speaker paragraphs), the photos' resampling on tutorial, about and speakers (open: not yet tied to a source rule),
+   and the rows behind the tab bar on schedule and speakers. Elements otherwise match. The error texts' 16 dp boxes in
+   the original (14.1 in the port, both centred on the line) are not explained yet.
 
 ## Turned into rules
 

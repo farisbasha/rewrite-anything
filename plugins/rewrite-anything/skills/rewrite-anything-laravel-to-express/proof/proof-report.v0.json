@@ -1,9 +1,9 @@
 {
   "schema": "rewrite-anything/proof-report@0",
-  "generated": "2026-12-16T13:36:23.446Z",
+  "generated": "2026-12-21T12:19:07.807Z",
   "tool": {
     "name": "rewrite-anything",
-    "version": "0.4.0-alpha.1"
+    "version": "0.4.0"
   },
   "title": "RealWorld (Conduit): Laravel to Express",
   "mode": "api",
@@ -18,12 +18,12 @@
   "boundary": {
     "unit": "request (one HTTP exchange), plus logical DB table, side effect and endpoint-by-role cell",
     "covers": [
-      "Status code, content type and these headers: content-type, www-authenticate, allow, location",
+      "Status code, content type and these headers: content-type, location, refresh, www-authenticate, content-disposition, content-language, allow, accept, accept-patch, accept-post, accept-ranges, retry-after, access-control-allow-origin, access-control-allow-credentials, access-control-allow-methods, access-control-allow-headers, access-control-expose-headers, access-control-max-age, access-control-allow-private-network, cache-control, expires, pragma, vary, strict-transport-security, content-security-policy, content-security-policy-report-only, x-content-type-options, x-frame-options, referrer-policy, permissions-policy, cross-origin-opener-policy, cross-origin-embedder-policy, cross-origin-resource-policy",
       "JSON bodies after normalisation (ids, timestamps, tokens, uuids, values captured per side; 0 mask and 0 ignore rule(s); float tolerance 1e-9; extra fields in NEW reported)",
-      "168 corpus request(s) and 235 generated edge probe(s), replayed on both sides from a clean reset",
+      "198 corpus request(s) and 281 generated edge probe(s), replayed on both sides from a clean reset",
       "Database state after the run, through the logical mapping: tables users, articles, comments, follows, favorites, tags",
-      "Outbound side effects per request: email (SMTP sink), HTTP calls (HTTP sink); 16 captured on laravel, 16 on express",
-      "Access matrix: 46 endpoint(s) x roles anon, other-user, as-written"
+      "Outbound side effects per request: email (SMTP sink), HTTP calls (HTTP sink); 20 captured on laravel, 20 on express",
+      "Access matrix: 52 endpoint(s) x roles anon, other-user, as-written"
     ],
     "excludes": [
       "Anything the corpus does not request: endpoints, roles and states that no request or generated probe reaches",
@@ -38,7 +38,7 @@
   },
   "corpus": {
     "kind": "requests",
-    "count": 455,
+    "count": 537,
     "items": [
       {
         "id": "articles/01-setup-register",
@@ -713,6 +713,126 @@
         "locator": "POST /api/users"
       },
       {
+        "id": "edges/case-01-register-mixed-case",
+        "locator": "POST /api/users"
+      },
+      {
+        "id": "edges/case-02-login-as-typed",
+        "locator": "POST /api/users/login"
+      },
+      {
+        "id": "edges/case-03-login-email-lower-case",
+        "locator": "POST /api/users/login"
+      },
+      {
+        "id": "edges/case-04-login-email-upper-case",
+        "locator": "POST /api/users/login"
+      },
+      {
+        "id": "edges/case-05-login-password-lower-case",
+        "locator": "POST /api/users/login"
+      },
+      {
+        "id": "edges/case-06-login-password-upper-case",
+        "locator": "POST /api/users/login"
+      },
+      {
+        "id": "edges/case-07-current-user",
+        "locator": "GET /api/user"
+      },
+      {
+        "id": "edges/case-08-register-same-email-other-case",
+        "locator": "POST /api/users"
+      },
+      {
+        "id": "edges/feed-01-register-writer",
+        "locator": "POST /api/users"
+      },
+      {
+        "id": "edges/feed-02-register-reader",
+        "locator": "POST /api/users"
+      },
+      {
+        "id": "edges/feed-03-reader-follows-writer",
+        "locator": "POST /api/profiles/wren_{{uid}}/follow"
+      },
+      {
+        "id": "edges/feed-04-article-one",
+        "locator": "POST /api/articles"
+      },
+      {
+        "id": "edges/feed-05-article-two",
+        "locator": "POST /api/articles"
+      },
+      {
+        "id": "edges/feed-06-article-three",
+        "locator": "POST /api/articles"
+      },
+      {
+        "id": "edges/feed-07-feed",
+        "locator": "GET /api/articles/feed"
+      },
+      {
+        "id": "edges/feed-08-feed-page-two",
+        "locator": "GET /api/articles/feed?limit=2&offset=1"
+      },
+      {
+        "id": "edges/feed-09-list-by-author",
+        "locator": "GET /api/articles?author=wren_{{uid}}"
+      },
+      {
+        "id": "edges/feed-10-list-by-author-page",
+        "locator": "GET /api/articles?author=wren_{{uid}}&limit=1&offset=1"
+      },
+      {
+        "id": "edges/tag-01-filter-prefix-tag",
+        "locator": "GET /api/articles?tag=ord{{uid}}"
+      },
+      {
+        "id": "edges/tag-02-filter-longer-tag",
+        "locator": "GET /api/articles?tag=ord{{uid}}x"
+      },
+      {
+        "id": "edges/tag-03-filter-tag-prefix-only",
+        "locator": "GET /api/articles?tag=or"
+      },
+      {
+        "id": "edges/fav-01-favorite",
+        "locator": "POST /api/articles/{{slug_ord1}}/favorite"
+      },
+      {
+        "id": "edges/fav-02-get-favorited",
+        "locator": "GET /api/articles/{{slug_ord1}}"
+      },
+      {
+        "id": "edges/fav-03-unfavorite",
+        "locator": "DELETE /api/articles/{{slug_ord1}}/favorite"
+      },
+      {
+        "id": "edges/fav-04-get-after-unfavorite",
+        "locator": "GET /api/articles/{{slug_ord1}}"
+      },
+      {
+        "id": "edges/fav-05-list-favorited-after-unfavorite",
+        "locator": "GET /api/articles?favorited=rory_{{uid}}"
+      },
+      {
+        "id": "edges/proto-01-delete-on-tags",
+        "locator": "DELETE /api/tags"
+      },
+      {
+        "id": "edges/proto-02-put-on-register",
+        "locator": "PUT /api/users"
+      },
+      {
+        "id": "edges/proto-03-register-as-text-plain",
+        "locator": "POST /api/users"
+      },
+      {
+        "id": "edges/proto-04-login-as-text-plain",
+        "locator": "POST /api/users/login"
+      },
+      {
         "id": "probe/articles-01-setup-register/body-empty-object-body-is",
         "locator": "POST /api/users",
         "note": "probe (body-empty-object): body is {}"
@@ -738,6 +858,11 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/articles-01-setup-register/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/users",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
         "id": "probe/articles-01-setup-register/field-missing-user-username-omitted",
         "locator": "POST /api/users",
         "note": "probe (field-missing): user.username omitted"
@@ -751,6 +876,11 @@
         "id": "probe/articles-01-setup-register/field-wrong-type-user-username-has-the-wrong-type",
         "locator": "POST /api/users",
         "note": "probe (field-wrong-type): user.username has the wrong type"
+      },
+      {
+        "id": "probe/articles-01-setup-register/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /api/users",
+        "note": "probe (method-unsupported): DELETE on a POST route"
       },
       {
         "id": "probe/articles-02-create-article-with-tags/auth-missing-no-authorization-header",
@@ -793,6 +923,16 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/articles-02-create-article-with-tags/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/articles",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/articles-02-create-article-with-tags/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /api/articles",
+        "note": "probe (method-unsupported): DELETE on a POST route"
+      },
+      {
         "id": "probe/articles-03-list-all-articles/pagination-limit-0",
         "locator": "GET /api/articles?limit=0",
         "note": "probe (pagination): limit=0"
@@ -816,11 +956,6 @@
         "id": "probe/articles-03-list-all-articles/pagination-offset-1",
         "locator": "GET /api/articles?offset=-1",
         "note": "probe (pagination): offset=-1"
-      },
-      {
-        "id": "probe/articles-03-list-all-articles/method-unsupported-delete-on-a-get-route",
-        "locator": "DELETE /api/articles",
-        "note": "probe (method-unsupported): DELETE on a GET route"
       },
       {
         "id": "probe/articles-09-get-single-article/unknown-id-resource-id-that-does-not-exist",
@@ -873,6 +1008,11 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/articles-10-update-article-body/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PUT /api/articles/{{slug}}",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
         "id": "probe/articles-16-delete-article/auth-missing-no-authorization-header",
         "locator": "DELETE /api/articles/{{slug}}",
         "note": "probe (auth-missing): no Authorization header"
@@ -923,6 +1063,11 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/auth-02-login/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/users/login",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
         "id": "probe/auth-02-login/field-missing-user-email-omitted",
         "locator": "POST /api/users/login",
         "note": "probe (field-missing): user.email omitted"
@@ -936,6 +1081,11 @@
         "id": "probe/auth-02-login/field-wrong-type-user-email-has-the-wrong-type",
         "locator": "POST /api/users/login",
         "note": "probe (field-wrong-type): user.email has the wrong type"
+      },
+      {
+        "id": "probe/auth-02-login/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /api/users/login",
+        "note": "probe (method-unsupported): DELETE on a POST route"
       },
       {
         "id": "probe/auth-03-get-current-user/auth-missing-no-authorization-header",
@@ -978,6 +1128,11 @@
         "note": "probe (pagination): offset=-1"
       },
       {
+        "id": "probe/auth-03-get-current-user/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /api/user",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
         "id": "probe/auth-04-update-user/auth-missing-no-authorization-header",
         "locator": "PUT /api/user",
         "note": "probe (auth-missing): no Authorization header"
@@ -1018,6 +1173,11 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/auth-04-update-user/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PUT /api/user",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
         "id": "probe/comments-03-create-comment/auth-missing-no-authorization-header",
         "locator": "POST /api/articles/{{slug}}/comments",
         "note": "probe (auth-missing): no Authorization header"
@@ -1056,6 +1216,11 @@
         "id": "probe/comments-03-create-comment/body-no-content-type-sent-without-content-type",
         "locator": "POST /api/articles/{{slug}}/comments",
         "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/comments-03-create-comment/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/articles/{{slug}}/comments",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
       },
       {
         "id": "probe/comments-04-list-comments/auth-missing-no-authorization-header",
@@ -1173,6 +1338,11 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/errors-articles-03-update-no-auth/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PUT /api/articles/some-slug",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
         "id": "probe/errors-articles-03-update-no-auth/field-missing-article-body-omitted",
         "locator": "PUT /api/articles/some-slug",
         "note": "probe (field-missing): article.body omitted"
@@ -1186,6 +1356,11 @@
         "id": "probe/errors-articles-03-update-no-auth/field-wrong-type-article-body-has-the-wrong-type",
         "locator": "PUT /api/articles/some-slug",
         "note": "probe (field-wrong-type): article.body has the wrong type"
+      },
+      {
+        "id": "probe/errors-articles-03-update-no-auth/method-unsupported-delete-on-a-put-route",
+        "locator": "DELETE /api/articles/some-slug",
+        "note": "probe (method-unsupported): DELETE on a PUT route"
       },
       {
         "id": "probe/errors-articles-04-delete-no-auth/method-unsupported-put-on-a-delete-route",
@@ -1271,6 +1446,11 @@
         "id": "probe/errors-articles-14-update-unknown-slug/body-no-content-type-sent-without-content-type",
         "locator": "PUT /api/articles/unknown-slug-{{uid}}",
         "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/errors-articles-14-update-unknown-slug/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PUT /api/articles/unknown-slug-{{uid}}",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
       },
       {
         "id": "probe/errors-articles-15-favorite-unknown-slug/auth-missing-no-authorization-header",
@@ -1403,6 +1583,11 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/errors-comments-01-post-comment-no-auth/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/articles/some-slug/comments",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
         "id": "probe/errors-comments-01-post-comment-no-auth/field-missing-comment-body-omitted",
         "locator": "POST /api/articles/some-slug/comments",
         "note": "probe (field-missing): comment.body omitted"
@@ -1416,6 +1601,11 @@
         "id": "probe/errors-comments-01-post-comment-no-auth/field-wrong-type-comment-body-has-the-wrong-type",
         "locator": "POST /api/articles/some-slug/comments",
         "note": "probe (field-wrong-type): comment.body has the wrong type"
+      },
+      {
+        "id": "probe/errors-comments-01-post-comment-no-auth/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /api/articles/some-slug/comments",
+        "note": "probe (method-unsupported): DELETE on a POST route"
       },
       {
         "id": "probe/errors-comments-02-delete-comment-no-auth/method-unsupported-put-on-a-delete-route",
@@ -1461,6 +1651,11 @@
         "id": "probe/errors-comments-06-post-comment-on-unknown-article/body-no-content-type-sent-without-content-type",
         "locator": "POST /api/articles/unknown-slug-{{uid}}/comments",
         "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/errors-comments-06-post-comment-on-unknown-article/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/articles/unknown-slug-{{uid}}/comments",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
       },
       {
         "id": "probe/errors-comments-07-get-comments-on-unknown-article/unknown-id-resource-id-that-does-not-exist",
@@ -1833,6 +2028,11 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/fx-dave-comments/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/articles/fixture-article-{{uid}}/comments",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
         "id": "probe/fx-dave-deletes-comment/auth-missing-no-authorization-header",
         "locator": "DELETE /api/articles/fixture-article-{{uid}}/comments/{{fx_comment}}",
         "note": "probe (auth-missing): no Authorization header"
@@ -1881,6 +2081,156 @@
         "id": "probe/fx-dave-unfollows-carol/unknown-id-resource-id-is-a-negative-number",
         "locator": "DELETE /api/profiles/carol-1/follow",
         "note": "probe (unknown-id): resource id is a negative number"
+      },
+      {
+        "id": "probe/edges-feed-03-reader-follows-writer/auth-missing-no-authorization-header",
+        "locator": "POST /api/profiles/wren_{{uid}}/follow",
+        "note": "probe (auth-missing): no Authorization header"
+      },
+      {
+        "id": "probe/edges-feed-03-reader-follows-writer/auth-garbage-authorization-is-a-malformed-token",
+        "locator": "POST /api/profiles/wren_{{uid}}/follow",
+        "note": "probe (auth-garbage): Authorization is a malformed token"
+      },
+      {
+        "id": "probe/edges-feed-03-reader-follows-writer/auth-wrong-scheme-authorization-uses-the-scheme-bearer",
+        "locator": "POST /api/profiles/wren_{{uid}}/follow",
+        "note": "probe (auth-wrong-scheme): Authorization uses the scheme Bearer"
+      },
+      {
+        "id": "probe/edges-feed-03-reader-follows-writer/unknown-id-resource-id-that-does-not-exist",
+        "locator": "POST /api/profiles/wren_rwa-does-not-exist-0/follow",
+        "note": "probe (unknown-id): resource id that does not exist"
+      },
+      {
+        "id": "probe/edges-feed-03-reader-follows-writer/unknown-id-resource-id-is-a-negative-number",
+        "locator": "POST /api/profiles/wren_-1/follow",
+        "note": "probe (unknown-id): resource id is a negative number"
+      },
+      {
+        "id": "probe/edges-fav-01-favorite/auth-missing-no-authorization-header",
+        "locator": "POST /api/articles/{{slug_ord1}}/favorite",
+        "note": "probe (auth-missing): no Authorization header"
+      },
+      {
+        "id": "probe/edges-fav-01-favorite/auth-garbage-authorization-is-a-malformed-token",
+        "locator": "POST /api/articles/{{slug_ord1}}/favorite",
+        "note": "probe (auth-garbage): Authorization is a malformed token"
+      },
+      {
+        "id": "probe/edges-fav-01-favorite/auth-wrong-scheme-authorization-uses-the-scheme-bearer",
+        "locator": "POST /api/articles/{{slug_ord1}}/favorite",
+        "note": "probe (auth-wrong-scheme): Authorization uses the scheme Bearer"
+      },
+      {
+        "id": "probe/edges-fav-01-favorite/unknown-id-resource-id-that-does-not-exist",
+        "locator": "POST /api/articles/rwa-does-not-exist-0/favorite",
+        "note": "probe (unknown-id): resource id that does not exist"
+      },
+      {
+        "id": "probe/edges-fav-01-favorite/unknown-id-resource-id-is-a-negative-number",
+        "locator": "POST /api/articles/-1/favorite",
+        "note": "probe (unknown-id): resource id is a negative number"
+      },
+      {
+        "id": "probe/edges-fav-02-get-favorited/auth-missing-no-authorization-header",
+        "locator": "GET /api/articles/{{slug_ord1}}",
+        "note": "probe (auth-missing): no Authorization header"
+      },
+      {
+        "id": "probe/edges-fav-02-get-favorited/auth-garbage-authorization-is-a-malformed-token",
+        "locator": "GET /api/articles/{{slug_ord1}}",
+        "note": "probe (auth-garbage): Authorization is a malformed token"
+      },
+      {
+        "id": "probe/edges-fav-02-get-favorited/auth-wrong-scheme-authorization-uses-the-scheme-bearer",
+        "locator": "GET /api/articles/{{slug_ord1}}",
+        "note": "probe (auth-wrong-scheme): Authorization uses the scheme Bearer"
+      },
+      {
+        "id": "probe/edges-fav-02-get-favorited/unknown-id-resource-id-that-does-not-exist",
+        "locator": "GET /api/articles/rwa-does-not-exist-0",
+        "note": "probe (unknown-id): resource id that does not exist"
+      },
+      {
+        "id": "probe/edges-fav-02-get-favorited/unknown-id-resource-id-is-a-negative-number",
+        "locator": "GET /api/articles/-1",
+        "note": "probe (unknown-id): resource id is a negative number"
+      },
+      {
+        "id": "probe/edges-fav-03-unfavorite/auth-missing-no-authorization-header",
+        "locator": "DELETE /api/articles/{{slug_ord1}}/favorite",
+        "note": "probe (auth-missing): no Authorization header"
+      },
+      {
+        "id": "probe/edges-fav-03-unfavorite/auth-garbage-authorization-is-a-malformed-token",
+        "locator": "DELETE /api/articles/{{slug_ord1}}/favorite",
+        "note": "probe (auth-garbage): Authorization is a malformed token"
+      },
+      {
+        "id": "probe/edges-fav-03-unfavorite/auth-wrong-scheme-authorization-uses-the-scheme-bearer",
+        "locator": "DELETE /api/articles/{{slug_ord1}}/favorite",
+        "note": "probe (auth-wrong-scheme): Authorization uses the scheme Bearer"
+      },
+      {
+        "id": "probe/edges-fav-03-unfavorite/unknown-id-resource-id-that-does-not-exist",
+        "locator": "DELETE /api/articles/rwa-does-not-exist-0/favorite",
+        "note": "probe (unknown-id): resource id that does not exist"
+      },
+      {
+        "id": "probe/edges-fav-03-unfavorite/unknown-id-resource-id-is-a-negative-number",
+        "locator": "DELETE /api/articles/-1/favorite",
+        "note": "probe (unknown-id): resource id is a negative number"
+      },
+      {
+        "id": "probe/edges-proto-01-delete-on-tags/method-unsupported-put-on-a-delete-route",
+        "locator": "PUT /api/tags",
+        "note": "probe (method-unsupported): PUT on a DELETE route"
+      },
+      {
+        "id": "probe/edges-proto-02-put-on-register/body-empty-object-body-is",
+        "locator": "PUT /api/users",
+        "note": "probe (body-empty-object): body is {}"
+      },
+      {
+        "id": "probe/edges-proto-02-put-on-register/body-bad-json-body-is-not-valid-json",
+        "locator": "PUT /api/users",
+        "note": "probe (body-bad-json): body is not valid JSON"
+      },
+      {
+        "id": "probe/edges-proto-02-put-on-register/body-null-body-is-null",
+        "locator": "PUT /api/users",
+        "note": "probe (body-null): body is null"
+      },
+      {
+        "id": "probe/edges-proto-02-put-on-register/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+        "locator": "PUT /api/users",
+        "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
+        "id": "probe/edges-proto-02-put-on-register/body-no-content-type-sent-without-content-type",
+        "locator": "PUT /api/users",
+        "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/edges-proto-02-put-on-register/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PUT /api/users",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/edges-proto-02-put-on-register/field-missing-user-username-omitted",
+        "locator": "PUT /api/users",
+        "note": "probe (field-missing): user.username omitted"
+      },
+      {
+        "id": "probe/edges-proto-02-put-on-register/field-null-user-username-is-null",
+        "locator": "PUT /api/users",
+        "note": "probe (field-null): user.username is null"
+      },
+      {
+        "id": "probe/edges-proto-02-put-on-register/field-wrong-type-user-username-has-the-wrong-type",
+        "locator": "PUT /api/users",
+        "note": "probe (field-wrong-type): user.username has the wrong type"
       },
       {
         "id": "probe/unknown-route",
@@ -2140,6 +2490,36 @@
         "id": "permission:DELETE /api/profiles/carol{{uid}}/follow",
         "locator": "DELETE /api/profiles/carol{{uid}}/follow",
         "note": "roles: anon, other-user, as-written"
+      },
+      {
+        "id": "permission:POST /api/profiles/wren_{{uid}}/follow",
+        "locator": "POST /api/profiles/wren_{{uid}}/follow",
+        "note": "roles: anon, other-user, as-written"
+      },
+      {
+        "id": "permission:POST /api/articles/{{slug_ord1}}/favorite",
+        "locator": "POST /api/articles/{{slug_ord1}}/favorite",
+        "note": "roles: anon, other-user, as-written"
+      },
+      {
+        "id": "permission:GET /api/articles/{{slug_ord1}}",
+        "locator": "GET /api/articles/{{slug_ord1}}",
+        "note": "roles: anon, other-user, as-written"
+      },
+      {
+        "id": "permission:DELETE /api/articles/{{slug_ord1}}/favorite",
+        "locator": "DELETE /api/articles/{{slug_ord1}}/favorite",
+        "note": "roles: anon, other-user, as-written"
+      },
+      {
+        "id": "permission:DELETE /api/tags",
+        "locator": "DELETE /api/tags",
+        "note": "roles: anon, other-user, as-written"
+      },
+      {
+        "id": "permission:PUT /api/users",
+        "locator": "PUT /api/users",
+        "note": "roles: anon, other-user, as-written"
       }
     ]
   },
@@ -2147,7 +2527,7 @@
     "status": "measured",
     "method": "laravel was run 2 times from a clean reset with the same corpus and run id; the runs were compared with the same comparators",
     "runs": 2,
-    "total": 403,
+    "total": 479,
     "differing": 0,
     "note": "No request differed between runs of the original: the normalisation is sufficient for this corpus."
   },
@@ -4056,6 +4436,306 @@
       ]
     },
     {
+      "id": "edges/case-01-register-mixed-case",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/case-02-login-as-typed",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/case-03-login-email-lower-case",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/case-04-login-email-upper-case",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/case-05-login-password-lower-case",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/case-06-login-password-upper-case",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/case-07-current-user",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/case-08-register-same-email-other-case",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/feed-01-register-writer",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/feed-02-register-reader",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/feed-03-reader-follows-writer",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/feed-04-article-one",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/feed-05-article-two",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/feed-06-article-three",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/feed-07-feed",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/feed-08-feed-page-two",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/feed-09-list-by-author",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/feed-10-list-by-author-page",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/tag-01-filter-prefix-tag",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/tag-02-filter-longer-tag",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/tag-03-filter-tag-prefix-only",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/fav-01-favorite",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/fav-02-get-favorited",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/fav-03-unfavorite",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/fav-04-get-after-unfavorite",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/fav-05-list-favorited-after-unfavorite",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/proto-01-delete-on-tags",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 405,
+        "newStatus": 405,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/proto-02-put-on-register",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 405,
+        "newStatus": 405,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/proto-03-register-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/proto-04-login-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/articles-01-setup-register/body-empty-object-body-is",
       "status": "pass",
       "iterations": 1,
@@ -4106,6 +4786,16 @@
       }
     },
     {
+      "id": "probe/articles-01-setup-register/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/articles-01-setup-register/field-missing-user-username-omitted",
       "status": "pass",
       "iterations": 1,
@@ -4132,6 +4822,16 @@
       "metrics": {
         "oldStatus": 422,
         "newStatus": 422,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/articles-01-setup-register/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 405,
+        "newStatus": 405,
         "findings": []
       }
     },
@@ -4216,6 +4916,26 @@
       }
     },
     {
+      "id": "probe/articles-02-create-article-with-tags/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/articles-02-create-article-with-tags/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 405,
+        "newStatus": 405,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/articles-03-list-all-articles/pagination-limit-0",
       "status": "pass",
       "iterations": 1,
@@ -4262,16 +4982,6 @@
       "metrics": {
         "oldStatus": 422,
         "newStatus": 422,
-        "findings": []
-      }
-    },
-    {
-      "id": "probe/articles-03-list-all-articles/method-unsupported-delete-on-a-get-route",
-      "status": "pass",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 405,
-        "newStatus": 405,
         "findings": []
       }
     },
@@ -4367,6 +5077,16 @@
     },
     {
       "id": "probe/articles-10-update-article-body/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/articles-10-update-article-body/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -4476,6 +5196,16 @@
       }
     },
     {
+      "id": "probe/auth-02-login/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/auth-02-login/field-missing-user-email-omitted",
       "status": "pass",
       "iterations": 1,
@@ -4502,6 +5232,16 @@
       "metrics": {
         "oldStatus": 422,
         "newStatus": 422,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/auth-02-login/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 405,
+        "newStatus": 405,
         "findings": []
       }
     },
@@ -4586,6 +5326,16 @@
       }
     },
     {
+      "id": "probe/auth-03-get-current-user/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 405,
+        "newStatus": 405,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/auth-04-update-user/auth-missing-no-authorization-header",
       "status": "pass",
       "iterations": 1,
@@ -4666,6 +5416,16 @@
       }
     },
     {
+      "id": "probe/auth-04-update-user/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/comments-03-create-comment/auth-missing-no-authorization-header",
       "status": "pass",
       "iterations": 1,
@@ -4737,6 +5497,16 @@
     },
     {
       "id": "probe/comments-03-create-comment/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/comments-03-create-comment/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -4976,6 +5746,16 @@
       }
     },
     {
+      "id": "probe/errors-articles-03-update-no-auth/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/errors-articles-03-update-no-auth/field-missing-article-body-omitted",
       "status": "pass",
       "iterations": 1,
@@ -4997,6 +5777,16 @@
     },
     {
       "id": "probe/errors-articles-03-update-no-auth/field-wrong-type-article-body-has-the-wrong-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/errors-articles-03-update-no-auth/method-unsupported-delete-on-a-put-route",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -5167,6 +5957,16 @@
     },
     {
       "id": "probe/errors-articles-14-update-unknown-slug/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/errors-articles-14-update-unknown-slug/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -5436,6 +6236,16 @@
       }
     },
     {
+      "id": "probe/errors-comments-01-post-comment-no-auth/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/errors-comments-01-post-comment-no-auth/field-missing-comment-body-omitted",
       "status": "pass",
       "iterations": 1,
@@ -5462,6 +6272,16 @@
       "metrics": {
         "oldStatus": 401,
         "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/errors-comments-01-post-comment-no-auth/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 405,
+        "newStatus": 405,
         "findings": []
       }
     },
@@ -5547,6 +6367,16 @@
     },
     {
       "id": "probe/errors-comments-06-post-comment-on-unknown-article/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/errors-comments-06-post-comment-on-unknown-article/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -6296,6 +7126,16 @@
       }
     },
     {
+      "id": "probe/fx-dave-comments/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/fx-dave-deletes-comment/auth-missing-no-authorization-header",
       "status": "pass",
       "iterations": 1,
@@ -6396,6 +7236,306 @@
       }
     },
     {
+      "id": "probe/edges-feed-03-reader-follows-writer/auth-missing-no-authorization-header",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edges-feed-03-reader-follows-writer/auth-garbage-authorization-is-a-malformed-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edges-feed-03-reader-follows-writer/auth-wrong-scheme-authorization-uses-the-scheme-bearer",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edges-feed-03-reader-follows-writer/unknown-id-resource-id-that-does-not-exist",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edges-feed-03-reader-follows-writer/unknown-id-resource-id-is-a-negative-number",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edges-fav-01-favorite/auth-missing-no-authorization-header",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edges-fav-01-favorite/auth-garbage-authorization-is-a-malformed-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edges-fav-01-favorite/auth-wrong-scheme-authorization-uses-the-scheme-bearer",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edges-fav-01-favorite/unknown-id-resource-id-that-does-not-exist",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edges-fav-01-favorite/unknown-id-resource-id-is-a-negative-number",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edges-fav-02-get-favorited/auth-missing-no-authorization-header",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edges-fav-02-get-favorited/auth-garbage-authorization-is-a-malformed-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edges-fav-02-get-favorited/auth-wrong-scheme-authorization-uses-the-scheme-bearer",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edges-fav-02-get-favorited/unknown-id-resource-id-that-does-not-exist",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edges-fav-02-get-favorited/unknown-id-resource-id-is-a-negative-number",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edges-fav-03-unfavorite/auth-missing-no-authorization-header",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edges-fav-03-unfavorite/auth-garbage-authorization-is-a-malformed-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edges-fav-03-unfavorite/auth-wrong-scheme-authorization-uses-the-scheme-bearer",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edges-fav-03-unfavorite/unknown-id-resource-id-that-does-not-exist",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edges-fav-03-unfavorite/unknown-id-resource-id-is-a-negative-number",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edges-proto-01-delete-on-tags/method-unsupported-put-on-a-delete-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 405,
+        "newStatus": 405,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edges-proto-02-put-on-register/body-empty-object-body-is",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 405,
+        "newStatus": 405,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edges-proto-02-put-on-register/body-bad-json-body-is-not-valid-json",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 405,
+        "newStatus": 405,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edges-proto-02-put-on-register/body-null-body-is-null",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 405,
+        "newStatus": 405,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edges-proto-02-put-on-register/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 405,
+        "newStatus": 405,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edges-proto-02-put-on-register/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 405,
+        "newStatus": 405,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edges-proto-02-put-on-register/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 405,
+        "newStatus": 405,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edges-proto-02-put-on-register/field-missing-user-username-omitted",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 405,
+        "newStatus": 405,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edges-proto-02-put-on-register/field-null-user-username-is-null",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 405,
+        "newStatus": 405,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edges-proto-02-put-on-register/field-wrong-type-user-username-has-the-wrong-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 405,
+        "newStatus": 405,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/unknown-route",
       "status": "pass",
       "iterations": 1,
@@ -6411,13 +7551,13 @@
       "iterations": 1,
       "metrics": {
         "old": {
-          "raw": 19,
-          "live": 19,
+          "raw": 23,
+          "live": 23,
           "softDeleted": 0
         },
         "new": {
-          "raw": 19,
-          "live": 19,
+          "raw": 23,
+          "live": 23,
           "softDeleted": 0
         },
         "findings": []
@@ -6429,13 +7569,13 @@
       "iterations": 1,
       "metrics": {
         "old": {
-          "raw": 1,
-          "live": 1,
+          "raw": 4,
+          "live": 4,
           "softDeleted": 0
         },
         "new": {
-          "raw": 1,
-          "live": 1,
+          "raw": 4,
+          "live": 4,
           "softDeleted": 0
         },
         "findings": []
@@ -6465,13 +7605,13 @@
       "iterations": 1,
       "metrics": {
         "old": {
-          "raw": 0,
-          "live": 0,
+          "raw": 1,
+          "live": 1,
           "softDeleted": 0
         },
         "new": {
-          "raw": 0,
-          "live": 0,
+          "raw": 1,
+          "live": 1,
           "softDeleted": 0
         },
         "findings": []
@@ -6501,13 +7641,13 @@
       "iterations": 1,
       "metrics": {
         "old": {
-          "raw": 5,
-          "live": 5,
+          "raw": 7,
+          "live": 7,
           "softDeleted": 0
         },
         "new": {
-          "raw": 5,
-          "live": 5,
+          "raw": 7,
+          "live": 7,
           "softDeleted": 0
         },
         "findings": []
@@ -7511,11 +8651,143 @@
         },
         "findings": []
       }
+    },
+    {
+      "id": "permission:POST /api/profiles/wren_{{uid}}/follow",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 401,
+            "new": 401
+          },
+          "other-user": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:POST /api/articles/{{slug_ord1}}/favorite",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 401,
+            "new": 401
+          },
+          "other-user": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /api/articles/{{slug_ord1}}",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "other-user": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:DELETE /api/articles/{{slug_ord1}}/favorite",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 401,
+            "new": 401
+          },
+          "other-user": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:DELETE /api/tags",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 405,
+            "new": 405
+          },
+          "other-user": {
+            "old": 405,
+            "new": 405
+          },
+          "as-written": {
+            "old": 405,
+            "new": 405
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:PUT /api/users",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 405,
+            "new": 405
+          },
+          "other-user": {
+            "old": 405,
+            "new": 405
+          },
+          "as-written": {
+            "old": 405,
+            "new": 405
+          }
+        },
+        "findings": []
+      }
     }
   ],
   "summary": {
-    "total": 455,
-    "pass": 455,
+    "total": 537,
+    "pass": 537,
     "candidate": 0,
     "close": 0,
     "fail": 0,
@@ -7537,8 +8809,8 @@
   ],
   "environment": {
     "tools": {
-      "node": "v22.23.5",
-      "rewrite-anything": "0.4.0-alpha.1",
+      "node": "v22.24.0",
+      "rewrite-anything": "0.4.0",
       "old": "laravel (http://127.0.0.1:18101)",
       "new": "express (http://127.0.0.1:18102)"
     }

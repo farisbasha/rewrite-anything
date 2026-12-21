@@ -1,6 +1,6 @@
 {
   "schema": "rewrite-anything/api-findings@0",
-  "generated": "2026-12-15T20:35:43.976Z",
+  "generated": "2026-12-21T12:03:34.938Z",
   "title": "RealWorld (Conduit): Flask to FastAPI",
   "verdict": "pass",
   "old": {
@@ -12,7 +12,7 @@
     "baseUrl": "http://127.0.0.1:18102"
   },
   "totals": {
-    "requests": 518,
+    "requests": 595,
     "findings": {
       "high": 0,
       "medium": 0,
@@ -24,7 +24,7 @@
   },
   "noiseFloor": {
     "runs": 1,
-    "total": 518,
+    "total": 595,
     "differing": 0,
     "steps": [],
     "ids": []
@@ -64,26 +64,26 @@
       {
         "table": "users",
         "old": {
-          "raw": 23,
-          "live": 23,
+          "raw": 27,
+          "live": 27,
           "softDeleted": 0
         },
         "new": {
-          "raw": 23,
-          "live": 23,
+          "raw": 27,
+          "live": 27,
           "softDeleted": 0
         }
       },
       {
         "table": "articles",
         "old": {
-          "raw": 9,
-          "live": 9,
+          "raw": 12,
+          "live": 12,
           "softDeleted": 0
         },
         "new": {
-          "raw": 9,
-          "live": 9,
+          "raw": 12,
+          "live": 12,
           "softDeleted": 0
         }
       },
@@ -103,13 +103,13 @@
       {
         "table": "follows",
         "old": {
-          "raw": 0,
-          "live": 0,
+          "raw": 1,
+          "live": 1,
           "softDeleted": 0
         },
         "new": {
-          "raw": 0,
-          "live": 0,
+          "raw": 1,
+          "live": 1,
           "softDeleted": 0
         }
       },
@@ -129,13 +129,13 @@
       {
         "table": "tags",
         "old": {
-          "raw": 7,
-          "live": 7,
+          "raw": 9,
+          "live": 9,
           "softDeleted": 0
         },
         "new": {
-          "raw": 7,
-          "live": 7,
+          "raw": 9,
+          "live": 9,
           "softDeleted": 0
         }
       }
@@ -757,6 +757,42 @@
             "new": {
               "status": 404,
               "access": "rejected"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/articles/{{slug_ord1}}",
+        "step": "edges/fav-02-get-favorited",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
             }
           }
         }

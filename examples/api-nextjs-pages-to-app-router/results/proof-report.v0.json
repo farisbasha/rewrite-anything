@@ -1,9 +1,9 @@
 {
   "schema": "rewrite-anything/proof-report@0",
-  "generated": "2026-12-18T09:42:07.773Z",
+  "generated": "2026-12-21T12:35:22.258Z",
   "tool": {
     "name": "rewrite-anything",
-    "version": "0.4.0-alpha.11"
+    "version": "0.4.0"
   },
   "title": "saas-starter-kit: Next.js Pages Router to App Router (route handlers and middleware)",
   "mode": "api",
@@ -20,7 +20,7 @@
     "covers": [
       "Status code, content type and these headers: content-type, location, refresh, www-authenticate, content-disposition, content-language, allow, accept, accept-patch, accept-post, accept-ranges, retry-after, access-control-allow-origin, access-control-allow-credentials, access-control-allow-methods, access-control-allow-headers, access-control-expose-headers, access-control-max-age, access-control-allow-private-network, cache-control, expires, pragma, vary, strict-transport-security, content-security-policy, content-security-policy-report-only, x-content-type-options, x-frame-options, referrer-policy, permissions-policy, cross-origin-opener-policy, cross-origin-embedder-policy, cross-origin-resource-policy",
       "JSON bodies after normalisation (ids, timestamps, tokens, uuids, values captured per side; 1 mask and 0 ignore rule(s); float tolerance 1e-9; extra fields in NEW reported)",
-      "71 corpus request(s) and 235 generated edge probe(s), replayed on both sides from a clean reset",
+      "71 corpus request(s) and 257 generated edge probe(s), replayed on both sides from a clean reset",
       "Database state after the run, through the logical mapping: tables users, teams, team_members, invitations, api_keys, password_resets, accounts",
       "Outbound side effects per request: email (SMTP sink); 0 captured on pages-router, 0 on app-router",
       "Access matrix: 37 endpoint(s) x roles anon, ada, bob, cara, as-written"
@@ -38,7 +38,7 @@
   },
   "corpus": {
     "kind": "requests",
-    "count": 350,
+    "count": 372,
     "items": [
       {
         "id": "health/get",
@@ -685,6 +685,11 @@
         "note": "probe (pagination): offset=-1"
       },
       {
+        "id": "probe/teams-get-ada/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /api/teams/acme",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
         "id": "probe/teams-get-unknown/auth-missing-no-cookie-header",
         "locator": "GET /api/teams/no-such-team",
         "note": "probe (auth-missing): no Cookie header"
@@ -725,6 +730,11 @@
         "note": "probe (pagination): offset=-1"
       },
       {
+        "id": "probe/teams-get-unknown/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /api/teams/no-such-team",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
         "id": "probe/teams-create/auth-missing-no-cookie-header",
         "locator": "POST /api/teams",
         "note": "probe (auth-missing): no Cookie header"
@@ -758,6 +768,11 @@
         "id": "probe/teams-create/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
         "locator": "POST /api/teams",
         "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
+        "id": "probe/teams-create/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/teams",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
       },
       {
         "id": "probe/teams-create/field-null-name-is-null",
@@ -800,6 +815,11 @@
         "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
       },
       {
+        "id": "probe/teams-method-not-allowed/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PATCH /api/teams",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
         "id": "probe/teams-method-not-allowed/field-null-name-is-null",
         "locator": "PATCH /api/teams",
         "note": "probe (field-null): name is null"
@@ -838,6 +858,11 @@
         "id": "probe/teams-update-bob/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
         "locator": "PUT /api/teams/acme",
         "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
+        "id": "probe/teams-update-bob/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PUT /api/teams/acme",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
       },
       {
         "id": "probe/teams-update-bob/field-missing-name-omitted",
@@ -885,6 +910,11 @@
         "note": "probe (pagination): offset=-1"
       },
       {
+        "id": "probe/teams-permissions-ada/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /api/teams/acme/permissions",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
         "id": "probe/members-role-bob-tries/auth-missing-no-cookie-header",
         "locator": "PATCH /api/teams/acme/members",
         "note": "probe (auth-missing): no Cookie header"
@@ -920,9 +950,19 @@
         "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
       },
       {
+        "id": "probe/members-role-bob-tries/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PATCH /api/teams/acme/members",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
         "id": "probe/members-role-bob-tries/field-missing-memberid-omitted",
         "locator": "PATCH /api/teams/acme/members",
         "note": "probe (field-missing): memberId omitted"
+      },
+      {
+        "id": "probe/members-role-bob-tries/method-unsupported-delete-on-a-patch-route",
+        "locator": "DELETE /api/teams/acme/members",
+        "note": "probe (method-unsupported): DELETE on a PATCH route"
       },
       {
         "id": "probe/members-remove-bob-tries/auth-missing-no-cookie-header",
@@ -960,11 +1000,6 @@
         "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
       },
       {
-        "id": "probe/members-leave-last-owner/method-unsupported-delete-on-a-put-route",
-        "locator": "DELETE /api/teams/acme/members",
-        "note": "probe (method-unsupported): DELETE on a PUT route"
-      },
-      {
         "id": "probe/members-method-not-allowed/auth-missing-no-cookie-header",
         "locator": "POST /api/teams/acme/members",
         "note": "probe (auth-missing): no Cookie header"
@@ -993,6 +1028,11 @@
         "id": "probe/members-method-not-allowed/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
         "locator": "POST /api/teams/acme/members",
         "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
+        "id": "probe/members-method-not-allowed/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/teams/acme/members",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
       },
       {
         "id": "probe/invitations-list-email/auth-missing-no-cookie-header",
@@ -1033,6 +1073,11 @@
         "id": "probe/invitations-list-email/pagination-offset-1",
         "locator": "GET /api/teams/acme/invitations?sentViaEmail=true&offset=-1",
         "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/invitations-list-email/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /api/teams/acme/invitations?sentViaEmail=true",
+        "note": "probe (method-unsupported): DELETE on a GET route"
       },
       {
         "id": "probe/invitations-get-token/pagination-limit-0",
@@ -1130,9 +1175,19 @@
         "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
       },
       {
+        "id": "probe/invitations-invite-member-cara-tries/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/teams/acme/invitations",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
         "id": "probe/invitations-invite-member-cara-tries/field-missing-email-omitted",
         "locator": "POST /api/teams/acme/invitations",
         "note": "probe (field-missing): email omitted"
+      },
+      {
+        "id": "probe/invitations-invite-member-cara-tries/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /api/teams/acme/invitations",
+        "note": "probe (method-unsupported): DELETE on a POST route"
       },
       {
         "id": "probe/invitations-accept-wrong-user/auth-missing-no-cookie-header",
@@ -1168,6 +1223,11 @@
         "id": "probe/invitations-accept-wrong-user/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
         "locator": "PUT /api/teams/acme/invitations",
         "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
+        "id": "probe/invitations-accept-wrong-user/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PUT /api/teams/acme/invitations",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
       },
       {
         "id": "probe/invitations-accept-wrong-user/field-null-invitetoken-is-null",
@@ -1235,6 +1295,11 @@
         "note": "probe (pagination): offset=-1"
       },
       {
+        "id": "probe/api-keys-list-ada/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /api/teams/acme/api-keys",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
         "id": "probe/api-keys-create/auth-missing-no-cookie-header",
         "locator": "POST /api/teams/acme/api-keys",
         "note": "probe (auth-missing): no Cookie header"
@@ -1268,6 +1333,11 @@
         "id": "probe/api-keys-create/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
         "locator": "POST /api/teams/acme/api-keys",
         "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
+        "id": "probe/api-keys-create/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/teams/acme/api-keys",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
       },
       {
         "id": "probe/api-keys-create/field-null-name-is-null",
@@ -1350,9 +1420,19 @@
         "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
       },
       {
+        "id": "probe/account-update-name/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PUT /api/users",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
         "id": "probe/account-update-name/field-null-name-is-null",
         "locator": "PUT /api/users",
         "note": "probe (field-null): name is null"
+      },
+      {
+        "id": "probe/account-update-name/method-unsupported-delete-on-a-put-route",
+        "locator": "DELETE /api/users",
+        "note": "probe (method-unsupported): DELETE on a PUT route"
       },
       {
         "id": "probe/account-password-wrong-current/auth-missing-no-cookie-header",
@@ -1390,9 +1470,19 @@
         "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
       },
       {
+        "id": "probe/account-password-wrong-current/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PUT /api/password",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
         "id": "probe/account-password-wrong-current/field-missing-currentpassword-omitted",
         "locator": "PUT /api/password",
         "note": "probe (field-missing): currentPassword omitted"
+      },
+      {
+        "id": "probe/account-password-wrong-current/method-unsupported-delete-on-a-put-route",
+        "locator": "DELETE /api/password",
+        "note": "probe (method-unsupported): DELETE on a PUT route"
       },
       {
         "id": "probe/join-new/body-empty-object-body-is",
@@ -1420,6 +1510,11 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/join-new/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/auth/join",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
         "id": "probe/join-new/field-missing-name-omitted",
         "locator": "POST /api/auth/join",
         "note": "probe (field-missing): name omitted"
@@ -1433,6 +1528,11 @@
         "id": "probe/join-new/field-wrong-type-name-has-the-wrong-type",
         "locator": "POST /api/auth/join",
         "note": "probe (field-wrong-type): name has the wrong type"
+      },
+      {
+        "id": "probe/join-new/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /api/auth/join",
+        "note": "probe (method-unsupported): DELETE on a POST route"
       },
       {
         "id": "probe/forgot-known/body-empty-object-body-is",
@@ -1460,6 +1560,11 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/forgot-known/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/auth/forgot-password",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
         "id": "probe/forgot-known/field-null-email-is-null",
         "locator": "POST /api/auth/forgot-password",
         "note": "probe (field-null): email is null"
@@ -1473,6 +1578,11 @@
         "id": "probe/forgot-known/field-empty-string-email-is",
         "locator": "POST /api/auth/forgot-password",
         "note": "probe (field-empty-string): email is \"\""
+      },
+      {
+        "id": "probe/forgot-known/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /api/auth/forgot-password",
+        "note": "probe (method-unsupported): DELETE on a POST route"
       },
       {
         "id": "probe/teams-delete-bob-lab-ada-tries/auth-missing-no-cookie-header",
@@ -1718,7 +1828,7 @@
     "status": "measured",
     "method": "pages-router was run 2 times from a clean reset with the same corpus and run id; the runs were compared with the same comparators",
     "runs": 2,
-    "total": 306,
+    "total": 328,
     "differing": 0,
     "note": "No request differed between runs of the original: the normalisation is sufficient for this corpus."
   },
@@ -4215,6 +4325,16 @@
       ]
     },
     {
+      "id": "probe/teams-get-ada/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 307,
+        "newStatus": 307,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/teams-get-unknown/auth-missing-no-cookie-header",
       "status": "pass",
       "iterations": 1,
@@ -4355,6 +4475,16 @@
       ]
     },
     {
+      "id": "probe/teams-get-unknown/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 307,
+        "newStatus": 307,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/teams-create/auth-missing-no-cookie-header",
       "status": "pass",
       "iterations": 1,
@@ -4467,6 +4597,26 @@
             "severity": "low",
             "category": "header",
             "summary": "POST /api/teams (sent as application/x-www-form-urlencoded): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
+          }
+        ]
+      },
+      "reasons": [
+        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
+      ]
+    },
+    {
+      "id": "probe/teams-create/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": [
+          {
+            "id": "response:probe/teams-create/media-type-unsupported-json-body-sent-as-text-plain:header:vary",
+            "severity": "low",
+            "category": "header",
+            "summary": "POST /api/teams (JSON body sent as text/plain): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
           }
         ]
       },
@@ -4615,6 +4765,26 @@
       ]
     },
     {
+      "id": "probe/teams-method-not-allowed/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 405,
+        "newStatus": 405,
+        "findings": [
+          {
+            "id": "response:probe/teams-method-not-allowed/media-type-unsupported-json-body-sent-as-text-plain:header:vary",
+            "severity": "low",
+            "category": "header",
+            "summary": "PATCH /api/teams (JSON body sent as text/plain): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
+          }
+        ]
+      },
+      "reasons": [
+        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
+      ]
+    },
+    {
       "id": "probe/teams-method-not-allowed/field-null-name-is-null",
       "status": "close",
       "iterations": 1,
@@ -4747,6 +4917,26 @@
             "severity": "low",
             "category": "header",
             "summary": "PUT /api/teams/acme (sent as application/x-www-form-urlencoded): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
+          }
+        ]
+      },
+      "reasons": [
+        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
+      ]
+    },
+    {
+      "id": "probe/teams-update-bob/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": [
+          {
+            "id": "response:probe/teams-update-bob/media-type-unsupported-json-body-sent-as-text-plain:header:vary",
+            "severity": "low",
+            "category": "header",
+            "summary": "PUT /api/teams/acme (JSON body sent as text/plain): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
           }
         ]
       },
@@ -4915,6 +5105,16 @@
       ]
     },
     {
+      "id": "probe/teams-permissions-ada/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 307,
+        "newStatus": 307,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/members-role-bob-tries/auth-missing-no-cookie-header",
       "status": "pass",
       "iterations": 1,
@@ -5035,6 +5235,26 @@
       ]
     },
     {
+      "id": "probe/members-role-bob-tries/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": [
+          {
+            "id": "response:probe/members-role-bob-tries/media-type-unsupported-json-body-sent-as-text-plain:header:vary",
+            "severity": "low",
+            "category": "header",
+            "summary": "PATCH /api/teams/acme/members (JSON body sent as text/plain): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
+          }
+        ]
+      },
+      "reasons": [
+        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
+      ]
+    },
+    {
       "id": "probe/members-role-bob-tries/field-missing-memberid-omitted",
       "status": "close",
       "iterations": 1,
@@ -5053,6 +5273,16 @@
       "reasons": [
         "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
       ]
+    },
+    {
+      "id": "probe/members-role-bob-tries/method-unsupported-delete-on-a-patch-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 307,
+        "newStatus": 307,
+        "findings": []
+      }
     },
     {
       "id": "probe/members-remove-bob-tries/auth-missing-no-cookie-header",
@@ -5143,16 +5373,6 @@
       "reasons": [
         "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
       ]
-    },
-    {
-      "id": "probe/members-leave-last-owner/method-unsupported-delete-on-a-put-route",
-      "status": "pass",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 307,
-        "newStatus": 307,
-        "findings": []
-      }
     },
     {
       "id": "probe/members-method-not-allowed/auth-missing-no-cookie-header",
@@ -5247,6 +5467,26 @@
             "severity": "low",
             "category": "header",
             "summary": "POST /api/teams/acme/members (sent as application/x-www-form-urlencoded): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
+          }
+        ]
+      },
+      "reasons": [
+        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
+      ]
+    },
+    {
+      "id": "probe/members-method-not-allowed/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 405,
+        "newStatus": 405,
+        "findings": [
+          {
+            "id": "response:probe/members-method-not-allowed/media-type-unsupported-json-body-sent-as-text-plain:header:vary",
+            "severity": "low",
+            "category": "header",
+            "summary": "POST /api/teams/acme/members (JSON body sent as text/plain): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
           }
         ]
       },
@@ -5393,6 +5633,16 @@
       "reasons": [
         "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
       ]
+    },
+    {
+      "id": "probe/invitations-list-email/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 307,
+        "newStatus": 307,
+        "findings": []
+      }
     },
     {
       "id": "probe/invitations-get-token/pagination-limit-0",
@@ -5755,6 +6005,26 @@
       ]
     },
     {
+      "id": "probe/invitations-invite-member-cara-tries/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": [
+          {
+            "id": "response:probe/invitations-invite-member-cara-tries/media-type-unsupported-json-body-sent-as-text-plain:header:vary",
+            "severity": "low",
+            "category": "header",
+            "summary": "POST /api/teams/acme/invitations (JSON body sent as text/plain): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
+          }
+        ]
+      },
+      "reasons": [
+        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
+      ]
+    },
+    {
       "id": "probe/invitations-invite-member-cara-tries/field-missing-email-omitted",
       "status": "close",
       "iterations": 1,
@@ -5773,6 +6043,16 @@
       "reasons": [
         "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
       ]
+    },
+    {
+      "id": "probe/invitations-invite-member-cara-tries/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 307,
+        "newStatus": 307,
+        "findings": []
+      }
     },
     {
       "id": "probe/invitations-accept-wrong-user/auth-missing-no-cookie-header",
@@ -5887,6 +6167,26 @@
             "severity": "low",
             "category": "header",
             "summary": "PUT /api/teams/acme/invitations (sent as application/x-www-form-urlencoded): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
+          }
+        ]
+      },
+      "reasons": [
+        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
+      ]
+    },
+    {
+      "id": "probe/invitations-accept-wrong-user/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": [
+          {
+            "id": "response:probe/invitations-accept-wrong-user/media-type-unsupported-json-body-sent-as-text-plain:header:vary",
+            "severity": "low",
+            "category": "header",
+            "summary": "PUT /api/teams/acme/invitations (JSON body sent as text/plain): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
           }
         ]
       },
@@ -6105,6 +6405,16 @@
       ]
     },
     {
+      "id": "probe/api-keys-list-ada/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 307,
+        "newStatus": 307,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/api-keys-create/auth-missing-no-cookie-header",
       "status": "pass",
       "iterations": 1,
@@ -6217,6 +6527,26 @@
             "severity": "low",
             "category": "header",
             "summary": "POST /api/teams/acme/api-keys (sent as application/x-www-form-urlencoded): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
+          }
+        ]
+      },
+      "reasons": [
+        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
+      ]
+    },
+    {
+      "id": "probe/api-keys-create/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": [
+          {
+            "id": "response:probe/api-keys-create/media-type-unsupported-json-body-sent-as-text-plain:header:vary",
+            "severity": "low",
+            "category": "header",
+            "summary": "POST /api/teams/acme/api-keys (JSON body sent as text/plain): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
           }
         ]
       },
@@ -6465,6 +6795,26 @@
       ]
     },
     {
+      "id": "probe/account-update-name/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": [
+          {
+            "id": "response:probe/account-update-name/media-type-unsupported-json-body-sent-as-text-plain:header:vary",
+            "severity": "low",
+            "category": "header",
+            "summary": "PUT /api/users (JSON body sent as text/plain): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
+          }
+        ]
+      },
+      "reasons": [
+        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
+      ]
+    },
+    {
       "id": "probe/account-update-name/field-null-name-is-null",
       "status": "close",
       "iterations": 1,
@@ -6483,6 +6833,16 @@
       "reasons": [
         "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
       ]
+    },
+    {
+      "id": "probe/account-update-name/method-unsupported-delete-on-a-put-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 307,
+        "newStatus": 307,
+        "findings": []
+      }
     },
     {
       "id": "probe/account-password-wrong-current/auth-missing-no-cookie-header",
@@ -6605,6 +6965,26 @@
       ]
     },
     {
+      "id": "probe/account-password-wrong-current/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": [
+          {
+            "id": "response:probe/account-password-wrong-current/media-type-unsupported-json-body-sent-as-text-plain:header:vary",
+            "severity": "low",
+            "category": "header",
+            "summary": "PUT /api/password (JSON body sent as text/plain): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
+          }
+        ]
+      },
+      "reasons": [
+        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
+      ]
+    },
+    {
       "id": "probe/account-password-wrong-current/field-missing-currentpassword-omitted",
       "status": "close",
       "iterations": 1,
@@ -6623,6 +7003,16 @@
       "reasons": [
         "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
       ]
+    },
+    {
+      "id": "probe/account-password-wrong-current/method-unsupported-delete-on-a-put-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 307,
+        "newStatus": 307,
+        "findings": []
+      }
     },
     {
       "id": "probe/join-new/body-empty-object-body-is",
@@ -6725,6 +7115,26 @@
       ]
     },
     {
+      "id": "probe/join-new/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": [
+          {
+            "id": "response:probe/join-new/media-type-unsupported-json-body-sent-as-text-plain:header:vary",
+            "severity": "low",
+            "category": "header",
+            "summary": "POST /api/auth/join (JSON body sent as text/plain): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
+          }
+        ]
+      },
+      "reasons": [
+        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
+      ]
+    },
+    {
       "id": "probe/join-new/field-missing-name-omitted",
       "status": "close",
       "iterations": 1,
@@ -6777,6 +7187,26 @@
             "severity": "low",
             "category": "header",
             "summary": "POST /api/auth/join (name has the wrong type): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
+          }
+        ]
+      },
+      "reasons": [
+        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
+      ]
+    },
+    {
+      "id": "probe/join-new/method-unsupported-delete-on-a-post-route",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 405,
+        "newStatus": 405,
+        "findings": [
+          {
+            "id": "response:probe/join-new/method-unsupported-delete-on-a-post-route:header:vary",
+            "severity": "low",
+            "category": "header",
+            "summary": "DELETE /api/auth/join (DELETE on a POST route): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
           }
         ]
       },
@@ -6885,6 +7315,26 @@
       ]
     },
     {
+      "id": "probe/forgot-known/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": [
+          {
+            "id": "response:probe/forgot-known/media-type-unsupported-json-body-sent-as-text-plain:header:vary",
+            "severity": "low",
+            "category": "header",
+            "summary": "POST /api/auth/forgot-password (JSON body sent as text/plain): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
+          }
+        ]
+      },
+      "reasons": [
+        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
+      ]
+    },
+    {
       "id": "probe/forgot-known/field-null-email-is-null",
       "status": "close",
       "iterations": 1,
@@ -6937,6 +7387,26 @@
             "severity": "low",
             "category": "header",
             "summary": "POST /api/auth/forgot-password (email is \"\"): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
+          }
+        ]
+      },
+      "reasons": [
+        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
+      ]
+    },
+    {
+      "id": "probe/forgot-known/method-unsupported-delete-on-a-post-route",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 405,
+        "newStatus": 405,
+        "findings": [
+          {
+            "id": "response:probe/forgot-known/method-unsupported-delete-on-a-post-route:header:vary",
+            "severity": "low",
+            "category": "header",
+            "summary": "DELETE /api/auth/forgot-password (DELETE on a POST route): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
           }
         ]
       },
@@ -8242,10 +8712,10 @@
     }
   ],
   "summary": {
-    "total": 350,
-    "pass": 129,
+    "total": 372,
+    "pass": 137,
     "candidate": 0,
-    "close": 221,
+    "close": 235,
     "fail": 0,
     "verdict": "fail"
   },
@@ -8253,7 +8723,7 @@
   "environment": {
     "tools": {
       "node": "v22.24.0",
-      "rewrite-anything": "0.4.0-alpha.11",
+      "rewrite-anything": "0.4.0",
       "old": "pages-router (http://127.0.0.1:18301)",
       "new": "app-router (http://127.0.0.1:18302)"
     }

@@ -1,6 +1,6 @@
 {
   "schema": "rewrite-anything/api-findings@0",
-  "generated": "2026-12-16T19:18:57.114Z",
+  "generated": "2026-12-21T11:57:26.573Z",
   "title": "RealWorld (Conduit): Django Ninja to FastAPI",
   "verdict": "pass",
   "old": {
@@ -12,7 +12,7 @@
     "baseUrl": "http://127.0.0.1:18222"
   },
   "totals": {
-    "requests": 401,
+    "requests": 477,
     "findings": {
       "high": 0,
       "medium": 0,
@@ -24,7 +24,7 @@
   },
   "noiseFloor": {
     "runs": 1,
-    "total": 401,
+    "total": 477,
     "differing": 0,
     "steps": [],
     "ids": []
@@ -37,52 +37,52 @@
       {
         "table": "users",
         "old": {
-          "raw": 19,
-          "live": 19,
+          "raw": 24,
+          "live": 24,
           "softDeleted": 0
         },
         "new": {
-          "raw": 19,
-          "live": 19,
+          "raw": 24,
+          "live": 24,
           "softDeleted": 0
         }
       },
       {
         "table": "articles",
         "old": {
-          "raw": 4,
-          "live": 4,
+          "raw": 7,
+          "live": 7,
           "softDeleted": 0
         },
         "new": {
-          "raw": 4,
-          "live": 4,
+          "raw": 7,
+          "live": 7,
           "softDeleted": 0
         }
       },
       {
         "table": "comments",
         "old": {
-          "raw": 8,
-          "live": 7,
+          "raw": 6,
+          "live": 5,
           "softDeleted": 1
         },
         "new": {
-          "raw": 8,
-          "live": 7,
+          "raw": 6,
+          "live": 5,
           "softDeleted": 1
         }
       },
       {
         "table": "follows",
         "old": {
-          "raw": 0,
-          "live": 0,
+          "raw": 1,
+          "live": 1,
           "softDeleted": 0
         },
         "new": {
-          "raw": 0,
-          "live": 0,
+          "raw": 1,
+          "live": 1,
           "softDeleted": 0
         }
       },
@@ -102,13 +102,13 @@
       {
         "table": "tags",
         "old": {
-          "raw": 5,
-          "live": 5,
+          "raw": 7,
+          "live": 7,
           "softDeleted": 0
         },
         "new": {
-          "raw": 5,
-          "live": 5,
+          "raw": 7,
+          "live": 7,
           "softDeleted": 0
         }
       }
@@ -117,8 +117,8 @@
       {
         "name": "sessions",
         "description": "jwt-ninja session rows (one per issued token)",
-        "old": 50,
-        "new": 50
+        "old": 59,
+        "new": 59
       },
       {
         "name": "users_without_session",
@@ -1790,17 +1790,233 @@
             }
           }
         }
+      },
+      {
+        "endpoint": "POST /api/profiles/wren_{{uid}}/follow",
+        "step": "edges/feed-03-reader-follows-writer",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 401,
+              "access": "denied"
+            },
+            "new": {
+              "status": 401,
+              "access": "denied"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "POST /api/articles/{{slug_ord1}}/favorite",
+        "step": "edges/fav-01-favorite",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 401,
+              "access": "denied"
+            },
+            "new": {
+              "status": 401,
+              "access": "denied"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/articles/{{slug_ord1}}",
+        "step": "edges/fav-02-get-favorited",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "DELETE /api/articles/{{slug_ord1}}/favorite",
+        "step": "edges/fav-03-unfavorite",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 401,
+              "access": "denied"
+            },
+            "new": {
+              "status": 401,
+              "access": "denied"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "DELETE /api/tags",
+        "step": "edges/proto-01-delete-on-tags",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 405,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 405,
+              "access": "rejected"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 405,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 405,
+              "access": "rejected"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 405,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 405,
+              "access": "rejected"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "PUT /api/users",
+        "step": "edges/proto-02-put-on-register",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 405,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 405,
+              "access": "rejected"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 405,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 405,
+              "access": "rejected"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 405,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 405,
+              "access": "rejected"
+            }
+          }
+        }
       }
     ]
   },
   "sideEffects": {
     "old": {
-      "email": 12,
-      "http": 16
+      "email": 11,
+      "http": 20
     },
     "new": {
-      "email": 12,
-      "http": 16
+      "email": 11,
+      "http": 20
     }
   },
   "unusedWaivers": [],

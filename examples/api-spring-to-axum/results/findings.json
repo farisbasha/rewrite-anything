@@ -1,6 +1,6 @@
 {
   "schema": "rewrite-anything/api-findings@0",
-  "generated": "2026-12-17T08:34:28.505Z",
+  "generated": "2026-12-21T13:00:42.823Z",
   "title": "RealWorld (Conduit): Spring Boot to Axum",
   "verdict": "pass",
   "old": {
@@ -12,7 +12,7 @@
     "baseUrl": "http://127.0.0.1:18252"
   },
   "totals": {
-    "requests": 601,
+    "requests": 623,
     "findings": {
       "high": 0,
       "medium": 0,
@@ -24,7 +24,7 @@
   },
   "noiseFloor": {
     "runs": 1,
-    "total": 601,
+    "total": 623,
     "differing": 0,
     "steps": [],
     "ids": []

@@ -1,9 +1,9 @@
 {
   "schema": "rewrite-anything/proof-report@0",
-  "generated": "2026-12-17T05:05:30.946Z",
+  "generated": "2026-12-21T13:02:56.124Z",
   "tool": {
     "name": "rewrite-anything",
-    "version": "0.4.0-alpha.6"
+    "version": "0.4.0"
   },
   "title": "RealWorld (Conduit): Spring Boot to Go",
   "mode": "api",
@@ -18,9 +18,9 @@
   "boundary": {
     "unit": "request (one HTTP exchange), plus logical DB table, side effect and endpoint-by-role cell",
     "covers": [
-      "Status code, content type and these headers: content-type, www-authenticate, allow, location, vary, access-control-allow-origin, access-control-allow-methods, access-control-allow-headers, access-control-max-age",
+      "Status code, content type and these headers: content-type, location, refresh, www-authenticate, content-disposition, content-language, allow, accept, accept-patch, accept-post, accept-ranges, retry-after, access-control-allow-origin, access-control-allow-credentials, access-control-allow-methods, access-control-allow-headers, access-control-expose-headers, access-control-max-age, access-control-allow-private-network, cache-control, expires, pragma, vary, strict-transport-security, content-security-policy, content-security-policy-report-only, x-content-type-options, x-frame-options, referrer-policy, permissions-policy, cross-origin-opener-policy, cross-origin-embedder-policy, cross-origin-resource-policy",
       "JSON bodies after normalisation (ids, timestamps, tokens, uuids, values captured per side; 0 mask and 0 ignore rule(s); float tolerance 1e-9; extra fields in NEW reported)",
-      "267 corpus request(s) and 334 generated edge probe(s), replayed on both sides from a clean reset",
+      "267 corpus request(s) and 356 generated edge probe(s), replayed on both sides from a clean reset",
       "Database state after the run, through the logical mapping: tables users, articles, comments, follows, favorites, tags",
       "Access matrix: 23 endpoint(s) x roles anon, other-user, as-written"
     ],
@@ -37,7 +37,7 @@
   },
   "corpus": {
     "kind": "requests",
-    "count": 630,
+    "count": 652,
     "items": [
       {
         "id": "articles/01-setup-register",
@@ -1133,6 +1133,11 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/articles-01-setup-register/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /users",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
         "id": "probe/articles-01-setup-register/field-missing-user-username-omitted",
         "locator": "POST /users",
         "note": "probe (field-missing): user.username omitted"
@@ -1146,6 +1151,11 @@
         "id": "probe/articles-01-setup-register/field-wrong-type-user-username-has-the-wrong-type",
         "locator": "POST /users",
         "note": "probe (field-wrong-type): user.username has the wrong type"
+      },
+      {
+        "id": "probe/articles-01-setup-register/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /users",
+        "note": "probe (method-unsupported): DELETE on a POST route"
       },
       {
         "id": "probe/articles-02-create-article-with-tags/auth-missing-no-authorization-header",
@@ -1188,6 +1198,16 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/articles-02-create-article-with-tags/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /articles",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/articles-02-create-article-with-tags/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /articles",
+        "note": "probe (method-unsupported): DELETE on a POST route"
+      },
+      {
         "id": "probe/articles-03-list-all-articles/pagination-limit-0",
         "locator": "GET /articles?limit=0",
         "note": "probe (pagination): limit=0"
@@ -1211,11 +1231,6 @@
         "id": "probe/articles-03-list-all-articles/pagination-offset-1",
         "locator": "GET /articles?offset=-1",
         "note": "probe (pagination): offset=-1"
-      },
-      {
-        "id": "probe/articles-03-list-all-articles/method-unsupported-delete-on-a-get-route",
-        "locator": "DELETE /articles",
-        "note": "probe (method-unsupported): DELETE on a GET route"
       },
       {
         "id": "probe/articles-09-get-single-article/unknown-id-resource-id-that-does-not-exist",
@@ -1268,6 +1283,11 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/articles-10-update-article-body/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PUT /articles/{{slug}}",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
         "id": "probe/articles-16-delete-article/auth-missing-no-authorization-header",
         "locator": "DELETE /articles/{{slug}}",
         "note": "probe (auth-missing): no Authorization header"
@@ -1318,6 +1338,11 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/auth-02-login/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /users/login",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
         "id": "probe/auth-02-login/field-missing-user-email-omitted",
         "locator": "POST /users/login",
         "note": "probe (field-missing): user.email omitted"
@@ -1331,6 +1356,11 @@
         "id": "probe/auth-02-login/field-wrong-type-user-email-has-the-wrong-type",
         "locator": "POST /users/login",
         "note": "probe (field-wrong-type): user.email has the wrong type"
+      },
+      {
+        "id": "probe/auth-02-login/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /users/login",
+        "note": "probe (method-unsupported): DELETE on a POST route"
       },
       {
         "id": "probe/auth-03-get-current-user/auth-missing-no-authorization-header",
@@ -1373,6 +1403,11 @@
         "note": "probe (pagination): offset=-1"
       },
       {
+        "id": "probe/auth-03-get-current-user/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /user",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
         "id": "probe/auth-04-update-user/auth-missing-no-authorization-header",
         "locator": "PUT /user",
         "note": "probe (auth-missing): no Authorization header"
@@ -1413,6 +1448,11 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/auth-04-update-user/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PUT /user",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
         "id": "probe/comments-03-create-comment/auth-missing-no-authorization-header",
         "locator": "POST /articles/{{slug}}/comments",
         "note": "probe (auth-missing): no Authorization header"
@@ -1451,6 +1491,11 @@
         "id": "probe/comments-03-create-comment/body-no-content-type-sent-without-content-type",
         "locator": "POST /articles/{{slug}}/comments",
         "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/comments-03-create-comment/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /articles/{{slug}}/comments",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
       },
       {
         "id": "probe/comments-04-list-comments/auth-missing-no-authorization-header",
@@ -1568,6 +1613,11 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/errors-articles-03-update-no-auth/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PUT /articles/some-slug",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
         "id": "probe/errors-articles-03-update-no-auth/field-missing-article-body-omitted",
         "locator": "PUT /articles/some-slug",
         "note": "probe (field-missing): article.body omitted"
@@ -1581,6 +1631,11 @@
         "id": "probe/errors-articles-03-update-no-auth/field-wrong-type-article-body-has-the-wrong-type",
         "locator": "PUT /articles/some-slug",
         "note": "probe (field-wrong-type): article.body has the wrong type"
+      },
+      {
+        "id": "probe/errors-articles-03-update-no-auth/method-unsupported-delete-on-a-put-route",
+        "locator": "DELETE /articles/some-slug",
+        "note": "probe (method-unsupported): DELETE on a PUT route"
       },
       {
         "id": "probe/errors-articles-04-delete-no-auth/method-unsupported-put-on-a-delete-route",
@@ -1666,6 +1721,11 @@
         "id": "probe/errors-articles-14-update-unknown-slug/body-no-content-type-sent-without-content-type",
         "locator": "PUT /articles/unknown-slug-{{uid}}",
         "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/errors-articles-14-update-unknown-slug/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PUT /articles/unknown-slug-{{uid}}",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
       },
       {
         "id": "probe/errors-articles-15-favorite-unknown-slug/auth-missing-no-authorization-header",
@@ -1798,6 +1858,11 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/errors-comments-01-post-comment-no-auth/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /articles/some-slug/comments",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
         "id": "probe/errors-comments-01-post-comment-no-auth/field-missing-comment-body-omitted",
         "locator": "POST /articles/some-slug/comments",
         "note": "probe (field-missing): comment.body omitted"
@@ -1811,6 +1876,11 @@
         "id": "probe/errors-comments-01-post-comment-no-auth/field-wrong-type-comment-body-has-the-wrong-type",
         "locator": "POST /articles/some-slug/comments",
         "note": "probe (field-wrong-type): comment.body has the wrong type"
+      },
+      {
+        "id": "probe/errors-comments-01-post-comment-no-auth/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /articles/some-slug/comments",
+        "note": "probe (method-unsupported): DELETE on a POST route"
       },
       {
         "id": "probe/errors-comments-02-delete-comment-no-auth/method-unsupported-put-on-a-delete-route",
@@ -1856,6 +1926,11 @@
         "id": "probe/errors-comments-06-post-comment-on-unknown-article/body-no-content-type-sent-without-content-type",
         "locator": "POST /articles/unknown-slug-{{uid}}/comments",
         "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/errors-comments-06-post-comment-on-unknown-article/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /articles/unknown-slug-{{uid}}/comments",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
       },
       {
         "id": "probe/errors-comments-07-get-comments-on-unknown-article/unknown-id-resource-id-that-does-not-exist",
@@ -2328,6 +2403,11 @@
         "note": "probe (pagination): offset=-1"
       },
       {
+        "id": "probe/flow-32-unknown-route-authed/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /rwa-no-such-route",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
         "id": "probe/flow-33-method-not-allowed-authed/auth-missing-no-authorization-header",
         "locator": "PATCH /tags",
         "note": "probe (auth-missing): no Authorization header"
@@ -2383,9 +2463,9 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
-        "id": "probe/flow-53-options-users-anon/method-unsupported-delete-on-a-options-route",
-        "locator": "DELETE /users",
-        "note": "probe (method-unsupported): DELETE on a OPTIONS route"
+        "id": "probe/flow-45-update-title-to-taken-slug/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PUT /articles/{{slug3}}",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
       },
       {
         "id": "probe/flow-55-tags-trailing-slash-anon/pagination-limit-0",
@@ -2458,9 +2538,9 @@
         "note": "probe (pagination): offset=-1"
       },
       {
-        "id": "probe/cors-03-preflight-some-headers-allowed/method-unsupported-delete-on-a-options-route",
-        "locator": "DELETE /user",
-        "note": "probe (method-unsupported): DELETE on a OPTIONS route"
+        "id": "probe/flow-57-tags-wrong-case-authed/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /Tags",
+        "note": "probe (method-unsupported): DELETE on a GET route"
       },
       {
         "id": "probe/cors-06-preflight-unknown-route/method-unsupported-delete-on-a-options-route",
@@ -2531,6 +2611,11 @@
         "id": "probe/edge-15-double-slash-authed/pagination-offset-1",
         "locator": "GET /articles//comments?offset=-1",
         "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/edge-15-double-slash-authed/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /articles//comments",
+        "note": "probe (method-unsupported): DELETE on a GET route"
       },
       {
         "id": "probe/edge-26-semicolon/auth-missing-no-authorization-header",
@@ -2613,6 +2698,11 @@
         "note": "probe (pagination): offset=-1"
       },
       {
+        "id": "probe/edge-27-encoded-slash/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /articles/edge%2Farticle",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
         "id": "probe/edge-28-encoded-percent/auth-missing-no-authorization-header",
         "locator": "GET /articles/edge%25article",
         "note": "probe (auth-missing): no Authorization header"
@@ -2651,6 +2741,11 @@
         "id": "probe/edge-28-encoded-percent/pagination-offset-1",
         "locator": "GET /articles/edge%25article?offset=-1",
         "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/edge-28-encoded-percent/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /articles/edge%25article",
+        "note": "probe (method-unsupported): DELETE on a GET route"
       },
       {
         "id": "probe/edge-29-encoded-backslash/auth-missing-no-authorization-header",
@@ -2693,6 +2788,11 @@
         "note": "probe (pagination): offset=-1"
       },
       {
+        "id": "probe/edge-29-encoded-backslash/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /articles/edge%5Carticle",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
         "id": "probe/edge-30-encoded-period/auth-missing-no-authorization-header",
         "locator": "GET /articles/edge%2Earticle",
         "note": "probe (auth-missing): no Authorization header"
@@ -2733,6 +2833,11 @@
         "note": "probe (pagination): offset=-1"
       },
       {
+        "id": "probe/edge-30-encoded-period/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /articles/edge%2Earticle",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
         "id": "probe/edge-31-double-slash-public-tags/auth-missing-no-authorization-header",
         "locator": "GET /tags//",
         "note": "probe (auth-missing): no Authorization header"
@@ -2771,6 +2876,11 @@
         "id": "probe/edge-31-double-slash-public-tags/pagination-offset-1",
         "locator": "GET /tags//?offset=-1",
         "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/edge-31-double-slash-public-tags/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /tags//",
+        "note": "probe (method-unsupported): DELETE on a GET route"
       },
       {
         "id": "probe/unknown-route",
@@ -2922,7 +3032,7 @@
     "status": "measured",
     "method": "spring was run 2 times from a clean reset with the same corpus and run id; the runs were compared with the same comparators",
     "runs": 2,
-    "total": 601,
+    "total": 623,
     "differing": 0,
     "note": "No request differed between runs of the original: the normalisation is sufficient for this corpus."
   },
@@ -5955,6 +6065,16 @@
       }
     },
     {
+      "id": "probe/articles-01-setup-register/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/articles-01-setup-register/field-missing-user-username-omitted",
       "status": "pass",
       "iterations": 1,
@@ -5981,6 +6101,16 @@
       "metrics": {
         "oldStatus": 422,
         "newStatus": 422,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/articles-01-setup-register/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
         "findings": []
       }
     },
@@ -6065,6 +6195,26 @@
       }
     },
     {
+      "id": "probe/articles-02-create-article-with-tags/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/articles-02-create-article-with-tags/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/articles-03-list-all-articles/pagination-limit-0",
       "status": "pass",
       "iterations": 1,
@@ -6111,16 +6261,6 @@
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": []
-      }
-    },
-    {
-      "id": "probe/articles-03-list-all-articles/method-unsupported-delete-on-a-get-route",
-      "status": "pass",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 401,
-        "newStatus": 401,
         "findings": []
       }
     },
@@ -6216,6 +6356,16 @@
     },
     {
       "id": "probe/articles-10-update-article-body/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/articles-10-update-article-body/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -6325,6 +6475,16 @@
       }
     },
     {
+      "id": "probe/auth-02-login/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/auth-02-login/field-missing-user-email-omitted",
       "status": "pass",
       "iterations": 1,
@@ -6351,6 +6511,16 @@
       "metrics": {
         "oldStatus": 422,
         "newStatus": 422,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/auth-02-login/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
         "findings": []
       }
     },
@@ -6435,6 +6605,16 @@
       }
     },
     {
+      "id": "probe/auth-03-get-current-user/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/auth-04-update-user/auth-missing-no-authorization-header",
       "status": "pass",
       "iterations": 1,
@@ -6515,6 +6695,16 @@
       }
     },
     {
+      "id": "probe/auth-04-update-user/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/comments-03-create-comment/auth-missing-no-authorization-header",
       "status": "pass",
       "iterations": 1,
@@ -6586,6 +6776,16 @@
     },
     {
       "id": "probe/comments-03-create-comment/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/comments-03-create-comment/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -6897,6 +7097,16 @@
       }
     },
     {
+      "id": "probe/errors-articles-03-update-no-auth/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/errors-articles-03-update-no-auth/field-missing-article-body-omitted",
       "status": "pass",
       "iterations": 1,
@@ -6918,6 +7128,16 @@
     },
     {
       "id": "probe/errors-articles-03-update-no-auth/field-wrong-type-article-body-has-the-wrong-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/errors-articles-03-update-no-auth/method-unsupported-delete-on-a-put-route",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -7088,6 +7308,16 @@
     },
     {
       "id": "probe/errors-articles-14-update-unknown-slug/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/errors-articles-14-update-unknown-slug/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -7393,6 +7623,16 @@
       }
     },
     {
+      "id": "probe/errors-comments-01-post-comment-no-auth/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/errors-comments-01-post-comment-no-auth/field-missing-comment-body-omitted",
       "status": "pass",
       "iterations": 1,
@@ -7414,6 +7654,16 @@
     },
     {
       "id": "probe/errors-comments-01-post-comment-no-auth/field-wrong-type-comment-body-has-the-wrong-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/errors-comments-01-post-comment-no-auth/method-unsupported-delete-on-a-post-route",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -7504,6 +7754,16 @@
     },
     {
       "id": "probe/errors-comments-06-post-comment-on-unknown-article/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/errors-comments-06-post-comment-on-unknown-article/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -8453,6 +8713,16 @@
       }
     },
     {
+      "id": "probe/flow-32-unknown-route-authed/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/flow-33-method-not-allowed-authed/auth-missing-no-authorization-header",
       "status": "pass",
       "iterations": 1,
@@ -8563,12 +8833,12 @@
       }
     },
     {
-      "id": "probe/flow-53-options-users-anon/method-unsupported-delete-on-a-options-route",
+      "id": "probe/flow-45-update-title-to-taken-slug/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "pass",
       "iterations": 1,
       "metrics": {
-        "oldStatus": 401,
-        "newStatus": 401,
+        "oldStatus": 415,
+        "newStatus": 415,
         "findings": []
       }
     },
@@ -8713,7 +8983,7 @@
       }
     },
     {
-      "id": "probe/cors-03-preflight-some-headers-allowed/method-unsupported-delete-on-a-options-route",
+      "id": "probe/flow-57-tags-wrong-case-authed/method-unsupported-delete-on-a-get-route",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -8854,6 +9124,16 @@
     },
     {
       "id": "probe/edge-15-double-slash-authed/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edge-15-double-slash-authed/method-unsupported-delete-on-a-get-route",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -9023,6 +9303,16 @@
       }
     },
     {
+      "id": "probe/edge-27-encoded-slash/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/edge-28-encoded-percent/auth-missing-no-authorization-header",
       "status": "pass",
       "iterations": 1,
@@ -9094,6 +9384,16 @@
     },
     {
       "id": "probe/edge-28-encoded-percent/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edge-28-encoded-percent/method-unsupported-delete-on-a-get-route",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -9183,6 +9483,16 @@
       }
     },
     {
+      "id": "probe/edge-29-encoded-backslash/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/edge-30-encoded-period/auth-missing-no-authorization-header",
       "status": "pass",
       "iterations": 1,
@@ -9263,6 +9573,16 @@
       }
     },
     {
+      "id": "probe/edge-30-encoded-period/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/edge-31-double-slash-public-tags/auth-missing-no-authorization-header",
       "status": "pass",
       "iterations": 1,
@@ -9334,6 +9654,16 @@
     },
     {
       "id": "probe/edge-31-double-slash-public-tags/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edge-31-double-slash-public-tags/method-unsupported-delete-on-a-get-route",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -9968,8 +10298,8 @@
     }
   ],
   "summary": {
-    "total": 630,
-    "pass": 630,
+    "total": 652,
+    "pass": 652,
     "candidate": 0,
     "close": 0,
     "fail": 0,
@@ -9985,8 +10315,8 @@
   ],
   "environment": {
     "tools": {
-      "node": "v22.23.5",
-      "rewrite-anything": "0.4.0-alpha.6",
+      "node": "v22.24.0",
+      "rewrite-anything": "0.4.0",
       "old": "spring (http://127.0.0.1:18241)",
       "new": "go (http://127.0.0.1:18242)"
     }

@@ -32,6 +32,13 @@ capture() { # built dir, out dir: the whole flow, from fresh mock data, up to th
   done
   return 1
 }
+# A mutant whose flow stops part-way (a step finds nothing to tap) still has the states before it: those are judged, and the judge
+# fails the states that are missing, as the proof does. Only a capture with no state at all is an `error`. The first hosted runs
+# (50692454292, 50701014407) scored auth-not-reactive `error` because this function treated any missing state as a failed capture.
+capture_mutant() {
+  capture "$@" && return 0
+  ls "$2"/*.png >/dev/null 2>&1
+}
 
 # The reference: the original, captured twice (the second capture is the noise pair).
 if [ ! -d "$orig/original-a" ] || [ ! -d "$orig/original-b" ]; then
@@ -48,8 +55,9 @@ if [ ! -d "$base/node_modules" ]; then
   (cd "$base" && npm ci --silent)
 fi
 
-verdict() { # compare command output (json) -> pass|fail over every state
-  python3 -c 'import json,sys; d=json.load(sys.stdin)["states"]; print("error" if any(v.get("notCaptured") and v.get("notLoaded")!="port" for v in d.values()) else "blank" if any(v.get("notCaptured") for v in d.values()) else "fail" if any(v["verdict"]=="fail" for v in d.values()) else "pass")' || echo error
+verdict() { # compare command output (json) -> pass|fail over every state. The original's captures are complete (the script stops
+  # otherwise), so a state missing here is missing on the port's side, and the judge's own verdict for it (fail) is kept.
+  python3 -c 'import json,sys; d=json.load(sys.stdin)["states"]; print("fail" if any(v["verdict"]=="fail" for v in d.values()) else "blank" if any(v.get("notCaptured") for v in d.values()) else "pass")' || echo error
 }
 
 . "$here/../../../../scripts/web-proof/mutants-lib.sh"
@@ -71,7 +79,7 @@ for a, b in zip(pairs[0::2], pairs[1::2]):
 open(p, "w").write(s)
 PY
   if ! (cd "$dir/src-copy" && ln -s "$base/node_modules" node_modules && npx vite build) >"$dir/build.log" 2>&1 \
-    || ! capture "$dir/src-copy/build" "$dir/out" >"$dir/capture.log" 2>&1; then
+    || ! capture_mutant "$dir/src-copy/build" "$dir/out" >"$dir/capture.log" 2>&1; then
     printf '%s\terror\terror\terror\n' "$name" | tee -a "$work/mutants/results.tsv"
     defect_logs "$dir"
     return 0

@@ -1,0 +1,23 @@
+{
+  "name": "conduit-angularjs-vue-port",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Vue 3 port of gothinkster/angularjs-realworld-example-app (08755ca5, MIT)",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "copy-assets": "node scripts/copy-assets.mjs",
+    "build": "node scripts/copy-assets.mjs && vite build",
+    "dev": "node scripts/copy-assets.mjs && vite"
+  },
+  "dependencies": {
+    "marked": "^18.4.2",
+    "pinia": "^4.1.1",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.6"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "vite": "^8.4.4"
+  }
+}

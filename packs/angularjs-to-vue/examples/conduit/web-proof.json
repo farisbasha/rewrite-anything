@@ -1,0 +1,23 @@
+{
+  "schema": 0,
+  "id": "angularjs-to-vue-conduit",
+  "title": "RealWorld (Conduit): AngularJS 1.5 to Vue 3.5",
+  "pack": "angularjs-to-vue",
+  "from": { "framework": "angularjs", "version": "1.5" },
+  "to": { "framework": "vue", "version": "3.5" },
+  "flow": "flow.json",
+  "devices": ["galaxy-a22-5g", "desktop-1280"],
+  "portDir": "port",
+  "buildOriginal": "build-original.sh",
+  "buildPort": "build-port.sh",
+  "mockApi": { "script": "mock-api/server.mjs", "port": 18095 },
+  "original": { "repo": "https://github.com/gothinkster/angularjs-realworld-example-app", "sha": "08755ca543e13cb26bc7086d0596ad58567a6f78" },
+  "pageChecks": { "console": true },
+  "stack": [
+    { "id": "vue", "version": "3.5", "package": "vue" },
+    { "id": "vue-router", "version": "5", "package": "vue-router" },
+    { "id": "pinia", "version": "4", "package": "pinia" },
+    { "id": "vite", "version": "8", "package": "vite" }
+  ],
+  "failOn": "any"
+}

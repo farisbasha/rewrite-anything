@@ -194,3 +194,17 @@ overlaps the region listed in `examples/coronika-expo/defects.json` (`scripts/an
 4. **Launch check before the registered run** (`harness/contrib/pack-app.md`, contrib.pack-app.05): the port is built and opened
    on every registered route on the hosted emulator against itself (`examples/coronika-expo/port-check/`, the original neither
    built nor captured); the result is `examples/coronika-expo/LAUNCH.md`.
+
+### Amendment 2 (22 December 2026, after the first registered run and the ledger run of 18 December)
+
+1. **The port builds React Native from source with a patch** (PORT-LOG 27). React Native 0.88.2 is built from its npm sources
+   with `examples/coronika-expo/patches/react-native+0.88.2.patch`, which restores four React Native 0.63 Android behaviours,
+   each citing its 0.63 source: hinted text advances, the TextInput's paint flags, Yoga text nodes rounded to the nearest pixel
+   and the 60 dp keyboard threshold. This reverses the 18 December decision not to emulate the old text engine. The stack
+   reported by the ledger still says React Native 0.88.2; `pack.yaml` and the proof README say it is built from source with
+   this patch.
+2. Nothing else changes: the screens, routes, flows, comparator, thresholds, emulator profile and pass criteria are the ones
+   above. The first registered run (PORT-LOG 14) and the ledger run of 18 December (50351291496, 1 of 13 screens, 0 of 13
+   checkpoints) stay on record.
+3. The planted defects are run again on the patched port (the faithful build must pass); the result is added to DEFECTS.md.
+

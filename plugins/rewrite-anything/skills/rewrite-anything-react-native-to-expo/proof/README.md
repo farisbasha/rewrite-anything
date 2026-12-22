@@ -62,12 +62,29 @@ Run 51013981440 (light, branch of this change): **4 of 13 screens, 0 of 13 check
 
 Everything else that fails is text width (text.01) and, on `new-person` 03-name-typed, the keyboard inset (system-bars.05).
 
-## Known difference: text width (issue #639, open)
+## 22 Dec 2026: React Native built from source with 0.63's text rules
+
+The port now builds React Native 0.88.2 from source with
+[`patches/react-native+0.88.2.patch`](../../../examples/coronika-expo/patches/react-native+0.88.2.patch), which restores four
+React Native 0.63 Android behaviours, each citing its 0.63 source (PORT-LOG 27, PREREG amendment 2, mappings/text.md text.01
+and text.04, system-bars.05). This reverses the 18 Dec decision not to emulate the old engine. What a reader gets either way:
+
+| port | light screens | light checkpoints | dark screens | dark checkpoints | run |
+|---|---|---|---|---|---|
+| stock React Native 0.88.2 + the three fixes above | 4 / 13 | 0 / 13 | not run | not run | [51013981440](https://github.com/farisbasha/rewrite-anything/actions/runs/51013981440) |
+| built from source with the patch | 13 / 13 | 13 / 13 | 13 / 13 | 13 / 13 | [51027535699](https://github.com/farisbasha/rewrite-anything/actions/runs/51027535699) light, [51027556472](https://github.com/farisbasha/rewrite-anything/actions/runs/51027556472) dark |
+
+Both patched runs on branch `rn-expo/rn063-text`: no waiver, no mask beyond the registered system bars, thresholds unchanged, noise floor measured (original
+against itself: 100 % ink, 0 px clusters, nothing unstable). Lowest ink 99.35 % (`tip-not-feeling-well`, dark). Planted defects
+on the patched port: 14 of 16 caught, every screen judgeable ([DEFECTS.md](DEFECTS.md), run 51027577529). The ledger run from
+`main` decides the pack's status, not these branch runs.
+
+## Text width without the patch (issue #639)
 
 React Native 0.63 draws text with hinted, whole-pixel glyph advances and React Native 0.88 with linear ones, so every text
 element of the port is 1.2 to 2.3 dp wider or narrower than the original's while left edges and heights match
 ([mappings/text.md](../mappings/text.md), PORT-LOG entries 14 and 17). No application or Expo setting changes it, and the port
-does not emulate the old engine. The judge still counts it: the ledger run from `main`
+did not emulate the old engine until 22 Dec. The judge counts it: the ledger run from `main`
 ([50351291496](https://github.com/farisbasha/rewrite-anything/actions/runs/50351291496)) fails, and the pack stays
 experimental. Whether the judge should allow for a documented text-engine change is
 [issue #639](https://github.com/farisbasha/rewrite-anything/issues/639), a policy question nobody has decided.

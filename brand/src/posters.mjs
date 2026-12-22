@@ -259,11 +259,11 @@ const slot = (id, size, label, lockupH = LOCKUP_H) => techSlot(id, { size, label
 /** The kind poster and what it claims (for the checks). */
 export function kindPoster(k, f, size = { w: 1280, h: 640 }) {
   const n = k.rows.length;
-  const plate = n >= 15 ? 16 : n >= 14 ? 17 : n >= 13 ? 18 : n >= 12 ? 19 : n >= 11 ? 21 : n >= 10 ? 23 : n >= 9 ? 25 : n >= 8 ? 27 : n >= 7 ? 30 : n >= 6 ? 34 : n >= 5 ? 40 : n >= 4 ? 44 : n >= 3 ? 50 : 60;
+  const plate = n >= 16 ? 15 : n >= 15 ? 16 : n >= 14 ? 17 : n >= 13 ? 18 : n >= 12 ? 19 : n >= 11 ? 21 : n >= 10 ? 23 : n >= 9 ? 25 : n >= 8 ? 27 : n >= 7 ? 30 : n >= 6 ? 34 : n >= 5 ? 40 : n >= 4 ? 44 : n >= 3 ? 50 : 60;
   const name = n >= 12 ? 12 : n >= 11 ? 13 : n >= 9 ? 14 : n >= 8 ? 15 : n >= 7 ? 16 : n >= 6 ? 17 : n >= 5 ? 19 : 22;
-  // six or seven rows take about the height of five, nine the height of eight, ten to fifteen the height of nine, so the card still fits the
+  // six or seven rows take about the height of five, nine the height of eight, ten to sixteen the height of nine, so the card still fits the
   // launch sizes (1200 x 627)
-  const base = n >= 15 ? 20 : n >= 14 ? 21 : n >= 13 ? 22 : n >= 12 ? 24 : n >= 11 ? 26 : n >= 10 ? 29 : n >= 9 ? 32 : n >= 8 ? 36 : n >= 7 ? 45 : n >= 6 ? 52 : n >= 5 ? 62 : n >= 4 ? 70 : n >= 3 ? 82 : 100;
+  const base = n >= 16 ? 18 : n >= 15 ? 20 : n >= 14 ? 21 : n >= 13 ? 22 : n >= 12 ? 24 : n >= 11 ? 26 : n >= 10 ? 29 : n >= 9 ? 32 : n >= 8 ? 36 : n >= 7 ? 45 : n >= 6 ? 52 : n >= 5 ? 62 : n >= 4 ? 70 : n >= 3 ? 82 : 100;
   // a footer legend (an owner's wording) takes LEGEND_PX: the rows give it up between them
   const legend = needsLegend(k.rows.flatMap((r) => [r.from, ...r.to]), `${k.head} ${k.sub}`);
   const rowH = legend ? base - Math.ceil(LEGEND_PX / n) : base;

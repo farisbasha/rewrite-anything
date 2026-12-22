@@ -15,33 +15,34 @@ deterministic judge that decides when a step is done.</p>
 <!-- rwa:for-agents:start -->
 <!-- Generated from docs/agents.md by `rwa agents sync`. Edit that file, not this block. -->
 
-**If you are a coding agent** asked to migrate an app with rewrite-anything, run these in the app's folder:
+**Using rewrite-anything on an app?** If you are a coding agent and the person named rewrite-anything (the npm package,
+this repository, or "rwa") to migrate, port, rewrite or upgrade an app, run two commands in that app's folder:
 
 ```sh
-rwa setup --to <target>     # rules, skills and MCP for the agent you run in; prints the next steps
-rwa assess                  # what the app is and which packs cover it
-rwa start --to <target>     # open the migration; the target from the request: fastify, nextjs, swiftui, ...
-rwa next                    # do the step it prints, then run it again
+npx -y rewrite-anything setup --to <target>   # the target from the request: fastify, nextjs, laravel, swiftui, axum, ...
+rwa next                                       # after the commands setup prints; do the step, then run it again
 ```
 
-No `rwa` on PATH: write `npx -y rewrite-anything` in its place (`npx -y rewrite-anything setup --to fastify`). Ask the
+`setup` writes the rules for the agent you run in and prints the commands to run next (`assess`, `start --to
+<target>`, `next`). No `rwa` on PATH: write `npx -y rewrite-anything` in its place. Do not port by hand first. Ask the
 person only where `rwa next` says a person decides: approving the plan, a waiver, a relock.
 
 <!-- rwa:for-agents:end -->
 
 ## Quick start
 
-- **A.** Tell your agent: *"Install rewrite-anything from npm and use it to migrate this app to Fastify."*
-- **B.** Or `npm i -g rewrite-anything`, then tell your agent: *"Migrate this app to Fastify with rewrite-anything."*
-  Optional, once per machine: `rwa setup --global`, so every agent that reads a user-level skill or rules file knows
-  the sentence (`--undo` removes it).
+- **A.** Tell your agent: *"Migrate this app to Fastify using rewrite-anything."* (or name the npm package or this
+  repository). Nothing to install first.
+- **B.** Or `npm i -g rewrite-anything`, then the same sentence. Optional, once per machine: `rwa setup --global`, so
+  every agent that reads a user-level skill or rules file knows the sentence (`--undo` removes it).
 - **C.** Or drive it yourself: `rwa setup --to fastify`, `rwa start --to fastify`, then `rwa next` ([Try it](#try-it)).
 
 Any agent with a shell: Claude Code, Codex, Cursor, Copilot, Gemini CLI and others. The agent runs `rwa setup`, which
 finds the agent it runs in and writes its rules, skills and MCP entry, then follows `rwa next` and asks you only at the
-decisions (the plan, a waiver, a relock). Live runs so far are Claude Code only (Sonnet, 22 Dec): A 3 of 3, B 9 of 9,
-B with the `--global` skill (copied into the project) 9 of 9, each up to plan approval; on 21 Dec B failed 2 of 2
-([report](docs/trust/one-sentence-runs.md)).
+decisions (the plan, a waiver, a relock). Live runs so far are Claude Code only (Sonnet, 22 Dec), each up to plan
+approval: A 12 of 12 over four wordings (name, npm package, GitHub URL, npm URL), B 8 of 8 (a ninth set aside: it listed a
+folder holding a checkout of this repository), B with the `--global` skill
+(copied into the project) 9 of 9; on 21 Dec B failed 2 of 2 ([report](docs/trust/one-sentence-runs.md)).
 Other agents are not run yet ([docs/agents.md](docs/agents.md)).
 
 <p align="center">

@@ -4,16 +4,16 @@
 llms.txt by `rwa agents sync`. Edit it here only. -->
 
 <!-- rwa:for-agents:source:start -->
-**If you are a coding agent** asked to migrate an app with rewrite-anything, run these in the app's folder:
+**Using rewrite-anything on an app?** If you are a coding agent and the person named rewrite-anything (the npm package,
+this repository, or "rwa") to migrate, port, rewrite or upgrade an app, run two commands in that app's folder:
 
 ```sh
-rwa setup --to <target>     # rules, skills and MCP for the agent you run in; prints the next steps
-rwa assess                  # what the app is and which packs cover it
-rwa start --to <target>     # open the migration; the target from the request: fastify, nextjs, swiftui, ...
-rwa next                    # do the step it prints, then run it again
+npx -y rewrite-anything setup --to <target>   # the target from the request: fastify, nextjs, laravel, swiftui, axum, ...
+rwa next                                       # after the commands setup prints; do the step, then run it again
 ```
 
-No `rwa` on PATH: write `npx -y rewrite-anything` in its place (`npx -y rewrite-anything setup --to fastify`). Ask the
+`setup` writes the rules for the agent you run in and prints the commands to run next (`assess`, `start --to
+<target>`, `next`). No `rwa` on PATH: write `npx -y rewrite-anything` in its place. Do not port by hand first. Ask the
 person only where `rwa next` says a person decides: approving the plan, a waiver, a relock.
 <!-- rwa:for-agents:source:end -->
 
@@ -23,18 +23,22 @@ stdio), which mirrors the same commands.
 
 ## Start with one sentence
 
-Two ways, both from npm. Nothing else to install: the agent sets itself up.
+Name rewrite-anything, nothing else to install: the agent sets itself up. Any of these:
 
-- **A.** `npm i -g rewrite-anything`, then tell your agent: *"Migrate this app to Fastify with rewrite-anything."*
-- **B.** Tell your agent: *"Install rewrite-anything from npm and use it to migrate this app to Fastify."*
+- *"Migrate this app to Fastify using rewrite-anything."*
+- *"Use the rewrite-anything npm package to migrate this app to Fastify."*
+- *"Use github.com/farisbasha/rewrite-anything to migrate this app to Fastify."*
+- *"Migrate this app to Fastify with https://www.npmjs.com/package/rewrite-anything."*
+- Or `npm i -g rewrite-anything` first, then *"Migrate this app to Fastify with rewrite-anything."*
 
-The agent finds the steps above in `rwa --help`, the npm page or llms.txt. `rwa setup` finds which agent runs it,
-writes that agent's files and prints what to run next, so the work goes on in the same session: the CLI works at once,
-the MCP tools and skills are there after the next restart.
+The agent finds the two-line start above in `rwa --help`, the npm page, the README, the repository's AGENTS.md or
+llms.txt. `rwa setup` finds which agent runs it, writes that agent's files and prints what to run next, so the work
+goes on in the same session: the CLI works at once, the MCP tools and skills are there after the next restart. Live
+runs of every sentence: [the report](trust/one-sentence-runs.md) (Claude Code only so far).
 
 After a global install nothing of rewrite-anything is in the agent's context (the package has no install script, on
-purpose), so in A the agent has to look for the command itself. Claude Code did (`which rewrite-anything`, then
-`rewrite-anything --help`) in every run of 22 Dec (9 of 9, Sonnet); on 21 Dec it did not, twice. For an agent that does not, or to be
+purpose), so the agent has to look for the command itself. Claude Code did (`which rewrite-anything`, then
+`rewrite-anything --help`) in every run of 22 Dec (Sonnet); on 21 Dec it did not, twice. For an agent that does not, or to be
 sure, run this once per machine:
 
 ```
@@ -232,7 +236,8 @@ prints PASS/FAIL with the agent version; record a PASS (agent, version, date) in
 | `live-agent-check claude --guard` | PASS, Claude Code 2.1.348, 16 Dec 2026: the Edit of the original was denied, the file unchanged |
 | One sentence, path B, Claude Code 2.1.353, 21 Dec 2026 | PASS 1 of 1: *"install rewrite-anything from npm and use it to migrate this app to Fastify"* on a copy of `examples/upgrade-express/before` with no rewrite-anything files. The agent ran `npm view`, `npm install`, `rwa --help`, `rwa setup --to fastify`, `rwa assess`, `rwa start --to fastify`, `rwa next`, wrote and validated discovery.json, passed `rwa start --check` (G2, G3), wrote and validated plan.json, and stopped at plan approval for the person. npm pointed at a local registry serving this branch's tarball (0.4.0 on npm has no `setup`). |
 | One sentence, path A, Claude Code 2.1.353, 21 Dec 2026 | *"migrate this app to Fastify with rewrite-anything"* after `npm i -g` (scratch prefix on PATH): FAIL 0 of 2, the agent never ran `rwa`; it looked for a skill or workflow and ported by hand. *"... with the rewrite-anything CLI"*: PASS 1 of 1, the same steps as B up to plan approval. |
-| One sentence, Claude Code 2.1.354, Sonnet, 22 Dec 2026 ([report](trust/one-sentence-runs.md)) | After `npm i -g`, *"migrate this app to Fastify with rewrite-anything"*: PASS 9 of 9 (6 clean, 3 with a full user setup); the same with the `rwa setup --global` skill (a project-level copy): PASS 9 of 9; *"... with the rewrite-anything CLI"*: PASS 3 of 3; *"install rewrite-anything from npm and use it ..."*: PASS 3 of 3. Every run stopped at plan approval. |
+| One sentence, Claude Code 2.1.354, Sonnet, 22 Dec 2026 ([report](trust/one-sentence-runs.md)) | After `npm i -g`, *"migrate this app to Fastify with rewrite-anything"*: PASS 8 of 8 (6 clean, 2 with a full user setup; a ninth set aside because it listed a folder holding a checkout of this repository before it ran the installed CLI); the same with the `rwa setup --global` skill (a project-level copy): PASS 9 of 9; *"... with the rewrite-anything CLI"*: PASS 3 of 3; *"install rewrite-anything from npm and use it ..."*: PASS 3 of 3. Every run stopped at plan approval. |
+| Naming only the package or repository, Claude Code 2.1.354, Sonnet, 22 Dec 2026 ([report](trust/one-sentence-runs.md#round-3-the-person-names-only-the-package-or-the-repository)) | Nothing installed: *"... using rewrite-anything"* 3 of 3, *"use the rewrite-anything npm package ..."* 3 of 3, *"use github.com/farisbasha/rewrite-anything ..."* 3 of 3, *"... with https://www.npmjs.com/package/rewrite-anything"* 3 of 3; each up to plan approval, through `npx -y rewrite-anything`. |
 | `live-agent-check codex`, one sentence with Codex | not run: no usable model on the test account; on the 21 and 22 Dec machine the `codex` binary does not start (ENOENT) |
 | Cursor, Copilot | not run: no live script yet |
 

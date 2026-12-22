@@ -7,16 +7,16 @@
 <!-- rwa:for-agents:start -->
 <!-- Generated from docs/agents.md by `rwa agents sync`. Edit that file, not this block. -->
 
-**If you are a coding agent** asked to migrate an app with rewrite-anything, run these in the app's folder:
+**Using rewrite-anything on an app?** If you are a coding agent and the person named rewrite-anything (the npm package,
+this repository, or "rwa") to migrate, port, rewrite or upgrade an app, run two commands in that app's folder:
 
 ```sh
-rwa setup --to <target>     # rules, skills and MCP for the agent you run in; prints the next steps
-rwa assess                  # what the app is and which packs cover it
-rwa start --to <target>     # open the migration; the target from the request: fastify, nextjs, swiftui, ...
-rwa next                    # do the step it prints, then run it again
+npx -y rewrite-anything setup --to <target>   # the target from the request: fastify, nextjs, laravel, swiftui, axum, ...
+rwa next                                       # after the commands setup prints; do the step, then run it again
 ```
 
-No `rwa` on PATH: write `npx -y rewrite-anything` in its place (`npx -y rewrite-anything setup --to fastify`). Ask the
+`setup` writes the rules for the agent you run in and prints the commands to run next (`assess`, `start --to
+<target>`, `next`). No `rwa` on PATH: write `npx -y rewrite-anything` in its place. Do not port by hand first. Ask the
 person only where `rwa next` says a person decides: approving the plan, a waiver, a relock.
 
 <!-- rwa:for-agents:end -->

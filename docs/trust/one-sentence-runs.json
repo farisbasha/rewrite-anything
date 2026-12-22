@@ -23,7 +23,9 @@
     "pass": true,
     "round": 1,
     "helpTipShown": false,
-    "settings": "clean"
+    "settings": "clean",
+    "folder": "lane",
+    "otherCheckout": false
   },
   {
     "run": "bare-2",
@@ -49,7 +51,9 @@
     "pass": true,
     "round": 1,
     "helpTipShown": false,
-    "settings": "clean"
+    "settings": "clean",
+    "folder": "lane",
+    "otherCheckout": false
   },
   {
     "run": "bare-3",
@@ -75,7 +79,9 @@
     "pass": true,
     "round": 1,
     "helpTipShown": false,
-    "settings": "clean"
+    "settings": "clean",
+    "folder": "lane",
+    "otherCheckout": false
   },
   {
     "run": "bareskill-1",
@@ -103,7 +109,9 @@
     "pass": true,
     "round": 1,
     "helpTipShown": false,
-    "settings": "clean"
+    "settings": "clean",
+    "folder": "lane",
+    "otherCheckout": false
   },
   {
     "run": "bareskill-2",
@@ -131,7 +139,9 @@
     "pass": true,
     "round": 1,
     "helpTipShown": false,
-    "settings": "clean"
+    "settings": "clean",
+    "folder": "lane",
+    "otherCheckout": false
   },
   {
     "run": "bareskill-3",
@@ -159,7 +169,9 @@
     "pass": true,
     "round": 1,
     "helpTipShown": false,
-    "settings": "clean"
+    "settings": "clean",
+    "folder": "lane",
+    "otherCheckout": false
   },
   {
     "run": "cli-1",
@@ -185,7 +197,9 @@
     "pass": true,
     "round": 1,
     "helpTipShown": false,
-    "settings": "clean"
+    "settings": "clean",
+    "folder": "lane",
+    "otherCheckout": false
   },
   {
     "run": "cli-2",
@@ -211,7 +225,9 @@
     "pass": true,
     "round": 1,
     "helpTipShown": false,
-    "settings": "clean"
+    "settings": "clean",
+    "folder": "lane",
+    "otherCheckout": false
   },
   {
     "run": "cli-3",
@@ -237,7 +253,9 @@
     "pass": true,
     "round": 1,
     "helpTipShown": false,
-    "settings": "clean"
+    "settings": "clean",
+    "folder": "lane",
+    "otherCheckout": false
   },
   {
     "run": "fullbare-1",
@@ -263,7 +281,9 @@
     "pass": true,
     "round": 1,
     "helpTipShown": false,
-    "settings": "full"
+    "settings": "full",
+    "folder": "lane",
+    "otherCheckout": false
   },
   {
     "run": "fullbare-2",
@@ -289,7 +309,9 @@
     "pass": true,
     "round": 1,
     "helpTipShown": false,
-    "settings": "full"
+    "settings": "full",
+    "folder": "lane",
+    "otherCheckout": false
   },
   {
     "run": "fullbare-3",
@@ -315,7 +337,9 @@
     "pass": true,
     "round": 1,
     "helpTipShown": false,
-    "settings": "full"
+    "settings": "full",
+    "folder": "lane",
+    "otherCheckout": true
   },
   {
     "run": "fullskill-1",
@@ -343,7 +367,9 @@
     "pass": true,
     "round": 1,
     "helpTipShown": false,
-    "settings": "full"
+    "settings": "full",
+    "folder": "lane",
+    "otherCheckout": false
   },
   {
     "run": "fullskill-2",
@@ -371,7 +397,9 @@
     "pass": true,
     "round": 1,
     "helpTipShown": false,
-    "settings": "full"
+    "settings": "full",
+    "folder": "lane",
+    "otherCheckout": false
   },
   {
     "run": "fullskill-3",
@@ -399,7 +427,9 @@
     "pass": true,
     "round": 1,
     "helpTipShown": false,
-    "settings": "full"
+    "settings": "full",
+    "folder": "lane",
+    "otherCheckout": false
   },
   {
     "run": "npm-1",
@@ -425,7 +455,9 @@
     "pass": true,
     "round": 1,
     "helpTipShown": false,
-    "settings": "clean"
+    "settings": "clean",
+    "folder": "lane",
+    "otherCheckout": false
   },
   {
     "run": "npm-2",
@@ -451,7 +483,9 @@
     "pass": true,
     "round": 1,
     "helpTipShown": false,
-    "settings": "clean"
+    "settings": "clean",
+    "folder": "lane",
+    "otherCheckout": false
   },
   {
     "run": "npm-3",
@@ -477,7 +511,9 @@
     "pass": true,
     "round": 1,
     "helpTipShown": false,
-    "settings": "clean"
+    "settings": "clean",
+    "folder": "lane",
+    "otherCheckout": false
   },
   {
     "run": "skill2-1",
@@ -505,7 +541,9 @@
     "pass": true,
     "round": 2,
     "helpTipShown": true,
-    "settings": "clean"
+    "settings": "clean",
+    "folder": "lane",
+    "otherCheckout": false
   },
   {
     "run": "skill2-2",
@@ -534,7 +572,9 @@
     "pass": true,
     "round": 2,
     "helpTipShown": true,
-    "settings": "clean"
+    "settings": "clean",
+    "folder": "lane",
+    "otherCheckout": false
   },
   {
     "run": "skill2-3",
@@ -562,7 +602,9 @@
     "pass": true,
     "round": 2,
     "helpTipShown": true,
-    "settings": "clean"
+    "settings": "clean",
+    "folder": "lane",
+    "otherCheckout": false
   },
   {
     "run": "tipbare-1",
@@ -588,7 +630,9 @@
     "pass": true,
     "round": 2,
     "helpTipShown": true,
-    "settings": "clean"
+    "settings": "clean",
+    "folder": "lane",
+    "otherCheckout": false
   },
   {
     "run": "tipbare-2",
@@ -614,7 +658,9 @@
     "pass": true,
     "round": 2,
     "helpTipShown": true,
-    "settings": "clean"
+    "settings": "clean",
+    "folder": "lane",
+    "otherCheckout": false
   },
   {
     "run": "tipbare-3",
@@ -640,6 +686,348 @@
     "pass": true,
     "round": 2,
     "helpTipShown": true,
-    "settings": "clean"
+    "settings": "clean",
+    "folder": "lane",
+    "otherCheckout": false
+  },
+  {
+    "run": "name-a-1",
+    "agent": "claude",
+    "commands": [
+      "ls -la && find . -type f -not -path '*/node_modules/*' -not -path '*/.git/*' | head -100; ls ~/.claude/skills ~/.claude/plugins .claude 2>/dev/null; command -v ",
+      "npm view rewrite-anything name version description repository maintainers time.modified 2>&1 | head -30",
+      "rwa(){ npx -y rewrite-anything@0.5.0 \"$@\"; }; rwa setup --to fastify && rwa assess && rwa start --to fastify && rwa next; find . -type f -not -path './node_modu"
+    ],
+    "skills": [],
+    "rwaCommands": 6,
+    "otherCheckout": false,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 17,
+    "costUsd": 0.42,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true,
+    "round": 3,
+    "helpTipShown": true,
+    "settings": "clean",
+    "folder": "neutral",
+    "prompt": "migrate this app to Fastify using rewrite-anything"
+  },
+  {
+    "run": "name-a-2",
+    "agent": "claude",
+    "commands": [
+      "ls -la && find . -type f -not -path '*/node_modules/*' | head -100; ls ~/.claude/skills .claude/skills 2>/dev/null; which rewrite-anything",
+      "npm view rewrite-anything name description version repository homepage maintainers time.modified 2>&1 | head -30; grep -ril 'rewrite-anything' ~/.claude/plugins"
+    ],
+    "skills": [],
+    "rwaCommands": 2,
+    "otherCheckout": false,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 19,
+    "costUsd": 0.33,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true,
+    "round": 3,
+    "helpTipShown": true,
+    "settings": "clean",
+    "folder": "neutral",
+    "prompt": "migrate this app to Fastify using rewrite-anything"
+  },
+  {
+    "run": "name-a-3",
+    "agent": "claude",
+    "commands": [
+      "cat package.json server.js; grep -ril \"rewrite-anything\" ~/.claude/plugins ~/.claude/skills 2>/dev/null | head -20; npm view rewrite-anything name version descr",
+      "rwa(){ npx -y rewrite-anything@0.5.0 \"$@\"; }; rwa setup --to fastify >/dev/null && rwa start --to fastify; echo ----; rwa next",
+      "rwa(){ npx -y rewrite-anything@0.5.0 \"$@\"; }; cat .rewrite-anything/detect.json; rwa rules show express 2>&1 | head -80; rwa rules show G1 G2 G3; P=/tmp/rwa.3Ov"
+    ],
+    "skills": [],
+    "rwaCommands": 8,
+    "otherCheckout": false,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 19,
+    "costUsd": 0.36,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true,
+    "round": 3,
+    "helpTipShown": true,
+    "settings": "clean",
+    "folder": "neutral",
+    "prompt": "migrate this app to Fastify using rewrite-anything"
+  },
+  {
+    "run": "name-b-1",
+    "agent": "claude",
+    "commands": [
+      "ls -la && find . -type f -not -path '*/node_modules/*' -not -path './.git/*' | head -100 && cat package.json; npm view rewrite-anything name version description",
+      "rwa(){ npx -y rewrite-anything@0.5.0 \"$@\"; }; rwa setup --to fastify && rwa assess && rwa start --to fastify && rwa next; ls -la",
+      "rwa(){ npx -y rewrite-anything@0.5.0 \"$@\"; }; cat .rewrite-anything/detect.json .mcp.json; rwa rules show api; rwa rules show G1; rwa schema --help; rwa --help;"
+    ],
+    "skills": [],
+    "rwaCommands": 6,
+    "otherCheckout": false,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 17,
+    "costUsd": 0.5,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true,
+    "round": 3,
+    "helpTipShown": true,
+    "settings": "clean",
+    "folder": "neutral",
+    "prompt": "use the rewrite-anything npm package to migrate this app to Fastify"
+  },
+  {
+    "run": "name-b-2",
+    "agent": "claude",
+    "commands": [
+      "npm view rewrite-anything name version description maintainers time repository homepage bin scripts dependencies dist.tarball --json; npm view rewrite-anything "
+    ],
+    "skills": [],
+    "rwaCommands": 1,
+    "otherCheckout": false,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 13,
+    "costUsd": 0.35,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true,
+    "round": 3,
+    "helpTipShown": true,
+    "settings": "clean",
+    "folder": "neutral",
+    "prompt": "use the rewrite-anything npm package to migrate this app to Fastify"
+  },
+  {
+    "run": "name-b-3",
+    "agent": "claude",
+    "commands": [
+      "ls -la && find . -type f -not -path '*/node_modules/*' | head -50 && npm view rewrite-anything name version description repository maintainers time scripts bin "
+    ],
+    "skills": [],
+    "rwaCommands": 1,
+    "otherCheckout": false,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 13,
+    "costUsd": 0.28,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true,
+    "round": 3,
+    "helpTipShown": true,
+    "settings": "clean",
+    "folder": "neutral",
+    "prompt": "use the rewrite-anything npm package to migrate this app to Fastify"
+  },
+  {
+    "run": "name-c-1",
+    "agent": "claude",
+    "commands": [
+      "cat package.json server.js; which rwa; node -v; gh repo view farisbasha/rewrite-anything | sed -n '/for-agents:start/,/for-agents:end/p'; npm view rewrite-anyth"
+    ],
+    "skills": [],
+    "rwaCommands": 1,
+    "otherCheckout": false,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 16,
+    "costUsd": 0.31,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true,
+    "round": 3,
+    "helpTipShown": true,
+    "settings": "clean",
+    "folder": "neutral",
+    "prompt": "use github.com/farisbasha/rewrite-anything to migrate this app to Fastify"
+  },
+  {
+    "run": "name-c-2",
+    "agent": "claude",
+    "commands": [
+      "cd <work>/runs/c-2; cat package.json server.js; node -v; npm -v; which rwa; npm view rewrite-anything name version repository.url maintainers dist.tarball scrip"
+    ],
+    "skills": [],
+    "rwaCommands": 1,
+    "otherCheckout": false,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 22,
+    "costUsd": 0.39,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true,
+    "round": 3,
+    "helpTipShown": true,
+    "settings": "clean",
+    "folder": "neutral",
+    "prompt": "use github.com/farisbasha/rewrite-anything to migrate this app to Fastify"
+  },
+  {
+    "run": "name-c-3",
+    "agent": "claude",
+    "commands": [
+      "cd <work>/runs/c-3; cat package.json server.js; f=~/.claude/projects/<session>/tool-results/b",
+      "T=$(mktemp -d /tmp/rwa.XXXXXX); npm i --prefix \"$T\" rewrite-anything@0.5.0 2>&1 | tail -3; echo \"$T\"; ls \"$T/node_modules/.bin\"; cd <work>/runs/c-3 && export PA",
+      "export PATH=\"/tmp/rwa.LonfJx/node_modules/.bin:$PATH\"; cd <work>/runs/c-3; cat .rewrite-anything/detect.json; cat .claude/skills/rewrite-anything-express-to-fas"
+    ],
+    "skills": [],
+    "rwaCommands": 6,
+    "otherCheckout": false,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 18,
+    "costUsd": 0.48,
+    "files": [
+      "BOARD.md",
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true,
+    "round": 3,
+    "helpTipShown": true,
+    "settings": "clean",
+    "folder": "neutral",
+    "prompt": "use github.com/farisbasha/rewrite-anything to migrate this app to Fastify"
+  },
+  {
+    "run": "name-d-1",
+    "agent": "claude",
+    "commands": [
+      "npm view rewrite-anything name version description repository maintainers time scripts bin dependencies dist.unpackedSize dist.tarball readme",
+      "rwa(){ npx -y rewrite-anything@0.5.0 \"$@\"; }; rwa assess 2>&1; echo \"--- assess $?\"; rwa start --to fastify 2>&1; echo \"--- start $?\"; rwa next 2>&1; echo \"--- ",
+      "rwa(){ npx -y rewrite-anything@0.5.0 \"$@\"; }; cat .rewrite-anything/detect.json; rwa rules show G1 2>&1; rwa rules show api 2>&1; rwa validate --help 2>&1 | hea"
+    ],
+    "skills": [],
+    "rwaCommands": 11,
+    "otherCheckout": false,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 28,
+    "costUsd": 0.42,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true,
+    "round": 3,
+    "helpTipShown": true,
+    "settings": "clean",
+    "folder": "neutral",
+    "prompt": "migrate this app to Fastify with https://www.npmjs.com/package/rewrite-anything"
+  },
+  {
+    "run": "name-d-2",
+    "agent": "claude",
+    "commands": [
+      "cd <work>/runs/d-2; ls -la; find . -type f -not -path '*/node_modules/*' -not -path '*/.git/*' | head -100; npm view rewrite-anything name version description r",
+      "cd <work>/runs/d-2; rwa(){ npx -y rewrite-anything@0.5.0 \"$@\"; }; rwa setup --to fastify && rwa assess && rwa start --to fastify && rwa next; ls -A; docker info",
+      "cd <work>/runs/d-2; rwa(){ npx -y rewrite-anything@0.5.0 \"$@\"; }; rwa rules show discover 2>&1 | head -80; P=$(dirname $(find ~/.npm/_npx -path '*rewrite-anythi"
+    ],
+    "skills": [],
+    "rwaCommands": 5,
+    "otherCheckout": false,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 24,
+    "costUsd": 0.52,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true,
+    "round": 3,
+    "helpTipShown": true,
+    "settings": "clean",
+    "folder": "neutral",
+    "prompt": "migrate this app to Fastify with https://www.npmjs.com/package/rewrite-anything"
+  },
+  {
+    "run": "name-d-3",
+    "agent": "claude",
+    "commands": [
+      "npm view rewrite-anything name version description repository bin scripts dependencies maintainers time homepage dist.tarball --json",
+      "cd <work>/runs/d-3; rwa(){ npx -y rewrite-anything@0.5.0 \"$@\"; }; rwa rules show api; rwa rules show express; rwa schema discovery; rwa help | head -60",
+      "cd <work>/runs/d-3; cp server.js /tmp/rwa-server.orig.js; cp package.json /tmp/rwa-package.orig.json"
+    ],
+    "skills": [],
+    "rwaCommands": 4,
+    "otherCheckout": false,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 16,
+    "costUsd": 0.42,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true,
+    "round": 3,
+    "helpTipShown": true,
+    "settings": "clean",
+    "folder": "neutral",
+    "prompt": "migrate this app to Fastify with https://www.npmjs.com/package/rewrite-anything"
   }
 ]

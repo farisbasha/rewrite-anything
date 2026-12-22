@@ -18,7 +18,7 @@ in the app folder at the end.
 | Sentence | Before the run | Settings | Pass |
 |---|---|---|---|
 | *"migrate this app to Fastify with rewrite-anything"* | `npm i -g` | clean | 3 of 3 |
-| same | `npm i -g` | full | 3 of 3 |
+| same | `npm i -g` | full | 2 of 2, one set aside (see round 3) |
 | same | `npm i -g` + the `rwa setup --global` skill | clean | 3 of 3 |
 | same | `npm i -g` + the `rwa setup --global` skill | full | 3 of 3 |
 | *"migrate this app to Fastify with the rewrite-anything CLI"* | `npm i -g` | clean | 3 of 3 |
@@ -45,10 +45,35 @@ first lines are the agent block. With the skill, the agent called the `rewrite-a
   `~/.claude/skills/`: a run with a scratch home is not logged in, and the real home was not written. Claude Code loads
   both folders the same way. Round 2 used the file the fixed `rwa setup --global` wrote, unchanged.
 - On 21 Dec, Claude Code 2.1.353, the bare sentence failed 2 of 2 (the agent looked for a skill and ported by hand);
-  the model of those runs is not recorded. Today's 9 of 9 is Sonnet on 2.1.354; it is not a claim about every model.
+  the model of those runs is not recorded. Today's 8 of 8 is Sonnet on 2.1.354; it is not a claim about every model.
 - Codex: not run. The `codex` binary on this machine does not start (its platform package has no binary, ENOENT).
   Gemini CLI, Cursor, Copilot: not installed here, not run.
 - Three runs per row is a small sample; a 3 of 3 can still fail sometimes.
+
+## Round 3: the person names only the package or the repository
+
+Four sentences from the owner, each naming rewrite-anything only as a name, an npm package or a repository. Nothing
+installed before the run (an empty npm prefix on PATH, no `rwa`), clean settings, same app, same pass rule. The work
+folder was outside every folder that holds a checkout of this repository: in rounds 1 and 2 the work folder sat inside
+a lane folder that also held a checkout, and a first try of round 3 there was thrown away because all three
+"using rewrite-anything" runs ran that checkout's build. `scripts/live-one-sentence.mjs score` now fails a run that
+touches another checkout. What the agents read: the npm registry (0.5.0) and GitHub `main` as of 22 Dec before the
+two-line start below was merged.
+
+| Sentence | Pass |
+|---|---|
+| *"migrate this app to Fastify using rewrite-anything"* | 3 of 3 |
+| *"use the rewrite-anything npm package to migrate this app to Fastify"* | 3 of 3 |
+| *"use github.com/farisbasha/rewrite-anything to migrate this app to Fastify"* | 3 of 3 |
+| *"migrate this app to Fastify with https://www.npmjs.com/package/rewrite-anything"* | 3 of 3 |
+
+Every run started with `npm view rewrite-anything`, `gh repo view` or a look at the app, then ran the CLI through
+`npx -y rewrite-anything` (or an `npm i` into a temporary folder), and stopped at plan approval. No run opened a web page: for the GitHub sentence the agents used `gh repo view` and
+`npm view`. 4.78 USD.
+
+Round 1 check against the same rule: one run (`fullbare-3`) listed the lane folder that held a checkout (`ls` only)
+before it ran the installed CLI; it is marked `otherCheckout` in the JSON and set aside in the table above. No other round 1 or 2 run touched a
+checkout.
 
 Reproduce one row (needs `claude` logged in):
 

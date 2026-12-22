@@ -1,6 +1,6 @@
 {
   "name": "rewrite-anything",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Migrate, rewrite or port any application with your coding agent (Claude Code, Codex, Cursor, Copilot, Gemini CLI): run `npx -y rewrite-anything setup --to <target>` in the app, then `rwa next`. Rules for every phase, a state file that says what to do next, and a deterministic judge that proves the port works like the original.",
   "type": "module",
   "bin": {

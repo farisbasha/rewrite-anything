@@ -60,7 +60,7 @@ Other agents are not run yet ([docs/agents.md](docs/agents.md)).
 </p>
 
 > App mode (iOS, Android, web), API mode, upgrade checks and RewriteBench are
-> alpha. A pack is experimental unless the proof ledger marks it verified. Interfaces and the report format may still change (`0.5.0`).
+> alpha. A pack is experimental unless the proof ledger marks it verified. Interfaces and the report format may still change (`0.5.1`).
 
 <p align="center">
   <a href="#verified-packs"><img src="docs/badges/verified-packs.svg" alt="Packs the proof ledger counts as verified"></a>

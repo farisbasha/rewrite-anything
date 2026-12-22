@@ -2,6 +2,29 @@
 
 ## Unreleased
 
+## 0.5.1 (2026-12-22)
+
+### Added
+
+- `rwa setup --global`: a one-time step after `npm i -g rewrite-anything` that writes a small user-level entry for Claude Code (`~/.claude/skills/rewrite-anything`), Codex (`~/.agents/skills/rewrite-anything`, a section in `~/.codex/AGENTS.md`) and Gemini CLI (a section in `~/.gemini/GEMINI.md`), so "migrate this app to Fastify with rewrite-anything" reaches the CLI in any project. `--undo` removes it; your own text is never touched. `rwa --help` shows a one-line tip until it is set up.
+
+### Fixed
+
+- `rwa pack done`: a comma or full stop right after the PREREG `Repository:` URL is no longer read as part of the URL (the copyleft "original is fetched" check).
+- `rwa pr ready`: a second application of a pack, `examples/api-<pack>-<app>/`, is part of `<pack>` when `packs/<pack>/pack.yaml` exists and the folder's `proof.json` names that `app`. It is no longer read as another pack and reported out of scope.
+- Scheduled proofs no longer open a failure issue for a pack whose newest maintainer proof already failed with the same
+  finding kinds (for example the Next.js `Vary` difference of #638): that is a known failure, not a regression. A new kind of
+  finding, a higher severity, or a pack that used to pass still opens one.
+
+### Changed
+
+- Every place an agent lands on now opens with the same two-line start: `npx -y rewrite-anything setup --to <target>` in the app, then `rwa next`. `rwa --help` leads with it, the repository's AGENTS.md says it in its first line (the rest is for contributors), and the npm description and keywords name it (migrate, convert, coding agents, framework names) so `npm search` finds it.
+- `rwa web capture`: prints one warning when a flow clicks on a Vue 3 page under the frozen clock (Vue 3 can skip a nested click handler there; `"clock": "running"` avoids it). docs/web-proofs.md explains it. The clock itself is unchanged.
+
+### Docs
+
+- `fastapi-to-axum`: pre-registration of a FastAPI to Rust (Axum) pack on the RealWorld FastAPI original (what will be compared, the pass criteria and 23 planted defects with their predicted results), before any port file.
+
 ## 0.5.0 (2026-12-21)
 
 ### Added

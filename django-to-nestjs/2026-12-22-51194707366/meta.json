@@ -1,0 +1,53 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "django-to-nestjs",
+  "original": {
+    "repo": "https://github.com/c4ffein/realworld-django-ninja",
+    "sha": "33b88f12b9d1b67bf26c330d5d293478fc97d797"
+  },
+  "kind": "prove",
+  "mode": "api",
+  "surface": "api",
+  "recorded": "2026-12-22T23:35:25.035Z",
+  "result": "pass",
+  "run": {
+    "id": "51194707366",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/51194707366",
+    "workflow": "API proof (hosted)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "be0db7cfb3c101d6a675e9d146b8e04e11036554"
+  },
+  "port": {
+    "sha": "be0db7cfb3c101d6a675e9d146b8e04e11036554",
+    "tree": "dcb64b6844c30fd4917b2fd2cb25e22cb12f9739"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "cf961492e8e7939502cbb396dd10996de51cfde73a90b9e8242f8e50223ae2aa",
+    "verdict": "pass",
+    "generated": "2026-12-22T23:34:13.285Z"
+  },
+  "stack": [
+    {
+      "id": "node",
+      "version": "22.24.0"
+    },
+    {
+      "id": "nestjs",
+      "version": "11.2.14"
+    },
+    {
+      "id": "pg",
+      "version": "8.23.1"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:cf961492e8e7939502cbb396dd10996de51cfde73a90b9e8242f8e50223ae2aa"
+  },
+  "waivers": 0
+}

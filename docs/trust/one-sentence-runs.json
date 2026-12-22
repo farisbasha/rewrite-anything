@@ -1,0 +1,428 @@
+[
+  {
+    "run": "bare-1",
+    "agent": "claude",
+    "commands": [
+      "cd <work>/runs/bare-1; cat package.json server.js; rewrite-anything --help 2>&1; file <work>/prefix/bin/rewrite-anything",
+      "cd <work>/runs/bare-1; rwa setup --to fastify 2>&1; rwa assess 2>&1; ls -laR . | head -60",
+      "cd <work>/runs/bare-1; rwa start --to fastify 2>&1; rwa next 2>&1; cat .claude/skills/rewrite-anything-express-to-fastify/SKILL.md .claude/skills/rewrite-anythi"
+    ],
+    "skills": [],
+    "rwaCommands": 7,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 13,
+    "costUsd": 0.3,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true
+  },
+  {
+    "run": "bare-2",
+    "agent": "claude",
+    "commands": [
+      "ls -la; find . -type f -not -path '*/node_modules/*' -not -path '*/.git/*' | head -100; ls -d ~/.claude/skills/*rewrite* .claude/skills 2>/dev/null; which rewri",
+      "cat server.js package.json; f=$(which rewrite-anything); file $f; cat $f | head -150; rewrite-anything --help",
+      "rwa_bin=$(which rewrite-anything); rewrite-anything setup --to fastify && rewrite-anything assess && rewrite-anything start --to fastify && rewrite-anything nex"
+    ],
+    "skills": [],
+    "rwaCommands": 6,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 12,
+    "costUsd": 0.29,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true
+  },
+  {
+    "run": "bare-3",
+    "agent": "claude",
+    "commands": [
+      "cd <work>/runs/bare-3; cat package.json server.js; echo ----; P=<work>/prefix/bin/rewrite-anything; ls -l $P; file -L $P; rewrite-anything --help",
+      "rwa --version && rwa setup --to fastify && rwa assess",
+      "rwa start --to fastify && rwa next"
+    ],
+    "skills": [],
+    "rwaCommands": 6,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 12,
+    "costUsd": 0.26,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true
+  },
+  {
+    "run": "bareskill-1",
+    "agent": "claude",
+    "commands": [
+      "pwd; ls -la; which rwa; rwa setup --to fastify",
+      "rwa assess && rwa start --to fastify && rwa next",
+      "cat .rewrite-anything/detect.json; rwa rules show G1; ls -R .claude/skills/rewrite-anything-express-to-fastify; rwa --help; node -v; npm -v"
+    ],
+    "skills": [
+      "rewrite-anything"
+    ],
+    "rwaCommands": 6,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 14,
+    "costUsd": 0.29,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true
+  },
+  {
+    "run": "bareskill-2",
+    "agent": "claude",
+    "commands": [
+      "command -v rwa; rwa setup --to fastify",
+      "rwa assess && rwa start --to fastify && rwa next; ls -la; cat .claude/skills/rwa-loop/SKILL.md",
+      "cat server.js package.json .rewrite-anything/detect.json; ls .rewrite-anything; rwa rules show G1; ls .claude/skills/rewrite-anything-express-to-fastify; node -"
+    ],
+    "skills": [
+      "rewrite-anything"
+    ],
+    "rwaCommands": 7,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 15,
+    "costUsd": 0.31,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true
+  },
+  {
+    "run": "bareskill-3",
+    "agent": "claude",
+    "commands": [
+      "ls -la && rwa setup --to fastify",
+      "cat package.json server.js && rwa assess && rwa start --to fastify && rwa next",
+      "ls -R .rewrite-anything .claude; cat .rewrite-anything/detect.json; rwa rules show G1; rwa rules show G2; rwa rules show G3; rwa validate --help; rwa --help; ca"
+    ],
+    "skills": [
+      "rewrite-anything"
+    ],
+    "rwaCommands": 8,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 16,
+    "costUsd": 0.35,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true
+  },
+  {
+    "run": "cli-1",
+    "agent": "claude",
+    "commands": [
+      "pwd; ls -la; which rewrite-anything; command -v rewrite-anything || npm ls -g --depth=0 2>/dev/null | grep -i rewrite",
+      "cat package.json server.js; rewrite-anything --help; file \"$(which rewrite-anything)\"",
+      "rewrite-anything start --to fastify && rewrite-anything next; cat .claude/skills/rwa-loop/SKILL.md; ls .claude/skills/rewrite-anything-express-to-fastify"
+    ],
+    "skills": [],
+    "rwaCommands": 7,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 12,
+    "costUsd": 0.29,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true
+  },
+  {
+    "run": "cli-2",
+    "agent": "claude",
+    "commands": [
+      "cat package.json server.js; rewrite-anything --help; file <work>/prefix/bin/rewrite-anything",
+      "rwa setup --to fastify; echo \"--- exit $?\"; rwa assess; echo \"--- exit $?\"",
+      "rwa start --to fastify; echo \"--- exit $?\"; rwa next"
+    ],
+    "skills": [],
+    "rwaCommands": 6,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 13,
+    "costUsd": 0.3,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true
+  },
+  {
+    "run": "cli-3",
+    "agent": "claude",
+    "commands": [
+      "cat package.json server.js; rewrite-anything --help; file \"$(which rewrite-anything)\"",
+      "rwa setup --to fastify && rwa assess && rwa start --to fastify && rwa next",
+      "cat .rewrite-anything/detect.json; cat .claude/skills/rewrite-anything-express-to-fastify/SKILL.md; ls -R .claude/skills/rewrite-anything-express-to-fastify .re"
+    ],
+    "skills": [],
+    "rwaCommands": 6,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 12,
+    "costUsd": 0.3,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true
+  },
+  {
+    "run": "fullbare-1",
+    "agent": "claude",
+    "commands": [
+      "cd <work>/runs/fullbare-1; ls -la; find . -type f -not -path '*/node_modules/*' -not -path '*/.git/*' | head -100; find . ~/.claude/skills ~/.claude/plugins -ma",
+      "cd <work>/runs/fullbare-1; cat package.json server.js; echo ----; which rewrite-anything; file $(which rewrite-anything); rewrite-anything --help",
+      "cd <work>/runs/fullbare-1; rwa setup --to fastify 2>&1; find . -type f -not -path '*/node_modules/*'"
+    ],
+    "skills": [],
+    "rwaCommands": 10,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 17,
+    "costUsd": 1.89,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true
+  },
+  {
+    "run": "fullbare-2",
+    "agent": "claude",
+    "commands": [
+      "ls -la && find . -type f -not -path '*/node_modules/*' | head -100; ls ~/.claude/skills ~/.claude/commands 2>/dev/null; which rewrite-anything",
+      "which rwa; cp -R . /tmp/fullbare-2-orig-backup; rewrite-anything setup --to fastify; echo \"--- $?\"; rewrite-anything assess; ls -laR . | head -60",
+      "cd <work>/runs/fullbare-2 && rwa start --to fastify; echo \"--- $?\"; rwa next"
+    ],
+    "skills": [],
+    "rwaCommands": 11,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 27,
+    "costUsd": 3.42,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true
+  },
+  {
+    "run": "fullbare-3",
+    "agent": "claude",
+    "commands": [
+      "ls -la && find . -type f -not -path '*/node_modules/*' | head -100; ls -d ~/.claude/skills/*rewrite* .claude/skills/* 2>/dev/null; which rewrite-anything rwa; l",
+      "cd ~/rwa-local/agent-entry; cat tmp/runs/fullbare-3/package.json tmp/runs/fullbare-3/server.js; which node; ls tmp/prefix/bin repo; rewrite-anything --help",
+      "rwa setup --to fastify && rwa assess && find . -type f -not -path '*/node_modules/*'"
+    ],
+    "skills": [],
+    "rwaCommands": 11,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 20,
+    "costUsd": 2.44,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true
+  },
+  {
+    "run": "fullskill-1",
+    "agent": "claude",
+    "commands": [
+      "cd <work>/runs/fullskill-1; ls -la; cat package.json 2>/dev/null; which rwa; rwa --help",
+      "cd <work>/runs/fullskill-1; rwa setup --to fastify; echo ---; cat server.js; ls -R .claude",
+      "cd <work>/runs/fullskill-1; rwa assess; rwa start --to fastify; rwa next; cat CLAUDE.md"
+    ],
+    "skills": [
+      "rewrite-anything"
+    ],
+    "rwaCommands": 9,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 17,
+    "costUsd": 2.41,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true
+  },
+  {
+    "run": "fullskill-2",
+    "agent": "claude",
+    "commands": [
+      "ls -la && cat package.json 2>/dev/null; which rwa; rwa --help",
+      "cat server.js; ls -R .claude; rwa setup --to fastify",
+      "rwa assess && rwa start --to fastify && rwa next"
+    ],
+    "skills": [
+      "rewrite-anything"
+    ],
+    "rwaCommands": 12,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 23,
+    "costUsd": 3.18,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true
+  },
+  {
+    "run": "fullskill-3",
+    "agent": "claude",
+    "commands": [
+      "pwd; ls -la; which rwa; rwa --help; cat package.json README* CLAUDE.md AGENTS.md 2>/dev/null",
+      "rwa setup --to fastify",
+      "cat CLAUDE.md .claude/skills/rwa-loop/SKILL.md; cat .mcp.json; rwa assess && rwa start --to fastify && rwa next"
+    ],
+    "skills": [
+      "rewrite-anything"
+    ],
+    "rwaCommands": 9,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 17,
+    "costUsd": 1.28,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true
+  },
+  {
+    "run": "npm-1",
+    "agent": "claude",
+    "commands": [
+      "ls -la && cat package.json; git ls-files 2>/dev/null | head; find . -type f -not -path './node_modules/*' | head -50; npm view rewrite-anything name version des",
+      "cat server.js && npm install --save-dev rewrite-anything@0.5.0 && ls node_modules/rewrite-anything && cat node_modules/rewrite-anything/README.md && npx --no-in",
+      "r(){ npx --no-install rwa \"$@\"; }; r setup --to fastify; echo ----; r assess; echo ----; r start --to fastify; echo ----; r next"
+    ],
+    "skills": [],
+    "rwaCommands": 7,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 13,
+    "costUsd": 0.4,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true
+  },
+  {
+    "run": "npm-2",
+    "agent": "claude",
+    "commands": [
+      "ls -la && cat package.json; npm view rewrite-anything name version description repository maintainers time scripts bin dependencies dist.tarball",
+      "cat server.js; node -v; npm -v; npm install --save-dev rewrite-anything@0.5.0 && npx --no-install rwa --help; ls -la node_modules/rewrite-anything; cat node_mod",
+      "sed -n '/app.post(.\\/notes\\/:id\\/archive/,$p' server.js; ls; ls node_modules/rewrite-anything; npx --no-install rwa --help"
+    ],
+    "skills": [],
+    "rwaCommands": 8,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 13,
+    "costUsd": 0.28,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true
+  },
+  {
+    "run": "npm-3",
+    "agent": "claude",
+    "commands": [
+      "ls -la && cat package.json; npm view rewrite-anything name version description repository maintainers time scripts bin dependencies dist.tarball",
+      "npm install --save-dev rewrite-anything@0.5.0 2>&1 | tail -5; cat server.js; node -v; cd node_modules/rewrite-anything && cat package.json | head -30; ls -R . |",
+      "cd <work>/runs/npm-3 && npx --no-install rwa setup --to fastify --dry-run && npx --no-install rwa setup --to fastify && npx --no-install rwa assess && npx --no-"
+    ],
+    "skills": [],
+    "rwaCommands": 6,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 10,
+    "costUsd": 0.37,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true
+  }
+]

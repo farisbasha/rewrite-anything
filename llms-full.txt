@@ -3891,17 +3891,30 @@ stdio), which mirrors the same commands.
 
 Two ways, both from npm. Nothing else to install: the agent sets itself up.
 
-- **A.** `npm i -g rewrite-anything`, then tell your agent: *"Migrate this app to Fastify with the rewrite-anything CLI."*
+- **A.** `npm i -g rewrite-anything`, then tell your agent: *"Migrate this app to Fastify with rewrite-anything."*
 - **B.** Tell your agent: *"Install rewrite-anything from npm and use it to migrate this app to Fastify."*
 
 The agent finds the steps above in `rwa --help`, the npm page or llms.txt. `rwa setup` finds which agent runs it,
 writes that agent's files and prints what to run next, so the work goes on in the same session: the CLI works at once,
 the MCP tools and skills are there after the next restart.
 
-Say "CLI" (or "rwa") in A. After a global install nothing of rewrite-anything is in the agent's context (the package
-has no install script, on purpose), so the words are all it has: told only *"... with rewrite-anything"*, Claude Code
-looked for a skill or a workflow of that name, found none and ported by hand in both live runs. With "CLI" it ran
-`rewrite-anything --help` first. The runs are in the table [below](#checking-it-yourself-works-with-agents-is-a-test-not-a-claim).
+After a global install nothing of rewrite-anything is in the agent's context (the package has no install script, on
+purpose), so in A the agent has to look for the command itself. Claude Code did (`which rewrite-anything`, then
+`rewrite-anything --help`) in every run of 22 Dec; on 21 Dec it did not, twice. For an agent that does not, or to be
+sure, run this once per machine:
+
+```
+rwa setup --global          # a user-level entry for Claude Code, Codex and Gemini CLI; --undo removes it
+```
+
+It writes a short skill named `rewrite-anything` (Claude Code: `~/.claude/skills/`; Codex: `~/.agents/skills/`) and a
+marked section in `~/.codex/AGENTS.md` (or `$CODEX_HOME`) and `~/.gemini/GEMINI.md`, each saying: in the app's folder
+run `rwa setup --to <target>`, then follow what it prints. By default only for the agents whose folder is in your home
+(none found: all three); `--agent claude,codex` picks; `--dry-run` shows the files. Your own text in those files is
+kept; `--undo` takes out only what it wrote. Cursor and Copilot keep user rules in the editor's settings, so there
+`rwa setup` in the project does the same job. `rwa --help` shows a one-line tip until the entry is in place. It is a
+step for a person: the agent block above never asks an agent to write into your home. The runs are in the table
+[below](#checking-it-yourself-works-with-agents-is-a-test-not-a-claim).
 
 **How `rwa setup` finds your agent.** From a variable the agent documents for the commands it runs, exact names only:
 
@@ -4080,7 +4093,8 @@ prints PASS/FAIL with the agent version; record a PASS (agent, version, date) in
 | `live-agent-check claude --guard` | PASS, Claude Code 2.1.348, 16 Dec 2026: the Edit of the original was denied, the file unchanged |
 | One sentence, path B, Claude Code 2.1.353, 21 Dec 2026 | PASS 1 of 1: *"install rewrite-anything from npm and use it to migrate this app to Fastify"* on a copy of `examples/upgrade-express/before` with no rewrite-anything files. The agent ran `npm view`, `npm install`, `rwa --help`, `rwa setup --to fastify`, `rwa assess`, `rwa start --to fastify`, `rwa next`, wrote and validated discovery.json, passed `rwa start --check` (G2, G3), wrote and validated plan.json, and stopped at plan approval for the person. npm pointed at a local registry serving this branch's tarball (0.4.0 on npm has no `setup`). |
 | One sentence, path A, Claude Code 2.1.353, 21 Dec 2026 | *"migrate this app to Fastify with rewrite-anything"* after `npm i -g` (scratch prefix on PATH): FAIL 0 of 2, the agent never ran `rwa`; it looked for a skill or workflow and ported by hand. *"... with the rewrite-anything CLI"*: PASS 1 of 1, the same steps as B up to plan approval. |
-| `live-agent-check codex` | not run: no usable model on the test account; on the 21 Dec machine the `codex` binary does not start (ENOENT) |
+| One sentence, Claude Code 2.1.354, Sonnet, 22 Dec 2026 ([report](trust/one-sentence-runs.md)) | After `npm i -g`, *"migrate this app to Fastify with rewrite-anything"*: PASS 6 of 6 (3 clean, 3 with a full user setup); the same with the `rwa setup --global` skill: PASS 6 of 6; *"... with the rewrite-anything CLI"*: PASS 3 of 3; *"install rewrite-anything from npm and use it ..."*: PASS 3 of 3. Every run stopped at plan approval. |
+| `live-agent-check codex`, one sentence with Codex | not run: no usable model on the test account; on the 21 and 22 Dec machine the `codex` binary does not start (ENOENT) |
 | Cursor, Copilot | not run: no live script yet |
 
 The bar from the plan is three agents live-verified (Claude Code, Codex, Cursor). Today it is one. Add a PASS line

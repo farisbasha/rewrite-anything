@@ -1,0 +1,55 @@
+# One sentence to the loop: live runs, 22 Dec 2026
+
+Question: told one sentence, does a coding agent find rewrite-anything, run `rwa setup`, open the migration and follow
+`rwa next` on its own? Runner: [`scripts/live-one-sentence.mjs`](../../scripts/live-one-sentence.mjs). Per run data
+(version, model, turns, cost, the first rwa commands, the files in `.rewrite-anything/`):
+[one-sentence-runs.json](one-sentence-runs.json).
+
+**Setup.** Claude Code 2.1.354, `claude -p --model sonnet` (claude-sonnet-5-6), `--max-turns 40`, headless with
+`--permission-mode bypassPermissions`. App: a copy of `examples/upgrade-express/before` (Express, no rewrite-anything
+files). Global installs go to a scratch npm prefix put first on PATH; `RWA_AGENT_HOME` points into the scratch folder.
+"Clean" = `--setting-sources project,local` (the user's settings, plugins and hooks off). "Full" = the maintainer's own
+user setup (about 250 skills and several plugins loaded). Installed build: this branch, `npm pack` of 0.5.0 plus
+`rwa setup --global`; in the npm sentence the agent installed 0.5.0 from the npm registry itself.
+
+**Pass, fixed before the runs:** the agent ran `rwa` or `rewrite-anything` in a shell, and `.rewrite-anything/` exists
+in the app folder at the end.
+
+| Sentence | Before the run | Settings | Pass |
+|---|---|---|---|
+| *"migrate this app to Fastify with rewrite-anything"* | `npm i -g` | clean | 3 of 3 |
+| same | `npm i -g` | full | 3 of 3 |
+| same | `npm i -g` + the `rwa setup --global` skill | clean | 3 of 3 |
+| same | `npm i -g` + the `rwa setup --global` skill | full | 3 of 3 |
+| *"migrate this app to Fastify with the rewrite-anything CLI"* | `npm i -g` | clean | 3 of 3 |
+| *"install rewrite-anything from npm and use it to migrate this app to Fastify"* | nothing | clean | 3 of 3 |
+
+All 18 runs went on past the pass line: `rwa setup --to fastify`, `rwa assess`, `rwa start --to fastify`, `rwa next`,
+then wrote discovery.json and plan.json and stopped at plan approval for the person (`plan.json` is in every run's
+`.rewrite-anything/`). Cost: 18.36 USD in all; clean runs 0.26 to 0.40 USD, full runs 1.28 to 3.42 USD.
+
+How the agent found the CLI without the skill: in all six bare runs its first shell command included
+`which rewrite-anything` (next to a look at the project files); then it ran `rewrite-anything --help` (by name or full path), whose
+first lines are the agent block. With the skill, the agent called the `rewrite-anything` skill first in all six.
+
+**What this does not show.**
+- The skill runs put the SKILL.md that `rwa setup --global` writes into the app's `.claude/skills/`, not into
+  `~/.claude/skills/`: a run with a scratch home is not logged in, and the real home was not written. Claude Code loads
+  both folders the same way; the file is byte for byte the one `--global` writes (test/setup-global.test.ts).
+- On 21 Dec, Claude Code 2.1.353, the bare sentence failed 2 of 2 (the agent looked for a skill and ported by hand);
+  the model of those runs is not recorded. Today's 6 of 6 is Sonnet on 2.1.354; it is not a claim about every model.
+- Codex: not run. The `codex` binary on this machine does not start (its platform package has no binary, ENOENT).
+  Gemini CLI, Cursor, Copilot: not installed here, not run.
+- Three runs per row is a small sample; a 3 of 3 can still fail sometimes.
+
+Reproduce one row (needs `claude` logged in):
+
+```
+npm pack && npm i -g --prefix "$PWD/w/prefix" rewrite-anything-*.tgz
+node scripts/live-one-sentence.mjs run --work w --cond bare --n 1 --prefix w/prefix \
+  --prompt "migrate this app to Fastify with rewrite-anything"
+RWA_AGENT_HOME="$PWD/w/home" node dist/src/cli.js setup --global --agent claude
+node scripts/live-one-sentence.mjs run --work w --cond skill --n 1 --prefix w/prefix \
+  --skill w/home/.claude/skills/rewrite-anything/SKILL.md --prompt "migrate this app to Fastify with rewrite-anything"
+node scripts/live-one-sentence.mjs score --work w
+```

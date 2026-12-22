@@ -2,6 +2,7 @@
 // the HTTP layer (server, routing, body parsing, auth, errors, controllers) is rewritten for Hono 4.
 const PORT = process.env.PORT || 3001;
 const { serve } = require("@hono/node-server");
+const { RESPONSE_ALREADY_SENT } = require("@hono/node-server/utils/response");
 const { Hono } = require("hono");
 const { sequelize, Tag } = require("./models");
 const { FinalhandlerHeaders, NotFoundHtml, errorHandler } = require("./middleware/errorHandler");
@@ -17,17 +18,26 @@ const { appendTagList } = require("./helper/helpers");
 
 const app = new Hono({ strict: false }); // the Express app ignored a trailing slash
 
-// cors(): every response carries the header, every OPTIONS request is answered with 204
+// cors(): every response carries the header, every OPTIONS request is answered with 204. As cors 2.8 without
+// `allowedHeaders`, a preflight reflects Access-Control-Request-Headers and says so in Vary. The answer is written to
+// the Node response directly: @hono/node-server adds `content-type: text/plain` to any Response without one, and the
+// original's 204 has no content type.
 app.use("*", async (c, next) => {
   if (c.req.method === "OPTIONS") {
-    return new Response(null, {
+    const preflight = {
       status: 204,
       headers: {
         "Access-Control-Allow-Origin": "*",
         "Access-Control-Allow-Methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+        Vary: "Access-Control-Request-Headers",
         "Content-Length": "0",
       },
-    });
+    };
+    const requested = c.req.header("Access-Control-Request-Headers");
+    if (requested) preflight.headers["Access-Control-Allow-Headers"] = requested;
+    c.env.outgoing.writeHead(preflight.status, preflight.headers);
+    c.env.outgoing.end();
+    return RESPONSE_ALREADY_SENT;
   }
   await next();
   c.res.headers.set("Access-Control-Allow-Origin", "*");

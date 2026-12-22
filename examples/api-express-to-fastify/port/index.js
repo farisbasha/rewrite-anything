@@ -26,12 +26,16 @@ const app = Fastify({
   },
 });
 
-// cors(): every response carries the header, every OPTIONS request is answered with 204
+// cors(): every response carries the header, every OPTIONS request is answered with 204. As cors 2.8 without
+// `allowedHeaders`, a preflight reflects Access-Control-Request-Headers and says so in Vary.
 app.addHook("onRequest", async (request, reply) => {
   reply.header("Access-Control-Allow-Origin", "*");
   if (request.method === "OPTIONS") {
+    const requested = request.headers["access-control-request-headers"];
+    if (requested) reply.header("Access-Control-Allow-Headers", requested);
     reply
       .header("Access-Control-Allow-Methods", "GET,HEAD,PUT,PATCH,POST,DELETE")
+      .header("Vary", "Access-Control-Request-Headers")
       .header("Content-Length", "0")
       .code(204)
       .send();

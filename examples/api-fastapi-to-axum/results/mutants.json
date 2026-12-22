@@ -1,0 +1,312 @@
+{
+  "schema": "rewrite-anything/seeded-defects@0",
+  "pair": "fastapi->axum",
+  "mutants": [
+    {
+      "id": "baseline-unmodified",
+      "defect": "no defect (the run must stay green; a finding here is flakiness)",
+      "expectedCaught": false,
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    },
+    {
+      "id": "detail-key",
+      "defect": "validation errors under `detail` instead of `errors`",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "PUT /api/user: error body shape differs (status 422)",
+      "findings": 53,
+      "top": [
+        "PUT /api/user: error body shape differs (status 422)",
+        "POST /api/users: error body shape differs (status 422)",
+        "POST /api/users: error body shape differs (status 422)",
+        "POST /api/users: error body shape differs (status 422)"
+      ]
+    },
+    {
+      "id": "pydantic2-texts",
+      "defect": "pydantic 2's missing-field text and type",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /api/users: error body wording differs (status 422)",
+      "findings": 18,
+      "top": [
+        "POST /api/users: error body wording differs (status 422)",
+        "POST /api/users/login: error body wording differs (status 422)",
+        "POST /api/users/login: error body wording differs (status 422)",
+        "PUT /api/user: error body wording differs (status 422)"
+      ]
+    },
+    {
+      "id": "strict-str",
+      "defect": "a JSON number refused for a str field",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "articles: 5 row(s) stored by fastapi are not stored by axum after the same requests",
+      "findings": 44,
+      "top": [
+        "articles: 5 row(s) stored by fastapi are not stored by axum after the same requests",
+        "comments: 2 row(s) stored by fastapi are not stored by axum after the same requests",
+        "tags: 10 row(s) stored by fastapi are not stored by axum after the same requests",
+        "users: 3 row(s) stored by fastapi are not stored by axum after the same requests"
+      ]
+    },
+    {
+      "id": "bool-lower-case",
+      "defect": "true read into a str field as \"true\"",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "tags: 1 row(s) stored by axum that fastapi does not store",
+      "findings": 8,
+      "top": [
+        "tags: 1 row(s) stored by axum that fastapi does not store",
+        "tags: 1 row(s) stored by fastapi are not stored by axum after the same requests",
+        "POST /api/users/login returns 400 on axum; fastapi returns 200",
+        "articles.tags: stored value differs for 1 row(s), e.g. {slug=num-tags-r1}: \"1,2.5,True\" vs \"1,2.5,true\""
+      ]
+    },
+    {
+      "id": "serde-json-errors",
+      "defect": "serde_json's error message for a body that is not JSON",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /api/users/login: error body wording differs (status 422)",
+      "findings": 9,
+      "top": [
+        "POST /api/users/login: error body wording differs (status 422)",
+        "POST /api/users/login: error body wording differs (status 422)",
+        "POST /api/users/login: error body wording differs (status 422)",
+        "POST /api/users/login: error body wording differs (status 422)"
+      ]
+    },
+    {
+      "id": "json-any-content-type",
+      "defect": "the body read as JSON whatever its content type",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "users: 1 row(s) stored by axum that fastapi does not store",
+      "findings": 5,
+      "top": [
+        "users: 1 row(s) stored by axum that fastapi does not store",
+        "POST /api/users returns 201 on axum; fastapi returns 422",
+        "POST /api/users/login returns 200 on axum; fastapi returns 422",
+        "POST /api/users/login returns 200 on axum; fastapi returns 422"
+      ]
+    },
+    {
+      "id": "auth-before-body",
+      "defect": "the Authorization header checked before the body is parsed",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "PUT /api/articles/some-slug returns 403 on axum; fastapi returns 404",
+      "findings": 2,
+      "top": [
+        "PUT /api/articles/some-slug returns 403 on axum; fastapi returns 404",
+        "POST /api/articles/some-slug/comments returns 403 on axum; fastapi returns 404"
+      ]
+    },
+    {
+      "id": "axum-405",
+      "defect": "Axum's 405 (empty body, Allow) for a known path with another method",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "PATCH /api/tags: content type is \"none\" on axum, \"application/json\" on fastapi",
+      "findings": 18,
+      "top": [
+        "PATCH /api/tags: content type is \"none\" on axum, \"application/json\" on fastapi",
+        "HEAD /api/tags: content type is \"none\" on axum, \"application/json\" on fastapi",
+        "DELETE /api/tags: content type is \"none\" on axum, \"application/json\" on fastapi",
+        "PUT /api/users: content type is \"none\" on axum, \"application/json\" on fastapi"
+      ]
+    },
+    {
+      "id": "no-slash-redirect",
+      "defect": "a trailing slash answered 404 instead of the 307 redirect",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /api/tags/ returns 404 on axum; fastapi returns 307",
+      "findings": 27,
+      "top": [
+        "GET /api/tags/ returns 404 on axum; fastapi returns 307",
+        "GET /api/articles/ returns 404 on axum; fastapi returns 307",
+        "GET /api/tags/ returns 404 on axum; fastapi returns 307",
+        "GET /api/tags/ returns 404 on axum; fastapi returns 307"
+      ]
+    },
+    {
+      "id": "head-on-get",
+      "defect": "HEAD answered on GET routes",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "HEAD /api/tags returns 200 on axum; fastapi returns 405",
+      "findings": 3,
+      "top": [
+        "HEAD /api/tags returns 200 on axum; fastapi returns 405",
+        "HEAD /api/tags returns 200 on axum; fastapi returns 405",
+        "HEAD /api/tags returns 200 on axum; fastapi returns 405"
+      ]
+    },
+    {
+      "id": "bearer-accepted",
+      "defect": "Bearer read as well as Token",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /api/user returns 200 on axum; fastapi returns 403",
+      "findings": 2,
+      "top": [
+        "GET /api/user returns 200 on axum; fastapi returns 403",
+        "GET /api/articles returns 200 on axum; fastapi returns 403"
+      ]
+    },
+    {
+      "id": "bad-token-anonymous",
+      "defect": "a bad token on a public route read as anonymous",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /api/articles returns 200 on axum; fastapi returns 403",
+      "findings": 1,
+      "top": [
+        "GET /api/articles returns 200 on axum; fastapi returns 403"
+      ]
+    },
+    {
+      "id": "dependency-error-once",
+      "defect": "a failed dependency's validation error reported once",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "DELETE /api/articles/edge-article-{{uid}}/comments/1.5: error body wording differs (status 422)",
+      "findings": 3,
+      "top": [
+        "DELETE /api/articles/edge-article-{{uid}}/comments/1.5: error body wording differs (status 422)",
+        "DELETE /api/articles/{{slug_uni}}/comments/0: error body wording differs (status 422)",
+        "DELETE /api/articles/{{slug_uni}}/comments/abc: error body wording differs (status 422)"
+      ]
+    },
+    {
+      "id": "count-total",
+      "defect": "articlesCount of the feed as the number of matching articles instead of the page length",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /api/articles/feed: value of `articlesCount` differs",
+      "findings": 3,
+      "top": [
+        "GET /api/articles/feed: value of `articlesCount` differs",
+        "GET /api/articles/feed: value of `articlesCount` differs",
+        "GET /api/articles/feed: value of `articlesCount` differs"
+      ]
+    },
+    {
+      "id": "email-lower-case",
+      "defect": "the whole e-mail lower-cased instead of the domain only",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "users: 1 row(s) stored by fastapi are not stored by axum after the same requests",
+      "findings": 10,
+      "top": [
+        "users: 1 row(s) stored by fastapi are not stored by axum after the same requests",
+        "POST /api/users/login returns 200 on axum; fastapi returns 400",
+        "POST /api/users/login returns 200 on axum; fastapi returns 400",
+        "POST /api/users returns 400 on axum; fastapi returns 201"
+      ]
+    },
+    {
+      "id": "tags-sorted",
+      "defect": "an article's tags read with ORDER BY tag",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /api/articles: value of `article.tagList[0]`, `article.tagList[1]` differs",
+      "findings": 25,
+      "top": [
+        "POST /api/articles: value of `article.tagList[0]`, `article.tagList[1]` differs",
+        "POST /api/articles: value of `article.tagList[0]`, `article.tagList[2]`, `article.tagList[3]` differs",
+        "GET /api/articles: value of `articles[3].tagList[0]`, `articles[3].tagList[1]`, `articles[4].tagList[0]`, `articles[4].tagList[2]`, `articles[4].tagList[3]` differs",
+        "POST /api/articles: value of `article.tagList[0]`, `article.tagList[1]`, `article.tagList[2]` differs"
+      ]
+    },
+    {
+      "id": "slug-ascii-only",
+      "defect": "non-ASCII letters dropped from the slug instead of transliterated",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "articles: 2 row(s) stored by axum that fastapi does not store",
+      "findings": 6,
+      "top": [
+        "articles: 2 row(s) stored by axum that fastapi does not store",
+        "articles: 2 row(s) stored by fastapi are not stored by axum after the same requests",
+        "comments: 1 row(s) stored by axum that fastapi does not store",
+        "comments: 1 row(s) stored by fastapi are not stored by axum after the same requests"
+      ]
+    },
+    {
+      "id": "cors-star-with-cookie",
+      "defect": "Access-Control-Allow-Origin * also for a request with a cookie",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /api/tags: header access-control-allow-origin is \"*\" on axum, \"https://app.fapi.test\" on fastapi",
+      "findings": 2,
+      "top": [
+        "GET /api/tags: header access-control-allow-origin is \"*\" on axum, \"https://app.fapi.test\" on fastapi",
+        "GET /api/tags: header vary is \"(absent)\" on axum, \"origin\" on fastapi"
+      ]
+    },
+    {
+      "id": "url-scheme-422",
+      "defect": "an image with a scheme other than http(s) answered 422 instead of the original's 500",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "PUT /api/user returns 422 on axum; fastapi returns 500",
+      "findings": 2,
+      "top": [
+        "PUT /api/user returns 422 on axum; fastapi returns 500",
+        "PUT /api/user: content type is \"application/json\" on axum, \"text/plain\" on fastapi"
+      ]
+    },
+    {
+      "id": "huge-limit-422",
+      "defect": "a limit beyond 64 bits answered 422 instead of 500",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /api/articles returns 422 on axum; fastapi returns 500",
+      "findings": 2,
+      "top": [
+        "GET /api/articles returns 422 on axum; fastapi returns 500",
+        "GET /api/articles: content type is \"application/json\" on axum, \"text/plain\" on fastapi"
+      ]
+    },
+    {
+      "id": "no-updated-trigger",
+      "defect": "the articles table created without the updated_at trigger",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "articles.updated: stored value differs for 2 row(s), e.g. {slug=edge-article-r1}: \"1\" vs \"0\"",
+      "findings": 1,
+      "top": [
+        "articles.updated: stored value differs for 2 row(s), e.g. {slug=edge-article-r1}: \"1\" vs \"0\""
+      ]
+    },
+    {
+      "id": "salt-not-prefixed",
+      "defect": "the password hashed and checked without the stored salt in front",
+      "expectedCaught": false,
+      "missReason": "each side checks its own hashes, and the tables show only the hash's prefix and the salt's length",
+      "caught": true,
+      "firstFinding": "POST /api/users/login returns 400 on axum; fastapi returns 200",
+      "findings": 1,
+      "top": [
+        "POST /api/users/login returns 400 on axum; fastapi returns 200"
+      ]
+    },
+    {
+      "id": "feed-unordered",
+      "defect": "the feed read without ORDER BY a.created_at",
+      "expectedCaught": false,
+      "missReason": "rows come back in insertion order, which is the creation order in every request of the corpus",
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    }
+  ]
+}

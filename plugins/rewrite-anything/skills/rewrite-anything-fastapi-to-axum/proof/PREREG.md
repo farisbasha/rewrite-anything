@@ -138,3 +138,9 @@ of #645.
 ## Amendments
 
 <!-- Empty until the port starts. Each change after that: date, what changed, why. Never change a criterion to fit a result. -->
+
+- 22 Dec 2026: the rig's `restart` (used only by the planted-defect runner) restarts the original on a fresh schema
+  too, not only the port. In the first planted-defect run (50976002569) the original, kept running across 24 runs,
+  returned an article's tags in another order than in its first run (PostgreSQL chose another plan for the unordered
+  tag query once the tables had statistics), while each patched port started fresh: 20 runs reported that order
+  for a defect that did not touch it. No criterion, comparison or prediction changed.

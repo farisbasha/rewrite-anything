@@ -48,6 +48,11 @@ versions of the original's `poetry.lock`), not taken from recorded answers.
    non-Latin titles can differ; listed under "Not covered".
 10. **First hosted runs.** Run 50974726494 (no probes, no noise run): 473 of 473. Run 50975769264 (probes, noise run):
     1025 of 1025, noise floor 0 of 988, the one pre-registered waiver.
+11. **Planted defects need both sides fresh.** The first planted-defect run (50976002569) reported a tag order in 20
+    runs whose defect did not touch it: between runs the rig restarted only the patched port, while the original kept
+    its process and its tables' statistics, and PostgreSQL then chose another plan for the unordered tag query.
+    `rig.sh restart` now restarts both sides; the rerun (50978791179) caught 22 of 23 with a clean control run. Rule
+    `data.07`.
 
 ## Turned into rules
 
@@ -59,6 +64,7 @@ versions of the original's `poetry.lock`), not taken from recorded answers.
 - `auth.01`, `auth.02`, `auth.03`, `auth.04`: from entry 6
 - `data.01`, `data.02`, `data.06`: from entry 7
 - `data.03`, `data.04`, `data.05`: from entry 8
+- `data.07`: from entry 11
 
 ## Not turned into rules
 

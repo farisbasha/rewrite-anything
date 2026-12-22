@@ -1,11 +1,28 @@
 # Proof
 
-Pre-registered ([PREREG.md](PREREG.md)); the port has not started. The proof report, the port log and the planted
-defects come with the port.
+Report: [proof-report.v0.json](../../../examples/api-fastapi-to-axum/results/proof-report.v0.json) (schema v0, check it
+with `rwa report validate <file>`), board: [report.html](../../../examples/api-fastapi-to-axum/results/report.html),
+agent file `findings.json` next to them. Produced by the hosted workflow `API proof (hosted)` on a GitHub-hosted
+ubuntu runner; the run is named in [examples/api-fastapi-to-axum/README.md](../../../examples/api-fastapi-to-axum/README.md).
 
-Status: experimental until a run from `main` is on the proof ledger. See
+Status comes from the proof ledger, not from this file. See
 [the style guide](https://github.com/farisbasha/rewrite-anything/blob/main/docs/packs/STYLE.md).
+
+## Result
+
+Branch run 50975769264 (generated probes and a noise run): 1025 of 1025 items, noise floor 0 of 988, findings
+0 / 0 / 0, the one pre-registered waiver (`corpus-cascade-both-sides`). The fast run before it (50974726494, no
+probes, no noise run): 473 of 473. Pre-registration: [PREREG.md](PREREG.md). Port log: [PORT-LOG.md](PORT-LOG.md).
+Planted defects: 22 of 23 caught, see [DEFECTS.md](DEFECTS.md).
 
 ## Not covered
 
-- Everything: no port and no run yet. What the proof will not look at is listed under "Not compared" in PREREG.md.
+- FastAPI's documentation pages (`/docs`, `/redoc`, `/openapi.json`): the port keeps them as routes for 405 and the
+  slash redirect but does not serve them.
+- Slugs of titles whose transliteration differs between the original's `text_unidecode` table and the `deunicode`
+  crate the port uses (characters beyond the Basic Multilingual Plane are dropped); the corpus's non-ASCII titles agree.
+- E-mail domains outside ASCII: the port approximates the UTS 46 mapping with NFKC and lower case.
+- Feed order: the corpus creates articles in time order, so dropping the feed's `ORDER BY` is not seen (DEFECTS.md,
+  `feed-unordered`).
+- Malformed HTTP that uvicorn and h11 answer before the application; load, latency and concurrent requests (the
+  corpus is sequential); another database than PostgreSQL 17.

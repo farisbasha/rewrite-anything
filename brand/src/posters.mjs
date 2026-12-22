@@ -177,6 +177,7 @@ export const KINDS = [
     rows: [
       { from: 'django', to: ['express'], packs: ['django-to-express'] },
       { from: 'django', to: ['fastapi'], packs: ['django-to-fastapi'] },
+      { from: 'django', to: ['nestjs'], packs: ['django-to-nestjs'] },
       { from: 'flask', to: ['fastapi'], packs: ['flask-to-fastapi'] },
       { from: 'express', to: ['fastapi'], packs: ['express-to-fastapi'] },
       { from: 'laravel', to: ['express'], packs: ['laravel-to-express'] },
@@ -304,7 +305,7 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
   const GROUPS = [
     [
       ['Web frontend', ['vue-to-react', 'vue2-to-vue3', 'angular-to-react', 'angular-to-vue', 'angularjs-to-react', 'angularjs-to-angular', 'jquery-to-react', 'html-to-react', 'backbone-to-react', 'ember-to-react', 'react-vite-to-nextjs', 'react-to-svelte', 'gatsby-to-nextjs', 'cra-to-vite', 'nuxt2-to-nuxt3']],
-      ['Backend and API', ['express-to-fastify', 'express-to-hono', 'express-to-nestjs', 'nextjs-api-to-express', 'nextjs-api-to-fastify', 'nextjs-api-to-hono', 'spring-to-ktor', 'express-to-fastapi', 'spring-to-fastapi', 'aspnet-webapi2-to-aspnet-core']],
+      ['Backend and API', ['express-to-fastify', 'express-to-hono', 'express-to-nestjs', 'nextjs-api-to-express', 'nextjs-api-to-fastify', 'nextjs-api-to-hono', 'spring-to-ktor', 'express-to-fastapi', 'spring-to-fastapi', 'django-to-nestjs', 'aspnet-webapi2-to-aspnet-core']],
       ['Backend, to Rust and Go', ['express-to-axum', 'spring-to-axum', 'django-to-axum', 'flask-to-axum', 'laravel-to-axum', 'rails-to-axum', 'fastapi-to-axum', 'express-to-go', 'spring-to-go', 'laravel-to-go', 'django-to-go', 'rails-to-go']],
     ],
     [

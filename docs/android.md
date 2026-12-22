@@ -61,8 +61,10 @@ joins its child texts with ", "; give the Compose clickable the same `contentDes
 under another full-screen page is dropped: the page in front is the later child in the application's view tree
 (`dumpsys activity top`, the order Android draws a ViewGroup's children), because uiautomator's own order differs
 between frameworks (react-native-screens lists the front-most screen first, a Xamarin.Forms modal comes after the page
-it covers). When the view tree cannot be read or does not order the pages, an earlier (front-most) full-screen sibling
-covers the later ones (heuristic, seen on react-native-screens). The system bars are not in the One UI dump: their heights come
+it covers). The base rule: an earlier (front-most) full-screen sibling covers the later siblings (heuristic, seen on
+react-native-screens). The view tree changes the result only when it puts a later page in front: that page then covers
+the other pages and the siblings listed after it, and the siblings listed before it stay. When the tree agrees with the
+base rule, cannot be read or does not order the pages, the base rule applies unchanged. The system bars are not in the One UI dump: their heights come
 from `dumpsys window`.
 
 ## Emulator and CI

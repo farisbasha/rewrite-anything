@@ -103,8 +103,11 @@ export function systemWindowCover(nodes: UiNode[]): string | null {
  * uiautomator's order is the accessibility order, not the drawing order: a Xamarin.Forms modal page is the later sibling
  * of the page it covers (Platform.PresentModal adds it with AddView), and the rule above kept the hidden page and dropped
  * the modal. With `views` (the activity's view tree, `parseActivityTop`) two or more such siblings are ordered by the view
- * tree instead, whose child order is the drawing order (`frontByViewTree`); the front one covers the others. When the
- * view tree cannot order them, the rule above applies.
+ * tree, whose child order is the drawing order (`frontByViewTree`). Only when the tree puts a LATER one in front does it
+ * change the result: that page then takes the place of the first one in the rule above. It covers the other pages, and
+ * the non-page siblings listed after it; the non-page siblings listed before it are kept, as the rule above keeps those
+ * before the first page. When the tree agrees that the first page is in front, or cannot order the pages, the rule above
+ * applies unchanged.
  */
 export function dropCovered(
   nodes: UiNode[],
@@ -131,9 +134,11 @@ export function dropCovered(
       const front = group.find((f) =>
         group.every((o) => o === f || frontByViewTree(nodes, o, f, views) === 1),
       );
-      if (front === undefined) continue;
+      // the tree agrees with the rule below (or cannot tell): leave this parent to it, unchanged
+      if (front === undefined || front === group[0]) continue;
       ordered.add(parent);
       for (const o of group) if (o !== front) coveredNode[o] = true;
+      for (let i = front + 1; i < nodes.length; i++) if (nodes[i].parent === parent) coveredNode[i] = true;
     }
   }
   nodes.forEach((s, j) => {

@@ -1,5 +1,5 @@
 ---
-type: added
+type: feature
 ---
 Pack `gatsby-to-astro` (experimental, pre-registered): the playbook for moving a Gatsby site to a static Astro site (GraphQL data
 layer to content collections, `createPages` to `getStaticPaths`, `gatsby-plugin-image` to `astro:assets`, `Head` and Helmet to the

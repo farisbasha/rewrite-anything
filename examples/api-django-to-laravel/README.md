@@ -9,9 +9,9 @@ ubuntu runner**.
 |---|---|---|---|---|
 | Django 5.2 + django-ninja 1.4 + PostgreSQL (Python 3.12) | Laravel 13.48 + Eloquent + PostgreSQL (PHP 8.4, `php -S` with Laravel's `server.php`), same schema | 470 of 470 (verdict `pass`) | 0 / 0 / 0, no waiver | 0 of 417 requests differ between two runs of the original |
 
-Hosted run [51055338585](https://github.com/farisbasha/rewrite-anything/actions/runs/51055338585) (branch run after the
-rebase on `main`, judge and port commit 81eb3de3; PHP 8.4.29, Laravel 13.48.0). The run before the rebase,
-50990652842 (port 797a28d6), gave the same. The report is [results/proof-report.v0.json](results/proof-report.v0.json), the board
+Ledger run [51064265319](https://github.com/farisbasha/rewrite-anything/actions/runs/51064265319) from `main` (judge
+and port commit faa36a04; PHP 8.4.29, Laravel 13.48.0; entry `django-to-laravel/2026-12-22-51064265319` on the
+`proofs` branch). The branch runs before it, 50990652842 and 51055338585, gave the same. The report is [results/proof-report.v0.json](results/proof-report.v0.json), the board
 [results/report.html](results/report.html), the agent file `results/findings.json`. Pre-registration, port log and
 planted defects: [packs/django-to-laravel/proof](../../packs/django-to-laravel/proof).
 

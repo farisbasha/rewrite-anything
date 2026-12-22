@@ -335,6 +335,8 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
   const denser = tallest >= 20;
   // twenty-one rows (fifteen web packs): a 32 px headline, tighter columns and a smaller gap between the two grids (`densest`)
   const densest = tallest >= 21;
+  // twenty-two rows (sixteen web packs): a 28 px headline, no gap between the two grids and less padding inside the columns (`crowded`)
+  const crowded = tallest >= 22;
   const plate = rowH - 4;
   const verified = Object.values(f.packs).filter((p) => p.verdict).length;
   const line = (id) => {
@@ -350,7 +352,7 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
   const col = (title, ids) => `<div class="col"><h2>${esc(title)}</h2><ul>${ids.map(line).join('')}</ul></div>`;
   const body = `<style>
 .ov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:${tight ? 10 : 20}px ${20}px;margin-top:${tight ? 8 : 18}px}
-.col{background:var(--card);border:1px solid var(--card-line);border-radius:${T.radius.panel}px;padding:${densest ? '6px 18px 2px' : denser ? '8px 18px 4px' : '12px 18px 6px'};color:var(--ink)}
+.col{background:var(--card);border:1px solid var(--card-line);border-radius:${T.radius.panel}px;padding:${crowded ? '3px 18px 0' : densest ? '6px 18px 2px' : denser ? '8px 18px 4px' : '12px 18px 6px'};color:var(--ink)}
 .col h2{font-size:14px;font-weight:600;color:var(--mute);letter-spacing:0;margin-bottom:2px}
 .col ul{list-style:none}
 .col li{display:flex;align-items:center;gap:7px;height:${rowH}px;border-top:1px solid var(--line);font-size:15px${tight ? ';line-height:16px' : ''}}
@@ -360,14 +362,14 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
 .col .to{color:var(--mute);font-size:14px}
 .col .n{margin-left:auto;font-weight:620;color:var(--accent-text);font-variant-numeric:tabular-nums;font-size:15.5px}
 .col .n.none{color:var(--mute);font-weight:500;font-size:14px}
-.col h2+ul{margin-bottom:${dense ? 4 : 8}px}
+.col h2+ul{margin-bottom:${crowded ? 2 : dense ? 4 : 8}px}
 </style>${top('Migrations')}
 <div class="mid" style="padding:${denser ? 0 : dense ? 6 : 14}px 0 ${denser ? 0 : dense ? 6 : 14}px">
-<h1 data-box="head" style="font-size:${densest ? 32 : denser ? 36 : 42}px">${verified} verified migrations, from web to mobile.</h1>
+<h1 data-box="head" style="font-size:${crowded ? 28 : densest ? 32 : denser ? 36 : 42}px">${verified} verified migrations, from web to mobile.</h1>
 <div class="ov" data-box="grid">
 ${GROUPS[0].map(([t, ids]) => col(t, ids)).join('\n')}
 </div>
-<div class="ov" style="margin-top:${densest ? 3 : dense ? 6 : 10}px">
+<div class="ov" style="margin-top:${crowded ? 0 : densest ? 3 : dense ? 6 : 10}px">
 ${GROUPS[1].map(([t, ids]) => col(t, ids)).join('\n')}
 </div>
 </div>${foot('Numbers are checks, page states or screens that match, from attested runs in the proof ledger.')}`;

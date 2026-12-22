@@ -1,0 +1,33 @@
+# From the wanted catalogue (packs/wanted.yaml, entry vue-options-to-composition): The Composition API replaces mixins with composables and gives better TypeScript inference.
+# Proof: web. Difficulty S: Mechanical per component; mixins become composables.
+# Pack manifest, schema v0 (src/core/schema/pack.v0.json). Packs hold knowledge, never engine code.
+# Run `rwa pack check packs/vue-options-to-composition` after every change. Each unfinished marker is a warning until you remove it.
+schema_version: 0
+id: vue-options-to-composition
+title: "Vue Options API to Composition API"
+mode: app
+from:
+  framework: vue
+  tested_versions: ["Vue 3.5 single-file components in the Options API (Homer v26.12.3: Vue ^3.5.47, Vite 8, Bulma 1), planned, not yet tested: pre-registration only", "headless Chrome (desktop 1280 x 900 and phone 384 x 762)"]
+to:
+  framework: vue-composition
+  platform: web
+  tested_versions: ["Vue 3.5 <script setup> (planned, not yet tested: pre-registration only)", "headless Chrome (same build as the original)"]
+profiles: []
+driver: web
+comparator: structural
+maintainers:
+  - farisbasha
+targets_schema:
+  proof_report: 0
+entry:
+  skill: SKILL.md
+  poster: poster.json
+examples:
+  licence: Apache-2.0
+  source: https://github.com/bastienwirtz/homer
+commands:
+  - run: npx rewrite-anything doctor
+    purpose: Check the machine before the first port.
+# Status is never typed here: it is computed from the proof ledger (docs/proof-ledger.md).
+proof: {}

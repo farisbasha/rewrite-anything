@@ -1,0 +1,68 @@
+# Port log: vue-options-to-composition
+
+Written while preparing the pre-registration and, later, during the port. The first entries came before any port file.
+
+## What I read
+
+- This repository: AGENTS.md, the pack cards in harness/contrib/pack/ and pack-web.md, docs/packs/STYLE.md, packs/wanted.yaml
+  (vue-options-to-composition), the vue2-to-vue3 pack (layout, rules, proof folder) and the registration-stage jquery-to-vue pack,
+  the web flow driver (src/modes/app/drivers/web/flow.ts, the static server in capture.ts) and the definition-of-done check
+  (src/core/packs/done.ts).
+- The original at d63fb61a (Homer v26.12.3): src/App.vue, src/main.js, src/mixins/service.js, src/mixins/theme.js, the components
+  ConnectivityChecker, DarkMode, SettingToggle, SearchInput, Navbar, Message, Service, ServiceGroup, DynamicTheme, GetStarted,
+  services/Generic.vue and services/Ping.vue, vite.config.js, package.json, src/assets/app.scss (the navbar below 1024 px),
+  dummy-data/README.md, resolve.js, demo.yml, demo-features.yml, demo-minimal.yml and external/features.yml.
+- Not used as a port: the `composition/` examples of vuejs/core next to the `classic/` ones (read while choosing the original).
+- Upstream, vuejs/docs at f66b5825: reactivity fundamentals, computed, watchers, lifecycle, template refs, props, events,
+  fallthrough attributes, provide/inject, composables (vs. mixins), TypeScript with the Composition API, the `<script setup>` API
+  page, the Composition API pages on lifecycle, setup, reactivity core, utilities and dependency injection, options: composition,
+  options: state, the component instance page.
+
+## Log
+
+1. The wanted catalogue names no sample. The Vue originals already in this repository are Vue 2 (vue2-to-vue3) or already in the
+   Composition API (vue-to-react); the vuejs/core classic examples have no build and none of the hard parts. Homer is Vue 3.5 with
+   every component in the Options API and ships its own offline demo data, so it was chosen.
+2. `App.vue` calls `this.$refs.checker?.checkOffline()` on its `ConnectivityChecker` child. With the child in `<script setup>`
+   and no `defineExpose`, the optional call does nothing and no error is logged ("closed by default"). Written down as `comp.05`;
+   the pre-registration lists the state it is visible in and a planted defect for it.
+3. `mixins/service.js` declares the props `item` and `proxy`, injects `config` with a function default, calls `this.fetchData`
+   that each card defines, reads `this.$options.autoUpdate` and registers `this` in an update scheduler. Each became a rule:
+   `mixin.02`, `mixin.03`, `mixin.05`, `mixin.07`, `mixin.06`.
+4. The mixin's `inject` default is `() => ({})`. The Options API calls a function default as a factory; `inject()` needs `true` as
+   its third argument to do the same (Composition API: dependency injection page). Written down as `inject.03`.
+5. `Message.vue` watches its `item` prop with `immediate: true` and drops a response when `item !== this.item` after an `await`.
+   Without `immediate` the remote message never loads on the first page. Written down as `watch.03` and `state.07`.
+6. `SearchInput.vue` keeps its document key listener in `this._keyListener` and `mixins/service.js` keeps `this.endpoint`:
+   fields set in hooks, never in `data`. Written down as `state.04`.
+7. `App.vue` has `created: async function`, sets `window.onhashchange` there and clears it in `beforeUnmount`. Written down as
+   `life.02` and `life.05`.
+8. Below 1024 px Homer shows the navbar's end items (dark mode, layout, search) but hides the links until the menu button is
+   pressed, and the menu button does not exist above that width. The flow therefore clicks only the toggles and reaches pages by
+   address and `goto`, never by a navbar link.
+9. The capture serves the built folder as files, not through upstream's `dummy-data/resolve.js`; requests that need a body or an
+   XML-RPC method name may fail on both sides. Recorded in the pre-registration's setup, not tuned.
+10. The capture machine: this pair's first capture is the hosted preview (GitHub-hosted ubuntu); the machine that wrote the
+    pre-registration has no browser budget and no room to install the original. The pre-registration says so.
+
+## Turned into rules
+
+- comp.05: from entry 2
+- mixin.02: from entry 3
+- mixin.03: from entry 3
+- mixin.05: from entry 3
+- mixin.06: from entry 3
+- mixin.07: from entry 3
+- inject.03: from entry 4
+- watch.03: from entry 5
+- state.07: from entry 5
+- state.04: from entry 6
+- life.02: from entry 7
+- life.05: from entry 7
+- pre-port.07: from entry 8
+
+## Not turned into rules
+
+- Entry 1: the choice of this application, not a rule of the pair.
+- Entry 9: how the capture serves this application's demo data, not a rule of the pair.
+- Entry 10: how this proof was run, not a rule.

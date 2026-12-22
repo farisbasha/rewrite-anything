@@ -1,0 +1,162 @@
+{
+  "start": "/",
+  "now": "2026-03-02T09:00:00Z",
+  "states": [
+    {
+      "name": "home",
+      "note": "every smart card on its sample, the remote message mapped from JSON, columns layout, auto theme (light)"
+    },
+    {
+      "name": "home-dark",
+      "actions": [
+        {
+          "click": "a[aria-label=\"Toggle dark mode\"]"
+        },
+        {
+          "wait": 300
+        },
+        {
+          "click": "a[aria-label=\"Toggle dark mode\"]"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "note": "DarkMode cycles auto, light, dark; the updated event reaches App; provide passes isDark to the cards"
+    },
+    {
+      "name": "home-list",
+      "actions": [
+        {
+          "click": ".navbar-end > a.navbar-item:not([aria-label])"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "note": "SettingToggle emits the new value, the groups switch to the vertical layout"
+    },
+    {
+      "name": "search-param",
+      "start": "/?search=sonarr",
+      "actions": [
+        {
+          "wait": 600
+        }
+      ],
+      "note": "SearchInput reads ?search in mounted through $refs, App filters the groups and adds the search header"
+    },
+    {
+      "name": "search-keys",
+      "actions": [
+        {
+          "keys": {
+            "selector": "#search",
+            "text": "rr"
+          }
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "note": "the input event re-emitted lower case, filtering on name, subtitle, tag and keywords"
+    },
+    {
+      "name": "search-empty",
+      "start": "/?search=zzzz",
+      "actions": [
+        {
+          "wait": 600
+        }
+      ],
+      "note": "empty result: only the search header, no group"
+    },
+    {
+      "name": "search-escape",
+      "start": "/?search=sonarr",
+      "actions": [
+        {
+          "wait": 300
+        },
+        {
+          "press": "Escape"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "note": "the document key listener kept on the instance, search-cancel, every group back"
+    },
+    {
+      "name": "features",
+      "start": "/#features",
+      "actions": [
+        {
+          "wait": 600
+        }
+      ],
+      "note": "externalConfig chain, dark default, list layout, static message, extra stylesheet, tags, quick links, logos per theme, smart card options"
+    },
+    {
+      "name": "features-keyword",
+      "start": "/?search=reddit#features",
+      "actions": [
+        {
+          "wait": 600
+        }
+      ],
+      "note": "a match on keywords only (the Bookmark card)"
+    },
+    {
+      "name": "features-light",
+      "start": "/#features",
+      "actions": [
+        {
+          "wait": 300
+        },
+        {
+          "click": "a[aria-label=\"Toggle dark mode\"]"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "note": "the defaultValue from the page config, then the toggle back to auto (light here)"
+    },
+    {
+      "name": "minimal",
+      "start": "/#minimal",
+      "actions": [
+        {
+          "wait": 600
+        }
+      ],
+      "note": "no header, no navbar, no footer, the neon theme with custom colours"
+    },
+    {
+      "name": "hash-switch",
+      "actions": [
+        {
+          "wait": 300
+        },
+        {
+          "goto": "/#minimal"
+        },
+        {
+          "wait": 900
+        }
+      ],
+      "note": "window.onhashchange rebuilds the dashboard; the message watcher and the cards are rebuilt for the new page"
+    },
+    {
+      "name": "unknown-page",
+      "start": "/#nope",
+      "actions": [
+        {
+          "wait": 600
+        }
+      ],
+      "note": "assets/nope.yml is missing: the error path of buildDashboard, whatever the original shows"
+    }
+  ]
+}

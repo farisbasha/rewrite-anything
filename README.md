@@ -7,6 +7,8 @@
 
 <p align="center"><b>Rewrite any application. Prove nothing changed.</b></p>
 
+<p align="center"><a href="https://www.npmjs.com/package/rewrite-anything">npm</a> · <a href="https://farisbasha.github.io/rewrite-anything/">Docs</a> · <a href="https://farisbasha.github.io/rewrite-anything/packs/">Migrations</a></p>
+
 <p align="center">A migration harness for coding agents: rules for every phase, a state file that says what to do next, and a
 deterministic judge that decides when a step is done.</p>
 

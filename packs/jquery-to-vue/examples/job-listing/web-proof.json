@@ -1,0 +1,48 @@
+{
+  "schema": 0,
+  "id": "jquery-to-vue-job-listing",
+  "title": "Job listing: jQuery 3 to Vue 3",
+  "pack": "jquery-to-vue",
+  "from": {
+    "framework": "jquery",
+    "version": "3.4"
+  },
+  "to": {
+    "framework": "vue",
+    "version": "3"
+  },
+  "flow": "flow.json",
+  "devices": [
+    "galaxy-a22-5g",
+    "desktop-1280"
+  ],
+  "portDir": "port",
+  "buildOriginal": "build-original.sh",
+  "buildPort": "build-port.sh",
+  "mockApi": {
+    "script": "mock-api/server.mjs",
+    "port": 3000
+  },
+  "reset": "reset.sh",
+  "pageChecks": {
+    "console": true
+  },
+  "failOn": "any",
+  "stack": [
+    {
+      "id": "vue",
+      "version": "3.5",
+      "package": "vue"
+    },
+    {
+      "id": "vite",
+      "version": "6",
+      "package": "vite"
+    },
+    {
+      "id": "typescript",
+      "version": "5.8",
+      "package": "typescript"
+    }
+  ]
+}

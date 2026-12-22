@@ -32,14 +32,16 @@ class SearchBar extends React.Component {
       width: this.props.vw(12),
       zIndex: 2,
     },
+    // React Native 0.63 inset a TextInput's text by its padding only (the border is drawn over it); 0.88 insets it by
+    // border + padding (contentInsets). The padding gives the border back, so the text stays where it was (text.03).
     searchInput: {
       borderWidth: this.props.vw(0.8),
       borderRadius: 8,
       fontFamily: this.props.fontFamilyRegular,
       fontSize: this.props.vw(3.8),
       height: this.props.vw(12.6),
-      padding: this.props.vw(3.5),
-      paddingRight: this.props.vw(12),
+      padding: this.props.vw(3.5) - this.props.vw(0.8),
+      paddingRight: this.props.vw(12) - this.props.vw(0.8),
       zIndex: 1,
     },
     searchWrapper: {

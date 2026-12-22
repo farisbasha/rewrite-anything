@@ -6,7 +6,7 @@ import UilWind from '@iconscout/react-native-unicons/icons/uil-wind';
 import moment from 'moment';
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { CountdownCircleTimer } from 'react-native-countdown-circle-timer';
+import { CountdownCircleTimer as CountdownCircleTimerLib } from 'react-native-countdown-circle-timer';
 import { COLOR_PRIMARY } from '../../../constants';
 import { HeaderBack } from '../../widgets/Header';
 import UilInfoCircle from '@iconscout/react-native-unicons/icons/uil-info-circle';
@@ -14,6 +14,10 @@ import Layout from '../../widgets/Layout';
 import ModalHint from './ModalHint';
 import ButtonSwitch from '../../widgets/ButtonSwitch';
 import { defect } from '../../../rwaDefect';
+import withDefaultProps from '../../../utils/withDefaultProps';
+
+// a function component with defaultProps, which React 19 ignores (modules.13)
+const CountdownCircleTimer = withDefaultProps(CountdownCircleTimerLib);
 
 class VentilationMode extends React.Component {
   constructor(props) {

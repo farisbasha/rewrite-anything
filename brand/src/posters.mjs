@@ -340,6 +340,9 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
   const densest = tallest >= 21;
   // twenty-two rows (sixteen web packs): a 28 px headline, no gap between the two grids and less padding inside the columns (`crowded`)
   const crowded = tallest >= 22;
+  // twenty-three rows (sixteen web packs and seven mobile): a 24 px headline, no padding above the rows and no margin under the
+  // column headings and lists (`packed`)
+  const packed = tallest >= 23;
   const plate = rowH - 4;
   const verified = Object.values(f.packs).filter((p) => p.verdict).length;
   const line = (id) => {
@@ -354,9 +357,9 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
   };
   const col = (title, ids) => `<div class="col"><h2>${esc(title)}</h2><ul>${ids.map(line).join('')}</ul></div>`;
   const body = `<style>
-.ov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:${tight ? 10 : 20}px ${20}px;margin-top:${tight ? 8 : 18}px}
-.col{background:var(--card);border:1px solid var(--card-line);border-radius:${T.radius.panel}px;padding:${crowded ? '3px 18px 0' : densest ? '6px 18px 2px' : denser ? '8px 18px 4px' : '12px 18px 6px'};color:var(--ink)}
-.col h2{font-size:14px;font-weight:600;color:var(--mute);letter-spacing:0;margin-bottom:2px}
+.ov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:${tight ? 10 : 20}px ${20}px;margin-top:${packed ? 4 : tight ? 8 : 18}px}
+.col{background:var(--card);border:1px solid var(--card-line);border-radius:${T.radius.panel}px;padding:${packed ? '0 18px' : crowded ? '3px 18px 0' : densest ? '6px 18px 2px' : denser ? '8px 18px 4px' : '12px 18px 6px'};color:var(--ink)}
+.col h2{font-size:14px;font-weight:600;color:var(--mute);letter-spacing:0;margin-bottom:${packed ? 0 : 2}px}
 .col ul{list-style:none}
 .col li{display:flex;align-items:center;gap:7px;height:${rowH}px;border-top:1px solid var(--line);font-size:15px${tight ? ';line-height:16px' : ''}}
 .col li:first-child{border-top:0}
@@ -365,10 +368,10 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
 .col .to{color:var(--mute);font-size:14px}
 .col .n{margin-left:auto;font-weight:620;color:var(--accent-text);font-variant-numeric:tabular-nums;font-size:15.5px}
 .col .n.none{color:var(--mute);font-weight:500;font-size:14px}
-.col h2+ul{margin-bottom:${crowded ? 2 : dense ? 4 : 8}px}
+.col h2+ul{margin-bottom:${packed ? 0 : crowded ? 2 : dense ? 4 : 8}px}
 </style>${top('Migrations')}
 <div class="mid" style="padding:${denser ? 0 : dense ? 6 : 14}px 0 ${denser ? 0 : dense ? 6 : 14}px">
-<h1 data-box="head" style="font-size:${crowded ? 28 : densest ? 32 : denser ? 36 : 42}px">${verified} verified migrations, from web to mobile.</h1>
+<h1 data-box="head" style="font-size:${packed ? 24 : crowded ? 28 : densest ? 32 : denser ? 36 : 42}px">${verified} verified migrations, from web to mobile.</h1>
 <div class="ov" data-box="grid">
 ${GROUPS[0].map(([t, ids]) => col(t, ids)).join('\n')}
 </div>

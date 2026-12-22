@@ -1,6 +1,6 @@
 // gatsby's <Link> as a plain <a> (pack rules pages.03, pages.04): the href with Gatsby 5's trailing slash, and the
-// `activeClassName` plus `aria-current="page"` that Gatsby's Link wrote on the link to the current page. Astro has no
-// router: the current path comes from `Astro.url.pathname` as a prop.
+// `activeClassName` that Gatsby's Link wrote on the link to the current page (its `aria-current` is added by the layout).
+// Astro has no router: the current path comes from `Astro.url.pathname` as a prop.
 import cn from "classnames";
 import React, { type FC, type ReactNode } from "react";
 
@@ -19,7 +19,7 @@ const Link: FC<LinkProps> = ({ to, className, activeClassName, currentPath, rel,
   const href = withSlash(to);
   const active = Boolean(activeClassName && currentPath && withSlash(currentPath) === href);
   return (
-    <a href={href} rel={rel} className={cn(className, active && activeClassName) || undefined} aria-current={active ? "page" : undefined}>
+    <a href={href} rel={rel} className={cn(className, active && activeClassName) || undefined} >
       {children}
     </a>
   );

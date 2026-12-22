@@ -51,7 +51,8 @@ finding between it and this run, and the rules they became.
   uiautomator's list to be in front. Xamarin.Forms adds a modal after the page it covers, so in the original the driver
   keeps the hidden Style Guide page (21 elements) and drops the Settings modal on screen. The change that orders such
   pages by the application's view tree is a judge change, open for review: issue #894, pull request #895. No waiver; the
-  port is not changed for it. With that change on a branch (non-ledger run, PORT-LOG entry 68) settings matches.
+  port is not changed for it. Offline, with that change, the settings frames of both apps match 11 of 11 within 2 pt
+  (PORT-LOG entry 62).
 
 ## Planted defects
 

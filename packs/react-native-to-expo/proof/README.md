@@ -8,9 +8,12 @@ pixel_6), the original built in the job.
 [android-proof run 51048193461](https://github.com/farisbasha/rewrite-anything/actions/runs/51048193461), light, all 13 screens and
 the 3 flows, noise floor on: **pass, 13 of 13 screens, 13 of 13 checkpoints**, no waiver, no mask beyond the registered system
 bars, recorded by the Proof ledger (publish) run 51060033298. Report:
-[results/ledger-51048193461.proof-report.v0.json](results/ledger-51048193461.proof-report.v0.json). Dark from `main`, same commit:
-[run 51045546912](https://github.com/farisbasha/rewrite-anything/actions/runs/51045546912), 13 of 13 screens, 13 of 13 checkpoints
-(not a ledger entry: the ledger records light runs). Together the pre-registered 26 of 26 screens and 26 of 26 checkpoints.
+[results/ledger-51048193461.proof-report.v0.json](results/ledger-51048193461.proof-report.v0.json). Dark from `main` at `faa36a0`
+(the same port tree; the judge includes #895 like the light run):
+[run 51066759279](https://github.com/farisbasha/rewrite-anything/actions/runs/51066759279), 13 of 13 screens, 13 of 13 checkpoints,
+noise floor 100 % (not a ledger entry: the ledger records light runs). Together the pre-registered 26 of 26 screens and 26 of 26
+checkpoints. An earlier dark run from `main` at `b6ddc12` (#905, before #895), [51045546912](https://github.com/farisbasha/rewrite-anything/actions/runs/51045546912),
+had the same result.
 
 **Read with the caveat:** the port builds React Native 0.88.2 from source with a patch restoring React Native 0.63's Android
 text and keyboard rules (PORT-LOG 27, PREREG amendment 2). Stock React Native 0.88.2 with the same app code scores 4 of 13

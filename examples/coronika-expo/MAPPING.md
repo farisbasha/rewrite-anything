@@ -30,7 +30,11 @@ the platform change requires it. Rule ids are those of `packs/react-native-to-ex
 | `Settings/logic.js` `react-native-push-notification`, `push-notification-ios` | `src/notifications.js` (the same calls on `expo-notifications`) | modules.04 |
 | `Directory/importPersons.js` `react-native-contacts` | `expo-contacts`, records mapped to the old shape | modules.05 |
 | `Export/logic.js`, `Export/createPdfFile.js` `react-native-fs`, `react-native-share`, `WRITE_EXTERNAL_STORAGE` + Downloads | `src/fs.js` (`expo-file-system/legacy`, `expo-asset`, `expo-sharing`, Storage Access Framework) | modules.06, modules.07 |
-| `widgets/Layout.jsx` `SafeAreaView`, `StatusBar backgroundColor` | `View`, `StatusBar` without background (edge-to-edge) | |
+| `widgets/Layout.jsx` `SafeAreaView`, `StatusBar backgroundColor` | `View`, `StatusBar` without background (edge-to-edge); the colour drawn under the status bar by `SystemBarsView` from `src/utils/statusBarBackdrop.js` | system-bars.04 |
+| `res/values/styles.xml` `AppTheme` (light AppCompat theme in both appearances) | `plugins/with-light-widget-accent.js` (`colorAccent`, `colorControlActivated` = `@color/accent_material_light`) | system-bars.06 |
+| `react-native-countdown-circle-timer` 2.3.10 `defaultProps` | the same library, wrapped by `src/utils/withDefaultProps.js` (React 19 ignores function-component `defaultProps`) | modules.13 |
+| `widgets/SearchBar.jsx` padding | padding minus the border width (React Native 0.88 insets text by border + padding) | text.03 |
+| React Native 0.63.4 (prebuilt) | React Native 0.88.2 built from source (`expo-build-properties` `android.buildReactNativeFromSource`) with `patches/react-native+0.88.2.patch` (`patch-package` on install): 0.63's text advances, TextInput paint flags, text-node rounding and 60 dp keyboard threshold on Android | text.01, text.04, system-bars.05 |
 | `@iconscout/react-native-unicons` 1.0.3 | 2.3.2 | modules.10 |
 
 ## Proof-only additions

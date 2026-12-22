@@ -1,0 +1,680 @@
+{
+  "schema": "rewrite-anything/proof-report@0",
+  "generated": "2026-12-22 12:29",
+  "tool": {
+    "name": "rewrite-anything",
+    "version": "0.5.1"
+  },
+  "title": "coronika: bare React Native 0.63 to Expo SDK 58",
+  "mode": "app",
+  "direction": {
+    "from": {
+      "framework": "react-native"
+    },
+    "to": {
+      "framework": "react-native-expo"
+    }
+  },
+  "boundary": {
+    "unit": "screen, first viewport, still frame",
+    "covers": [
+      "Pixel \"ink\" match: pixels that are not a flat surface colour, status bar and navigation bar masked",
+      "Solid diff clusters (missing or moved elements)",
+      "Labelled element frames (x, y, height) from the accessibility tree"
+    ],
+    "excludes": [
+      "Anything below the first viewport (scrolling content)",
+      "Dark mode, Dynamic Type, RTL, other locales and other device sizes",
+      "Animations, gestures and any behaviour (still frames only)",
+      "Network, storage and side effects"
+    ]
+  },
+  "corpus": {
+    "kind": "routes",
+    "count": 13,
+    "items": [
+      {
+        "id": "dashboard",
+        "locator": "/dashboard"
+      },
+      {
+        "id": "day",
+        "locator": "/day"
+      },
+      {
+        "id": "day-empty",
+        "locator": "/day?day=5"
+      },
+      {
+        "id": "encounter",
+        "locator": "/encounter"
+      },
+      {
+        "id": "directory",
+        "locator": "/directory"
+      },
+      {
+        "id": "overview",
+        "locator": "/overview"
+      },
+      {
+        "id": "tips",
+        "locator": "/tips"
+      },
+      {
+        "id": "menu",
+        "locator": "/menu"
+      },
+      {
+        "id": "settings",
+        "locator": "/settings"
+      },
+      {
+        "id": "legal",
+        "locator": "/legal"
+      },
+      {
+        "id": "export",
+        "locator": "/export"
+      },
+      {
+        "id": "ventilation",
+        "locator": "/ventilation"
+      },
+      {
+        "id": "tip-not-feeling-well",
+        "locator": "/tip-not-feeling-well"
+      }
+    ]
+  },
+  "noiseFloor": {
+    "status": "measured",
+    "method": "Each original state captured 3 times; all 3 pair(s) per screen compared with the same pixel and frame comparators as the judge.",
+    "mode": "light",
+    "runs": 3,
+    "captures": 3,
+    "pairs": 3,
+    "worstInkMatch": 100,
+    "worstClusterPx": 0,
+    "worstFrameDeltaPt": 0,
+    "unstable": [],
+    "items": [
+      {
+        "id": "dashboard",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0,
+        "worstFrameDeltaPt": 0
+      },
+      {
+        "id": "day",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0,
+        "worstFrameDeltaPt": 0
+      },
+      {
+        "id": "day-empty",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0,
+        "worstFrameDeltaPt": 0
+      },
+      {
+        "id": "encounter",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0,
+        "worstFrameDeltaPt": 0
+      },
+      {
+        "id": "directory",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0,
+        "worstFrameDeltaPt": 0
+      },
+      {
+        "id": "overview",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0,
+        "worstFrameDeltaPt": 0
+      },
+      {
+        "id": "tips",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0,
+        "worstFrameDeltaPt": 0
+      },
+      {
+        "id": "menu",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0,
+        "worstFrameDeltaPt": 0
+      },
+      {
+        "id": "settings",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0,
+        "worstFrameDeltaPt": 0
+      },
+      {
+        "id": "legal",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0,
+        "worstFrameDeltaPt": 0
+      },
+      {
+        "id": "export",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0,
+        "worstFrameDeltaPt": 0
+      },
+      {
+        "id": "ventilation",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0,
+        "worstFrameDeltaPt": 0
+      },
+      {
+        "id": "tip-not-feeling-well",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0,
+        "worstFrameDeltaPt": 0
+      }
+    ],
+    "thresholds": {
+      "inkMatch": 98.5,
+      "framePt": 2,
+      "maxClusterPx": 150,
+      "closeInkMatch": 96.5,
+      "closeFrameShare": 0.8,
+      "textColourDelta": 64
+    },
+    "note": "The defaults already clear the floor; thresholds unchanged."
+  },
+  "comparator": {
+    "id": "replica",
+    "description": "Pixel ink match + solid diff clusters + element frames; the script decides PASS, no model is involved. Flat surfaces were detected per screen (no flat colours in the config).",
+    "thresholds": {
+      "inkMatch": 98.5,
+      "framePt": 2,
+      "maxClusterPx": 150,
+      "closeInkMatch": 96.5,
+      "closeFrameShare": 0.8,
+      "textColourDelta": 64
+    },
+    "flats": []
+  },
+  "results": [
+    {
+      "id": "dashboard",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 99.69,
+        "firstInkMatch": 99.69,
+        "contentMatch": 99.69,
+        "rawMatch": 99.98,
+        "largestClusterPx": 0,
+        "frames": {
+          "rnElements": 50,
+          "nativeElements": 67,
+          "matched": 50,
+          "missing": 0,
+          "withinPt": 50,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-22T12:25:26.428Z"
+    },
+    {
+      "id": "day",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 100,
+        "firstInkMatch": 100,
+        "contentMatch": 100,
+        "rawMatch": 100,
+        "largestClusterPx": 0,
+        "frames": {
+          "rnElements": 11,
+          "nativeElements": 15,
+          "matched": 11,
+          "missing": 0,
+          "withinPt": 11,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-22T12:25:47.673Z"
+    },
+    {
+      "id": "day-empty",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 100,
+        "firstInkMatch": 100,
+        "contentMatch": 100,
+        "rawMatch": 100,
+        "largestClusterPx": 0,
+        "frames": {
+          "rnElements": 10,
+          "nativeElements": 13,
+          "matched": 10,
+          "missing": 0,
+          "withinPt": 10,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-22T12:26:08.722Z"
+    },
+    {
+      "id": "encounter",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 99.97,
+        "firstInkMatch": 99.97,
+        "contentMatch": 99.97,
+        "rawMatch": 100,
+        "largestClusterPx": 0,
+        "frames": {
+          "rnElements": 15,
+          "nativeElements": 27,
+          "matched": 15,
+          "missing": 0,
+          "withinPt": 15,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-22T12:26:31.533Z"
+    },
+    {
+      "id": "directory",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 100,
+        "firstInkMatch": 100,
+        "contentMatch": 100,
+        "rawMatch": 100,
+        "largestClusterPx": 0,
+        "frames": {
+          "rnElements": 16,
+          "nativeElements": 25,
+          "matched": 16,
+          "missing": 0,
+          "withinPt": 16,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-22T12:26:53.142Z"
+    },
+    {
+      "id": "overview",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 100,
+        "firstInkMatch": 100,
+        "contentMatch": 100,
+        "rawMatch": 100,
+        "largestClusterPx": 0,
+        "frames": {
+          "rnElements": 22,
+          "nativeElements": 34,
+          "matched": 22,
+          "missing": 0,
+          "withinPt": 22,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-22T12:27:15.167Z"
+    },
+    {
+      "id": "tips",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 100,
+        "firstInkMatch": 100,
+        "contentMatch": 100,
+        "rawMatch": 100,
+        "largestClusterPx": 0,
+        "frames": {
+          "rnElements": 15,
+          "nativeElements": 28,
+          "matched": 15,
+          "missing": 0,
+          "withinPt": 15,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-22T12:27:37.456Z"
+    },
+    {
+      "id": "menu",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 100,
+        "firstInkMatch": 100,
+        "contentMatch": 100,
+        "rawMatch": 100,
+        "largestClusterPx": 0,
+        "frames": {
+          "rnElements": 13,
+          "nativeElements": 22,
+          "matched": 13,
+          "missing": 0,
+          "withinPt": 13,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-22T12:27:58.667Z"
+    },
+    {
+      "id": "settings",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 100,
+        "firstInkMatch": 100,
+        "contentMatch": 100,
+        "rawMatch": 100,
+        "largestClusterPx": 0,
+        "frames": {
+          "rnElements": 11,
+          "nativeElements": 11,
+          "matched": 11,
+          "missing": 0,
+          "withinPt": 11,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-22T12:28:20.683Z"
+    },
+    {
+      "id": "legal",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 99.69,
+        "firstInkMatch": 99.69,
+        "contentMatch": 99.69,
+        "rawMatch": 99.97,
+        "largestClusterPx": 0,
+        "frames": {
+          "rnElements": 10,
+          "nativeElements": 13,
+          "matched": 10,
+          "missing": 0,
+          "withinPt": 10,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-22T12:28:41.889Z"
+    },
+    {
+      "id": "export",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 100,
+        "firstInkMatch": 100,
+        "contentMatch": 100,
+        "rawMatch": 100,
+        "largestClusterPx": 0,
+        "frames": {
+          "rnElements": 6,
+          "nativeElements": 7,
+          "matched": 6,
+          "missing": 0,
+          "withinPt": 6,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-22T12:29:03.644Z"
+    },
+    {
+      "id": "ventilation",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 100,
+        "firstInkMatch": 100,
+        "contentMatch": 100,
+        "rawMatch": 100,
+        "largestClusterPx": 0,
+        "frames": {
+          "rnElements": 8,
+          "nativeElements": 11,
+          "matched": 8,
+          "missing": 0,
+          "withinPt": 8,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-22T12:29:25.712Z"
+    },
+    {
+      "id": "tip-not-feeling-well",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 100,
+        "firstInkMatch": 100,
+        "contentMatch": 100,
+        "rawMatch": 100,
+        "largestClusterPx": 0,
+        "frames": {
+          "rnElements": 13,
+          "nativeElements": 14,
+          "matched": 13,
+          "missing": 0,
+          "withinPt": 13,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-22T12:29:47.861Z"
+    }
+  ],
+  "summary": {
+    "total": 13,
+    "pass": 13,
+    "candidate": 0,
+    "close": 0,
+    "fail": 0,
+    "verdict": "pass"
+  },
+  "waivers": [],
+  "environment": {
+    "device": "emulator-5554",
+    "appearance": "light",
+    "tools": {
+      "runner": "ubuntu-latest",
+      "emulator": "api34-google_apis-x86_64",
+      "profile": "pixel_6",
+      "appearance": "light"
+    }
+  },
+  "flows": {
+    "schema": "rewrite-anything/flows@0",
+    "comparator": {
+      "id": "flow",
+      "description": "The same Maestro flow on original and port; screen and element tree compared at every checkpoint."
+    },
+    "summary": {
+      "flows": 3,
+      "pass": 3,
+      "fail": 0,
+      "invalid": 0,
+      "checkpoints": 13,
+      "checkpointsPass": 13,
+      "flowsMatched": "3/3",
+      "verdict": "pass"
+    },
+    "results": [
+      {
+        "id": "add-encounter",
+        "verdict": "pass",
+        "checkpoints": [
+          {
+            "name": "01-form",
+            "status": "pass",
+            "inkMatch": 99.97,
+            "largestClusterPx": 0,
+            "fired": [],
+            "reasons": []
+          },
+          {
+            "name": "02-select-location",
+            "status": "pass",
+            "inkMatch": 100,
+            "largestClusterPx": 0,
+            "fired": [],
+            "reasons": []
+          },
+          {
+            "name": "03-location-picked",
+            "status": "pass",
+            "inkMatch": 99.97,
+            "largestClusterPx": 0,
+            "fired": [],
+            "reasons": []
+          },
+          {
+            "name": "04-outside",
+            "status": "pass",
+            "inkMatch": 99.97,
+            "largestClusterPx": 0,
+            "fired": [],
+            "reasons": []
+          },
+          {
+            "name": "05-after-save",
+            "status": "pass",
+            "inkMatch": 99.69,
+            "largestClusterPx": 0,
+            "fired": [],
+            "reasons": []
+          }
+        ],
+        "findings": [],
+        "steps": {
+          "original": {
+            "ok": true
+          },
+          "native": {
+            "ok": true
+          }
+        }
+      },
+      {
+        "id": "new-person",
+        "verdict": "pass",
+        "checkpoints": [
+          {
+            "name": "01-directory",
+            "status": "pass",
+            "inkMatch": 100,
+            "largestClusterPx": 0,
+            "fired": [],
+            "reasons": []
+          },
+          {
+            "name": "02-new-person",
+            "status": "pass",
+            "inkMatch": 100,
+            "largestClusterPx": 0,
+            "fired": [],
+            "reasons": []
+          },
+          {
+            "name": "03-name-typed",
+            "status": "pass",
+            "inkMatch": 100,
+            "largestClusterPx": 0,
+            "fired": [],
+            "reasons": []
+          },
+          {
+            "name": "04-list",
+            "status": "pass",
+            "inkMatch": 100,
+            "largestClusterPx": 0,
+            "fired": [],
+            "reasons": []
+          }
+        ],
+        "findings": [],
+        "steps": {
+          "original": {
+            "ok": true
+          },
+          "native": {
+            "ok": true
+          }
+        }
+      },
+      {
+        "id": "open-day",
+        "verdict": "pass",
+        "checkpoints": [
+          {
+            "name": "01-dashboard",
+            "status": "pass",
+            "inkMatch": 99.69,
+            "largestClusterPx": 0,
+            "fired": [],
+            "reasons": []
+          },
+          {
+            "name": "02-day",
+            "status": "pass",
+            "inkMatch": 100,
+            "largestClusterPx": 0,
+            "fired": [],
+            "reasons": []
+          },
+          {
+            "name": "03-encounter-edit",
+            "status": "pass",
+            "inkMatch": 99.97,
+            "largestClusterPx": 0,
+            "fired": [],
+            "reasons": []
+          },
+          {
+            "name": "04-day-again",
+            "status": "pass",
+            "inkMatch": 100,
+            "largestClusterPx": 0,
+            "fired": [],
+            "reasons": []
+          }
+        ],
+        "findings": [],
+        "steps": {
+          "original": {
+            "ok": true
+          },
+          "native": {
+            "ok": true
+          }
+        }
+      }
+    ],
+    "note": "A flow passes only when every checkpoint passes the same judge as a screen and every step ran on both apps. A flow that fails on the original is invalid (nothing compared). Covers only what the listed flows do."
+  }
+}

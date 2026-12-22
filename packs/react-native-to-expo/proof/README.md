@@ -2,11 +2,22 @@
 
 coronika (bare React Native 0.63.4, MIT, pinned in [PREREG.md](PREREG.md)) against its Expo SDK 58 port
 ([`examples/coronika-expo`](../../../examples/coronika-expo)) on the hosted Android emulator (API 34 `google_apis` x86_64,
-pixel_6), `android-proof.yml` from the lane branch, the original built in the job. Report:
-[proof-report.v0.json](proof-report.v0.json) (run 50310693731, light, with the noise floor and the flows). Branch runs, not a
-ledger entry. Only a run from `main` can be recorded.
+pixel_6), the original built in the job.
 
-Status: experimental, and **red**. The port does not pass its pre-registered criteria (26 of 26 screens, 26 of 26 checkpoints).
+**Ledger run from `main`** (22 December 2026, the port as merged in #905, judge `a56b138`):
+[android-proof run 51048193461](https://github.com/farisbasha/rewrite-anything/actions/runs/51048193461), light, all 13 screens and
+the 3 flows, noise floor on: **pass, 13 of 13 screens, 13 of 13 checkpoints**, no waiver, no mask beyond the registered system
+bars, recorded by the Proof ledger (publish) run 51060033298. Report:
+[results/ledger-51048193461.proof-report.v0.json](results/ledger-51048193461.proof-report.v0.json). Dark from `main`, same commit:
+[run 51045546912](https://github.com/farisbasha/rewrite-anything/actions/runs/51045546912), 13 of 13 screens, 13 of 13 checkpoints
+(not a ledger entry: the ledger records light runs). Together the pre-registered 26 of 26 screens and 26 of 26 checkpoints.
+
+**Read with the caveat:** the port builds React Native 0.88.2 from source with a patch restoring React Native 0.63's Android
+text and keyboard rules (PORT-LOG 27, PREREG amendment 2). Stock React Native 0.88.2 with the same app code scores 4 of 13
+screens and 0 of 13 checkpoints (light, run 51013981440), all of it text width and the keyboard inset.
+
+The earlier result ([proof-report.v0.json](proof-report.v0.json), run 50310693731) and the 18 Dec ledger run
+([50351291496](https://github.com/farisbasha/rewrite-anything/actions/runs/50351291496), 1 of 13, 0 of 13) stay on record below.
 
 ## Result (run 4: port commit `410e35b`, runs 50310693731 light and 50310708345 dark)
 

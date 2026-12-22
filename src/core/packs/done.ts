@@ -249,7 +249,12 @@ function copyleftOriginal(
     return `copyleft original (${ids.join(', ')}): ${folder}/ needs its own LICENSE naming ${missing.join(', ')} (the port of a copyleft original carries its licence)`;
   const repos =
     (/^\s*[-*]?\s*repository\s*:(.*)$/im.exec(app)?.[1] ?? '').match(/https?:\/\/[^\s)>\]]+/g) ?? [];
-  const keys = repos.map((u) => u.replace(/^https?:\/\//, '').replace(/\/$/, ''));
+  const keys = repos.map((u) =>
+    u
+      .replace(/[,.;:!?]+$/, '')
+      .replace(/^https?:\/\//, '')
+      .replace(/\/$/, ''),
+  );
   const notes = new Set([...Object.values(PROOF_NOTES), 'LICENSE', 'LICENSE.md', 'LICENSE.txt']);
   const files = fs.existsSync(abs)
     ? fs.readdirSync(abs, { withFileTypes: true }).filter((e) => e.isFile() && !notes.has(e.name))

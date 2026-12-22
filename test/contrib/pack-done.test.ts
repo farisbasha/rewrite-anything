@@ -187,6 +187,23 @@ test('a copyleft original passes only with its licence carried by the example fo
   assert.equal(licenceLine()?.ok, true, licenceLine()?.label);
 });
 
+test('a comma or full stop after the PREREG Repository: URL is not part of the URL', (t) => {
+  const gpl = PREREG.replace(
+    '- Licence: MIT, LICENSE file at that commit',
+    '- Licence: GPL-2.0-or-later, LICENSE file at that commit',
+  ).replace(
+    '- Repository: https://github.com/example/app',
+    '- Repository: https://github.com/example/app, pinned at the commit below.',
+  );
+  const dir = setup('prereg-first', gpl);
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const folder = path.join(dir, 'examples', `api-${ID}`);
+  fs.writeFileSync(path.join(folder, 'LICENSE'), 'SPDX-License-Identifier: GPL-2.0-or-later\n');
+  fs.writeFileSync(path.join(folder, 'pins.env'), `REPO=https://github.com/example/app\nAPP_SHA=${SHA}\n`);
+  const line = packDone(dir, ID, { base: 'base' }).lines.find((l) => /PREREG\.md: /.test(l.label));
+  assert.equal(line?.ok, true, line?.label);
+});
+
 test('an unfilled scaffold committed before the port does not count as a pre-registration', (t) => {
   const dir = setup('prereg-first', PREREG.replace('- uploads', '- TODO(pack)'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));

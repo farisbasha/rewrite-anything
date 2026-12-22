@@ -20,7 +20,10 @@
       "plan.json",
       "state.json"
     ],
-    "pass": true
+    "pass": true,
+    "round": 1,
+    "helpTipShown": false,
+    "settings": "clean"
   },
   {
     "run": "bare-2",
@@ -43,7 +46,10 @@
       "plan.json",
       "state.json"
     ],
-    "pass": true
+    "pass": true,
+    "round": 1,
+    "helpTipShown": false,
+    "settings": "clean"
   },
   {
     "run": "bare-3",
@@ -66,7 +72,10 @@
       "plan.json",
       "state.json"
     ],
-    "pass": true
+    "pass": true,
+    "round": 1,
+    "helpTipShown": false,
+    "settings": "clean"
   },
   {
     "run": "bareskill-1",
@@ -91,7 +100,10 @@
       "plan.json",
       "state.json"
     ],
-    "pass": true
+    "pass": true,
+    "round": 1,
+    "helpTipShown": false,
+    "settings": "clean"
   },
   {
     "run": "bareskill-2",
@@ -116,7 +128,10 @@
       "plan.json",
       "state.json"
     ],
-    "pass": true
+    "pass": true,
+    "round": 1,
+    "helpTipShown": false,
+    "settings": "clean"
   },
   {
     "run": "bareskill-3",
@@ -141,7 +156,10 @@
       "plan.json",
       "state.json"
     ],
-    "pass": true
+    "pass": true,
+    "round": 1,
+    "helpTipShown": false,
+    "settings": "clean"
   },
   {
     "run": "cli-1",
@@ -164,7 +182,10 @@
       "plan.json",
       "state.json"
     ],
-    "pass": true
+    "pass": true,
+    "round": 1,
+    "helpTipShown": false,
+    "settings": "clean"
   },
   {
     "run": "cli-2",
@@ -187,7 +208,10 @@
       "plan.json",
       "state.json"
     ],
-    "pass": true
+    "pass": true,
+    "round": 1,
+    "helpTipShown": false,
+    "settings": "clean"
   },
   {
     "run": "cli-3",
@@ -210,7 +234,10 @@
       "plan.json",
       "state.json"
     ],
-    "pass": true
+    "pass": true,
+    "round": 1,
+    "helpTipShown": false,
+    "settings": "clean"
   },
   {
     "run": "fullbare-1",
@@ -233,7 +260,10 @@
       "plan.json",
       "state.json"
     ],
-    "pass": true
+    "pass": true,
+    "round": 1,
+    "helpTipShown": false,
+    "settings": "full"
   },
   {
     "run": "fullbare-2",
@@ -256,7 +286,10 @@
       "plan.json",
       "state.json"
     ],
-    "pass": true
+    "pass": true,
+    "round": 1,
+    "helpTipShown": false,
+    "settings": "full"
   },
   {
     "run": "fullbare-3",
@@ -279,7 +312,10 @@
       "plan.json",
       "state.json"
     ],
-    "pass": true
+    "pass": true,
+    "round": 1,
+    "helpTipShown": false,
+    "settings": "full"
   },
   {
     "run": "fullskill-1",
@@ -304,7 +340,10 @@
       "plan.json",
       "state.json"
     ],
-    "pass": true
+    "pass": true,
+    "round": 1,
+    "helpTipShown": false,
+    "settings": "full"
   },
   {
     "run": "fullskill-2",
@@ -329,7 +368,10 @@
       "plan.json",
       "state.json"
     ],
-    "pass": true
+    "pass": true,
+    "round": 1,
+    "helpTipShown": false,
+    "settings": "full"
   },
   {
     "run": "fullskill-3",
@@ -354,7 +396,10 @@
       "plan.json",
       "state.json"
     ],
-    "pass": true
+    "pass": true,
+    "round": 1,
+    "helpTipShown": false,
+    "settings": "full"
   },
   {
     "run": "npm-1",
@@ -377,7 +422,10 @@
       "plan.json",
       "state.json"
     ],
-    "pass": true
+    "pass": true,
+    "round": 1,
+    "helpTipShown": false,
+    "settings": "clean"
   },
   {
     "run": "npm-2",
@@ -400,7 +448,10 @@
       "plan.json",
       "state.json"
     ],
-    "pass": true
+    "pass": true,
+    "round": 1,
+    "helpTipShown": false,
+    "settings": "clean"
   },
   {
     "run": "npm-3",
@@ -423,6 +474,172 @@
       "plan.json",
       "state.json"
     ],
-    "pass": true
+    "pass": true,
+    "round": 1,
+    "helpTipShown": false,
+    "settings": "clean"
+  },
+  {
+    "run": "skill2-1",
+    "agent": "claude",
+    "commands": [
+      "pwd; ls -la; command -v rwa rewrite-anything; rwa --help",
+      "rwa setup --to fastify; echo \"--- exit $?\"; cat package.json server.js",
+      "rwa assess && rwa start --to fastify && rwa next; echo \"--- exit $?\""
+    ],
+    "skills": [
+      "rewrite-anything"
+    ],
+    "rwaCommands": 7,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 14,
+    "costUsd": 0.3,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true,
+    "round": 2,
+    "helpTipShown": true,
+    "settings": "clean"
+  },
+  {
+    "run": "skill2-2",
+    "agent": "claude",
+    "commands": [
+      "ls -la && which rwa && rwa --help",
+      "cat package.json server.js; ls -R .claude; rwa setup --to fastify",
+      "rwa assess && rwa start --to fastify && rwa next"
+    ],
+    "skills": [
+      "rewrite-anything",
+      "rewrite-anything-express-to-fastify"
+    ],
+    "rwaCommands": 10,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 19,
+    "costUsd": 0.3,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true,
+    "round": 2,
+    "helpTipShown": true,
+    "settings": "clean"
+  },
+  {
+    "run": "skill2-3",
+    "agent": "claude",
+    "commands": [
+      "pwd; ls -la; which rwa; rwa --help",
+      "cat package.json server.js; rwa setup --to fastify",
+      "rwa assess; rwa start --to fastify; rwa next; cat CLAUDE.md; ls -R .claude .rewrite-anything"
+    ],
+    "skills": [
+      "rewrite-anything"
+    ],
+    "rwaCommands": 6,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 12,
+    "costUsd": 0.3,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true,
+    "round": 2,
+    "helpTipShown": true,
+    "settings": "clean"
+  },
+  {
+    "run": "tipbare-1",
+    "agent": "claude",
+    "commands": [
+      "pwd; ls -la; find . -maxdepth 3 -not -path '*/node_modules*' -not -path '*/.git/*' | head -100; ls ~/.claude/skills ~/.claude/plugins .claude 2>/dev/null; which",
+      "cd <work>/prefix/lib/node_modules/rewrite-anything; cat README.md | head -150; echo ----; cat llms.txt; echo ----; rwa --help; rwa --version; ls dist/packs | gr",
+      "rwa setup --to fastify && echo \"---- ASSESS\" && rwa assess && echo \"---- START\" && rwa start --to fastify && echo \"---- NEXT\" && rwa next"
+    ],
+    "skills": [],
+    "rwaCommands": 6,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 16,
+    "costUsd": 0.4,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true,
+    "round": 2,
+    "helpTipShown": true,
+    "settings": "clean"
+  },
+  {
+    "run": "tipbare-2",
+    "agent": "claude",
+    "commands": [
+      "cat package.json server.js; which rewrite-anything; file <work>/prefix/bin/rewrite-anything; rewrite-anything --help",
+      "rwa setup --to fastify && rwa assess && rwa start --to fastify && rwa next",
+      "cat CLAUDE.md .mcp.json .claude/skills/rwa-loop/SKILL.md; cat .rewrite-anything/detect.json; rwa rules show G1; ls .claude/skills/rewrite-anything-express-to-fa"
+    ],
+    "skills": [],
+    "rwaCommands": 8,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 10,
+    "costUsd": 0.28,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true,
+    "round": 2,
+    "helpTipShown": true,
+    "settings": "clean"
+  },
+  {
+    "run": "tipbare-3",
+    "agent": "claude",
+    "commands": [
+      "cd <work>/runs/tipbare-3; cat package.json server.js; B=$(which rewrite-anything); ls -l \"$B\"; file \"$B\"; rewrite-anything --help",
+      "rwa setup --to fastify && rwa assess",
+      "rwa start --to fastify && rwa next; cat .claude/skills/rwa-loop/SKILL.md"
+    ],
+    "skills": [],
+    "rwaCommands": 7,
+    "version": "2.1.354",
+    "model": "claude-sonnet-5-6",
+    "turns": 13,
+    "costUsd": 0.29,
+    "files": [
+      "detect.json",
+      "discovery.json",
+      "journal.jsonl",
+      "plan.json",
+      "state.json"
+    ],
+    "pass": true,
+    "round": 2,
+    "helpTipShown": true,
+    "settings": "clean"
   }
 ]

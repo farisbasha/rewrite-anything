@@ -39,8 +39,9 @@ person only where `rwa next` says a person decides: approving the plan, a waiver
 
 Any agent with a shell: Claude Code, Codex, Cursor, Copilot, Gemini CLI and others. The agent runs `rwa setup`, which
 finds the agent it runs in and writes its rules, skills and MCP entry, then follows `rwa next` and asks you only at the
-decisions (the plan, a waiver, a relock). Live runs so far are Claude Code only (Sonnet, 22 Dec): A 3 of 3, B 6 of 6,
-B with `--global` 6 of 6, each up to plan approval; on 21 Dec B failed 2 of 2 ([report](docs/trust/one-sentence-runs.md)).
+decisions (the plan, a waiver, a relock). Live runs so far are Claude Code only (Sonnet, 22 Dec): A 3 of 3, B 9 of 9,
+B with the `--global` skill (copied into the project) 9 of 9, each up to plan approval; on 21 Dec B failed 2 of 2
+([report](docs/trust/one-sentence-runs.md)).
 Other agents are not run yet ([docs/agents.md](docs/agents.md)).
 
 <p align="center">

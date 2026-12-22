@@ -34,7 +34,7 @@ the MCP tools and skills are there after the next restart.
 
 After a global install nothing of rewrite-anything is in the agent's context (the package has no install script, on
 purpose), so in A the agent has to look for the command itself. Claude Code did (`which rewrite-anything`, then
-`rewrite-anything --help`) in every run of 22 Dec; on 21 Dec it did not, twice. For an agent that does not, or to be
+`rewrite-anything --help`) in every run of 22 Dec (9 of 9, Sonnet); on 21 Dec it did not, twice. For an agent that does not, or to be
 sure, run this once per machine:
 
 ```
@@ -232,7 +232,7 @@ prints PASS/FAIL with the agent version; record a PASS (agent, version, date) in
 | `live-agent-check claude --guard` | PASS, Claude Code 2.1.348, 16 Dec 2026: the Edit of the original was denied, the file unchanged |
 | One sentence, path B, Claude Code 2.1.353, 21 Dec 2026 | PASS 1 of 1: *"install rewrite-anything from npm and use it to migrate this app to Fastify"* on a copy of `examples/upgrade-express/before` with no rewrite-anything files. The agent ran `npm view`, `npm install`, `rwa --help`, `rwa setup --to fastify`, `rwa assess`, `rwa start --to fastify`, `rwa next`, wrote and validated discovery.json, passed `rwa start --check` (G2, G3), wrote and validated plan.json, and stopped at plan approval for the person. npm pointed at a local registry serving this branch's tarball (0.4.0 on npm has no `setup`). |
 | One sentence, path A, Claude Code 2.1.353, 21 Dec 2026 | *"migrate this app to Fastify with rewrite-anything"* after `npm i -g` (scratch prefix on PATH): FAIL 0 of 2, the agent never ran `rwa`; it looked for a skill or workflow and ported by hand. *"... with the rewrite-anything CLI"*: PASS 1 of 1, the same steps as B up to plan approval. |
-| One sentence, Claude Code 2.1.354, Sonnet, 22 Dec 2026 ([report](trust/one-sentence-runs.md)) | After `npm i -g`, *"migrate this app to Fastify with rewrite-anything"*: PASS 6 of 6 (3 clean, 3 with a full user setup); the same with the `rwa setup --global` skill: PASS 6 of 6; *"... with the rewrite-anything CLI"*: PASS 3 of 3; *"install rewrite-anything from npm and use it ..."*: PASS 3 of 3. Every run stopped at plan approval. |
+| One sentence, Claude Code 2.1.354, Sonnet, 22 Dec 2026 ([report](trust/one-sentence-runs.md)) | After `npm i -g`, *"migrate this app to Fastify with rewrite-anything"*: PASS 9 of 9 (6 clean, 3 with a full user setup); the same with the `rwa setup --global` skill (a project-level copy): PASS 9 of 9; *"... with the rewrite-anything CLI"*: PASS 3 of 3; *"install rewrite-anything from npm and use it ..."*: PASS 3 of 3. Every run stopped at plan approval. |
 | `live-agent-check codex`, one sentence with Codex | not run: no usable model on the test account; on the 21 and 22 Dec machine the `codex` binary does not start (ENOENT) |
 | Cursor, Copilot | not run: no live script yet |
 

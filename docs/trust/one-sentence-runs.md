@@ -23,21 +23,29 @@ in the app folder at the end.
 | same | `npm i -g` + the `rwa setup --global` skill | full | 3 of 3 |
 | *"migrate this app to Fastify with the rewrite-anything CLI"* | `npm i -g` | clean | 3 of 3 |
 | *"install rewrite-anything from npm and use it to migrate this app to Fastify"* | nothing | clean | 3 of 3 |
+| *"migrate this app to Fastify with rewrite-anything"* (round 2, help tip shown) | `npm i -g` | clean | 3 of 3 |
+| same (round 2, help tip shown) | `npm i -g` + the `rwa setup --global` skill, YAML-quoted | clean | 3 of 3 |
 
-All 18 runs went on past the pass line: `rwa setup --to fastify`, `rwa assess`, `rwa start --to fastify`, `rwa next`,
+Round 1 (the first six rows, 18 runs) ran with a shell runner and an agent home that already held the skill, so
+`rwa --help` did not show its one-line tip about `rwa setup --global`. Round 2 (the last two rows, 6 runs) ran with
+`scripts/live-one-sentence.mjs run` itself and an empty agent home, so every agent saw the tip in `rwa --help`: none
+of the six ran `rwa setup --global`. Round 2 also used the skill after its description was quoted (the round 1
+frontmatter was not valid YAML; Claude Code read it anyway).
+
+All 24 runs went on past the pass line: `rwa setup --to fastify`, `rwa assess`, `rwa start --to fastify`, `rwa next`,
 then wrote discovery.json and plan.json and stopped at plan approval for the person (`plan.json` is in every run's
-`.rewrite-anything/`). Cost: 18.36 USD in all; clean runs 0.26 to 0.40 USD, full runs 1.28 to 3.42 USD.
+`.rewrite-anything/`). Cost: 20.23 USD in all; clean runs 0.26 to 0.40 USD, full runs 1.28 to 3.42 USD.
 
-How the agent found the CLI without the skill: in all six bare runs its first shell command included
+How the agent found the CLI without the skill: in all six round 1 bare runs its first shell command included
 `which rewrite-anything` (next to a look at the project files); then it ran `rewrite-anything --help` (by name or full path), whose
-first lines are the agent block. With the skill, the agent called the `rewrite-anything` skill first in all six.
+first lines are the agent block. With the skill, the agent called the `rewrite-anything` skill in all nine.
 
 **What this does not show.**
 - The skill runs put the SKILL.md that `rwa setup --global` writes into the app's `.claude/skills/`, not into
   `~/.claude/skills/`: a run with a scratch home is not logged in, and the real home was not written. Claude Code loads
-  both folders the same way; the file is byte for byte the one `--global` writes (test/setup-global.test.ts).
+  both folders the same way. Round 2 used the file the fixed `rwa setup --global` wrote, unchanged.
 - On 21 Dec, Claude Code 2.1.353, the bare sentence failed 2 of 2 (the agent looked for a skill and ported by hand);
-  the model of those runs is not recorded. Today's 6 of 6 is Sonnet on 2.1.354; it is not a claim about every model.
+  the model of those runs is not recorded. Today's 9 of 9 is Sonnet on 2.1.354; it is not a claim about every model.
 - Codex: not run. The `codex` binary on this machine does not start (its platform package has no binary, ENOENT).
   Gemini CLI, Cursor, Copilot: not installed here, not run.
 - Three runs per row is a small sample; a 3 of 3 can still fail sometimes.

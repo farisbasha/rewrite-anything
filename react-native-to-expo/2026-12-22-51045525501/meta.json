@@ -1,0 +1,55 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "react-native-to-expo",
+  "kind": "prove",
+  "mode": "app",
+  "surface": "android",
+  "recorded": "2026-12-22T11:30:34.417Z",
+  "result": "error",
+  "run": {
+    "id": "51045525501",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/51045525501",
+    "workflow": "Android proof (hosted emulator)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "b6ddc12850c34ca4770ed734773beed97cc176ff"
+  },
+  "port": {
+    "sha": "b6ddc12850c34ca4770ed734773beed97cc176ff",
+    "tree": "88e2b4b3cdea4b017bc72afe4eeee02cdb91294b"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "1ce2cfb808dc21703ad6e004d41f19814f240d2fa430157a04025fa15054cdeb",
+    "verdict": "error"
+  },
+  "stack": [
+    {
+      "id": "react-native",
+      "version": "0.63.4"
+    },
+    {
+      "id": "expo",
+      "version": "~58.1.3"
+    },
+    {
+      "id": "react-native-port",
+      "version": "0.88.2"
+    },
+    {
+      "id": "android",
+      "version": "API 34 google_apis x86_64 (emulator, pixel_6)"
+    },
+    {
+      "id": "runner",
+      "version": "ubuntu26 20261214.36.1"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:1ce2cfb808dc21703ad6e004d41f19814f240d2fa430157a04025fa15054cdeb"
+  }
+}

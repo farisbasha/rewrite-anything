@@ -76,27 +76,24 @@ export function readJsonBody(req: Req): { present: false } | { present: true; va
 
 export type AuthMode = 'none' | 'token' | 'token_pass' | 'jwt';
 
-export interface Operation {
-  method: string;
-  auth: AuthMode;
-  /** The view including parameter validation; may throw ninja exceptions. */
-  handler: (req: Req, params: Record<string, string>) => Promise<Resp>;
-}
-
-/** Operation.run: authentication, then values + view, with ninja's exception handling. */
-export async function runOperation(db: Db, op: Operation, req: Req, params: Record<string, string>): Promise<Resp> {
-  if (op.auth !== 'none') {
+/**
+ * Operation.run: authentication, then values + view, with ninja's exception
+ * handling. `view` includes the parameter validation and may throw ninja
+ * exceptions; the HTTP method and path are the controller's decorators.
+ */
+export async function runOperation(db: Db, auth: AuthMode, req: Req, view: (req: Req) => Promise<Resp>): Promise<Resp> {
+  if (auth !== 'none') {
     let result: unknown;
     try {
-      if (op.auth === 'jwt') result = await jwtAuth(db, req);
-      else result = await tokenAuth(db, req, op.auth === 'token_pass');
+      if (auth === 'jwt') result = await jwtAuth(db, req);
+      else result = await tokenAuth(db, req, auth === 'token_pass');
     } catch (e) {
       return ninjaHandle(req, e);
     }
     if (!result) return ninjaHandle(req, new AuthenticationError());
   }
   try {
-    return await op.handler(req, params);
+    return await view(req);
   } catch (e) {
     return ninjaHandle(req, e);
   }

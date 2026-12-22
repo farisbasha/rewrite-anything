@@ -1,8 +1,8 @@
 {
   "schema": "rewrite-anything/api-findings@0",
-  "generated": "2026-12-21T13:06:49.435Z",
+  "generated": "2026-12-22T03:58:04.103Z",
   "title": "RealWorld (Conduit): Spring Boot to NestJS",
-  "verdict": "fail",
+  "verdict": "pass",
   "old": {
     "name": "spring",
     "baseUrl": "http://127.0.0.1:18111"
@@ -15,7 +15,7 @@
     "requests": 572,
     "findings": {
       "high": 0,
-      "medium": 1,
+      "medium": 0,
       "low": 0
     },
     "noise": 0,
@@ -30,44 +30,8 @@
     "ids": []
   },
   "howToLoop": "Fix the findings in order (they are sorted by severity), start the NEW backend again, run the same command, and compare. A finding keeps the same id until it is fixed. Cascades go away when the request they depend on is fixed. Do not edit OLD.",
-  "nextActions": [
-    {
-      "id": "response:edges/feed-08-feed-page-two:value",
-      "severity": "medium",
-      "fix": "Make `articles[0].tagList[0]` equal to spring's (e.g. articles[0].tagList[0]: \"ordr1x\" vs \"ordr1\")."
-    }
-  ],
+  "nextActions": [],
   "findings": [
-    {
-      "id": "response:edges/feed-08-feed-page-two:value",
-      "area": "response",
-      "step": "edges/feed-08-feed-page-two",
-      "repro": {
-        "method": "GET",
-        "path": "/articles/feed?limit=2&offset=1",
-        "headers": {
-          "Authorization": "Token <redacted>"
-        }
-      },
-      "category": "value",
-      "severity": "medium",
-      "summary": "GET /articles/feed: value of `articles[0].tagList[0]` differs",
-      "fixHint": "Make `articles[0].tagList[0]` equal to spring's (e.g. articles[0].tagList[0]: \"ordr1x\" vs \"ordr1\").",
-      "evidence": {
-        "old": [
-          {
-            "path": "articles[0].tagList[0]",
-            "value": "ordr1x"
-          }
-        ],
-        "new": [
-          {
-            "path": "articles[0].tagList[0]",
-            "value": "ordr1"
-          }
-        ]
-      }
-    },
     {
       "id": "response:comments/06-delete-comment:cascade",
       "area": "response",

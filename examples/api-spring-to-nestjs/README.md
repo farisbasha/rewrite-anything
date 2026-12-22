@@ -5,11 +5,12 @@ ubuntu runner**, with nothing run on a maintainer's machine.
 
 | old | new | items passing | findings (high / medium / low) | noise floor |
 |---|---|---|---|---|
-| Spring Boot 2.6.3 + MyBatis + SQLite (Java 11) | NestJS 11 + `node:sqlite`, same schema and SQL | 516 of 516 (verdict `pass`) | 0 / 0 / 0 (waivers below) | 0 of 495 requests differ between two runs of the original |
+| Spring Boot 2.6.3 + MyBatis + SQLite (Java 11) | NestJS 11 + `node:sqlite`, same schema and SQL | 594 of 594 (verdict `pass`) | 0 / 0 / 0 (waivers below) | 0 of 572 requests differ between two runs of the original |
 
 The report is [results/proof-report.v0.json](results/proof-report.v0.json), the board
-[results/report.html](results/report.html), the agent file `results/findings.json`. The CI run that produced them is
-named in [packs/spring-to-nestjs/pack.yaml](../../packs/spring-to-nestjs/pack.yaml) (`proof.ci_run`).
+[results/report.html](results/report.html), the agent file `results/findings.json`. They are the artifact of ledger run
+50967153579 from `main` (repro, 22 Dec 2026, with the shared RealWorld edge corpus); the first run named in
+[packs/spring-to-nestjs/pack.yaml](../../packs/spring-to-nestjs/pack.yaml) (`proof.ci_run`) compared 516 items.
 
 The original is [gothinkster/spring-boot-realworld-example-app](https://github.com/gothinkster/spring-boot-realworld-example-app)
 (MIT) at the commit in `pins.env`. **GraphQL is outside the proof boundary:** the original also serves `/graphql` and

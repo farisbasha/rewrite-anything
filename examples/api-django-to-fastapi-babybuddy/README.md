@@ -6,15 +6,15 @@ A FastAPI port of the REST API of [Baby Buddy](https://github.com/babybuddy/baby
 
 | old | new | items passing | findings (high / medium / low) | noise floor |
 |---|---|---|---|---|
-| Django 5.2.17 + Django REST framework 3.18.2 + django-filter + django-taggit, gunicorn, PostgreSQL 17 (Python 3.12) | FastAPI 0.168 + SQLAlchemy 2.1 + Alembic 1.20, uvicorn, the same schema | 1024 of 1024 (verdict `pass`) | 0 / 0 / 0, no waiver | 0 of 901 requests differ between two runs of the original |
+| Django 5.2.17 + Django REST framework 3.18.2 + django-filter + django-taggit, gunicorn, PostgreSQL 17 (Python 3.12) | FastAPI 0.168 + SQLAlchemy 2.1 + Alembic 1.20, uvicorn, the same schema | 1085 of 1085 (verdict `pass`) | 0 / 0 / 0, no waiver | 0 of 962 requests differ between two runs of the original |
 
 The report is [results/proof-report.v0.json](results/proof-report.v0.json), the board
-[results/report.html](results/report.html), the agent file `results/findings.json`. Hosted run 50161914860 (a preview from the pull request's branch) produced them; the ledger run from `main`, 50188302219, gave the same 1024 of 1024. Pre-registration, port
+[results/report.html](results/report.html), the agent file `results/findings.json`. They are the artifact of ledger run 50784041375 from `main` (scheduled repro, 21 Dec 2026). The first hosted runs, 50161914860 (a preview from the pull request's branch) and 50188302219 (the ledger run from `main`), gave 1024 of 1024 on the corpus of that time. Pre-registration, port
 log and planted defects: [packs/django-to-fastapi/proof/babybuddy](../../packs/django-to-fastapi/proof/babybuddy).
 
 ## What is compared
 
-1024 items: 243 requests, 658 generated probes, 89 access-matrix rows and 34 database items. 243 requests (`corpus/make_config.py` writes `babybuddy.api.json`) and the generated probes, sent by the admin, a
+1085 items in the current report: 332 requests and access-matrix rows, 719 generated probes and 34 database items (the first runs: 1024 items, 243 requests, 658 probes, 89 access-matrix rows, 34 database items). 243 requests (`corpus/make_config.py` writes `babybuddy.api.json`) and the generated probes, sent by the admin, a
 read-only account, a caregiver, caregivers made through the API and anonymous clients: session sign-in and sign-out
 with CSRF cookies, API keys, all 18 ViewSets, lists (pagination, ordering, filters), errors, Django's own HTML pages.
 Status, body, cookies (with their attributes) and 12 headers, including every header the middleware adds. The access

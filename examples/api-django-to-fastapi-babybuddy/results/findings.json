@@ -1,6 +1,6 @@
 {
   "schema": "rewrite-anything/api-findings@0",
-  "generated": "2026-12-17T23:12:38.747Z",
+  "generated": "2026-12-21T11:53:41.357Z",
   "title": "Baby Buddy: Django REST framework to FastAPI",
   "verdict": "pass",
   "old": {
@@ -12,7 +12,7 @@
     "baseUrl": "http://127.0.0.1:18282"
   },
   "totals": {
-    "requests": 901,
+    "requests": 962,
     "findings": {
       "high": 0,
       "medium": 0,
@@ -24,7 +24,7 @@
   },
   "noiseFloor": {
     "runs": 1,
-    "total": 901,
+    "total": 962,
     "differing": 0,
     "steps": [],
     "ids": []

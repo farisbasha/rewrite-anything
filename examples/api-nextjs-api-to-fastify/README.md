@@ -6,7 +6,7 @@ database mapping and the rig layout with the Express and Hono examples; only `po
 
 | | |
 |---|---|
-| Result | **186 of 186 items pass, 0 findings (two findings under the one waiver for the Next.js page route and its locale cookie), noise floor 0 of 168 requests differ** ([board](results/report.html), [report](results/proof-report.v0.json), [findings](results/findings.json)). The corpus and the checks are the Express ones: 50 hand-written requests, 118 generated probes, 7 tables, 11 matrix endpoints, `Set-Cookie` attribute sets compared |
+| Result | **19 of 199 items pass, 180 `close`, 0 `fail` (verdict `fail`): every finding is the `Vary` header the Next.js App Router adds to every response (issue #638, a known difference); noise floor 0 of 181 requests differ.** Ledger run 50784041375 from `main` (scheduled repro, 21 Dec 2026); the first runs of 16 and 17 Dec, before response headers were compared (#502), gave 186 of 186 ([board](results/report.html), [report](results/proof-report.v0.json), [findings](results/findings.json)). The corpus and the checks are the Express ones: 50 hand-written requests, 118 generated probes, 7 tables, 11 matrix endpoints, `Set-Cookie` attribute sets compared |
 | Run | 17 Dec 2026, Linux box, Docker (both sides built as images by `rig/rig.sh`, PostgreSQL 17), `scripts/api-proof/run.sh` with default flags (probes on, 1 noise run), alternate ports through `RWA_RIG_PORT_OLD`/`RWA_RIG_PORT_NEW` |
 | Seeded defects | **12 of 12 caught** (baseline with no defect: 0 findings), probes on, `--noise-runs 0`: [table](results/mutants.json), defects [`rig/mutants.json`](rig/mutants.json) (the Express table translated to this port), runner [`scripts/api-proof/mutants.mjs`](../../scripts/api-proof/mutants.mjs) |
 

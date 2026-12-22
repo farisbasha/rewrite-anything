@@ -23,13 +23,20 @@ One sample: [next-fullstack-realworld-app](https://github.com/likui628/next-full
 14 App Router, NextAuth credentials with JWT sessions, Prisma, PostgreSQL), extracted into
 [Express](../examples/api-nextjs-api-to-express), [Hono](../examples/api-nextjs-api-to-hono) and [Fastify](../examples/api-nextjs-api-to-fastify).
 
-| Target | Items passing | Findings | Noise floor | Seeded defects caught |
+| Target | Items passing (newest ledger run) | Findings | Noise floor | Seeded defects caught |
 |---|---|---|---|---|
-| Express 4 | 186 of 186 | 0 | 0 of 168 differ | 12 of 12 |
-| Hono 4 | 186 of 186 | 0 | 0 of 168 differ | 12 of 12 |
-| Fastify 5 | 186 of 186 | 0 | 0 of 168 differ | 12 of 12 |
+| Express 4 | 19 of 199 (180 `close`, 0 `fail`) | 180 low, all `Vary` | 0 of 181 differ | 12 of 12 |
+| Hono 4 | 19 of 199 (180 `close`, 0 `fail`) | 180 low, all `Vary` | 0 of 181 differ | 12 of 12 |
+| Fastify 5 | 19 of 199 (180 `close`, 0 `fail`) | 180 low, all `Vary` | 0 of 181 differ | 12 of 12 |
 
-The corpus is 50 hand-written requests plus 118 generated probes, seven logical database tables and an access
+Newest ledger runs: scheduled repro 50784041375 from `main` (21 Dec 2026). Every finding is the
+`Vary: next-router-prefetch, next-router-state-tree, next-url, rsc` header that the Next.js App Router adds to every
+response, route handlers included; the ports do not send it. Response headers are compared since #502 (18 Dec), and
+`Vary` stays compared literally (decision in [#638](https://github.com/farisbasha/rewrite-anything/issues/638)), so the
+three packs stay experimental. The first runs (16 and 17 Dec, before #502, corpus of 50 requests and 118 probes) gave 186
+of 186 with no findings.
+
+The corpus of the first runs was 50 hand-written requests plus 118 generated probes (now 50 requests and 131 probes), seven logical database tables and an access
 matrix of 11 endpoints; `Set-Cookie` names and attribute sets are compared too. The Express and Hono services reuse the original's zod schemas and Prisma schema verbatim, and read and
 write the NextAuth session cookie itself (same name, same key derivation), so a user logged in on the old app is
 logged in on the new service.

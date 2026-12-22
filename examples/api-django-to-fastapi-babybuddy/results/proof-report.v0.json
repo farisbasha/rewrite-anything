@@ -1,9 +1,9 @@
 {
   "schema": "rewrite-anything/proof-report@0",
-  "generated": "2026-12-17T23:12:38.747Z",
+  "generated": "2026-12-21T11:53:41.357Z",
   "tool": {
     "name": "rewrite-anything",
-    "version": "0.4.0-alpha.8"
+    "version": "0.4.0"
   },
   "title": "Baby Buddy: Django REST framework to FastAPI",
   "mode": "api",
@@ -18,9 +18,9 @@
   "boundary": {
     "unit": "request (one HTTP exchange), plus logical DB table, side effect and endpoint-by-role cell",
     "covers": [
-      "Status code, content type and these headers: content-type, www-authenticate, allow, location, vary, x-frame-options, x-content-type-options, referrer-policy, cross-origin-opener-policy, content-language, cache-control, expires",
+      "Status code, content type and these headers: content-type, location, refresh, www-authenticate, content-disposition, content-language, allow, accept, accept-patch, accept-post, accept-ranges, retry-after, access-control-allow-origin, access-control-allow-credentials, access-control-allow-methods, access-control-allow-headers, access-control-expose-headers, access-control-max-age, access-control-allow-private-network, cache-control, expires, pragma, vary, strict-transport-security, content-security-policy, content-security-policy-report-only, x-content-type-options, x-frame-options, referrer-policy, permissions-policy, cross-origin-opener-policy, cross-origin-embedder-policy, cross-origin-resource-policy",
       "JSON bodies after normalisation (ids, timestamps, tokens, uuids, values captured per side; 0 mask and 0 ignore rule(s); float tolerance 1e-9; extra fields in NEW reported)",
-      "243 corpus request(s) and 658 generated edge probe(s), replayed on both sides from a clean reset",
+      "243 corpus request(s) and 719 generated edge probe(s), replayed on both sides from a clean reset",
       "Database state after the run, through the logical mapping: tables children, feedings, sleep, tummy_times, pumping, changes, notes, temperature, medication, weight, height, head_circumference, bmi, timers, tags, tagged, users, user_groups, user_settings, tokens, group_permissions, permissions, app_data, webhook_endpoints, webhook_events, dbsettings, access_log, access_attempts, percentiles, schema_columns, schema_indexes, schema_constraints, schema_sequences; checks sessions",
       "Access matrix: 89 endpoint(s) x roles anon, reader, carer, as-written"
     ],
@@ -37,7 +37,7 @@
   },
   "corpus": {
     "kind": "requests",
-    "count": 1024,
+    "count": 1085,
     "items": [
       {
         "id": "auth/anonymous-root",
@@ -1127,6 +1127,11 @@
         "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
       },
       {
+        "id": "probe/auth-cookie-post-without-csrf/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/children/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
         "id": "probe/auth-cookie-post-without-csrf/field-missing-first-name-omitted",
         "locator": "POST /api/children/",
         "note": "probe (field-missing): first_name omitted"
@@ -1172,6 +1177,11 @@
         "note": "probe (pagination): offset=-1"
       },
       {
+        "id": "probe/auth-admin-profile-by-cookie/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /api/profile",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
         "id": "probe/caregivers-create/auth-missing-no-authorization-header",
         "locator": "POST /api/caregivers/",
         "note": "probe (auth-missing): no Authorization header"
@@ -1212,6 +1222,16 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/caregivers-create/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/caregivers/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/caregivers-create/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /api/caregivers/",
+        "note": "probe (method-unsupported): DELETE on a POST route"
+      },
+      {
         "id": "probe/caregivers-patch-expiry/auth-missing-no-authorization-header",
         "locator": "PATCH /api/caregivers/{{cg_nanny}}/",
         "note": "probe (auth-missing): no Authorization header"
@@ -1250,6 +1270,11 @@
         "id": "probe/caregivers-patch-expiry/body-no-content-type-sent-without-content-type",
         "locator": "PATCH /api/caregivers/{{cg_nanny}}/",
         "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/caregivers-patch-expiry/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PATCH /api/caregivers/{{cg_nanny}}/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
       },
       {
         "id": "probe/caregivers-delete/auth-missing-no-authorization-header",
@@ -1317,6 +1342,16 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/webhook-endpoints-create/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/webhook-endpoints/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/webhook-endpoints-create/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /api/webhook-endpoints/",
+        "note": "probe (method-unsupported): DELETE on a POST route"
+      },
+      {
         "id": "probe/errors-profile-post/auth-missing-no-authorization-header",
         "locator": "POST /api/profile",
         "note": "probe (auth-missing): no Authorization header"
@@ -1352,9 +1387,9 @@
         "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
       },
       {
-        "id": "probe/errors-profile-post/method-unsupported-delete-on-a-post-route",
-        "locator": "DELETE /api/profile",
-        "note": "probe (method-unsupported): DELETE on a POST route"
+        "id": "probe/errors-profile-post/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/profile",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
       },
       {
         "id": "probe/timers-create-empty/auth-missing-no-authorization-header",
@@ -1390,6 +1425,11 @@
         "id": "probe/timers-create-empty/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
         "locator": "POST /api/timers/",
         "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
+        "id": "probe/timers-create-empty/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/timers/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
       },
       {
         "id": "probe/timers-create-empty/method-unsupported-delete-on-a-post-route",
@@ -1435,6 +1475,11 @@
         "id": "probe/timers-patch-name/body-no-content-type-sent-without-content-type",
         "locator": "PATCH /api/timers/{{timer_plain}}/",
         "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/timers-patch-name/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PATCH /api/timers/{{timer_plain}}/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
       },
       {
         "id": "probe/timers-restart/auth-missing-no-authorization-header",
@@ -1502,6 +1547,16 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/tags-create/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/tags/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/tags-create/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /api/tags/",
+        "note": "probe (method-unsupported): DELETE on a POST route"
+      },
+      {
         "id": "probe/tags-patch-color/auth-missing-no-authorization-header",
         "locator": "PATCH /api/tags/{{tag_doctor}}/",
         "note": "probe (auth-missing): no Authorization header"
@@ -1540,6 +1595,11 @@
         "id": "probe/tags-patch-color/body-no-content-type-sent-without-content-type",
         "locator": "PATCH /api/tags/{{tag_doctor}}/",
         "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/tags-patch-color/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PATCH /api/tags/{{tag_doctor}}/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
       },
       {
         "id": "probe/auth-sign-out/auth-missing-no-cookie-header",
@@ -1602,6 +1662,11 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/children-patch/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PATCH /api/children/{{slug_ada}}/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
         "id": "probe/children-put/auth-missing-no-authorization-header",
         "locator": "PUT /api/children/{{slug_ada}}/",
         "note": "probe (auth-missing): no Authorization header"
@@ -1640,6 +1705,11 @@
         "id": "probe/children-put/body-no-content-type-sent-without-content-type",
         "locator": "PUT /api/children/{{slug_ada}}/",
         "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/children-put/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PUT /api/children/{{slug_ada}}/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
       },
       {
         "id": "probe/app-data-create/auth-missing-no-authorization-header",
@@ -1682,6 +1752,16 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/app-data-create/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/app-data/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/app-data-create/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /api/app-data/",
+        "note": "probe (method-unsupported): DELETE on a POST route"
+      },
+      {
         "id": "probe/app-data-patch/auth-missing-no-authorization-header",
         "locator": "PATCH /api/app-data/{{appdata_1}}/",
         "note": "probe (auth-missing): no Authorization header"
@@ -1720,6 +1800,11 @@
         "id": "probe/app-data-patch/body-no-content-type-sent-without-content-type",
         "locator": "PATCH /api/app-data/{{appdata_1}}/",
         "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/app-data-patch/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PATCH /api/app-data/{{appdata_1}}/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
       },
       {
         "id": "probe/feedings-create/auth-missing-no-authorization-header",
@@ -1762,6 +1847,16 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/feedings-create/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/feedings/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/feedings-create/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /api/feedings/",
+        "note": "probe (method-unsupported): DELETE on a POST route"
+      },
+      {
         "id": "probe/feedings-patch-amount/auth-missing-no-authorization-header",
         "locator": "PATCH /api/feedings/{{feeding_1}}/",
         "note": "probe (auth-missing): no Authorization header"
@@ -1800,6 +1895,11 @@
         "id": "probe/feedings-patch-amount/body-no-content-type-sent-without-content-type",
         "locator": "PATCH /api/feedings/{{feeding_1}}/",
         "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/feedings-patch-amount/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PATCH /api/feedings/{{feeding_1}}/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
       },
       {
         "id": "probe/feedings-put/auth-missing-no-authorization-header",
@@ -1842,6 +1942,11 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/feedings-put/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PUT /api/feedings/{{feeding_1}}/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
         "id": "probe/sleep-create/auth-missing-no-authorization-header",
         "locator": "POST /api/sleep/",
         "note": "probe (auth-missing): no Authorization header"
@@ -1880,6 +1985,16 @@
         "id": "probe/sleep-create/body-no-content-type-sent-without-content-type",
         "locator": "POST /api/sleep/",
         "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/sleep-create/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/sleep/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/sleep-create/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /api/sleep/",
+        "note": "probe (method-unsupported): DELETE on a POST route"
       },
       {
         "id": "probe/sleep-patch-nap/auth-missing-no-authorization-header",
@@ -1922,6 +2037,11 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/sleep-patch-nap/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PATCH /api/sleep/{{sleep_1}}/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
         "id": "probe/pumping-create/auth-missing-no-authorization-header",
         "locator": "POST /api/pumping/",
         "note": "probe (auth-missing): no Authorization header"
@@ -1960,6 +2080,16 @@
         "id": "probe/pumping-create/body-no-content-type-sent-without-content-type",
         "locator": "POST /api/pumping/",
         "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/pumping-create/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/pumping/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/pumping-create/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /api/pumping/",
+        "note": "probe (method-unsupported): DELETE on a POST route"
       },
       {
         "id": "probe/changes-create/auth-missing-no-authorization-header",
@@ -2002,6 +2132,16 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/changes-create/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/changes/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/changes-create/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /api/changes/",
+        "note": "probe (method-unsupported): DELETE on a POST route"
+      },
+      {
         "id": "probe/changes-patch/auth-missing-no-authorization-header",
         "locator": "PATCH /api/changes/{{change_1}}/",
         "note": "probe (auth-missing): no Authorization header"
@@ -2040,6 +2180,11 @@
         "id": "probe/changes-patch/body-no-content-type-sent-without-content-type",
         "locator": "PATCH /api/changes/{{change_1}}/",
         "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/changes-patch/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PATCH /api/changes/{{change_1}}/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
       },
       {
         "id": "probe/changes-delete-as-carer/auth-missing-no-authorization-header",
@@ -2107,6 +2252,16 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/temperature-create/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/temperature/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/temperature-create/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /api/temperature/",
+        "note": "probe (method-unsupported): DELETE on a POST route"
+      },
+      {
         "id": "probe/medication-create/auth-missing-no-authorization-header",
         "locator": "POST /api/medication/",
         "note": "probe (auth-missing): no Authorization header"
@@ -2145,6 +2300,16 @@
         "id": "probe/medication-create/body-no-content-type-sent-without-content-type",
         "locator": "POST /api/medication/",
         "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/medication-create/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/medication/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/medication-create/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /api/medication/",
+        "note": "probe (method-unsupported): DELETE on a POST route"
       },
       {
         "id": "probe/medication-patch/auth-missing-no-authorization-header",
@@ -2187,6 +2352,11 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/medication-patch/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PATCH /api/medication/{{med_1}}/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
         "id": "probe/weight-create/auth-missing-no-authorization-header",
         "locator": "POST /api/weight/",
         "note": "probe (auth-missing): no Authorization header"
@@ -2225,6 +2395,16 @@
         "id": "probe/weight-create/body-no-content-type-sent-without-content-type",
         "locator": "POST /api/weight/",
         "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/weight-create/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/weight/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/weight-create/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /api/weight/",
+        "note": "probe (method-unsupported): DELETE on a POST route"
       },
       {
         "id": "probe/weight-patch/auth-missing-no-authorization-header",
@@ -2267,6 +2447,11 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/weight-patch/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PATCH /api/weight/{{weight_1}}/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
         "id": "probe/height-create/auth-missing-no-authorization-header",
         "locator": "POST /api/height/",
         "note": "probe (auth-missing): no Authorization header"
@@ -2305,6 +2490,16 @@
         "id": "probe/height-create/body-no-content-type-sent-without-content-type",
         "locator": "POST /api/height/",
         "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/height-create/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/height/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/height-create/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /api/height/",
+        "note": "probe (method-unsupported): DELETE on a POST route"
       },
       {
         "id": "probe/height-patch/auth-missing-no-authorization-header",
@@ -2347,6 +2542,11 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/height-patch/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PATCH /api/height/{{height_1}}/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
         "id": "probe/head-circumference-create/auth-missing-no-authorization-header",
         "locator": "POST /api/head-circumference/",
         "note": "probe (auth-missing): no Authorization header"
@@ -2385,6 +2585,16 @@
         "id": "probe/head-circumference-create/body-no-content-type-sent-without-content-type",
         "locator": "POST /api/head-circumference/",
         "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/head-circumference-create/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/head-circumference/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/head-circumference-create/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /api/head-circumference/",
+        "note": "probe (method-unsupported): DELETE on a POST route"
       },
       {
         "id": "probe/head-circumference-patch/auth-missing-no-authorization-header",
@@ -2427,6 +2637,11 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/head-circumference-patch/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PATCH /api/head-circumference/{{head_circumference_1}}/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
         "id": "probe/bmi-create/auth-missing-no-authorization-header",
         "locator": "POST /api/bmi/",
         "note": "probe (auth-missing): no Authorization header"
@@ -2465,6 +2680,16 @@
         "id": "probe/bmi-create/body-no-content-type-sent-without-content-type",
         "locator": "POST /api/bmi/",
         "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/bmi-create/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/bmi/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/bmi-create/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /api/bmi/",
+        "note": "probe (method-unsupported): DELETE on a POST route"
       },
       {
         "id": "probe/bmi-patch/auth-missing-no-authorization-header",
@@ -2507,6 +2732,11 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/bmi-patch/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PATCH /api/bmi/{{bmi_1}}/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
         "id": "probe/webhook-endpoints-event-source/auth-missing-no-authorization-header",
         "locator": "POST /api/notes/",
         "note": "probe (auth-missing): no Authorization header"
@@ -2547,6 +2777,16 @@
         "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
+        "id": "probe/webhook-endpoints-event-source/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/notes/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/webhook-endpoints-event-source/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /api/notes/",
+        "note": "probe (method-unsupported): DELETE on a POST route"
+      },
+      {
         "id": "probe/webhook-endpoints-event-after-deactivate/auth-missing-no-authorization-header",
         "locator": "PATCH /api/notes/{{note_hooked}}/",
         "note": "probe (auth-missing): no Authorization header"
@@ -2585,6 +2825,11 @@
         "id": "probe/webhook-endpoints-event-after-deactivate/body-no-content-type-sent-without-content-type",
         "locator": "PATCH /api/notes/{{note_hooked}}/",
         "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/webhook-endpoints-event-after-deactivate/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PATCH /api/notes/{{note_hooked}}/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
       },
       {
         "id": "probe/webhook-endpoints-event-on-delete/auth-missing-no-authorization-header",
@@ -2650,6 +2895,16 @@
         "id": "probe/tummy-times-create/body-no-content-type-sent-without-content-type",
         "locator": "POST /api/tummy-times/",
         "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/tummy-times-create/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/tummy-times/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/tummy-times-create/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /api/tummy-times/",
+        "note": "probe (method-unsupported): DELETE on a POST route"
       },
       {
         "id": "probe/tummy-times-delete-as-carer/auth-missing-no-authorization-header",
@@ -2740,6 +2995,11 @@
         "id": "probe/children-get/pagination-offset-1",
         "locator": "GET /api/children/ada-lovelace/?offset=-1",
         "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/children-get/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /api/children/ada-lovelace/",
+        "note": "probe (method-unsupported): DELETE on a GET route"
       },
       {
         "id": "probe/children-get-unicode/auth-missing-no-authorization-header",
@@ -2860,6 +3120,11 @@
         "id": "probe/children-get-unknown/pagination-offset-1",
         "locator": "GET /api/children/nobody/?offset=-1",
         "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/children-get-unknown/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /api/children/nobody/",
+        "note": "probe (method-unsupported): DELETE on a GET route"
       },
       {
         "id": "probe/errors-caregiver-delete-method/auth-missing-no-authorization-header",
@@ -2997,6 +3262,11 @@
         "note": "probe (pagination): offset=-1"
       },
       {
+        "id": "probe/caregivers-get-admin/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /api/caregivers/1/",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
         "id": "probe/app-data-list/auth-missing-no-authorization-header",
         "locator": "GET /api/app-data/",
         "note": "probe (auth-missing): no Authorization header"
@@ -3075,6 +3345,11 @@
         "id": "probe/webhook-endpoints-deactivate/body-no-content-type-sent-without-content-type",
         "locator": "PATCH /api/webhook-endpoints/{{hook_2}}/",
         "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/webhook-endpoints-deactivate/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PATCH /api/webhook-endpoints/{{hook_2}}/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
       },
       {
         "id": "probe/webhook-endpoints-list/auth-missing-no-authorization-header",
@@ -3222,6 +3497,11 @@
         "note": "probe (pagination): offset=-1"
       },
       {
+        "id": "probe/errors-unknown-route/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /api/nothing-here/",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
         "id": "probe/errors-unknown-route-anonymous/pagination-limit-0",
         "locator": "GET /api/children/a/b/?limit=0",
         "note": "probe (pagination): limit=0"
@@ -3332,9 +3612,9 @@
         "note": "probe (pagination): offset=-1"
       },
       {
-        "id": "probe/errors-wrong-method-on-list/auth-missing-no-authorization-header",
-        "locator": "DELETE /api/feedings/",
-        "note": "probe (auth-missing): no Authorization header"
+        "id": "probe/errors-profile-with-slash/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /api/profile/",
+        "note": "probe (method-unsupported): DELETE on a GET route"
       },
       {
         "id": "probe/errors-wrong-method-on-list/auth-garbage-authorization-is-a-malformed-token",
@@ -3385,6 +3665,11 @@
         "id": "probe/errors-patch-on-list/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
         "locator": "PATCH /api/children/",
         "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
+        "id": "probe/errors-patch-on-list/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PATCH /api/children/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
       },
       {
         "id": "probe/timers-list/auth-missing-no-authorization-header",
@@ -3672,6 +3957,11 @@
         "note": "probe (pagination): offset=-1"
       },
       {
+        "id": "probe/feedings-get-unknown/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /api/feedings/9999/",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
         "id": "probe/feedings-get-not-a-number/auth-missing-no-authorization-header",
         "locator": "GET /api/feedings/abc/",
         "note": "probe (auth-missing): no Authorization header"
@@ -3710,6 +4000,11 @@
         "id": "probe/feedings-get-not-a-number/pagination-offset-1",
         "locator": "GET /api/feedings/abc/?offset=-1",
         "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/feedings-get-not-a-number/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /api/feedings/abc/",
+        "note": "probe (method-unsupported): DELETE on a GET route"
       },
       {
         "id": "probe/sleep-list/auth-missing-no-authorization-header",
@@ -3910,6 +4205,11 @@
         "id": "probe/notes-tag-as-admin/body-no-content-type-sent-without-content-type",
         "locator": "PATCH /api/notes/{{note_1}}/",
         "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/notes-tag-as-admin/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PATCH /api/notes/{{note_1}}/",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
       },
       {
         "id": "probe/notes-list/auth-missing-no-authorization-header",
@@ -4270,6 +4570,11 @@
         "id": "probe/tags-get/pagination-offset-1",
         "locator": "GET /api/tags/morning/?offset=-1",
         "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/tags-get/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /api/tags/morning/",
+        "note": "probe (method-unsupported): DELETE on a GET route"
       },
       {
         "id": "probe/tags-delete/auth-missing-no-authorization-header",
@@ -4888,7 +5193,7 @@
     "status": "measured",
     "method": "django was run 2 times from a clean reset with the same corpus and run id; the runs were compared with the same comparators",
     "runs": 2,
-    "total": 901,
+    "total": 962,
     "differing": 0,
     "note": "No request differed between runs of the original: the normalisation is sufficient for this corpus."
   },
@@ -7565,6 +7870,16 @@
       }
     },
     {
+      "id": "probe/auth-cookie-post-without-csrf/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/auth-cookie-post-without-csrf/field-missing-first-name-omitted",
       "status": "pass",
       "iterations": 1,
@@ -7655,6 +7970,16 @@
       }
     },
     {
+      "id": "probe/auth-admin-profile-by-cookie/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/caregivers-create/auth-missing-no-authorization-header",
       "status": "pass",
       "iterations": 1,
@@ -7735,6 +8060,26 @@
       }
     },
     {
+      "id": "probe/caregivers-create/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/caregivers-create/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/caregivers-patch-expiry/auth-missing-no-authorization-header",
       "status": "pass",
       "iterations": 1,
@@ -7806,6 +8151,16 @@
     },
     {
       "id": "probe/caregivers-patch-expiry/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/caregivers-patch-expiry/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -7945,6 +8300,26 @@
       }
     },
     {
+      "id": "probe/webhook-endpoints-create/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/webhook-endpoints-create/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/errors-profile-post/auth-missing-no-authorization-header",
       "status": "pass",
       "iterations": 1,
@@ -8015,12 +8390,12 @@
       }
     },
     {
-      "id": "probe/errors-profile-post/method-unsupported-delete-on-a-post-route",
+      "id": "probe/errors-profile-post/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "pass",
       "iterations": 1,
       "metrics": {
-        "oldStatus": 403,
-        "newStatus": 403,
+        "oldStatus": 405,
+        "newStatus": 405,
         "findings": []
       }
     },
@@ -8091,6 +8466,16 @@
       "metrics": {
         "oldStatus": 201,
         "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/timers-create-empty/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
         "findings": []
       }
     },
@@ -8176,6 +8561,16 @@
     },
     {
       "id": "probe/timers-patch-name/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/timers-patch-name/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -8315,6 +8710,26 @@
       }
     },
     {
+      "id": "probe/tags-create/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/tags-create/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/tags-patch-color/auth-missing-no-authorization-header",
       "status": "pass",
       "iterations": 1,
@@ -8386,6 +8801,16 @@
     },
     {
       "id": "probe/tags-patch-color/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/tags-patch-color/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -8515,6 +8940,16 @@
       }
     },
     {
+      "id": "probe/children-patch/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/children-put/auth-missing-no-authorization-header",
       "status": "pass",
       "iterations": 1,
@@ -8586,6 +9021,16 @@
     },
     {
       "id": "probe/children-put/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 405,
+        "newStatus": 405,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/children-put/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -8675,6 +9120,26 @@
       }
     },
     {
+      "id": "probe/app-data-create/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/app-data-create/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/app-data-patch/auth-missing-no-authorization-header",
       "status": "pass",
       "iterations": 1,
@@ -8746,6 +9211,16 @@
     },
     {
       "id": "probe/app-data-patch/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/app-data-patch/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -8835,6 +9310,26 @@
       }
     },
     {
+      "id": "probe/feedings-create/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/feedings-create/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/feedings-patch-amount/auth-missing-no-authorization-header",
       "status": "pass",
       "iterations": 1,
@@ -8906,6 +9401,16 @@
     },
     {
       "id": "probe/feedings-patch-amount/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/feedings-patch-amount/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -8995,6 +9500,16 @@
       }
     },
     {
+      "id": "probe/feedings-put/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 405,
+        "newStatus": 405,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/sleep-create/auth-missing-no-authorization-header",
       "status": "pass",
       "iterations": 1,
@@ -9075,6 +9590,26 @@
       }
     },
     {
+      "id": "probe/sleep-create/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/sleep-create/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/sleep-patch-nap/auth-missing-no-authorization-header",
       "status": "pass",
       "iterations": 1,
@@ -9146,6 +9681,16 @@
     },
     {
       "id": "probe/sleep-patch-nap/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/sleep-patch-nap/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -9235,6 +9780,26 @@
       }
     },
     {
+      "id": "probe/pumping-create/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/pumping-create/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/changes-create/auth-missing-no-authorization-header",
       "status": "pass",
       "iterations": 1,
@@ -9315,6 +9880,26 @@
       }
     },
     {
+      "id": "probe/changes-create/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/changes-create/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/changes-patch/auth-missing-no-authorization-header",
       "status": "pass",
       "iterations": 1,
@@ -9386,6 +9971,16 @@
     },
     {
       "id": "probe/changes-patch/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/changes-patch/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -9525,6 +10120,26 @@
       }
     },
     {
+      "id": "probe/temperature-create/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/temperature-create/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/medication-create/auth-missing-no-authorization-header",
       "status": "pass",
       "iterations": 1,
@@ -9605,6 +10220,26 @@
       }
     },
     {
+      "id": "probe/medication-create/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/medication-create/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/medication-patch/auth-missing-no-authorization-header",
       "status": "pass",
       "iterations": 1,
@@ -9676,6 +10311,16 @@
     },
     {
       "id": "probe/medication-patch/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/medication-patch/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -9765,6 +10410,26 @@
       }
     },
     {
+      "id": "probe/weight-create/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/weight-create/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/weight-patch/auth-missing-no-authorization-header",
       "status": "pass",
       "iterations": 1,
@@ -9836,6 +10501,16 @@
     },
     {
       "id": "probe/weight-patch/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/weight-patch/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -9925,6 +10600,26 @@
       }
     },
     {
+      "id": "probe/height-create/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/height-create/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/height-patch/auth-missing-no-authorization-header",
       "status": "pass",
       "iterations": 1,
@@ -9996,6 +10691,16 @@
     },
     {
       "id": "probe/height-patch/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/height-patch/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -10085,6 +10790,26 @@
       }
     },
     {
+      "id": "probe/head-circumference-create/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/head-circumference-create/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/head-circumference-patch/auth-missing-no-authorization-header",
       "status": "pass",
       "iterations": 1,
@@ -10156,6 +10881,16 @@
     },
     {
       "id": "probe/head-circumference-patch/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/head-circumference-patch/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -10245,6 +10980,26 @@
       }
     },
     {
+      "id": "probe/bmi-create/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/bmi-create/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/bmi-patch/auth-missing-no-authorization-header",
       "status": "pass",
       "iterations": 1,
@@ -10316,6 +11071,16 @@
     },
     {
       "id": "probe/bmi-patch/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/bmi-patch/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -10405,6 +11170,26 @@
       }
     },
     {
+      "id": "probe/webhook-endpoints-event-source/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/webhook-endpoints-event-source/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/webhook-endpoints-event-after-deactivate/auth-missing-no-authorization-header",
       "status": "pass",
       "iterations": 1,
@@ -10476,6 +11261,16 @@
     },
     {
       "id": "probe/webhook-endpoints-event-after-deactivate/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/webhook-endpoints-event-after-deactivate/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -10611,6 +11406,26 @@
       "metrics": {
         "oldStatus": 415,
         "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/tummy-times-create/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/tummy-times-create/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
         "findings": []
       }
     },
@@ -10791,6 +11606,16 @@
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/children-get/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
         "findings": []
       }
     },
@@ -11031,6 +11856,16 @@
       "metrics": {
         "oldStatus": 404,
         "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/children-get-unknown/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
         "findings": []
       }
     },
@@ -11305,6 +12140,16 @@
       }
     },
     {
+      "id": "probe/caregivers-get-admin/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/app-data-list/auth-missing-no-authorization-header",
       "status": "pass",
       "iterations": 1,
@@ -11456,6 +12301,16 @@
     },
     {
       "id": "probe/webhook-endpoints-deactivate/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/webhook-endpoints-deactivate/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -11755,6 +12610,16 @@
       }
     },
     {
+      "id": "probe/errors-unknown-route/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/errors-unknown-route-anonymous/pagination-limit-0",
       "status": "pass",
       "iterations": 1,
@@ -11975,12 +12840,12 @@
       }
     },
     {
-      "id": "probe/errors-wrong-method-on-list/auth-missing-no-authorization-header",
+      "id": "probe/errors-profile-with-slash/method-unsupported-delete-on-a-get-route",
       "status": "pass",
       "iterations": 1,
       "metrics": {
-        "oldStatus": 403,
-        "newStatus": 403,
+        "oldStatus": 404,
+        "newStatus": 404,
         "findings": []
       }
     },
@@ -12076,6 +12941,16 @@
     },
     {
       "id": "probe/errors-patch-on-list/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 405,
+        "newStatus": 405,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/errors-patch-on-list/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -12655,6 +13530,16 @@
       }
     },
     {
+      "id": "probe/feedings-get-unknown/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/feedings-get-not-a-number/auth-missing-no-authorization-header",
       "status": "pass",
       "iterations": 1,
@@ -12731,6 +13616,16 @@
       "metrics": {
         "oldStatus": 404,
         "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/feedings-get-not-a-number/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
         "findings": []
       }
     },
@@ -13126,6 +14021,16 @@
     },
     {
       "id": "probe/notes-tag-as-admin/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 415,
+        "newStatus": 415,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/notes-tag-as-admin/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -13851,6 +14756,16 @@
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/tags-get/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
         "findings": []
       }
     },
@@ -16840,8 +17755,8 @@
     }
   ],
   "summary": {
-    "total": 1024,
-    "pass": 1024,
+    "total": 1085,
+    "pass": 1085,
     "candidate": 0,
     "close": 0,
     "fail": 0,
@@ -16851,7 +17766,7 @@
   "environment": {
     "tools": {
       "node": "v22.24.0",
-      "rewrite-anything": "0.4.0-alpha.8",
+      "rewrite-anything": "0.4.0",
       "old": "django (http://127.0.0.1:18281)",
       "new": "fastapi (http://127.0.0.1:18282)"
     }

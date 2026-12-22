@@ -1,0 +1,49 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "django-to-laravel",
+  "original": {
+    "repo": "https://github.com/c4ffein/realworld-django-ninja",
+    "sha": "33b88f12b9d1b67bf26c330d5d293478fc97d797"
+  },
+  "kind": "prove",
+  "mode": "api",
+  "surface": "api",
+  "recorded": "2026-12-22T13:31:30.759Z",
+  "result": "pass",
+  "run": {
+    "id": "51064265319",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/51064265319",
+    "workflow": "API proof (hosted)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "faa36a04b8446e2a7e013762b1d45605f157b2ba"
+  },
+  "port": {
+    "sha": "faa36a04b8446e2a7e013762b1d45605f157b2ba",
+    "tree": "fe197ef744bbeb60d1416b07e70d1c4087f1feb6"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "34a32edfaed123505233bc4c49a16a57e5a2b5e6105a45bed16ffdcaa7091f5d",
+    "verdict": "pass",
+    "generated": "2026-12-22T13:30:41.226Z"
+  },
+  "stack": [
+    {
+      "id": "php",
+      "version": "8.4.29"
+    },
+    {
+      "id": "laravel",
+      "version": "13.48.0"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:34a32edfaed123505233bc4c49a16a57e5a2b5e6105a45bed16ffdcaa7091f5d"
+  },
+  "waivers": 0
+}

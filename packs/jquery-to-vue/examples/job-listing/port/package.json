@@ -17,5 +17,10 @@
     "typescript": "~5.8.3",
     "vite": "^6.3.5",
     "vue-tsc": "^2.2.10"
+  },
+  "overrides": {
+    "@vue/language-core": {
+      "minimatch": "11.0.22"
+    }
   }
 }

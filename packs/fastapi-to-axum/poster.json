@@ -1,0 +1,7 @@
+{
+  "title": "FastAPI to Rust (Axum)",
+  "subtitle": "A FastAPI backend rewritten in Rust on Axum: every answer, row and permission checked against the original",
+  "from": { "label": "FastAPI" },
+  "to": { "label": "Rust (Axum)" },
+  "status": "experimental"
+}

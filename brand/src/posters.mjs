@@ -221,6 +221,7 @@ export const KINDS = [
       { from: 'expo', to: ['flutter'], packs: ['expo-to-flutter'] },
       { from: 'flutter', to: ['expo'], packs: ['flutter-to-expo'] },
       { from: 'react-native', fromLabel: 'React Native (bare)', to: ['expo'], packs: ['react-native-to-expo'] },
+      { from: 'xamarin-forms', to: ['maui'], packs: ['xamarin-forms-to-maui'] },
     ],
   },
   {
@@ -310,7 +311,7 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
       ['Backend, to Rust and Go', ['express-to-axum', 'spring-to-axum', 'django-to-axum', 'flask-to-axum', 'laravel-to-axum', 'rails-to-axum', 'fastapi-to-axum', 'express-to-go', 'spring-to-go', 'laravel-to-go', 'django-to-go', 'rails-to-go']],
     ],
     [
-      ['Mobile', ['expo-to-swiftui', 'expo-to-compose', 'expo-to-flutter', 'flutter-to-expo', 'android-views-to-compose', 'android-views-to-flutter']],
+      ['Mobile', ['expo-to-swiftui', 'expo-to-compose', 'expo-to-flutter', 'flutter-to-expo', 'android-views-to-compose', 'android-views-to-flutter', 'xamarin-forms-to-maui']],
       ['Full-stack and CMS', ['nextjs-to-laravel', 'symfony-to-laravel', 'wordpress-to-nextjs', 'wordpress-to-laravel', 'codeigniter-to-laravel']],
       ['Backend, other languages', ['django-to-express', 'django-to-fastapi', 'flask-to-fastapi', 'laravel-to-express', 'spring-to-nestjs', 'rails-to-express']],
     ],

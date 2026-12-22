@@ -1,6 +1,6 @@
 {
   "schema": "rewrite-anything/proof-report@0",
-  "generated": "2026-12-22 09:34",
+  "generated": "2026-12-22 12:05",
   "tool": {
     "name": "rewrite-anything",
     "version": "0.5.1"
@@ -94,8 +94,8 @@
     "runs": 3,
     "captures": 3,
     "pairs": 3,
-    "worstInkMatch": 98.93,
-    "worstClusterPx": 1948,
+    "worstInkMatch": 100,
+    "worstClusterPx": 0,
     "worstFrameDeltaPt": 0,
     "unstable": [],
     "items": [
@@ -137,8 +137,8 @@
       },
       {
         "id": "todo-add",
-        "worstInkMatch": 98.93,
-        "worstClusterPx": 1948,
+        "worstInkMatch": 100,
+        "worstClusterPx": 0,
         "worstFrameDeltaPt": 0
       },
       {
@@ -181,12 +181,12 @@
     "thresholds": {
       "inkMatch": 98.5,
       "framePt": 2,
-      "maxClusterPx": 2922,
+      "maxClusterPx": 150,
       "closeInkMatch": 96.5,
       "closeFrameShare": 0.8,
       "textColourDelta": 64
     },
-    "note": "Thresholds adjusted by the floor: maxClusterPx 150 -> 2922: two captures of the original differ by a 1948 px² cluster."
+    "note": "The defaults already clear the floor; thresholds unchanged."
   },
   "comparator": {
     "id": "replica",
@@ -222,7 +222,7 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-22T09:29:46.678Z"
+      "at": "2026-12-22T12:01:03.928Z"
     },
     {
       "id": "controls",
@@ -244,7 +244,7 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-22T09:30:07.251Z"
+      "at": "2026-12-22T12:01:23.256Z"
     },
     {
       "id": "control-stacklayout",
@@ -266,7 +266,7 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-22T09:30:27.996Z"
+      "at": "2026-12-22T12:01:42.864Z"
     },
     {
       "id": "control-button",
@@ -288,7 +288,7 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-22T09:30:49.582Z"
+      "at": "2026-12-22T12:02:02.342Z"
     },
     {
       "id": "scenarios",
@@ -310,7 +310,7 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-22T09:31:09.570Z"
+      "at": "2026-12-22T12:02:21.635Z"
     },
     {
       "id": "todo",
@@ -332,7 +332,7 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-22T09:31:29.437Z"
+      "at": "2026-12-22T12:02:42.308Z"
     },
     {
       "id": "todo-add",
@@ -354,7 +354,7 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-22T09:31:50.638Z"
+      "at": "2026-12-22T12:03:01.428Z"
     },
     {
       "id": "product-details",
@@ -376,7 +376,7 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-22T09:32:12.267Z"
+      "at": "2026-12-22T12:03:23.134Z"
     },
     {
       "id": "onboarding",
@@ -398,11 +398,11 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-22T09:32:32.748Z"
+      "at": "2026-12-22T12:03:42.062Z"
     },
     {
       "id": "settings",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "inkMatch": 99.7,
@@ -411,16 +411,16 @@
         "rawMatch": 99.95,
         "largestClusterPx": 20,
         "frames": {
-          "rnElements": 21,
+          "rnElements": 11,
           "nativeElements": 11,
-          "matched": 0,
-          "missing": 21,
-          "withinPt": 0,
+          "matched": 11,
+          "missing": 0,
+          "withinPt": 11,
           "textBox": 0,
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-22T09:32:53.107Z"
+      "at": "2026-12-22T12:04:01.785Z"
     },
     {
       "id": "resources",
@@ -442,7 +442,7 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-22T09:33:14.176Z"
+      "at": "2026-12-22T12:04:21.770Z"
     },
     {
       "id": "about",
@@ -464,7 +464,7 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-22T09:33:33.808Z"
+      "at": "2026-12-22T12:04:40.639Z"
     },
     {
       "id": "login",
@@ -486,16 +486,16 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-22T09:33:54.845Z"
+      "at": "2026-12-22T12:04:59.776Z"
     }
   ],
   "summary": {
     "total": 13,
-    "pass": 12,
+    "pass": 13,
     "candidate": 0,
     "close": 0,
-    "fail": 1,
-    "verdict": "fail"
+    "fail": 0,
+    "verdict": "pass"
   },
   "waivers": [
     {

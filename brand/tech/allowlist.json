@@ -660,6 +660,30 @@
       "reason": "Microsoft trademark guidelines: no use of Microsoft logos, icons or designs; the word marks may be used without alteration in text to refer to the products. Text only.",
       "owner": "Microsoft Corporation",
       "clause": "\"Don't use Microsoft's logos, icons, or designs, in any manner.\"; \"Use without alteration in text to refer to Microsoft and its products and services.\""
+    },
+    {
+      "id": "xamarin-forms",
+      "name": "Xamarin.Forms",
+      "category": "mobile",
+      "decision": "text",
+      "simpleIconsSlug": null,
+      "guidelineUrl": "https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks",
+      "checked": "2026-12-22",
+      "reason": "Microsoft trademark guidelines: no use of Microsoft logos, icons or designs; the word marks may be used without alteration in text to refer to the products. Text only.",
+      "owner": "Microsoft Corporation",
+      "clause": "\"Don't use Microsoft's logos, icons, or designs, in any manner.\"; \"Use without alteration in text to refer to Microsoft and its products and services.\""
+    },
+    {
+      "id": "maui",
+      "name": ".NET MAUI",
+      "category": "mobile",
+      "decision": "text",
+      "simpleIconsSlug": null,
+      "guidelineUrl": "https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks",
+      "checked": "2026-12-22",
+      "reason": "Microsoft trademark guidelines: no use of Microsoft logos, icons or designs; the word marks may be used without alteration in text to refer to the products. Text only.",
+      "owner": "Microsoft Corporation",
+      "clause": "\"Don't use Microsoft's logos, icons, or designs, in any manner.\"; \"Use without alteration in text to refer to Microsoft and its products and services.\""
     }
   ]
 }

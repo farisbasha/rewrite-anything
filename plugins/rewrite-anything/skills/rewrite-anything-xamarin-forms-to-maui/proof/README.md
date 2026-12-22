@@ -5,19 +5,17 @@ Xappy (Xamarin.Forms 5.0.0.2012 on classic Xamarin.Android 11.1, MIT, pinned in 
 `google_apis` x86_64, pixel_6), `android-proof.yml`, the original built in the job by
 `examples/xappy-maui/original/build-original.sh`.
 
-Status: experimental. The ledger run from `main` fails on one screen, settings, whose cause is in the judge's Android
-driver (below); the judge change is open for review (#895).
+Status comes from the proof ledger, not from this file.
 
 ## Result
 
-Ledger run [51017540446](https://github.com/farisbasha/rewrite-anything/actions/runs/51017540446) from `main`
-(`f82277a0`, 22 December 2026, light, all screens, noise floor on, three flows; ledger entry
-`xamarin-forms-to-maui/2026-12-22-51017540446`), report [proof-report.v0.json](proof-report.v0.json): **fail** by the
-pre-registered criterion (13 of 13 screens and 11 of 11 checkpoints). **12 of 13 screens pass, 1 fails; 11 of 11 flow
-checkpoints pass.** Noise floor of the original (3 captures per screen): worst ink 98.93 % and worst cluster 1948 px²,
-both on todo-add, worst frame 0 pt; every other screen 100 % and 0 px². The earlier ledger run (50743397124, 21
-December, port of PORT-LOG entry 58) passed 11 of 13. The branch run of the same port (51001749190) had the same
-numbers per screen.
+Ledger run [51047935493](https://github.com/farisbasha/rewrite-anything/actions/runs/51047935493) from `main`
+(`a56b1382`, 22 December 2026, light, all screens, noise floor on, three flows; ledger entry
+`xamarin-forms-to-maui/2026-12-22-51047935493`), report [proof-report.v0.json](proof-report.v0.json), the entry's
+`report.json` byte for byte: **pass** by the pre-registered criterion (13 of 13 screens and 11 of 11 checkpoints). **13 of
+13 screens pass; 11 of 11 flow checkpoints pass.** Noise floor of the original (3 captures per screen): worst ink 100 %,
+worst cluster 0 px², worst frame 0 pt. One waiver, the built-in text-box rule. The ledger runs before it: 50743397124
+(21 December, 11 of 13) and 51017540446 (22 December, 12 of 13, settings failing on the judge's page order).
 
 | Screen | Verdict | Ink | Largest cluster | Elements missing |
 |---|---|---|---|---|
@@ -30,7 +28,7 @@ numbers per screen.
 | todo-add | pass | 99.48 % | 33 px² | 0 of 5 |
 | product-details | pass | 99.81 % | 0 | 0 of 7 |
 | onboarding | pass | 99.73 % | 28 px² | (no labelled elements) |
-| settings | fail | 99.70 % | 20 px² | 21 of 21 |
+| settings | pass | 99.70 % | 20 px² | 0 of 11 |
 | resources | pass | 99.84 % | 0 | 0 of 2 |
 | about | pass | 100 % | 0 | 0 of 8 |
 | login | pass | 99.51 % | 33 px² | 0 of 5 |
@@ -44,16 +42,13 @@ numbers per screen.
 The first complete run of the port (run 50664371195) passed 0 of 13 screens; [PORT-LOG.md](PORT-LOG.md) has each
 finding between it and this run, and the rules they became.
 
-### The screen that does not pass
+### settings
 
-- **settings fails on the element match, not on the pixels** (ink 99.70 %). The cause is in the judge's Android driver,
-  not in the port (PORT-LOG entry 62): it drops a page that another full-screen page covers and takes the earlier one in
-  uiautomator's list to be in front. Xamarin.Forms adds a modal after the page it covers, so in the original the driver
-  keeps the hidden Style Guide page (21 elements) and drops the Settings modal on screen. The change that orders such
-  pages by the application's view tree is a judge change, open for review: issue #894, pull request #895. No waiver; the
-  port is not changed for it. Offline, with that change, the settings frames of both apps match 11 of 11 within 2 pt
-  (PORT-LOG entry 62). A branch run of this port with #895 on top (51007958952, not a ledger run, PORT-LOG entry 68)
-  passed 13 of 13 screens and 11 of 11 checkpoints.
+settings failed the first two ledger runs on the element match, not on the pixels. The cause was in the judge's Android
+driver (PORT-LOG entry 62): it dropped a page that another full-screen page covers and took the earlier one in
+uiautomator's list to be in front. Xamarin.Forms adds a modal after the page it covers, so the driver kept the hidden
+Style Guide page (21 elements) and dropped the Settings modal on screen. The judge change that orders such pages by the
+application's view tree, reviewed twice, is #895 (issue #894); the port was not changed for it and no waiver was added.
 
 ## Planted defects
 

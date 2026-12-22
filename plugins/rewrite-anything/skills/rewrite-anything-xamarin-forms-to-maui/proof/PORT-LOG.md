@@ -293,6 +293,10 @@ Written while porting Xappy (`examples/xappy-maui/app`). Each entry: what happen
     fails on 21 of 21 elements (entry 62), 11 of 11 flow checkpoints. Per screen the same numbers as entry 67. Noise floor:
     the original's three todo-add captures differed (worst ink 98.93 %, cluster 1948 px²); every other screen 0.
 
+70. **Ledger run from main after the judge change** (51047935493, 22 December, main `a56b1382` with #895, light, noise
+    floor on, three flows; ledger entry `xamarin-forms-to-maui/2026-12-22-51047935493`): pass. 13 of 13 screens, 11 of
+    11 flow checkpoints, noise floor 0; settings 0 of 11 elements missing, ink 99.70 %. The port is that of entry 69.
+
 ## Turned into rules
 
 - project.01: from entry 2
@@ -337,8 +341,8 @@ Written while porting Xappy (`examples/xappy-maui/app`). Each entry: what happen
 ## Not turned into rules
 
 - Entry 1 (the port's toolchain) is the build script's setup, not a mapping: `examples/xappy-maui/build.sh`.
-- Entries 15, 19, 23, 32, 39, 42, 44, 51, 52, 57, 60, 65, 67, 68 and 69 are comparison results, not findings.
-- Entry 62's cause is in the judge, not in the port: issue #894, pull request #895.
+- Entries 15, 19, 23, 32, 39, 42, 44, 51, 52, 57, 60, 65, 67, 68, 69 and 70 are comparison results, not findings.
+- Entry 62's cause was in the judge, not in the port: issue #894, fixed by pull request #895.
 - Entry 29's status bar colour: the original coloured its window in its own `MainActivity.OnCreate`; that is this
   application's code, carried over as it was.
 - Entry 55 (onboarding cluster): its cause is shown in entry 61 and became layout.09.

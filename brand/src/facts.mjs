@@ -51,6 +51,8 @@ export const TECH = {
   nuxt: 'nuxt',
   'aspnet-webapi': 'aspnet-webapi',
   'aspnet-core': 'aspnet-core',
+  'xamarin-forms': 'xamarin-forms',
+  maui: 'maui',
 };
 
 // poster names: the framework, not its parts ("Android Views (XML layouts, Activities, Fragments)" is "Android Views")

@@ -298,6 +298,8 @@ const OVERVIEW_LABELS = {
   'rails-to-axum': { from: 'Rails', to: 'Axum' },
   // "ASP.NET Web API" and "ASP.NET Web API 2" spill out of the column next to "ASP.NET Core" and the result
   'aspnet-webapi2-to-aspnet-core': { from: 'Web API 2' },
+  // ".NET MAUI" next to "Xamarin.Forms" pushes the result out of the Mobile column
+  'xamarin-forms-to-maui': { to: 'MAUI' },
 };
 
 /** The overview: every verified migration by kind, in one poster. */

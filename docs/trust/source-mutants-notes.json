@@ -96,11 +96,6 @@
       "class": "corpus-gap",
       "text": "The default page size changes from 20 to 21, but no list in the corpus has more than 20 rows, so both sizes return every row. Probe: seed more than the default page size and ask without a limit."
     },
-    "dropped-header-2": {
-      "file": "src/app.ts",
-      "class": "equivalent",
-      "text": "Express answers res.send(string) with Content-Type text/html; charset=utf-8 when none is set, so dropping the explicit .type() call gives the same header."
-    },
     "sort-order-3": {
       "file": "src/routes/articles.ts",
       "class": "corpus-gap",

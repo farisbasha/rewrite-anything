@@ -25,7 +25,7 @@ How it is kept honest:
 
 | Pack | Mode | Judged | Caught | Missed | Catch rate |
 |---|---|---:|---:|---:|---:|
-| django-to-express | api | 25 | 21 | 4 | 84% |
+| django-to-express | api | 24 | 21 | 3 | 87.5% |
 | express-to-hono | api | 27 | 22 | 5 | 81.5% |
 | express-to-nestjs | api | 25 | 22 | 3 | 88% |
 | vue-to-react | web | 24 | 16 | 8 | 66.7% |
@@ -37,7 +37,7 @@ Reproduce: `rwa trust mutate <pack> --out docs/trust` (needs Docker for API pack
 
 API proof `examples/api-django-express`, port source `examples/api-django-express/port` (digest `ad27ab162bc8`). Clean baseline: **pass** (219/219 items pass, 0 counted finding(s)). Proof arguments, the same for the baseline and every mutant: `--no-probes --noise-runs 0`.
 
-**21 of 25 mutants caught (84%)**, 4 missed, 3 stillborn (did not build or start, not counted).
+**21 of 24 mutants caught (87.5%)**, 3 missed, 3 stillborn (did not build or start, not counted).
 
 | Class of mistake | Judged | Caught | Missed |
 |---|---:|---:|---:|
@@ -48,7 +48,7 @@ API proof `examples/api-django-express`, port source `examples/api-django-expres
 | a timestamp is written in another format or zone | 2 | 2 | 0 |
 | an authentication or ownership check is left out | 3 | 3 | 0 |
 | an error answers with a different JSON shape or message | 2 | 2 | 0 |
-| a response header the original sends is not sent | 2 | 1 | 1 |
+| a response header the original sends is not sent | 1 | 1 | 0 |
 | a number is serialised as a string | 3 | 3 | 0 |
 | a list comes back in another order | 3 | 1 | 2 |
 
@@ -71,7 +71,6 @@ API proof `examples/api-django-express`, port source `examples/api-django-expres
 | date-format-2 | `src/resources.ts:75` | `createdAt: a.created` to `createdAt: new Date(a.created).toISOString().slice(0, 19)` | caught | response:value |  |
 | missing-auth-2 | `src/routes/articles.ts:207` | `auth: 'required'` to `auth: 'none'` | caught | permission:error, response:content-type, response:field-added +2 |  |
 | error-body-2 | `src/errors.ts:24` | `['not found']` to `['Not found']` | caught | response:error-text |  |
-| dropped-header-2 | `src/app.ts:57` | `.type('text/html; charset=utf-8')` to `` | **missed** |  | equivalent: Express answers res.send(string) with Content-Type text/html; charset=utf-8 when none is set, so dropping the explicit .type() call gives the same header. |
 | number-as-string-2 | `src/resources.ts:78` | `favoritesCount: a.num_favorites,` to `favoritesCount: String(a.num_favorites),` | caught | response:field-type |  |
 | sort-order-2 | `src/resources.ts:80` | `.slice().sort(byCodePoint)` to `.slice()` | caught | response:value |  |
 | status-code-3 | `src/errors.ts:24` | `errors(404` to `errors(400` | caught | response:status |  |

@@ -50,3 +50,18 @@ diff --git a/node_modules/react-native/ReactAndroid/src/main/java/com/facebook/r
        }
      }
    }
+diff --git a/node_modules/react-native/ReactCommon/yoga/yoga/algorithm/PixelGrid.cpp b/node_modules/react-native/ReactCommon/yoga/yoga/algorithm/PixelGrid.cpp
+--- a/node_modules/react-native/ReactCommon/yoga/yoga/algorithm/PixelGrid.cpp
++++ b/node_modules/react-native/ReactCommon/yoga/yoga/algorithm/PixelGrid.cpp
+@@ -105,7 +105,10 @@
+   if (pointScaleFactor != 0.0) {
+     // If a node has a custom measure function we never want to round down its
+     // size as this could lead to unwanted text truncation.
+-    const bool textRounding = node->getNodeType() == NodeType::Text;
++    // rewrite-anything coronika port: React Native 0.63 on Android ran Yoga without pixel rounding
++    // (ReactYogaConfigProvider: pointScaleFactor 0) and rounded every edge to the nearest pixel
++    // (ReactShadowNodeImpl.dispatchUpdates, Math.round); text nodes were not floored or ceiled.
++    const bool textRounding = false;
+ 
+     node->setLayoutPosition(
+         roundValueToPixelGrid(nodeLeft, pointScaleFactor, false, textRounding),

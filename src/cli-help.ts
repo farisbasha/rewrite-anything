@@ -14,6 +14,10 @@ export const AGENT_START = `If you are a coding agent asked to migrate an app wi
   4. rwa next                     do the step it prints, then run it again; ask the person only when it says so
   No rwa on PATH: write npx -y rewrite-anything in its place.`;
 
+/** Shown under the help until a user-level entry exists (`rwa setup --global`). */
+export const GLOBAL_TIP =
+  'For people, once per machine: rwa setup --global, then tell any agent "migrate this app to <target> with rewrite-anything". (Agents: use rwa setup in the app\'s folder.)';
+
 export const HELP = `rewrite-anything ${VERSION} (alias: rwa): rewrite an app with any agent, then prove it still works the same.
 App mode (iOS, Android, web), API mode, upgrade checks and RewriteBench (pre-release).
 
@@ -24,6 +28,10 @@ Usage
                                           the first command an agent runs: finds the agent it runs in (else the
                                           project's agents, else all), writes the kernel, the MCP entry and, for
                                           Claude Code, the rwa-loop skill and the pack skill; prints what to run next
+  rwa setup --global [--agent auto|claude|codex|gemini|all] [--undo] [--dry-run] [--json]
+                                          a person's one-time step after npm i -g: a user-level skill or section for
+                                          Claude Code, Codex and Gemini CLI, so "migrate this app to Fastify with
+                                          rewrite-anything" reaches rwa in any project; --undo removes it
   rwa detect [dir] [--json] [--to <target>] [--detector <command>]
                                           every project in a folder: language, framework, kind (mobile/web/backend/
                                           library), build/run/test commands, ports, database, auth, with evidence;

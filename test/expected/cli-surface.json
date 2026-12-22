@@ -88,6 +88,7 @@
     "framework": "string",
     "from": "string",
     "from-discovery": "string",
+    "global": "boolean",
     "golden": "string",
     "guard": "boolean",
     "harness": "boolean",
@@ -185,6 +186,7 @@
   },
   "usage": [
     "rwa setup [--to <target>] [--agent auto|claude|cursor|codex|copilot|gemini|all] [--dir <project>] [--dry-run] [--json]",
+    "rwa setup --global [--agent auto|claude|codex|gemini|all] [--undo] [--dry-run] [--json]",
     "rwa detect [dir] [--json] [--to <target>] [--detector <command>]",
     "rwa validate <file>... [--dir <root>] [--json]",
     "rwa start [--to <target>] [--pack <id>] [--approvals human|auto]",

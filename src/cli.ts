@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 import { parseArgs } from 'node:util';
 
-import { HELP, VERSION } from './cli-help.js';
+import { hasGlobalSetup } from './agents/global.js';
+import { GLOBAL_TIP, HELP, VERSION } from './cli-help.js';
 import { OPTIONS } from './cli-options.js';
 import { COMMANDS, HIDDEN_ALIASES } from './commands/index.js';
 import { c, setQuiet } from './core/util/log.js';
@@ -20,6 +21,7 @@ async function main(argv: string[]): Promise<number> {
   const [cmd, ...rest] = positionals;
   if (values.help || !cmd) {
     console.log(HELP);
+    if (!hasGlobalSetup()) console.log(`\n${GLOBAL_TIP}`);
     return cmd || values.help ? 0 : 1;
   }
   setQuiet(!!values.quiet);

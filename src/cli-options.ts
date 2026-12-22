@@ -57,6 +57,7 @@ export const OPTIONS = {
   pack: { type: 'string' },
   cli: { type: 'string' },
   'dry-run': { type: 'boolean' },
+  global: { type: 'boolean' },
   force: { type: 'boolean' },
   'no-gif': { type: 'boolean' },
   'fail-on': { type: 'string' },

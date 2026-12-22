@@ -21,7 +21,13 @@ const { planRefresh, applyRefresh } = (await import(path.join(root, 'scripts', '
 };
 
 const { showcaseMismatch } = (await import(path.join(root, 'scripts', 'showcase.mjs'))) as {
-  showcaseMismatch: (dir: string, report: string, entries: unknown[], root: string, surfaceOf: unknown) => string;
+  showcaseMismatch: (
+    dir: string,
+    report: string,
+    entries: unknown[],
+    root: string,
+    surfaceOf: unknown,
+  ) => string;
 };
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'refresh-showcase-'));

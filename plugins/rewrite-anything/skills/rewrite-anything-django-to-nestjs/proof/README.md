@@ -4,7 +4,9 @@ Report: [proof-report.v0.json](../../../examples/api-django-to-nestjs/results/pr
 it with `rwa report validate <file>`), board: [report.html](../../../examples/api-django-to-nestjs/results/report.html),
 agent file `findings.json` next to them. Produced by the hosted workflow "API proof (hosted)" on a GitHub-hosted
 ubuntu runner, run [50984834511](https://github.com/farisbasha/rewrite-anything/actions/runs/50984834511) from the
-pull request's branch (judge and port commit 2912602b, after a rebase on `main`).
+pull request's branch (judge and port commit 2912602b, after a rebase on `main`). Ledger run
+[51040970429](https://github.com/farisbasha/rewrite-anything/actions/runs/51040970429) from `main` (commit 88c29583,
+entry `django-to-nestjs/2026-12-22-51040970429` on the `proofs` branch): 470 of 470, noise floor 0 of 417, the same.
 
 Status: computed from the proof ledger, never written here. See
 [the style guide](https://github.com/farisbasha/rewrite-anything/blob/main/docs/packs/STYLE.md).

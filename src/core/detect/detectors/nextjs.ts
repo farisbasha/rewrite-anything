@@ -1,5 +1,5 @@
 import type { Detector } from '../types.js';
-import { found, jsMatch } from './js-common.js';
+import { found, jsDep, jsMatch } from './js-common.js';
 
 export const nextjs: Detector = {
   id: 'nextjs',
@@ -32,7 +32,7 @@ export const nextjs: Detector = {
       },
       commands: { build: 'npx next build', run: 'npx next start' },
       defaultPort: 3000,
-      features: [...routers, ...api],
+      features: [...routers, ...api, ...(jsDep(v, 'styled-components') ? ['styled-components'] : [])],
       extra: found(v, 'Next.js config', 'next.config.ts', 'next.config.mjs', 'next.config.js'),
     });
   },

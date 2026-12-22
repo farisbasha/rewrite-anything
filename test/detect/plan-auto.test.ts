@@ -61,6 +61,20 @@ describe('plan', () => {
     assert.ok(!packSources(withoutClasses).includes('react-class'));
   });
 
+  it('a React app with styled-components is offered the packs that start from styled-components', () => {
+    const app = copy('react-cra');
+    const pkgFile = path.join(app, 'package.json');
+    const pkg = readJson(pkgFile);
+    pkg.dependencies['styled-components'] = '5.3.5';
+    fs.writeFileSync(pkgFile, JSON.stringify(pkg, null, 2));
+    const [styled] = detectStacks(app).stacks;
+    assert.ok(styled.features.includes('styled-components'));
+    assert.ok(packSources(styled).includes('styled-components'));
+    const [plain] = detectStacks(fx('react-cra')).stacks;
+    assert.ok(!plain.features.includes('styled-components'));
+    assert.ok(!packSources(plain).includes('styled-components'));
+  });
+
   it('a Next.js app with API routes gets app, web and api targets with packs and exact commands', () => {
     const plan = buildPlan(detectStacks(fx('nextjs')));
     const s = plan.stacks[0];

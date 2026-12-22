@@ -25,6 +25,7 @@
     "express-to-go",
     "express-to-hono",
     "express-to-nestjs",
+    "fastapi-to-axum",
     "flask-to-axum",
     "flask-to-fastapi",
     "flutter-to-expo",

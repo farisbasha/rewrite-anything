@@ -25,7 +25,15 @@ export function reportSurface(report) {
  * and a newer proof of the other surface says nothing about this report. `entries` are the deciding entries of one application,
  * newest first; \`surfaceOf\` is the ledger's `entrySurface`.
  */
-export function showcaseMismatch(packDir, reportPath, entries, root, surfaceOf) {
+/**
+ * The entries a committed showcase report may show: every deciding entry except `error` ones. An error is an infrastructure
+ * failure (no valid report, a run that never judged), not a verdict, so it never replaces the report of the run before it.
+ * The pack's status still comes from every entry (src/core/ledger); this only decides which report is shown.
+ */
+export const showcaseEntries = (entries) => entries.filter((e) => e.meta?.result !== 'error');
+
+export function showcaseMismatch(packDir, reportPath, allEntries, root, surfaceOf) {
+  const entries = showcaseEntries(allEntries);
   if (entries.length === 0 || !fs.existsSync(reportPath)) return '';
   let report;
   try {

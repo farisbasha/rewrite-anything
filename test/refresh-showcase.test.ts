@@ -20,6 +20,10 @@ const { planRefresh, applyRefresh } = (await import(path.join(root, 'scripts', '
   applyRefresh: (item: Item, download: (runId: string, dest: string) => boolean) => string;
 };
 
+const { showcaseMismatch } = (await import(path.join(root, 'scripts', 'showcase.mjs'))) as {
+  showcaseMismatch: (dir: string, report: string, entries: unknown[], root: string, surfaceOf: unknown) => string;
+};
+
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'refresh-showcase-'));
 after(() => fs.rmSync(tmp, { recursive: true, force: true }));
 const gold = JSON.parse(fs.readFileSync(goldReport, 'utf8'));
@@ -31,7 +35,7 @@ const report = (pass: number) => {
 };
 
 /** A repository with one pack whose committed report shows `shown` passes, and a ledger with a newer entry of `latest`. */
-function setup(name: string, shown: number, latest: number, readme = '# Proof\n') {
+function setup(name: string, shown: number, latest: number, readme = '# Proof\n', latestResult?: 'error') {
   const repo = path.join(tmp, name);
   const pack = path.join(repo, 'packs', 'alpha-to-beta');
   fs.mkdirSync(path.join(pack, 'proof'), { recursive: true });
@@ -53,6 +57,7 @@ function setup(name: string, shown: number, latest: number, readme = '# Proof\n'
     runId: '22',
     surface: 'ios',
     report: report(latest),
+    ...(latestResult ? { result: latestResult } : {}),
     recorded: '2026-12-18T01:00:00.000Z',
   });
   return { repo, pack, ledger: lib.loadLedger(dir) };
@@ -82,6 +87,15 @@ describe('refresh-showcase: the committed report follows the ledger', () => {
   it('leaves a report that matches the ledger alone', () => {
     const { repo, ledger } = setup('same', 4, 4);
     assert.equal(planRefresh(repo, ledger, lib).length, 0);
+  });
+
+  it('keeps the pass report when a newer entry is an error (not a verdict)', () => {
+    const { repo, ledger } = setup('error-after-pass', 5, 0, '# Proof\n', 'error');
+    assert.equal(planRefresh(repo, ledger, lib).length, 0);
+    const pack = path.join(repo, 'packs', 'alpha-to-beta');
+    const entries = lib.decidingEntries(ledger, 'alpha-to-beta');
+    const shown = path.join(pack, 'proof', 'proof-report.v0.json');
+    assert.equal(showcaseMismatch(pack, shown, entries, repo, lib.entrySurface), '');
   });
 
   it('never touches a pack whose README names its showcase run', () => {

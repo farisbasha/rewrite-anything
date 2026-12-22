@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Refreshes the committed showcase report of every pack whose report the proof ledger contradicts (the check in
-// scripts/showcase.mjs that check-proofs runs), from the ledger entry the check names: the newest deciding entry of the
-// pack's first application on the surface the report shows. The ledger keeps each entry's report.json byte for byte as the
-// run's artifact had it (its sha256 is in meta.json), so the new committed report always equals a ledger entry. The files next
+// scripts/showcase.mjs that check-proofs runs), from the ledger entry the check names: the newest deciding entry (never an
+// `error` one) of the pack's first application on the surface the report shows. The ledger keeps each entry's report.json
+// byte for byte as the run's artifact had it (its sha256 is in meta.json), so the new committed report always equals a ledger entry. The files next
 // to the report that came from the same artifact (findings.json, report.html, the pack's proof.board) are taken from the run's
 // artifact, matched by the report's sha256; when they cannot be found the pack is left as it is and listed, never half done.
 // A pack whose proof/README.md names "Showcase run: <id>" is never touched: a maintainer chose that run.
@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import YAML from 'yaml';
-import { showcaseMismatch } from './showcase.mjs';
+import { showcaseEntries, showcaseMismatch } from './showcase.mjs';
 
 const REPO = 'farisbasha/rewrite-anything';
 /** Files next to a showcase report that the same artifact holds. */
@@ -63,7 +63,8 @@ export function planRefresh(root, ledger, lib, only = []) {
     if (!fs.existsSync(reportPath)) continue;
     const readme = path.join(dir, 'proof', 'README.md');
     if (fs.existsSync(readme) && /^Showcase run:/m.test(fs.readFileSync(readme, 'utf8'))) continue;
-    const all = lib.decidingEntries(ledger, id);
+    // an `error` entry is not a verdict: the report of the run before it stays (showcase.mjs showcaseEntries)
+    const all = showcaseEntries(lib.decidingEntries(ledger, id));
     const first = all.filter((e) => lib.entryApp(e) === lib.PRIMARY_APP);
     const entries = first.length ? first : all;
     if (!showcaseMismatch(dir, reportPath, entries, root, lib.entrySurface)) continue;

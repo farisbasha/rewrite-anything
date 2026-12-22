@@ -10,6 +10,8 @@ Status: experimental, and **red**. The port does not pass its pre-registered cri
 
 ## Result (run 4: port commit `410e35b`, runs 50310693731 light and 50310708345 dark)
 
+History: the stock port of 18 Dec. The 22 Dec sections below supersede it.
+
 Noise floor of the original, 3 captures per screen: 100 % ink, 0 px, 0 dp on all 13 screens, light and dark.
 
 | Screen | Light | Dark |
@@ -49,7 +51,7 @@ Planted defects ([DEFECTS.md](DEFECTS.md), run 50333197996): **14 of 16 caught**
 no-op on its screen, d12 fails by ink outside its region). The faithful port passes only `export`, so on 12 screens a defect adds
 to an existing text-width failure; on the one passing screen 1 of 1 is caught. Two earlier defect runs are void (PORT-LOG 20, 21).
 
-## 22 Dec 2026: three port fixes, still red
+## 22 Dec 2026: three port fixes on stock React Native
 
 Run 51013981440 (light, branch of this change): **4 of 13 screens, 0 of 13 checkpoints** (the 18 Dec ledger run: 1 of 13, 0 of 13).
 
@@ -102,10 +104,11 @@ overview keeps 18 of 22 elements within 2 dp (0.82, the close line is 0.8) and s
 CLOSE; day-empty was already FAIL; export, the one passing screen, had no such element. **No verdict changes: 1 of 13.** The
 next ledger run will show it.
 
-## Known difference: keyboard inset
+## Keyboard inset (restored by the patch since 22 Dec)
 
-With the emulator's hardware keyboard, the port's modal on `new-person` 03-name-typed rises by the navigation bar's 24 dp.
-React Native 0.63 ignored keyboards under 60 dp (system-bars.05); 0.88 does not. The checkpoint fails and is counted.
+With the emulator's hardware keyboard, the stock port's modal on `new-person` 03-name-typed rises by the navigation bar's 24 dp.
+React Native 0.63 ignored keyboards under 60 dp (system-bars.05); stock 0.88 does not. The patch restores the 60 dp threshold and
+the checkpoint passes.
 
 ## Not covered
 

@@ -122,7 +122,7 @@ Written while porting, not after. Card `harness/contrib/pack/3-port.md`.
     overrides css-what ^8.1.0 and minimatch ^11.0.8 (build-time packages, as `examples/streaks-expo` does). Proved by the ledger run.
 
 24. (22 Dec) The ledger run of 18 Dec (50351291496) is 1 of 13 screens and 0 of 13 checkpoints. Measured on a diagnostic branch
-    whose text matched (`rn-expo/hinted-text`, not merged: React Native built from source with 0.63's text rules): `day-empty` still failed at 91.69 % ink with every pixel below the status bar identical
+    whose text matched (React Native built from source with 0.63's text rules, adopted in entry 27): `day-empty` still failed at 91.69 % ink with every pixel below the status bar identical
     (run 50992521180). The 2160 differing pixels were rows 126 and 127: the proof's pixel_6 mask is 48 dp (126 px), the bar is
     48.76 dp (128 px), so the last two rows of the status-bar strip are compared (issue #898). There the port drew the window's
     teal and the original each screen's `StatusBar backgroundColor` (system-bars.04, "not compared" was wrong). Change: the

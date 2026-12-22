@@ -42,7 +42,7 @@ diff --git a/node_modules/react-native/ReactCommon/yoga/yoga/algorithm/PixelGrid
 -    const bool textRounding = node->getNodeType() == NodeType::Text;
 +    // rewrite-anything coronika port: React Native 0.63 on Android ran Yoga without pixel rounding
 +    // (ReactYogaConfigProvider: pointScaleFactor 0) and rounded every edge to the nearest pixel
-+    // (ReactShadowNodeImpl.dispatchUpdates, Math.round); text nodes were not floored or ceiled.
++    // (ReactShadowNodeImpl.dispatchUpdates, Math.round); text nodes were not floored or ceiled. Android only: iOS unchecked.
 +    const bool textRounding = false;
  
      node->setLayoutPosition(

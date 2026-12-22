@@ -1,0 +1,23 @@
+{
+  "schema": 0,
+  "id": "django-to-laravel",
+  "title": "RealWorld (Conduit): Django Ninja to Laravel",
+  "pack": "django-to-laravel",
+  "config": "django-vs-laravel.api.json",
+  "newImage": "rwa-dl-new",
+  "portDir": "port",
+  "outDir": "results",
+  "failOn": "any",
+  "stack": [
+    {
+      "id": "php",
+      "version": "8.4",
+      "probe": "cat /app/versions/php"
+    },
+    {
+      "id": "laravel",
+      "version": "13.x",
+      "probe": "cat /app/versions/laravel"
+    }
+  ]
+}

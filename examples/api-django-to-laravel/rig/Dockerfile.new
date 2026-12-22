@@ -1,0 +1,29 @@
+# The port (Laravel 13 on PHP 8.4), built from the port directory; this Dockerfile always comes from the judge checkout.
+# Dependencies come from the committed composer.lock; RWA_FRESH=1 (the monthly fresh re-proof) resolves the newest versions
+# composer.json allows. The build fails on any PHP syntax error and when the routes cannot be loaded, so a planted defect
+# that breaks the port stops here, not in the middle of a run. It reads DATABASE_URL, JWT_SECRET, MAIL_*, WEBHOOK_URL and
+# PORT from the rig and creates Django's tables at start (php artisan django:schema).
+FROM composer:2 AS vendor
+ARG RWA_FRESH=0
+WORKDIR /app
+COPY composer.json composer.lock ./
+RUN if [ "$RWA_FRESH" = 1 ]; then composer update --no-dev --no-scripts --no-autoloader --no-interaction --ignore-platform-reqs; \
+    else composer install --no-dev --no-scripts --no-autoloader --no-interaction --ignore-platform-reqs; fi
+
+FROM php:8.4-cli
+RUN apt-get update && apt-get install -y --no-install-recommends libpq-dev libicu-dev \
+ && docker-php-ext-install pdo_pgsql intl && rm -rf /var/lib/apt/lists/*
+COPY --from=vendor /usr/bin/composer /usr/bin/composer
+WORKDIR /app
+COPY . ./
+COPY --from=vendor /app/vendor ./vendor
+COPY --from=vendor /app/composer.lock ./composer.lock
+RUN mkdir -p storage/framework/cache storage/framework/views storage/framework/sessions storage/logs bootstrap/cache \
+ && chmod -R a+rwX storage bootstrap/cache \
+ && composer dump-autoload --no-dev --optimize --no-interaction \
+ && find app bootstrap config routes public -name '*.php' -print0 | xargs -0 -n1 php -l >/dev/null \
+ && php artisan route:list >/dev/null \
+ && mkdir -p versions && php -r 'echo PHP_VERSION;' > versions/php \
+ && php artisan --version | sed 's/[^0-9.]//g' > versions/laravel
+ENV TZ=UTC LOG_CHANNEL=stderr PHP_CLI_SERVER_WORKERS=4
+CMD ["sh", "-c", "php artisan django:schema >/dev/null && cd public && exec php -S 0.0.0.0:${PORT} ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php"]

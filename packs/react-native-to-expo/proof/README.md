@@ -4,20 +4,19 @@ coronika (bare React Native 0.63.4, MIT, pinned in [PREREG.md](PREREG.md)) again
 ([`examples/coronika-expo`](../../../examples/coronika-expo)) on the hosted Android emulator (API 34 `google_apis` x86_64,
 pixel_6), the original built in the job.
 
-**Ledger run from `main`** (22 December 2026, the port as merged in #905, judge `a56b138`):
-[android-proof run 51048193461](https://github.com/farisbasha/rewrite-anything/actions/runs/51048193461), light, all 13 screens and
-the 3 flows, noise floor on: **pass, 13 of 13 screens, 13 of 13 checkpoints**, no waiver, no mask beyond the registered system
-bars, recorded by the Proof ledger (publish) run 51060033298. Report:
-[results/ledger-51048193461.proof-report.v0.json](results/ledger-51048193461.proof-report.v0.json). Dark from `main` at `faa36a0`
-(the same port tree; the judge includes #895 like the light run):
-[run 51066759279](https://github.com/farisbasha/rewrite-anything/actions/runs/51066759279), 13 of 13 screens, 13 of 13 checkpoints,
-noise floor 100 % (not a ledger entry: the ledger records light runs). Together the pre-registered 26 of 26 screens and 26 of 26
-checkpoints. An earlier dark run from `main` at `b6ddc12` (#905, before #895), [51045546912](https://github.com/farisbasha/rewrite-anything/actions/runs/51045546912),
-had the same result.
+Status: **experimental.** The port uses React Native 0.88.2 as Expo SDK 58 ships it (prebuilt). Its text width, text-node
+rounding and keyboard inset differ from React Native 0.63 (mappings/text.md text.01 and text.04, system-bars.05), and the
+judge counts them. The stock ledger run from `main` after the patch removal (PORT-LOG 29, PREREG amendment 3) is the pack's
+result (the stock branch run before the removal: 4 of 13 screens, 0 of 13 checkpoints, run 51013981440).
 
-**Read with the caveat:** the port builds React Native 0.88.2 from source with a patch restoring React Native 0.63's Android
-text and keyboard rules (PORT-LOG 27, PREREG amendment 2). Stock React Native 0.88.2 with the same app code scores 4 of 13
-screens and 0 of 13 checkpoints (light, run 51013981440), all of it text width and the keyboard inset.
+**Stock against patched, what the difference is made of.** On 22 Dec the port was also built with React Native 0.88.2 from
+source, patched back to 0.63's Android text and keyboard behaviour (PORT-LOG 27). That passed: ledger run
+[51048193461](https://github.com/farisbasha/rewrite-anything/actions/runs/51048193461) from `main` (light, 13 of 13 screens,
+13 of 13 checkpoints, report [results/ledger-51048193461.proof-report.v0.json](results/ledger-51048193461.proof-report.v0.json)),
+dark [51066759279](https://github.com/farisbasha/rewrite-anything/actions/runs/51066759279) the same, planted defects 14 of 16
+caught. Main decided against it: a user's Expo app ships prebuilt React Native, so a pass that needs the patch would claim
+something users cannot get. The patch is removed and that pass is kept as a documented experiment, not as this pack's result.
+It shows that, with the port fixes of 22 Dec, the remaining failures are the engine differences above and nothing else.
 
 The earlier result ([proof-report.v0.json](proof-report.v0.json), run 50310693731) and the 18 Dec ledger run
 ([50351291496](https://github.com/farisbasha/rewrite-anything/actions/runs/50351291496), 1 of 13, 0 of 13) stay on record below.
@@ -78,17 +77,16 @@ Run 51013981440 (light, branch of this change): **4 of 13 screens, 0 of 13 check
 
 Everything else that fails is text width (text.01) and, on `new-person` 03-name-typed, the keyboard inset (system-bars.05).
 
-## 22 Dec 2026: React Native built from source with 0.63's text rules
+## 22 Dec 2026: the source-patch experiment (removed)
 
-The port now builds React Native 0.88.2 from source with
-[`patches/react-native+0.88.2.patch`](../../../examples/coronika-expo/patches/react-native+0.88.2.patch), which restores four
-React Native 0.63 Android behaviours, each citing its 0.63 source (PORT-LOG 27, PREREG amendment 2, mappings/text.md text.01
-and text.04, system-bars.05). This reverses the 18 Dec decision not to emulate the old engine. What a reader gets either way:
+The experiment built React Native 0.88.2 from source with `patches/react-native+0.88.2.patch` (in the history of #905), which
+restored four React Native 0.63 Android behaviours, each citing its 0.63 source (PORT-LOG 27, PREREG amendment 2, mappings/text.md text.01
+and text.04, system-bars.05). On 22 Dec main kept the 18 Dec rule and the patch was removed (PORT-LOG 29, PREREG amendment 3). What each build got:
 
 | port | light screens | light checkpoints | dark screens | dark checkpoints | run |
 |---|---|---|---|---|---|
 | stock React Native 0.88.2 + the three fixes above | 4 / 13 | 0 / 13 | not run | not run | [51013981440](https://github.com/farisbasha/rewrite-anything/actions/runs/51013981440) |
-| built from source with the patch | 13 / 13 | 13 / 13 | 13 / 13 | 13 / 13 | [51027535699](https://github.com/farisbasha/rewrite-anything/actions/runs/51027535699) light, [51027556472](https://github.com/farisbasha/rewrite-anything/actions/runs/51027556472) dark |
+| built from source with the patch (removed) | 13 / 13 | 13 / 13 | 13 / 13 | 13 / 13 | [51027535699](https://github.com/farisbasha/rewrite-anything/actions/runs/51027535699) light, [51027556472](https://github.com/farisbasha/rewrite-anything/actions/runs/51027556472) dark |
 
 Both patched runs on branch `rn-expo/rn063-text`: no waiver, no mask beyond the registered system bars, thresholds unchanged, noise floor measured (original
 against itself: 100 % ink, 0 px clusters, nothing unstable). Lowest ink 99.35 % (`tip-not-feeling-well`, dark). Planted defects
@@ -100,7 +98,7 @@ on the patched port: 14 of 16 caught, every screen judgeable ([DEFECTS.md](DEFEC
 React Native 0.63 draws text with hinted, whole-pixel glyph advances and React Native 0.88 with linear ones, so every text
 element of the port is 1.2 to 2.3 dp wider or narrower than the original's while left edges and heights match
 ([mappings/text.md](../mappings/text.md), PORT-LOG entries 14 and 17). No application or Expo setting changes it, and the port
-did not emulate the old engine until 22 Dec. The judge counts it: the ledger run from `main`
+does not emulate the old engine. The judge counts it: the ledger run from `main`
 ([50351291496](https://github.com/farisbasha/rewrite-anything/actions/runs/50351291496)) fails, and the pack stays
 experimental. Whether the judge should allow for a documented text-engine change is
 [issue #639](https://github.com/farisbasha/rewrite-anything/issues/639), a policy question nobody has decided.
@@ -118,11 +116,11 @@ overview keeps 18 of 22 elements within 2 dp (0.82, the close line is 0.8) and s
 CLOSE; day-empty was already FAIL; export, the one passing screen, had no such element. **No verdict changes: 1 of 13.** The
 next ledger run will show it.
 
-## Keyboard inset (restored by the patch since 22 Dec)
+## Known difference: keyboard inset
 
 With the emulator's hardware keyboard, the stock port's modal on `new-person` 03-name-typed rises by the navigation bar's 24 dp.
-React Native 0.63 ignored keyboards under 60 dp (system-bars.05); stock 0.88 does not. The patch restores the 60 dp threshold and
-the checkpoint passes.
+React Native 0.63 ignored keyboards under 60 dp (system-bars.05); 0.88 does not. The checkpoint fails and is counted (the
+source-patch experiment confirmed the cause).
 
 ## Not covered
 

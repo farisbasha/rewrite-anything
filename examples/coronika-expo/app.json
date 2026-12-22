@@ -63,14 +63,6 @@
           "enforceContrast": false
         }
       ],
-      [
-        "expo-build-properties",
-        {
-          "android": {
-            "buildReactNativeFromSource": true
-          }
-        }
-      ],
       "./plugins/with-light-widget-accent"
     ]
   }

@@ -208,3 +208,14 @@ overlaps the region listed in `examples/coronika-expo/defects.json` (`scripts/an
    checkpoints) stay on record.
 3. The planted defects are run again on the patched port (the faithful build must pass); the result is added to DEFECTS.md.
 
+### Amendment 3 (22 December 2026, after the ledger run of the patched port)
+
+1. **Amendment 2 is withdrawn.** Main keeps the rule of 18 December: the port uses React Native as Expo ships it (prebuilt), not
+   a source build patched to the old engine's behaviour, because a pass that depends on the patch would claim something users
+   cannot get. The patch is removed (PORT-LOG 29).
+2. The patched port's results stay on record as a documented experiment, not as this pack's result: ledger run 51048193461
+   (light, 13 of 13 screens, 13 of 13 checkpoints), dark run 51066759279 (the same), planted defects 14 of 16 caught
+   (51027577529). The stock port before the removal: 4 of 13 screens, 0 of 13 checkpoints (51013981440).
+3. Nothing else changes: screens, routes, flows, comparator, thresholds, emulator profile and pass criteria are the ones above.
+   The next ledger run from `main` on the stock port is the pack's result.
+

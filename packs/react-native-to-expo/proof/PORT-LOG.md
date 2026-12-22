@@ -162,6 +162,16 @@ Written while porting, not after. Card `harness/contrib/pack/3-port.md`.
     `rn-expo/rn063-text` (all screens and flows, noise floor on): light 13 / 13 screens, 13 / 13 checkpoints (51027535699), dark
     13 / 13, 13 / 13 (51027556472); planted defects 14 of 16 caught (51027577529, DEFECTS.md).
 
+29. (22 Dec) **Source patch removed; main keeps the 18 Dec rule.** A user's Expo app ships prebuilt React Native, so a pass that
+    depends on React Native 0.88 built from source and patched back to 0.63's text and keyboard behaviour would advertise
+    something users cannot get. The port drops `patches/react-native+0.88.2.patch`, `patch-package` and
+    `expo-build-properties` (package files as before #905). Kept, because they are ordinary port work: the status-bar colour
+    (entry 24), the `defaultProps` wrapper (25), the search field inset (26) and the light widget accent (28). The patched
+    port's ledger pass (run 51048193461, 13 of 13 screens, 13 of 13 checkpoints; dark 51066759279 the same) stays in the
+    ledger history as a documented experiment; it measured the causes in text.01, text.04 and system-bars.05, which stay as
+    rules (known differences). Stock result before this entry: 4 of 13 screens, 0 of 13 checkpoints (run 51013981440). The
+    ledger run from `main` on the stock port decides the status.
+
 ## Turned into rules
 
 - pre-port.05: from entry 1
@@ -173,15 +183,15 @@ Written while porting, not after. Card `harness/contrib/pack/3-port.md`.
 - nav.04: from entries 11 and 12
 - nav.07: from entry 12
 - system-bars.03: from entry 13
-- text.01: from entries 14 and 17; since entry 27 restored by the source patch
+- text.01: from entries 14 and 17 (known difference; measured by the experiment of entries 27 and 29)
 - modules.12: from entry 16
 - system-bars.02: from entry 17 (modals)
 - system-bars.03: corrected by entry 18
-- system-bars.05: from entry 18; since entry 27 restored by the source patch
+- system-bars.05: from entry 18 (known difference; measured by the experiment of entries 27 and 29)
 - system-bars.04: rewritten by entry 24
 - modules.13: from entry 25
 - text.03: from entry 26
-- text.04: from entry 27
+- text.04: from entry 27 (known difference)
 - system-bars.06: from entry 28
 
 ## Not turned into rules

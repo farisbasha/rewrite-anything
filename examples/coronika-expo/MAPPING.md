@@ -34,7 +34,7 @@ the platform change requires it. Rule ids are those of `packs/react-native-to-ex
 | `res/values/styles.xml` `AppTheme` (light AppCompat theme in both appearances) | `plugins/with-light-widget-accent.js` (`colorAccent`, `colorControlActivated` = `@color/accent_material_light`) | system-bars.06 |
 | `react-native-countdown-circle-timer` 2.3.10 `defaultProps` | the same library, wrapped by `src/utils/withDefaultProps.js` (React 19 ignores function-component `defaultProps`) | modules.13 |
 | `widgets/SearchBar.jsx` padding | padding minus the border width (React Native 0.88 insets text by border + padding) | text.03 |
-| React Native 0.63.4 (prebuilt) | React Native 0.88.2 built from source (`expo-build-properties` `android.buildReactNativeFromSource`) with `patches/react-native+0.88.2.patch` (`patch-package` on install): 0.63's text advances, TextInput paint flags, text-node rounding and 60 dp keyboard threshold on Android | text.01, text.04, system-bars.05 |
+| React Native 0.63.4 (prebuilt) | React Native 0.88.2 (prebuilt, as Expo SDK 58 ships it); its text and keyboard differences stay (a 22 Dec source-patch experiment is recorded in PORT-LOG 27 and 29) | text.01, text.04, system-bars.05 |
 | `@iconscout/react-native-unicons` 1.0.3 | 2.3.2 | modules.10 |
 
 ## Proof-only additions

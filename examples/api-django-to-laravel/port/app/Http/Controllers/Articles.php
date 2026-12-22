@@ -81,7 +81,7 @@ class Articles
     /**
      * GET /api/articles has no `auth=`: the token is never read, so `favorited` and `following` are always false. The view
      * reads Django's lazy `request.user`, which loads the session, so SessionMiddleware adds `Vary: Cookie` to whatever
-     * the view answers, a 500 too, but not to ninja's 422 for a bad query (headers.03).
+     * the view answers, a 500 too, but not to ninja's 422 for a bad query (headers.04).
      */
     public function index(Request $request): Response
     {

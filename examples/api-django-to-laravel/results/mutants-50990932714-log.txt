@@ -1,0 +1,25 @@
+rig fetch
+rig build-old
+rig build-new
+rig up
+baseline-unmodified: MISSED (0) 
+laravel-404-json: caught (1) GET /rwa-unknown-route (route that does not exist): content type is "application/json" on laravel, "text/html"
+method-first-routes: caught (3) DELETE /api/articles/feed (DELETE on a GET route): content type is "application/json" on laravel, "text/html" 
+allow-with-head: caught (5) DELETE /api/articles (DELETE on a POST route): header allow is "GET, HEAD, POST" on laravel, "GET, POST" on dj
+laravel-middleware-defaults: caught (18) POST /api/users (body is not valid JSON) returns 422 on laravel; django returns 400
+input-json-content-type: caught (87) POST /api/articles (sent without Content-Type) returns 422 on laravel; django returns 201
+cache-control-default: caught (417) POST /api/users: header cache-control is "no-cache, private" on laravel, "(absent)" on django
+no-content-type-204: caught (15) DELETE /api/articles/{{slug}}: content type is "none" on laravel, "text/html" on django
+bcrypt-hasher: caught (6) POST /api/users/login returns 401 on laravel; django returns 200
+eloquent-second-dates: caught (43) POST /api/articles: value of `article.createdAt`, `article.updatedAt` differs
+carbon-json-dates: caught (68) POST /api/articles: value of `article.createdAt`, `article.updatedAt` differs
+query-builder-window: caught (4) GET /api/articles (limit=-1) returns 200 on laravel; django returns 500
+jwt-error-required-401: caught (54) POST /api/articles (Authorization is a malformed token) returns 401 on laravel; django returns 500
+jwt-error-optional-401: caught (1) GET /api/articles/{{slug}}/comments (Authorization is a malformed token) returns 401 on laravel; django return
+follow-direction-reversed: caught (22) follows: 3 row(s) stored by laravel that django does not store
+session-not-stored: caught (411) articles: 2 row(s) stored by django are not stored by laravel after the same requests
+comment-hard-delete: caught (1) comments: django keeps 1 soft-deleted row(s); laravel keeps 0
+vary-cookie-dropped: caught (14) GET /api/articles: header vary is "origin" on laravel, "cookie, origin" on django
+mail-to-own-comment: caught (5) POST /api/articles/{{slug}}/comments: laravel sends 1 email to cmt_r1@test.com that django does not
+str-slug: MISSED (0) 
+trailing-slash-matches: MISSED (0) 

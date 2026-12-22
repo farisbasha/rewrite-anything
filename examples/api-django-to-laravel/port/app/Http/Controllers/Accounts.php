@@ -22,7 +22,7 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class Accounts
 {
-    /** `clean_integrity_error`: the column of the `Key (col)=(...)` detail of PostgreSQL's unique violation (data.09). */
+    /** `clean_integrity_error`: the column of the `Key (col)=(...)` detail of PostgreSQL's unique violation (data.10). */
     public static function uniqueField(\Throwable $e): ?string
     {
         return preg_match('/Key \(([^)]*)\)=/', $e->getMessage(), $m) ? $m[1] : null;

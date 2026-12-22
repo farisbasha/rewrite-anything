@@ -1,0 +1,103 @@
+{
+  "schema": "rewrite-anything/seeded-defects@0",
+  "pair": "django->laravel",
+  "mutants": [
+    {
+      "id": "baseline-unmodified",
+      "defect": "no defect (the run must stay green; a finding here is flakiness)",
+      "expectedCaught": false,
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    },
+    {
+      "id": "vary-cookie-dropped",
+      "defect": "the article list answers without Vary: Cookie",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /api/articles: header vary is \"origin\" on laravel, \"cookie, origin\" on django",
+      "findings": 14,
+      "top": [
+        "GET /api/articles: header vary is \"origin\" on laravel, \"cookie, origin\" on django",
+        "GET /api/articles: header vary is \"origin\" on laravel, \"cookie, origin\" on django",
+        "GET /api/articles: header vary is \"origin\" on laravel, \"cookie, origin\" on django",
+        "GET /api/articles: header vary is \"origin\" on laravel, \"cookie, origin\" on django"
+      ]
+    },
+    {
+      "id": "mail-to-own-comment",
+      "defect": "the article author is mailed about their own comment",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /api/articles/{{slug}}/comments: laravel sends 1 email to cmt_r1@test.com that django does not",
+      "findings": 5,
+      "top": [
+        "POST /api/articles/{{slug}}/comments: laravel sends 1 email to cmt_r1@test.com that django does not",
+        "POST /api/articles/{{slug}}/comments: laravel sends 1 email to cmt_r1@test.com that django does not",
+        "POST /api/articles/{{slug}}/comments: laravel sends 1 email to cmt_r1@test.com that django does not",
+        "POST /api/articles/{{slug}}/comments: laravel sends 1 email to authz_a_r1@test.com that django does not"
+      ]
+    },
+    {
+      "id": "str-slug",
+      "defect": "slugs made with Laravel's Str::slug instead of Django's slugify",
+      "expectedCaught": false,
+      "missReason": "Every title of the corpus is ASCII letters, digits and spaces (Test Article r1), where both give the same slug.",
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    },
+    {
+      "id": "trailing-slash-matches",
+      "defect": "no guard for a trailing slash, so Laravel's matcher answers /api/tags/ like /api/tags",
+      "expectedCaught": false,
+      "missReason": "No request of the corpus or the probes ends in a slash.",
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    },
+    {
+      "id": "webhook-no-throw",
+      "defect": "the webhook's answer is not checked (Http::post without throw()), so a failing hook no longer fails the request",
+      "expectedCaught": false,
+      "missReason": "The HTTP sink always answers 200.",
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    },
+    {
+      "id": "byte-length-username",
+      "defect": "max_length of the username counted with strlen() (bytes) instead of mb_strlen()",
+      "expectedCaught": false,
+      "missReason": "No request sends a username of 31 to 60 characters with non-ASCII letters, so bytes and characters agree (the too-long probe sends 300 ASCII characters).",
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    },
+    {
+      "id": "iso-always-millis",
+      "defect": "a time is always written with three fraction digits, also when its microsecond is 0 (Django then writes none)",
+      "expectedCaught": false,
+      "missReason": "About one timestamp in a million falls on a whole second, so a run almost never writes one.",
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    },
+    {
+      "id": "cors-origin-not-echoed",
+      "defect": "Access-Control-Allow-Origin: * is not sent for a request with an Origin",
+      "expectedCaught": false,
+      "missReason": "No request of the corpus sends an Origin header, so neither side sends Access-Control-Allow-Origin.",
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    }
+  ]
+}

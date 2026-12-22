@@ -248,7 +248,15 @@ interface Partial_ {
   steps: string[];
 }
 
-function assessRn(abs: string, packs: PackIndexEntry[], scanExpo: AssessOptions['scanExpo']): Partial_ {
+/** Hours to check one screen of a bare React Native app after the move to Expo (its JavaScript is carried over). */
+const BARE_SCREEN_CHECK_HOURS = 1;
+
+function assessRn(
+  abs: string,
+  packs: PackIndexEntry[],
+  scanExpo: AssessOptions['scanExpo'],
+  bare = false,
+): Partial_ {
   const notes: string[] = [];
   const inv = scanExpo(abs);
   const used = inv.modules.filter((m) => m.usedBy.length > 0 || m.usedInLayouts);
@@ -300,6 +308,32 @@ function assessRn(abs: string, packs: PackIndexEntry[], scanExpo: AssessOptions[
       'expo-to-flutter',
     ),
   ];
+  if (bare) {
+    // A bare React Native app moves to Expo first: the screens keep their JavaScript, the native modules move to Expo
+    // modules or config plugins, the build moves to Continuous Native Generation (packs/react-native-to-expo).
+    // Module effort above is for a native rewrite; here a mapped module is swapped or autolinked (easy) and an
+    // unmapped one needs a config plugin or a check by hand (medium).
+    const nativeUsed = used.filter((m) => m.status !== 'js-only');
+    const nativeHours = nativeUsed.reduce(
+      (s, m) => s + MODULE_HOURS[m.status === 'unmapped-native' ? 'medium' : 'easy'],
+      0,
+    );
+    const checkHours = inv.routes.length * BARE_SCREEN_CHECK_HOURS;
+    effort.unshift(
+      estimate(
+        'expo',
+        'Expo (React Native)',
+        nativeHours + checkHours + APP_SHELL_HOURS,
+        [
+          `${inv.routes.length} screens keep their JavaScript, checked one by one: ${checkHours} h`,
+          `${nativeUsed.length} native modules in use, moved to Expo modules or config plugins: ${nativeHours} h`,
+          `build moved to Expo prebuild, navigation and React Native upgraded: ${APP_SHELL_HOURS} h`,
+        ],
+        packs,
+        'react-native-to-expo',
+      ),
+    );
+  }
   if (inv.routes.length === 0)
     notes.push('No routes found: is this the folder with app.json and the router?');
   for (const w of inv.warnings.slice(0, 3)) notes.push(w);
@@ -316,6 +350,9 @@ function assessRn(abs: string, packs: PackIndexEntry[], scanExpo: AssessOptions[
     effort,
     notes,
     steps: [
+      ...(bare
+        ? ['rwa start --to expo         (bare React Native: move to Expo first, pack react-native-to-expo)']
+        : []),
       'rwa inventory . --init     (routes, deep links, port order, starter config)',
       'rwa doctor                  (Xcode, simulator, Maestro, ffmpeg)',
       'Port the easiest screen first; it is done when rwa prove <screen> prints PASS',
@@ -497,7 +534,7 @@ export function assess(root: string, opts: AssessOptions): AssessReport {
   const k = detection.kind;
   if (k === 'expo' || k === 'react-native') {
     try {
-      part = assessRn(proj, index, opts.scanExpo);
+      part = assessRn(proj, index, opts.scanExpo, k === 'react-native');
     } catch (e) {
       part = {
         counts: { unit: 'screens', units: 0, approximate: true, dependencies: 0, extra: [] },
@@ -534,8 +571,11 @@ export function assess(root: string, opts: AssessOptions): AssessReport {
     };
   else part = assessBackendOrOther(proj, k, stacks[0]?.kind);
 
+  // A bare React Native app (no `expo` dependency): the pack to Expo comes first, the packs from Expo after it.
+  const first = (id: string) => (k === 'react-native' && id === 'react-native-to-expo' ? 0 : 1);
   const packs = index
     .filter((p) => detection.packSources.includes(p.from.framework))
+    .sort((a, b) => first(a.id) - first(b.id))
     .map((p) => ({
       id: p.id,
       title: p.title,

@@ -127,10 +127,13 @@ function targetsFor(s: Stack, packs: PackIndexEntry[]): PlanTarget[] {
   const seen = new Set<string>();
   const pref = genericTargets(s);
   const rank = (to: string) => (pref.includes(norm(to)) ? pref.indexOf(norm(to)) : pref.length);
+  // A bare React Native app moves to Expo first (the packs from Expo come after), whatever the pack's status.
+  const bareToExpo = (to: string) => (s.features.includes('bare') && norm(to) === 'expo' ? 0 : 1);
   const matched = packs
     .filter((p) => sources.has(p.from.framework))
     .sort(
       (a, b) =>
+        bareToExpo(a.to.framework) - bareToExpo(b.to.framework) ||
         Number(b.status === 'verified' || b.status === 'stable') -
           Number(a.status === 'verified' || a.status === 'stable') ||
         Number(b.shipped) - Number(a.shipped) ||

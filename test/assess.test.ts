@@ -84,6 +84,28 @@ describe('assess: counts and estimates', () => {
     assert.match(r.effortNote, /Rough hands-on hours/);
   });
 
+  it('bare React Native (no expo dependency): Expo first, in the estimates, the packs and the next steps', () => {
+    const r = assess(path.join(repo, 'test/fixtures/react-navigation-app'));
+    assert.equal(r.project.kind, 'react-native');
+    assert.deepEqual(
+      r.effort.map((e) => e.target),
+      ['expo', 'swiftui', 'jetpack-compose', 'flutter'],
+    );
+    assert.deepEqual(r.effort[0].pack?.id, 'react-native-to-expo');
+    assert.ok(
+      r.effort[0].hoursHigh < r.effort[1].hoursHigh,
+      'moving to Expo costs less than a native rewrite',
+    );
+    assert.equal(r.packs[0].id, 'react-native-to-expo');
+    assert.match(r.nextSteps[0], /^rwa start --to expo /);
+  });
+
+  it('an Expo app keeps its three native targets and no move-to-Expo step', () => {
+    const r = assess(path.join(repo, 'test/fixtures/expo-router-app'));
+    assert.ok(!r.effort.some((e) => e.target === 'expo'));
+    assert.ok(!r.nextSteps.some((s) => s.startsWith('rwa start --to expo')));
+  });
+
   it('lists risky native modules with their SwiftUI equivalents and unmapped ones', () => {
     const r = assess(fx('expo-risky'));
     assert.equal(r.counts.units, 2);

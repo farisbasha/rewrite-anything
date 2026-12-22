@@ -55,6 +55,15 @@ describe('plan', () => {
     assert.match(s.next[0], /^rwa init --auto --to /);
   });
 
+  it('a bare React Native app is offered Expo first, an Expo app is not', () => {
+    const bare = buildPlan(detectStacks(fx('react-native'))).stacks[0];
+    assert.equal(bare.targets[0].to, 'expo');
+    assert.equal(bare.targets[0].pack?.id, 'react-native-to-expo');
+    assert.equal(bare.next[0], 'rwa init --auto --to expo');
+    const expo = buildPlan(detectStacks(fx('expo'))).stacks[0];
+    assert.notEqual(expo.targets[0].to, 'expo');
+  });
+
   it('libraries get no target; --to filters; an unknown --to is a note', () => {
     assert.deepEqual(buildPlan(detectStacks(fx('react-library'))).stacks[0].targets, []);
     const p = buildPlan(detectStacks(fx('flask')), { to: 'fastapi' }).stacks[0];

@@ -399,9 +399,10 @@ export function initAuto(o: AutoOptions): AutoResult {
       const starter = starterConfig(inv, abs, root);
       body = {
         title: `${inv.name}: ${s.framework} to ${t.label}`,
-        platform: t.to === 'jetpack-compose' ? 'android' : 'ios',
+        // bare React Native to Expo is proven on Android (packs/react-native-to-expo)
+        platform: t.to === 'jetpack-compose' || t.to === 'expo' ? 'android' : 'ios',
         ...starter,
-        ...(t.to === 'jetpack-compose' ? { device: '' } : {}),
+        ...(t.to === 'jetpack-compose' || t.to === 'expo' ? { device: '' } : {}),
         outDir: OUT_DIR,
       };
       guesses.push({

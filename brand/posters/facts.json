@@ -1781,23 +1781,6 @@
         "judge": "0f7ccaef14"
       }
     },
-    "react-native-to-expo": {
-      "title": "bare React Native to Expo",
-      "from": "bare React Native",
-      "to": "Expo",
-      "fromTech": null,
-      "toTech": "expo",
-      "mode": "app",
-      "driver": "android",
-      "unit": "screens",
-      "status": "experimental",
-      "verdict": null,
-      "surfaces": {},
-      "counts": null,
-      "noise": null,
-      "applications": [],
-      "run": null
-    },
     "cra-to-vite": {
       "title": "Create React App to Vite",
       "from": "Create React App",
@@ -2658,6 +2641,23 @@
       "to": "Flutter",
       "fromTech": "android",
       "toTech": "flutter",
+      "mode": "app",
+      "driver": "android",
+      "unit": "screens",
+      "status": "experimental",
+      "verdict": null,
+      "surfaces": {},
+      "counts": null,
+      "noise": null,
+      "applications": [],
+      "run": null
+    },
+    "react-native-to-expo": {
+      "title": "bare React Native to Expo",
+      "from": "bare React Native",
+      "to": "Expo",
+      "fromTech": null,
+      "toTech": "expo",
       "mode": "app",
       "driver": "android",
       "unit": "screens",

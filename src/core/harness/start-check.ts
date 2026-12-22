@@ -1,7 +1,7 @@
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 
-import { originalFingerprint } from './fingerprint.js';
+import { originalFingerprint, portInsideOriginal } from './fingerprint.js';
 import { appendEvent } from './journal.js';
 import { harnessFile, insideRoot, readJson } from './layout.js';
 import { HarnessError } from './loop.js';
@@ -126,7 +126,11 @@ export async function startCheck(
     appendEvent(
       root,
       'gate-passed',
-      { gate: 'G3', original: originalFingerprint(root, dirs), dirs },
+      {
+        gate: 'G3',
+        original: originalFingerprint(root, dirs, portInsideOriginal(dirs, ctx.plan?.port?.dir)),
+        dirs,
+      },
       { by: opts.by },
     );
   }

@@ -9,6 +9,7 @@ import {
   judgeView,
   listFiles,
   originalFingerprint,
+  portInsideOriginal,
 } from './fingerprint.js';
 import { type JournalEvent, lastOf, readJournal, sha256 } from './journal.js';
 import { describeChanges, diffJudge, type JudgeChange, needsRelock } from './judge-change.js';
@@ -146,7 +147,9 @@ export function loadContext(root: string, clock = new Date()): Context {
     head: j.head,
     plan,
     now: {
-      original: dirs.length ? originalFingerprint(root, dirs) : undefined,
+      original: dirs.length
+        ? originalFingerprint(root, dirs, portInsideOriginal(dirs, plan?.port?.dir))
+        : undefined,
       judge: judge?.fingerprint,
       shared,
       units,

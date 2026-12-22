@@ -82,11 +82,38 @@ export function hashFiles(root: string, files: string[]): string {
   return `sha256:${h.digest('hex')}`;
 }
 
-/** Original fingerprint over its folders. A change means `original-changed`: prove refuses. */
-export function originalFingerprint(root: string, dirs: string[]): string {
+/** A root-relative folder in one spelling: posix, no `./`, no trailing slash; the root is ''. */
+function normDir(d: string): string {
+  const n = path.posix.normalize(d.split('\\').join('/')).replace(/\/+$/, '');
+  return n === '.' ? '' : n;
+}
+
+const under = (f: string, d: string) => d === '' || f === d || f.startsWith(`${d}/`);
+
+/**
+ * The port folder, when it sits strictly inside an original folder (a single-folder original with the port in a
+ * subfolder): its files are the port's, not the original's, so the original fingerprint leaves them out. Nothing is
+ * left out when the port is the root, outside every original folder, or equal to or above one of them: then
+ * leaving it out would hide original files.
+ */
+export function portInsideOriginal(dirs: string[], portDir: string | undefined): string[] {
+  if (portDir === undefined) return [];
+  const port = normDir(portDir);
+  if (port === '' || port === '..' || port.startsWith('../')) return [];
+  const orig = dirs.map(normDir);
+  if (orig.some((d) => under(d, port))) return [];
+  return orig.some((d) => under(port, d)) ? [port] : [];
+}
+
+/**
+ * Original fingerprint over its folders, without the files under `exclude` (root-relative folders, see
+ * `portInsideOriginal`). A change means `original-changed`: prove refuses.
+ */
+export function originalFingerprint(root: string, dirs: string[], exclude: string[] = []): string {
+  const skip = exclude.map(normDir).filter((x) => x !== '');
   return hashFiles(
     root,
-    dirs.flatMap((d) => listFiles(root, d)),
+    dirs.flatMap((d) => listFiles(root, d)).filter((f) => !skip.some((x) => under(f, x))),
   );
 }
 

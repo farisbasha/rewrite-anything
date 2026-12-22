@@ -1,6 +1,6 @@
 {
   "schema": "rewrite-anything/api-findings@0",
-  "generated": "2026-12-22T04:55:44.156Z",
+  "generated": "2026-12-22T05:54:09.535Z",
   "title": "RealWorld (Conduit): FastAPI (pydantic 1) to Axum 0.8",
   "verdict": "pass",
   "old": {

@@ -10,8 +10,10 @@ A Rust port (Axum, Tokio, sqlx with PostgreSQL) of the FastAPI RealWorld backend
 | FastAPI 0.79.1 + pydantic 1.9.2 + uvicorn 0.18.2 + asyncpg on Python 3.9 + PostgreSQL 17 | Axum 0.8 + Tokio + sqlx-postgres 0.8.6 (Rust 1.92) + PostgreSQL 17, same schema | 1025 of 1025 (verdict `pass`) | 0 / 0 / 0, one waiver (`corpus-cascade-both-sides`) | 0 of 988 requests differ between two runs of the original |
 
 The report is [results/proof-report.v0.json](results/proof-report.v0.json), the board
-[results/report.html](results/report.html), the agent file `results/findings.json`: the artifact of the branch run
-50975769264 (workflow "API proof (hosted)"). Pre-registration, port log and planted defects:
+[results/report.html](results/report.html), the agent file `results/findings.json`: the artifact of the ledger run
+[50984499295](https://github.com/farisbasha/rewrite-anything/actions/runs/50984499295) from `main` (commit a5ed4c1b,
+entry `fastapi-to-axum/2026-12-22-50984499295` on the `proofs` branch, workflow "API proof (hosted)"); the branch run
+50975769264 before the merge gave the same numbers. Pre-registration, port log and planted defects:
 [packs/fastapi-to-axum/proof](../../packs/fastapi-to-axum/proof).
 
 ## What is compared

@@ -69,6 +69,8 @@ Other agents are not run yet ([docs/agents.md](docs/agents.md)).
   <a href="LICENSE"><img src="https://img.shields.io/npm/l/rewrite-anything" alt="Licence"></a>
 </p>
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-farisbasha-rewrite-anything-0accb2b5/badge.svg)](https://www.tensorblock.co/mcp/servers/github-farisbasha-rewrite-anything-0accb2b5)
+
 ## Proved on a real application
 
 <p align="center">

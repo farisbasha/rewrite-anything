@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useSyncExternalStore } from 'react';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { currentBackdrop, subscribeBackdrop } from './statusBarBackdrop';
 
 // The original targets SDK 29 and is not edge-to-edge: Android lays its window out between the status bar and the
 // navigation bar, and nothing is drawn under the navigation bar (Theme.Material's navigationBarColor is transparent,
@@ -11,9 +12,12 @@ const NAVIGATION_BAR_COLOR = '#000000';
 
 const SystemBarsView = ({ children, style }) => {
   const insets = useSafeAreaInsets();
+  // the colour the screens gave <StatusBar backgroundColor> (statusBarBackdrop.js); none = the window colour, as before
+  const statusBarColor = useSyncExternalStore(subscribeBackdrop, currentBackdrop);
 
   return (
-    <View style={[{ flex: 1, paddingTop: insets.top }, style]}>
+    <View style={[{ flex: 1 }, style]}>
+      <View style={{ backgroundColor: statusBarColor, height: insets.top }} />
       <View style={{ flex: 1 }}>{children}</View>
       <View style={{ backgroundColor: NAVIGATION_BAR_COLOR, height: insets.bottom }} />
     </View>

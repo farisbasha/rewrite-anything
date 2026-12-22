@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { describe, it } from 'node:test';
 import {
+  inOriginal,
   listFiles,
   OWN_ROOT_FILES,
   originalFingerprint,
@@ -204,5 +205,30 @@ describe("G13 with rwa's own files at the root of a single-folder original (#925
     fs.writeFileSync(path.join(p.root, 'old', 'rewrite-anything.api.json'), '{}\n');
     assert.notEqual(originalFingerprint(p.root, ['old']), before);
     p.done();
+  });
+});
+
+describe('inOriginal (the same files as originalFingerprint, for a diff)', () => {
+  it('agrees with the fingerprint listing of a single-folder original with a port inside', () => {
+    const p = singleFolder({ configAtG3: false });
+    p.plan('port');
+    p.write('port/src/app.js', 'module.exports = 1;\n');
+    p.write('rewrite-anything.api.json', '{}\n');
+    p.write('lib/db.js', 'module.exports = 2;\n');
+    p.write('node_modules/x/index.js', '0;\n');
+    const exclude = portInsideOriginal(['.'], 'port');
+    const all = listFiles(p.root, '.');
+    const counted = all.filter((f) => inOriginal(f, ['.'], exclude));
+    assert.deepEqual(counted, ['lib/db.js', 'package.json', 'server.js']);
+    p.done();
+  });
+
+  it('skipped folder names count only below an original folder, not as the folder itself', () => {
+    assert.equal(inOriginal('build/app.js', ['build']), true);
+    assert.equal(inOriginal('build/node_modules/x.js', ['build']), false);
+    assert.equal(inOriginal('old/dist/x.js', ['old']), false);
+    assert.equal(inOriginal('old', ['old']), true);
+    assert.equal(inOriginal('../old/x.js', ['.']), false);
+    assert.equal(inOriginal('new/x.js', ['old']), false);
   });
 });

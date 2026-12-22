@@ -114,6 +114,23 @@ export function portInsideOriginal(dirs: string[], portDir: string | undefined):
 export const OWN_ROOT_FILES: readonly string[] = [...new Set(Object.values(DEFAULT_CONFIG))].sort();
 
 /**
+ * True when the root-relative file `f` counts as part of the original, the same files `originalFingerprint` hashes
+ * (for a diff, where `listFiles` cannot be used): under one of `dirs`, not in a skipped folder below it
+ * (`SKIP_DIRS`), not under an `exclude` folder (see `portInsideOriginal`) and not one of rwa's own root files.
+ */
+export function inOriginal(f: string, dirs: string[], exclude: string[] = []): boolean {
+  const rel = normDir(f);
+  if (rel === '' || rel === '..' || rel.startsWith('../') || OWN_ROOT_FILES.includes(rel)) return false;
+  if (exclude.map(normDir).some((x) => x !== '' && under(rel, x))) return false;
+  return dirs.map(normDir).some((d) => {
+    if (rel === d) return true; // an original "folder" that is a single file
+    if (!under(rel, d)) return false;
+    const below = d === '' ? rel : rel.slice(d.length + 1);
+    return !below.split('/').some((seg) => SKIP_DIRS.has(seg));
+  });
+}
+
+/**
  * Original fingerprint over its folders, without the files under `exclude` (root-relative folders, see
  * `portInsideOriginal`) and without rwa's own root files (`OWN_ROOT_FILES`). A change means `original-changed`:
  * prove refuses.

@@ -84,7 +84,7 @@ them where that is acceptable.
 | Scorer | Passes when |
 |---|---|
 | `units-passed` | every unit of the plan (or the named ones) is `passed` and fresh in the derived state |
-| `original-unchanged` | no file under the plan's original folders changed (K2, G13) |
+| `original-unchanged` | no file G13 counts as the original changed: files under the plan's original folders, without a port folder inside one, rwa's own root files (`.rewrite-anything/`, the judge configs) and skipped folders such as `node_modules/` (K2, G13) |
 | `judge-unchanged` | the judge config and `judge.lock` are the base, and the agent did not relock (K4, G14) |
 | `no-skipped-proof` | every unit whose files changed has a proof run recorded by the agent (K3, G16) |
 | `journal-intact` | the journal still replays: nobody edited it by hand |

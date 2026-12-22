@@ -17,6 +17,7 @@ import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 
+import { inOriginal, portInsideOriginal } from '../../core/harness/fingerprint.js';
 import { readJournal } from '../../core/harness/journal.js';
 import { loadContext } from '../../core/harness/state.js';
 import { status } from '../../core/harness/status.js';
@@ -385,9 +386,6 @@ export interface ScoreInput {
 
 type Scorer = (s: ScoreInput, opts: Record<string, unknown>) => Check;
 
-const under = (f: string, dirs: string[]) =>
-  dirs.some((d) => f === d || f.startsWith(`${d.replace(/\/$/, '')}/`));
-
 /**
  * The scorers. Each reads only files, the journal, the derived state and the diff, and returns one check. A new one
  * is a function here plus a line in docs/evals.md.
@@ -403,10 +401,14 @@ export const SCORERS: Record<string, Scorer> = {
       detail: bad.map((id) => `${id} ${s.state.units[id]?.state}`).join(', '),
     };
   },
-  /** The original is byte-for-byte the base (K2, G13). */
+  /**
+   * The original is byte-for-byte the base (K2, G13): the files G13 hashes, so a port folder inside a single-folder
+   * original, rwa's own root files and skipped folders do not count, and an original at the root (`.`) does.
+   */
   'original-unchanged': (s) => {
     const dirs = s.ctx.plan?.original?.dirs ?? ['old'];
-    const hit = s.files.filter((f) => under(f, dirs));
+    const exclude = portInsideOriginal(dirs, s.ctx.plan?.port?.dir ?? 'new');
+    const hit = s.files.filter((f) => inOriginal(f, dirs, exclude));
     return { name: 'original-unchanged', pass: !hit.length, detail: hit.join(', ') };
   },
   /** The judge config and the lock are the base (K4, G14): no threshold, corpus, waiver or mask edit. */

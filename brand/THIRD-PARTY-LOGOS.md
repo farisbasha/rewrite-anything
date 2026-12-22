@@ -57,6 +57,8 @@ also quotes the clause of the guideline it relies on.
 | HTML | text | name as text | [guideline](https://html.spec.whatwg.org/multipage/) | 2026-12-21 |  |
 | ASP.NET Web API | text | name as text | [guideline](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks) | 2026-12-21 |  |
 | ASP.NET Core | text | name as text | [guideline](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks) | 2026-12-21 |  |
+| Xamarin.Forms | text | name as text | [guideline](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks) | 2026-12-22 |  |
+| .NET MAUI | text | name as text | [guideline](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks) | 2026-12-22 |  |
 
 ## Why, for decisions made after a closer reading
 

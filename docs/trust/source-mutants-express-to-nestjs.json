@@ -8,16 +8,16 @@
   "portDigest": "6a6d0d428bbfdbbfb0b12f7c074a6418a38203d1d48e057f0aeff7916354282a",
   "baseline": {
     "verdict": "pass",
-    "summary": "436/436 items pass, 0 counted finding(s)",
-    "seconds": 24
+    "summary": "451/451 items pass, 0 counted finding(s)",
+    "seconds": 27
   },
   "summary": {
-    "planned": 26,
+    "planned": 25,
     "stillborn": 0,
-    "judged": 26,
-    "caught": 21,
-    "missed": 5,
-    "catchRate": 80.8
+    "judged": 25,
+    "caught": 22,
+    "missed": 3,
+    "catchRate": 88
   },
   "operators": [
     {
@@ -58,15 +58,15 @@
     },
     {
       "id": "error-body",
-      "judged": 3,
+      "judged": 2,
       "caught": 2,
-      "missed": 1
+      "missed": 0
     },
     {
       "id": "dropped-header",
       "judged": 1,
-      "caught": 0,
-      "missed": 1
+      "caught": 1,
+      "missed": 0
     },
     {
       "id": "number-as-string",
@@ -94,14 +94,15 @@
       "firedBy": [
         "response:status"
       ],
-      "failing": 4,
+      "failing": 8,
       "firstFailing": [
-        "probe/articles-03-list-all-articles/method-unsupported-delete-on-a-get-route",
-        "probe/errors-articles-07-unfavorite-no-auth/method-unsupported-put-on-a-delete-route",
-        "probe/errors-comments-02-delete-comment-no-auth/method-unsupported-put-on-a-delete-route",
-        "probe/tags-03-get-tags/method-unsupported-delete-on-a-get-route"
+        "probe/articles-01-setup-register/method-unsupported-delete-on-a-post-route",
+        "probe/articles-02-create-article-with-tags/method-unsupported-delete-on-a-post-route",
+        "probe/auth-02-login/method-unsupported-delete-on-a-post-route",
+        "probe/auth-03-get-current-user/method-unsupported-delete-on-a-get-route",
+        "probe/errors-articles-07-unfavorite-no-auth/method-unsupported-put-on-a-delete-route"
       ],
-      "seconds": 27
+      "seconds": 26
     },
     {
       "id": "missing-field-1",
@@ -123,7 +124,7 @@
         "articles/06-list-by-author-with-auth",
         "articles/07-list-by-tag"
       ],
-      "seconds": 27
+      "seconds": 31
     },
     {
       "id": "null-vs-missing-1",
@@ -142,7 +143,7 @@
         "profiles/03-get-profile-without-auth",
         "probe/flow-17-profile-authed/auth-missing-no-authorization-header"
       ],
-      "seconds": 27
+      "seconds": 26
     },
     {
       "id": "pagination-off-by-one-1",
@@ -160,7 +161,7 @@
       "firstFailing": [
         "probe/articles-03-list-all-articles/pagination-limit-0"
       ],
-      "seconds": 27
+      "seconds": 31
     },
     {
       "id": "date-format-1",
@@ -179,7 +180,7 @@
         "flow/19-comment",
         "flow/20-comments"
       ],
-      "seconds": 27
+      "seconds": 26
     },
     {
       "id": "missing-auth-1",
@@ -201,7 +202,7 @@
         "probe/errors-profiles-02-follow-no-auth/unknown-id-resource-id-is-a-negative-number",
         "probe/errors-profiles-03-unfollow-no-auth/unknown-id-resource-id-that-does-not-exist"
       ],
-      "seconds": 27
+      "seconds": 31
     },
     {
       "id": "error-body-1",
@@ -219,25 +220,29 @@
       "firstFailing": [
         "probe/unknown-route"
       ],
-      "seconds": 27
+      "seconds": 26
     },
     {
       "id": "dropped-header-1",
       "operator": "dropped-header",
-      "rule": "content-type-call",
+      "rule": "header-set-object",
       "file": "src/common/all-exceptions.filter.ts",
-      "line": 27,
-      "before": ".type(\"text/html; charset=utf-8\")",
+      "line": 26,
+      "before": ".set({ \"Content-Security-Policy\": \"default-src 'none'\", \"X-Content-Type-Options\": \"nosniff\" })",
       "after": "",
-      "outcome": "missed",
-      "firedBy": [],
-      "failing": 0,
-      "firstFailing": [],
-      "seconds": 27,
-      "why": {
-        "class": "equivalent",
-        "text": "Express answers res.send(string) with Content-Type text/html; charset=utf-8 when none is set, so removing the explicit .type() call gives the same header."
-      }
+      "outcome": "caught",
+      "firedBy": [
+        "response:header"
+      ],
+      "failing": 8,
+      "firstFailing": [
+        "probe/articles-01-setup-register/method-unsupported-delete-on-a-post-route",
+        "probe/articles-02-create-article-with-tags/method-unsupported-delete-on-a-post-route",
+        "probe/auth-02-login/method-unsupported-delete-on-a-post-route",
+        "probe/auth-03-get-current-user/method-unsupported-delete-on-a-get-route",
+        "probe/errors-articles-07-unfavorite-no-auth/method-unsupported-put-on-a-delete-route"
+      ],
+      "seconds": 31
     },
     {
       "id": "number-as-string-1",
@@ -273,7 +278,7 @@
       "firedBy": [],
       "failing": 0,
       "firstFailing": [],
-      "seconds": 27,
+      "seconds": 31,
       "why": {
         "class": "corpus-gap",
         "text": "Article lists hold at most one article in the corpus (the original answers the plain list with 500 on both sides and the flow creates a single article), so ascending and descending order return the same rows. Probe: seed two or more articles with distinct creation times before every list request."
@@ -318,7 +323,7 @@
         "feed/09-feed-with-limit-1-offset-1",
         "flow/18-feed"
       ],
-      "seconds": 27
+      "seconds": 31
     },
     {
       "id": "null-vs-missing-2",
@@ -340,7 +345,7 @@
         "articles/08-list-articles-without-auth",
         "articles/09-get-single-article"
       ],
-      "seconds": 27
+      "seconds": 26
     },
     {
       "id": "pagination-off-by-one-2",
@@ -362,7 +367,7 @@
         "articles/06-list-by-author-with-auth",
         "articles/07-list-by-tag"
       ],
-      "seconds": 27
+      "seconds": 31
     },
     {
       "id": "date-format-2",
@@ -384,7 +389,7 @@
         "articles/05-list-all-articles-with-auth",
         "articles/06-list-by-author-with-auth"
       ],
-      "seconds": 28
+      "seconds": 26
     },
     {
       "id": "missing-auth-2",
@@ -408,7 +413,7 @@
         "feed/12-cleanup-unfollow",
         "profiles/05-follow-profile"
       ],
-      "seconds": 28
+      "seconds": 31
     },
     {
       "id": "error-body-2",
@@ -422,7 +427,7 @@
       "firedBy": [
         "response:error-shape"
       ],
-      "failing": 285,
+      "failing": 296,
       "firstFailing": [
         "articles/17-verify-deletion",
         "auth/04-update-user",
@@ -430,7 +435,7 @@
         "auth/08-restore-bio-then-set-to-null",
         "auth/09-update-user-bio-to-null-should-accept-for-nullable-field"
       ],
-      "seconds": 27
+      "seconds": 26
     },
     {
       "id": "number-as-string-2",
@@ -452,7 +457,7 @@
         "articles/06-list-by-author-with-auth",
         "articles/07-list-by-tag"
       ],
-      "seconds": 27
+      "seconds": 32
     },
     {
       "id": "sort-order-2",
@@ -466,7 +471,7 @@
       "firedBy": [],
       "failing": 0,
       "firstFailing": [],
-      "seconds": 27,
+      "seconds": 26,
       "why": {
         "class": "corpus-gap",
         "text": "The feed returns a single article in the flow, so the order cannot show. Probe: seed several followed articles."
@@ -488,7 +493,7 @@
       "firstFailing": [
         "probe/unknown-route"
       ],
-      "seconds": 27
+      "seconds": 32
     },
     {
       "id": "missing-field-3",
@@ -510,7 +515,7 @@
         "articles/04-list-by-author",
         "articles/05-list-all-articles-with-auth"
       ],
-      "seconds": 27
+      "seconds": 26
     },
     {
       "id": "null-vs-missing-3",
@@ -532,7 +537,7 @@
         "articles/08-list-articles-without-auth",
         "articles/09-get-single-article"
       ],
-      "seconds": 27
+      "seconds": 31
     },
     {
       "id": "pagination-off-by-one-3",
@@ -546,7 +551,7 @@
       "firedBy": [],
       "failing": 0,
       "firstFailing": [],
-      "seconds": 28,
+      "seconds": 26,
       "why": {
         "class": "corpus-gap",
         "text": "The default page size of the feed changes from 3 to 4, but the feed never has more than three articles in the corpus. Probe: seed more than the default page size and ask without a limit."
@@ -573,25 +578,7 @@
         "probe/errors-articles-05-get-feed-no-auth/pagination-limit-abc",
         "probe/errors-articles-05-get-feed-no-auth/pagination-limit-1000000"
       ],
-      "seconds": 28
-    },
-    {
-      "id": "error-body-3",
-      "operator": "error-body",
-      "rule": "error-envelope",
-      "file": "src/common/all-exceptions.filter.ts",
-      "line": 11,
-      "before": "{errors: {body: [message]}}",
-      "after": "{ error: message }",
-      "outcome": "missed",
-      "firedBy": [],
-      "failing": 0,
-      "firstFailing": [],
-      "seconds": 27,
-      "why": {
-        "class": "equivalent",
-        "text": "The mutated line is a code comment that quotes the error envelope, not code. This is a flaw of the mutation operator (it does not skip comment lines), kept in the report because the plan is fixed by the rules; no behaviour changed."
-      }
+      "seconds": 31
     },
     {
       "id": "number-as-string-3",
@@ -613,13 +600,13 @@
         "profiles/03-get-profile-without-auth",
         "profiles/04-get-profile-with-auth"
       ],
-      "seconds": 27
+      "seconds": 26
     }
   ],
   "environment": {
-    "node": "v22.23.5",
+    "node": "v22.24.0",
     "platform": "linux x64",
-    "run": "https://github.com/farisbasha/rewrite-anything/actions/runs/50258900884",
-    "runner": "ubuntu26 20261129.15.1"
+    "run": "https://github.com/farisbasha/rewrite-anything/actions/runs/51157166343",
+    "runner": "ubuntu26 20261214.36.1"
   }
 }

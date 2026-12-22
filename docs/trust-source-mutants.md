@@ -42,15 +42,16 @@ report can be re-checked by anyone and CI can detect that the port changed under
 
 A rule never plants its mistake inside a comment: `findSites` skips every match whose first non-space character is in
 one ([comments.ts](../src/modes/trust/mutate/comments.ts): `//` and `/* */` in JavaScript, TypeScript and JSX, `/* */`
-in CSS, `#` in Python, Ruby, YAML and shell; string literals are read as strings, so `"/api/*"` is not a comment;
-Python docstrings are code). A changed comment changes no behaviour, so it would only measure nothing.
+in CSS, `#` in Python, Ruby, YAML and shell; string literals are read as strings, so `"/api/*"` is not a comment). No rule targets Python today; its docstrings
+are not tracked. A changed comment changes no behaviour, so it would only measure nothing.
 
 Sites whose change cannot be seen from outside are listed, each with a one-line reason, in
 [equivalents.ts](../src/modes/trust/mutate/equivalents.ts):
 
 | Entry | Rule | Why it is equivalent |
 |---|---|---|
-| `express-html-before-send-string` | `content-type-call` | Express's `res.send(string)` sets `text/html; charset=utf-8` by itself when no type is set, so dropping that same `.type()` on an Express `res` chain changes nothing (Fastify defaults to `text/plain`, so its `reply.type()` is still planted) |
+| `express-html-before-send-string` | `content-type-call` | Express's `res.send(string)` sets `text/html; charset=utf-8` by itself when no type is set, so dropping that same `.type()` on a `res` chain that sends a string literal or an `as string` value changes nothing
+(the receiver is recognised by its name; Fastify defaults to `text/plain`, so its `reply.type()` is still planted) |
 | `swap-exclusive-audience` | `swap-adjacent-objects` | two list entries with different `display` audiences (`anonym`, `authorized`; not `all`) are never shown together, so their order is never visible |
 
 Add an entry only with evidence that both programs behave the same, plus a test in

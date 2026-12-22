@@ -27,8 +27,8 @@ How it is kept honest:
 |---|---|---:|---:|---:|---:|
 | django-to-express | api | 25 | 21 | 4 | 84% |
 | express-to-hono | api | 27 | 22 | 5 | 81.5% |
-| express-to-nestjs | api | 26 | 21 | 5 | 80.8% |
-| vue-to-react | web | 24 | 13 | 11 | 54.2% |
+| express-to-nestjs | api | 25 | 22 | 3 | 88% |
+| vue-to-react | web | 24 | 16 | 8 | 66.7% |
 
 Reproduce: `rwa trust mutate <pack> --out docs/trust` (needs Docker for API packs, Chrome for web packs; see
 [docs/trust-source-mutants.md](../trust-source-mutants.md)). A scaled-down run is part of CI.
@@ -134,9 +134,9 @@ API proof `examples/api-express-to-hono`, port source `examples/api-express-to-h
 
 ## express-to-nestjs
 
-API proof `examples/api-express-to-nestjs`, port source `examples/api-express-to-nestjs/port` (digest `6a6d0d428bbf`). Clean baseline: **pass** (436/436 items pass, 0 counted finding(s)). The proof ran with its default arguments.
+API proof `examples/api-express-to-nestjs`, port source `examples/api-express-to-nestjs/port` (digest `6a6d0d428bbf`). Clean baseline: **pass** (451/451 items pass, 0 counted finding(s)). The proof ran with its default arguments.
 
-**21 of 26 mutants caught (80.8%)**, 5 missed.
+**22 of 25 mutants caught (88%)**, 3 missed.
 
 | Class of mistake | Judged | Caught | Missed |
 |---|---:|---:|---:|
@@ -146,8 +146,8 @@ API proof `examples/api-express-to-nestjs`, port source `examples/api-express-to
 | the page size, limit or offset is one too many or too few | 3 | 2 | 1 |
 | a timestamp is written in another format or zone | 2 | 2 | 0 |
 | an authentication or ownership check is left out | 3 | 3 | 0 |
-| an error answers with a different JSON shape or message | 3 | 2 | 1 |
-| a response header the original sends is not sent | 1 | 0 | 1 |
+| an error answers with a different JSON shape or message | 2 | 2 | 0 |
+| a response header the original sends is not sent | 1 | 1 | 0 |
 | a number is serialised as a string | 3 | 3 | 0 |
 | a list comes back in another order | 2 | 0 | 2 |
 
@@ -160,7 +160,7 @@ API proof `examples/api-express-to-nestjs`, port source `examples/api-express-to
 | date-format-1 | `src/legacy/models/Comment.js:18` | `toJSON() { return { ...this.get(),` to `toJSON() { return { ...this.get(), createdAt: this.createdA…` | caught | response:value |  |
 | missing-auth-1 | `src/profiles/profiles.service.ts:26` | `if (!loggedUser) throw new UnauthorizedError();` to `` | caught | response:status |  |
 | error-body-1 | `src/common/all-exceptions.filter.ts:21` | `{ errors: { body: ["Not found"] } }` to `{ error: "Not found" }` | caught | response:error-shape |  |
-| dropped-header-1 | `src/common/all-exceptions.filter.ts:27` | `.type("text/html; charset=utf-8")` to `` | **missed** |  | equivalent: Express answers res.send(string) with Content-Type text/html; charset=utf-8 when none is set, so removing the explicit .type() call gives the same header. |
+| dropped-header-1 | `src/common/all-exceptions.filter.ts:26` | `.set({ "Content-Security-Policy": "default-src 'none'", "X-…` to `` | caught | response:header |  |
 | number-as-string-1 | `src/legacy/helper/helpers.js:29` | `.dataValues.followersCount = followersCount;` to `.dataValues.followersCount = String(followersCount);` | caught | response:field-type |  |
 | sort-order-1 | `src/articles/articles.service.ts:48` | `"DESC"` to `"ASC"` | **missed** |  | corpus-gap: Article lists hold at most one article in the corpus (the original answers the plain list with 500 on both sides and the flow creates a single article), so ascending and descending order return the same rows. Probe: seed two or more articles with distinct creation times before every list request. |
 | status-code-2 | `src/users/users.controller.ts:15` | `@HttpCode(200)` to `@HttpCode(201)` | caught | response:status |  |
@@ -177,21 +177,20 @@ API proof `examples/api-express-to-nestjs`, port source `examples/api-express-to
 | null-vs-missing-3 | `src/legacy/helper/helpers.js:26` | `? following : false;` to `? following : undefined;` | caught | response:field-removed |  |
 | pagination-off-by-one-3 | `src/articles/articles.service.ts:121` | `limit = 3` to `limit = 4` | **missed** |  | corpus-gap: The default page size of the feed changes from 3 to 4, but the feed never has more than three articles in the corpus. Probe: seed more than the default page size and ask without a limit. |
 | missing-auth-3 | `src/articles/articles.service.ts:119` | `if (!loggedUser) throw new UnauthorizedError();` to `` | caught | permission:error, response:status |  |
-| error-body-3 | `src/common/all-exceptions.filter.ts:11` | `{errors: {body: [message]}}` to `{ error: message }` | **missed** |  | equivalent: The mutated line is a code comment that quotes the error envelope, not code. This is a flaw of the mutation operator (it does not skip comment lines), kept in the report because the plan is fixed by the rules; no behaviour changed. |
 | number-as-string-3 | `src/legacy/helper/helpers.js:38` | `.dataValues.followersCount = followersCount;` to `.dataValues.followersCount = String(followersCount);` | caught | response:field-type |  |
 
 ## vue-to-react
 
 Web proof `packs/vue-to-react/examples/conduit`, port source `packs/vue-to-react/examples/conduit/react-conduit` (digest `f871b5ccf955`). Clean baseline: **pass** (22/22 states pass both checks). The proof ran with its default arguments.
 
-**13 of 24 mutants caught (54.2%)**, 11 missed. 11 of the misses change nothing any captured state shows (no pixel, no element-tree entry).
+**16 of 24 mutants caught (66.7%)**, 8 missed. 8 of the misses change nothing any captured state shows (no pixel, no element-tree entry).
 
 | Class of mistake | Judged | Caught | Missed |
 |---|---:|---:|---:|
 | a margin or padding uses the wrong spacing value | 4 | 4 | 0 |
 | a font weight is one step off (regular for bold, or the reverse) | 4 | 2 | 2 |
-| two neighbouring items (links, buttons, menu entries) are in the wrong order | 4 | 2 | 2 |
-| an accessibility label or alternative text is dropped | 4 | 2 | 2 |
+| two neighbouring items (links, buttons, menu entries) are in the wrong order | 4 | 3 | 1 |
+| an accessibility label or alternative text is dropped | 4 | 4 | 0 |
 | a colour uses the wrong token or a slightly different value | 4 | 0 | 4 |
 | a visible text is shortened | 4 | 3 | 1 |
 
@@ -199,26 +198,26 @@ Web proof `packs/vue-to-react/examples/conduit`, port source `packs/vue-to-react
 |---|---|---|---|---|---|
 | spacing-token-1 | `public/main.css:401` | `padding: 0.5rem` to `padding: 0.63rem` | caught | replica-strict, structure |  |
 | font-weight-1 | `public/main.css:1422` | `font-weight: 700` to `font-weight: 400` | **missed** |  | corpus-gap: The rule styles the comment form button on the article page, which only renders for a signed-in reader. The flow captures the article signed out (its note says so), so no state draws the button. |
-| swapped-items-1 | `src/components/ArticlesListNavigation.tsx:28` | `{ name: 'tag-feed', routeName: 'tag', routeParams: { tag: p…` to `{ name: 'user-feed', routeName: 'profile', routeParams: { u…` | **missed** |  | equivalent: The swap exchanges the tag-feed and user-feed entries, but each is shown only under its own condition and the two never show together (tag page versus profile page), so the visible order is unchanged on every page. |
+| swapped-items-1 | `src/components/AppNavigation.tsx:17` | `{ name: 'global-feed', title: 'Home', display: 'all' }, { n…` to `{ name: 'login', title: 'Sign in', display: 'anonym' }, { n…` | caught | replica-strict, structure |  |
 | missing-a11y-label-1 | `src/pages/Settings.tsx:66` | `aria-label="Avatar picture url"` to `` | caught | structure |  |
 | colour-token-1 | `public/main.css:33` | `--brand-dark: #237630` to `--brand-dark: #237648` | **missed** |  | corpus-gap: --brand-dark is used only by the a:hover and a:focus colour. The flow never hovers or focuses a link, so no capture shows it. |
 | truncated-text-1 | `src/pages/Settings.tsx:94` | `Or click here to logout.` to `Or click here...` | caught | replica-strict, structure |  |
 | spacing-token-2 | `src/pages/Profile.module.css:3` | `margin-right: 4px` to `margin-right: 8px` | caught | replica-strict, structure |  |
 | font-weight-2 | `public/main.css:1104` | `font-weight: 300` to `font-weight: 400` | caught | replica-strict, structure |  |
-| swapped-items-2 | `src/components/AppNavigation.tsx:21` | `{ name: 'settings', title: 'Settings', display: 'authorized…` to `{ name: 'profile', params: { username }, title: username \|\|…` | caught | replica-strict, structure |  |
-| missing-a11y-label-2 | `src/components/ArticleDetailComment.tsx:13` | `alt={comment.author.username}` to `` | **missed** |  | comparator-gap: The avatar image of a comment is drawn on the article state, but its alt text is in neither the element tree nor the pixels: the structural comparator records labels of controls and text, not image alternatives, so an image-only link with no alt goes unnoticed. Probe: compare the accessible name of each link and image. |
+| swapped-items-2 | `src/components/ArticlesListNavigation.tsx:28` | `{ name: 'tag-feed', routeName: 'tag', routeParams: { tag: p…` to `{ name: 'user-feed', routeName: 'profile', routeParams: { u…` | **missed** |  | equivalent: The swap exchanges the tag-feed and user-feed entries, but each is shown only under its own condition and the two never show together (tag page versus profile page), so the visible order is unchanged on every page. |
+| missing-a11y-label-2 | `src/components/ArticleDetailComment.tsx:13` | `alt={comment.author.username}` to `` | caught | structure |  |
 | colour-token-2 | `public/main.css:425` | `background-color: #eceeef` to `background-color: #eceed7` | **missed** |  | corpus-gap: The rule styles a read-only form control. No page of the app renders one, so the corpus cannot show it. |
 | truncated-text-2 | `src/pages/EditArticle.tsx:40` | `placeholder="What's this article about?"` to `placeholder="What's this article..."` | caught | replica-strict |  |
 | spacing-token-3 | `src/components/ArticleDetailMeta.module.css:3` | `margin-right: 8px` to `margin-right: 12px` | caught | replica-strict, structure |  |
 | font-weight-3 | `public/main.css:1505` | `font-weight: 300` to `font-weight: 400` | **missed** |  | corpus-gap: The rule styles the bio paragraph of a profile. The mock API serves every profile with a null bio, so the paragraph is never rendered. |
-| swapped-items-3 | `src/components/AppNavigation.tsx:17` | `{ name: 'global-feed', title: 'Home', display: 'all' }, { n…` to `{ name: 'login', title: 'Sign in', display: 'anonym' }, { n…` | caught | replica-strict, structure |  |
+| swapped-items-3 | `src/components/AppNavigation.tsx:21` | `{ name: 'settings', title: 'Settings', display: 'authorized…` to `{ name: 'profile', params: { username }, title: username \|\|…` | caught | replica-strict, structure |  |
 | missing-a11y-label-3 | `src/components/AppLink.tsx:48` | `aria-label={rest['aria-label'] ?? name}` to `` | caught | structure |  |
 | colour-token-3 | `public/main.css:31` | `--brand-hover: #2b8e3a` to `--brand-hover: #2b8e52` | **missed** |  | corpus-gap: --brand-hover colours the hover state of buttons and links. The flow has no hover step. |
 | truncated-text-3 | `src/components/ArticleDetailCommentsForm.tsx:29` | `placeholder="Write a comment..."` to `placeholder="Write a..."` | **missed** |  | corpus-gap: The placeholder is on the comment form of the article page, shown only to a signed-in reader; the article is captured signed out. |
 | spacing-token-4 | `public/main.css:328` | `padding-right: 15px` to `padding-right: 19px` | caught | replica-strict, structure |  |
 | font-weight-4 | `public/main.css:1262` | `font-weight: 700` to `font-weight: 400` | caught | replica-strict, structure |  |
-| swapped-items-4 | `src/components/AppNavigation.tsx:19` | `{ name: 'register', title: 'Sign up', display: 'anonym' }, …` to `{ name: 'create-article', title: 'New Post', display: 'auth…` | **missed** |  | equivalent: The swap exchanges the Sign up and New Post links, which are filtered by the sign-in state and never appear in the same bar, so the rendered order is the same. |
-| missing-a11y-label-4 | `src/components/ArticlesListArticlePreview.tsx:11` | `alt={article.author.username}` to `` | **missed** |  | comparator-gap: Same blind spot as missing-a11y-label-2: the author avatar in an article preview has no alt in the mutant and neither the element tree nor a screenshot differs. |
+| swapped-items-4 | `src/components/ArticlesListNavigation.tsx:26` | `{ name: 'global-feed', routeName: 'global-feed', title: 'Gl…` to `{ name: 'my-feed', routeName: 'my-feed', title: 'Your Feed'…` | caught | replica-strict, structure |  |
+| missing-a11y-label-4 | `src/components/ArticlesListArticlePreview.tsx:11` | `alt={article.author.username}` to `` | caught | structure |  |
 | colour-token-4 | `public/main.css:1015` | `background-color: #eceeef` to `background-color: #eceed7` | **missed** |  | corpus-gap: The colour is the hover background of a pagination link. The flow has no hover step. |
 | truncated-text-4 | `src/pages/EditArticle.tsx:43` | `placeholder="Write your article (in markdown)"` to `placeholder="Write your article..."` | caught | replica-strict |  |
 

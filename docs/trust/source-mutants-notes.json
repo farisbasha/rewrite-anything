@@ -5,20 +5,10 @@
       "class": "corpus-gap",
       "text": "The rule styles the comment form button on the article page, which only renders for a signed-in reader. The flow captures the article signed out (its note says so), so no state draws the button."
     },
-    "swapped-items-1": {
-      "file": "src/components/ArticlesListNavigation.tsx",
-      "class": "equivalent",
-      "text": "The swap exchanges the tag-feed and user-feed entries, but each is shown only under its own condition and the two never show together (tag page versus profile page), so the visible order is unchanged on every page."
-    },
     "colour-token-1": {
       "file": "public/main.css",
       "class": "corpus-gap",
       "text": "--brand-dark is used only by the a:hover and a:focus colour. The flow never hovers or focuses a link, so no capture shows it."
-    },
-    "missing-a11y-label-2": {
-      "file": "src/components/ArticleDetailComment.tsx",
-      "class": "comparator-gap",
-      "text": "The avatar image of a comment is drawn on the article state, but its alt text is in neither the element tree nor the pixels: the structural comparator records labels of controls and text, not image alternatives, so an image-only link with no alt goes unnoticed. Probe: compare the accessible name of each link and image."
     },
     "colour-token-2": {
       "file": "public/main.css",
@@ -40,20 +30,15 @@
       "class": "corpus-gap",
       "text": "The placeholder is on the comment form of the article page, shown only to a signed-in reader; the article is captured signed out."
     },
-    "swapped-items-4": {
-      "file": "src/components/AppNavigation.tsx",
-      "class": "equivalent",
-      "text": "The swap exchanges the Sign up and New Post links, which are filtered by the sign-in state and never appear in the same bar, so the rendered order is the same."
-    },
-    "missing-a11y-label-4": {
-      "file": "src/components/ArticlesListArticlePreview.tsx",
-      "class": "comparator-gap",
-      "text": "Same blind spot as missing-a11y-label-2: the author avatar in an article preview has no alt in the mutant and neither the element tree nor a screenshot differs."
-    },
     "colour-token-4": {
       "file": "public/main.css",
       "class": "corpus-gap",
       "text": "The colour is the hover background of a pagination link. The flow has no hover step."
+    },
+    "swapped-items-2": {
+      "file": "src/components/ArticlesListNavigation.tsx",
+      "class": "equivalent",
+      "text": "The swap exchanges the tag-feed and user-feed entries, but each is shown only under its own condition and the two never show together (tag page versus profile page), so the visible order is unchanged on every page."
     }
   },
   "express-to-hono": {
@@ -84,11 +69,6 @@
     }
   },
   "express-to-nestjs": {
-    "dropped-header-1": {
-      "file": "src/common/all-exceptions.filter.ts",
-      "class": "equivalent",
-      "text": "Express answers res.send(string) with Content-Type text/html; charset=utf-8 when none is set, so removing the explicit .type() call gives the same header."
-    },
     "sort-order-1": {
       "file": "src/articles/articles.service.ts",
       "class": "corpus-gap",
@@ -103,11 +83,6 @@
       "file": "src/articles/articles.service.ts",
       "class": "corpus-gap",
       "text": "The default page size of the feed changes from 3 to 4, but the feed never has more than three articles in the corpus. Probe: seed more than the default page size and ask without a limit."
-    },
-    "error-body-3": {
-      "file": "src/common/all-exceptions.filter.ts",
-      "class": "equivalent",
-      "text": "The mutated line is a code comment that quotes the error envelope, not code. This is a flaw of the mutation operator (it does not skip comment lines), kept in the report because the plan is fixed by the rules; no behaviour changed."
     }
   },
   "django-to-express": {

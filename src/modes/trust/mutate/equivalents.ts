@@ -17,6 +17,8 @@ export interface Equivalent {
 
 // the content types Express's res.send(string) writes by itself: `this.type('html')`, which adds `; charset=utf-8`
 const EXPRESS_STRING_DEFAULT = new Set(['html', 'text/html', 'text/html;charset=utf-8']);
+// Heuristics, kept narrow on purpose: the receiver is recognised by its name (`res`/`response`, as Express code names
+// it; a Fastify reply named `res` would be misread) and an `as string` cast is trusted (a Buffer behind it would not be)
 // an Express response chain up to the match: `res` (or `response`) then setters that leave Content-Type alone
 const EXPRESS_CHAIN_BEFORE =
   /\b(?:res|response)\s*(?:\.\s*(?:status|set|header|append|vary|location|links|cookie)\s*\((?:[^()]|\([^()]*\))*\)\s*)*$/;
@@ -44,9 +46,12 @@ export const EQUIVALENTS: Equivalent[] = [
         .replace(/\s+/g, '');
       if (!EXPRESS_STRING_DEFAULT.has(value)) return false;
       const end = m.index + m[0].length;
+      const chain = EXPRESS_CHAIN_BEFORE.exec(m.input.slice(Math.max(0, m.index - 400), m.index));
+      // a Content-Type set earlier in the chain would stay once the .type() is gone
       return (
         SEND_STRING_AFTER.test(m.input.slice(end, end + 400)) &&
-        EXPRESS_CHAIN_BEFORE.test(m.input.slice(Math.max(0, m.index - 400), m.index))
+        !!chain &&
+        !/(?<![\w-])content-type(?![\w-])/i.test(chain[0])
       );
     },
   },

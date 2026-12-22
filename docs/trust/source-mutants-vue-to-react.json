@@ -9,16 +9,16 @@
   "baseline": {
     "verdict": "pass",
     "summary": "22/22 states pass both checks",
-    "seconds": 378
+    "seconds": 265
   },
   "summary": {
     "planned": 24,
     "stillborn": 0,
     "judged": 24,
-    "caught": 13,
-    "missed": 11,
-    "catchRate": 54.2,
-    "missedUnobserved": 11
+    "caught": 16,
+    "missed": 8,
+    "catchRate": 66.7,
+    "missedUnobserved": 8
   },
   "operators": [
     {
@@ -36,14 +36,14 @@
     {
       "id": "swapped-items",
       "judged": 4,
-      "caught": 2,
-      "missed": 2
+      "caught": 3,
+      "missed": 1
     },
     {
       "id": "missing-a11y-label",
       "judged": 4,
-      "caught": 2,
-      "missed": 2
+      "caught": 4,
+      "missed": 0
     },
     {
       "id": "colour-token",
@@ -80,7 +80,7 @@
         "settings@galaxy-a22-5g"
       ],
       "observable": true,
-      "seconds": 351
+      "seconds": 222
     },
     {
       "id": "font-weight-1",
@@ -95,7 +95,7 @@
       "failing": 0,
       "firstFailing": [],
       "observable": false,
-      "seconds": 351,
+      "seconds": 267,
       "why": {
         "class": "corpus-gap",
         "text": "The rule styles the comment form button on the article page, which only renders for a signed-in reader. The flow captures the article signed out (its note says so), so no state draws the button."
@@ -105,20 +105,25 @@
       "id": "swapped-items-1",
       "operator": "swapped-items",
       "rule": "swap-adjacent-objects",
-      "file": "src/components/ArticlesListNavigation.tsx",
-      "line": 28,
-      "before": "    { name: 'tag-feed', routeName: 'tag', routeParams: { tag: props.tag }, title: props.tag, icon: 'ion-pound' },\n    { name: 'user-feed', routeName: 'profile', routeParams: { username: props.username }, title: 'My articles' },\n",
-      "after": "    { name: 'user-feed', routeName: 'profile', routeParams: { username: props.username }, title: 'My articles' },\n    { name: 'tag-feed', routeName: 'tag', routeParams: { tag: props.tag }, title: props.tag, icon: 'ion-pound' },\n",
-      "outcome": "missed",
-      "firedBy": [],
-      "failing": 0,
-      "firstFailing": [],
-      "observable": false,
-      "seconds": 351,
-      "why": {
-        "class": "equivalent",
-        "text": "The swap exchanges the tag-feed and user-feed entries, but each is shown only under its own condition and the two never show together (tag page versus profile page), so the visible order is unchanged on every page."
-      }
+      "file": "src/components/AppNavigation.tsx",
+      "line": 17,
+      "before": "    { name: 'global-feed', title: 'Home', display: 'all' },\n    { name: 'login', title: 'Sign in', display: 'anonym' },\n",
+      "after": "    { name: 'login', title: 'Sign in', display: 'anonym' },\n    { name: 'global-feed', title: 'Home', display: 'all' },\n",
+      "outcome": "caught",
+      "firedBy": [
+        "replica-strict",
+        "structure"
+      ],
+      "failing": 16,
+      "firstFailing": [
+        "article@desktop-1280",
+        "home@desktop-1280",
+        "home-tag@desktop-1280",
+        "login@desktop-1280",
+        "not-found@desktop-1280"
+      ],
+      "observable": true,
+      "seconds": 222
     },
     {
       "id": "missing-a11y-label-1",
@@ -138,7 +143,7 @@
         "settings@galaxy-a22-5g"
       ],
       "observable": false,
-      "seconds": 351
+      "seconds": 267
     },
     {
       "id": "colour-token-1",
@@ -153,7 +158,7 @@
       "failing": 0,
       "firstFailing": [],
       "observable": false,
-      "seconds": 351,
+      "seconds": 218,
       "why": {
         "class": "corpus-gap",
         "text": "--brand-dark is used only by the a:hover and a:focus colour. The flow never hovers or focuses a link, so no capture shows it."
@@ -177,7 +182,7 @@
         "settings@desktop-1280"
       ],
       "observable": true,
-      "seconds": 351
+      "seconds": 269
     },
     {
       "id": "spacing-token-2",
@@ -200,7 +205,7 @@
         "profile-favorites@galaxy-a22-5g"
       ],
       "observable": true,
-      "seconds": 352
+      "seconds": 218
     },
     {
       "id": "font-weight-2",
@@ -224,31 +229,26 @@
         "settings@desktop-1280"
       ],
       "observable": true,
-      "seconds": 352
+      "seconds": 269
     },
     {
       "id": "swapped-items-2",
       "operator": "swapped-items",
       "rule": "swap-adjacent-objects",
-      "file": "src/components/AppNavigation.tsx",
-      "line": 21,
-      "before": "    { name: 'settings', title: 'Settings', display: 'authorized', icon: 'ion-gear-a' },\n    { name: 'profile', params: { username }, title: username || '', display: 'authorized' },\n",
-      "after": "    { name: 'profile', params: { username }, title: username || '', display: 'authorized' },\n    { name: 'settings', title: 'Settings', display: 'authorized', icon: 'ion-gear-a' },\n",
-      "outcome": "caught",
-      "firedBy": [
-        "replica-strict",
-        "structure"
-      ],
-      "failing": 6,
-      "firstFailing": [
-        "editor@desktop-1280",
-        "home-signed-in@desktop-1280",
-        "settings@desktop-1280",
-        "editor@galaxy-a22-5g",
-        "home-signed-in@galaxy-a22-5g"
-      ],
-      "observable": true,
-      "seconds": 352
+      "file": "src/components/ArticlesListNavigation.tsx",
+      "line": 28,
+      "before": "    { name: 'tag-feed', routeName: 'tag', routeParams: { tag: props.tag }, title: props.tag, icon: 'ion-pound' },\n    { name: 'user-feed', routeName: 'profile', routeParams: { username: props.username }, title: 'My articles' },\n",
+      "after": "    { name: 'user-feed', routeName: 'profile', routeParams: { username: props.username }, title: 'My articles' },\n    { name: 'tag-feed', routeName: 'tag', routeParams: { tag: props.tag }, title: props.tag, icon: 'ion-pound' },\n",
+      "outcome": "missed",
+      "firedBy": [],
+      "failing": 0,
+      "firstFailing": [],
+      "observable": false,
+      "seconds": 218,
+      "why": {
+        "class": "equivalent",
+        "text": "The swap exchanges the tag-feed and user-feed entries, but each is shown only under its own condition and the two never show together (tag page versus profile page), so the visible order is unchanged on every page."
+      }
     },
     {
       "id": "missing-a11y-label-2",
@@ -258,16 +258,16 @@
       "line": 13,
       "before": " alt={comment.author.username}",
       "after": "",
-      "outcome": "missed",
-      "firedBy": [],
-      "failing": 0,
-      "firstFailing": [],
+      "outcome": "caught",
+      "firedBy": [
+        "structure"
+      ],
+      "failing": 1,
+      "firstFailing": [
+        "article@desktop-1280"
+      ],
       "observable": false,
-      "seconds": 352,
-      "why": {
-        "class": "comparator-gap",
-        "text": "The avatar image of a comment is drawn on the article state, but its alt text is in neither the element tree nor the pixels: the structural comparator records labels of controls and text, not image alternatives, so an image-only link with no alt goes unnoticed. Probe: compare the accessible name of each link and image."
-      }
+      "seconds": 269
     },
     {
       "id": "colour-token-2",
@@ -282,7 +282,7 @@
       "failing": 0,
       "firstFailing": [],
       "observable": false,
-      "seconds": 352,
+      "seconds": 218,
       "why": {
         "class": "corpus-gap",
         "text": "The rule styles a read-only form control. No page of the app renders one, so the corpus cannot show it."
@@ -306,7 +306,7 @@
         "editor@galaxy-a22-5g"
       ],
       "observable": true,
-      "seconds": 352
+      "seconds": 269
     },
     {
       "id": "spacing-token-3",
@@ -327,7 +327,7 @@
         "article@galaxy-a22-5g"
       ],
       "observable": true,
-      "seconds": 353
+      "seconds": 219
     },
     {
       "id": "font-weight-3",
@@ -342,7 +342,7 @@
       "failing": 0,
       "firstFailing": [],
       "observable": false,
-      "seconds": 353,
+      "seconds": 268,
       "why": {
         "class": "corpus-gap",
         "text": "The rule styles the bio paragraph of a profile. The mock API serves every profile with a null bio, so the paragraph is never rendered."
@@ -353,24 +353,24 @@
       "operator": "swapped-items",
       "rule": "swap-adjacent-objects",
       "file": "src/components/AppNavigation.tsx",
-      "line": 17,
-      "before": "    { name: 'global-feed', title: 'Home', display: 'all' },\n    { name: 'login', title: 'Sign in', display: 'anonym' },\n",
-      "after": "    { name: 'login', title: 'Sign in', display: 'anonym' },\n    { name: 'global-feed', title: 'Home', display: 'all' },\n",
+      "line": 21,
+      "before": "    { name: 'settings', title: 'Settings', display: 'authorized', icon: 'ion-gear-a' },\n    { name: 'profile', params: { username }, title: username || '', display: 'authorized' },\n",
+      "after": "    { name: 'profile', params: { username }, title: username || '', display: 'authorized' },\n    { name: 'settings', title: 'Settings', display: 'authorized', icon: 'ion-gear-a' },\n",
       "outcome": "caught",
       "firedBy": [
         "replica-strict",
         "structure"
       ],
-      "failing": 16,
+      "failing": 6,
       "firstFailing": [
-        "article@desktop-1280",
-        "home@desktop-1280",
-        "home-tag@desktop-1280",
-        "login@desktop-1280",
-        "not-found@desktop-1280"
+        "editor@desktop-1280",
+        "home-signed-in@desktop-1280",
+        "settings@desktop-1280",
+        "editor@galaxy-a22-5g",
+        "home-signed-in@galaxy-a22-5g"
       ],
       "observable": true,
-      "seconds": 353
+      "seconds": 219
     },
     {
       "id": "missing-a11y-label-3",
@@ -393,7 +393,7 @@
         "home-tag@desktop-1280"
       ],
       "observable": false,
-      "seconds": 353
+      "seconds": 268
     },
     {
       "id": "colour-token-3",
@@ -408,7 +408,7 @@
       "failing": 0,
       "firstFailing": [],
       "observable": false,
-      "seconds": 353,
+      "seconds": 219,
       "why": {
         "class": "corpus-gap",
         "text": "--brand-hover colours the hover state of buttons and links. The flow has no hover step."
@@ -427,7 +427,7 @@
       "failing": 0,
       "firstFailing": [],
       "observable": false,
-      "seconds": 353,
+      "seconds": 274,
       "why": {
         "class": "corpus-gap",
         "text": "The placeholder is on the comment form of the article page, shown only to a signed-in reader; the article is captured signed out."
@@ -455,7 +455,7 @@
         "register@galaxy-a22-5g"
       ],
       "observable": true,
-      "seconds": 455
+      "seconds": 219
     },
     {
       "id": "font-weight-4",
@@ -479,26 +479,28 @@
         "home-signed-in@galaxy-a22-5g"
       ],
       "observable": true,
-      "seconds": 455
+      "seconds": 274
     },
     {
       "id": "swapped-items-4",
       "operator": "swapped-items",
       "rule": "swap-adjacent-objects",
-      "file": "src/components/AppNavigation.tsx",
-      "line": 19,
-      "before": "    { name: 'register', title: 'Sign up', display: 'anonym' },\n    { name: 'create-article', title: 'New Post', display: 'authorized', icon: 'ion-compose' },\n",
-      "after": "    { name: 'create-article', title: 'New Post', display: 'authorized', icon: 'ion-compose' },\n    { name: 'register', title: 'Sign up', display: 'anonym' },\n",
-      "outcome": "missed",
-      "firedBy": [],
-      "failing": 0,
-      "firstFailing": [],
-      "observable": false,
-      "seconds": 455,
-      "why": {
-        "class": "equivalent",
-        "text": "The swap exchanges the Sign up and New Post links, which are filtered by the sign-in state and never appear in the same bar, so the rendered order is the same."
-      }
+      "file": "src/components/ArticlesListNavigation.tsx",
+      "line": 26,
+      "before": "    { name: 'global-feed', routeName: 'global-feed', title: 'Global Feed' },\n    { name: 'my-feed', routeName: 'my-feed', title: 'Your Feed' },\n",
+      "after": "    { name: 'my-feed', routeName: 'my-feed', title: 'Your Feed' },\n    { name: 'global-feed', routeName: 'global-feed', title: 'Global Feed' },\n",
+      "outcome": "caught",
+      "firedBy": [
+        "replica-strict",
+        "structure"
+      ],
+      "failing": 2,
+      "firstFailing": [
+        "home-signed-in@desktop-1280",
+        "home-signed-in@galaxy-a22-5g"
+      ],
+      "observable": true,
+      "seconds": 217
     },
     {
       "id": "missing-a11y-label-4",
@@ -508,16 +510,20 @@
       "line": 11,
       "before": " alt={article.author.username}",
       "after": "",
-      "outcome": "missed",
-      "firedBy": [],
-      "failing": 0,
-      "firstFailing": [],
+      "outcome": "caught",
+      "firedBy": [
+        "structure"
+      ],
+      "failing": 10,
+      "firstFailing": [
+        "home@desktop-1280",
+        "home-signed-in@desktop-1280",
+        "home-tag@desktop-1280",
+        "profile@desktop-1280",
+        "profile-favorites@desktop-1280"
+      ],
       "observable": false,
-      "seconds": 455,
-      "why": {
-        "class": "comparator-gap",
-        "text": "Same blind spot as missing-a11y-label-2: the author avatar in an article preview has no alt in the mutant and neither the element tree nor a screenshot differs."
-      }
+      "seconds": 265
     },
     {
       "id": "colour-token-4",
@@ -532,7 +538,7 @@
       "failing": 0,
       "firstFailing": [],
       "observable": false,
-      "seconds": 455,
+      "seconds": 217,
       "why": {
         "class": "corpus-gap",
         "text": "The colour is the hover background of a pagination link. The flow has no hover step."
@@ -556,11 +562,13 @@
         "editor@galaxy-a22-5g"
       ],
       "observable": true,
-      "seconds": 455
+      "seconds": 265
     }
   ],
   "environment": {
     "node": "v22.24.0",
-    "platform": "linux x64"
+    "platform": "linux x64",
+    "run": "https://github.com/farisbasha/rewrite-anything/actions/runs/51157192425",
+    "runner": "ubuntu26 20261214.36.1"
   }
 }

@@ -72,8 +72,8 @@ test('comments: CSS has only block comments (a URL is not a comment), SCSS also 
   assert.deepEqual(comments(scss, 'a.scss'), ['// note', '// more']);
 });
 
-test('comments: # in Python, Ruby and YAML; shell only after a space; docstrings stay code', () => {
-  assert.deepEqual(comments('x = "a#b"  # note\n"""doc # not"""', 'a.py'), ['# note']);
+test('comments: # in Python, Ruby and YAML; shell only after a space', () => {
+  assert.deepEqual(comments('x = "a#b"  # note', 'a.py'), ['# note']);
   assert.deepEqual(comments("puts 'a#b' # note", 'a.rb'), ['# note']);
   assert.deepEqual(comments('k: "#v" # note', 'a.yml'), ['# note']);
   assert.deepEqual(comments('echo ${#x} # note', 'a.sh'), ['# note']);
@@ -190,6 +190,8 @@ test('equivalent: other .type() calls are still planted', () => {
     typeSites("return reply.code(404).type('text/html; charset=utf-8').send('<p>x</p>');"),
     [1],
   );
+  // an earlier setter already chose another Content-Type, which would stay
+  assert.deepEqual(typeSites("res.set({ 'Content-Type': 'text/plain' }).type('text/html').send('x');"), [1]);
   // the type is not followed by send
   assert.deepEqual(typeSites("res.type('text/html');\nres.end('<p>x</p>');"), [1]);
 });
@@ -243,6 +245,7 @@ test('header-set-object: drops an Express res.set({ headers }) but never a model
       'src/app.ts': [
         'res.status(404).set({ "Content-Security-Policy": "default-src \'none\'", "X-Content-Type-Options": "nosniff" }).send("x");',
         'article.set({ title: body.title, description: body.description });',
+        'res.set({ "Cache-Control": "no-store" }).json({ a: 1 });',
         "// res.set({ 'Cache-Control': 'no-store' });",
       ].join('\n'),
     },
@@ -250,6 +253,9 @@ test('header-set-object: drops an Express res.set({ headers }) but never a model
   );
   assert.deepEqual(
     sites.map((s) => [s.line, s.after]),
-    [[1, '']],
+    [
+      [1, ''],
+      [3, ''],
+    ],
   );
 });

@@ -81,7 +81,7 @@ const BY_EXT: Record<string, Syntax> = {
   cs: C_LIKE,
   dart: C_LIKE,
   php: { ...C_LIKE, line: ['//', '#'], quotes: ["'", '"'] },
-  // Python docstrings are strings, not comments: a triple-quoted string is read as code (never skipped)
+  // Python: `#` only; triple-quoted strings are not tracked, so a `#` inside a multi-line one reads as a comment
   py: HASH,
   rb: HASH,
   yml: HASH,

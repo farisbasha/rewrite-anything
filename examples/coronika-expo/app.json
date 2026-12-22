@@ -70,7 +70,8 @@
             "buildReactNativeFromSource": true
           }
         }
-      ]
+      ],
+      "./plugins/with-light-widget-accent"
     ]
   }
 }

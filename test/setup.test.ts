@@ -129,7 +129,7 @@ describe('rwa setup', () => {
     assert.ok(HELP.indexOf(AGENT_START) > 0 && HELP.indexOf(AGENT_START) < HELP.indexOf('Usage'));
     for (const f of ['README.md', 'llms.txt']) {
       const t = read(repo, f);
-      const at = t.indexOf('rwa setup --to <target>');
+      const at = t.indexOf('setup --to <target>');
       assert.ok(at > 0, `${f} has no agent block`);
       assert.ok(at < t.indexOf('## How it works'), `${f}: the agent block is not before "How it works"`);
     }

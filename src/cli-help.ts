@@ -7,12 +7,12 @@ export const VERSION: string = JSON.parse(
 ).version;
 
 /** The first lines an agent reads (help, the README, the npm page, llms.txt): from a bare install to the loop. */
-export const AGENT_START = `If you are a coding agent asked to migrate an app with rewrite-anything, in the app's folder:
-  1. rwa setup --to <target>      rules, skills and MCP for the agent you run in; prints the next steps
-  2. rwa assess                   what the app is and which packs cover it
-  3. rwa start --to <target>      open the migration (the target from the request: fastify, nextjs, swiftui, ...)
-  4. rwa next                     do the step it prints, then run it again; ask the person only when it says so
-  No rwa on PATH: write npx -y rewrite-anything in its place.`;
+export const AGENT_START = `Using rewrite-anything on an app? If you are a coding agent asked to migrate, port or rewrite it with
+rewrite-anything, in the app's folder:
+  1. rwa setup --to <target>      (or npx -y rewrite-anything setup --to <target>) rules for the agent you run in;
+                                  prints the commands to run next: rwa assess, rwa start --to <target>, rwa next
+  2. rwa next                     do the step it prints, then run it again; ask the person only when it says so
+  The target comes from the request: fastify, nextjs, laravel, swiftui, axum, ... No rwa on PATH: npx -y rewrite-anything.`;
 
 /** Shown under the help until a user-level entry exists (`rwa setup --global`). */
 export const GLOBAL_TIP =

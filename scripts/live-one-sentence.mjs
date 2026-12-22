@@ -35,6 +35,7 @@ const { values, positionals } = parseArgs({
 });
 const work = path.resolve(values.work ?? 'one-sentence-work');
 const runs = path.join(work, 'runs');
+const OTHER = new RegExp(process.env.RWA_LIVE_OTHER ?? 'rwa-local|main-clone|new-oss');
 const RWA = /(^|[\s;&|(])(rwa|rewrite-anything)(\s|$)/;
 
 function run() {
@@ -69,7 +70,7 @@ function run() {
 
 function scoreOne(name) {
   const lines = fs.readFileSync(path.join(runs, `${name}.jsonl`), 'utf8').split('\n').filter(Boolean);
-  const out = { run: name, agent: 'claude', commands: [], skills: [], rwaCommands: 0 };
+  const out = { run: name, agent: 'claude', commands: [], skills: [], rwaCommands: 0, otherCheckout: false };
   for (const l of lines) {
     let o;
     try {
@@ -85,6 +86,8 @@ function scoreOne(name) {
       for (const c of o.message?.content ?? []) {
         if (c.type !== 'tool_use') continue;
         if (c.name === 'Skill') out.skills.push(c.input?.skill);
+        // a checkout of this repository elsewhere on the machine (a real user has none): such a run does not count
+        if (OTHER.test(JSON.stringify(c.input ?? {}))) out.otherCheckout = true;
         if (c.name === 'Bash' && RWA.test(c.input?.command ?? '')) {
           out.rwaCommands++;
           if (out.commands.length < 3) out.commands.push(c.input.command.replaceAll(work, '<work>').replaceAll(os.homedir(), '~').split('\n')[0].slice(0, 160));
@@ -97,7 +100,7 @@ function scoreOne(name) {
   }
   const state = path.join(runs, name, '.rewrite-anything');
   out.files = fs.existsSync(state) ? fs.readdirSync(state).sort() : [];
-  out.pass = out.rwaCommands > 0 && out.files.length > 0;
+  out.pass = out.rwaCommands > 0 && out.files.length > 0 && !out.otherCheckout;
   return out;
 }
 

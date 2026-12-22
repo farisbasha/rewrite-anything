@@ -52,8 +52,9 @@ export function contribBody(root: string, t: ContribTypes): string {
     return `| ${code(ty.id)} | ${ty.title} | ${read.join(', ') || '-'} | ${start}${api} | ${talk(ty)} |`;
   });
   return [
-    'Instructions for coding agents working on this repository (the `rwa` CLI, packs, docs). To use',
-    'rewrite-anything on your own project instead, run `npx rewrite-anything init` there (see docs/agents.md).',
+    'Using rewrite-anything on an app? Run `npx -y rewrite-anything setup --to <target>` in that app, then follow',
+    '`rwa next` (docs/agents.md); the rest of this file is for contributors to the rewrite-anything repository itself',
+    '(the `rwa` CLI, packs, docs).',
     '',
     kernel,
     '',

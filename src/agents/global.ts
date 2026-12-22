@@ -58,7 +58,8 @@ export const GLOBAL_BODY = body(
 );
 
 export function globalSkill(): string {
-  return `---\nname: ${GLOBAL_SKILL_NAME}\ndescription: ${GLOBAL_DESCRIPTION}\n---\n\n<!-- ${MANAGED} -->\n${GLOBAL_BODY}`;
+  // JSON quoting: the description has ": " in it, which a plain YAML scalar does not allow.
+  return `---\nname: ${GLOBAL_SKILL_NAME}\ndescription: ${JSON.stringify(GLOBAL_DESCRIPTION)}\n---\n\n<!-- ${MANAGED} -->\n${GLOBAL_BODY}`;
 }
 
 /** The section for a user-level instruction file (Codex AGENTS.md, GEMINI.md): the same text. */

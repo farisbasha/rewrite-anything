@@ -5,6 +5,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { describe, it } from 'node:test';
 
+import { parse } from 'yaml';
+
 import { BLOCK_START, MANAGED } from '../src/agents/files.js';
 import {
   agentHome,
@@ -28,7 +30,8 @@ const AGENTS_SKILL = '.agents/skills/rewrite-anything/SKILL.md';
 describe('rwa setup --global', () => {
   it('the skill is named for what the person says and starts with rwa setup', () => {
     const s = globalSkill();
-    assert.match(s, new RegExp(`^---\\nname: ${GLOBAL_SKILL_NAME}\\ndescription: `));
+    const front = parse(s.split('---\n')[1]);
+    assert.deepEqual(front, { name: GLOBAL_SKILL_NAME, description: GLOBAL_DESCRIPTION });
     assert.ok(s.includes(MANAGED));
     assert.match(GLOBAL_DESCRIPTION, /migrate this app to Fastify with rewrite-anything/);
     assert.match(GLOBAL_DESCRIPTION, /\brwa\b/);

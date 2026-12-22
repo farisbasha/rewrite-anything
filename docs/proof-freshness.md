@@ -18,6 +18,13 @@ Actions, **Proof schedule**, Run workflow, `kind: repro`, `pair: <id>`; a port t
 issue (the script opens at most one `proof-failed` issue per pack) and the next catalog build shows `demoted`; a
 green rerun closes the issue and clears the flag.
 
+A failure that is already known opens no issue. The script compares the scheduled run with the pack's newest maintainer
+proof (`kind: prove`) of the same application and surface in the ledger: when that proof failed too, and every finding kind
+of the scheduled run was already among its findings (category, the header or detail name, severity; waived findings left
+out; for screens, the screen and its status), the run repeats a written-up failure and is not a regression. The publish
+log says so; the pack's status is still computed from the ledger as before. A new kind, a higher severity, a run that could
+not run, or a pack whose newest proof passed still opens the issue.
+
 Only the original stays pinned in a fresh run: it is the reference. The port's stack is what moves.
 
 ### Web proofs in the schedule

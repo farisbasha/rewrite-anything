@@ -17,6 +17,13 @@ const issues = (await import(pathToFileURL(path.join(repo, 'scripts/proof-issues
   UNMAINTAINED_DAYS: number;
   // biome-ignore lint/suspicious/noExplicitAny: the script is plain JavaScript
   decide: (entries: any[], open: Map<string, number>) => any[];
+  // biome-ignore lint/suspicious/noExplicitAny: the script is plain JavaScript
+  findingKinds: (report: any) => Set<string>;
+  baselineOf: (
+    ledger: string,
+    meta: Record<string, unknown>,
+    self: string,
+  ) => { result: string; kinds: string[]; entry: string } | null;
   maintainersOf: (text: string) => string[];
   sweep: (
     // biome-ignore lint/suspicious/noExplicitAny: the script is plain JavaScript
@@ -25,7 +32,7 @@ const issues = (await import(pathToFileURL(path.join(repo, 'scripts/proof-issues
     now: Date,
   ) => { write: { marker: string }[]; remove: string[] };
 };
-const { ARCHIVED_DAYS, decide, maintainersOf, sweep, UNMAINTAINED_DAYS } = issues;
+const { ARCHIVED_DAYS, baselineOf, decide, findingKinds, maintainersOf, sweep, UNMAINTAINED_DAYS } = issues;
 
 const tmp = tmpRoot();
 after(() => fs.rmSync(tmp, { recursive: true, force: true }));
@@ -194,6 +201,116 @@ describe('scheduled failure issues (scripts/proof-issues.mjs)', () => {
     ]);
     assert.deepEqual(decide([{ pack: 'alpha-to-beta', kind: 'prove', result: 'pass' }], open), []);
     assert.deepEqual(decide([{ pack: 'alpha-to-beta', kind: 'prove', result: 'fail' }], new Map()), []);
+  });
+  // A report whose one result failed with the given findings ([category, id suffix, severity, waived?]).
+  const failing = (fs_: [string, string, string, boolean?][]) => ({
+    results: [
+      { id: 'a', status: 'pass', metrics: { findings: [] } },
+      {
+        id: 'b',
+        status: 'close',
+        metrics: {
+          findings: fs_.map(([category, detail, severity, waived], i) => ({
+            id: `response:step-${i}:${category}${detail ? `:${detail}` : ''}`,
+            category,
+            severity,
+            summary: 'x',
+            ...(waived ? { waiver: 'w' } : {}),
+          })),
+        },
+      },
+    ],
+  });
+  it('finding kinds: category, header name and severity, waived findings left out, screens without findings by id', () => {
+    assert.deepEqual(
+      [
+        ...findingKinds(
+          failing([
+            ['header', 'vary', 'low'],
+            ['header', 'vary', 'low'],
+            ['value', '', 'medium'],
+            ['cascade', '', 'low', true],
+          ]),
+        ),
+      ],
+      ['header:vary@low', 'value@medium'],
+    );
+    assert.deepEqual(
+      [...findingKinds({ results: [{ id: 'dashboard', status: 'fail', metrics: { inkMatch: 92 } }] })],
+      ['result:dashboard@fail'],
+    );
+  });
+  it('a scheduled failure with the same finding kinds as the failing newest proof is known: no issue', () => {
+    const baseline = {
+      result: 'fail',
+      kinds: ['header:vary@low', 'header:expires@low'],
+      entry: 'alpha-to-beta/p',
+    };
+    const e = { pack: 'alpha-to-beta', kind: 'repro', result: 'fail', baseline };
+    assert.deepEqual(decide([{ ...e, kinds: ['header:vary@low'] }], new Map()), [
+      { type: 'known', pack: 'alpha-to-beta', kind: 'repro', baseline: 'alpha-to-beta/p' },
+    ]);
+    const opens = [{ type: 'open', pack: 'alpha-to-beta', kind: 'repro', result: 'fail' }];
+    // a new kind, a higher severity, a passing newest proof, no newest proof, or a run that could not run: an issue
+    assert.deepEqual(decide([{ ...e, kinds: ['header:vary@low', 'value@medium'] }], new Map()), opens);
+    assert.deepEqual(decide([{ ...e, kinds: ['header:vary@medium'] }], new Map()), opens);
+    assert.deepEqual(
+      decide([{ ...e, kinds: ['header:vary@low'], baseline: { ...baseline, result: 'pass' } }], new Map()),
+      opens,
+    );
+    assert.deepEqual(decide([{ ...e, kinds: ['header:vary@low'], baseline: null }], new Map()), opens);
+    assert.deepEqual(decide([{ ...e, kinds: [] }], new Map()), opens);
+    assert.deepEqual(decide([{ ...e, result: 'error', kinds: ['header:vary@low'] }], new Map()), [
+      { type: 'open', pack: 'alpha-to-beta', kind: 'repro', result: 'error' },
+    ]);
+  });
+  it('the baseline is the newest maintainer proof of the same application and surface, not a pull request port', () => {
+    const d = path.join(tmp, 'baseline');
+    const put = (folder: string, meta: object, report: object) => {
+      fs.mkdirSync(path.join(d, 'alpha-to-beta', folder), { recursive: true });
+      const m = { pack: 'alpha-to-beta', surface: 'api', report: { file: 'report.json' }, ...meta };
+      fs.writeFileSync(path.join(d, 'alpha-to-beta', folder, 'meta.json'), JSON.stringify(m));
+      fs.writeFileSync(path.join(d, 'alpha-to-beta', folder, 'report.json'), JSON.stringify(report));
+    };
+    const vary = failing([['header', 'vary', 'low']]);
+    put(
+      '1-old',
+      { kind: 'prove', result: 'pass', recorded: '2026-12-17T00:00:00Z', port: {} },
+      { results: [] },
+    );
+    put('2-prove', { kind: 'prove', result: 'fail', recorded: '2026-12-18T00:00:00Z', port: {} }, vary);
+    put(
+      '3-pr',
+      { kind: 'prove', result: 'pass', recorded: '2026-12-19T00:00:00Z', port: { pr: 7 } },
+      { results: [] },
+    );
+    put(
+      '4-cancel',
+      { kind: 'prove', result: 'cancelled', recorded: '2026-12-19T01:00:00Z', port: {} },
+      { results: [] },
+    );
+    put(
+      '5-web',
+      { kind: 'prove', result: 'pass', surface: 'web', recorded: '2026-12-19T02:00:00Z', port: {} },
+      { results: [] },
+    );
+    put(
+      '6-app',
+      { kind: 'prove', result: 'pass', app: 'two', recorded: '2026-12-19T03:00:00Z', port: {} },
+      { results: [] },
+    );
+    put('7-repro', { kind: 'repro', result: 'fail', recorded: '2026-12-21T00:00:00Z', port: {} }, vary);
+    const self = { pack: 'alpha-to-beta', surface: 'api', kind: 'repro' };
+    assert.deepEqual(baselineOf(d, self, 'alpha-to-beta/7-repro'), {
+      result: 'fail',
+      kinds: ['header:vary@low'],
+      entry: 'alpha-to-beta/2-prove',
+    });
+    assert.equal(
+      baselineOf(d, { ...self, app: 'two' }, 'alpha-to-beta/7-repro')?.entry,
+      'alpha-to-beta/6-app',
+    );
+    assert.equal(baselineOf(path.join(tmp, 'no-ledger'), self, 'x'), null);
   });
   it('maintainer handles come from the manifest list', () => {
     assert.deepEqual(

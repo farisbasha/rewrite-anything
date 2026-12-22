@@ -18,7 +18,9 @@ namespace Xappy.Platforms.Android
     {
         public static void Relayout(IView child)
         {
-            if (child.Handler is not IPlatformViewHandler handler || handler.PlatformView is not AView view)
+            // the view the parent holds: the wrapper (shadow, clip, border, a Material text field's container) when
+            // there is one, as PlatformArrange lays out ToPlatform()
+            if (child.Handler is not IPlatformViewHandler handler || (handler.ContainerView ?? handler.PlatformView) is not AView view)
                 return;
             var context = handler.MauiContext?.Context;
             var frame = child.Frame;

@@ -156,12 +156,17 @@ pub fn gensalt() -> String {
     out
 }
 
+/// The bytes passlib hashes: the stored salt and the password, as UTF-8.
+fn secret_bytes(salted: &str) -> &[u8] {
+    salted.as_bytes()
+}
+
 /// `pwd_context.hash(salt + password)`; `None` is passlib's error for a NUL byte (an unhandled exception, 500).
 pub fn hash_password(salted: &str) -> Option<String> {
     if salted.contains('\0') {
         return None;
     }
-    bcrypt::hash(salted.as_bytes(), 12).ok()
+    bcrypt::hash(secret_bytes(salted), 12).ok()
 }
 
 /// `pwd_context.verify(salt + password, hashed)`; `Err` is passlib's NUL error.
@@ -169,5 +174,5 @@ pub fn verify_password(salted: &str, hashed: &str) -> Result<bool, ()> {
     if salted.contains('\0') {
         return Err(());
     }
-    Ok(bcrypt::verify(salted.as_bytes(), hashed).unwrap_or(false))
+    Ok(bcrypt::verify(secret_bytes(salted), hashed).unwrap_or(false))
 }

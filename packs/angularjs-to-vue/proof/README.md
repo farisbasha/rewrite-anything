@@ -15,6 +15,10 @@ Hosted run on the port's branch: [web-proof.yml run 50980673668](https://github.
 (ink match 100) and the console check, no waiver. Noise floor of the original against itself: 0 px in all 52. A run on a branch never
 writes the ledger.
 
+Ledger run from `main`: [web-proof.yml run 50987710126](https://github.com/farisbasha/rewrite-anything/actions/runs/50987710126)
+(the port as merged in #886, 22 December 2026): **pass, 52 of 52**, 0 differing pixels, no waiver, attested; the report is
+[results/ledger-50987710126.proof-report.v0.json](results/ledger-50987710126.proof-report.v0.json).
+
 | State | Desktop: elements matched | Phone: elements matched | Both viewports |
 |---|---|---|---|
 | article | 37 | 40 | pass, 0 px |

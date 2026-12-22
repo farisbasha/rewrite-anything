@@ -106,7 +106,18 @@ export interface CaptureFlowOptions {
   console?: boolean;
   /** After each state, load its address once more with JavaScript off and write that into `<outDir>/no-js/`: what the server sent. */
   noJs?: boolean;
+  /** Where a warning about the capture goes (default: stderr). Called at most once per kind per capture. */
+  warn?: (message: string) => void;
 }
+
+/**
+ * A Vue 3 application on the page: Vue 3 sets `__vue_app__` on the element it mounts to. With a frozen clock its click handling can
+ * skip a nested listener (docs/web-proofs.md, "Vue 3 and the frozen clock").
+ */
+const HAS_VUE3 = `(() => { try { return [...document.querySelectorAll('*')].some((e) => e.__vue_app__ !== undefined); } catch { return false; } })()`;
+
+export const VUE3_FROZEN_CLOCK_WARNING =
+  'this page is a Vue 3 application and the clock is frozen: Vue 3 skips a click handler when a listener of a child handled the same event before it (it compares Date.now() stamps), so a state after a click can differ from what a person sees. If a click on a link inside a menu or dropdown does not close it, put "clock": "running" in the flow file. See docs/web-proofs.md, "Vue 3 and the frozen clock".';
 
 export async function captureFlow(o: CaptureFlowOptions): Promise<Record<string, ElementTree>> {
   const profile = o.profile ?? PROFILES[o.device ?? 'galaxy-a22-5g'];
@@ -122,6 +133,8 @@ export async function captureFlow(o: CaptureFlowOptions): Promise<Record<string,
           ...(o.flow.clock ? { clock: o.flow.clock } : {}),
         }
       : o.determinism;
+  const frozen = determinism !== false && determinism?.clock !== 'running';
+  let warnedVue3 = false;
   try {
     for (const state of o.flow.states) {
       // an earlier capture of this state must not stand in for one that fails now
@@ -132,6 +145,10 @@ export async function captureFlow(o: CaptureFlowOptions): Promise<Record<string,
       try {
         await s.goto(base + (state.start ?? o.flow.start ?? '/'));
         for (const a of state.actions ?? []) {
+          if (frozen && !warnedVue3 && ('tap' in a || 'click' in a) && (await s.eval<boolean>(HAS_VUE3))) {
+            warnedVue3 = true;
+            (o.warn ?? ((m) => console.error(`warning: ${m}`)))(VUE3_FROZEN_CLOCK_WARNING);
+          }
           if ('tap' in a) await s.tapText(a.tap, a.nth ?? 0);
           else if ('click' in a) await s.clickSelector(a.click);
           else if ('type' in a) await s.type(a.type.selector, a.type.text);

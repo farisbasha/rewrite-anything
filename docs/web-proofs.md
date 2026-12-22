@@ -227,6 +227,18 @@ and transitions are switched off for the capture and are not affected. For such 
 the clock starts at `now` (or the default date) on each page load and runs at real speed, and a `wait` after the action lets the
 animation finish. A page that shows seconds or a live timer then differs between two captures; the noise floor shows it.
 
+## Vue 3 and the frozen clock
+
+Vue 3's event wrapper stamps each event with `Date.now()` the first time a Vue listener sees it, and skips a later listener whose own
+`Date.now()` stamp is not earlier. With a frozen clock every stamp is equal, so when a child's Vue listener handles a click first (a
+`<router-link>`), a parent's `@click` (a dropdown that closes itself) never runs. A person never sees this; only a capture under the
+frozen clock does. Vue 2 compares the event's real `timeStamp` and is not affected. A state reached by a click on an element with nested
+Vue 3 listeners can therefore differ from what a person sees, on the Vue 3 side only.
+
+When a flow with a `tap` or `click` runs on a Vue 3 page under the frozen clock, `rwa web capture` prints one warning. The remedy is
+`"clock": "running"` in the flow file (see above for what a running clock costs). The clock itself is not changed: a captured Vue 3
+state under the default clock stays as it was. Other code that compares `Date.now()` stamps behaves the same way and is not detected.
+
 A flow with an action the driver does not know (a misspelt verb, `hover`) is refused when it is read; before, the action was skipped
 and the state was captured without it.
 

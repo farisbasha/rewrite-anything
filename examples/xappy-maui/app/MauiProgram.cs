@@ -33,6 +33,7 @@ namespace Xappy
                     handlers.AddHandler<BoxView, Handlers.FormsBoxViewHandler>();
                     handlers.AddHandler<Shell, Platforms.Android.XappyShellRenderer>();
                     handlers.AddHandler<Frame, Platforms.Android.FormsFrameRenderer>();
+                    handlers.AddHandler<ContentView, Platforms.Android.FormsContentViewHandler>();
                     // Visual="Material" (Xamarin.Forms.Visual.Material): the Material renderers as handlers
                     handlers.AddHandler<Entry, Platforms.Android.Material.MaterialEntryHandler>();
                     handlers.AddHandler<Editor, Platforms.Android.Material.MaterialEditorHandler>();
@@ -58,6 +59,12 @@ namespace Xappy
                 handler.PlatformView.SetMinHeight(0);
                 handler.PlatformView.SetMinimumWidth(0);
                 handler.PlatformView.SetMinimumHeight(0);
+            });
+            // RadioButton with a ControlTemplate: no description made from its content (see FormsRadioButtonAccessibility)
+            Microsoft.Maui.Handlers.RadioButtonHandler.Mapper.AppendToMapping("Semantics", (handler, view) =>
+            {
+                if (view is RadioButton radio && handler.PlatformView is global::Android.Views.View platformView)
+                    Platforms.Android.FormsRadioButtonAccessibility.Apply(platformView, radio);
             });
             // Grid and StackLayout place children that are not Fill as Xamarin.Forms did (FormsLayoutManagers.cs)
             Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddSingleton<Microsoft.Maui.Controls.ILayoutManagerFactory, FormsLayoutManagerFactory>(builder.Services);

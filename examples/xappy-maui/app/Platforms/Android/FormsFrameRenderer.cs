@@ -15,6 +15,7 @@ namespace Xappy.Platforms.Android
     // content by its 1 dp border width as well whenever BorderColor is set (Frame.CrossPlatformMeasure and
     // CrossPlatformArrange add IBorderElement.BorderWidth to the padding). This renderer measures and arranges the
     // content at the padding alone, as the original did; everything else (border, corner, shadow, clip) stays MAUI's.
+    // The content is then placed as Xamarin.Forms' ContentView placed it, in Xamarin.Forms' pixels (OnLayout).
     public class FormsFrameRenderer : FrameRenderer
     {
         public FormsFrameRenderer(Context context) : base(context)
@@ -48,7 +49,20 @@ namespace Xappy.Platforms.Android
                 return;
             }
 
-            ((IContentView)frame).ArrangeContent(new Rect(0, 0, Context.FromPixels(r - l), Context.FromPixels(b - t)));
+            var bounds = new Rect(0, 0, Context.FromPixels(r - l), Context.FromPixels(b - t));
+            ((IContentView)frame).ArrangeContent(bounds);
+            // Xamarin.Forms' Frame is a ContentView: TemplatedView.LayoutChildren put the content with
+            // Layout.LayoutChildIntoBoundingRegion in the padded area, where a Fill content takes the whole area less its
+            // margin whatever its size request. MAUI's ComputeFrame centres a Fill content that has an explicit size, so
+            // a 100 dp wide content with a 4 dp margin sat 4 dp left of where the original drew it.
+            if (((IContentView)frame).PresentedContent is IView content)
+            {
+                var padding = frame.Padding;
+                var region = new Rect(padding.Left, padding.Top,
+                    Math.Max(0, bounds.Width - padding.HorizontalThickness), Math.Max(0, bounds.Height - padding.VerticalThickness));
+                FormsLayoutManagerFactory.Place(content, FormsLayoutManagerFactory.FormsFrame(content, region));
+                FormsPixels.Relayout(content);
+            }
             ClipBounds = frame.IsClippedToBounds ? new ARect(0, 0, r - l, b - t) : null;
         }
 

@@ -16,7 +16,8 @@ namespace Xappy
     // desired size. These managers let MAUI's own grid and stack managers lay out as before and then move each child that
     // is not Fill to where Xamarin.Forms put it. The cell is the one MAUI arranged the child in: for a Grid it is read
     // from GridLayoutManager's grid structure (GetCellBoundsFor), for a stack it is the stack's width (or height) and the
-    // child's own run along the stack.
+    // child's own run along the stack. Then every child, Fill or not, is laid out again in pixels with Xamarin.Forms'
+    // rounding (FormsPixels).
     public sealed class FormsLayoutManagerFactory : ILayoutManagerFactory
     {
         public ILayoutManager CreateLayoutManager(Layout layout) => layout switch
@@ -58,6 +59,14 @@ namespace Xappy
             child.Handler?.PlatformArrange(frame);
         }
 
+        // every child in pixels as Xamarin.Forms' VisualElementTracker put it (Platforms/Android/FormsPixels.cs)
+        internal static void RelayoutAll(System.Collections.Generic.IEnumerable<IView> children)
+        {
+            foreach (var child in children)
+                if (child.Visibility != Visibility.Collapsed)
+                    Platforms.Android.FormsPixels.Relayout(child);
+        }
+
         static double Factor(LayoutAlignment alignment) => alignment switch
         {
             LayoutAlignment.Center => 0.5,
@@ -91,6 +100,7 @@ namespace Xappy
                 var cell = (Rect)s_cellBounds.Invoke(structure, new object[] { child, bounds.Left, bounds.Top });
                 FormsLayoutManagerFactory.Place(child, FormsLayoutManagerFactory.FormsFrame(child, cell));
             }
+            FormsLayoutManagerFactory.RelayoutAll(Grid);
             return size;
         }
     }
@@ -116,7 +126,10 @@ namespace Xappy
             var children = ((Microsoft.Maui.ILayout)_layout).ToList();
             // a stack with an AndExpand child is laid out by MAUI's AndExpandLayoutManager in a grid of its own
             if (children.OfType<View>().Any(v => v.HorizontalOptions.Expands || v.VerticalOptions.Expands))
+            {
+                FormsLayoutManagerFactory.RelayoutAll(children);
                 return size;
+            }
             var padding = _layout.Padding;
             var vertical = _vertical();
             foreach (var child in children)
@@ -147,6 +160,7 @@ namespace Xappy
                     : new Rect(frame.X, formsFrame.Y, frame.Width, formsFrame.Height);
                 FormsLayoutManagerFactory.Place(child, formsFrame);
             }
+            FormsLayoutManagerFactory.RelayoutAll(children);
             return size;
         }
     }

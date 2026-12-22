@@ -124,6 +124,7 @@ namespace Xappy
                             item.Frame = cell;
                             item.Handler?.PlatformArrange(cell);
                         }
+                        Platforms.Android.FormsPixels.Relayout(item);
                         count++;
                     }
                 }

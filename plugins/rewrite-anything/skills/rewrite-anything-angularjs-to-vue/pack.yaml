@@ -12,7 +12,7 @@ from:
 to:
   framework: vue
   platform: web
-  tested_versions: ["Vue 3.5 with Vue Router 5, Pinia 4 and Vite 8 (planned in proof/PREREG.md; set to the built versions with the port)"]
+  tested_versions: ["Vue 3.5.48 (<script setup>, whitespace preserved), Vue Router 5.7.6 (hash history), Pinia 4.1.1, Vite 8.4.4, marked 18.4.2", "headless Chrome (same build as the original)"]
 profiles: []
 driver: web
 comparator: structural
@@ -36,4 +36,5 @@ commands:
   - run: npx rewrite-anything web compare out/desktop/angularjs out/desktop/vue --noise out/desktop/angularjs,out/desktop/angularjs-b
     purpose: Structural check (texts, controls, order, geometry, colours) with the noise floor from a second capture of the original.
 # Status is never typed here: it is computed from the proof ledger (docs/proof-ledger.md).
-proof: {}
+proof:
+  report: proof/results/branch-50980673668.proof-report.v0.json   # the hosted run on the port's branch; the ledger entry comes from the run on main

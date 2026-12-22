@@ -69,6 +69,13 @@ difference, one entry. Card `harness/contrib/pack/3-port.md`.
   (`src/lib/emptyHref.js`, `v-empty-href` on the pagination link). Only the pagination nests an empty-`href` link in an element
   with a click handler (checked: every `ng-click` of the original's templates). Rule `forms.08` amended.
 
+- 13. Second hosted run, web-proof.yml 50851402518 on `1e672b63` (entry 12's fix): **52 of 52 pass**, 0 px, no waiver. After the
+  rebase on main (`d118abaa`, no change to the pack) the run 50980673668 again passed 52 of 52; that report is committed.
+- 14. Planted defects, web-mutants.yml 50980590911 on `d118abaa`: control passes, 23 of 27 caught. `buttons-whitespace-dropped` was
+  pre-registered as caught and is missed. Reading the original: `components/buttons/follow-btn.html` ends with `</button>` and a
+  newline, so `<follow-btn>` holds its own trailing whitespace node, which the port keeps (`vite/ng-whitespace.js`); that node draws
+  the gap between the two buttons whether or not the text between `<follow-btn>` and `<favorite-btn>` is there. The row stays a miss.
+
 ## Turned into rules
 
 - routing.12: from entry 1
@@ -82,8 +89,10 @@ difference, one entry. Card `harness/contrib/pack/3-port.md`.
 - routing.08: amended from entry 8
 - routing.12: amended from entry 9
 - forms.08: amended from entry 12
+- check.01: amended from entry 14
 
 ## Not turned into rules
 
 - Entry 10: rule `http.05` already says what to do; the entry records how the port meets it.
 - Entry 11: a fact of this original, not of AngularJS.
+- Entry 13: a result, no new behaviour to port.

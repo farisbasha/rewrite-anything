@@ -10,5 +10,10 @@ Pre-registration: [proof/PREREG.md](../../proof/PREREG.md).
 | `assets/main.css` | judge job | the stylesheet the original links, from the web archive (its host answers 404) |
 | `flow.json` | both capture steps | the 26 states of the pre-registration |
 | `mock-api/` | both capture steps | the offline Conduit API of `angularjs-to-angular` (fixtures of mutoe/vue3-realworld-example-app, MIT) |
+| `web-proof.json` | the workflow | the manifest: both devices, the mock on port 18095, the pinned original, the console check |
+| `build-port.sh` | build-port job | `npm ci` and `npm run build` in `port/` (copy `main.css`, `vite build`) |
+| `port/` | | the Vue 3.5 port: Vue Router 5, Pinia, Vite; `MAPPING.md` and `PORT-NOTES.md` say where each piece comes from |
+| `gate.sh` | you, locally | the whole proof on one machine: build both, capture twice, judge, summarise |
+| `mutants.sh` | `web-mutants.yml` | the control and the 27 planted defects of the pre-registration, one per copy of the port |
 
-The manifest (`web-proof.json`), the port, its build script and the planted defects come with the port.
+Result: [proof/README.md](../../proof/README.md). Planted defects: [proof/DEFECTS.md](../../proof/DEFECTS.md).

@@ -45,6 +45,22 @@ describe('plan', () => {
     assert.ok(!packSources(fake('react-web', ['vite'])).includes('cra'));
   });
 
+  it('a React app with class components is offered the packs that start from react-class', () => {
+    const app = copy('react-cra');
+    fs.mkdirSync(path.join(app, 'src/components'));
+    fs.writeFileSync(
+      path.join(app, 'src/components/App.js'),
+      "import React from 'react';\n\nclass App extends React.Component {\n  render() {\n    return <h1>app</h1>;\n  }\n}\n",
+    );
+    const [withClasses] = detectStacks(app).stacks;
+    assert.ok(withClasses.features.includes('class-components'));
+    assert.ok(withClasses.evidence.some((e) => e.file === 'src/components/App.js'));
+    assert.ok(packSources(withClasses).includes('react-class'));
+    const [withoutClasses] = detectStacks(fx('react-cra')).stacks;
+    assert.ok(!withoutClasses.features.includes('class-components'));
+    assert.ok(!packSources(withoutClasses).includes('react-class'));
+  });
+
   it('a Next.js app with API routes gets app, web and api targets with packs and exact commands', () => {
     const plan = buildPlan(detectStacks(fx('nextjs')));
     const s = plan.stacks[0];

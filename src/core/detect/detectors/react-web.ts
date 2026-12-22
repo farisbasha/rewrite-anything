@@ -1,6 +1,14 @@
+import { ev, filesMatching } from '../lib.js';
 import type { Detector } from '../types.js';
 import { found, jsDep, jsMatch } from './js-common.js';
 
+// A class component: `class X extends Component`, `React.Component`, `PureComponent` (with or without TypeScript generics).
+const CLASS_COMPONENT = /\bclass\s+\w+\s+extends\s+(?:React\.)?(?:Pure)?Component\b/;
+
+/**
+ * React on the web (Vite, Create React App, webpack, Parcel). Source files with class components add the feature
+ * `class-components`, which offers the packs that start from `react-class` (class components to hooks).
+ */
 export const reactWeb: Detector = {
   id: 'react-web',
   title: 'React (web)',
@@ -17,7 +25,8 @@ export const reactWeb: Detector = {
         ? 'create-react-app'
         : jsDep(v, 'webpack', 'parcel');
     const router = jsDep(v, 'react-router', 'react-router-dom', '@tanstack/react-router', 'wouter');
-    return jsMatch(v, {
+    const classes = filesMatching(v, ['.js', '.jsx', '.ts', '.tsx'], CLASS_COMPONENT, 3);
+    const m = jsMatch(v, {
       deps: ['react'],
       kind: 'web-app',
       platforms: ['web'],
@@ -32,8 +41,15 @@ export const reactWeb: Detector = {
       routes: { source: 'rwa-routes', files: [], command: 'rwa routes .' },
       portFiles: ['vite.config.ts', 'vite.config.js'],
       defaultPort: bundler === 'vite' ? 5173 : 3000,
-      features: [...(bundler ? [bundler] : []), ...(router ? [router] : [])],
+      features: [
+        ...(bundler ? [bundler] : []),
+        ...(router ? [router] : []),
+        ...(classes.length ? ['class-components'] : []),
+      ],
       extra: found(v, 'bundler config', 'vite.config.ts', 'vite.config.js', 'vite.config.mjs'),
     });
+    // evidence only: the class files do not change how sure the detector is that this is React
+    m?.evidence.push(...classes.map((f) => ev(f, 'class component (extends Component)')));
+    return m;
   },
 };

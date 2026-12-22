@@ -62,6 +62,12 @@ Locally only `tsc --noEmit` ran, in the porter's folder.
    since an interceptor never sees them); `guard-401-on-bad-token` and `guard-401-on-optional` turn the token error
    into the 401 a guard would answer; `etag-on` removes `disable('etag')`, which changes nothing here because the
    adapter writes with `res.end` (the prediction was already a miss). See PREREG.md "Amendments" and DEFECTS.md.
+7. **Defect run: 15 of 20 caught, one wrong prediction** (run 50988353228). The four predicted misses were missed.
+   `count-as-string` was predicted caught and missed: its patch removed `Number()` around `a.num_favorites`, but
+   `core/db.ts` sets `types.setTypeParser(20, ...)`, so node-postgres already returns every int8 as a number and the
+   answer did not change. Kept as a miss; replanted as `count-as-string-replanted` (`String(...)`, the value a port
+   without the parser sends) and run alone: caught, 43 findings (run 51032772992). The global parser is the reason
+   for `data.02`'s wording: parse int8 once, or wrap each count.
 
 ## Turned into rules
 
@@ -81,7 +87,7 @@ Locally only `tsc --noEmit` ran, in the porter's folder.
 - `requests.01`: from entry 1
 - `requests.04`: from entry 1
 - `auth.02`: from entry 1
-- `data.02`: from entry 1
+- `data.02`: from entries 1 and 7
 - `build.03`: from entry 4
 
 ## Not turned into rules

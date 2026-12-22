@@ -16,7 +16,9 @@ tables with the named checks `sessions` and `users_without_session`; 46 access-m
 Noise floor: 0 of 417 requests differ between two runs of the original. Side effects: 31 captured on each side (mail
 and webhook calls), the same. The first port (run 50850566639, commit 4b5ba776) also gave 470 of 470 but did not have
 the registered NestJS structure; it is not the reported result (PORT-LOG entry 2).
-DEFECTS_LINE
+Planted defects (hosted runs 50988353228 and 51032772992): 15 of the 20 registered defects caught, the 4 predicted
+misses missed, and one wrong prediction (`count-as-string`: the patch changed nothing in this port; replanted and
+caught), see [DEFECTS.md](DEFECTS.md).
 
 ## Not covered
 

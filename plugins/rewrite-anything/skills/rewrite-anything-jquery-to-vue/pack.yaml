@@ -12,7 +12,7 @@ from:
 to:
   framework: vue
   platform: web
-  tested_versions: ["Vue 3.5 (planned, not yet tested: pre-registration only)", "Vite 6"]
+  tested_versions: ["Vue 3.5.48 (<script setup>, SSR prerender for two pages)", "Vite 6.4", "headless Chrome (same build as the original)"]
 profiles: []
 driver: web
 comparator: structural
@@ -30,4 +30,5 @@ commands:
   - run: npx rewrite-anything doctor
     purpose: Check the machine before the first port.
 # Status is never typed here: it is computed from the proof ledger (docs/proof-ledger.md).
-proof: {}
+proof:
+  report: proof/results/preview-51159815564.proof-report.v0.json   # hosted preview on the pull request branch, not a ledger run

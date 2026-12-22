@@ -44,9 +44,9 @@ Ids are short; the full id is `jquery-to-vue/<id>`. Cite them in your mapping ro
 | [checklists/done-when.md](checklists/done-when.md) | prove, signoff | all | `done-when.*` (5) |
 | [checklists/per-unit.md](checklists/per-unit.md) | port, fix | all | `per-unit.*` (5) |
 | [checklists/pre-port.md](checklists/pre-port.md) | plan, scaffold | all | `pre-port.*` (7) |
-| [mappings/dom-and-events.md](mappings/dom-and-events.md) | port, fix | all | `dom.*` (19) |
+| [mappings/dom-and-events.md](mappings/dom-and-events.md) | port, fix | all | `dom.*` (22) |
 | [mappings/ajax.md](mappings/ajax.md) | port, fix | all | `ajax.*` (9) |
-| [mappings/fades.md](mappings/fades.md) | port, fix | all | `fade.*` (9) |
+| [mappings/fades.md](mappings/fades.md) | port, fix | all | `fade.*` (10) |
 | [mappings/plugins.md](mappings/plugins.md) | port, fix | all | `plugins.*` (8), `carousel.*` (1), `modal.*` (1), `validation.*` (1) |
 | [mappings/state.md](mappings/state.md) | port, fix | all | `state.*` (9) |
 

@@ -49,6 +49,15 @@ Written while preparing the pre-registration and, later, during the port. The fi
 12. The dashboard's panels are `v-show` elements inside `<Transition :css="false">` with JavaScript hooks that fade like jQuery
     (`src/fade.ts`): three transitions, so the table's fade-out and the form's fade-in run at once (`fade.04`, `fade.07`).
 13. Built with vue-tsc, Vite 6.4.6, Vue 3.5.48 and @vitejs/plugin-vue 5.2.4 (node 22, macOS) before any capture; no browser was run.
+14. First complete hosted preview (run 51159815564, GitHub-hosted ubuntu, Chrome 159.0.8154.58, judge and port at the branch):
+    36 of 36, structure, replica at the original's noise floor (0 px) and console, nothing changed after it. The port's own two
+    captures at phone size differed once ("noise: galaxy-a22-5g/port captures differ (attempt 1)"), and the capture step took them
+    again; the run does not say which state. Kept as it is.
+15. Second hosted preview of the same port (run 51165974717): 36 of 36, noise floor 0 px, and no retry of the port's captures.
+    Entry 14's retry did not come back; not explained.
+16. Planted defects (hosted run 51165982593): 11 of 16 caught, control passes. `out-in-fades` (the fade-in started after the
+    fade-out, as `mode="out-in"` does) was missed: both versions end before the flow's capture 900 ms after the click. A timing rule
+    is only proven by a state captured while the fades run.
 
 ## Turned into rules
 
@@ -62,6 +71,7 @@ Written while preparing the pre-registration and, later, during the port. The fi
 - dom.22: from entry 11
 - fade.04: from entry 12
 - fade.07: from entry 12
+- fade.10: from entry 16
 
 ## Not turned into rules
 
@@ -69,3 +79,4 @@ Written while preparing the pre-registration and, later, during the port. The fi
 - Entry 5: a property of the judge, not of the pair.
 - Entry 6: how this proof was run, not a rule.
 - Entry 13: a build, not a rule.
+- Entries 14 and 15: results, not rules.

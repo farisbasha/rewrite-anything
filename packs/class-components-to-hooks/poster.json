@@ -1,0 +1,7 @@
+{
+  "title": "React class components to React function components",
+  "subtitle": "Lifecycles become effects, setState becomes useState. Same store, router and build; same browser on both sides.",
+  "from": { "label": "React class components" },
+  "to": { "label": "React function components" },
+  "example": "RealWorld Conduit (React + Redux)"
+}

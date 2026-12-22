@@ -1,0 +1,351 @@
+{
+  "start": "/",
+  "states": [
+    {
+      "name": "home",
+      "note": "global feed page 1 of 2 (10 previews), popular tags, signed-out banner: Home loads in componentWillMount"
+    },
+    {
+      "name": "home-tag",
+      "actions": [
+        {
+          "click": ".sidebar .tag-list a:first-child"
+        }
+      ],
+      "note": "a tap on a popular tag: the tag tab is added and the tag feed (5 articles) replaces the list"
+    },
+    {
+      "name": "home-page-2",
+      "actions": [
+        {
+          "click": ".pagination .page-item:nth-child(2) .page-link"
+        }
+      ],
+      "note": "the pagination's page 2: offset 10, the two oldest articles, link 2 active"
+    },
+    {
+      "name": "unknown-route",
+      "start": "/no-such-page",
+      "note": "an address no route matches: App renders the header and an empty Switch"
+    },
+    {
+      "name": "article",
+      "start": "/article/how-to-train-your-dragon",
+      "note": "article route: Markdown body (heading, list, quote, code), tags, meta, two comments, the signed-out comment prompt"
+    },
+    {
+      "name": "article-from-list",
+      "actions": [
+        {
+          "click": "a.preview-link[href=\"/article/notes-on-sourdough\"]"
+        }
+      ],
+      "note": "a click on a preview: Home unmounts (its unload action) and Article mounts (its load action) in one navigation"
+    },
+    {
+      "name": "profile",
+      "start": "/@anna",
+      "note": "profile route, My Articles tab: avatar, bio, the Follow button, the author's articles"
+    },
+    {
+      "name": "profile-favorites",
+      "start": "/@anna/favorites",
+      "note": "the Favorited Articles route: ProfileFavorites, a subclass of Profile that overrides componentWillMount and renderTabs"
+    },
+    {
+      "name": "profile-tab-switch",
+      "start": "/@anna",
+      "actions": [
+        {
+          "tap": "Favorited Articles"
+        }
+      ],
+      "note": "a tap on Favorited Articles from the profile: Profile unmounts and ProfileFavorites mounts in one navigation"
+    },
+    {
+      "name": "profile-no-image",
+      "start": "/@ben",
+      "note": "a user without a picture or bio"
+    },
+    {
+      "name": "login",
+      "start": "/login",
+      "note": "the sign-in form"
+    },
+    {
+      "name": "register",
+      "start": "/register",
+      "note": "the sign-up form"
+    },
+    {
+      "name": "login-invalid",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[type=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[type=password]",
+            "text": "wrong-password"
+          }
+        },
+        {
+          "click": "form button[type=submit]"
+        }
+      ],
+      "note": "wrong password submitted: the API's 422, the error line, the typed email kept"
+    },
+    {
+      "name": "register-invalid",
+      "start": "/register",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[type=email]",
+            "text": "new@example.com"
+          }
+        },
+        {
+          "click": "form button[type=submit]"
+        }
+      ],
+      "note": "only the email typed and submitted: one error line per blank field, in the API's order"
+    },
+    {
+      "name": "home-signed-in",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[type=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[type=password]",
+            "text": "jakejake"
+          }
+        },
+        {
+          "click": "form button[type=submit]"
+        }
+      ],
+      "note": "sign-in form submitted: the redirect (componentWillReceiveProps in App) to the home page, Your Feed tab, signed-in navigation"
+    },
+    {
+      "name": "settings-filled",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[type=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[type=password]",
+            "text": "jakejake"
+          }
+        },
+        {
+          "click": "form button[type=submit]"
+        },
+        {
+          "click": "a.nav-link[href=\"/settings\"]"
+        },
+        {
+          "type": {
+            "selector": "textarea",
+            "text": "Bread, mostly."
+          }
+        }
+      ],
+      "note": "signed in, Settings: the form state is seeded from the current user before the first render, then the bio is edited"
+    },
+    {
+      "name": "settings-error",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[type=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[type=password]",
+            "text": "jakejake"
+          }
+        },
+        {
+          "click": "form button[type=submit]"
+        },
+        {
+          "click": "a.nav-link[href=\"/settings\"]"
+        },
+        {
+          "type": {
+            "selector": "input[placeholder=Username]",
+            "text": ""
+          }
+        },
+        {
+          "tap": "Update Settings"
+        }
+      ],
+      "note": "signed in, Settings, the username emptied and submitted: the API's 422 error line; the user is cleared (header signed out) and the form keeps what was typed"
+    },
+    {
+      "name": "editor-filled",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[type=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[type=password]",
+            "text": "jakejake"
+          }
+        },
+        {
+          "click": "form button[type=submit]"
+        },
+        {
+          "click": "a.nav-link[href=\"/editor\"]"
+        },
+        {
+          "type": {
+            "selector": "input[placeholder=\"Article Title\"]",
+            "text": "Winter apples"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[placeholder=\"What's this article about?\"]",
+            "text": "Which ones keep"
+          }
+        },
+        {
+          "type": {
+            "selector": "textarea",
+            "text": "Store them **cold**."
+          }
+        },
+        {
+          "type": {
+            "selector": "input[placeholder=\"Enter tags\"]",
+            "text": "apples"
+          }
+        }
+      ],
+      "note": "signed in, New Post, the three fields and a tag typed: the editor's fields live in Redux (UPDATE_FIELD_EDITOR), the page mounts with EDITOR_PAGE_LOADED"
+    },
+    {
+      "name": "editor-invalid",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[type=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[type=password]",
+            "text": "jakejake"
+          }
+        },
+        {
+          "click": "form button[type=submit]"
+        },
+        {
+          "click": "a.nav-link[href=\"/editor\"]"
+        },
+        {
+          "type": {
+            "selector": "input[placeholder=\"Article Title\"]",
+            "text": "Winter apples"
+          }
+        },
+        {
+          "tap": "Publish Article"
+        }
+      ],
+      "note": "signed in, New Post, only the title typed, Publish: the API's errors for the blank fields"
+    },
+    {
+      "name": "article-comment",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[type=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[type=password]",
+            "text": "jakejake"
+          }
+        },
+        {
+          "click": "form button[type=submit]"
+        },
+        {
+          "goto": "/article/how-to-train-your-dragon"
+        },
+        {
+          "type": {
+            "selector": ".comment-form textarea",
+            "text": "Apples, always apples."
+          }
+        },
+        {
+          "tap": "Post Comment"
+        }
+      ],
+      "note": "signed in, article, a comment typed and posted: the comment form's own state is emptied, the new comment is listed"
+    },
+    {
+      "name": "logout",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[type=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[type=password]",
+            "text": "jakejake"
+          }
+        },
+        {
+          "click": "form button[type=submit]"
+        },
+        {
+          "click": "a.nav-link[href=\"/settings\"]"
+        },
+        {
+          "tap": "Or click here to logout."
+        }
+      ],
+      "note": "signed in, Settings, the logout button: the redirect to a signed-out home page"
+    }
+  ]
+}

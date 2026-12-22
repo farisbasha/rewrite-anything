@@ -1,0 +1,41 @@
+# From the wanted catalogue (packs/wanted.yaml, entry class-components-to-hooks): New React features (hooks, Server Components) work only in function components.
+# Proof: web. Difficulty S: Mechanical for most components; lifecycle methods with side effects need care.
+# Pack manifest, schema v0 (src/core/schema/pack.v0.json). Packs hold knowledge, never engine code.
+# Run `rwa pack check packs/class-components-to-hooks` after every change. Each unfinished marker is a warning until you remove it.
+schema_version: 0
+id: class-components-to-hooks
+title: "React class components to React function components"
+mode: app
+from:
+  framework: react-class
+  tested_versions: ["React 16.14.0 class components with Redux 3.7, react-redux 5.1.2, react-router 4.3.1 + react-router-redux 5.0.0-alpha.8, built by react-scripts 1.1.1 (webpack 3) on node 22", "headless Chrome (desktop 1280 x 900 and phone 384 x 762)"]
+to:
+  framework: react-hooks
+  platform: web
+  tested_versions: ["React 16.14.0 function components with hooks (useState, useEffect, useRef), every other library and the build at the original's locked version", "headless Chrome (same build as the original)"]
+profiles: []
+driver: web
+comparator: structural
+maintainers:
+  - farisbasha
+targets_schema:
+  proof_report: 0
+entry:
+  skill: SKILL.md
+  poster: poster.json
+examples:
+  licence: MIT
+  source: https://github.com/gothinkster/react-redux-realworld-example-app
+commands:
+  - run: npx rewrite-anything doctor
+    purpose: Check the machine before the first port.
+  - run: npx rewrite-anything web capture <url|built-app-dir> --flow flow.json --device desktop-1280 --console --out out/desktop/classes
+    purpose: Capture the class-component original in headless Chrome at desktop size, one screenshot, one element tree and one console log per state.
+  - run: npx rewrite-anything web capture <url|built-app-dir> --flow flow.json --device galaxy-a22-5g --console --out out/phone/classes
+    purpose: Capture the original at phone size (384 x 762 dp, touch emulation).
+  - run: npx rewrite-anything web compare out/desktop/classes out/desktop/hooks --flow flow.json --noise out/desktop/classes,out/desktop/classes-b
+    purpose: Structural check (texts, controls, order, geometry, colours) with the noise floor from a second capture of the original.
+  - run: npx rewrite-anything web compare out/desktop/classes out/desktop/hooks --pixel --device desktop-1280 --flow flow.json --noise out/desktop/classes,out/desktop/classes-b
+    purpose: Replica check, same browser on both sides, with the budget measured from the original against itself.
+# Status is never typed here: it is computed from the proof ledger (docs/proof-ledger.md).
+proof: {}

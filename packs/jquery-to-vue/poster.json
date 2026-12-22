@@ -1,0 +1,7 @@
+{
+  "title": "jQuery to Vue",
+  "subtitle": "Handlers, requests and fades, checked state by state in the same browser.",
+  "from": { "label": "jQuery" },
+  "to": { "label": "Vue" },
+  "example": "Job board"
+}

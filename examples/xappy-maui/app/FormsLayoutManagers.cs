@@ -33,7 +33,14 @@ namespace Xappy
         // measured with MeasureFlags.IncludeMargins did
         internal static Rect FormsFrame(IView child, Rect region)
         {
+            // VisualElement.GetSizeRequest returned a size request as it was; MAUI's desired size is the platform view's
+            // measure read back in whole pixels (18 dp comes back as 18.67 at 2.625 px/dp), layout.04
             var desired = child.DesiredSize;
+            var margin = child.Margin;
+            if (Microsoft.Maui.Primitives.Dimension.IsExplicitSet(child.Width))
+                desired.Width = child.Width + margin.HorizontalThickness;
+            if (Microsoft.Maui.Primitives.Dimension.IsExplicitSet(child.Height))
+                desired.Height = child.Height + margin.VerticalThickness;
             if (child.HorizontalLayoutAlignment != LayoutAlignment.Fill)
             {
                 var diff = Math.Max(0, region.Width - desired.Width);
@@ -46,7 +53,6 @@ namespace Xappy
                 region.Y += (int)(diff * Factor(child.VerticalLayoutAlignment));
                 region.Height -= diff;
             }
-            var margin = child.Margin;
             return new Rect(region.X + margin.Left, region.Y + margin.Top,
                 Math.Max(0, region.Width - margin.HorizontalThickness), Math.Max(0, region.Height - margin.VerticalThickness));
         }

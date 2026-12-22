@@ -69,7 +69,7 @@ ${benign.map((b) => `| ${b.id} | ${esc(b.what)} | ${b.falseAlarm ? `FALSE ALARM:
 
 | header | family | why it is behaviour |
 |---|---|---|
-| content-type | media | media type (own finding) and parameters (charset; \`charset=utf-8\` on JSON is the same as none, RFC 8259) |
+| content-type | media | media type (own finding) and parameters (charset is compared, case-insensitively: \`application/json; charset=utf-8\` and \`application/json\` differ, and so do two charsets) |
 | set-cookie | cookies | cookie names, attribute sets and lifetimes (values masked) |
 ${BEHAVIOUR_HEADERS.map((h) => `| ${h.name} | ${h.family} | ${esc(h.why)} |`).join('\n')}
 

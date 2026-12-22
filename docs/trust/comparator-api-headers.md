@@ -55,7 +55,7 @@ Planted defects caught: **24/24**. False alarms: **0/11** benign cases.
 
 | header | family | why it is behaviour |
 |---|---|---|
-| content-type | media | media type (own finding) and parameters (charset; `charset=utf-8` on JSON is the same as none, RFC 8259) |
+| content-type | media | media type (own finding) and parameters (charset is compared, case-insensitively: `application/json; charset=utf-8` and `application/json` differ, and so do two charsets) |
 | set-cookie | cookies | cookie names, attribute sets and lifetimes (values masked) |
 | location | navigation | the client follows it (redirects, created resources) |
 | refresh | navigation | a browser navigates after the delay |

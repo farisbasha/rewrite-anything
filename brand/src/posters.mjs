@@ -313,7 +313,7 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
       ['Backend, to Rust and Go', ['express-to-axum', 'spring-to-axum', 'django-to-axum', 'flask-to-axum', 'laravel-to-axum', 'rails-to-axum', 'fastapi-to-axum', 'express-to-go', 'spring-to-go', 'laravel-to-go', 'django-to-go', 'rails-to-go']],
     ],
     [
-      ['Mobile', ['expo-to-swiftui', 'expo-to-compose', 'expo-to-flutter', 'flutter-to-expo', 'android-views-to-compose', 'android-views-to-flutter', 'xamarin-forms-to-maui']],
+      ['Mobile', ['expo-to-swiftui', 'expo-to-compose', 'expo-to-flutter', 'flutter-to-expo', 'android-views-to-compose', 'android-views-to-flutter', 'react-native-to-expo', 'xamarin-forms-to-maui']],
       ['Full-stack and CMS', ['nextjs-to-laravel', 'symfony-to-laravel', 'wordpress-to-nextjs', 'wordpress-to-laravel', 'codeigniter-to-laravel']],
       ['Backend, other languages', ['django-to-express', 'django-to-fastapi', 'flask-to-fastapi', 'laravel-to-express', 'spring-to-nestjs', 'rails-to-express']],
     ],
@@ -343,6 +343,9 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
   // twenty-three rows (sixteen web packs and seven mobile): a 24 px headline, no padding above the rows and no margin under the
   // column headings and lists (`packed`)
   const packed = tallest >= 23;
+  // twenty-four rows (sixteen web packs and eight mobile): a 20 px headline, no margin above the first grid and 15 px column
+  // headings (`squeezed`)
+  const squeezed = tallest >= 24;
   const plate = rowH - 4;
   const verified = Object.values(f.packs).filter((p) => p.verdict).length;
   const line = (id) => {
@@ -357,9 +360,9 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
   };
   const col = (title, ids) => `<div class="col"><h2>${esc(title)}</h2><ul>${ids.map(line).join('')}</ul></div>`;
   const body = `<style>
-.ov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:${tight ? 10 : 20}px ${20}px;margin-top:${packed ? 4 : tight ? 8 : 18}px}
+.ov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:${tight ? 10 : 20}px ${20}px;margin-top:${squeezed ? 0 : packed ? 4 : tight ? 8 : 18}px}
 .col{background:var(--card);border:1px solid var(--card-line);border-radius:${T.radius.panel}px;padding:${packed ? '0 18px' : crowded ? '3px 18px 0' : densest ? '6px 18px 2px' : denser ? '8px 18px 4px' : '12px 18px 6px'};color:var(--ink)}
-.col h2{font-size:14px;font-weight:600;color:var(--mute);letter-spacing:0;margin-bottom:${packed ? 0 : 2}px}
+.col h2{font-size:14px;font-weight:600;color:var(--mute);letter-spacing:0;margin-bottom:${packed ? 0 : 2}px${squeezed ? ';line-height:15px' : ''}}
 .col ul{list-style:none}
 .col li{display:flex;align-items:center;gap:7px;height:${rowH}px;border-top:1px solid var(--line);font-size:15px${tight ? ';line-height:16px' : ''}}
 .col li:first-child{border-top:0}
@@ -371,7 +374,7 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
 .col h2+ul{margin-bottom:${packed ? 0 : crowded ? 2 : dense ? 4 : 8}px}
 </style>${top('Migrations')}
 <div class="mid" style="padding:${denser ? 0 : dense ? 6 : 14}px 0 ${denser ? 0 : dense ? 6 : 14}px">
-<h1 data-box="head" style="font-size:${packed ? 24 : crowded ? 28 : densest ? 32 : denser ? 36 : 42}px">${verified} verified migrations, from web to mobile.</h1>
+<h1 data-box="head" style="font-size:${squeezed ? 20 : packed ? 24 : crowded ? 28 : densest ? 32 : denser ? 36 : 42}px">${verified} verified migrations, from web to mobile.</h1>
 <div class="ov" data-box="grid">
 ${GROUPS[0].map(([t, ids]) => col(t, ids)).join('\n')}
 </div>

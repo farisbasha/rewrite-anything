@@ -1,0 +1,259 @@
+{
+  "schema": "rewrite-anything/seeded-defects@0",
+  "pair": "django->nestjs",
+  "mutants": [
+    {
+      "id": "baseline-unmodified",
+      "defect": "no defect (the run must stay green; a finding here is flakiness)",
+      "expectedCaught": false,
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    },
+    {
+      "id": "nest-404-json",
+      "defect": "an unknown path answered with Nest's default NotFoundException JSON ({\"message\":\"Cannot GET ...\",\"error\":\"Not Found\",\"statusCode\":404}) instead of Django's HTML 404 page",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /rwa-unknown-route (route that does not exist): content type is \"application/json\" on nestjs, \"text/html\" on django",
+      "findings": 1,
+      "top": [
+        "GET /rwa-unknown-route (route that does not exist): content type is \"application/json\" on nestjs, \"text/html\" on django"
+      ]
+    },
+    {
+      "id": "nest-405-as-404",
+      "defect": "a known path with another method falls through to the 404 page instead of Django's 405 page with Allow",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "DELETE /api/users (DELETE on a POST route) returns 404 on nestjs; django returns 405",
+      "findings": 16,
+      "top": [
+        "DELETE /api/users (DELETE on a POST route) returns 404 on nestjs; django returns 405",
+        "DELETE /api/articles (DELETE on a POST route) returns 404 on nestjs; django returns 405",
+        "DELETE /api/users/login (DELETE on a POST route) returns 404 on nestjs; django returns 405",
+        "DELETE /api/user (DELETE on a GET route) returns 404 on nestjs; django returns 405"
+      ]
+    },
+    {
+      "id": "post-201-default",
+      "defect": "the login route keeps Nest's default 201 for @Post instead of Django's 200",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /api/users/login returns 201 on nestjs; django returns 200",
+      "findings": 1,
+      "top": [
+        "POST /api/users/login returns 201 on nestjs; django returns 200"
+      ]
+    },
+    {
+      "id": "validation-pipe-400",
+      "defect": "an invalid body answered with Nest's BadRequestException shape (400, {\"message\":[...],\"error\":\"Bad Request\"}) instead of Ninja's 422 {\"errors\":{...}}",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "PUT /api/articles/{{slug}} returns 400 on nestjs; django returns 422",
+      "findings": 47,
+      "top": [
+        "PUT /api/articles/{{slug}} returns 400 on nestjs; django returns 422",
+        "POST /api/articles returns 400 on nestjs; django returns 422",
+        "POST /api/articles returns 400 on nestjs; django returns 422",
+        "POST /api/articles returns 400 on nestjs; django returns 422"
+      ]
+    },
+    {
+      "id": "json-only-content-type",
+      "defect": "the body is parsed only when Content-Type is application/json (Express's json() parser), so another content type reads as an empty body",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /api/articles (sent without Content-Type) returns 422 on nestjs; django returns 201",
+      "findings": 60,
+      "top": [
+        "POST /api/articles (sent without Content-Type) returns 422 on nestjs; django returns 201",
+        "POST /api/articles (sent as application/x-www-form-urlencoded) returns 422 on nestjs; django returns 201",
+        "POST /api/articles (JSON body sent as text/plain) returns 422 on nestjs; django returns 201",
+        "PUT /api/user (sent without Content-Type) returns 422 on nestjs; django returns 200"
+      ]
+    },
+    {
+      "id": "guard-401-on-bad-token",
+      "defect": "a bad token on a required route answers 401 JSON (a guard's UnauthorizedException) instead of Django's HTML 500 page",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /api/articles (Authorization is a malformed token) returns 401 on nestjs; django returns 500",
+      "findings": 54,
+      "top": [
+        "POST /api/articles (Authorization is a malformed token) returns 401 on nestjs; django returns 500",
+        "PUT /api/articles/{{slug}} (Authorization is a malformed token) returns 401 on nestjs; django returns 500",
+        "DELETE /api/articles/{{slug}} (Authorization is a malformed token) returns 401 on nestjs; django returns 500",
+        "GET /api/user (Authorization is a malformed token) returns 401 on nestjs; django returns 500"
+      ]
+    },
+    {
+      "id": "guard-401-on-optional",
+      "defect": "a bad token on a pass_even route answers 401 instead of reading the request as anonymous",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /api/articles/{{slug}}/comments (Authorization is a malformed token) returns 401 on nestjs; django returns 200",
+      "findings": 1,
+      "top": [
+        "GET /api/articles/{{slug}}/comments (Authorization is a malformed token) returns 401 on nestjs; django returns 200"
+      ]
+    },
+    {
+      "id": "count-as-string",
+      "defect": "favoritesCount sent as node-postgres returns count(*), a string (\"1\"), instead of a number",
+      "expectedCaught": true,
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    },
+    {
+      "id": "tag-list-undefined",
+      "defect": "an article with no tags leaves tagList undefined, so the key is dropped from the JSON, instead of []",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "PUT /api/articles/{{slug}}: nestjs omits field(s) `article.tagList` that django returns",
+      "findings": 23,
+      "top": [
+        "PUT /api/articles/{{slug}}: nestjs omits field(s) `article.tagList` that django returns",
+        "GET /api/articles/{{slug}}: nestjs omits field(s) `article.tagList` that django returns",
+        "POST /api/articles: nestjs omits field(s) `article.tagList` that django returns",
+        "POST /api/articles: nestjs omits field(s) `article.tagList` that django returns"
+      ]
+    },
+    {
+      "id": "follow-direction-reversed",
+      "defect": "the follow row is written with the follower in from_user_id",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "follows: 3 row(s) stored by nestjs that django does not store",
+      "findings": 21,
+      "top": [
+        "follows: 3 row(s) stored by nestjs that django does not store",
+        "DELETE /api/profiles/feedc_{{uid}}/follow returns 409 on nestjs; django returns 200",
+        "POST /api/profiles/carol{{uid}}/follow returns 200 on nestjs; django returns 409",
+        "DELETE /api/profiles/carol{{uid}}/follow returns 409 on nestjs; django returns 200"
+      ]
+    },
+    {
+      "id": "pbkdf2-600000",
+      "defect": "passwords hashed with 600,000 iterations instead of 1,000,000",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "users.password: stored value differs for 19 row(s), e.g. {username=role_other_r1}: \"pbkdf2_sha256$1000000\" vs \"pbkdf2_sha256$600000\"",
+      "findings": 1,
+      "top": [
+        "users.password: stored value differs for 19 row(s), e.g. {username=role_other_r1}: \"pbkdf2_sha256$1000000\" vs \"pbkdf2_sha256$600000\""
+      ]
+    },
+    {
+      "id": "session-not-stored",
+      "defect": "a token is issued without its jwt_ninja_session row",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "articles: 2 row(s) stored by django are not stored by nestjs after the same requests",
+      "findings": 411,
+      "top": [
+        "articles: 2 row(s) stored by django are not stored by nestjs after the same requests",
+        "check \"users_without_session\": django 0, nestjs 19 (registered users that never got a token)",
+        "comments: 3 row(s) stored by django are not stored by nestjs after the same requests",
+        "tags: 5 row(s) stored by django are not stored by nestjs after the same requests"
+      ]
+    },
+    {
+      "id": "comment-hard-delete",
+      "defect": "a deleted comment is removed from the table instead of stamped",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "comments: django keeps 1 soft-deleted row(s); nestjs keeps 0",
+      "findings": 1,
+      "top": [
+        "comments: django keeps 1 soft-deleted row(s); nestjs keeps 0"
+      ]
+    },
+    {
+      "id": "vary-cookie-dropped",
+      "defect": "the article list answers without Vary: Cookie (the view reads the user set by an auth class, not the lazy request.user)",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /api/articles: header vary is \"origin\" on nestjs, \"cookie, origin\" on django",
+      "findings": 14,
+      "top": [
+        "GET /api/articles: header vary is \"origin\" on nestjs, \"cookie, origin\" on django",
+        "GET /api/articles: header vary is \"origin\" on nestjs, \"cookie, origin\" on django",
+        "GET /api/articles: header vary is \"origin\" on nestjs, \"cookie, origin\" on django",
+        "GET /api/articles: header vary is \"origin\" on nestjs, \"cookie, origin\" on django"
+      ]
+    },
+    {
+      "id": "headers-only-on-routes",
+      "defect": "the answers of the exception filter (404, 405, 500 pages) are written without the middleware response phase, as headers set in an interceptor would be: no security headers, no Vary: origin",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "DELETE /api/users (DELETE on a POST route): header cross-origin-opener-policy is \"(absent)\" on nestjs, \"same-origin\" on django",
+      "findings": 195,
+      "top": [
+        "DELETE /api/users (DELETE on a POST route): header cross-origin-opener-policy is \"(absent)\" on nestjs, \"same-origin\" on django",
+        "DELETE /api/users (DELETE on a POST route): header referrer-policy is \"(absent)\" on nestjs, \"same-origin\" on django",
+        "DELETE /api/users (DELETE on a POST route): header x-content-type-options is \"(absent)\" on nestjs, \"nosniff\" on django",
+        "DELETE /api/users (DELETE on a POST route): header x-frame-options is \"(absent)\" on nestjs, \"deny\" on django"
+      ]
+    },
+    {
+      "id": "mail-to-own-comment",
+      "defect": "the article author is mailed about their own comment",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /api/articles/{{slug}}/comments: nestjs sends 1 email to cmt_r1@test.com that django does not",
+      "findings": 5,
+      "top": [
+        "POST /api/articles/{{slug}}/comments: nestjs sends 1 email to cmt_r1@test.com that django does not",
+        "POST /api/articles/{{slug}}/comments: nestjs sends 1 email to cmt_r1@test.com that django does not",
+        "POST /api/articles/{{slug}}/comments: nestjs sends 1 email to cmt_r1@test.com that django does not",
+        "POST /api/articles/{{slug}}/comments: nestjs sends 1 email to authz_a_r1@test.com that django does not"
+      ]
+    },
+    {
+      "id": "webhook-not-awaited",
+      "defect": "the new-article webhook is sent without await (after the answer)",
+      "expectedCaught": false,
+      "missReason": "The HTTP sink waits settleMs (150 ms) after each request and a local POST arrives well inside it, so the same call is captured on both sides.",
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    },
+    {
+      "id": "iso-always-millis",
+      "defect": "a time is always written with three fraction digits, also when its microsecond is 0 (Django then writes none)",
+      "expectedCaught": false,
+      "missReason": "About one timestamp in a million falls on a whole second, so a run almost never writes one; the judge keeps a timestamp's shape but has nothing to compare.",
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    },
+    {
+      "id": "byte-length-username",
+      "defect": "max_length counted in UTF-8 bytes (Buffer.byteLength) instead of characters",
+      "expectedCaught": false,
+      "missReason": "No request sends a username of 31 to 60 characters with non-ASCII letters, so bytes and characters agree (the too-long probe sends 300 ASCII characters).",
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    },
+    {
+      "id": "etag-on",
+      "defect": "Express's default ETag left on",
+      "expectedCaught": false,
+      "missReason": "ETag is not a compared header (src/modes/api/compare/headers.ts) and no request is conditional; the port also writes its answers with res.end, not res.send, so Express never computes one.",
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    }
+  ]
+}

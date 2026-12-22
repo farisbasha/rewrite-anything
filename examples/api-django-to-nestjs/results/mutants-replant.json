@@ -1,0 +1,29 @@
+{
+  "schema": "rewrite-anything/seeded-defects@0",
+  "pair": "django->nestjs",
+  "mutants": [
+    {
+      "id": "baseline-unmodified",
+      "defect": "no defect (the run must stay green; a finding here is flakiness)",
+      "expectedCaught": false,
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    },
+    {
+      "id": "count-as-string-replanted",
+      "defect": "favoritesCount sent as the string node-postgres gives for count(*) (\"1\"). Added after the first defect run: the port parses int8 into a number for every query in core/db.ts, so removing Number() in count-as-string changed nothing",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /api/articles: type of `article.favoritesCount` differs",
+      "findings": 43,
+      "top": [
+        "POST /api/articles: type of `article.favoritesCount` differs",
+        "GET /api/articles: type of `articles[0].favoritesCount` differs",
+        "GET /api/articles: type of `articles[0].favoritesCount` differs",
+        "GET /api/articles: type of `articles[0].favoritesCount` differs"
+      ]
+    }
+  ]
+}

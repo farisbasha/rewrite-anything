@@ -131,3 +131,6 @@ the names that config lists.
   response phase (an interceptor never sees those answers); `guard-401-on-bad-token` and `guard-401-on-optional` turn
   the token error into the 401 a guard answers; `etag-on` removes `disable('etag')` (the port writes with `res.end`,
   so Express adds no ETag either way; the predicted miss stays).
+- 22 Dec 2026, after the defect run 50988353228: `count-as-string` stays as registered and is recorded as missed (its
+  patch changed nothing, the port parses int8 globally). One defect added, not replacing it:
+  `count-as-string-replanted`, which sends the count as a string, predicted caught.

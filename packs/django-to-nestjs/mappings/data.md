@@ -9,7 +9,7 @@ evidence: examples/api-django-to-nestjs/port/src/api/data.ts
 | id | Django | NestJS (node-postgres) | Why |
 |---|---|---|---|
 | data.01 | the schema belongs to Django's migrations | create the exact DDL of `migrate` (tables, constraint and index names from Django's `names_digest`) at start, before listening, skipped when the tables exist | `synchronize` in TypeORM or a Prisma schema would own the tables and add their own conventions. |
-| data.02 | counts are Python ints | wrap every `COUNT(*)` with `Number(...)` | node-postgres returns `bigint` (`count(*)`) as a string, so `favoritesCount` would be `"1"`. Planted defect `count-as-string`. |
+| data.02 | counts are Python ints | set an int8 parser once (`types.setTypeParser(20, Number)`) or wrap every `COUNT(*)` with `Number(...)` | node-postgres returns `bigint` (`count(*)`) as a string, so `favoritesCount` would be `"1"`. Planted defect `count-as-string`. |
 | data.03 | `tagList` is always a list, sorted by code point (`sorted()` in the output schema) | `[]` for no tags; sort with a code-point compare | An undefined property is dropped by the JSON writer; `localeCompare` sorts differently. Planted defect `tag-list-undefined`. |
 | data.04 | `profile.followers.add(request.user)`: `accounts_user_followers.from_user_id` is the followed user | insert `(from_user_id, to_user_id) = (profile, follower)` | Backwards, every follow and the feed are inverted. Planted defect `follow-direction-reversed`. |
 | data.05 | a deleted comment keeps its row with `deleted_at` set (the proof folder's fixture patch) | `UPDATE ... SET deleted_at` and filter `deleted_at IS NULL` in every read | Planted defect `comment-hard-delete`. |

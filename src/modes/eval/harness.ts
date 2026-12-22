@@ -103,7 +103,12 @@ export function loadHarnessTasks(root: string): HarnessTask[] {
     });
 }
 
-export function freePort(): Promise<number> {
+/** Where ports handed out by freePort are reserved, one marker file per port, shared by every process on the machine. */
+export const portReservations = path.join(os.tmpdir(), 'rwa-harness-ports');
+const reserved = new Set<string>();
+const STALE_MS = 60 * 60 * 1000;
+
+function osPort(): Promise<number> {
   return new Promise((res, rej) => {
     const s = net.createServer().listen(0, '127.0.0.1', () => {
       const p = (s.address() as net.AddressInfo).port;
@@ -111,6 +116,45 @@ export function freePort(): Promise<number> {
     });
     s.on('error', rej);
   });
+}
+
+/** Takes `port` for this process: true if no other live reservation holds it. A marker older than an hour is left by a
+ *  process that died and is taken over. */
+export function reservePort(port: number, dir = portReservations): boolean {
+  fs.mkdirSync(dir, { recursive: true });
+  const f = path.join(dir, String(port));
+  try {
+    fs.writeFileSync(f, String(process.pid), { flag: 'wx' });
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code !== 'EEXIST') throw e;
+    let age = 0;
+    try {
+      age = Date.now() - fs.statSync(f).mtimeMs;
+    } catch {
+      return reservePort(port, dir);
+    }
+    if (age < STALE_MS) return false;
+    fs.writeFileSync(f, String(process.pid));
+  }
+  if (reserved.size === 0) process.once('exit', releasePorts);
+  reserved.add(f);
+  return true;
+}
+
+function releasePorts(): void {
+  for (const f of reserved) fs.rmSync(f, { force: true });
+  reserved.clear();
+}
+
+/** A port nothing listens on and no other harness process has been given. Between this call and the server binding the
+ *  port, another process asking the OS for a free port could be handed the same one (CI runs the agent evals in the
+ *  background while other steps start their own servers), so each port is reserved in a shared directory first. */
+export async function freePort(dir = portReservations): Promise<number> {
+  for (let i = 0; i < 50; i++) {
+    const p = await osPort();
+    if (reservePort(p, dir)) return p;
+  }
+  throw new Error(`freePort: no unreserved port after 50 tries (${dir})`);
 }
 
 export function copyDir(from: string, to: string, vars: Record<string, string>): void {

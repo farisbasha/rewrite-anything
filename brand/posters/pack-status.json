@@ -16,6 +16,8 @@
     "django-to-express",
     "django-to-fastapi",
     "django-to-go",
+    "django-to-laravel",
+    "django-to-nestjs",
     "ember-to-react",
     "expo-to-compose",
     "expo-to-flutter",
@@ -40,6 +42,7 @@
     "rails-to-axum",
     "rails-to-express",
     "rails-to-go",
+    "react-native-to-expo",
     "react-to-svelte",
     "react-vite-to-nextjs",
     "spring-to-axum",
@@ -50,6 +53,7 @@
     "symfony-to-laravel",
     "vue-to-react",
     "vue2-to-vue3",
-    "wordpress-to-laravel"
+    "wordpress-to-laravel",
+    "xamarin-forms-to-maui"
   ]
 }

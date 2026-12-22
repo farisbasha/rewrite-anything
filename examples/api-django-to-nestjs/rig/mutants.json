@@ -68,6 +68,14 @@
       "expectedCaught": true
     },
     {
+      "id": "count-as-string-replanted",
+      "defect": "favoritesCount sent as the string node-postgres gives for count(*) (\"1\"). Added after the first defect run: the port parses int8 into a number for every query in core/db.ts, so removing Number() in count-as-string changed nothing",
+      "file": "api/data.ts",
+      "old": "  out.favoritesCount = Number(a.num_favorites);",
+      "new": "  out.favoritesCount = String(a.num_favorites);",
+      "expectedCaught": true
+    },
+    {
       "id": "tag-list-undefined",
       "defect": "an article with no tags leaves tagList undefined, so the key is dropped from the JSON, instead of []",
       "file": "api/data.ts",

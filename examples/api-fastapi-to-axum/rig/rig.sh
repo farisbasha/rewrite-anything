@@ -97,9 +97,12 @@ case "${1:-}" in
     # shellcheck disable=SC2086
     docker buildx build ${DOCKER_BUILD_FLAGS:-} --load -q -t $NEW_IMAGE -f "$HERE/Dockerfile.new" "${2:-$PAIR_DIR/port}" ;;
   restart)
-    # the seeded-defect runner builds a changed port with build-new, then restarts only the port on a fresh schema
+    # the seeded-defect runner builds a changed port with build-new, then restarts the port on a fresh schema. The
+    # original is restarted on a fresh schema too: a long-running original keeps its connections and the tables'
+    # planner statistics from the runs before, and PostgreSQL then picks another plan (another row order) for its
+    # unordered queries than for a fresh port.
     [ "${2:-}" = new ] || { echo "usage: rig.sh restart new" >&2; exit 2; }
-    start_side new; wait_ready new ;;
+    start_side old; start_side new; wait_ready old; wait_ready new ;;
   up)
     start_pg
     start_front

@@ -1,24 +1,36 @@
-# Example: RealWorld (Conduit): FastAPI to Axum
+# Example: RealWorld (Conduit), FastAPI to Axum 0.8 (Rust)
 
-A Axum port of a FastAPI backend, checked with `rwa prove api`. Pack: [packs/fastapi-to-axum](../../packs/fastapi-to-axum).
-
-Status: **not run yet.** TODO(proof): replace this paragraph with the numbers of your first run and say where it ran
-(your machine, or the hosted workflow). Never write a number that is not in `results/proof-report.v0.json`.
+A Rust port (Axum, Tokio, sqlx with PostgreSQL) of the FastAPI RealWorld backend
+[nsidnev/fastapi-realworld-example-app](https://github.com/nsidnev/fastapi-realworld-example-app) (MIT, commit
+`029eb77`), proven by `rwa prove api` **in this repository's CI on a GitHub-hosted ubuntu runner**. Pack:
+[packs/fastapi-to-axum](../../packs/fastapi-to-axum).
 
 | old | new | items passing | findings (high / medium / low) | noise floor |
 |---|---|---|---|---|
-| TODO(proof): the original and its stack | TODO(proof): the port and its stack | TODO(proof) | TODO(proof) | TODO(proof) |
+| FastAPI 0.79.1 + pydantic 1.9.2 + uvicorn 0.18.2 + asyncpg on Python 3.9 + PostgreSQL 17 | Axum 0.8 + Tokio + sqlx-postgres 0.8.6 (Rust 1.92) + PostgreSQL 17, same schema | 1025 of 1025 (verdict `pass`) | 0 / 0 / 0, one waiver (`corpus-cascade-both-sides`) | 0 of 988 requests differ between two runs of the original |
+
+The report is [results/proof-report.v0.json](results/proof-report.v0.json), the board
+[results/report.html](results/report.html), the agent file `results/findings.json`: the artifact of the branch run
+50975769264 (workflow "API proof (hosted)"). Pre-registration, port log and planted defects:
+[packs/fastapi-to-axum/proof](../../packs/fastapi-to-axum/proof).
 
 ## What is compared
 
-Keep this section if you kept the RealWorld corpus and probes of the folder this one was generated from
-(examples/api-express-to-fastify): requests of the RealWorld conformance collection, hand-written `flow/` requests, generated edge
-probes, six database tables through one SQL per table per side, and the access matrix. Change it if you changed the config.
+The RealWorld Bruno collection, the `flow/`, `edge/`, `cors/` and `quirks/` requests of other RealWorld proofs and
+`examples/corpora/realworld-edges.api.json`, imported through `examples/adapters/config-requests`, plus 128 `fapi/`
+requests written for FastAPI and pydantic 1 behaviour; up to 8 generated probes per request; six tables and three
+counts read from each side's database; the access matrix. The list is in
+[packs/fastapi-to-axum/proof/PREREG.md](../../packs/fastapi-to-axum/proof/PREREG.md), committed before the port.
 
 ## How the port was made
 
-TODO(proof): what you kept (models, config), what you rewrote (the HTTP layer), and what the first run found and how
-you fixed it. A short list of known differences the corpus cannot see belongs here too.
+From the original's source and the pinned library sources, not from its recorded answers. Axum is only the HTTP
+server: one fallback handler does what Starlette 0.19 does in front of the endpoints (routing with its 405, 404 and
+307 slash redirect, CORS, the 500 page, `port/src/main.rs`, `port/src/http.rs`). The request body is parsed the way
+CPython's `json` does (`port/src/pyjson.rs`) and validated with pydantic 1.9's rules and texts (`port/src/pyd.rs`,
+`port/src/validators.rs`); dependencies run in FastAPI's order with its cache (`port/src/handlers.rs`); tokens,
+salted bcrypt (`port/src/auth.rs`) and python-slugify (`port/src/slug.rs`) follow the original's libraries; the
+SQL is the original's aiosql and PyPika text (`port/src/db.rs`). The first hosted run passed every item.
 
 ## Reproduce it
 
@@ -29,16 +41,14 @@ npm ci && npm run build
 scripts/api-proof/run.sh examples/api-fastapi-to-axum out     # report, findings, board, logs in ./out
 ```
 
-Fast loop while fixing: add `--no-probes --noise-runs 0`. Containers, network and images are named `rwa-fa2-*`
-and the host ports are 18361 (original) and 18362 (port).
-For the hosted run, ask a maintainer to add the `run-proof` label to your pull request.
-
-When the run is green: copy `out/proof-report.v0.json`, `out/report.html` and `out/findings.json` into `results/`,
-set `proof.report` and `proof.board` in `packs/fastapi-to-axum/pack.yaml`, and run `rwa report validate` on the report.
+Fast loop while fixing: add `--no-probes --noise-runs 0`. Containers, network and images are named `rwa-fa2-*`;
+the original answers on 18361, the port on 18362 (each behind an nginx front with a fixed `Host`). Planted defects:
+`node scripts/api-proof/mutants.mjs examples/api-fastapi-to-axum` (`rig/mutants.json`).
 
 ## Limits and licences
 
-The corpus waiver `corpus-cascade-both-sides` in the config is copied from examples/api-express-to-fastify: keep it only if the original
-is the same RealWorld app, and say so here. TODO(proof): list the other waivers and the behaviour the corpus cannot see.
-Licences: the original and the port must be permissive (MIT, Apache-2.0, BSD). `port/LICENSE-original` keeps the
-original's notice.
+One waiver, `corpus-cascade-both-sides`, the shared RealWorld one: the Bruno collection expects a second article with
+the same title to get its own slug; this original answers 400, so the follow-up request goes out with the
+placeholder on both sides. Not compared: FastAPI's documentation pages, slugs of titles whose transliteration
+differs between the original's table and the `deunicode` crate, e-mail domains outside ASCII, malformed HTTP, load.
+Licences: the original is MIT (`port/LICENSE-original`), the port MIT (`port/Cargo.toml`); its crates are those of `examples/api-laravel-to-axum` plus `deunicode` (BSD-3-Clause).

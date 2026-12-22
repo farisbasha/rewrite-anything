@@ -1,0 +1,1253 @@
+{
+  "schema": "rewrite-anything/api-findings@0",
+  "generated": "2026-12-22T04:55:44.156Z",
+  "title": "RealWorld (Conduit): FastAPI (pydantic 1) to Axum 0.8",
+  "verdict": "pass",
+  "old": {
+    "name": "fastapi",
+    "baseUrl": "http://127.0.0.1:18361"
+  },
+  "new": {
+    "name": "axum",
+    "baseUrl": "http://127.0.0.1:18362"
+  },
+  "totals": {
+    "requests": 988,
+    "findings": {
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "noise": 0,
+    "cascade": 0,
+    "waived": 1
+  },
+  "noiseFloor": {
+    "runs": 1,
+    "total": 988,
+    "differing": 0,
+    "steps": [],
+    "ids": []
+  },
+  "howToLoop": "Fix the findings in order (they are sorted by severity), start the NEW backend again, run the same command, and compare. A finding keeps the same id until it is fixed. Cascades go away when the request they depend on is fixed. Do not edit OLD.",
+  "nextActions": [],
+  "findings": [
+    {
+      "id": "response:errors-articles/20-delete-slug2:cascade",
+      "area": "response",
+      "step": "errors-articles/20-delete-slug2",
+      "repro": {
+        "method": "DELETE",
+        "path": "/api/articles/{{slug2}}",
+        "headers": {
+          "Authorization": "Token <redacted>",
+          "Accept": "application/json"
+        }
+      },
+      "category": "cascade",
+      "severity": "low",
+      "cascade": true,
+      "summary": "DELETE /api/articles/{{slug2}} could not be sent faithfully: {{slug2}} was never captured on either side",
+      "fixHint": "Fix the earlier request that should produce \"slug2\" on either side; this request follows from it.",
+      "evidence": {
+        "old": [
+          "slug2"
+        ],
+        "new": [
+          "slug2"
+        ]
+      },
+      "waiver": "corpus-cascade-both-sides"
+    }
+  ],
+  "db": {
+    "tables": [
+      {
+        "table": "users",
+        "old": {
+          "raw": 38,
+          "live": 38,
+          "softDeleted": 0
+        },
+        "new": {
+          "raw": 38,
+          "live": 38,
+          "softDeleted": 0
+        }
+      },
+      {
+        "table": "articles",
+        "old": {
+          "raw": 19,
+          "live": 19,
+          "softDeleted": 0
+        },
+        "new": {
+          "raw": 19,
+          "live": 19,
+          "softDeleted": 0
+        }
+      },
+      {
+        "table": "comments",
+        "old": {
+          "raw": 4,
+          "live": 4,
+          "softDeleted": 0
+        },
+        "new": {
+          "raw": 4,
+          "live": 4,
+          "softDeleted": 0
+        }
+      },
+      {
+        "table": "follows",
+        "old": {
+          "raw": 3,
+          "live": 3,
+          "softDeleted": 0
+        },
+        "new": {
+          "raw": 3,
+          "live": 3,
+          "softDeleted": 0
+        }
+      },
+      {
+        "table": "favorites",
+        "old": {
+          "raw": 2,
+          "live": 2,
+          "softDeleted": 0
+        },
+        "new": {
+          "raw": 2,
+          "live": 2,
+          "softDeleted": 0
+        }
+      },
+      {
+        "table": "tags",
+        "old": {
+          "raw": 24,
+          "live": 24,
+          "softDeleted": 0
+        },
+        "new": {
+          "raw": 24,
+          "live": 24,
+          "softDeleted": 0
+        }
+      }
+    ],
+    "checks": [
+      {
+        "name": "users_updated",
+        "old": 7,
+        "new": 7
+      },
+      {
+        "name": "article_ids",
+        "old": 32,
+        "new": 32
+      },
+      {
+        "name": "comment_ids",
+        "old": 11,
+        "new": 11
+      }
+    ]
+  },
+  "permissionMatrix": {
+    "roles": [
+      "anon",
+      "other-user",
+      "as-written"
+    ],
+    "rows": [
+      {
+        "endpoint": "GET /api/articles",
+        "step": "articles/03-list-all-articles",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/articles/{{slug}}",
+        "step": "articles/09-get-single-article",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/user",
+        "step": "auth/03-get-current-user",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 403,
+              "access": "denied"
+            },
+            "new": {
+              "status": 403,
+              "access": "denied"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/articles/{{slug}}/comments",
+        "step": "comments/04-list-comments",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/articles/unknown-slug-{{uid}}",
+        "step": "errors-articles/02-get-unknown-slug",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/articles/feed",
+        "step": "errors-articles/05-get-feed-no-auth",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 403,
+              "access": "denied"
+            },
+            "new": {
+              "status": 403,
+              "access": "denied"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 403,
+              "access": "denied"
+            },
+            "new": {
+              "status": 403,
+              "access": "denied"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/articles/unknown-slug-{{uid}}/comments",
+        "step": "errors-comments/07-get-comments-on-unknown-article",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/profiles/unknown-user-{{uid}}",
+        "step": "errors-profiles/01-get-unknown-profile",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/profiles/celeb_{{uid}}",
+        "step": "profiles/03-get-profile-without-auth",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/tags",
+        "step": "tags/03-get-tags",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/profiles/ann_{{uid}}",
+        "step": "flow/17-profile-authed",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/articles/-dge-spaced-tags-{{uid}}----",
+        "step": "edge/25-get-spaced",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /API/TAGS",
+        "step": "edge/41-upper-case-path",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/tags/",
+        "step": "edge/42-trailing-slash",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 307,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 307,
+              "access": "allowed"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 307,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 307,
+              "access": "allowed"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 307,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 307,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /",
+        "step": "edge/44-root",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/articles/%E0%A4%A",
+        "step": "edge/45-bad-percent-in-slug",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 400,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 400,
+              "access": "rejected"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 400,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 400,
+              "access": "rejected"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 400,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 400,
+              "access": "rejected"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /API/Tags",
+        "step": "quirks/01-case-insensitive-path",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/Articles/Feed",
+        "step": "quirks/05-case-insensitive-feed",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/profiles/%E0%A4%A",
+        "step": "quirks/08-param-not-decodable",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 400,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 400,
+              "access": "rejected"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 400,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 400,
+              "access": "rejected"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 400,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 400,
+              "access": "rejected"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/articles/{{slug_ord1}}",
+        "step": "edges/fav-02-get-favorited",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/articles/{{slug_uni}}",
+        "step": "fapi/66-get-unicode",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/articles/{{slug_plain}}",
+        "step": "fapi/72-get-old-slug",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/profiles/nobody_{{uid}}",
+        "step": "fapi/94-profile-missing",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/articles/{{slug_uni}}/comments",
+        "step": "fapi/99-comments-list",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/articles/",
+        "step": "fapi/109-slash-list",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 307,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 307,
+              "access": "allowed"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 307,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 307,
+              "access": "allowed"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 307,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 307,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/nothing-here",
+        "step": "fapi/116-unknown",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/profiles/",
+        "step": "fapi/118-profiles-empty",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api//tags",
+        "step": "fapi/119-double-slash",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/articles/a%2Fb",
+        "step": "fapi/120-encoded-slug",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/articles/{{slug_uni}}/favorite",
+        "step": "fapi/122-get-favorite-route",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 405,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 405,
+              "access": "rejected"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 405,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 405,
+              "access": "rejected"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 405,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 405,
+              "access": "rejected"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "unusedWaivers": [],
+  "warnings": []
+}

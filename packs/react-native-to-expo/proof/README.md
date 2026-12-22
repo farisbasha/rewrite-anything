@@ -7,7 +7,11 @@ pixel_6), the original built in the job.
 Status: **experimental.** The port uses React Native 0.88.2 as Expo SDK 58 ships it (prebuilt). Its text width, text-node
 rounding and keyboard inset differ from React Native 0.63 (mappings/text.md text.01 and text.04, system-bars.05), and the
 judge counts them. The stock ledger run from `main` after the patch removal (PORT-LOG 29, PREREG amendment 3) is the pack's
-result (the stock branch run before the removal: 4 of 13 screens, 0 of 13 checkpoints, run 51013981440).
+result: ledger run [51086228479](https://github.com/farisbasha/rewrite-anything/actions/runs/51086228479) from `main` at `09d5b56`
+(#918), light, all screens and flows, noise floor on: **fail, 4 of 13 screens, 0 of 13 checkpoints** (report
+[results/ledger-51086228479.proof-report.v0.json](results/ledger-51086228479.proof-report.v0.json)). Passing: export, tips,
+tip-not-feeling-well, ventilation. Every other screen and checkpoint fails on text width (text.01) and text-node rounding
+(text.04); `new-person` 03-name-typed also on the keyboard inset (system-bars.05).
 
 **Stock against patched, what the difference is made of.** On 22 Dec the port was also built with React Native 0.88.2 from
 source, patched back to 0.63's Android text and keyboard behaviour (PORT-LOG 27). That passed: ledger run

@@ -16,9 +16,9 @@ planted defects: [packs/django-to-laravel/proof](../../packs/django-to-laravel/p
 
 ## What is compared
 
-The corpus of `examples/api-django-to-go`, imported and not copied: the RealWorld conformance collection (Bruno, read
-at run time from its pinned commit) and the 9 `fx-*` side-effect requests through `examples/adapters/config-requests`
-(166 requests), plus 251 generated probes. Also compared: six logical tables and the named checks (`sessions`,
+The corpus of the other ports of this original, imported and not copied: the RealWorld conformance collection (Bruno,
+read at run time from its pinned commit) and the 9 `fx-*` side-effect requests of `examples/api-django-to-fastapi`
+through `examples/adapters/config-requests` (166 requests), plus 251 generated probes. Also compared: six logical tables and the named checks (`sessions`,
 `users_without_session`), the mail and webhook sinks, and an access matrix of 46 rows by three roles. Every header a
 client acts on is compared (the judge's default list).
 
@@ -54,7 +54,7 @@ Hosted runs [50990932714](https://github.com/farisbasha/rewrite-anything/actions
 [51011622823](https://github.com/farisbasha/rewrite-anything/actions/runs/51011622823), from the workflow "API seeded
 defects (hosted)" with `--noise-runs 0` per defect and probes on. Each ran the unmodified port first (no finding),
 then one planted defect at a time from [rig/mutants.json](rig/mutants.json). The first run reached the workflow's
-time limit after 22 of the 24 defects. The second ran the last 8. **18 of 24 caught**, every result as the
+time limit after 20 of the 24 defects. The second ran the last 8. **18 of 24 caught**, every result as the
 pre-registration predicted. Caught:
 
 - Laravel's JSON 404, method-first routes and `HEAD` in `Allow`

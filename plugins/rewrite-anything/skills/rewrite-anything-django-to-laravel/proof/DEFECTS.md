@@ -33,10 +33,11 @@ first, had no finding.
 
 How it ran: `scripts/api-proof/mutants.mjs examples/api-django-to-laravel --rwa-args "--noise-runs 0"` (probes on),
 through the workflow "API seeded defects (hosted)" on GitHub-hosted ubuntu runners, port commit 4973f4e1 (the port of
-run 50990652842 plus the defect table). Each defect is a Docker rebuild of the port plus a full run, about 14 minutes.
+run 50990652842 plus the defect table, before the rebase on `main`). Each defect is a Docker rebuild of the port plus a
+full run, about 16 minutes.
 
 - Run [50990932714](https://github.com/farisbasha/rewrite-anything/actions/runs/50990932714), all 24 defects: the
-  baseline and the first 22 defects finished. The job then reached the workflow's 340-minute limit during
+  baseline and the first 20 defects finished. The job then reached the workflow's 340-minute limit during
   `webhook-no-throw` and was cancelled, so the runner never wrote its JSON. Its log, as the workflow uploaded it,
   is `examples/api-django-to-laravel/results/mutants-50990932714-log.txt`; the lines are cut at the runner's width.
 - Run [51011622823](https://github.com/farisbasha/rewrite-anything/actions/runs/51011622823), started while the first

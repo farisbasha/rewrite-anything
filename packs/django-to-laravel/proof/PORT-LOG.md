@@ -52,7 +52,7 @@ and the lane's rule keeps PHP off it.
 8. **No local Composer: the lock reused.** `composer.lock` is the one of `examples/api-codeigniter-to-laravel`
    (Laravel v13.48.0, Symfony 7.4.27). The `require` block is reduced to `laravel/framework` and `laravel/tinker`, and
    the `content-hash` is recomputed. I checked my computation of Composer's hash against the codeigniter lock first.
-   The first hosted build (run 50986938332, port commit 797a28d6) installed from it with no warning. Rules
+   The first hosted build (run 50986938332, port commit 797a28d6) installed from it; its log has no Composer warning about the lock. Rules
    `build.01`, `build.02`.
 9. **First judged run, the fast loop: 219 of 219** (run 50986938332, `--no-probes --noise-runs 0`). Checked by hand
    that it compared something: 166 requests per side with the same statuses on both sides (59 x 200, 37 x 201,
@@ -64,9 +64,9 @@ and the lane's rule keeps PHP off it.
     came from the sources read in entries 1 to 4 and 7.
 11. **Planted defects: 18 of 24 caught, as predicted** (runs 50990932714 and 51011622823, port commit 4973f4e1).
     The pre-registration lists 24 defects. That is more than one hosted job can run: each one is a Docker rebuild of
-    the port (with `pdo_pgsql` and `intl` compiled) plus a full run, about 14 minutes. The first run stopped at the
-    workflow's 340-minute limit after 22 defects. A second run of the last 8 with `--only`, started while the first
-    was still going, covered the other 2. Next time: cache the PHP extension layer, or split the table from the start.
+    the port (with `pdo_pgsql` and `intl` compiled) plus a full run, about 16 minutes. The first run stopped at the
+    workflow's 340-minute limit after 20 defects. A second run of the last 8 with `--only`, started while the first
+    was still going, covered the other 4. Next time: cache the PHP extension layer, or split the table from the start.
     The runner and the workflow were left as they are. Rule: none (DEFECTS.md).
 
 ## Turned into rules

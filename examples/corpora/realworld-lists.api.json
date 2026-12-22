@@ -1,0 +1,543 @@
+{
+  "title": "Shared RealWorld (Conduit) list corpus",
+  "about": "Requests a RealWorld proof replays after its own flow and the edge corpus (examples/adapters/config-requests, options.pathPrefix), for issue 304: lists longer than a default page, so sort order and the default page size show. One author with 21 articles (more than the default page of 20 of the spec and 3 of the Express original), one tag each (an original that pages the rows of an article-and-tag join, such as the Spring Boot one, then still pages articles), listed by author, by tag, unfiltered and in a follower's feed, without limit and with the offset at the boundaries; then three comments by two users on one article, listed in order. Self-contained: its own users and articles, names with {{uid}}, captures under their own names. Paths have no /api prefix. A separate file from the edge corpus because the extra rows change what some originals do elsewhere in a run: the FastAPI original (fastapi-to-axum) reads an article's tags without ORDER BY, and with these rows its tag order differed between its own two runs on 27 requests, so that proof does not import this file.",
+  "corpus": [
+    {
+      "kind": "requests",
+      "requests": [
+        {
+          "id": "lists/list-01-register-writer",
+          "method": "POST",
+          "path": "/users",
+          "json": {
+            "user": {
+              "username": "lena_{{uid}}",
+              "email": "lena_{{uid}}@lists.example.com",
+              "password": "password123"
+            }
+          },
+          "captures": [
+            {
+              "var": "tok_lena",
+              "from": "body.user.token"
+            }
+          ]
+        },
+        {
+          "id": "lists/list-02-register-reader",
+          "method": "POST",
+          "path": "/users",
+          "json": {
+            "user": {
+              "username": "otto_{{uid}}",
+              "email": "otto_{{uid}}@lists.example.com",
+              "password": "password123"
+            }
+          },
+          "captures": [
+            {
+              "var": "tok_otto",
+              "from": "body.user.token"
+            }
+          ]
+        },
+        {
+          "id": "lists/list-03-reader-follows-writer",
+          "method": "POST",
+          "path": "/profiles/lena_{{uid}}/follow",
+          "headers": {
+            "Authorization": "Token {{tok_otto}}"
+          }
+        },
+        {
+          "id": "lists/list-a01-article",
+          "method": "POST",
+          "path": "/articles",
+          "headers": {
+            "Authorization": "Token {{tok_lena}}"
+          },
+          "json": {
+            "article": {
+              "title": "List 01 {{uid}}",
+              "description": "list article 01",
+              "body": "list body 01",
+              "tagList": [
+                "lst{{uid}}"
+              ]
+            }
+          },
+          "captures": [
+            {
+              "var": "slug_lst01",
+              "from": "body.article.slug"
+            }
+          ]
+        },
+        {
+          "id": "lists/list-a02-article",
+          "method": "POST",
+          "path": "/articles",
+          "headers": {
+            "Authorization": "Token {{tok_lena}}"
+          },
+          "json": {
+            "article": {
+              "title": "List 02 {{uid}}",
+              "description": "list article 02",
+              "body": "list body 02",
+              "tagList": [
+                "lst{{uid}}"
+              ]
+            }
+          }
+        },
+        {
+          "id": "lists/list-a03-article",
+          "method": "POST",
+          "path": "/articles",
+          "headers": {
+            "Authorization": "Token {{tok_lena}}"
+          },
+          "json": {
+            "article": {
+              "title": "List 03 {{uid}}",
+              "description": "list article 03",
+              "body": "list body 03",
+              "tagList": [
+                "lst{{uid}}"
+              ]
+            }
+          }
+        },
+        {
+          "id": "lists/list-a04-article",
+          "method": "POST",
+          "path": "/articles",
+          "headers": {
+            "Authorization": "Token {{tok_lena}}"
+          },
+          "json": {
+            "article": {
+              "title": "List 04 {{uid}}",
+              "description": "list article 04",
+              "body": "list body 04",
+              "tagList": [
+                "lst{{uid}}"
+              ]
+            }
+          }
+        },
+        {
+          "id": "lists/list-a05-article",
+          "method": "POST",
+          "path": "/articles",
+          "headers": {
+            "Authorization": "Token {{tok_lena}}"
+          },
+          "json": {
+            "article": {
+              "title": "List 05 {{uid}}",
+              "description": "list article 05",
+              "body": "list body 05",
+              "tagList": [
+                "lst{{uid}}"
+              ]
+            }
+          }
+        },
+        {
+          "id": "lists/list-a06-article",
+          "method": "POST",
+          "path": "/articles",
+          "headers": {
+            "Authorization": "Token {{tok_lena}}"
+          },
+          "json": {
+            "article": {
+              "title": "List 06 {{uid}}",
+              "description": "list article 06",
+              "body": "list body 06",
+              "tagList": [
+                "lst{{uid}}"
+              ]
+            }
+          }
+        },
+        {
+          "id": "lists/list-a07-article",
+          "method": "POST",
+          "path": "/articles",
+          "headers": {
+            "Authorization": "Token {{tok_lena}}"
+          },
+          "json": {
+            "article": {
+              "title": "List 07 {{uid}}",
+              "description": "list article 07",
+              "body": "list body 07",
+              "tagList": [
+                "lst{{uid}}"
+              ]
+            }
+          }
+        },
+        {
+          "id": "lists/list-a08-article",
+          "method": "POST",
+          "path": "/articles",
+          "headers": {
+            "Authorization": "Token {{tok_lena}}"
+          },
+          "json": {
+            "article": {
+              "title": "List 08 {{uid}}",
+              "description": "list article 08",
+              "body": "list body 08",
+              "tagList": [
+                "lst{{uid}}"
+              ]
+            }
+          }
+        },
+        {
+          "id": "lists/list-a09-article",
+          "method": "POST",
+          "path": "/articles",
+          "headers": {
+            "Authorization": "Token {{tok_lena}}"
+          },
+          "json": {
+            "article": {
+              "title": "List 09 {{uid}}",
+              "description": "list article 09",
+              "body": "list body 09",
+              "tagList": [
+                "lst{{uid}}"
+              ]
+            }
+          }
+        },
+        {
+          "id": "lists/list-a10-article",
+          "method": "POST",
+          "path": "/articles",
+          "headers": {
+            "Authorization": "Token {{tok_lena}}"
+          },
+          "json": {
+            "article": {
+              "title": "List 10 {{uid}}",
+              "description": "list article 10",
+              "body": "list body 10",
+              "tagList": [
+                "lst{{uid}}"
+              ]
+            }
+          }
+        },
+        {
+          "id": "lists/list-a11-article",
+          "method": "POST",
+          "path": "/articles",
+          "headers": {
+            "Authorization": "Token {{tok_lena}}"
+          },
+          "json": {
+            "article": {
+              "title": "List 11 {{uid}}",
+              "description": "list article 11",
+              "body": "list body 11",
+              "tagList": [
+                "lst{{uid}}"
+              ]
+            }
+          }
+        },
+        {
+          "id": "lists/list-a12-article",
+          "method": "POST",
+          "path": "/articles",
+          "headers": {
+            "Authorization": "Token {{tok_lena}}"
+          },
+          "json": {
+            "article": {
+              "title": "List 12 {{uid}}",
+              "description": "list article 12",
+              "body": "list body 12",
+              "tagList": [
+                "lst{{uid}}"
+              ]
+            }
+          }
+        },
+        {
+          "id": "lists/list-a13-article",
+          "method": "POST",
+          "path": "/articles",
+          "headers": {
+            "Authorization": "Token {{tok_lena}}"
+          },
+          "json": {
+            "article": {
+              "title": "List 13 {{uid}}",
+              "description": "list article 13",
+              "body": "list body 13",
+              "tagList": [
+                "lst{{uid}}"
+              ]
+            }
+          }
+        },
+        {
+          "id": "lists/list-a14-article",
+          "method": "POST",
+          "path": "/articles",
+          "headers": {
+            "Authorization": "Token {{tok_lena}}"
+          },
+          "json": {
+            "article": {
+              "title": "List 14 {{uid}}",
+              "description": "list article 14",
+              "body": "list body 14",
+              "tagList": [
+                "lst{{uid}}"
+              ]
+            }
+          }
+        },
+        {
+          "id": "lists/list-a15-article",
+          "method": "POST",
+          "path": "/articles",
+          "headers": {
+            "Authorization": "Token {{tok_lena}}"
+          },
+          "json": {
+            "article": {
+              "title": "List 15 {{uid}}",
+              "description": "list article 15",
+              "body": "list body 15",
+              "tagList": [
+                "lst{{uid}}"
+              ]
+            }
+          }
+        },
+        {
+          "id": "lists/list-a16-article",
+          "method": "POST",
+          "path": "/articles",
+          "headers": {
+            "Authorization": "Token {{tok_lena}}"
+          },
+          "json": {
+            "article": {
+              "title": "List 16 {{uid}}",
+              "description": "list article 16",
+              "body": "list body 16",
+              "tagList": [
+                "lst{{uid}}"
+              ]
+            }
+          }
+        },
+        {
+          "id": "lists/list-a17-article",
+          "method": "POST",
+          "path": "/articles",
+          "headers": {
+            "Authorization": "Token {{tok_lena}}"
+          },
+          "json": {
+            "article": {
+              "title": "List 17 {{uid}}",
+              "description": "list article 17",
+              "body": "list body 17",
+              "tagList": [
+                "lst{{uid}}"
+              ]
+            }
+          }
+        },
+        {
+          "id": "lists/list-a18-article",
+          "method": "POST",
+          "path": "/articles",
+          "headers": {
+            "Authorization": "Token {{tok_lena}}"
+          },
+          "json": {
+            "article": {
+              "title": "List 18 {{uid}}",
+              "description": "list article 18",
+              "body": "list body 18",
+              "tagList": [
+                "lst{{uid}}"
+              ]
+            }
+          }
+        },
+        {
+          "id": "lists/list-a19-article",
+          "method": "POST",
+          "path": "/articles",
+          "headers": {
+            "Authorization": "Token {{tok_lena}}"
+          },
+          "json": {
+            "article": {
+              "title": "List 19 {{uid}}",
+              "description": "list article 19",
+              "body": "list body 19",
+              "tagList": [
+                "lst{{uid}}"
+              ]
+            }
+          }
+        },
+        {
+          "id": "lists/list-a20-article",
+          "method": "POST",
+          "path": "/articles",
+          "headers": {
+            "Authorization": "Token {{tok_lena}}"
+          },
+          "json": {
+            "article": {
+              "title": "List 20 {{uid}}",
+              "description": "list article 20",
+              "body": "list body 20",
+              "tagList": [
+                "lst{{uid}}"
+              ]
+            }
+          }
+        },
+        {
+          "id": "lists/list-a21-article",
+          "method": "POST",
+          "path": "/articles",
+          "headers": {
+            "Authorization": "Token {{tok_lena}}"
+          },
+          "json": {
+            "article": {
+              "title": "List 21 {{uid}}",
+              "description": "list article 21",
+              "body": "list body 21",
+              "tagList": [
+                "lst{{uid}}"
+              ]
+            }
+          },
+          "captures": [
+            {
+              "var": "slug_lst21",
+              "from": "body.article.slug"
+            }
+          ]
+        },
+        {
+          "id": "lists/list-04-by-author-default-page",
+          "method": "GET",
+          "path": "/articles?author=lena_{{uid}}"
+        },
+        {
+          "id": "lists/list-05-by-author-offset-1",
+          "method": "GET",
+          "path": "/articles?author=lena_{{uid}}&offset=1"
+        },
+        {
+          "id": "lists/list-06-by-author-offset-20",
+          "method": "GET",
+          "path": "/articles?author=lena_{{uid}}&offset=20"
+        },
+        {
+          "id": "lists/list-07-by-author-limit-30",
+          "method": "GET",
+          "path": "/articles?author=lena_{{uid}}&limit=30"
+        },
+        {
+          "id": "lists/list-08-by-tag-default-page",
+          "method": "GET",
+          "path": "/articles?tag=lst{{uid}}"
+        },
+        {
+          "id": "lists/list-09-all-default-page",
+          "method": "GET",
+          "path": "/articles"
+        },
+        {
+          "id": "lists/list-10-feed-default-page",
+          "method": "GET",
+          "path": "/articles/feed",
+          "headers": {
+            "Authorization": "Token {{tok_otto}}"
+          }
+        },
+        {
+          "id": "lists/list-11-feed-offset-20",
+          "method": "GET",
+          "path": "/articles/feed?offset=20",
+          "headers": {
+            "Authorization": "Token {{tok_otto}}"
+          }
+        },
+        {
+          "id": "lists/cmt-01-comment",
+          "method": "POST",
+          "path": "/articles/{{slug_lst21}}/comments",
+          "headers": {
+            "Authorization": "Token {{tok_otto}}"
+          },
+          "json": {
+            "comment": {
+              "body": "comment 1 {{uid}}"
+            }
+          }
+        },
+        {
+          "id": "lists/cmt-02-comment",
+          "method": "POST",
+          "path": "/articles/{{slug_lst21}}/comments",
+          "headers": {
+            "Authorization": "Token {{tok_lena}}"
+          },
+          "json": {
+            "comment": {
+              "body": "comment 2 {{uid}}"
+            }
+          }
+        },
+        {
+          "id": "lists/cmt-03-comment",
+          "method": "POST",
+          "path": "/articles/{{slug_lst21}}/comments",
+          "headers": {
+            "Authorization": "Token {{tok_otto}}"
+          },
+          "json": {
+            "comment": {
+              "body": "comment 3 {{uid}}"
+            }
+          }
+        },
+        {
+          "id": "lists/cmt-04-list",
+          "method": "GET",
+          "path": "/articles/{{slug_lst21}}/comments"
+        },
+        {
+          "id": "lists/cmt-05-list-signed-in",
+          "method": "GET",
+          "path": "/articles/{{slug_lst21}}/comments",
+          "headers": {
+            "Authorization": "Token {{tok_otto}}"
+          }
+        }
+      ]
+    }
+  ]
+}

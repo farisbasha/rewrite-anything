@@ -47,6 +47,57 @@ const strip = (r: CorpusRequest) => {
   return rest;
 };
 
+type SharedRequest = {
+  id: string;
+  method: string;
+  path: string;
+  headers?: Record<string, string>;
+  captures?: { var: string }[];
+  json?: {
+    user?: { username?: string; email?: string; password?: string };
+    article?: { tagList?: string[] };
+  };
+};
+
+const sharedRequests = (file: string): SharedRequest[] =>
+  JSON.parse(fs.readFileSync(path.join(examples, 'corpora', file), 'utf8')).corpus[0].requests;
+
+/**
+ * Feed requests whose page starts or ends inside one article's tag rows. A feed holds the articles of the authors its
+ * reader follows, newest first; the default page is 20 (the spec) or 3 (the Express original), both checked when a
+ * request gives no limit.
+ */
+function feedCuts(rs: SharedRequest[]): string[] {
+  const cuts: string[] = [];
+  const auth = (r: SharedRequest) => r.headers?.Authorization;
+  const tokenOf = new Map<string, string>(); // username -> "Token {{var}}" of its registration
+  for (const r of rs)
+    if (r.method === 'POST' && r.path === '/users' && r.json?.user?.username && r.captures?.[0])
+      tokenOf.set(r.json.user.username, `Token {{${r.captures[0].var}}}`);
+  for (const r of rs.filter((x) => x.path.startsWith('/articles/feed'))) {
+    const reader = auth(r);
+    const authors = rs
+      .filter((x) => x.method === 'POST' && x.path.endsWith('/follow') && auth(x) === reader)
+      .map((x) => tokenOf.get(x.path.split('/')[2]));
+    const rows = rs
+      .filter((x) => x.method === 'POST' && x.path === '/articles' && authors.includes(auth(x)))
+      .reverse()
+      .flatMap((x, i) => {
+        const tags = x.json?.article?.tagList ?? [];
+        return tags.length ? tags.map(() => i) : [i];
+      });
+    if (!rows.length) cuts.push(`${r.id}: its reader follows no author with articles`);
+    const q = new URL(r.path, 'http://x').searchParams;
+    for (const limit of q.has('limit') ? [Number(q.get('limit'))] : [20, 3]) {
+      const from = Number(q.get('offset') ?? 0);
+      for (const edge of [from, from + limit])
+        if (!(edge <= 0 || edge >= rows.length || rows[edge - 1] !== rows[edge]))
+          cuts.push(`${r.id} cuts inside one article's tag rows`);
+    }
+  }
+  return cuts;
+}
+
 describe('shared request corpora (config-requests importer)', () => {
   it('passes the importer conformance kit, and the importer refuses form and per-side requests', async () => {
     const report = await runAdapterConformance({
@@ -100,20 +151,7 @@ describe('shared request corpora (config-requests importer)', () => {
   });
 
   it('the shared RealWorld edge corpus covers what issue 468 asked for', () => {
-    const edges = JSON.parse(
-      fs.readFileSync(path.join(examples, 'corpora/realworld-edges.api.json'), 'utf8'),
-    );
-    const rs = edges.corpus[0].requests as {
-      id: string;
-      method: string;
-      path: string;
-      headers?: Record<string, string>;
-      captures?: { var: string }[];
-      json?: {
-        user?: { username?: string; email?: string; password?: string };
-        article?: { tagList?: string[] };
-      };
-    }[];
+    const rs = sharedRequests('realworld-edges.api.json');
     const logins = rs.filter((r) => r.path === '/users/login').map((r) => r.json?.user ?? {});
     assert.ok(
       logins.some((u) => /[A-Z]/.test(u.email ?? '') && /[a-z]/.test(u.email ?? '')),
@@ -139,36 +177,7 @@ describe('shared request corpora (config-requests importer)', () => {
     // The Spring Boot original pages the feed over the rows of an article-and-tag join, and the rows of one
     // article come in the order of random tag ids. A page that starts or ends inside an article's rows shows a
     // random tag on every run (scheduled run 50784041375).
-    // A feed holds the articles of the authors its reader follows, newest first. The default page is 20 (the spec)
-    // or 3 (the Express original); both are checked when a request gives no limit.
-    const auth = (r: (typeof rs)[number]) => r.headers?.Authorization;
-    const tokenOf = new Map<string, string>(); // username -> "Token {{var}}" of its registration
-    for (const r of rs)
-      if (r.method === 'POST' && r.path === '/users' && r.json?.user?.username && r.captures?.[0])
-        tokenOf.set(r.json.user.username, `Token {{${r.captures[0].var}}}`);
-    for (const r of rs.filter((x) => x.path.startsWith('/articles/feed'))) {
-      const reader = auth(r);
-      const authors = rs
-        .filter((x) => x.method === 'POST' && x.path.endsWith('/follow') && auth(x) === reader)
-        .map((x) => tokenOf.get(x.path.split('/')[2]));
-      const feedRows = rs
-        .filter((x) => x.method === 'POST' && x.path === '/articles' && authors.includes(auth(x)))
-        .reverse()
-        .flatMap((x, i) => {
-          const tags = x.json?.article?.tagList ?? [];
-          return tags.length ? tags.map(() => i) : [i];
-        });
-      assert.ok(feedRows.length > 0, `${r.id}: its reader follows an author with articles`);
-      const q = new URL(r.path, 'http://x').searchParams;
-      for (const limit of q.has('limit') ? [Number(q.get('limit'))] : [20, 3]) {
-        const from = Number(q.get('offset') ?? 0);
-        for (const edge of [from, from + limit])
-          assert.ok(
-            edge <= 0 || edge >= feedRows.length || feedRows[edge - 1] !== feedRows[edge],
-            `${r.id} cuts inside one article's tag rows`,
-          );
-      }
-    }
+    assert.deepEqual(feedCuts(rs), []);
     const fav = rs.findIndex((r) => r.method === 'POST' && r.path.endsWith('/favorite'));
     const unfav = rs.findIndex((r) => r.method === 'DELETE' && r.path.endsWith('/favorite'));
     assert.ok(fav >= 0 && unfav > fav, 'unfavourite after a favourite');
@@ -183,26 +192,19 @@ describe('shared request corpora (config-requests importer)', () => {
     );
   });
 
-  it('the shared RealWorld edge corpus covers what issues 303 and 304 asked for', () => {
-    const edges = JSON.parse(
-      fs.readFileSync(path.join(examples, 'corpora/realworld-edges.api.json'), 'utf8'),
-    );
-    const rs = edges.corpus[0].requests as {
-      id: string;
-      method: string;
-      path: string;
-      headers?: Record<string, string>;
-      json?: { article?: { tagList?: string[] } };
-    }[];
-    // 303: a CORS preflight, so the status and the Access-Control-* answer of OPTIONS are compared
-    const preflights = rs.filter(
+  it('the shared RealWorld corpora cover what issues 303 and 304 asked for', () => {
+    // 303 (edge corpus): a CORS preflight, so the status and the Access-Control-* answer of OPTIONS are compared
+    const edges = sharedRequests('realworld-edges.api.json');
+    const preflights = edges.filter(
       (r) => r.method === 'OPTIONS' && r.headers?.Origin && r.headers['Access-Control-Request-Method'],
     );
     assert.ok(preflights.length >= 2, 'CORS preflights');
     assert.ok(
-      rs.some((r) => r.method === 'GET' && r.headers?.Origin),
+      edges.some((r) => r.method === 'GET' && r.headers?.Origin),
       'a simple cross-origin request',
     );
+    const rs = sharedRequests('realworld-lists.api.json');
+    assert.deepEqual(feedCuts(rs), []);
     // 304: one author with more articles than the largest default page (20 in the spec, 3 in the Express original),
     // listed without a limit and with the offset at the boundary
     const byAuthor = new Map<string, number>();
@@ -231,9 +233,7 @@ describe('shared request corpora (config-requests importer)', () => {
       'two or more comments, then listed',
     );
     // An original that pages the rows of an article-and-tag join pages articles only when each has one tag.
-    for (const r of rs.filter(
-      (x) => x.id.startsWith('edges/list-') && x.method === 'POST' && x.path === '/articles',
-    ))
+    for (const r of rs.filter((x) => x.method === 'POST' && x.path === '/articles'))
       assert.ok((r.json?.article?.tagList ?? []).length <= 1, `${r.id} has at most one tag`);
   });
 

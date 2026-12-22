@@ -1049,10 +1049,9 @@ front matter (`when`, `level`, `check`, `evidence`) and every rule has an id; se
 # Django to NestJS
 
 Port a Django service to NestJS (TypeScript) endpoint by endpoint, keeping the status codes, the JSON, the headers, the database rows
-and the side effects the same, and prove it with `rwa prove api`. This pack is pre-registered on the Django Ninja
-RealWorld original (Django 5.2, django-ninja, PostgreSQL, with mail and webhook side effects) and its port has not
-started: it lists what the original does around and inside its views that a NestJS port must keep; the NestJS rules come
-from the port log.
+and the side effects the same, and prove it with `rwa prove api`. The rules come from a NestJS port of the Django Ninja
+RealWorld original (Django 5.2, django-ninja, PostgreSQL, with mail and webhook side effects) and its proof log:
+`examples/api-django-to-nestjs`.
 
 ## Guardrails
 
@@ -1069,9 +1068,12 @@ from the port log.
    in `config/settings.py`, the input schemas with their validators, the models' `save()` and managers, and every
    call that sends mail or calls out.
 2. **Run the original once.** Build it from its pinned commit in Docker (`rig/Dockerfile.old` of the proof folder).
-3. **Port what Django does around the views first** (`mappings/original.md`): URL resolution, the error pages and the
-   middleware headers are most of what an unknown request sees.
-4. **Port one endpoint.** Read the view and everything it calls, then use `mappings/`.
+3. **Port what Django does around the views first** (`mappings/original.md`, `routing.md`, `responses.md`): URL
+   resolution, the error pages and the middleware headers are most of what an unknown request sees. In NestJS that is
+   the Express instance's router flags, one Nest middleware per `MIDDLEWARE` entry, a resolver guard, an exception
+   filter and an adapter whose `reply` writes the view's answer.
+4. **Port one endpoint.** Read the view and everything it calls, then use `mappings/`. Each Ninja operation is a
+   controller method that returns the view's whole answer; authentication and validation stay inside it.
 5. **Answer outside the controllers too.** Nest's own 404 JSON, its guards' 401 and 403, `ValidationPipe`'s 400
    and `@Post`'s default 201 are not what Django answers; an exception filter and explicit status codes keep Django's.
 6. **Compare.** Run `rwa prove api`; fix the port, never the original.
@@ -1084,10 +1086,17 @@ matter (`when`, `level`, `check`, `evidence`) and every rule has an id; see `doc
 
 | File | Phases | Areas | Rule ids |
 |---|---|---|---|
-| [checklists/done-when.md](checklists/done-when.md) | prove, signoff | all | `done-when.*` (3) |
-| [checklists/per-unit.md](checklists/per-unit.md) | port, fix | all | `per-unit.*` (4) |
-| [checklists/pre-port.md](checklists/pre-port.md) | plan, scaffold | all | `pre-port.*` (4) |
+| [checklists/done-when.md](checklists/done-when.md) | prove, signoff | all | `done-when.*` (4) |
+| [checklists/per-unit.md](checklists/per-unit.md) | port, fix | all | `per-unit.*` (5) |
+| [checklists/pre-port.md](checklists/pre-port.md) | plan, scaffold | all | `pre-port.*` (6) |
 | [mappings/original.md](mappings/original.md) | plan, port, fix | routing, auth, errors, data, headers | `keep.*` (10) |
+| [mappings/routing.md](mappings/routing.md) | scaffold, port, fix | global, routing, errors | `routing.*` (7) |
+| [mappings/responses.md](mappings/responses.md) | scaffold, port, fix | global, headers, serialization | `responses.*` (6) |
+| [mappings/requests.md](mappings/requests.md) | port, fix | handlers, validation | `requests.*` (7) |
+| [mappings/auth.md](mappings/auth.md) | port, fix | auth | `auth.*` (6) |
+| [mappings/data.md](mappings/data.md) | scaffold, port, fix | data, query | `data.*` (10) |
+| [mappings/effects.md](mappings/effects.md) | port, fix | effects | `effects.*` (2) |
+| [mappings/build.md](mappings/build.md) | scaffold, prove | global, build | `build.*` (3) |
 
 ---
 

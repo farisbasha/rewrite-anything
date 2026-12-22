@@ -1,9 +1,9 @@
 {
   "schema": "rewrite-anything/proof-report@0",
-  "generated": "2026-12-21 06:58",
+  "generated": "2026-12-22 09:34",
   "tool": {
     "name": "rewrite-anything",
-    "version": "0.4.0-alpha.15"
+    "version": "0.5.1"
   },
   "title": "Xappy: Xamarin.Forms 5 to .NET MAUI 10",
   "mode": "app",
@@ -94,8 +94,8 @@
     "runs": 3,
     "captures": 3,
     "pairs": 3,
-    "worstInkMatch": 100,
-    "worstClusterPx": 0,
+    "worstInkMatch": 98.93,
+    "worstClusterPx": 1948,
     "worstFrameDeltaPt": 0,
     "unstable": [],
     "items": [
@@ -137,8 +137,8 @@
       },
       {
         "id": "todo-add",
-        "worstInkMatch": 100,
-        "worstClusterPx": 0,
+        "worstInkMatch": 98.93,
+        "worstClusterPx": 1948,
         "worstFrameDeltaPt": 0
       },
       {
@@ -181,12 +181,12 @@
     "thresholds": {
       "inkMatch": 98.5,
       "framePt": 2,
-      "maxClusterPx": 150,
+      "maxClusterPx": 2922,
       "closeInkMatch": 96.5,
       "closeFrameShare": 0.8,
       "textColourDelta": 64
     },
-    "note": "The defaults already clear the floor; thresholds unchanged."
+    "note": "Thresholds adjusted by the floor: maxClusterPx 150 -> 2922: two captures of the original differ by a 1948 px² cluster."
   },
   "comparator": {
     "id": "replica",
@@ -222,15 +222,15 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-21T06:54:26.479Z"
+      "at": "2026-12-22T09:29:46.678Z"
     },
     {
       "id": "controls",
       "status": "pass",
       "iterations": 1,
       "metrics": {
-        "inkMatch": 99.61,
-        "firstInkMatch": 99.61,
+        "inkMatch": 99.62,
+        "firstInkMatch": 99.62,
         "contentMatch": 99.87,
         "rawMatch": 99.95,
         "largestClusterPx": 0,
@@ -244,17 +244,17 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-21T06:54:45.783Z"
+      "at": "2026-12-22T09:30:07.251Z"
     },
     {
       "id": "control-stacklayout",
       "status": "pass",
       "iterations": 1,
       "metrics": {
-        "inkMatch": 98.5,
-        "firstInkMatch": 98.5,
-        "contentMatch": 99.69,
-        "rawMatch": 99.82,
+        "inkMatch": 99.93,
+        "firstInkMatch": 99.93,
+        "contentMatch": 99.99,
+        "rawMatch": 99.99,
         "largestClusterPx": 0,
         "frames": {
           "rnElements": 16,
@@ -266,17 +266,17 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-21T06:55:06.129Z"
+      "at": "2026-12-22T09:30:27.996Z"
     },
     {
       "id": "control-button",
       "status": "pass",
       "iterations": 1,
       "metrics": {
-        "inkMatch": 98.52,
-        "firstInkMatch": 98.52,
-        "contentMatch": 99.7,
-        "rawMatch": 99.83,
+        "inkMatch": 99.98,
+        "firstInkMatch": 99.98,
+        "contentMatch": 100,
+        "rawMatch": 100,
         "largestClusterPx": 0,
         "frames": {
           "rnElements": 16,
@@ -288,7 +288,7 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-21T06:55:26.312Z"
+      "at": "2026-12-22T09:30:49.582Z"
     },
     {
       "id": "scenarios",
@@ -310,7 +310,7 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-21T06:55:45.170Z"
+      "at": "2026-12-22T09:31:09.570Z"
     },
     {
       "id": "todo",
@@ -332,7 +332,7 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-21T06:56:04.470Z"
+      "at": "2026-12-22T09:31:29.437Z"
     },
     {
       "id": "todo-add",
@@ -354,17 +354,17 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-21T06:56:24.484Z"
+      "at": "2026-12-22T09:31:50.638Z"
     },
     {
       "id": "product-details",
       "status": "pass",
       "iterations": 1,
       "metrics": {
-        "inkMatch": 99.42,
-        "firstInkMatch": 99.42,
-        "contentMatch": 99.55,
-        "rawMatch": 99.74,
+        "inkMatch": 99.81,
+        "firstInkMatch": 99.81,
+        "contentMatch": 99.85,
+        "rawMatch": 99.92,
         "largestClusterPx": 0,
         "frames": {
           "rnElements": 7,
@@ -376,18 +376,18 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-21T06:56:45.551Z"
+      "at": "2026-12-22T09:32:12.267Z"
     },
     {
       "id": "onboarding",
-      "status": "close",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
-        "inkMatch": 99.25,
-        "firstInkMatch": 99.25,
-        "contentMatch": 99.25,
-        "rawMatch": 99.29,
-        "largestClusterPx": 263,
+        "inkMatch": 99.73,
+        "firstInkMatch": 99.73,
+        "contentMatch": 99.73,
+        "rawMatch": 99.75,
+        "largestClusterPx": 28,
         "frames": {
           "rnElements": 0,
           "nativeElements": 3,
@@ -398,21 +398,21 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-21T06:57:04.989Z"
+      "at": "2026-12-22T09:32:32.748Z"
     },
     {
       "id": "settings",
       "status": "fail",
       "iterations": 1,
       "metrics": {
-        "inkMatch": 99.63,
-        "firstInkMatch": 99.63,
-        "contentMatch": 99.93,
-        "rawMatch": 99.94,
+        "inkMatch": 99.7,
+        "firstInkMatch": 99.7,
+        "contentMatch": 99.95,
+        "rawMatch": 99.95,
         "largestClusterPx": 20,
         "frames": {
           "rnElements": 21,
-          "nativeElements": 14,
+          "nativeElements": 11,
           "matched": 0,
           "missing": 21,
           "withinPt": 0,
@@ -420,7 +420,7 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-21T06:57:24.658Z"
+      "at": "2026-12-22T09:32:53.107Z"
     },
     {
       "id": "resources",
@@ -442,7 +442,7 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-21T06:57:43.150Z"
+      "at": "2026-12-22T09:33:14.176Z"
     },
     {
       "id": "about",
@@ -464,17 +464,17 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-21T06:58:02.556Z"
+      "at": "2026-12-22T09:33:33.808Z"
     },
     {
       "id": "login",
       "status": "pass",
       "iterations": 1,
       "metrics": {
-        "inkMatch": 99.49,
-        "firstInkMatch": 99.49,
-        "contentMatch": 99.9,
-        "rawMatch": 99.91,
+        "inkMatch": 99.51,
+        "firstInkMatch": 99.51,
+        "contentMatch": 99.91,
+        "rawMatch": 99.92,
         "largestClusterPx": 33,
         "frames": {
           "rnElements": 5,
@@ -486,14 +486,14 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-21T06:58:21.061Z"
+      "at": "2026-12-22T09:33:54.845Z"
     }
   ],
   "summary": {
     "total": 13,
-    "pass": 11,
+    "pass": 12,
     "candidate": 0,
-    "close": 1,
+    "close": 0,
     "fail": 1,
     "verdict": "fail"
   },
@@ -539,7 +539,7 @@
           {
             "name": "01-controls",
             "status": "pass",
-            "inkMatch": 99.61,
+            "inkMatch": 99.62,
             "largestClusterPx": 0,
             "fired": [],
             "reasons": []
@@ -547,7 +547,7 @@
           {
             "name": "02-stacklayout",
             "status": "pass",
-            "inkMatch": 98.5,
+            "inkMatch": 99.93,
             "largestClusterPx": 0,
             "fired": [],
             "reasons": []
@@ -555,7 +555,7 @@
           {
             "name": "03-back-to-controls",
             "status": "pass",
-            "inkMatch": 99.61,
+            "inkMatch": 99.62,
             "largestClusterPx": 0,
             "fired": [],
             "reasons": []
@@ -586,7 +586,7 @@
           {
             "name": "02-product",
             "status": "pass",
-            "inkMatch": 99.42,
+            "inkMatch": 99.81,
             "largestClusterPx": 0,
             "fired": [],
             "reasons": []
@@ -617,7 +617,7 @@
           {
             "name": "01-flyout",
             "status": "pass",
-            "inkMatch": 99.96,
+            "inkMatch": 100,
             "largestClusterPx": 0,
             "fired": [],
             "reasons": []

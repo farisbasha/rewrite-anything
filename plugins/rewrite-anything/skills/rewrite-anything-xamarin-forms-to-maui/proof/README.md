@@ -5,19 +5,19 @@ Xappy (Xamarin.Forms 5.0.0.2012 on classic Xamarin.Android 11.1, MIT, pinned in 
 `google_apis` x86_64, pixel_6), `android-proof.yml`, the original built in the job by
 `examples/xappy-maui/original/build-original.sh`.
 
-Status: experimental. The ledger run from `main` (run
-[50743397124](https://github.com/farisbasha/rewrite-anything/actions/runs/50743397124), 21 December 2026, port of entry
-58 in [PORT-LOG.md](PORT-LOG.md)) failed: 11 of 13 screens, 11 of 11 flow checkpoints. The numbers below are from a hosted
-run of the port branch after the fixes of PORT-LOG entries 60 to 67, not from `main`; only a ledger run from `main` can
-make the pack verified. The committed [proof-report.v0.json](proof-report.v0.json) is the ledger run's report.
+Status: experimental. The ledger run from `main` fails on one screen, settings, whose cause is in the judge's Android
+driver (below); the judge change is open for review (#895).
 
 ## Result
 
-Run [51001749190](https://github.com/farisbasha/rewrite-anything/actions/runs/51001749190) (port branch
-`xamarin-maui/pixels-and-settings`, noise floor on, three flows; its report is the run's `android-proof` artifact):
-**fail** by the pre-registered criterion (13 of 13 screens and 11 of 11 checkpoints). **12 of 13 screens pass, 1 fails;
-11 of 11 flow checkpoints pass.** Noise floor of the original (3 captures per screen): worst ink 100 %, worst cluster
-0 px², worst frame 0 pt.
+Ledger run [51017540446](https://github.com/farisbasha/rewrite-anything/actions/runs/51017540446) from `main`
+(`f82277a0`, 22 December 2026, light, all screens, noise floor on, three flows; ledger entry
+`xamarin-forms-to-maui/2026-12-22-51017540446`), report [proof-report.v0.json](proof-report.v0.json): **fail** by the
+pre-registered criterion (13 of 13 screens and 11 of 11 checkpoints). **12 of 13 screens pass, 1 fails; 11 of 11 flow
+checkpoints pass.** Noise floor of the original (3 captures per screen): worst ink 98.93 % and worst cluster 1948 px²,
+both on todo-add, worst frame 0 pt; every other screen 100 % and 0 px². The earlier ledger run (50743397124, 21
+December, port of PORT-LOG entry 58) passed 11 of 13. The branch run of the same port (51001749190) had the same
+numbers per screen.
 
 | Screen | Verdict | Ink | Largest cluster | Elements missing |
 |---|---|---|---|---|
@@ -52,7 +52,8 @@ finding between it and this run, and the rules they became.
   keeps the hidden Style Guide page (21 elements) and drops the Settings modal on screen. The change that orders such
   pages by the application's view tree is a judge change, open for review: issue #894, pull request #895. No waiver; the
   port is not changed for it. Offline, with that change, the settings frames of both apps match 11 of 11 within 2 pt
-  (PORT-LOG entry 62).
+  (PORT-LOG entry 62). A branch run of this port with #895 on top (51007958952, not a ledger run, PORT-LOG entry 68)
+  passed 13 of 13 screens and 11 of 11 checkpoints.
 
 ## Planted defects
 

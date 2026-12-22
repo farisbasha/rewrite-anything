@@ -62,6 +62,14 @@
         {
           "enforceContrast": false
         }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "buildReactNativeFromSource": true
+          }
+        }
       ]
     ]
   }

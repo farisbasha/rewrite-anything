@@ -1,0 +1,1402 @@
+{
+  "title": "RealWorld (Conduit): FastAPI (pydantic 1) to Axum 0.8",
+  "outDir": "results",
+  "old": {
+    "name": "fastapi",
+    "baseUrl": "http://127.0.0.1:18361",
+    "reset": "${PAIR_DIR}/rig/rig.sh reset old >/dev/null",
+    "ready": {
+      "path": "/api/tags",
+      "timeoutMs": 90000
+    }
+  },
+  "new": {
+    "name": "axum",
+    "baseUrl": "http://127.0.0.1:18362",
+    "reset": "${PAIR_DIR}/rig/rig.sh reset new >/dev/null",
+    "ready": {
+      "path": "/api/tags",
+      "timeoutMs": 90000
+    }
+  },
+  "corpus": [
+    {
+      "kind": "bruno",
+      "path": "${RIG_DIR}/spec/specs/api/bruno"
+    },
+    {
+      "kind": "command",
+      "command": "node ../adapters/config-requests/adapter.mjs",
+      "source": "../api-express-to-fastify/express-vs-fastify.api.json"
+    },
+    {
+      "kind": "command",
+      "command": "node ../adapters/config-requests/adapter.mjs",
+      "source": "../api-express-to-go/express-vs-go.api.json"
+    },
+    {
+      "kind": "command",
+      "command": "node ../adapters/config-requests/adapter.mjs",
+      "source": "../api-express-to-axum/express-vs-axum.api.json"
+    },
+    {
+      "kind": "command",
+      "command": "node ../adapters/config-requests/adapter.mjs",
+      "source": "../corpora/realworld-edges.api.json",
+      "options": {
+        "pathPrefix": "/api"
+      }
+    },
+    {
+      "kind": "requests",
+      "requests": [
+        {
+          "id": "fapi/01-register-fay",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": {
+              "username": "fay_{{uid}}",
+              "email": "fay_{{uid}}@fapi.test",
+              "password": "password123"
+            }
+          },
+          "captures": [
+            {
+              "var": "fay",
+              "from": "body.user.token"
+            }
+          ],
+          "expectStatus": 201
+        },
+        {
+          "id": "fapi/02-register-gus",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": {
+              "username": "gus_{{uid}}",
+              "email": "gus_{{uid}}@fapi.test",
+              "password": "password123"
+            }
+          },
+          "captures": [
+            {
+              "var": "gus",
+              "from": "body.user.token"
+            }
+          ],
+          "expectStatus": 201
+        },
+        {
+          "id": "fapi/03-register-number-username",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": {
+              "username": 4242,
+              "email": "n4242_{{uid}}@fapi.test",
+              "password": "password123"
+            }
+          }
+        },
+        {
+          "id": "fapi/04-register-bool-password",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": {
+              "username": "boo_{{uid}}",
+              "email": "boo_{{uid}}@fapi.test",
+              "password": true
+            }
+          }
+        },
+        {
+          "id": "fapi/05-login-bool-password",
+          "method": "POST",
+          "path": "/api/users/login",
+          "json": {
+            "user": {
+              "email": "boo_{{uid}}@fapi.test",
+              "password": "True"
+            }
+          }
+        },
+        {
+          "id": "fapi/06-register-bad-email",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": {
+              "username": "bad_{{uid}}",
+              "email": "not-an-email",
+              "password": "password123"
+            }
+          }
+        },
+        {
+          "id": "fapi/07-register-empty-object",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {}
+        },
+        {
+          "id": "fapi/08-register-list",
+          "method": "POST",
+          "path": "/api/users",
+          "json": []
+        },
+        {
+          "id": "fapi/09-register-user-null",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": null
+          }
+        },
+        {
+          "id": "fapi/10-register-user-string",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": "fay"
+          }
+        },
+        {
+          "id": "fapi/11-register-null-fields",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": {
+              "username": null,
+              "email": null,
+              "password": null
+            }
+          }
+        },
+        {
+          "id": "fapi/12-register-object-password",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": {
+              "username": "obj_{{uid}}",
+              "email": "obj_{{uid}}@fapi.test",
+              "password": {
+                "a": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "fapi/13-register-extra-fields",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": {
+              "username": "xtra_{{uid}}",
+              "email": "xtra_{{uid}}@fapi.test",
+              "password": "password123",
+              "bio": "ignored",
+              "admin": true
+            },
+            "other": 1
+          }
+        },
+        {
+          "id": "fapi/14-register-upper-domain",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": {
+              "username": "Dom_{{uid}}",
+              "email": "Dom_{{uid}}@FAPI.Example.TEST",
+              "password": "password123"
+            }
+          }
+        },
+        {
+          "id": "fapi/15-login-lower-domain",
+          "method": "POST",
+          "path": "/api/users/login",
+          "json": {
+            "user": {
+              "email": "Dom_{{uid}}@fapi.example.test",
+              "password": "password123"
+            }
+          }
+        },
+        {
+          "id": "fapi/16-login-unknown-email",
+          "method": "POST",
+          "path": "/api/users/login",
+          "json": {
+            "user": {
+              "email": "nobody_{{uid}}@fapi.test",
+              "password": "password123"
+            }
+          }
+        },
+        {
+          "id": "fapi/17-register-taken-username",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": {
+              "username": "fay_{{uid}}",
+              "email": "fay2_{{uid}}@fapi.test",
+              "password": "password123"
+            }
+          }
+        },
+        {
+          "id": "fapi/18-register-taken-email",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": {
+              "username": "fay2_{{uid}}",
+              "email": "fay_{{uid}}@fapi.test",
+              "password": "password123"
+            }
+          }
+        },
+        {
+          "id": "fapi/19-register-float-username",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": {
+              "username": 1.5,
+              "email": "f15_{{uid}}@fapi.test",
+              "password": "password123"
+            }
+          }
+        },
+        {
+          "id": "fapi/20-register-long-password",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": {
+              "username": "lng_{{uid}}",
+              "email": "lng_{{uid}}@fapi.test",
+              "password": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp"
+            }
+          }
+        },
+        {
+          "id": "fapi/21-login-long-password-cut",
+          "method": "POST",
+          "path": "/api/users/login",
+          "json": {
+            "user": {
+              "email": "lng_{{uid}}@fapi.test",
+              "password": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp"
+            }
+          }
+        },
+        {
+          "id": "fapi/22-broken-json",
+          "method": "POST",
+          "path": "/api/users/login",
+          "body": "{\"user\": {\"email\": ",
+          "contentType": "application/json"
+        },
+        {
+          "id": "fapi/23-trailing-comma",
+          "method": "POST",
+          "path": "/api/users/login",
+          "body": "{\"user\": {\"email\": \"fay_{{uid}}@fapi.test\", \"password\": \"password123\",}}",
+          "contentType": "application/json"
+        },
+        {
+          "id": "fapi/24-single-quotes",
+          "method": "POST",
+          "path": "/api/users/login",
+          "body": "{'user': 1}",
+          "contentType": "application/json"
+        },
+        {
+          "id": "fapi/25-extra-data",
+          "method": "POST",
+          "path": "/api/users/login",
+          "body": "{\"user\": {\"email\": \"fay_{{uid}}@fapi.test\", \"password\": \"password123\"}} x",
+          "contentType": "application/json"
+        },
+        {
+          "id": "fapi/26-nan-literal",
+          "method": "POST",
+          "path": "/api/users/login",
+          "body": "{\"user\": {\"email\": \"fay_{{uid}}@fapi.test\", \"password\": NaN}}",
+          "contentType": "application/json"
+        },
+        {
+          "id": "fapi/27-text-plain-json",
+          "method": "POST",
+          "path": "/api/users/login",
+          "body": "{\"user\": {\"email\": \"fay_{{uid}}@fapi.test\", \"password\": \"password123\"}}",
+          "contentType": "text/plain"
+        },
+        {
+          "id": "fapi/28-form-body",
+          "method": "POST",
+          "path": "/api/users/login",
+          "body": "email=fay_{{uid}}%40fapi.test&password=password123",
+          "contentType": "application/x-www-form-urlencoded"
+        },
+        {
+          "id": "fapi/29-vendor-json",
+          "method": "POST",
+          "path": "/api/users/login",
+          "body": "{\"user\": {\"email\": \"fay_{{uid}}@fapi.test\", \"password\": \"password123\"}}",
+          "contentType": "application/vnd.api+json"
+        },
+        {
+          "id": "fapi/30-duplicate-keys",
+          "method": "POST",
+          "path": "/api/users/login",
+          "body": "{\"user\": {\"email\": \"x@fapi.test\", \"email\": \"fay_{{uid}}@fapi.test\", \"password\": \"password123\"}}",
+          "contentType": "application/json"
+        },
+        {
+          "id": "fapi/31-control-char-in-string",
+          "method": "POST",
+          "path": "/api/users/login",
+          "body": "{\"user\": {\"email\": \"a\tb\", \"password\": \"x\"}}",
+          "contentType": "application/json"
+        },
+        {
+          "id": "fapi/32-bad-escape",
+          "method": "POST",
+          "path": "/api/users/login",
+          "body": "{\"user\": {\"email\": \"a\\qb\", \"password\": \"x\"}}",
+          "contentType": "application/json"
+        },
+        {
+          "id": "fapi/33-unterminated-string",
+          "method": "POST",
+          "path": "/api/users/login",
+          "body": "{\"user\": {\"email\": \"abc",
+          "contentType": "application/json"
+        },
+        {
+          "id": "fapi/34-whitespace-only",
+          "method": "POST",
+          "path": "/api/users/login",
+          "body": "  \n ",
+          "contentType": "application/json"
+        },
+        {
+          "id": "fapi/35-not-utf8",
+          "method": "POST",
+          "path": "/api/users/login",
+          "body": "{\"user\": {\"email\": \"ÿ\"}}",
+          "contentType": "application/json; charset=latin-1"
+        },
+        {
+          "id": "fapi/36-user-no-header",
+          "method": "GET",
+          "path": "/api/user"
+        },
+        {
+          "id": "fapi/37-user-bearer",
+          "method": "GET",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "Bearer {{fay}}"
+          }
+        },
+        {
+          "id": "fapi/38-user-scheme-only",
+          "method": "GET",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "Token"
+          }
+        },
+        {
+          "id": "fapi/39-user-three-parts",
+          "method": "GET",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "Token {{fay}} extra"
+          }
+        },
+        {
+          "id": "fapi/40-user-garbage-token",
+          "method": "GET",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "Token garbage"
+          }
+        },
+        {
+          "id": "fapi/41-user-lower-scheme",
+          "method": "GET",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "token {{fay}}"
+          }
+        },
+        {
+          "id": "fapi/42-user-double-space",
+          "method": "GET",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "Token  {{fay}}"
+          }
+        },
+        {
+          "id": "fapi/43-public-list-garbage-token",
+          "method": "GET",
+          "path": "/api/articles",
+          "headers": {
+            "Authorization": "Token garbage"
+          }
+        },
+        {
+          "id": "fapi/44-public-list-bearer",
+          "method": "GET",
+          "path": "/api/articles",
+          "headers": {
+            "Authorization": "Bearer {{fay}}"
+          }
+        },
+        {
+          "id": "fapi/45-update-image-not-url",
+          "method": "PUT",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "Token {{fay}}"
+          },
+          "json": {
+            "user": {
+              "image": "not a url"
+            }
+          }
+        },
+        {
+          "id": "fapi/46-update-image-ftp",
+          "method": "PUT",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "Token {{fay}}"
+          },
+          "json": {
+            "user": {
+              "image": "ftp://img.fapi.test/a.png"
+            }
+          }
+        },
+        {
+          "id": "fapi/47-update-image-no-tld",
+          "method": "PUT",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "Token {{fay}}"
+          },
+          "json": {
+            "user": {
+              "image": "http://localhost/a.png"
+            }
+          }
+        },
+        {
+          "id": "fapi/48-update-bio-and-image",
+          "method": "PUT",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "Token {{fay}}"
+          },
+          "json": {
+            "user": {
+              "bio": "fay bio",
+              "image": "https://img.fapi.test/fay.png?s=1#x"
+            }
+          }
+        },
+        {
+          "id": "fapi/49-update-empty-bio-kept",
+          "method": "PUT",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "Token {{fay}}"
+          },
+          "json": {
+            "user": {
+              "bio": ""
+            }
+          }
+        },
+        {
+          "id": "fapi/50-update-email-taken",
+          "method": "PUT",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "Token {{fay}}"
+          },
+          "json": {
+            "user": {
+              "email": "gus_{{uid}}@fapi.test"
+            }
+          }
+        },
+        {
+          "id": "fapi/51-update-username-taken",
+          "method": "PUT",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "Token {{fay}}"
+          },
+          "json": {
+            "user": {
+              "username": "gus_{{uid}}"
+            }
+          }
+        },
+        {
+          "id": "fapi/52-update-bad-email",
+          "method": "PUT",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "Token {{fay}}"
+          },
+          "json": {
+            "user": {
+              "email": "nope"
+            }
+          }
+        },
+        {
+          "id": "fapi/53-update-no-auth-bad-body",
+          "method": "PUT",
+          "path": "/api/user",
+          "json": {
+            "user": {
+              "email": "nope"
+            }
+          }
+        },
+        {
+          "id": "fapi/54-update-no-user-key",
+          "method": "PUT",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "Token {{fay}}"
+          },
+          "json": {
+            "bio": "x"
+          }
+        },
+        {
+          "id": "fapi/55-update-password",
+          "method": "PUT",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "Token {{gus}}"
+          },
+          "json": {
+            "user": {
+              "password": "newpass456"
+            }
+          },
+          "captures": [
+            {
+              "var": "gus2",
+              "from": "body.user.token"
+            }
+          ]
+        },
+        {
+          "id": "fapi/56-login-new-password",
+          "method": "POST",
+          "path": "/api/users/login",
+          "json": {
+            "user": {
+              "email": "gus_{{uid}}@fapi.test",
+              "password": "newpass456"
+            }
+          }
+        },
+        {
+          "id": "fapi/57-article-unicode-title",
+          "method": "POST",
+          "path": "/api/articles",
+          "headers": {
+            "Authorization": "Token {{fay}}"
+          },
+          "json": {
+            "article": {
+              "title": "Crème Brûlée & Straße {{uid}}",
+              "description": "d",
+              "body": "b",
+              "tagList": [
+                "fapi{{uid}}",
+                "zeta",
+                "alpha"
+              ]
+            }
+          },
+          "captures": [
+            {
+              "var": "slug_uni",
+              "from": "body.article.slug"
+            }
+          ],
+          "expectStatus": 201
+        },
+        {
+          "id": "fapi/58-article-same-title",
+          "method": "POST",
+          "path": "/api/articles",
+          "headers": {
+            "Authorization": "Token {{gus}}"
+          },
+          "json": {
+            "article": {
+              "title": "Crème Brûlée & Straße {{uid}}",
+              "description": "d",
+              "body": "b"
+            }
+          }
+        },
+        {
+          "id": "fapi/59-article-no-taglist",
+          "method": "POST",
+          "path": "/api/articles",
+          "headers": {
+            "Authorization": "Token {{fay}}"
+          },
+          "json": {
+            "article": {
+              "title": "Plain {{uid}}",
+              "description": "d",
+              "body": "b"
+            }
+          },
+          "captures": [
+            {
+              "var": "slug_plain",
+              "from": "body.article.slug"
+            }
+          ],
+          "expectStatus": 201
+        },
+        {
+          "id": "fapi/60-article-dup-tags",
+          "method": "POST",
+          "path": "/api/articles",
+          "headers": {
+            "Authorization": "Token {{gus}}"
+          },
+          "json": {
+            "article": {
+              "title": "Dup tags {{uid}}",
+              "description": "d",
+              "body": "b",
+              "tagList": [
+                "dup{{uid}}",
+                "dup{{uid}}"
+              ]
+            }
+          },
+          "captures": [
+            {
+              "var": "slug_dup",
+              "from": "body.article.slug"
+            }
+          ]
+        },
+        {
+          "id": "fapi/61-article-taglist-string",
+          "method": "POST",
+          "path": "/api/articles",
+          "headers": {
+            "Authorization": "Token {{gus}}"
+          },
+          "json": {
+            "article": {
+              "title": "Str tags {{uid}}",
+              "description": "d",
+              "body": "b",
+              "tagList": "one"
+            }
+          }
+        },
+        {
+          "id": "fapi/62-article-taglist-numbers",
+          "method": "POST",
+          "path": "/api/articles",
+          "headers": {
+            "Authorization": "Token {{gus}}"
+          },
+          "json": {
+            "article": {
+              "title": "Num tags {{uid}}",
+              "description": "d",
+              "body": "b",
+              "tagList": [
+                1,
+                2.5,
+                true
+              ]
+            }
+          }
+        },
+        {
+          "id": "fapi/63-article-missing-fields",
+          "method": "POST",
+          "path": "/api/articles",
+          "headers": {
+            "Authorization": "Token {{gus}}"
+          },
+          "json": {
+            "article": {
+              "title": "only {{uid}}"
+            }
+          }
+        },
+        {
+          "id": "fapi/64-article-no-auth-bad-body",
+          "method": "POST",
+          "path": "/api/articles",
+          "json": {
+            "article": {}
+          }
+        },
+        {
+          "id": "fapi/65-article-entities-title",
+          "method": "POST",
+          "path": "/api/articles",
+          "headers": {
+            "Authorization": "Token {{gus}}"
+          },
+          "json": {
+            "article": {
+              "title": "Tom &amp; Jerry&#39;s &#x41; it's {{uid}}",
+              "description": "d",
+              "body": "b"
+            }
+          },
+          "captures": [
+            {
+              "var": "slug_ent",
+              "from": "body.article.slug"
+            }
+          ]
+        },
+        {
+          "id": "fapi/66-get-unicode",
+          "method": "GET",
+          "path": "/api/articles/{{slug_uni}}"
+        },
+        {
+          "id": "fapi/67-get-unicode-signed-in",
+          "method": "GET",
+          "path": "/api/articles/{{slug_uni}}",
+          "headers": {
+            "Authorization": "Token {{gus}}"
+          }
+        },
+        {
+          "id": "fapi/68-update-other-author",
+          "method": "PUT",
+          "path": "/api/articles/{{slug_uni}}",
+          "headers": {
+            "Authorization": "Token {{gus}}"
+          },
+          "json": {
+            "article": {
+              "body": "x"
+            }
+          }
+        },
+        {
+          "id": "fapi/69-update-missing-article-bad-body",
+          "method": "PUT",
+          "path": "/api/articles/nope-{{uid}}",
+          "headers": {
+            "Authorization": "Token {{gus}}"
+          },
+          "json": {
+            "article": 1
+          }
+        },
+        {
+          "id": "fapi/70-update-own-bad-body",
+          "method": "PUT",
+          "path": "/api/articles/{{slug_uni}}",
+          "headers": {
+            "Authorization": "Token {{fay}}"
+          },
+          "json": {
+            "article": 1
+          }
+        },
+        {
+          "id": "fapi/71-update-title",
+          "method": "PUT",
+          "path": "/api/articles/{{slug_plain}}",
+          "headers": {
+            "Authorization": "Token {{fay}}"
+          },
+          "json": {
+            "article": {
+              "title": "Plain renamed {{uid}}",
+              "body": ""
+            }
+          },
+          "captures": [
+            {
+              "var": "slug_plain2",
+              "from": "body.article.slug"
+            }
+          ]
+        },
+        {
+          "id": "fapi/72-get-old-slug",
+          "method": "GET",
+          "path": "/api/articles/{{slug_plain}}"
+        },
+        {
+          "id": "fapi/73-favorite",
+          "method": "POST",
+          "path": "/api/articles/{{slug_uni}}/favorite",
+          "headers": {
+            "Authorization": "Token {{gus}}"
+          }
+        },
+        {
+          "id": "fapi/74-favorite-again",
+          "method": "POST",
+          "path": "/api/articles/{{slug_uni}}/favorite",
+          "headers": {
+            "Authorization": "Token {{gus}}"
+          }
+        },
+        {
+          "id": "fapi/75-unfavorite-not-favorited",
+          "method": "DELETE",
+          "path": "/api/articles/{{slug_uni}}/favorite",
+          "headers": {
+            "Authorization": "Token {{fay}}"
+          }
+        },
+        {
+          "id": "fapi/76-favorite-missing",
+          "method": "POST",
+          "path": "/api/articles/nope-{{uid}}/favorite",
+          "headers": {
+            "Authorization": "Token {{gus}}"
+          }
+        },
+        {
+          "id": "fapi/77-favorite-no-auth-missing",
+          "method": "POST",
+          "path": "/api/articles/nope-{{uid}}/favorite"
+        },
+        {
+          "id": "fapi/78-list-favorited",
+          "method": "GET",
+          "path": "/api/articles?favorited=gus_{{uid}}",
+          "headers": {
+            "Authorization": "Token {{fay}}"
+          }
+        },
+        {
+          "id": "fapi/79-list-tag",
+          "method": "GET",
+          "path": "/api/articles?tag=fapi{{uid}}"
+        },
+        {
+          "id": "fapi/80-list-author-and-tag",
+          "method": "GET",
+          "path": "/api/articles?author=fay_{{uid}}&tag=zeta",
+          "headers": {
+            "Authorization": "Token {{gus}}"
+          }
+        },
+        {
+          "id": "fapi/81-list-limit-zero",
+          "method": "GET",
+          "path": "/api/articles?limit=0"
+        },
+        {
+          "id": "fapi/82-list-limit-text",
+          "method": "GET",
+          "path": "/api/articles?limit=abc&offset=-1"
+        },
+        {
+          "id": "fapi/83-list-limit-float",
+          "method": "GET",
+          "path": "/api/articles?limit=1.5"
+        },
+        {
+          "id": "fapi/84-list-limit-empty",
+          "method": "GET",
+          "path": "/api/articles?limit="
+        },
+        {
+          "id": "fapi/85-list-limit-repeated",
+          "method": "GET",
+          "path": "/api/articles?limit=10&limit=1"
+        },
+        {
+          "id": "fapi/86-list-limit-huge",
+          "method": "GET",
+          "path": "/api/articles?limit=99999999999999999999"
+        },
+        {
+          "id": "fapi/87-list-limit-plus",
+          "method": "GET",
+          "path": "/api/articles?limit=+2&offset=%201"
+        },
+        {
+          "id": "fapi/88-feed-limit-zero-no-auth",
+          "method": "GET",
+          "path": "/api/articles/feed?limit=0"
+        },
+        {
+          "id": "fapi/89-feed-gus",
+          "method": "GET",
+          "path": "/api/articles/feed",
+          "headers": {
+            "Authorization": "Token {{gus}}"
+          }
+        },
+        {
+          "id": "fapi/90-follow-self",
+          "method": "POST",
+          "path": "/api/profiles/fay_{{uid}}/follow",
+          "headers": {
+            "Authorization": "Token {{fay}}"
+          }
+        },
+        {
+          "id": "fapi/91-follow",
+          "method": "POST",
+          "path": "/api/profiles/fay_{{uid}}/follow",
+          "headers": {
+            "Authorization": "Token {{gus}}"
+          }
+        },
+        {
+          "id": "fapi/92-follow-again",
+          "method": "POST",
+          "path": "/api/profiles/fay_{{uid}}/follow",
+          "headers": {
+            "Authorization": "Token {{gus}}"
+          }
+        },
+        {
+          "id": "fapi/93-unfollow-not-followed",
+          "method": "DELETE",
+          "path": "/api/profiles/gus_{{uid}}/follow",
+          "headers": {
+            "Authorization": "Token {{fay}}"
+          }
+        },
+        {
+          "id": "fapi/94-profile-missing",
+          "method": "GET",
+          "path": "/api/profiles/nobody_{{uid}}"
+        },
+        {
+          "id": "fapi/95-feed-after-follow",
+          "method": "GET",
+          "path": "/api/articles/feed?limit=5",
+          "headers": {
+            "Authorization": "Token {{gus}}"
+          }
+        },
+        {
+          "id": "fapi/96-comment",
+          "method": "POST",
+          "path": "/api/articles/{{slug_uni}}/comments",
+          "headers": {
+            "Authorization": "Token {{gus}}"
+          },
+          "json": {
+            "comment": {
+              "body": "first"
+            }
+          },
+          "captures": [
+            {
+              "var": "cid",
+              "from": "body.comment.id"
+            }
+          ],
+          "expectStatus": 201
+        },
+        {
+          "id": "fapi/97-comment-number-body",
+          "method": "POST",
+          "path": "/api/articles/{{slug_uni}}/comments",
+          "headers": {
+            "Authorization": "Token {{fay}}"
+          },
+          "json": {
+            "comment": {
+              "body": 7
+            }
+          }
+        },
+        {
+          "id": "fapi/98-comment-missing-article",
+          "method": "POST",
+          "path": "/api/articles/nope-{{uid}}/comments",
+          "headers": {
+            "Authorization": "Token {{fay}}"
+          },
+          "json": {
+            "comment": {}
+          }
+        },
+        {
+          "id": "fapi/99-comments-list",
+          "method": "GET",
+          "path": "/api/articles/{{slug_uni}}/comments",
+          "headers": {
+            "Authorization": "Token {{fay}}"
+          }
+        },
+        {
+          "id": "fapi/100-comment-delete-zero",
+          "method": "DELETE",
+          "path": "/api/articles/{{slug_uni}}/comments/0",
+          "headers": {
+            "Authorization": "Token {{gus}}"
+          }
+        },
+        {
+          "id": "fapi/101-comment-delete-text",
+          "method": "DELETE",
+          "path": "/api/articles/{{slug_uni}}/comments/abc",
+          "headers": {
+            "Authorization": "Token {{gus}}"
+          }
+        },
+        {
+          "id": "fapi/102-comment-delete-other",
+          "method": "DELETE",
+          "path": "/api/articles/{{slug_uni}}/comments/{{cid}}",
+          "headers": {
+            "Authorization": "Token {{fay}}"
+          }
+        },
+        {
+          "id": "fapi/103-comment-delete-wrong-article",
+          "method": "DELETE",
+          "path": "/api/articles/{{slug_plain2}}/comments/{{cid}}",
+          "headers": {
+            "Authorization": "Token {{gus}}"
+          }
+        },
+        {
+          "id": "fapi/104-comment-delete",
+          "method": "DELETE",
+          "path": "/api/articles/{{slug_uni}}/comments/{{cid}}",
+          "headers": {
+            "Authorization": "Token {{gus}}"
+          }
+        },
+        {
+          "id": "fapi/105-comment-delete-again",
+          "method": "DELETE",
+          "path": "/api/articles/{{slug_uni}}/comments/{{cid}}",
+          "headers": {
+            "Authorization": "Token {{gus}}"
+          }
+        },
+        {
+          "id": "fapi/106-delete-article-other",
+          "method": "DELETE",
+          "path": "/api/articles/{{slug_plain2}}",
+          "headers": {
+            "Authorization": "Token {{gus}}"
+          }
+        },
+        {
+          "id": "fapi/107-delete-article",
+          "method": "DELETE",
+          "path": "/api/articles/{{slug_plain2}}",
+          "headers": {
+            "Authorization": "Token {{fay}}"
+          }
+        },
+        {
+          "id": "fapi/108-tags",
+          "method": "GET",
+          "path": "/api/tags"
+        },
+        {
+          "id": "fapi/109-slash-list",
+          "method": "GET",
+          "path": "/api/articles/"
+        },
+        {
+          "id": "fapi/110-slash-tags-query",
+          "method": "GET",
+          "path": "/api/tags/?x=1"
+        },
+        {
+          "id": "fapi/111-slash-forwarded-proto",
+          "method": "GET",
+          "path": "/api/tags/",
+          "headers": {
+            "X-Forwarded-Proto": "https"
+          }
+        },
+        {
+          "id": "fapi/112-slash-post",
+          "method": "POST",
+          "path": "/api/users/",
+          "json": {
+            "user": {}
+          }
+        },
+        {
+          "id": "fapi/113-post-tags",
+          "method": "POST",
+          "path": "/api/tags"
+        },
+        {
+          "id": "fapi/114-head-tags",
+          "method": "HEAD",
+          "path": "/api/tags"
+        },
+        {
+          "id": "fapi/115-options-tags",
+          "method": "OPTIONS",
+          "path": "/api/tags"
+        },
+        {
+          "id": "fapi/116-unknown",
+          "method": "GET",
+          "path": "/api/nothing-here"
+        },
+        {
+          "id": "fapi/117-root",
+          "method": "GET",
+          "path": "/"
+        },
+        {
+          "id": "fapi/118-profiles-empty",
+          "method": "GET",
+          "path": "/api/profiles/"
+        },
+        {
+          "id": "fapi/119-double-slash",
+          "method": "GET",
+          "path": "/api//tags"
+        },
+        {
+          "id": "fapi/120-encoded-slug",
+          "method": "GET",
+          "path": "/api/articles/a%2Fb"
+        },
+        {
+          "id": "fapi/121-put-on-feed",
+          "method": "PUT",
+          "path": "/api/articles/feed",
+          "headers": {
+            "Authorization": "Token {{gus}}"
+          }
+        },
+        {
+          "id": "fapi/122-get-favorite-route",
+          "method": "GET",
+          "path": "/api/articles/{{slug_uni}}/favorite"
+        },
+        {
+          "id": "fapi/123-cors-simple",
+          "method": "GET",
+          "path": "/api/tags",
+          "headers": {
+            "Origin": "https://app.fapi.test"
+          }
+        },
+        {
+          "id": "fapi/124-cors-cookie",
+          "method": "GET",
+          "path": "/api/tags",
+          "headers": {
+            "Origin": "https://app.fapi.test",
+            "Cookie": "a=1"
+          }
+        },
+        {
+          "id": "fapi/125-cors-preflight",
+          "method": "OPTIONS",
+          "path": "/api/articles",
+          "headers": {
+            "Origin": "https://app.fapi.test",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "authorization, content-type, x-custom"
+          }
+        },
+        {
+          "id": "fapi/126-cors-preflight-no-headers",
+          "method": "OPTIONS",
+          "path": "/api/unknown-route",
+          "headers": {
+            "Origin": "https://app.fapi.test",
+            "Access-Control-Request-Method": "PATCH"
+          }
+        },
+        {
+          "id": "fapi/127-cors-error",
+          "method": "GET",
+          "path": "/api/user",
+          "headers": {
+            "Origin": "https://app.fapi.test"
+          }
+        },
+        {
+          "id": "fapi/128-cors-redirect",
+          "method": "GET",
+          "path": "/api/tags/",
+          "headers": {
+            "Origin": "https://app.fapi.test"
+          }
+        }
+      ]
+    }
+  ],
+  "probes": {
+    "maxPerRequest": 8
+  },
+  "noiseRuns": 1,
+  "timeoutMs": 20000,
+  "determinism": {
+    "runId": "r1"
+  },
+  "db": {
+    "logical": {
+      "users": {
+        "key": [
+          "username"
+        ],
+        "columns": {
+          "email": {
+            "pattern": "@"
+          }
+        }
+      },
+      "articles": {
+        "key": [
+          "slug"
+        ]
+      },
+      "comments": {
+        "key": [
+          "article",
+          "author",
+          "body"
+        ]
+      },
+      "follows": {
+        "key": [
+          "follower",
+          "followed"
+        ]
+      },
+      "favorites": {
+        "key": [
+          "username",
+          "article"
+        ]
+      },
+      "tags": {
+        "key": [
+          "tag"
+        ]
+      }
+    },
+    "old": {
+      "connection": {
+        "kind": "command",
+        "command": "${PAIR_DIR}/rig/sqlq-pg.sh fastapi"
+      },
+      "tables": {
+        "users": "select username, email, bio, image, (hashed_password like '$2b$12$%') as bcrypt_2b_12, length(salt) as salt_length from users",
+        "articles": "select a.slug, a.title, a.description, a.body, u.username as author, (select string_agg(t.tag, ',' order by t.tag) from articles_to_tags t where t.article_id = a.id) as tags, (a.updated_at > a.created_at) as updated from articles a left join users u on u.id = a.author_id",
+        "comments": "select a.slug as article, u.username as author, c.body from commentaries c join articles a on a.id = c.article_id join users u on u.id = c.author_id",
+        "follows": "select u1.username as follower, u2.username as followed from followers_to_followings f join users u1 on u1.id = f.follower_id join users u2 on u2.id = f.following_id",
+        "favorites": "select u.username, a.slug as article from favorites f join users u on u.id = f.user_id join articles a on a.id = f.article_id",
+        "tags": "select tag from tags"
+      },
+      "checks": {
+        "users_updated": "select count(*) from users where updated_at > created_at",
+        "article_ids": "select coalesce(max(id), 0) from articles",
+        "comment_ids": "select coalesce(max(id), 0) from commentaries"
+      }
+    },
+    "new": {
+      "connection": {
+        "kind": "command",
+        "command": "${PAIR_DIR}/rig/sqlq-pg.sh axum"
+      },
+      "tables": {
+        "users": "select username, email, bio, image, (hashed_password like '$2b$12$%') as bcrypt_2b_12, length(salt) as salt_length from users",
+        "articles": "select a.slug, a.title, a.description, a.body, u.username as author, (select string_agg(t.tag, ',' order by t.tag) from articles_to_tags t where t.article_id = a.id) as tags, (a.updated_at > a.created_at) as updated from articles a left join users u on u.id = a.author_id",
+        "comments": "select a.slug as article, u.username as author, c.body from commentaries c join articles a on a.id = c.article_id join users u on u.id = c.author_id",
+        "follows": "select u1.username as follower, u2.username as followed from followers_to_followings f join users u1 on u1.id = f.follower_id join users u2 on u2.id = f.following_id",
+        "favorites": "select u.username, a.slug as article from favorites f join users u on u.id = f.user_id join articles a on a.id = f.article_id",
+        "tags": "select tag from tags"
+      },
+      "checks": {
+        "users_updated": "select count(*) from users where updated_at > created_at",
+        "article_ids": "select coalesce(max(id), 0) from articles",
+        "comment_ids": "select coalesce(max(id), 0) from commentaries"
+      }
+    }
+  },
+  "matrix": {
+    "methods": [
+      "GET"
+    ]
+  },
+  "roles": [
+    {
+      "name": "other-user",
+      "setup": [
+        {
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": {
+              "username": "role_other_{{uid}}",
+              "email": "role_other_{{uid}}@fapi.test",
+              "password": "password123"
+            }
+          },
+          "captures": [
+            {
+              "var": "tok_other",
+              "from": "body.user.token"
+            }
+          ]
+        }
+      ],
+      "headers": {
+        "Authorization": "Token {{tok_other}}"
+      }
+    }
+  ],
+  "headers": {
+    "Accept": "application/json"
+  },
+  "waivers": [
+    {
+      "id": "corpus-cascade-both-sides",
+      "area": "response",
+      "category": "cascade",
+      "match": "never captured on either side",
+      "reason": "The RealWorld collection's errors-articles/12 expects a second article with the same title to get its own slug and captures it as slug2; this original answers 400 \"article already exists\" (app/api/routes/articles/articles_resource.py), so slug2 never exists on either side. The request that uses it is sent to both with the placeholder and both answer alike."
+    }
+  ]
+}

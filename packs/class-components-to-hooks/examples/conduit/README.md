@@ -20,9 +20,4 @@ from `REACT_APP_API_ROOT`) and `public/` of the original, and rewrites each clas
 
 ## Reproduce it
 
-```bash
-npm ci && npm run build
-RWA=$PWD/dist/src/cli.js packs/class-components-to-hooks/examples/conduit/gate.sh /tmp/conduit-work
-```
-
-`node scripts/web-proof/check.mjs packs/class-components-to-hooks/examples/conduit` validates the folder once the port exists.
+The proof scripts (`web-proof.json`, `build-port.sh`, `gate.sh`, `mutants.sh`) come with the port, after the pre-registration.

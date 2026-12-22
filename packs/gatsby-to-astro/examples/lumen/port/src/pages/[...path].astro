@@ -57,7 +57,7 @@ if (route.template === 'index') {
       <Sidebar isHome={route.template === 'index'} />
       {route.template === 'page' && (
         <Page title={route.node.entry.data.title}>
-          <div>{Content && <Content />}</div>
+          <div class="markdown">{Content && <Content />}</div>
         </Page>
       )}
       {(route.template === 'index' || route.template === 'tag' || route.template === 'category') && (

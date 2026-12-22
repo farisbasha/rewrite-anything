@@ -24,7 +24,7 @@ const { title, date, tags, tagSlugs } = Astro.props;
   <div class={styles.content}>
     <div class={contentStyles.postContent}>
       <h1 class={contentStyles.title}>{title}</h1>
-      <div class={contentStyles.body}><slot /></div>
+      <div class={`${contentStyles.body} markdown`}><slot /></div>
     </div>
   </div>
   <div class={styles.footer}>

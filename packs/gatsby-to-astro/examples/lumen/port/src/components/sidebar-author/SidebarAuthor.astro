@@ -16,7 +16,7 @@ const { author, isHome } = Astro.props;
 ---
 <div class={styles.sidebarAuthor}>
   <Link to="/">
-    <Picture src={photo} formats={['avif', 'webp']} alt={author.title} class={styles.photo} />
+    <Picture src={photo} formats={['avif', 'webp']} alt={author.title} class={`${styles.photo} constrained-image`} />
   </Link>
   <div class={styles.titleContainer}>
     {isHome ? (

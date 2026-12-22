@@ -1,0 +1,19 @@
+/* What the original's image plugins put on the page, for the markup Astro writes instead (pack rule images.06).
+   gatsby-remark-images (maxWidth 960): a block wrapper, centred, at most 960 px wide, holding the image at its aspect ratio.
+   Astro writes a bare <img> with the file's width and height attributes (and drops classes set on the markdown image node),
+   which would draw it at its full height. */
+.markdown img {
+  display: block;
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* gatsby-plugin-image: the wrapper of a constrained image is `display: inline-block; vertical-align: top`. An <img> sits on
+   the text baseline instead, which adds the descender space below it and moves everything under the avatar down. */
+img.constrained-image {
+  display: inline-block;
+  vertical-align: top;
+}

@@ -216,3 +216,11 @@ pass.
 ## Amendments
 
 <!-- Empty until the port starts. Each change after that: date, what changed, why. Never change a criterion to fit a result. -->
+
+- 22 December 2026. No criterion, screen, flow, defect or threshold changes. A finding about the judge, recorded here
+  because it decides one screen: the Android driver drops a full-screen page that another covers and takes the earlier
+  of the two in uiautomator's list to be in front. In the original, Xamarin.Forms adds the Settings modal after the page
+  it covers, so the driver keeps the hidden Style Guide page and the settings screen fails on 21 elements that are not on
+  screen (diagnostic runs 50983904484 and 50989303323, PORT-LOG entry 62). The change that orders such pages by the
+  application's view tree is a judge change and has its own review: issue #894, pull request #895. Until it is merged,
+  settings keeps failing on `main`, and the pack stays experimental.

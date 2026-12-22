@@ -240,6 +240,51 @@ Written while porting Xappy (`examples/xappy-maui/app`). Each entry: what happen
 59. **Planted defects** (50705902749): 14 of 15 caught. d04's first plant closed the app (`DEFECTS.md`); d15 changed no
     pixel and is missed.
 
+60. **Ledger run from main** (50743397124, 21 December, main `97d2baa6`, the port of entry 58): fail, the same verdicts
+    as entry 58. 11 of 13 screens pass, onboarding CLOSE (263 px²), settings fails (21 of 21 elements missing); 11 of 11
+    flow checkpoints; noise floor 0.
+61. **Onboarding: pixel rounding.** Diagnostic run 50983904484 (branch only: raw uiautomator dumps and
+    `dumpsys activity top` of both apps on settings and onboarding). The original's carousel is 1086 x 2215 px at
+    (-2, -2) of its page and the slide's image 1092 x 2221; the port's are 1085 x 2214 and 1091 x 2220. The dp frames are
+    the same (Margin -1 on both). Xamarin.Forms' `VisualElementTracker.UpdateLayout` rounds up the origin and the size
+    each (`ToPixels` is `Math.Ceiling(dp * density)`), MAUI's `PlatformArrangeHandler` rounds up the four edges:
+    ceil(413.43 x 2.625) = 1086, but ceil(412.43 x 2.625) - ceil(-2.625) = 1085. Under `AspectFill` the 1 px narrower image
+    is scaled 0.1 % less, which moves the lower half of the picture up by 1 to 2 px: the 263 px² cluster. The same rule
+    draws a 1 dp separator 3 px high in the original and 2 px in the port (control pages, every property row). Entry 55's
+    open cause. `FormsPixels.Relayout` lays each child out again with the Xamarin.Forms rounding, from the Grid and stack
+    managers, the Frame handler, a new ContentView handler and `GridLayout`.
+62. **Settings: the driver keeps the wrong page.** Same diagnostic run. In the original's dump the Shell page and the
+    Settings modal are siblings of one ViewGroup, both [0,128][1080,2337], the modal second; in the view tree the modal
+    (`Platform_ModalContainer`) is the later child of `PlatformRenderer`, so it is drawn on top. The Android driver
+    (`dropCovered`) takes the earlier of two such pages to be the front one, which holds for react-native-screens (it lists
+    the front-most screen first; diagnostic run 50989303323 on the Streaks Expo port) and drops the Xamarin.Forms modal.
+    The 21 "missing" elements are the hidden Style Guide page; entries 22 and 56 took this for something the port could
+    not close. Ordering the pages by the view tree is a judge change: issue #894, pull request #895 (open, labelled
+    judge-change). Offline, the original's and the port's settings frames then match 11 of 11 within 2 pt.
+63. **Settings: two differences the dumps showed in the port.** The theme cards' inner grid (`Margin="4"`,
+    `WidthRequest="100"`, Fill, in a 100 dp Frame) was [53,316] px in the port and [64,306] in the original: Xamarin.Forms'
+    `TemplatedView.LayoutChildren` placed the content with `LayoutChildIntoBoundingRegion`, where a Fill child takes the
+    area less its margin (92 dp at 4), and MAUI's `ComputeFrame` centres a Fill child that has an explicit width (100 dp at
+    0). The Frame handler and the ContentView handler now place their content with the layout.03 arithmetic. The three
+    cards also carried the description "Microsoft.Maui.Controls.Grid": MAUI's `RadioButton.UpdateSemantics` gives a
+    templated radio button its content's `ToString()`; Xamarin.Forms 5's had none. `FormsRadioButtonAccessibility` takes
+    that generated description away.
+64. **First run with entries 61 and 63** (50989150101): 6 of 13 pass. `Relayout` laid out the handler's platform view;
+    a view with a wrapper (a Material text field's container, a shadow or clip) is held by its parent through the wrapper,
+    so the wrapper kept MAUI's frame and the inner view moved inside it (fields and separators gone, cards stretched).
+    `Relayout` now lays out `ContainerView` when there is one, as `PlatformArrange` does.
+65. **Quick run** (50995839470, no noise floor, no flows): 12 of 13 pass. control-stacklayout 99.93 % (was 98.50 %),
+    control-button 99.98 %, onboarding passes at 99.73 % (28 px²), product-details 99.81 %; settings fails as in
+    entry 62.
+66. **Theme card circle 1 dp left** (diagnostic run 50999529697 on the port of entry 65): the 18 dp circle grid at the end
+    of the card's 92 dp cell sat at 256 px in the port and 259 in the original. MAUI's desired size of an 18 x 18 grid is
+    its measure read back in whole pixels (18.67 dp); Xamarin.Forms' `VisualElement.GetSizeRequest` returned the request,
+    18 (layout.04). The layout.03 placement takes a size request as the desired size.
+67. **Registered-style run on the branch** (51001749190, noise floor on, three flows): 12 of 13 screens pass, 11 of 11
+    flow checkpoints, noise floor 0 (ink 100 %, 0 px², 0 pt). settings fails on the hierarchy only (ink 99.70 %, 21 of 21
+    elements missing, entry 62). Planted defects on the same port (51002849419): 14 of 15 caught, d15 missed as in
+    entry 59.
+
 ## Turned into rules
 
 - project.01: from entry 2
@@ -260,7 +305,7 @@ Written while porting Xappy (`examples/xappy-maui/app`). Each entry: what happen
 - defaults.04: from entries 12 and 18
 - defaults.05: from entries 17 and 30
 - defaults.06: from entry 20
-- defaults.07: from entries 22, 29 and 56
+- defaults.07: from entries 22, 29, 56 and 62
 - layout.01: from entry 24
 - layout.02: from entry 34
 - layout.03: from entries 25, 41 and 54
@@ -269,6 +314,9 @@ Written while porting Xappy (`examples/xappy-maui/app`). Each entry: what happen
 - layout.06: from entry 26
 - layout.07: from entry 27
 - layout.08: from entry 46
+- layout.09: from entries 61 and 64
+- layout.10: from entry 63
+- layout.04 (size requests in the layout.03 placement): from entry 66
 - controls.01: from entries 28, 35, 43, 50 and 53
 - controls.02: from entries 28 and 47
 - controls.03: from entry 36
@@ -276,11 +324,13 @@ Written while porting Xappy (`examples/xappy-maui/app`). Each entry: what happen
 - controls.05: from entries 38 and 48
 - controls.06: from entry 29
 - controls.07: from entries 30 and 33
+- controls.08: from entry 63
 
 ## Not turned into rules
 
 - Entry 1 (the port's toolchain) is the build script's setup, not a mapping: `examples/xappy-maui/build.sh`.
-- Entries 15, 19, 23, 32, 39, 42, 44, 51, 52 and 57 are comparison results, not findings.
+- Entries 15, 19, 23, 32, 39, 42, 44, 51, 52, 57, 60, 65 and 67 are comparison results, not findings.
+- Entry 62's cause is in the judge, not in the port: issue #894, pull request #895.
 - Entry 29's status bar colour: the original coloured its window in its own `MainActivity.OnCreate`; that is this
   application's code, carried over as it was.
-- Entry 55 (onboarding cluster) stays open: the cause is not shown (contrib.pack.22).
+- Entry 55 (onboarding cluster): its cause is shown in entry 61 and became layout.09.

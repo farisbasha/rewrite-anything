@@ -1,9 +1,9 @@
 {
   "schema": "rewrite-anything/proof-report@0",
-  "generated": "2026-12-22 08:01",
+  "generated": "2026-12-21 06:58",
   "tool": {
     "name": "rewrite-anything",
-    "version": "0.5.1"
+    "version": "0.4.0-alpha.15"
   },
   "title": "Xappy: Xamarin.Forms 5 to .NET MAUI 10",
   "mode": "app",
@@ -222,15 +222,15 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-22T07:57:38.423Z"
+      "at": "2026-12-21T06:54:26.479Z"
     },
     {
       "id": "controls",
       "status": "pass",
       "iterations": 1,
       "metrics": {
-        "inkMatch": 99.62,
-        "firstInkMatch": 99.62,
+        "inkMatch": 99.61,
+        "firstInkMatch": 99.61,
         "contentMatch": 99.87,
         "rawMatch": 99.95,
         "largestClusterPx": 0,
@@ -244,17 +244,17 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-22T07:57:57.799Z"
+      "at": "2026-12-21T06:54:45.783Z"
     },
     {
       "id": "control-stacklayout",
       "status": "pass",
       "iterations": 1,
       "metrics": {
-        "inkMatch": 99.93,
-        "firstInkMatch": 99.93,
-        "contentMatch": 99.99,
-        "rawMatch": 99.99,
+        "inkMatch": 98.5,
+        "firstInkMatch": 98.5,
+        "contentMatch": 99.69,
+        "rawMatch": 99.82,
         "largestClusterPx": 0,
         "frames": {
           "rnElements": 16,
@@ -266,17 +266,17 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-22T07:58:17.595Z"
+      "at": "2026-12-21T06:55:06.129Z"
     },
     {
       "id": "control-button",
       "status": "pass",
       "iterations": 1,
       "metrics": {
-        "inkMatch": 99.98,
-        "firstInkMatch": 99.98,
-        "contentMatch": 100,
-        "rawMatch": 100,
+        "inkMatch": 98.52,
+        "firstInkMatch": 98.52,
+        "contentMatch": 99.7,
+        "rawMatch": 99.83,
         "largestClusterPx": 0,
         "frames": {
           "rnElements": 16,
@@ -288,7 +288,7 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-22T07:58:37.126Z"
+      "at": "2026-12-21T06:55:26.312Z"
     },
     {
       "id": "scenarios",
@@ -310,7 +310,7 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-22T07:58:57.138Z"
+      "at": "2026-12-21T06:55:45.170Z"
     },
     {
       "id": "todo",
@@ -332,7 +332,7 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-22T07:59:17.626Z"
+      "at": "2026-12-21T06:56:04.470Z"
     },
     {
       "id": "todo-add",
@@ -354,17 +354,17 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-22T07:59:37.648Z"
+      "at": "2026-12-21T06:56:24.484Z"
     },
     {
       "id": "product-details",
       "status": "pass",
       "iterations": 1,
       "metrics": {
-        "inkMatch": 99.81,
-        "firstInkMatch": 99.81,
-        "contentMatch": 99.85,
-        "rawMatch": 99.92,
+        "inkMatch": 99.42,
+        "firstInkMatch": 99.42,
+        "contentMatch": 99.55,
+        "rawMatch": 99.74,
         "largestClusterPx": 0,
         "frames": {
           "rnElements": 7,
@@ -376,18 +376,18 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-22T07:59:58.015Z"
+      "at": "2026-12-21T06:56:45.551Z"
     },
     {
       "id": "onboarding",
-      "status": "pass",
+      "status": "close",
       "iterations": 1,
       "metrics": {
-        "inkMatch": 99.73,
-        "firstInkMatch": 99.73,
-        "contentMatch": 99.73,
-        "rawMatch": 99.75,
-        "largestClusterPx": 28,
+        "inkMatch": 99.25,
+        "firstInkMatch": 99.25,
+        "contentMatch": 99.25,
+        "rawMatch": 99.29,
+        "largestClusterPx": 263,
         "frames": {
           "rnElements": 0,
           "nativeElements": 3,
@@ -398,21 +398,21 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-22T08:00:17.967Z"
+      "at": "2026-12-21T06:57:04.989Z"
     },
     {
       "id": "settings",
       "status": "fail",
       "iterations": 1,
       "metrics": {
-        "inkMatch": 99.7,
-        "firstInkMatch": 99.7,
-        "contentMatch": 99.95,
-        "rawMatch": 99.95,
+        "inkMatch": 99.63,
+        "firstInkMatch": 99.63,
+        "contentMatch": 99.93,
+        "rawMatch": 99.94,
         "largestClusterPx": 20,
         "frames": {
           "rnElements": 21,
-          "nativeElements": 11,
+          "nativeElements": 14,
           "matched": 0,
           "missing": 21,
           "withinPt": 0,
@@ -420,7 +420,7 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-22T08:00:37.916Z"
+      "at": "2026-12-21T06:57:24.658Z"
     },
     {
       "id": "resources",
@@ -442,7 +442,7 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-22T08:00:57.604Z"
+      "at": "2026-12-21T06:57:43.150Z"
     },
     {
       "id": "about",
@@ -464,17 +464,17 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-22T08:01:17.780Z"
+      "at": "2026-12-21T06:58:02.556Z"
     },
     {
       "id": "login",
       "status": "pass",
       "iterations": 1,
       "metrics": {
-        "inkMatch": 99.51,
-        "firstInkMatch": 99.51,
-        "contentMatch": 99.91,
-        "rawMatch": 99.92,
+        "inkMatch": 99.49,
+        "firstInkMatch": 99.49,
+        "contentMatch": 99.9,
+        "rawMatch": 99.91,
         "largestClusterPx": 33,
         "frames": {
           "rnElements": 5,
@@ -486,14 +486,14 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-22T08:01:37.065Z"
+      "at": "2026-12-21T06:58:21.061Z"
     }
   ],
   "summary": {
     "total": 13,
-    "pass": 12,
+    "pass": 11,
     "candidate": 0,
-    "close": 0,
+    "close": 1,
     "fail": 1,
     "verdict": "fail"
   },
@@ -539,7 +539,7 @@
           {
             "name": "01-controls",
             "status": "pass",
-            "inkMatch": 99.62,
+            "inkMatch": 99.61,
             "largestClusterPx": 0,
             "fired": [],
             "reasons": []
@@ -547,7 +547,7 @@
           {
             "name": "02-stacklayout",
             "status": "pass",
-            "inkMatch": 99.93,
+            "inkMatch": 98.5,
             "largestClusterPx": 0,
             "fired": [],
             "reasons": []
@@ -555,7 +555,7 @@
           {
             "name": "03-back-to-controls",
             "status": "pass",
-            "inkMatch": 99.62,
+            "inkMatch": 99.61,
             "largestClusterPx": 0,
             "fired": [],
             "reasons": []
@@ -586,7 +586,7 @@
           {
             "name": "02-product",
             "status": "pass",
-            "inkMatch": 99.81,
+            "inkMatch": 99.42,
             "largestClusterPx": 0,
             "fired": [],
             "reasons": []
@@ -617,7 +617,7 @@
           {
             "name": "01-flyout",
             "status": "pass",
-            "inkMatch": 100,
+            "inkMatch": 99.96,
             "largestClusterPx": 0,
             "fired": [],
             "reasons": []

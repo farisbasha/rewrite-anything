@@ -9,12 +9,12 @@ Status: experimental. The ledger run from `main` (run
 [50743397124](https://github.com/farisbasha/rewrite-anything/actions/runs/50743397124), 21 December 2026, port of entry
 58 in [PORT-LOG.md](PORT-LOG.md)) failed: 11 of 13 screens, 11 of 11 flow checkpoints. The numbers below are from a hosted
 run of the port branch after the fixes of PORT-LOG entries 60 to 67, not from `main`; only a ledger run from `main` can
-make the pack verified.
+make the pack verified. The committed [proof-report.v0.json](proof-report.v0.json) is the ledger run's report.
 
 ## Result
 
 Run [51001749190](https://github.com/farisbasha/rewrite-anything/actions/runs/51001749190) (port branch
-`xamarin-maui/pixels-and-settings`, noise floor on, three flows), report [proof-report.v0.json](proof-report.v0.json):
+`xamarin-maui/pixels-and-settings`, noise floor on, three flows; its report is the run's `android-proof` artifact):
 **fail** by the pre-registered criterion (13 of 13 screens and 11 of 11 checkpoints). **12 of 13 screens pass, 1 fails;
 11 of 11 flow checkpoints pass.** Noise floor of the original (3 captures per screen): worst ink 100 %, worst cluster
 0 px², worst frame 0 pt.

@@ -49,6 +49,19 @@ Planted defects ([DEFECTS.md](DEFECTS.md), run 50333197996): **14 of 16 caught**
 no-op on its screen, d12 fails by ink outside its region). The faithful port passes only `export`, so on 12 screens a defect adds
 to an existing text-width failure; on the one passing screen 1 of 1 is caught. Two earlier defect runs are void (PORT-LOG 20, 21).
 
+## 22 Dec 2026: three port fixes, still red
+
+Run 51013981440 (light, branch of this change): **4 of 13 screens, 0 of 13 checkpoints** (the 18 Dec ledger run: 1 of 13, 0 of 13).
+
+- The status-bar strip (PORT-LOG 24, system-bars.04): the pixel_6 mask is 48 dp and the bar 48.76 dp, so two rows of the strip
+  are compared ([#898](https://github.com/farisbasha/rewrite-anything/issues/898)), and the port drew the window colour there:
+  about 2160 px of ink on every screen and checkpoint. So text width was not the only cause on 18 Dec. The port now draws each
+  screen's `StatusBar backgroundColor` under the bar.
+- `ventilation` passes: the countdown's `defaultProps` (its accessibility label), which React 19 ignores (PORT-LOG 25, modules.13).
+- The search field's text inset (PORT-LOG 26, text.03).
+
+Everything else that fails is text width (text.01) and, on `new-person` 03-name-typed, the keyboard inset (system-bars.05).
+
 ## Known difference: text width (issue #639, open)
 
 React Native 0.63 draws text with hinted, whole-pixel glyph advances and React Native 0.88 with linear ones, so every text

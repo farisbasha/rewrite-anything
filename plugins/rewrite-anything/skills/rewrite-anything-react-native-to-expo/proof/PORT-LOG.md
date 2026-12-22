@@ -121,6 +121,27 @@ Written while porting, not after. Card `harness/contrib/pack/3-port.md`.
     `v4()` with no arguments, whose output is the same, and `crypto.getRandomValues` comes from `src/polyfills.js` as before),
     overrides css-what ^8.1.0 and minimatch ^11.0.8 (build-time packages, as `examples/streaks-expo` does). Proved by the ledger run.
 
+24. (22 Dec) The ledger run of 18 Dec (50351291496) is 1 of 13 screens and 0 of 13 checkpoints. Measured on a diagnostic branch
+    whose text matched (`rn-expo/hinted-text`, not merged: React Native built from source with 0.63's text rules): `day-empty` still failed at 91.69 % ink with every pixel below the status bar identical
+    (run 50992521180). The 2160 differing pixels were rows 126 and 127: the proof's pixel_6 mask is 48 dp (126 px), the bar is
+    48.76 dp (128 px), so the last two rows of the status-bar strip are compared (issue #898). There the port drew the window's
+    teal and the original each screen's `StatusBar backgroundColor` (system-bars.04, "not compared" was wrong). Change: the
+    root draws the colour of the last mounted screen that set one under the bar, with the rule of React Native's `StatusBar`
+    stack (`src/utils/statusBarBackdrop.js`, `SystemBarsView`). With it the same branch went to 100 % on `day-empty` and 12 of
+    13 screens, 13 of 13 checkpoints (run 51001588040); on the port as merged it gives 3 of 13 and 0 of 13 (run 51001570261), the
+    rest being text width (text.01).
+25. (22 Dec) `ventilation`: the frame check missed "Countdown timer" in every run. react-native-countdown-circle-timer 2.3.10 sets
+    it in `defaultProps` of a function component (`ariaLabel`, also `rotation: 'clockwise'`), which React 19 ignores. Change: a
+    wrapper restores React 18's rule for that component (`src/utils/withDefaultProps.js`, modules.13). Run 51013981440:
+    `ventilation` passes (99.40 %, 8 of 8 elements).
+26. (22 Dec) `directory`, the search field: the placeholder sat one border width (8 px) to the right on the port. React Native
+    0.63 inset a `TextInput`'s text by its padding (`ReactTextInputShadowNode` sends `getPadding()`, the border is drawn over
+    it), 0.88 by border + padding (`contentInsets`, `FabricMountingManager.cpp`). Change: the search field's padding gives the
+    border back (`vw(3.5) - vw(0.8)`, values from the original's style; text.03). Run 51013981440: `directory` 96.38 -> 97.25 %
+    (the rest is text width).
+    Port as of this entry (run 51013981440, light): 4 of 13 screens (export, tips, tip-not-feeling-well, ventilation), 0 of 13
+    checkpoints; every other result is text width (text.01) or the keyboard inset (system-bars.05).
+
 ## Turned into rules
 
 - pre-port.05: from entry 1
@@ -137,6 +158,9 @@ Written while porting, not after. Card `harness/contrib/pack/3-port.md`.
 - system-bars.02: from entry 17 (modals)
 - system-bars.03: corrected by entry 18
 - system-bars.05: from entry 18 (known difference)
+- system-bars.04: rewritten by entry 24
+- modules.13: from entry 25
+- text.03: from entry 26
 
 ## Not turned into rules
 

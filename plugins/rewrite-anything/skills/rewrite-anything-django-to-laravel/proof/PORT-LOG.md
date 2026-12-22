@@ -61,7 +61,9 @@ and the lane's rule keeps PHP off it.
 10. **The full run: 470 of 470, noise floor 0 of 417** (run 50990652842, port commit 797a28d6, `fail_on: any`): 166
     requests and 251 generated probes per side, 6 tables with the named checks, 46 access-matrix rows, no waiver. No
     finding had to be fixed. The order of checks came from the Go port and the original's schemas. The Laravel traps
-    came from the sources read in entries 1 to 4 and 7.
+    came from the sources read in entries 1 to 4 and 7. After the rebase on `main`, run 51055338585 (judge and port
+    commit 81eb3de3; the port changed only in two comments) gave the same: 470 of 470, noise floor 0 of 417. Its
+    report is the one in `results/`.
 11. **Planted defects: 18 of 24 caught, as predicted** (runs 50990932714 and 51011622823, port commit 4973f4e1).
     The pre-registration lists 24 defects. That is more than one hosted job can run: each one is a Docker rebuild of
     the port (with `pdo_pgsql` and `intl` compiled) plus a full run, about 16 minutes. The first run stopped at the

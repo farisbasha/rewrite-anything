@@ -3,8 +3,8 @@
 Report: [proof-report.v0.json](../../../examples/api-django-to-laravel/results/proof-report.v0.json) (schema v0, check
 it with `rwa report validate <file>`), board: [report.html](../../../examples/api-django-to-laravel/results/report.html),
 agent file `findings.json` next to them. Produced by the hosted workflow "API proof (hosted)" on a GitHub-hosted ubuntu
-runner, run [50990652842](https://github.com/farisbasha/rewrite-anything/actions/runs/50990652842) from the pull
-request's branch (judge and port commit 797a28d6).
+runner, run [51055338585](https://github.com/farisbasha/rewrite-anything/actions/runs/51055338585) from the pull
+request's branch after the rebase on `main` (judge and port commit 81eb3de3).
 
 Status: computed from the proof ledger, never written here. See
 [the style guide](https://github.com/farisbasha/rewrite-anything/blob/main/docs/packs/STYLE.md).
@@ -15,7 +15,8 @@ Status: computed from the proof ledger, never written here. See
 the corpus, 251 generated probes), 6 database tables with the named checks `sessions` and `users_without_session`, and
 46 access-matrix rows. Noise floor: 0 of 417 requests differ between two runs of the original. Both sides answered the
 same statuses: 90 x 200, 49 x 201, 15 x 204, 9 x 400, 73 x 401, 10 x 403, 80 x 404, 9 x 405, 6 x 409, 47 x 422 and
-29 x 500. The fast loop before it (run 50986938332, no probes) gave 219 of 219. Planted defects (hosted runs 50990932714 and 51011622823): 18 of 24 caught, the 6 misses predicted
+29 x 500. The runs before it gave the same: the fast loop (run 50986938332, no probes) 219 of 219, and the full run
+50990652842 (port 797a28d6, before the rebase) 470 of 470. Planted defects (hosted runs 50990932714 and 51011622823): 18 of 24 caught, the 6 misses predicted
 before any run ([DEFECTS.md](DEFECTS.md)).
 
 ## Not covered

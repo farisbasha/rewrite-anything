@@ -1,0 +1,84 @@
+---
+// Every page of lumen's createPages (pack rules pages.01, pages.02): one route whose getStaticPaths returns the same table,
+// and a switch on the template, as the templates of src/templates/ rendered them. Pages are written as <path>/index.html.
+import { render } from 'astro:content';
+import { getImage as image } from 'astro:assets';
+import { Feed } from '@/components/feed';
+import { Link } from '@/components/link';
+import { Page } from '@/components/page';
+import { Pagination } from '@/components/pagination';
+import Post from '@/components/post/Post.astro';
+import Sidebar from '@/components/sidebar/Sidebar.astro';
+import Layout from '@/layouts/Layout.astro';
+import { groups, type Route, routes, site, toEdge } from '@/lib/site';
+import { toKebabCase } from '@/utils/to-kebab-case';
+
+export async function getStaticPaths() {
+  return (await routes()).map((route) => ({
+    params: { path: route.path === '/' ? undefined : route.path.replace(/^\/|\/$/g, '') },
+    props: { route },
+  }));
+}
+
+const { route } = Astro.props as { route: Route };
+const { title, description, url } = site;
+
+let pageTitle = title;
+let pageDescription: string | null | undefined = description;
+let socialImage: string | undefined;
+let Content: Awaited<ReturnType<typeof render>>['Content'] | undefined;
+let list: Array<{ fieldValue: string; totalCount: number }> = [];
+
+if (route.template === 'index') {
+  const page = route.pagination.currentPage;
+  pageTitle = page > 0 ? `Posts - Page ${page} - ${title}` : title;
+} else if (route.template === 'category' || route.template === 'tag') {
+  const page = route.pagination.currentPage;
+  pageTitle = page > 0 ? `${route.group} - Page ${page} - ${title}` : `${route.group} - ${title}`;
+} else if (route.template === 'tags' || route.template === 'categories') {
+  pageTitle = `${route.template === 'tags' ? 'Tags' : 'Categories'} - ${title}`;
+  list = await groups(route.template === 'tags' ? 'tags' : 'category');
+} else {
+  const { data } = route.node.entry;
+  pageTitle = `${data.title} - ${title}`;
+  // a GraphQL field the file lacks is null, so the template's `description = fallback` default never applied (data.05)
+  pageDescription = data.description ?? null;
+  if (data.socialImage) socialImage = url + (await image({ src: data.socialImage })).src;
+  ({ Content } = await render(route.node.entry));
+}
+---
+<Layout title={pageTitle} description={pageDescription} image={socialImage}>
+  {route.template === 'post' ? (
+    <Post title={route.node.entry.data.title} date={route.node.entry.data.date ?? ''} tags={route.node.entry.data.tags} tagSlugs={route.node.tagSlugs}>
+      {Content && <Content />}
+    </Post>
+  ) : (
+    <>
+      <Sidebar isHome={route.template === 'index'} />
+      {route.template === 'page' && (
+        <Page title={route.node.entry.data.title}>
+          <div>{Content && <Content />}</div>
+        </Page>
+      )}
+      {(route.template === 'index' || route.template === 'tag' || route.template === 'category') && (
+        <Page title={route.template === 'index' ? undefined : route.group}>
+          <Feed edges={route.posts.map(toEdge) as never} />
+          <Pagination {...route.pagination} />
+        </Page>
+      )}
+      {(route.template === 'tags' || route.template === 'categories') && (
+        <Page title={route.template === 'tags' ? 'Tags' : 'Categories'}>
+          <ul>
+            {list.map((g) => (
+              <li>
+                <Link to={`/${route.template === 'tags' ? 'tag' : 'category'}/${toKebabCase(g.fieldValue)}/`}>
+                  {g.fieldValue} ({g.totalCount})
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Page>
+      )}
+    </>
+  )}
+</Layout>

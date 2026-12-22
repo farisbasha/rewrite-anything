@@ -1,0 +1,79 @@
+---
+// gatsby-ssr + gatsby-browser of lumen and the head elements of its plugins (pack rules pages.06 to pages.08, plugins.*):
+// `lang="en"` on <html>, Gatsby's default head metas, the global styles, the RSS and sitemap links, the gtag snippet and
+// gatsby-remark-autolink-headers' style and script in <head>; the theme script of onRenderBody first in <body>, as written.
+import '@/assets/styles/main.scss';
+import * as styles from '@/components/layout/layout.module.scss';
+import Meta from '@/components/meta/Meta.astro';
+import { site } from '@/lib/site';
+
+interface Props {
+  title: string;
+  description?: string | null;
+  image?: string;
+}
+const { title, description, image } = Astro.props;
+const gaId = site.googleAnalyticsId;
+const autolinkStyle = `
+    .anchor.before { position: absolute; top: 0; left: 0; transform: translateX(-100%); padding-right: 4px; }
+    .anchor.after { display: inline-block; padding-left: 4px; }
+    h1 .anchor svg, h2 .anchor svg, h3 .anchor svg, h4 .anchor svg, h5 .anchor svg, h6 .anchor svg { visibility: hidden; }
+    h1:hover .anchor svg, h2:hover .anchor svg, h3:hover .anchor svg, h4:hover .anchor svg, h5:hover .anchor svg, h6:hover .anchor svg,
+    h1 .anchor:focus svg, h2 .anchor:focus svg, h3 .anchor:focus svg, h4 .anchor:focus svg, h5 .anchor:focus svg, h6 .anchor:focus svg { visibility: visible; }
+`;
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <Meta title={title} description={description} image={image} />
+    <link rel="alternate" type="application/rss+xml" title={site.title} href="/rss.xml" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <style is:inline set:html={autolinkStyle} />
+    <script is:inline>
+      document.addEventListener("DOMContentLoaded", function () {
+        var hash = window.decodeURI(location.hash.replace("#", ""));
+        if (hash !== "") {
+          var element = document.getElementById(hash);
+          if (element) {
+            var scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop;
+            var clientTop = document.documentElement.clientTop || document.body.clientTop || 0;
+            var offset = element.getBoundingClientRect().top + scrollTop - clientTop;
+            setTimeout(function () { window.scrollTo(0, offset - 0); }, 0);
+          }
+        }
+      });
+    </script>
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+    <script is:inline define:vars={{ gaId }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", gaId, { send_page_view: false });
+    </script>
+  </head>
+  <body>
+    <script is:inline>
+      void (function () {
+        var cachedMode;
+        try {
+          var preferredTheme = JSON.parse(localStorage.getItem("diesel:theme-atom"));
+          if (preferredTheme && preferredTheme.mode) {
+            cachedMode = preferredTheme.mode;
+          }
+        } catch (err) {}
+        function setTheme(newTheme) {
+          document.documentElement.className = newTheme;
+        }
+        var darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+        setTheme(cachedMode || (darkQuery.matches ? "dark" : "light"));
+      })();
+    </script>
+    <div class={styles.layout}>
+      <slot />
+    </div>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+---
+// The original's <Meta> (rendered by each template's Head export) written into the layout's <head> (pack rule pages.06).
+// `description` stays null where the GraphQL field was null: the original then writes the metas without `content` (data.05).
+interface Props {
+  title: string;
+  description?: string | null;
+  image?: string;
+}
+const { title, description, image } = Astro.props;
+const d = description ?? undefined;
+---
+<title>{title}</title>
+<meta name="description" content={d} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={d} />
+<meta name="og:title" content={title} />
+<meta name="og:type" content="website" />
+<meta name="og:description" content={d} />
+{image && (
+  <>
+    <meta name="image" content={image} />
+    <meta name="og:image" content={image} />
+    <meta name="twitter:image" content={image} />
+  </>
+)}

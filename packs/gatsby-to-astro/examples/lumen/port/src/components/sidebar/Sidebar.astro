@@ -1,0 +1,22 @@
+---
+import SidebarAuthor from '@/components/sidebar-author/SidebarAuthor.astro';
+import { SidebarContacts } from '@/components/sidebar-contacts';
+import { SidebarCopyright } from '@/components/sidebar-copyright';
+import { SidebarMenu } from '@/components/sidebar-menu';
+import { useSiteMetadata } from '@/hooks/use-site-metadata';
+import * as styles from './sidebar.module.scss';
+
+interface Props {
+  isHome?: boolean;
+}
+const { isHome } = Astro.props;
+const { author, copyright, menu } = useSiteMetadata();
+---
+<div class={styles.sidebar}>
+  <div class={styles.inner}>
+    <SidebarAuthor author={author} isHome={isHome} />
+    <SidebarMenu menu={menu} currentPath={Astro.url.pathname} />
+    <SidebarContacts contacts={author.contacts as never} />
+    <SidebarCopyright copyright={copyright} />
+  </div>
+</div>

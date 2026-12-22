@@ -1,0 +1,21 @@
+{
+  "name": "lumen-astro",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "astro build"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.4.0",
+    "@astrojs/react": "7.1.11",
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.8",
+    "astro": "7.5.3",
+    "classnames": "2.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sass": "1.109.0",
+    "sharp": "0.35.6"
+  }
+}

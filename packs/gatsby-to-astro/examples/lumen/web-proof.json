@@ -1,0 +1,23 @@
+{
+  "schema": 0,
+  "id": "gatsby-to-astro-lumen",
+  "title": "Lumen blog: Gatsby 5 to Astro 7 (static output)",
+  "pack": "gatsby-to-astro",
+  "from": { "framework": "gatsby", "version": "5.14" },
+  "to": { "framework": "astro", "version": "7" },
+  "flow": "flow.json",
+  "devices": ["galaxy-a22-5g", "desktop-1280"],
+  "portDir": "port",
+  "buildOriginal": "build-original.sh",
+  "buildPort": "build-port.sh",
+  "pageChecks": { "console": true },
+  "stack": [
+    { "id": "astro", "version": "7", "package": "astro" },
+    { "id": "react", "version": "19", "package": "react" }
+  ],
+  "failOn": "any",
+  "original": {
+    "repo": "https://github.com/alxshelepenok/lumen",
+    "sha": "e112818e95f28d74846565df380381b8ea534baf"
+  }
+}

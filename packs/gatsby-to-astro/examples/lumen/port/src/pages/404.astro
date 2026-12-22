@@ -1,0 +1,13 @@
+---
+// lumen's not-found template (createPage "/404"), built to 404.html, which the static host serves with status 404 (pages.05).
+import { Page } from '@/components/page';
+import Sidebar from '@/components/sidebar/Sidebar.astro';
+import Layout from '@/layouts/Layout.astro';
+import { site } from '@/lib/site';
+---
+<Layout title={`Not Found - ${site.title}`} description={site.description}>
+  <Sidebar />
+  <Page title="NOT FOUND">
+    <p>You just hit a route that doesn't exist... the sadness.</p>
+  </Page>
+</Layout>

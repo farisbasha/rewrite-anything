@@ -1,0 +1,35 @@
+---
+// The original's Post: the theme switch in its button row is the only island; the body is the markdown rendered by Astro.
+import { Button } from '@/components/button';
+import { PostAuthor } from '@/components/post-author';
+import { PostFooter } from '@/components/post-footer';
+import { PostTags } from '@/components/post-tags';
+import { ThemeSwitcher } from '@/components/theme-switcher';
+import * as contentStyles from '@/components/post-content/post-content.module.scss';
+import * as styles from './post.module.scss';
+
+interface Props {
+  title: string;
+  date: string;
+  tags?: string[];
+  tagSlugs?: string[];
+}
+const { title, date, tags, tagSlugs } = Astro.props;
+---
+<div class={styles.post}>
+  <div class={styles.buttons}>
+    <Button className={styles.buttonArticles} title="All Articles" to="/" />
+    <ThemeSwitcher client:load />
+  </div>
+  <div class={styles.content}>
+    <div class={contentStyles.postContent}>
+      <h1 class={contentStyles.title}>{title}</h1>
+      <div class={contentStyles.body}><slot /></div>
+    </div>
+  </div>
+  <div class={styles.footer}>
+    <PostFooter date={date} />
+    {tags && tagSlugs && <PostTags tags={tags} tagSlugs={tagSlugs} />}
+    <PostAuthor />
+  </div>
+</div>

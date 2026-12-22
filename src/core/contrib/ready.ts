@@ -186,7 +186,7 @@ export function prReadiness(o: PrReadyOptions): PrReadyResult {
   const t = o.types ?? loadTypes(root);
   const base = o.base ?? defaultBase(root);
   const files = o.files ?? changedFiles(root, base);
-  const cls = classify(t, files, o.type);
+  const cls = classify(t, files, o.type, root);
   const type = cls.type;
 
   const scope: ReadyLine[] = [];

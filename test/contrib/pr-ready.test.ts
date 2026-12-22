@@ -95,6 +95,40 @@ test('two packs in one branch: the second is out of scope', () => {
   assert.ok(r.scope.some((l) => /second name "vue-to-react"/.test(l.label)));
 });
 
+test('a second application folder examples/api-<pack>-<app>/ belongs to its pack when proof.json names that app', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rwa-scope-'));
+  try {
+    const put = (rel: string, text: string) => {
+      fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true });
+      fs.writeFileSync(path.join(dir, rel), text);
+    };
+    put('packs/django-to-fastapi/pack.yaml', 'id: django-to-fastapi\n');
+    put('examples/api-django-to-fastapi-babybuddy/proof.json', '{ "app": "babybuddy" }\n');
+    put('examples/api-django-to-fastapi-other/proof.json', '{ "app": "something-else" }\n');
+    const files = [
+      'packs/django-to-fastapi/pack.yaml',
+      'examples/api-django-to-fastapi/proof.json',
+      'examples/api-django-to-fastapi-babybuddy/proof.json',
+    ];
+    const withRoot = classify(types, files, undefined, dir);
+    assert.equal(withRoot.type?.id, 'pack');
+    assert.equal(withRoot.captures.name, 'django-to-fastapi');
+    assert.deepEqual(withRoot.outOfScope, []);
+    // an application the folder's proof.json does not name stays a pack of its own: a second name
+    const other = classify(
+      types,
+      ['packs/django-to-fastapi/pack.yaml', 'examples/api-django-to-fastapi-other/proof.json'],
+      undefined,
+      dir,
+    );
+    assert.ok(other.outOfScope.some((i) => /^second name /.test(i.reason)));
+    // without a repository root nothing is resolved: the folder name is the pack, as before
+    assert.ok(classify(types, files).outOfScope.length > 0);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('a judge change is named comparator, needs an issue first, and is in scope', () => {
   const c = classify(types, ['src/core/scoring.ts', 'test/selftest.test.ts']);
   assert.equal(c.type?.id, 'comparator');

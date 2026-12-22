@@ -199,11 +199,35 @@ const neverHit = (t: ContribTypes, f: string): NeverEntry | undefined =>
   t.never.find((n) => matchGlobs(f, n.paths));
 
 /**
+ * The pack an `examples/api-<folder>/` belongs to. A pack with a second application keeps it in `examples/api-<pack>-<app>/`: the folder
+ * belongs to `<pack>` when `packs/<pack>/pack.yaml` exists and the folder's `proof.json` names that `app`. A folder that is itself a
+ * pack, or whose `app` does not match, is a pack of its own (the folder name). The longest matching pack wins.
+ */
+export function packOfApiFolder(root: string, folder: string): string {
+  if (fs.existsSync(path.join(root, 'packs', folder, 'pack.yaml'))) return folder;
+  let app: unknown;
+  try {
+    app = (
+      JSON.parse(fs.readFileSync(path.join(root, 'examples', `api-${folder}`, 'proof.json'), 'utf8')) as {
+        app?: unknown;
+      }
+    ).app;
+  } catch {
+    return folder;
+  }
+  if (typeof app !== 'string' || !app) return folder;
+  const suffix = `-${app}`;
+  if (!folder.endsWith(suffix)) return folder;
+  const pack = folder.slice(0, -suffix.length);
+  return fs.existsSync(path.join(root, 'packs', pack, 'pack.yaml')) ? pack : folder;
+}
+
+/**
  * Name the contribution type of a change and list what lies outside it. Picks the first type whose paths cover every
  * changed file (a type allowed by a never-list entry the change touches wins); otherwise the type that covers the most
  * files outside the never-list. Never-list paths are out of scope unless the type is in their `allow`.
  */
-export function classify(t: ContribTypes, changed: string[], given?: string): Classification {
+export function classify(t: ContribTypes, changed: string[], given?: string, root?: string): Classification {
   const files = [...new Set(changed)].sort();
   const generated = files.filter((f) => matchGlobs(f, t.generated));
   const own = files.filter((f) => !matchGlobs(f, t.always_allowed) && !matchGlobs(f, t.generated));
@@ -262,6 +286,8 @@ export function classify(t: ContribTypes, changed: string[], given?: string): Cl
       });
       continue;
     }
+    if (root && m.glob.startsWith('examples/api-{name}/') && m.captures.name)
+      m.captures.name = packOfApiFolder(root, m.captures.name);
     for (const [k, v] of Object.entries(m.captures)) {
       if (captures[k] === undefined) captures[k] = v;
       else if (captures[k] !== v)

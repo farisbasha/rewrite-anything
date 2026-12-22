@@ -5,6 +5,7 @@ import path from 'node:path';
 
 import { canonical, sha256 } from './journal.js';
 import { HARNESS_DIR } from './layout.js';
+import { DEFAULT_CONFIG } from './plan.js';
 import { globToRegExp } from './routes.js';
 
 /** Folders never part of a fingerprint: dependencies, build output, caches, rwa's own work folder. */
@@ -106,14 +107,24 @@ export function portInsideOriginal(dirs: string[], portDir: string | undefined):
 }
 
 /**
+ * rwa's own files at the project root, by exact root-relative name: the judge config of each mode. They are written
+ * after gate G3 (scaffold) and the judge lock covers them (G14), so in a single-folder original they are not part of
+ * the original. The same names anywhere else, or similar names, still count. `.rewrite-anything/` is in SKIP_DIRS.
+ */
+export const OWN_ROOT_FILES: readonly string[] = [...new Set(Object.values(DEFAULT_CONFIG))].sort();
+
+/**
  * Original fingerprint over its folders, without the files under `exclude` (root-relative folders, see
- * `portInsideOriginal`). A change means `original-changed`: prove refuses.
+ * `portInsideOriginal`) and without rwa's own root files (`OWN_ROOT_FILES`). A change means `original-changed`:
+ * prove refuses.
  */
 export function originalFingerprint(root: string, dirs: string[], exclude: string[] = []): string {
   const skip = exclude.map(normDir).filter((x) => x !== '');
   return hashFiles(
     root,
-    dirs.flatMap((d) => listFiles(root, d)).filter((f) => !skip.some((x) => under(f, x))),
+    dirs
+      .flatMap((d) => listFiles(root, d))
+      .filter((f) => !OWN_ROOT_FILES.includes(f) && !skip.some((x) => under(f, x))),
   );
 }
 

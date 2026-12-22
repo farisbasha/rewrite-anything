@@ -4,7 +4,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, it } from 'node:test';
-import { listFiles, originalFingerprint, portInsideOriginal } from '../../src/core/harness/fingerprint.js';
+import {
+  listFiles,
+  OWN_ROOT_FILES,
+  originalFingerprint,
+  portInsideOriginal,
+} from '../../src/core/harness/fingerprint.js';
 import { appendEvent } from '../../src/core/harness/journal.js';
 import { deriveState, loadContext } from '../../src/core/harness/state.js';
 import { makeProject } from './project.js';
@@ -13,7 +18,7 @@ import { makeProject } from './project.js';
  * A single-folder original (issue #883): the app sits at the root, discovery names '.', and gate G3 is recorded
  * before the plan exists. The plan then puts the port in a subfolder.
  */
-function singleFolder(opts: { git?: boolean; portAtG3?: boolean } = {}) {
+function singleFolder(opts: { git?: boolean; portAtG3?: boolean; configAtG3?: boolean } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'rwa-g13-'));
   const write = (rel: string, text: string) => {
     fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
@@ -21,7 +26,8 @@ function singleFolder(opts: { git?: boolean; portAtG3?: boolean } = {}) {
   };
   write('package.json', '{"name":"notes","main":"server.js"}\n');
   write('server.js', "app.get('/notes', list);\n");
-  write('rewrite-anything.api.json', JSON.stringify({ old: {}, new: {}, corpus: [] }));
+  if (opts.configAtG3 !== false)
+    write('rewrite-anything.api.json', JSON.stringify({ old: {}, new: {}, corpus: [] }));
   write(
     '.rewrite-anything/discovery.json',
     JSON.stringify({ schema: 'rewrite-anything/discovery@0', stacks: [{ dir: '.' }] }),
@@ -137,6 +143,66 @@ describe('portInsideOriginal', () => {
   it('an exclude of the root itself leaves nothing out', () => {
     const p = makeProject();
     assert.equal(originalFingerprint(p.root, ['old'], ['.']), originalFingerprint(p.root, ['old']));
+    p.done();
+  });
+});
+
+describe("G13 with rwa's own files at the root of a single-folder original (#925)", () => {
+  for (const git of [false, true]) {
+    const mode = git ? 'git' : 'walk';
+    it(`a judge config written after G3 is not a change of the original (${mode})`, () => {
+      const p = singleFolder({ git, configAtG3: false });
+      p.plan('port');
+      for (const f of OWN_ROOT_FILES) p.write(f, '{"corpus":[]}\n');
+      p.write('.rewrite-anything/judge.lock', '{}\n');
+      assert.deepEqual(p.problems(), []);
+      p.write('rewrite-anything.api.json', '{"corpus":[{"id":"x"}]}\n');
+      assert.deepEqual(p.problems(), []);
+      p.done();
+    });
+
+    it(`with the judge config written, a real original edit is still caught (${mode})`, () => {
+      const p = singleFolder({ git, configAtG3: false });
+      p.plan('port');
+      p.write('rewrite-anything.api.json', '{"corpus":[]}\n');
+      p.write('server.js', "app.get('/notes', listAll);\n");
+      assert.equal(p.problems().length, 1);
+      p.done();
+    });
+
+    it(`the same names below the root, or similar names at the root, still count (${mode})`, () => {
+      for (const rel of [
+        'src/rewrite-anything.api.json',
+        'config/rewrite-anything.config.json',
+        'rewrite-anything.api.json.bak',
+        'rewrite-anything.api.jsonc',
+        'my-rewrite-anything.api.json',
+        'rewrite-anything.json',
+      ]) {
+        const p = singleFolder({ git, configAtG3: false });
+        p.plan('port');
+        p.write(rel, '{}\n');
+        assert.equal(p.problems().length, 1, rel);
+        p.done();
+      }
+    });
+  }
+
+  it('the own files are exactly the judge config names of the three modes', () => {
+    assert.deepEqual(OWN_ROOT_FILES, [
+      'rewrite-anything.api.json',
+      'rewrite-anything.config.json',
+      'rewrite-anything.flow.json',
+    ]);
+  });
+
+  it('a multi-folder original is unaffected', () => {
+    const p = makeProject();
+    const before = originalFingerprint(p.root, ['old']);
+    fs.writeFileSync(path.join(p.root, 'rewrite-anything.api.json'), '{}\n');
+    assert.equal(originalFingerprint(p.root, ['old']), before);
+    fs.writeFileSync(path.join(p.root, 'old', 'rewrite-anything.api.json'), '{}\n');
+    assert.notEqual(originalFingerprint(p.root, ['old']), before);
     p.done();
   });
 });

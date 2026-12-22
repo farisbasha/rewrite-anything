@@ -74,7 +74,7 @@ state, an endpoint group, a flow). What each phase means in a mode is on that mo
 | G10 | One trivial unit can be captured on both sides |
 | G11 | One unit in progress per claim |
 | G12 | Every original file of the unit has a mapping row, its target exists and every rule id resolves |
-| G13 | The original's fingerprint is unchanged (a port folder inside an original folder, such as `port/` in a single-folder original, is not part of it) |
+| G13 | The original's fingerprint is unchanged (a port folder inside an original folder, such as `port/` in a single-folder original, is not part of it, nor are rwa's own files at the root: `.rewrite-anything/` and the judge configs `rewrite-anything.api.json`, `rewrite-anything.config.json`, `rewrite-anything.flow.json`, which G14 covers) |
 | G14 | The judge config matches the lock |
 | G15 | Both sides are captured fresh in the same run |
 | G16 | Only a PASS run record marks a unit passed |

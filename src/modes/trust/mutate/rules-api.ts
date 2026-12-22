@@ -299,6 +299,15 @@ export const API_RULES: Rule[] = [
     pattern: /\.type\((?:"[^"\n]*"|'[^'\n]*')\)/g,
     replace: () => '',
   },
+  {
+    id: 'header-set-object',
+    operator: 'dropped-header',
+    files: anyCode,
+    // Express res.set({ "Header-Name": value, ... }): only objects whose first key is a hyphenated header name, so a
+    // model's .set({ field }) is never taken for a header
+    pattern: /\.set\(\{\s*(["'])[A-Za-z]+(?:-[A-Za-z]+)+\1\s*:[^\n]*\}\)/g,
+    replace: () => '',
+  },
 
   // number-as-string
   {

@@ -1,6 +1,8 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { commentRanges, inComment } from './comments.js';
+import { equivalentOf } from './equivalents.js';
 import { API_OPERATORS, API_RULES } from './rules-api.js';
 import { WEB_OPERATORS, WEB_RULES } from './rules-web.js';
 import type { Family, Mutant, Operator, Rule, Site } from './types.js';
@@ -42,16 +44,21 @@ const lineOf = (text: string, offset: number): number => {
   return n;
 };
 
-/** All places every rule of the family can plant a mistake in `portDir`, in rule, file and offset order. */
+/**
+ * All places every rule of the family can plant a mistake in `portDir`, in rule, file and offset order. Matches inside a
+ * comment are skipped (comments.ts); rules skip their own known equivalents by returning null.
+ */
 export function findSites(portDir: string, family: Family, rules: Rule[] = rulesOf(family)): Site[] {
   const files = listFiles(portDir);
   const sites: Site[] = [];
   const cache = new Map<string, string>();
+  const comments = new Map<string, ReturnType<typeof commentRanges>>();
   const read = (f: string) => {
     let t = cache.get(f);
     if (t === undefined) {
       t = fs.readFileSync(path.join(portDir, f), 'utf8');
       cache.set(f, t);
+      comments.set(f, commentRanges(t, f));
     }
     return t;
   };
@@ -65,8 +72,11 @@ export function findSites(portDir: string, family: Family, rules: Rule[] = rules
       );
       for (let m = re.exec(text); m; m = re.exec(text)) {
         if (m[0] === '') re.lastIndex++;
+        // a mistake planted in a comment changes no behaviour (an equivalent mutant, never a measure of the proof)
+        if (inComment(text, comments.get(f) ?? [], m.index, m.index + m[0].length)) continue;
         const after = rule.replace(m, f);
         if (after === null || after === m[0]) continue;
+        if (equivalentOf(rule.id, m, f)) continue;
         sites.push({
           rule: rule.id,
           operator: rule.operator,

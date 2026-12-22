@@ -47,6 +47,7 @@ base="$work/mutants/base"
 if [ ! -d "$base/node_modules" ]; then
   rm -rf "$base" && mkdir -p "$base"
   (cd "$here/port" && tar c --exclude=node_modules --exclude=build .) | tar x -C "$base"
+  cp "$here/package-lock.original.json" "$base/package-lock.json"   # the port's lockfile is the original's (build-port.sh)
   (cd "$base" && npm ci --silent --ignore-scripts --no-audit --no-fund)
 fi
 

@@ -1,0 +1,231 @@
+  ACTIVITY com.microsoft.Xappy/crc6419cf9c8281e18cce.MainActivity 145d7dc pid=7104 userId=0 uid=10192 displayId=0(type=INTERNAL)
+    View Hierarchy:
+      DecorView@381031c[MainActivity]
+        android.widget.LinearLayout{29bc55e V.E...... ........ 0,0-1080,2337}
+          android.view.ViewStub{a9a942f G.E...... ......I. 0,0-0,0 #10201ca android:id/action_mode_bar_stub}
+          android.widget.FrameLayout{2fdbb55 V.E...... ........ 0,128-1080,2337}
+            androidx.appcompat.widget.FitWindowsFrameLayout{ddad96a V.E...... ........ 0,0-1080,2209 #7f08002f app:id/action_bar_root}
+              androidx.appcompat.widget.ContentFrameLayout{6690e5b V.E...... ........ 0,0-1080,2209 #1020002 android:id/content}
+                android.widget.RelativeLayout{c012540 V.E...... ........ 0,0-1080,2209}
+                  crc643f46942d9dd1fff9.PlatformRenderer{fefb664 VFE...... ........ 0,0-1080,2209}
+                    crc643f46942d9dd1fff9.ShellFlyoutRenderer{7fb50cd VFE...... ........ 0,0-1080,2209}
+                      crc643f46942d9dd1fff9.CustomFrameLayout{42e0d82 V.E...... ........ 0,0-1080,2209 #1}
+                        android.widget.LinearLayout{7ecd0aa V.E...... ........ 0,0-1080,2209}
+                          android.widget.FrameLayout{917f038 V.E...... ........ 0,0-1080,2209 #7f08004b app:id/bottomtab.navarea}
+                            androidx.coordinatorlayout.widget.CoordinatorLayout{bb2bed6 V.E...... ........ 0,0-1080,2209}
+                              com.google.android.material.appbar.AppBarLayout{eb8376a V.E...... ........ 0,0-1080,147 #7f0800a6 app:id/main.appbar}
+                                androidx.appcompat.widget.Toolbar{c4a557 V.E...... ........ 0,0-1080,147 #7f0800a8 app:id/main.toolbar}
+                                  androidx.appcompat.widget.AppCompatTextView{32bb7d1 V.ED..... ........ 189,38-457,109}
+                                  androidx.appcompat.widget.AppCompatImageButton{27d06f8 VFED..C.. ........ 0,0-147,147}
+                                  androidx.appcompat.widget.ActionMenuView{8452236 V.E...... ........ 1080,0-1080,147}
+                                com.google.android.material.tabs.TabLayout{6651844 GFED..... ......I. 0,0-0,0 #7f0800a7 app:id/main.tablayout}
+                                  com.google.android.material.tabs.TabLayout$SlidingTabIndicator{8519a3c V.ED..... ......I. 0,0-0,0}
+                                    com.google.android.material.tabs.TabLayout$TabView{e2523c5 VFE...C.. ..S..AI. 0,0-0,0}
+                                      androidx.appcompat.widget.AppCompatImageView{614711a G.ED..... ..S..AI. 0,0-0,0}
+                                      androidx.appcompat.widget.AppCompatTextView{546444b G.ED..... ..S..AID 0,0-0,0}
+                              crc64720bb2db43a66fe9.FormsViewPager{a0fea98 VFED..... ........ 0,147-1080,2209 #7}
+                                crc643f46942d9dd1fff9.ShellPageContainer{e8ce16c V.E...... ........ 0,0-1080,2062 #32}
+                                  crc643f46942d9dd1fff9.PageRenderer{b6b87c5 VFE...C.. ........ 0,0-1080,2062 #22}
+                                    crc643f46942d9dd1fff9.Platform_DefaultRenderer{74d484b V.E...... ........ 0,0-1080,2062}
+                                      crc643f46942d9dd1fff9.Platform_DefaultRenderer{581db41 V.E...... ........ 0,0-1080,2062}
+                                        crc643f46942d9dd1fff9.ScrollViewRenderer{794e8d4 VFEDHV... ........ 0,0-1080,2062}
+                                          crc643f46942d9dd1fff9.ScrollViewContainer{14fea7d V.E...... ........ 0,0-1041,2506}
+                                            crc643f46942d9dd1fff9.Platform_DefaultRenderer{2271d72 V.E...... ........ 40,40-1042,2506}
+                                              crc64ee486da937c010f4.LabelRenderer{3c1be40 V.ED..... ........ 0,0-1002,98 #23}
+                                              crc643f46942d9dd1fff9.BoxRenderer{f459ebe V.E...... ........ 0,125-1002,128}
+                                              crc643f46942d9dd1fff9.CollectionViewRenderer{9247e6c VFED..... ........ 0,154-1002,1362 #24}
+                                                crc643f46942d9dd1fff9.ItemContentView{bb6d788 VFE...C.. ........ 0,0-394,302}
+                                                  crc64ee486da937c010f4.FrameRenderer{3924d46 V.E...... ........ 0,0-394,302 #33}
+                                                    crc643f46942d9dd1fff9.Platform_DefaultRenderer{fa5e434 V.E...... ........ 0,0-394,302}
+                                                      crc643f46942d9dd1fff9.BoxRenderer{b15f7d2 V.E...... ........ 0,0-394,105}
+                                                      crc64ee486da937c010f4.LabelRenderer{848b0a3 V.ED..... ........ 21,142-373,228 #34}
+                                                crc643f46942d9dd1fff9.ItemContentView{9b96ccd VFE...C.. ........ 0,329-394,604}
+                                                  crc64ee486da937c010f4.FrameRenderer{170893 V.E...... ........ 0,0-394,275 #35}
+                                                    crc643f46942d9dd1fff9.Platform_DefaultRenderer{b7d08c9 V.E...... ........ 0,0-394,275}
+                                                      crc643f46942d9dd1fff9.BoxRenderer{29f9aef V.E...... ........ 0,0-394,105}
+                                                      crc64ee486da937c010f4.LabelRenderer{303f9fc V.ED..... ........ 21,142-373,228 #36}
+                                                crc643f46942d9dd1fff9.ItemContentView{f55c732 VFE...C.. ........ 0,631-394,906}
+                                                  crc64ee486da937c010f4.FrameRenderer{982de00 V.E...... ........ 0,0-394,275 #37}
+                                                    crc643f46942d9dd1fff9.Platform_DefaultRenderer{15247e V.E...... ........ 0,0-394,275}
+                                                      crc643f46942d9dd1fff9.BoxRenderer{837da2c V.E...... ........ 0,0-394,105}
+                                                      crc64ee486da937c010f4.LabelRenderer{e497cf5 V.ED..... ........ 21,142-373,228 #38}
+                                                crc643f46942d9dd1fff9.ItemContentView{7dc4c73 VFE...C.. ........ 0,933-394,1208}
+                                                  crc64ee486da937c010f4.FrameRenderer{9fa9fa9 V.E...... ........ 0,0-394,275 #39}
+                                                    crc643f46942d9dd1fff9.Platform_DefaultRenderer{aa53ccf V.E...... ........ 0,0-394,275}
+                                                      crc643f46942d9dd1fff9.BoxRenderer{1348d65 V.E...... ........ 0,0-394,105}
+                                                      crc64ee486da937c010f4.LabelRenderer{7932a3a V.ED..... ........ 21,142-373,228 #3a}
+                                                crc643f46942d9dd1fff9.ItemContentView{9427f3e VFE...C.. ........ 421,0-815,302}
+                                                  crc64ee486da937c010f4.FrameRenderer{1e992ec V.E...... ........ 0,0-394,302 #3b}
+                                                    crc643f46942d9dd1fff9.Platform_DefaultRenderer{63514a V.E...... ........ 0,0-394,302}
+                                                      crc643f46942d9dd1fff9.BoxRenderer{52f1d8 V.E...... ........ 0,0-394,105}
+                                                      crc64ee486da937c010f4.LabelRenderer{e10f931 V.ED..... ........ 21,142-373,228 #3c}
+                                                crc643f46942d9dd1fff9.ItemContentView{3cbd08f VFE...C.. ........ 421,329-815,604}
+                                                  crc64ee486da937c010f4.FrameRenderer{668a725 V.E...... ........ 0,0-394,275 #3d}
+                                                    crc643f46942d9dd1fff9.Platform_DefaultRenderer{8bee6ab V.E...... ........ 0,0-394,275}
+                                                      crc643f46942d9dd1fff9.BoxRenderer{f2190a1 V.E...... ........ 0,0-394,105}
+                                                      crc64ee486da937c010f4.LabelRenderer{8e1d2c6 V.ED..... ........ 21,142-373,228 #3e}
+                                                crc643f46942d9dd1fff9.ItemContentView{4c0f74c VFE...C.. ........ 421,631-815,906}
+                                                  crc64ee486da937c010f4.FrameRenderer{1dd3caa V.E...... ........ 0,0-394,275 #3f}
+                                                    crc643f46942d9dd1fff9.Platform_DefaultRenderer{5ac3c38 V.E...... ........ 0,0-394,275}
+                                                      crc643f46942d9dd1fff9.BoxRenderer{f2a7976 V.E...... ........ 0,0-394,105}
+                                                      crc64ee486da937c010f4.LabelRenderer{d5bdb77 V.ED..... ........ 21,142-373,228 #40}
+                                                crc643f46942d9dd1fff9.ItemContentView{b9c9c05 VFE...C.. ........ 421,933-815,1208}
+                                                  crc64ee486da937c010f4.FrameRenderer{21d168b V.E...... ........ 0,0-394,275 #41}
+                                                    crc643f46942d9dd1fff9.Platform_DefaultRenderer{b4ff381 V.E...... ........ 0,0-394,275}
+                                                      crc643f46942d9dd1fff9.BoxRenderer{9c49067 V.E...... ........ 0,0-394,105}
+                                                      crc64ee486da937c010f4.LabelRenderer{35b0e14 V.ED..... ........ 21,142-373,228 #42}
+                                                crc643f46942d9dd1fff9.ItemContentView{9cca412 VFE...C.. ........ 842,0-1236,302}
+                                                  crc64ee486da937c010f4.FrameRenderer{ae235e0 V.E...... ........ 0,0-394,302 #43}
+                                                    crc643f46942d9dd1fff9.Platform_DefaultRenderer{6ccef5e V.E...... ........ 0,0-394,302}
+                                                      crc643f46942d9dd1fff9.BoxRenderer{b64d00c V.E...... ........ 0,0-394,105}
+                                                      crc64ee486da937c010f4.LabelRenderer{6986d55 V.ED..... ........ 21,142-373,228 #44}
+                                                crc643f46942d9dd1fff9.ItemContentView{de2fd3 VFE...C.. ........ 842,329-1236,604}
+                                                  crc64ee486da937c010f4.FrameRenderer{148a209 V.E...... ........ 0,0-394,275 #45}
+                                                    crc643f46942d9dd1fff9.Platform_DefaultRenderer{7d1f62f V.E...... ........ 0,0-394,275}
+                                                      crc643f46942d9dd1fff9.BoxRenderer{ed055c5 V.E...... ........ 0,0-394,105}
+                                                      crc64ee486da937c010f4.LabelRenderer{434bb1a V.ED..... ........ 21,142-373,228 #46}
+                                                crc643f46942d9dd1fff9.ItemContentView{a9e2440 VFE...C.. ........ 842,631-1236,906}
+                                                  crc64ee486da937c010f4.FrameRenderer{10774be V.E...... ........ 0,0-394,275 #47}
+                                                    crc643f46942d9dd1fff9.Platform_DefaultRenderer{861446c V.E...... ........ 0,0-394,275}
+                                                      crc643f46942d9dd1fff9.BoxRenderer{b421eca V.E...... ........ 0,0-394,105}
+                                                      crc64ee486da937c010f4.LabelRenderer{ac4d83b V.ED..... ........ 21,142-373,228 #48}
+                                                crc643f46942d9dd1fff9.ItemContentView{70bd8e9 VFE...C.. ........ 842,933-1236,1208}
+                                                  crc64ee486da937c010f4.FrameRenderer{da6380f V.E...... ........ 0,0-394,275 #49}
+                                                    crc643f46942d9dd1fff9.Platform_DefaultRenderer{2401aa5 V.E...... ........ 0,0-394,275}
+                                                      crc643f46942d9dd1fff9.BoxRenderer{698462b V.E...... ........ 0,0-394,105}
+                                                      crc64ee486da937c010f4.LabelRenderer{4792a88 V.ED..... ........ 21,142-373,228 #4a}
+                                              crc64ee486da937c010f4.LabelRenderer{75336e V.ED..... ........ 0,1427-1002,1525 #25}
+                                              crc643f46942d9dd1fff9.BoxRenderer{c7a5a9c V.E...... ........ 0,1551-1002,1554}
+                                              crc64ee486da937c010f4.LabelRenderer{85c4ca5 V.ED..... ........ 0,1580-1002,1678 #26}
+                                              crc64ee486da937c010f4.LabelRenderer{23cc82b V.ED..... ........ 0,1704-1002,1775 #27}
+                                              crc64ee486da937c010f4.LabelRenderer{6a0e21 V.ED..... ........ 0,1801-1002,1850 #28}
+                                              crc64ee486da937c010f4.LabelRenderer{ebdbc07 V.ED..... ........ 0,1877-1002,1934 #29}
+                                              crc64ee486da937c010f4.LabelRenderer{d386b5d V.ED..... ........ 0,1960-1002,2009 #2a}
+                                              crc64ee486da937c010f4.LabelRenderer{b7011a3 V.ED..... ........ 0,2035-1002,2133 #2b}
+                                              crc643f46942d9dd1fff9.BoxRenderer{e956059 V.E...... ........ 0,2159-1002,2162}
+                                              crc64ee486da937c010f4.ButtonRenderer{6cb541e VFED..C.. ........ 0,2188-1002,2314 #2c}
+                                              crc64ee486da937c010f4.ButtonRenderer{8ef56fc VFED..C.. ........ 0,2340-1002,2466 #2d}
+                                      crc643f46942d9dd1fff9.Platform_DefaultRenderer{e1cb9fb I.E...... ......ID 0,0-0,0}
+                                        crc643f46942d9dd1fff9.ScrollViewRenderer{976fa56 VFEDHV... ......ID 0,0-0,0}
+                                          crc643f46942d9dd1fff9.ScrollViewContainer{c72fad7 V.E...... ......ID 0,0-16777214,16777214}
+                                            crc643f46942d9dd1fff9.Platform_DefaultRenderer{eac7fc4 V.E...... ......I. 0,0-0,0}
+                                              crc643f46942d9dd1fff9.Platform_DefaultRenderer{f8065e2 V.E...... ......I. 0,0-0,0}
+                                                crc643f46942d9dd1fff9.CheckBoxRenderer{9d3d430 VFED..C.. ......I. 0,0-0,0 #2e}
+                                                crc64ee486da937c010f4.LabelRenderer{a1a528 V.ED..... ......ID 0,0-0,0 #2f}
+                                              crc643f46942d9dd1fff9.Platform_DefaultRenderer{6d2e3e6 V.E...... ......I. 0,0-0,0}
+                                                crc643f46942d9dd1fff9.CheckBoxRenderer{ffebd4 VFED..C.. ......I. 0,0-0,0 #30}
+                                                crc64ee486da937c010f4.LabelRenderer{3a994c3 V.ED..... ......ID 0,0-0,0 #31}
+                          com.google.android.material.bottomnavigation.BottomNavigationView{4e4d49b G.E...... ......ID 0,0-0,0 #7f08004c app:id/bottomtab.tabbar}
+                            com.google.android.material.bottomnavigation.BottomNavigationMenuView{f743f7c V.E...... ......I. 0,0-0,0}
+                              com.google.android.material.bottomnavigation.BottomNavigationItemView{5bf0005 VFE...C.. ..S...I. 0,0-0,0 #0}
+                                androidx.appcompat.widget.AppCompatImageView{4bc1e28 V.ED..... ..S...I. 0,0-0,0 #7f080095 app:id/icon}
+                                com.google.android.material.internal.BaselineLayout{393741 V.E...... ..S...I. 0,0-0,0}
+                                  androidx.appcompat.widget.AppCompatTextView{47884e6 I.ED..... ..S...I. 0,0-0,0 #7f080107 app:id/smallLabel}
+                                  androidx.appcompat.widget.AppCompatTextView{fb2da27 V.ED..... ..S...I. 0,0-0,0 #7f08009e app:id/largeLabel}
+                      crc643f46942d9dd1fff9.ShellFlyoutLayout{3337fce I.E...... ......ID -882,0-0,2209}
+                        crc643f46942d9dd1fff9.RecyclerViewContainer{5cf9771 VFED..... ......ID 0,541-882,1841}
+                          crc643f46942d9dd1fff9.ShellFlyoutRecyclerAdapter_LinearLayoutWithFocus{3070232 VFE...C.. ......ID 0,0-882,114}
+                            android.view.View{b21100 G.ED..... ......I. 0,0-0,0}
+                            crc643f46942d9dd1fff9.ContainerView{d1f0f7e V.E...... ......ID 0,0-882,114}
+                              crc643f46942d9dd1fff9.Platform_DefaultRenderer{6662cdf V.E...... ......ID 0,0-882,114}
+                                crc64ee486da937c010f4.ImageRenderer{de0a3f5 V.ED..... ......ID 63,35-105,77 #4b}
+                                crc64ee486da937c010f4.LabelRenderer{de10018 V.ED..... ......ID 158,27-883,88 #4c}
+                          crc643f46942d9dd1fff9.ShellFlyoutRecyclerAdapter_LinearLayoutWithFocus{69595eb VFE...C.. ......ID 0,114-882,228}
+                            android.view.View{81bf1e1 G.ED..... ......I. 0,0-0,0}
+                            crc643f46942d9dd1fff9.ContainerView{935a5c7 V.E...... ......ID 0,0-882,114}
+                              crc643f46942d9dd1fff9.Platform_DefaultRenderer{34467f4 V.E...... ......ID 0,0-882,114}
+                                crc64ee486da937c010f4.ImageRenderer{1db8192 V.ED..... ......ID 58,35-105,77 #4d}
+                                crc64ee486da937c010f4.LabelRenderer{ea7fc19 V.ED..... ......ID 158,27-883,88 #4e}
+                          crc643f46942d9dd1fff9.ShellFlyoutRecyclerAdapter_LinearLayoutWithFocus{c201090 VFE...C.. ......ID 0,228-882,342}
+                            android.view.View{219818e G.ED..... ......I. 0,0-0,0}
+                            crc643f46942d9dd1fff9.ContainerView{1da5bc V.E...... ......ID 0,0-882,114}
+                              crc643f46942d9dd1fff9.Platform_DefaultRenderer{870945 V.E...... ......ID 0,0-882,114}
+                                crc64ee486da937c010f4.ImageRenderer{e7c65cb V.ED..... ......ID 63,35-105,77 #4f}
+                                crc64ee486da937c010f4.LabelRenderer{3d83466 V.ED..... ......ID 158,27-883,88 #50}
+                          crc643f46942d9dd1fff9.ShellFlyoutRecyclerAdapter_LinearLayoutWithFocus{d629031 VFE...C.. ......ID 0,342-882,456}
+                            android.view.View{d08b497 G.ED..... ......I. 0,0-0,0}
+                            crc643f46942d9dd1fff9.ContainerView{e9efe6d V.E...... ......ID 0,0-882,114}
+                              crc643f46942d9dd1fff9.Platform_DefaultRenderer{85baa2 V.E...... ......ID 0,0-882,114}
+                                crc64ee486da937c010f4.ImageRenderer{b7f16f0 V.ED..... ......ID 71,35-103,77 #51}
+                                crc64ee486da937c010f4.LabelRenderer{fe79f8f V.ED..... ......ID 158,27-883,88 #52}
+                          crc643f46942d9dd1fff9.ShellFlyoutRecyclerAdapter_LinearLayoutWithFocus{900df9e VFE...C.. ......ID 0,456-882,570}
+                            android.view.View{9b8da4c G.ED..... ......I. 0,0-0,0}
+                            crc643f46942d9dd1fff9.ContainerView{1757aa V.E...... ......ID 0,0-882,114}
+                              crc643f46942d9dd1fff9.Platform_DefaultRenderer{e224f9b V.E...... ......ID 0,0-882,114}
+                                crc64ee486da937c010f4.ImageRenderer{9e7fb11 V.ED..... ......ID 58,35-105,77 #53}
+                                crc64ee486da937c010f4.LabelRenderer{bb626e4 V.ED..... ......ID 158,27-883,88 #54}
+                          crc643f46942d9dd1fff9.ShellFlyoutRecyclerAdapter_LinearLayoutWithFocus{aebf67 VFE...C.. ......ID 0,570-882,684}
+                            android.view.View{7da8dbd G.ED..... ......I. 0,0-0,0}
+                            crc643f46942d9dd1fff9.ContainerView{15deb03 V.E...... ......ID 0,0-882,114}
+                              crc643f46942d9dd1fff9.Platform_DefaultRenderer{9ea2a80 V.E...... ......ID 0,0-882,114}
+                                crc64ee486da937c010f4.ImageRenderer{77884fe V.ED..... ......ID 63,35-105,77 #55}
+                                crc64ee486da937c010f4.LabelRenderer{eab775 V.ED..... ......ID 158,27-883,88 #56}
+                        com.google.android.material.appbar.AppBarLayout{3decc85 V.E...... ......ID 0,0-882,541 #7f080089 app:id/flyoutcontent_appbar}
+                          crc643f46942d9dd1fff9.ShellFlyoutTemplatedContentRenderer_HeaderContainer{c0bcada V.E...... ......ID 0,0-882,541}
+                            crc643f46942d9dd1fff9.Platform_DefaultRenderer{76ffb0b V.E...... ......ID 0,0-882,541}
+                              crc64ee486da937c010f4.ImageRenderer{488db32 V.ED..... ......ID 92,174-842,437 #2}
+                        crc643f46942d9dd1fff9.Platform_DefaultRenderer{81efd2e V.E...... ......ID 0,1841-882,2209}
+                          crc643f46942d9dd1fff9.PathRenderer{ffb9a5c V.E...... ......ID 53,53-158,211}
+                            crc643f46942d9dd1fff9.PathView{650f165 V.ED..... ......ID 0,0-105,158 #3}
+                          crc643f46942d9dd1fff9.PathRenderer{c5b0dde V.E...... ......ID 174,53-279,211}
+                            crc643f46942d9dd1fff9.PathView{8b2bbbf V.ED..... ......ID 0,0-105,158 #4}
+                          crc64ee486da937c010f4.ImageRenderer{355128d V.ED..... ......ID 116,258-158,300 #5}
+                          crc64ee486da937c010f4.LabelRenderer{9d2acb V.ED..... ......ID 174,247-831,308 #6}
+                    crc64720bb2db43a66fe9.Platform_ModalContainer{9529e35 V.E...... ........ 0,0-1080,2209 #21}
+                      android.view.View{65fb2ca V.ED..... ........ 0,0-1080,2209}
+                      crc643f46942d9dd1fff9.PageRenderer{174dc3b VFE...C.. ........ 0,0-1080,2209 #8}
+                        crc643f46942d9dd1fff9.ScrollViewRenderer{92e3196 VFEDHV... ........ 0,0-1080,2209}
+                          crc643f46942d9dd1fff9.ScrollViewContainer{e8ea904 V.E...... ........ 0,0-1080,2209}
+                            crc643f46942d9dd1fff9.Platform_DefaultRenderer{7555eed V.E...... ........ 0,0-1080,2209}
+                              crc643f46942d9dd1fff9.Platform_DefaultRenderer{cf497b3 V.E...... ........ 53,53-1028,160}
+                                crc64ee486da937c010f4.LabelRenderer{cb5fce9 V.ED..... ........ 0,3-975,101 #9}
+                                crc643f46942d9dd1fff9.ImageButtonRenderer{2687ea5 VFED..C.. ........ 0,0-116,107 #a}
+                              crc64ee486da937c010f4.LabelRenderer{b506ff V.ED..... ........ 53,176-1028,247 #b}
+                              crc643f46942d9dd1fff9.Platform_DefaultRenderer{faf5b15 V.E...... ........ 53,262-1028,525}
+                                crc643f46942d9dd1fff9.Platform_DefaultRenderer{cdd141b V.E...... ........ 0,0-263,263}
+                                  crc64ee486da937c010f4.FrameRenderer{aed6f7 V.E...... ........ 0,0-263,263 #c}
+                                    crc643f46942d9dd1fff9.Platform_DefaultRenderer{f30d7cd V.E...... ........ 11,11-253,253}
+                                      crc643f46942d9dd1fff9.Platform_DefaultRenderer{a6feb93 V.E...... ........ 195,0-243,48}
+                                        crc643f46942d9dd1fff9.EllipseRenderer{88023c9 V.E...... ........ 3,3-45,45}
+                                          crc643f46942d9dd1fff9.EllipseView{fecaace V.ED..... ........ 0,0-42,42 #d}
+                                        crc643f46942d9dd1fff9.EllipseRenderer{ac1f0df V.E...... ........ 14,14-35,35}
+                                          crc643f46942d9dd1fff9.EllipseView{771b12c V.ED..... ........ 0,0-21,21 #e}
+                                      crc643f46942d9dd1fff9.Platform_DefaultRenderer{d9bd5c V.E...... ........ 0,0-242,242}
+                                        crc643f46942d9dd1fff9.Platform_DefaultRenderer{54c193a V.E...... ........ 0,0-242,242}
+                                          crc64ee486da937c010f4.ImageRenderer{1f35348 V.ED..... ........ 84,35-153,145 #f}
+                                          crc64ee486da937c010f4.LabelRenderer{2f4360 V.ED..... ........ 61,197-178,243 #10}
+                                crc643f46942d9dd1fff9.Platform_DefaultRenderer{88678de V.E...... ........ 279,0-542,263}
+                                  crc64ee486da937c010f4.FrameRenderer{67d44ea V.E...... ........ 0,0-263,263 #11}
+                                    crc643f46942d9dd1fff9.Platform_DefaultRenderer{8c61e78 V.E...... ........ 11,11-253,253}
+                                      crc643f46942d9dd1fff9.Platform_DefaultRenderer{362c5b6 V.E...... ........ 195,0-243,48}
+                                        crc643f46942d9dd1fff9.EllipseRenderer{b7aaa24 V.E...... ........ 3,3-45,45}
+                                          crc643f46942d9dd1fff9.EllipseView{ee9998d V.ED..... ........ 0,0-42,42 #12}
+                                        crc643f46942d9dd1fff9.EllipseRenderer{540fffd V.E...... ........ 14,14-35,35}
+                                          crc643f46942d9dd1fff9.EllipseView{55a44f2 V.ED..... ........ 0,0-21,21 #13}
+                                      crc643f46942d9dd1fff9.Platform_DefaultRenderer{3a9cea2 V.E...... ........ 0,0-242,242}
+                                        crc643f46942d9dd1fff9.Platform_DefaultRenderer{1534af0 V.E...... ........ 0,0-242,242}
+                                          crc64ee486da937c010f4.ImageRenderer{5fa32ee V.ED..... ........ 82,35-158,145 #14}
+                                          crc64ee486da937c010f4.LabelRenderer{e31b1c6 V.ED..... ........ 82,197-156,243 #15}
+                                crc643f46942d9dd1fff9.Platform_DefaultRenderer{67b1cb4 V.E...... ........ 557,0-820,263}
+                                  crc64ee486da937c010f4.FrameRenderer{c075020 V.E...... ........ 0,0-263,263 #16}
+                                    crc643f46942d9dd1fff9.Platform_DefaultRenderer{d4f339e V.E...... ........ 11,11-253,253}
+                                      crc643f46942d9dd1fff9.Platform_DefaultRenderer{4614e4c V.E...... ........ 195,0-243,48}
+                                        crc643f46942d9dd1fff9.EllipseRenderer{cf6ebaa V.E...... ........ 3,3-45,45}
+                                          crc643f46942d9dd1fff9.EllipseView{6c539b V.ED..... ........ 0,0-42,42 #17}
+                                        crc643f46942d9dd1fff9.EllipseRenderer{a45598b V.E...... ........ 14,14-35,35}
+                                          crc643f46942d9dd1fff9.EllipseView{d51aa68 V.ED..... ........ 0,0-21,21 #18}
+                                      crc643f46942d9dd1fff9.Platform_DefaultRenderer{e787d98 V.E...... ........ 0,0-242,242}
+                                        crc643f46942d9dd1fff9.Platform_DefaultRenderer{90509d6 V.E...... ........ 0,0-242,242}
+                                          crc64ee486da937c010f4.ImageRenderer{443db44 V.ED..... ........ 82,35-158,145 #19}
+                                          crc64ee486da937c010f4.LabelRenderer{b914edc V.ED..... ........ 79,197-159,243 #1a}
+                              crc64ee486da937c010f4.LabelRenderer{b1dc6ba V.ED..... ........ 53,580-1028,652 #1b}
+                              crc643f46942d9dd1fff9.Platform_DefaultRenderer{2527cc8 V.E...... ........ 53,667-1028,835}
+                                crc643f46942d9dd1fff9.RadioButtonRenderer{d519486 VFED..C.. ........ 0,0-975,84 #1c}
+                                crc643f46942d9dd1fff9.RadioButtonRenderer{d09e487 VFED..C.. ........ 0,84-975,168 #1d}
+                              crc64ee486da937c010f4.LabelRenderer{66c44d9 V.ED..... ........ 53,890-1028,962 #1e}
+                              crc643f46942d9dd1fff9.Platform_DefaultRenderer{b00dd7f V.E...... ........ 53,977-1028,1103}
+                                crc64ee486da937c010f4.ButtonRenderer{4d35595 VFED..C.. ........ 0,0-488,126 #1f}
+                                crc64ee486da937c010f4.ButtonRenderer{30a4b2d VFED..C.. ........ 488,0-976,126 #20}
+              androidx.appcompat.widget.ViewStubCompat{ec8f4d4 G.E...... ......I. 0,0-0,0 #7f08003a app:id/action_mode_bar_stub}
+        android.view.View{bf6960c V.ED..... ........ 0,2337-1080,2400 #1020030 android:id/navigationBarBackground}
+        android.view.View{729dd3f V.ED..... ........ 0,0-1080,128 #102002f android:id/statusBarBackground}

@@ -22,6 +22,7 @@ import {
   systemInsets,
   systemWindowCover,
 } from './drivers/android/uidump.js';
+import { frontViewTree } from './drivers/android/viewtree.js';
 import { buildCompose } from './profiles/compose/build.js';
 import { buildFlutter } from './profiles/flutter/build.js';
 import { buildOriginalAndroid } from './profiles/rn-expo/build-android.js';
@@ -174,11 +175,17 @@ export async function elementsNow(s: AndroidSession, screen: ScreenConfig): Prom
     throw new Error(
       `a system window covers the application, so this capture is not of the screen: "${cover}"`,
     );
-  return extractAndroidElements(nodes, cfg.scale, s.screen, {
-    topPt: cfg.statusBarPt,
-    bottomPt: s.screen.h / cfg.scale - cfg.homeIndicatorPt,
-    ignore: screen.ignoreLabels,
-  });
+  return extractAndroidElements(
+    nodes,
+    cfg.scale,
+    s.screen,
+    {
+      topPt: cfg.statusBarPt,
+      bottomPt: s.screen.h / cfg.scale - cfg.homeIndicatorPt,
+      ignore: screen.ignoreLabels,
+    },
+    await frontViewTree(s.adb, nodes),
+  );
 }
 
 function readMeta(cfg: RwaConfig, screen: ScreenConfig): ReferenceMeta | null {

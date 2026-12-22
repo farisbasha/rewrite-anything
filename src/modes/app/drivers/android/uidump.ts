@@ -1,5 +1,6 @@
 import type { Element, ElementFilter } from '../../comparators/frames.js';
 import { WEBVIEW_CLASS } from '../../comparators/webview-frames.js';
+import { frontByViewTree, type ViewNode } from './viewtree.js';
 
 /** One `<node>` of a `uiautomator dump`, bounds in device pixels. */
 export interface UiNode {
@@ -98,8 +99,18 @@ export function systemWindowCover(nodes: UiNode[]): string | null {
  * ancestors, has an EARLIER sibling that spans at least 90 % of the screen and holds a labelled
  * element. Page overlays count; an empty full-screen overlay (confetti layer, touch shield) does not.
  * Heuristic: validated on react-native-screens only.
+ *
+ * uiautomator's order is the accessibility order, not the drawing order: a Xamarin.Forms modal page is the later sibling
+ * of the page it covers (Platform.PresentModal adds it with AddView), and the rule above kept the hidden page and dropped
+ * the modal. With `views` (the activity's view tree, `parseActivityTop`) two or more such siblings are ordered by the view
+ * tree instead, whose child order is the drawing order (`frontByViewTree`); the front one covers the others. When the
+ * view tree cannot order them, the rule above applies.
  */
-export function dropCovered(nodes: UiNode[], screen: { w: number; h: number }): UiNode[] {
+export function dropCovered(
+  nodes: UiNode[],
+  screen: { w: number; h: number },
+  views?: ViewNode[] | null,
+): UiNode[] {
   const labelled = (n: UiNode) => !!(n.text || n.desc);
   const holdsLabel = new Array<boolean>(nodes.length).fill(false);
   nodes.forEach((n, i) => {
@@ -108,8 +119,25 @@ export function dropCovered(nodes: UiNode[], screen: { w: number; h: number }): 
   });
   const bleed = (n: UiNode) => n.w * n.h >= 0.9 * screen.w * screen.h;
   const coveredNode = new Array<boolean>(nodes.length).fill(false);
+  const pages = (j: number) => bleed(nodes[j]) && holdsLabel[j] && nodes[j].pkg !== SYSTEMUI;
+  const ordered = new Set<number>();
+  if (views?.length) {
+    const groups = new Map<number, number[]>();
+    nodes.forEach((n, j) => {
+      if (pages(j)) groups.set(n.parent, [...(groups.get(n.parent) ?? []), j]);
+    });
+    for (const [parent, group] of groups) {
+      if (group.length < 2) continue;
+      const front = group.find((f) =>
+        group.every((o) => o === f || frontByViewTree(nodes, o, f, views) === 1),
+      );
+      if (front === undefined) continue;
+      ordered.add(parent);
+      for (const o of group) if (o !== front) coveredNode[o] = true;
+    }
+  }
   nodes.forEach((s, j) => {
-    if (!bleed(s) || !holdsLabel[j] || s.pkg === SYSTEMUI) return;
+    if (!pages(j) || ordered.has(s.parent)) return;
     for (let i = j + 1; i < nodes.length; i++) if (nodes[i].parent === s.parent) coveredNode[i] = true;
   });
   const covered = (i: number): boolean => {
@@ -185,17 +213,19 @@ function clipToWebScrollers(
 
 /**
  * Labelled, visible, on-screen elements in dp (px / scale), reading order. Label = content
- * description, else text. System UI nodes and full-screen wrappers are dropped. `filter` is in dp.
+ * description, else text. System UI nodes and full-screen wrappers are dropped. `filter` is in dp. `views`: the front
+ * activity's view tree, which orders pages stacked over each other (`dropCovered`).
  */
 export function extractAndroidElements(
   nodes: UiNode[],
   scale: number,
   screen: { w: number; h: number },
   filter: ElementFilter,
+  views?: ViewNode[] | null,
 ): Element[] {
   const dp = (v: number) => Math.round((v / scale) * 10) / 10;
   const out: Element[] = [];
-  for (const n of dropCovered(nodes, screen)) {
+  for (const n of dropCovered(nodes, screen, views)) {
     if (n.pkg === SYSTEMUI) continue;
     const label = (n.desc || n.text).trim();
     if (!label) continue;

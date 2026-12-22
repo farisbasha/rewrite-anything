@@ -7,6 +7,7 @@ import { type Element, extractElements } from '../comparators/frames.js';
 import { stableShot as androidShot, withVisibleCursor } from '../drivers/android/capture.js';
 import { waitForInsetsOn } from '../drivers/android/insets.js';
 import { extractAndroidElements, parseUiDump } from '../drivers/android/uidump.js';
+import { frontViewTree } from '../drivers/android/viewtree.js';
 import { stableShot as iosShot } from '../drivers/ios/capture.js';
 import { hierarchy, runFlow } from '../drivers/ios/maestro.js';
 import { terminate } from '../drivers/ios/simctl.js';
@@ -105,10 +106,14 @@ export async function runFlowsAndroid(o: LiveOptions): Promise<SideRun[]> {
       const shot = await withVisibleCursor(adb, await androidShot(adb, png, cfg.settleTimeout));
       const xml = await adb.uiDump();
       fs.writeFileSync(hierFile, JSON.stringify({ format: 'uiautomator-xml', xml }));
-      const elements = extractAndroidElements(parseUiDump(xml), cfg.scale, s.screen, {
-        topPt: cfg.statusBarPt,
-        bottomPt: s.screen.h / cfg.scale - cfg.homeIndicatorPt,
-      });
+      const nodes = parseUiDump(xml);
+      const elements = extractAndroidElements(
+        nodes,
+        cfg.scale,
+        s.screen,
+        { topPt: cfg.statusBarPt, bottomPt: s.screen.h / cfg.scale - cfg.homeIndicatorPt },
+        await frontViewTree(adb, nodes),
+      );
       return { elements, stable: shot.stable, ...(settled === undefined ? {} : { settled }) };
     },
   };

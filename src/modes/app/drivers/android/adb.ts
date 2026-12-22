@@ -336,6 +336,11 @@ export class Adb {
     return r.out;
   }
 
+  /** `dumpsys activity top`: the top activities and their view trees ("View Hierarchy"), for `parseActivityTop`. */
+  async activityTop(): Promise<string> {
+    return this.sh('dumpsys activity top');
+  }
+
   /** Raw uiautomator XML (trailing status text removed). */
   async uiDump(): Promise<string> {
     const r = await this.exec(['exec-out', 'uiautomator', 'dump', '/dev/tty'], 60_000);

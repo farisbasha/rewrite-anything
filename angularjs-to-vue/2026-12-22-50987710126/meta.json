@@ -1,0 +1,69 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "angularjs-to-vue",
+  "original": {
+    "repo": "https://github.com/gothinkster/angularjs-realworld-example-app",
+    "sha": "08755ca543e13cb26bc7086d0596ad58567a6f78"
+  },
+  "kind": "prove",
+  "mode": "web",
+  "surface": "web",
+  "recorded": "2026-12-22T06:31:20.592Z",
+  "result": "pass",
+  "run": {
+    "id": "50987710126",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/50987710126",
+    "workflow": "Web proof (hosted)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "b4ffb79f24eb53ef60303bb6993a15d8bba7058f"
+  },
+  "port": {
+    "sha": "b4ffb79f24eb53ef60303bb6993a15d8bba7058f",
+    "tree": "bb5a6024d63518bf44d8708d2b4c43637b5486fb"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "c3c8c44da6b22847f3bec190eeef10b857c3ceb509677d735035cf264449e676",
+    "verdict": "pass",
+    "generated": "2026-12-22T06:30:38.871Z"
+  },
+  "stack": [
+    {
+      "id": "vue",
+      "version": "3.5.48"
+    },
+    {
+      "id": "vue-router",
+      "version": "5.7.6"
+    },
+    {
+      "id": "pinia",
+      "version": "4.1.1"
+    },
+    {
+      "id": "vite",
+      "version": "8.4.4"
+    },
+    {
+      "id": "chrome",
+      "version": "Google Chrome 159.0.8154.58"
+    },
+    {
+      "id": "node",
+      "version": "v22.24.0"
+    },
+    {
+      "id": "runner",
+      "version": "ubuntu26 20261214.36.1"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:c3c8c44da6b22847f3bec190eeef10b857c3ceb509677d735035cf264449e676"
+  },
+  "waivers": 0
+}

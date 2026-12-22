@@ -1,0 +1,7 @@
+{
+  "title": "Gatsby to Astro",
+  "subtitle": "Every page looks and works the same, with React kept only where it is needed",
+  "from": { "label": "Gatsby" },
+  "to": { "label": "Astro" },
+  "example": "Lumen blog starter"
+}

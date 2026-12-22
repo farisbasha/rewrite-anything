@@ -16,6 +16,14 @@ ledger. The whole port was written first and compared once, as the pre-registrat
 
 [results/preview-51159815564.proof-report.v0.json](results/preview-51159815564.proof-report.v0.json) is the report of the first run.
 
+## Ledger run from `main`
+
+Showcase run: [web-proof.yml run 51199550215](https://github.com/farisbasha/rewrite-anything/actions/runs/51199550215), dispatched on
+`main` (judge and port at `83187eec6873`, port tree `67fafc91d3`, 22 December 2026): **pass, 36 of 36** (structure, replica and
+console), noise floor 0 px, 0 differing pixels, no waivers, attested. The report is
+[results/ledger-51199550215.proof-report.v0.json](results/ledger-51199550215.proof-report.v0.json). An earlier ledger entry, run
+51185885626 (judge and port at `22ebbcecbc`), also passed; the report above is the newest.
+
 | | phone 384 x 762 | desktop 1280 x 900 |
 |---|---|---|
 | states passing structure, replica and console | 18 of 18 | 18 of 18 |

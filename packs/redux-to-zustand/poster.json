@@ -1,0 +1,7 @@
+{
+  "title": "Redux to Zustand",
+  "subtitle": "Slices become stores, sagas become async actions. Same components, styles and build; same browser on both sides.",
+  "from": { "label": "Redux" },
+  "to": { "label": "Zustand" },
+  "example": "React Boilerplate CRA template (Redux Toolkit + redux-saga)"
+}

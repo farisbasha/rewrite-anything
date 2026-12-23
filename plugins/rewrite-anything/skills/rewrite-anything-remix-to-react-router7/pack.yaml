@@ -1,0 +1,43 @@
+# From the wanted catalogue (packs/wanted.yaml, entry remix-to-react-router7): Remix 2 was merged into React Router 7, which is its documented upgrade path.
+# Proof: web. Difficulty S: The Remix team documents it as a mostly import-path upgrade.
+# Pack manifest, schema v0 (src/core/schema/pack.v0.json). Packs hold knowledge, never engine code.
+# Run `rwa pack check packs/remix-to-react-router7` after every change. Each unfinished marker is a warning until you remove it.
+schema_version: 0
+id: remix-to-react-router7
+title: "Remix 2 to React Router 7 (framework mode)"
+mode: app
+from:
+  framework: remix
+  tested_versions: ["Remix 2.17.5 (every @remix-run package) on the classic compiler, React 18.3.1, Prisma 5.22 with SQLite, served by remix-serve on node 22", "headless Chrome (desktop 1280 x 900 and phone 384 x 762)"]
+to:
+  framework: react-router7
+  platform: web
+  tested_versions: ["React Router 7 framework mode with its Vite plugin and react-router-serve (version fixed by the port's lockfile)", "headless Chrome (same build as the original)"]
+profiles: []
+driver: web
+comparator: structural
+maintainers:
+  - farisbasha
+targets_schema:
+  proof_report: 0
+entry:
+  skill: SKILL.md
+  poster: poster.json
+examples:
+  licence: MIT
+  source: https://github.com/remix-run/indie-stack
+commands:
+  - run: npx rewrite-anything doctor
+    purpose: Check the machine before the first port.
+  - run: npx rewrite-anything detect .
+    purpose: Confirm the application is Remix, and whether it builds with the classic compiler (remix-classic) or the Remix Vite plugin (remix-vite).
+  - run: npx rewrite-anything web capture <url> --flow flow.json --device desktop-1280 --console --no-js --out out/desktop/remix
+    purpose: Capture the running Remix original in headless Chrome at desktop size, one screenshot, one element tree and one console log per state, and each page again with JavaScript off.
+  - run: npx rewrite-anything web capture <url> --flow flow.json --device galaxy-a22-5g --console --out out/phone/remix
+    purpose: Capture the original at phone size (384 x 762 dp, touch emulation).
+  - run: npx rewrite-anything web compare out/desktop/remix out/desktop/rr7 --flow flow.json --noise out/desktop/remix,out/desktop/remix-b
+    purpose: Structural check (texts, controls, order, geometry, colours) with the noise floor from a second capture of the original.
+  - run: npx rewrite-anything web compare out/desktop/remix out/desktop/rr7 --pixel --device desktop-1280 --flow flow.json --noise out/desktop/remix,out/desktop/remix-b
+    purpose: Replica check, same browser on both sides, with the budget measured from the original against itself.
+# Status is never typed here: it is computed from the proof ledger (docs/proof-ledger.md).
+proof: {}

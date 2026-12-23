@@ -25,6 +25,11 @@ export const CASES: DetectCase[] = [
   { fixture: 'nuxt2', about: 'Nuxt 2 + Vuex store + serverMiddleware', expect: ['. nuxt2 web-app'] },
   { fixture: 'gatsby', about: 'Gatsby 5 blog', expect: ['. gatsby web-app'] },
   {
+    fixture: 'docusaurus',
+    about: 'Docusaurus 2 docs site with a blog and Algolia search',
+    expect: ['. docusaurus web-app'],
+  },
+  {
     fixture: 'remix',
     about: 'Remix 2, classic compiler (remix.config.js), Prisma',
     expect: ['. remix web-app'],

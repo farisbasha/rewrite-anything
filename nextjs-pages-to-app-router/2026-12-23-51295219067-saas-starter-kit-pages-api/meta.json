@@ -1,0 +1,50 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "nextjs-pages-to-app-router",
+  "app": "saas-starter-kit-pages-api",
+  "original": {
+    "repo": "https://github.com/boxyhq/saas-starter-kit",
+    "sha": "abc9b686823cbfb4973c79bc36fea37a3244be6c"
+  },
+  "kind": "prove",
+  "mode": "api",
+  "surface": "api",
+  "recorded": "2026-12-23T09:53:21.863Z",
+  "result": "pass",
+  "run": {
+    "id": "51295219067",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/51295219067",
+    "workflow": "API proof (hosted)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "ea09037158b616960ccd61e31af2a50cb4c71b01"
+  },
+  "port": {
+    "sha": "ea09037158b616960ccd61e31af2a50cb4c71b01",
+    "tree": "d59b0db184f392c9728a8af07f4bf3ba67399de1"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "afe62807603134b407f9841db7fbdb36b59c648a576ddebaa5ddfc902f733596",
+    "verdict": "pass",
+    "generated": "2026-12-23T09:44:43.526Z"
+  },
+  "stack": [
+    {
+      "id": "nextjs",
+      "version": "15.5.31"
+    },
+    {
+      "id": "react",
+      "version": "19.2.9"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:afe62807603134b407f9841db7fbdb36b59c648a576ddebaa5ddfc902f733596"
+  },
+  "waivers": 0
+}

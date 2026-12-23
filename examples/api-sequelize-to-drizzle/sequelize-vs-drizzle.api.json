@@ -1,0 +1,431 @@
+{
+  "title": "RealWorld (Conduit): Sequelize 6 to Drizzle ORM 0.45 (Express 5, Postgres 17)",
+  "outDir": "results",
+  "old": {
+    "name": "sequelize",
+    "baseUrl": "http://127.0.0.1:18401",
+    "reset": "${PAIR_DIR}/rig/rig.sh reset old >/dev/null",
+    "ready": {
+      "path": "/api/tags",
+      "timeoutMs": 90000
+    }
+  },
+  "new": {
+    "name": "drizzle",
+    "baseUrl": "http://127.0.0.1:18402",
+    "reset": "${PAIR_DIR}/rig/rig.sh reset new >/dev/null",
+    "ready": {
+      "path": "/api/tags",
+      "timeoutMs": 90000
+    }
+  },
+  "corpus": [
+    {
+      "kind": "bruno",
+      "path": "${RIG_DIR}/spec/specs/api/bruno"
+    },
+    {
+      "kind": "command",
+      "command": "node ../adapters/config-requests/adapter.mjs",
+      "source": "../api-express-to-fastify/express-vs-fastify.api.json"
+    },
+    {
+      "kind": "command",
+      "command": "node ../adapters/config-requests/adapter.mjs",
+      "source": "../api-express-to-go/express-vs-go.api.json"
+    },
+    {
+      "kind": "command",
+      "command": "node ../adapters/config-requests/adapter.mjs",
+      "source": "../api-express-to-axum/express-vs-axum.api.json"
+    },
+    {
+      "kind": "requests",
+      "requests": [
+        {
+          "id": "orm/01-register-carol",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": {
+              "username": "carol_{{uid}}",
+              "email": "carol_{{uid}}@orm.test",
+              "password": "password123",
+              "bio": "hi"
+            }
+          },
+          "captures": [
+            {
+              "var": "carol",
+              "from": "body.user.token"
+            }
+          ]
+        },
+        {
+          "id": "orm/02-create-article-new-tags-unsorted",
+          "method": "POST",
+          "path": "/api/articles",
+          "headers": {
+            "Authorization": "Token {{carol}}"
+          },
+          "json": {
+            "article": {
+              "title": "Orm Tags {{uid}}",
+              "description": "d",
+              "body": "b",
+              "tagList": [
+                "zeta{{uid}}",
+                "alpha{{uid}}",
+                "mid{{uid}}"
+              ]
+            }
+          },
+          "captures": [
+            {
+              "var": "oslug",
+              "from": "body.article.slug"
+            }
+          ]
+        },
+        {
+          "id": "orm/03-read-article-tag-order",
+          "method": "GET",
+          "path": "/api/articles/{{oslug}}"
+        },
+        {
+          "id": "orm/04-comment-one",
+          "method": "POST",
+          "path": "/api/articles/{{oslug}}/comments",
+          "headers": {
+            "Authorization": "Token {{carol}}"
+          },
+          "json": {
+            "comment": {
+              "body": "one"
+            }
+          }
+        },
+        {
+          "id": "orm/05-comment-two",
+          "method": "POST",
+          "path": "/api/articles/{{oslug}}/comments",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          },
+          "json": {
+            "comment": {
+              "body": "two"
+            }
+          }
+        },
+        {
+          "id": "orm/06-comments-order",
+          "method": "GET",
+          "path": "/api/articles/{{oslug}}/comments"
+        },
+        {
+          "id": "orm/07-favorite-own",
+          "method": "POST",
+          "path": "/api/articles/{{oslug}}/favorite",
+          "headers": {
+            "Authorization": "Token {{carol}}"
+          }
+        },
+        {
+          "id": "orm/08-favorite-by-ann",
+          "method": "POST",
+          "path": "/api/articles/{{oslug}}/favorite",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          }
+        },
+        {
+          "id": "orm/09-list-favorited-by-carol",
+          "method": "GET",
+          "path": "/api/articles?favorited=carol_{{uid}}",
+          "headers": {
+            "Authorization": "Token {{carol}}"
+          }
+        },
+        {
+          "id": "orm/10-list-author-limit-offset",
+          "method": "GET",
+          "path": "/api/articles?author=carol_{{uid}}&limit=2&offset=0",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          }
+        },
+        {
+          "id": "orm/11-list-by-new-tag",
+          "method": "GET",
+          "path": "/api/articles?tag=alpha{{uid}}"
+        },
+        {
+          "id": "orm/12-follow-carol",
+          "method": "POST",
+          "path": "/api/profiles/carol_{{uid}}/follow",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          }
+        },
+        {
+          "id": "orm/13-feed-of-ann",
+          "method": "GET",
+          "path": "/api/articles/feed?limit=5",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          }
+        },
+        {
+          "id": "orm/14-rename-article",
+          "method": "PUT",
+          "path": "/api/articles/{{oslug}}",
+          "headers": {
+            "Authorization": "Token {{carol}}"
+          },
+          "json": {
+            "article": {
+              "title": "Orm Renamed {{uid}}"
+            }
+          },
+          "captures": [
+            {
+              "var": "oslug2",
+              "from": "body.article.slug"
+            }
+          ]
+        },
+        {
+          "id": "orm/15-read-new-slug",
+          "method": "GET",
+          "path": "/api/articles/{{oslug2}}",
+          "headers": {
+            "Authorization": "Token {{carol}}"
+          }
+        },
+        {
+          "id": "orm/16-read-old-slug",
+          "method": "GET",
+          "path": "/api/articles/{{oslug}}"
+        },
+        {
+          "id": "orm/17-update-user-bio-null",
+          "method": "PUT",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "Token {{carol}}"
+          },
+          "json": {
+            "user": {
+              "bio": null,
+              "image": "https://img.test/c.png",
+              "password": "password456"
+            }
+          }
+        },
+        {
+          "id": "orm/18-profile-carol",
+          "method": "GET",
+          "path": "/api/profiles/carol_{{uid}}",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          }
+        },
+        {
+          "id": "orm/19-delete-article-with-rows",
+          "method": "DELETE",
+          "path": "/api/articles/{{oslug2}}",
+          "headers": {
+            "Authorization": "Token {{carol}}"
+          }
+        },
+        {
+          "id": "orm/20-tags-after-delete",
+          "method": "GET",
+          "path": "/api/tags"
+        },
+        {
+          "id": "orm/21-list-author-empty",
+          "method": "GET",
+          "path": "/api/articles?author=carol_{{uid}}"
+        }
+      ]
+    }
+  ],
+  "probes": {
+    "maxPerRequest": 8
+  },
+  "noiseRuns": 1,
+  "timeoutMs": 20000,
+  "determinism": {
+    "runId": "r1"
+  },
+  "db": {
+    "logical": {
+      "users": {
+        "key": [
+          "username"
+        ],
+        "columns": {
+          "email": {
+            "pattern": "@"
+          },
+          "username": {
+            "notEmpty": true
+          },
+          "password": {
+            "as": "bcrypt-cost"
+          }
+        }
+      },
+      "articles": {
+        "key": [
+          "author",
+          "title"
+        ],
+        "softDelete": "deleted"
+      },
+      "comments": {
+        "key": [
+          "article",
+          "author",
+          "body"
+        ],
+        "softDelete": "deleted"
+      },
+      "follows": {
+        "key": [
+          "follower",
+          "followed"
+        ],
+        "softDelete": "deleted"
+      },
+      "favorites": {
+        "key": [
+          "username",
+          "article"
+        ],
+        "softDelete": "deleted"
+      },
+      "tags": {
+        "key": [
+          "tag"
+        ]
+      },
+      "schema": {
+        "key": [
+          "tbl",
+          "col"
+        ]
+      },
+      "indexes": {
+        "key": [
+          "tbl",
+          "name"
+        ]
+      },
+      "foreign_keys": {
+        "key": [
+          "tbl",
+          "col",
+          "name"
+        ]
+      },
+      "timestamps": {
+        "key": [
+          "tbl"
+        ]
+      }
+    },
+    "old": {
+      "connection": {
+        "kind": "command",
+        "command": "${PAIR_DIR}/rig/sqlq-pg.sh rwa-sd-pg-old"
+      },
+      "tables": {
+        "users": "select username,email,bio,image,password from \"Users\"",
+        "articles": "select a.title,a.description,a.body,u.username as author,(select string_agg(\"tagName\",',' order by \"tagName\") from \"TagList\" tl where tl.\"articleId\"=a.id) as tags, false as deleted from \"Articles\" a join \"Users\" u on u.id=a.\"userId\"",
+        "comments": "select a.title as article,u.username as author,c.body,false as deleted from \"Comments\" c join \"Articles\" a on a.id=c.\"articleId\" join \"Users\" u on u.id=c.\"userId\"",
+        "follows": "select u1.username as follower,u2.username as followed,false as deleted from \"Followers\" f join \"Users\" u1 on u1.id=f.\"followerId\" join \"Users\" u2 on u2.id=f.\"userId\"",
+        "favorites": "select u.username,a.title as article,false as deleted from \"Favorites\" f join \"Users\" u on u.id=f.\"userId\" join \"Articles\" a on a.id=f.\"articleId\"",
+        "tags": "select name as tag from \"Tags\"",
+        "schema": "select table_name as tbl, column_name as col, data_type, coalesce(character_maximum_length,0) as len, is_nullable, coalesce(column_default,'') as dflt, ordinal_position as pos from information_schema.columns where table_schema='public'",
+        "indexes": "select tablename as tbl, indexname as name, indexdef as def from pg_indexes where schemaname='public'",
+        "foreign_keys": "select c.conrelid::regclass::text as tbl, a.attname as col, c.conname as name, c.confrelid::regclass::text as ref, c.confupdtype::text as on_update, c.confdeltype::text as on_delete from pg_constraint c join pg_namespace n on n.oid=c.connamespace and n.nspname='public' join pg_attribute a on a.attrelid=c.conrelid and a.attnum = any(c.conkey) where c.contype='f'",
+        "timestamps": "select 'Users' as tbl, count(*) as n, count(*) filter (where \"updatedAt\" > \"createdAt\") as updated, count(*) filter (where \"createdAt\" <> date_trunc('milliseconds',\"createdAt\") or \"updatedAt\" <> date_trunc('milliseconds',\"updatedAt\")) as sub_ms, count(*) filter (where \"updatedAt\" < \"createdAt\") as backwards from \"Users\" union all select 'Comments' as tbl, count(*) as n, count(*) filter (where \"updatedAt\" > \"createdAt\") as updated, count(*) filter (where \"createdAt\" <> date_trunc('milliseconds',\"createdAt\") or \"updatedAt\" <> date_trunc('milliseconds',\"updatedAt\")) as sub_ms, count(*) filter (where \"updatedAt\" < \"createdAt\") as backwards from \"Comments\""
+      }
+    },
+    "new": {
+      "connection": {
+        "kind": "command",
+        "command": "${PAIR_DIR}/rig/sqlq-pg.sh rwa-sd-pg-new"
+      },
+      "tables": {
+        "users": "select username,email,bio,image,password from \"Users\"",
+        "articles": "select a.title,a.description,a.body,u.username as author,(select string_agg(\"tagName\",',' order by \"tagName\") from \"TagList\" tl where tl.\"articleId\"=a.id) as tags, false as deleted from \"Articles\" a join \"Users\" u on u.id=a.\"userId\"",
+        "comments": "select a.title as article,u.username as author,c.body,false as deleted from \"Comments\" c join \"Articles\" a on a.id=c.\"articleId\" join \"Users\" u on u.id=c.\"userId\"",
+        "follows": "select u1.username as follower,u2.username as followed,false as deleted from \"Followers\" f join \"Users\" u1 on u1.id=f.\"followerId\" join \"Users\" u2 on u2.id=f.\"userId\"",
+        "favorites": "select u.username,a.title as article,false as deleted from \"Favorites\" f join \"Users\" u on u.id=f.\"userId\" join \"Articles\" a on a.id=f.\"articleId\"",
+        "tags": "select name as tag from \"Tags\"",
+        "schema": "select table_name as tbl, column_name as col, data_type, coalesce(character_maximum_length,0) as len, is_nullable, coalesce(column_default,'') as dflt, ordinal_position as pos from information_schema.columns where table_schema='public'",
+        "indexes": "select tablename as tbl, indexname as name, indexdef as def from pg_indexes where schemaname='public'",
+        "foreign_keys": "select c.conrelid::regclass::text as tbl, a.attname as col, c.conname as name, c.confrelid::regclass::text as ref, c.confupdtype::text as on_update, c.confdeltype::text as on_delete from pg_constraint c join pg_namespace n on n.oid=c.connamespace and n.nspname='public' join pg_attribute a on a.attrelid=c.conrelid and a.attnum = any(c.conkey) where c.contype='f'",
+        "timestamps": "select 'Users' as tbl, count(*) as n, count(*) filter (where \"updatedAt\" > \"createdAt\") as updated, count(*) filter (where \"createdAt\" <> date_trunc('milliseconds',\"createdAt\") or \"updatedAt\" <> date_trunc('milliseconds',\"updatedAt\")) as sub_ms, count(*) filter (where \"updatedAt\" < \"createdAt\") as backwards from \"Users\" union all select 'Comments' as tbl, count(*) as n, count(*) filter (where \"updatedAt\" > \"createdAt\") as updated, count(*) filter (where \"createdAt\" <> date_trunc('milliseconds',\"createdAt\") or \"updatedAt\" <> date_trunc('milliseconds',\"updatedAt\")) as sub_ms, count(*) filter (where \"updatedAt\" < \"createdAt\") as backwards from \"Comments\""
+      }
+    }
+  },
+  "matrix": {
+    "methods": [
+      "GET"
+    ]
+  },
+  "roles": [
+    {
+      "name": "other-user",
+      "setup": [
+        {
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": {
+              "username": "role_other_{{uid}}",
+              "email": "role_other_{{uid}}@test.com",
+              "password": "password123"
+            }
+          },
+          "captures": [
+            {
+              "var": "tok_other",
+              "from": "body.user.token"
+            }
+          ]
+        }
+      ],
+      "headers": {
+        "Authorization": "Token {{tok_other}}"
+      }
+    }
+  ],
+  "waivers": [
+    {
+      "id": "corpus-cascade-both-sides",
+      "area": "response",
+      "category": "cascade",
+      "match": "never captured on either side",
+      "reason": "The original returns 500 (\"tagList is not iterable\") for article creation without tagList, which the RealWorld conformance collection sends, so slugs and comment ids never exist on either side. The same request is sent to both with the placeholder and both answer alike; the flow/ requests exercise the same endpoints with a body the original accepts."
+    }
+  ],
+  "normalise": {
+    "headers": [
+      "content-type",
+      "www-authenticate",
+      "allow",
+      "location",
+      "vary",
+      "access-control-allow-origin",
+      "access-control-allow-methods",
+      "access-control-allow-headers",
+      "access-control-max-age"
+    ]
+  }
+}

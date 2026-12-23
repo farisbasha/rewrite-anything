@@ -1,0 +1,145 @@
+{
+  "schema": "rewrite-anything/seeded-defect-patches@0",
+  "pair": "sequelize->drizzle",
+  "root": ".",
+  "note": "One planted defect per entry: in port/<file> the text `old` (exactly once) becomes `new`. Run with scripts/api-proof/mutants.mjs. `expectedCaught: false` needs a `missReason`. Each defect is a mistake a Drizzle port of a Sequelize data layer makes: an include or attribute exclusion lost, an ORDER BY Sequelize never sent, a count or a write that Sequelize did differently, Drizzle defaults (wrapped errors, bound values, no automatic timestamps), a schema that differs from the one sync() made. Fixed in packs/sequelize-to-drizzle/proof/PREREG.md before the port.",
+  "defects": [
+    {
+      "id": "author-include-dropped",
+      "defect": "a single article is read without its author include (the author is not loaded)",
+      "file": "controllers/articles.js",
+      "old": "    const article = await findArticleWithIncludes(slug);\n    if (!article) throw new NotFoundError(\"Article\");\n\n    appendTagList(article.tagList, article);",
+      "new": "    const article = await findArticleWithIncludes(slug);\n    if (!article) throw new NotFoundError(\"Article\");\n    article.author = null;\n\n    appendTagList(article.tagList, article);",
+      "expectedCaught": true
+    },
+    {
+      "id": "email-exclude-lost",
+      "defect": "the comment author include selects email (attributes: { exclude: [\"email\"] } lost)",
+      "file": "controllers/comments.js",
+      "old": "        author: {\n          id: users.id,\n          username: users.username,",
+      "new": "        author: {\n          id: users.id,\n          email: users.email,\n          username: users.username,",
+      "expectedCaught": true
+    },
+    {
+      "id": "serializer-lost",
+      "defect": "user answers keep id, password and timestamps (the User toJSON override is not ported)",
+      "file": "helper/helpers.js",
+      "old": "pick(u, [\"kind\", \"id\", \"password\", \"updatedAt\", \"createdAt\"])",
+      "new": "pick(u, [\"kind\"])",
+      "expectedCaught": true
+    },
+    {
+      "id": "tags-ordered-by-name",
+      "defect": "an article's tags are read with ORDER BY name (Sequelize sends no ORDER BY)",
+      "file": "controllers/articles.js",
+      "old": "        eq(tagListTable.articleId, articleId),\n      ),\n    );",
+      "new": "        eq(tagListTable.articleId, articleId),\n      ),\n    )\n    .orderBy(tags.name);",
+      "expectedCaught": true
+    },
+    {
+      "id": "comments-ordered-desc",
+      "defect": "comments are listed with ORDER BY createdAt DESC (Sequelize sends no ORDER BY)",
+      "file": "controllers/comments.js",
+      "old": "      .where(eq(comments.articleId, article.id));",
+      "new": "      .where(eq(comments.articleId, article.id))\n      .orderBy(require(\"drizzle-orm\").desc(comments.createdAt));",
+      "expectedCaught": true
+    },
+    {
+      "id": "count-distinct",
+      "defect": "articlesCount counts distinct articles instead of Sequelize's joined article-tag rows",
+      "file": "db/articles.js",
+      "old": "SELECT count(\"Article\".\"id\") AS \"count\" FROM",
+      "new": "SELECT count(DISTINCT \"Article\".\"id\") AS \"count\" FROM",
+      "expectedCaught": true
+    },
+    {
+      "id": "favorite-without-lookup",
+      "defect": "a favourite is inserted without looking for the pair first (no hasUser check, no onConflictDoNothing)",
+      "file": "controllers/favorites.js",
+      "old": "      if (!found.length)\n        await db\n          .insert(favorites)",
+      "new": "      await db\n          .insert(favorites)",
+      "expectedCaught": true
+    },
+    {
+      "id": "drizzle-error-wrapped",
+      "defect": "Drizzle's wrapped error reaches the error handler (\"Failed query: ...\" instead of the driver's message)",
+      "file": "middleware/errorHandler.js",
+      "old": "  const error = fromDatabase(caught);",
+      "new": "  const error = caught;",
+      "expectedCaught": true
+    },
+    {
+      "id": "where-values-bound",
+      "defect": "WHERE values are bound as parameters instead of written inline the way Sequelize writes them",
+      "file": "db/index.js",
+      "old": "  return sql`${column} = ${sql.raw(literal(value))}`;",
+      "new": "  return sql`${column} = ${value}`;",
+      "expectedCaught": true
+    },
+    {
+      "id": "limit-offset-bound",
+      "defect": "LIMIT and OFFSET are sent as bound bigint parameters, as .limit()/.offset() would (Sequelize writes them inline: LIMIT NaN)",
+      "file": "db/articles.js",
+      "old": "  const lim = `LIMIT ${literal(limit)} OFFSET ${literal(offset)}`;",
+      "new": "  const lim = `LIMIT '${limit}'::bigint OFFSET '${offset}'::bigint`;",
+      "expectedCaught": true
+    },
+    {
+      "id": "taglist-fk-no-cascade",
+      "defect": "the TagList foreign key to Articles has no ON DELETE CASCADE",
+      "file": "drizzle/0000_init.sql",
+      "old": "ALTER TABLE \"TagList\" ADD CONSTRAINT \"TagList_articleId_fkey\" FOREIGN KEY (\"articleId\") REFERENCES \"public\".\"Articles\"(\"id\") ON DELETE cascade",
+      "new": "ALTER TABLE \"TagList\" ADD CONSTRAINT \"TagList_articleId_fkey\" FOREIGN KEY (\"articleId\") REFERENCES \"public\".\"Articles\"(\"id\") ON DELETE no action",
+      "expectedCaught": true
+    },
+    {
+      "id": "snake-case-columns",
+      "defect": "the migration names the Comments timestamps in snake_case (created_at, updated_at), as a casing: \"snake_case\" schema generates",
+      "file": "drizzle/0000_init.sql",
+      "old": "\t\"body\" text,\n\t\"createdAt\" timestamp with time zone NOT NULL,\n\t\"updatedAt\" timestamp with time zone NOT NULL,\n\t\"articleId\" integer,",
+      "new": "\t\"body\" text,\n\t\"created_at\" timestamp with time zone NOT NULL,\n\t\"updated_at\" timestamp with time zone NOT NULL,\n\t\"articleId\" integer,",
+      "expectedCaught": true
+    },
+    {
+      "id": "timestamps-default-now",
+      "defect": "a new user's createdAt and updatedAt are written by Postgres now() (microseconds) instead of a JavaScript Date",
+      "file": "controllers/users.js",
+      "old": ".values({ ...values, password: hashed, createdAt: now, updatedAt: now })",
+      "new": ".values({ ...values, password: hashed, createdAt: require(\"drizzle-orm\").sql`now()`, updatedAt: require(\"drizzle-orm\").sql`now()` })",
+      "expectedCaught": true
+    },
+    {
+      "id": "user-updatedat-not-bumped",
+      "defect": "updating a user does not bump updatedAt (Drizzle has no automatic timestamps)",
+      "file": "controllers/user.js",
+      "old": "        password: loggedUser.password,\n        updatedAt: new Date(),\n",
+      "new": "        password: loggedUser.password,\n",
+      "expectedCaught": true
+    },
+    {
+      "id": "article-updatedat-not-bumped",
+      "defect": "updating an article does not bump updatedAt in the row (the answer still shows a new one)",
+      "file": "controllers/articles.js",
+      "old": ".set({ ...Object.fromEntries(fields), updatedAt: article.updatedAt })",
+      "new": ".set({ ...Object.fromEntries(fields) })",
+      "expectedCaught": false,
+      "missReason": "Timestamps are masked to their shape in answers, and the timestamps table has no Articles row (Sequelize's unawaited setAuthor makes an article's updatedAt equal to or a few ms after createdAt), so nothing reads the stored value."
+    },
+    {
+      "id": "rollback-on-tag-failure",
+      "defect": "a failed tag loop deletes the article it just inserted (a transaction the original does not have)",
+      "file": "controllers/articles.js",
+      "old": "    for (const tag of tagList) {",
+      "new": "    if (typeof tagList?.[Symbol.iterator] !== \"function\")\n      await db.delete(articles).where(eq(articles.id, article.id));\n    for (const tag of tagList) {",
+      "expectedCaught": true
+    },
+    {
+      "id": "slug-not-recomputed",
+      "defect": "an update with a new title keeps the old slug",
+      "file": "controllers/articles.js",
+      "old": "      assign(\"slug\", slugify(title));\n",
+      "new": "",
+      "expectedCaught": true
+    }
+  ]
+}

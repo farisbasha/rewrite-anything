@@ -1,0 +1,35 @@
+# From the wanted catalogue (packs/wanted.yaml, entry sequelize-to-drizzle): Drizzle is a typed SQL query builder with no runtime engine to ship.
+# Proof: api. Difficulty M: Same as to Prisma; Drizzle queries stay close to SQL, so eager loading is written out.
+# Note: Proved through the HTTP API in front of the database: responses and database rows on both sides.
+# Pack manifest, schema v0 (src/core/schema/pack.v0.json). Packs hold knowledge, never engine code.
+# Run `rwa pack ready sequelize-to-drizzle` after every change: it lists what is still open. Each unfinished marker is a warning.
+schema_version: 0
+id: sequelize-to-drizzle
+title: "Sequelize to Drizzle ORM"
+mode: api
+from:
+  framework: sequelize
+  tested_versions: ["Sequelize 6.37 with pg 8 on Express 5.3 (TonyMckes/conduit-realworld-example-app 5e127d8, backend/)", "Postgres 17", "Node 22"]
+to:
+  framework: drizzle
+  tested_versions: ["Drizzle ORM 0.45.4 (node-postgres driver, migrator) with pg 8.23", "Postgres 17", "Node 22"]
+profiles: []
+maintainers:
+  - farisbasha
+targets_schema:
+  proof_report: 0
+entry:
+  skill: SKILL.md
+  poster: poster.json
+examples:
+  licence: MIT
+  source: https://github.com/TonyMckes/conduit-realworld-example-app
+commands:
+  - run: npx rewrite-anything doctor
+    purpose: Check the machine before the first port.
+  - run: npx rewrite-anything prove api --config rewrite-anything.api.json
+    purpose: Replay the corpus against the Sequelize original and the Drizzle port, then diff responses, database rows, the schema (columns, indexes, foreign keys), timestamps and the access matrix.
+# Status is never typed here: it is computed from the proof ledger (docs/proof-ledger.md).
+proof:
+  report: ../../examples/api-sequelize-to-drizzle/results/proof-report.v0.json
+  board: ../../examples/api-sequelize-to-drizzle/results/report.html

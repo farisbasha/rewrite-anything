@@ -38,7 +38,8 @@ The original, the corpus, the fixture patch and the numbers are the same as in
 
 - No finding is open and no waiver exists. That is a statement about this corpus: one Bruno collection plus 11
   requests of mine plus generic probes. The probes found no difference, which is a result, not a guarantee.
-- Not measured: CORS headers (the corpus sends no `Origin`), the jwt-ninja `/auth/*` router, `/docs`, the admin site,
+- CORS: the shared edge corpus sends preflights and an `Origin` (#929); the port answers them as django-cors-headers
+  does (issue #935, hosted run 51203708020). Not measured: the jwt-ninja `/auth/*` router, `/docs`, the admin site,
   concurrency, timing, `Allow` header order (the port sends it sorted; the config leaves it out of the compared headers).
 - The port does not use Django, so the original's `HEAD`, `OPTIONS` and trailing-slash behaviour was copied by hand
   (decisions in MAPPING.md); any request shape the generated probes do not reach could still differ.

@@ -12,8 +12,8 @@ the rows each side stored are the same.
 
 The status comes from the proof ledger (see `proof/README.md`). Two applications: the RealWorld backend by c4ffein
 (Django Ninja, 19 endpoints, ported with psycopg) and Baby Buddy (Django REST framework, 18 ViewSets, sessions and API
-keys, ported with SQLAlchemy and Alembic on the original's schema; `proof/babybuddy/`). Neither covers CORS, uploads,
-websockets, background jobs, the Django admin, Swagger or performance.
+keys, ported with SQLAlchemy and Alembic on the original's schema; `proof/babybuddy/`). The Conduit proof covers CORS preflights (rule
+headers.02). Neither covers uploads, websockets, background jobs, the Django admin, Swagger or performance.
 
 ## How to work
 

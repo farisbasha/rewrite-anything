@@ -19,7 +19,8 @@ ones the [Express port](../api-django-express/MAPPING.md) copies, so the two por
 | `helpers/jwt_utils.py`, `jwt_ninja` | `app/security.py`, `app/deps.py` | `TokenAuth`, token and session, PBKDF2 |
 | `helpers/exceptions.py` | `app/errors.py`, `unique_field` in `app/routes/users.py` | `ResourceNotFound`, `clean_integrity_error` |
 | `helpers/effects.py` (fixture patch) | `app/effects.py` | Mail and webhook |
-| Django admin, `/docs`, `/openapi.json`, `/auth/*`, CORS middleware | not ported | See D12 |
+| `corsheaders` `CorsMiddleware` | `django_middleware` in `app/main.py` | Preflight answer and CORS headers (issue #935) |
+| Django admin, `/docs`, `/openapi.json`, `/auth/*` | not ported | See D12 |
 
 ## Decisions
 
@@ -49,7 +50,7 @@ ones the [Express port](../api-django-express/MAPPING.md) copies, so the two por
   attribute is called) and the body parsing (any content type, 422 on `data` for no body, 400 for bad JSON).
 - **D11. Side effects.** Mail (`smtplib`) and webhook (`urllib`, 3 s timeout) run inside the request after the write; a
   failure is a 500. The follow mail is sent only when a follow row was added.
-- **D12. Not ported and not measured.** Django admin, Swagger, the jwt-ninja `/auth/*` router, CORS headers, the
+- **D12. Not ported and not measured.** Django admin, Swagger, the jwt-ninja `/auth/*` router, the
   `createUser` command, password validators, concurrency, rate limits (none in OLD).
 - **D13. `def`, not `async def`.** Every handler is synchronous (psycopg 3 with a pool, PBKDF2 of 1,000,000 rounds):
   FastAPI runs them in its thread pool, so a hash does not stall the event loop.

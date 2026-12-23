@@ -7,6 +7,42 @@
       "note": "every smart card on its sample, the remote message mapped from JSON, columns layout, auto theme (light)"
     },
     {
+      "name": "home-scroll-1",
+      "actions": [
+        {
+          "scroll": 850
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "note": "the default page scrolled to 850: Ping and the cards below the first screen (desktop; the phone page is longer and stays partly not compared)"
+    },
+    {
+      "name": "home-scroll-2",
+      "actions": [
+        {
+          "scroll": 1700
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "note": "the default page scrolled to 1700: Pi-hole and the next cards (desktop; the phone page is longer and stays partly not compared)"
+    },
+    {
+      "name": "home-scroll-3",
+      "actions": [
+        {
+          "scroll": 2550
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "note": "the default page scrolled to 2550: the last groups down to the footer (desktop; the phone page is longer and stays partly not compared)"
+    },
+    {
       "name": "home-dark",
       "actions": [
         {

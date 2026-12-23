@@ -57,21 +57,21 @@ PY
 
 : > "$work/mutants/results.tsv"
 # control: the port unchanged, over every state the defects below touch
-mutate control-unchanged "home home-dark search-param search-escape features hash-switch unknown-page" src/App.vue "loaded.value = true;" "loaded.value = true;"
+mutate control-unchanged "home home-scroll-1 home-scroll-2 home-scroll-3 home-dark search-param search-escape features hash-switch unknown-page" src/App.vue "loaded.value = true;" "loaded.value = true;"
 # ---- the eight of the pre-registration (the deep watcher replaced: see PREREG amendment 1)
 mutate props-destructured hash-switch src/components/Message.vue "watch(
   () => props.item," "const { item: firstItem } = props;
 watch(
   () => firstItem,"
-mutate missing-value home src/components/services/Ping.vue "serverError.value === false" "serverError === false"
+mutate missing-value "home home-scroll-1 home-scroll-2 home-scroll-3" src/components/services/Ping.vue "serverError.value === false" "serverError === false"
 mutate watch-not-immediate home src/components/Message.vue "  { immediate: true }," "  {},"
 mutate provide-copied-value features src/App.vue "provide(\"isDark\", () => isDark.value);" "const darkAtSetup = isDark.value;
 provide(\"isDark\", () => darkAtSetup);"
-mutate mixin-order-swapped home src/components/services/PiHole.vue "start({ autoUpdateMethod: () => autoUpdateMethod });
+mutate mixin-order-swapped "home home-scroll-1 home-scroll-2 home-scroll-3" src/components/services/PiHole.vue "start({ autoUpdateMethod: () => autoUpdateMethod });
 
 if" "if" 
 mutate expose-missing unknown-page src/components/ConnectivityChecker.vue "defineExpose({ checkOffline });" ""
-mutate inject-no-default home src/composables/useTheme.js "inject(\"isDark\", () => () => false, true)" "inject(\"isDark\")"
+mutate inject-no-default "home home-scroll-1 home-scroll-2 home-scroll-3" src/composables/useTheme.js "inject(\"isDark\", () => () => false, true)" "inject(\"isDark\")"
 mutate emit-renamed home-dark src/components/DarkMode.vue "  emit(\"updated\", isDark.value);
   document.activeElement?.blur();" "  emit(\"update\", isDark.value);
   document.activeElement?.blur();"

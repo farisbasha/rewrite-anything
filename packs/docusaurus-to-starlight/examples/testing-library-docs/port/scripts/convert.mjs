@@ -71,18 +71,33 @@ for (const file of docFiles) {
   byFile.set(path.resolve(file), doc);
 }
 
-// links.01: a link to a .md/.mdx file is resolved from the file's folder first, then from the docs root (Docusaurus 2 does
-// both); it becomes the target's address, with the fragment kept.
-function resolveDocLink(fromFile, target) {
-  const m = /^([^#?]+\.mdx?)(#.*)?$/.exec(target);
-  if (!m || /^[a-z]+:/i.test(target)) return undefined;
-  // links.02: a path starting with / is read from the docs root, then from the site root
-  const bases = target.startsWith('/') ? [docsRoot, original] : [path.dirname(fromFile), docsRoot];
-  for (const base of bases) {
-    const hit = byFile.get(path.join(base, decodeURI(m[1])));
-    if (hit) return hit.url + (m[2] ?? '');
-  }
-  return undefined;
+// links.01-.03: links to .md/.mdx files become the target's address, as @docusaurus/utils 2.0.1 replaceMarkdownLinks
+// (lib/markdownLinks.js, MIT, Copyright (c) Facebook, Inc. and its affiliates) does it, on every line outside code fences:
+// `./x.mdx` and `../x.mdx` from the file's folder only; `/x.mdx` from the docs root, then the site root; any other from the docs
+// root, then the site root, then the file's folder. The file part ends at `.md`/`.mdx`: in `api-debugging.mdx/#prettydom` the
+// rest (`/#prettydom`) stays after the address.
+const MD_LINK = /(?:\]\(|\]:\s*)(?!https?:\/\/|@site\/)(?<filename>[^'")\]\s>]+\.mdx?)/g;
+function replaceMarkdownLinks(doc, line) {
+  return line.replace(MD_LINK, (whole, mdLink) => {
+    const sources = [];
+    if (!mdLink.startsWith('./') && !mdLink.startsWith('../')) sources.push(docsRoot, original);
+    if (!mdLink.startsWith('/')) sources.push(path.dirname(doc.file));
+    const hit = sources.map((b) => byFile.get(path.join(b, decodeURIComponent(mdLink)))).find(Boolean);
+    return hit ? whole.replace(mdLink, hit.url === '/docs' ? '/docs/' : hit.url) : whole;
+  });
+}
+// links.04: Docusaurus renders Markdown links with its <Link>, which resolves a relative address against the page's address
+// (react-router), so the page sends an absolute one; the converter writes the same, so the link does not depend on how the
+// page's own address is written (with or without a trailing slash).
+function absolute(doc, t) {
+  if (/^([a-z][a-z0-9+.-]*:|\/|#|\{)/i.test(t)) return t;
+  const u = new URL(t, `http://site${doc.url === '/docs' ? '/docs/' : doc.url}`);
+  return u.pathname + u.search + u.hash;
+}
+function replaceRelativeLinks(doc, line) {
+  return line
+    .replace(/\]\(([^)\s]+)\)/g, (m, t) => `](${absolute(doc, t)})`)
+    .replace(/^(\s*\[[^\]]+\]:\s*)(\S+)/, (m, pre, t) => pre + absolute(doc, t));
 }
 
 // ---------------------------------------------------------------- body conversion
@@ -92,11 +107,13 @@ const ADMONITION = {
   tip: ['tip', undefined],
   info: ['note', 'info'],
   caution: ['caution', undefined],
-  warning: ['caution', 'warning'],
   danger: ['danger', undefined],
-  important: ['note', 'important'],
-  success: ['tip', 'success'],
-  secondary: ['note', 'secondary'],
+  // admonitions.03: the legacy aliases of @docusaurus/theme-classic 2.0.1 (theme/Admonition): `warning` is drawn as danger,
+  // `important` as info, `success` as tip, `secondary` as note, with that type's label
+  warning: ['danger', undefined],
+  important: ['note', 'info'],
+  success: ['tip', undefined],
+  secondary: ['note', undefined],
 };
 
 /** Calls fn on each line outside fenced code; fenced code lines are passed through. */
@@ -196,16 +213,7 @@ function convertBody(doc, asMdx) {
       const title = a[3].trim() || label;
       return `${a[1]}:::${type}${title ? `[${title}]` : ''}`;
     }
-    let out = line
-      // links.01/.02 inline links and links.03 reference definitions to doc files
-      .replace(/\]\(([^)\s]+)\)/g, (m, t) => {
-        const r = resolveDocLink(doc.file, t);
-        return r ? `](${r})` : m;
-      })
-      .replace(/^(\s*\[[^\]]+\]:\s*)(\S+)/, (m, pre, t) => {
-        const r = resolveDocLink(doc.file, t);
-        return r ? pre + r : m;
-      });
+    let out = replaceRelativeLinks(doc, replaceMarkdownLinks(doc, line));
     if (asMdx) {
       // mdx.01: MDX 1 read HTML comments and bare braces in prose; MDX 3 does not
       if (!/^\s*<\/?[A-Za-z!]/.test(out))

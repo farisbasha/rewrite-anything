@@ -1,0 +1,104 @@
+{
+  "schema": "rewrite-anything/seeded-defect-patches@0",
+  "root": ".",
+  "defects": [
+    {
+      "id": "admonition-type-lost",
+      "defect": "The converter writes every caution as a note (default title).",
+      "file": "scripts/convert.mjs",
+      "old": "  caution: ['caution', undefined],",
+      "new": "  caution: ['note', undefined],",
+      "expectedCaught": true
+    },
+    {
+      "id": "admonition-title-lost",
+      "defect": "A custom admonition title is dropped (`:::caution End of life` becomes `:::caution`).",
+      "file": "scripts/convert.mjs",
+      "old": "      const title = a[3].trim() || label;",
+      "new": "      const title = label;",
+      "expectedCaught": true
+    },
+    {
+      "id": "sidebar-order-changed",
+      "defect": "The first two entries of Getting Started are swapped.",
+      "file": "scripts/convert.mjs",
+      "old": "  return { label, collapsed: true, items: items.map(item) };",
+      "new": "  return { label, collapsed: true, items: (label === 'Getting Started' ? [items[1], items[0], ...items.slice(2)] : items).map(item) };",
+      "expectedCaught": true
+    },
+    {
+      "id": "sidebar-collapsed-lost",
+      "defect": "Core API is drawn open.",
+      "file": "scripts/convert.mjs",
+      "old": "    return { label: it.label, collapsed: it.collapsed !== false, items: it.items.map(item) };",
+      "new": "    return { label: it.label, collapsed: it.label === 'Core API' ? false : it.collapsed !== false, items: it.items.map(item) };",
+      "expectedCaught": true
+    },
+    {
+      "id": "heading-ids-changed",
+      "defect": "Heading ids written by another slugger (hyphens become underscores).",
+      "file": "astro.config.mjs",
+      "old": "  markdown: { smartypants: false },",
+      "new": "  markdown: { smartypants: false, rehypePlugins: [() => (tree) => { const walk = (n) => { if (/^h[2-6]$/.test(n.tagName ?? '') && n.properties?.id) n.properties.id = String(n.properties.id).replace(/-/g, '_'); for (const k of n.children ?? []) walk(k); }; walk(tree); }] },",
+      "expectedCaught": true
+    },
+    {
+      "id": "broken-internal-link",
+      "defect": "`.mdx` links are resolved from the file's folder only, not from the docs root.",
+      "file": "scripts/convert.mjs",
+      "old": "    if (!mdLink.startsWith('./') && !mdLink.startsWith('../')) sources.push(docsRoot, original);\n",
+      "new": "    if (mdLink.startsWith('/')) sources.push(docsRoot, original);\n",
+      "expectedCaught": true
+    },
+    {
+      "id": "code-language-lost",
+      "defect": "The language of every code block is dropped.",
+      "file": "scripts/convert.mjs",
+      "old": "  text = jsxStyle(text);\n",
+      "new": "  text = jsxStyle(text).replace(/^(\\s*)```[\\w-]+/gm, '$1```');\n",
+      "expectedCaught": true
+    },
+    {
+      "id": "tab-default-changed",
+      "defect": "`defaultValue` is ignored (the first tab is chosen, no warning).",
+      "file": "scripts/convert.mjs",
+      "old": "      if (def && list.length && list[0].value !== def) console.warn(`tabs: defaultValue ${def} is not the first tab`);\n",
+      "new": "",
+      "expectedCaught": false,
+      "missReason": "Every defaultValue of this site is its first tab, so ignoring it changes no page (pre-registered as expected missed)."
+    },
+    {
+      "id": "address-case-lost",
+      "defect": "File names are lower-cased in the addresses.",
+      "file": "scripts/convert.mjs",
+      "old": "    slug: doc.url.slice(1),",
+      "new": "    slug: doc.url.slice(1).toLowerCase(),",
+      "expectedCaught": true
+    },
+    {
+      "id": "id-address-lost",
+      "defect": "The `id` front matter is ignored for the address (the file name is the address).",
+      "file": "scripts/convert.mjs",
+      "old": "  else url = `/docs/${id}`;",
+      "new": "  else url = `/docs/${dir ? `${dir}/` : ''}${path.posix.basename(rel).replace(/\\.mdx?$/, '')}`;",
+      "expectedCaught": true
+    },
+    {
+      "id": "theme-not-kept",
+      "defect": "The colour-mode toggle does not store the choice.",
+      "file": "src/components/ThemeToggle.astro",
+      "old": "localStorage.setItem(key, next);",
+      "new": "void key;",
+      "expectedCaught": false,
+      "missReason": "The content proof reads the HTML each address sends; the stored colour choice only shows in a browser (pre-registered as expected missed; the web proof's dark-kept state is the check)."
+    },
+    {
+      "id": "not-found-default",
+      "defect": "The site's 404 page is replaced by Starlight's own.",
+      "file": "package.json",
+      "old": "\"build\": \"node scripts/convert.mjs && astro build\"",
+      "new": "\"build\": \"node scripts/convert.mjs && rm src/content/docs/404.md && astro build\"",
+      "expectedCaught": true
+    }
+  ]
+}

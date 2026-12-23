@@ -13,6 +13,5 @@ export function GET() {
   <Url type="text/html" method="get" template="${SITE}search?q={searchTerms}"/>
   <Url type="application/opensearchdescription+xml" rel="self" template="${SITE}opensearch.xml" />
   <moz:SearchForm>${SITE}</moz:SearchForm>
-</OpenSearchDescription>
-`);
+</OpenSearchDescription>`);
 }

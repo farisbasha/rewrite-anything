@@ -1,4 +1,5 @@
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
+import sidebars from './generated/sidebars.json';
 
 type Entry = { type: 'link' | 'group'; isCurrent?: boolean; entries?: Entry[] };
 const flat = (e: Entry[]): Entry[] => e.flatMap((x) => (x.type === 'group' ? flat(x.entries ?? []) : [x]));
@@ -8,6 +9,9 @@ const flat = (e: Entry[]): Entry[] => e.flatMap((x) => (x.type === 'group' ? fla
 export const onRequest = defineRouteMiddleware((context) => {
   const route = context.locals.starlightRoute;
   const top = route.sidebar as unknown as Entry[];
+  // a page that brings its own sidebar (the blog's StarlightPage) keeps it
+  const own = new Set((sidebars as { label: string }[]).map((g) => g.label));
+  if (!top.some((g) => g.type === 'group' && own.has((g as unknown as { label: string }).label))) return;
   const mine = top.find((g) => g.type === 'group' && flat(g.entries ?? []).some((l) => l.isCurrent));
   if (!mine) {
     route.sidebar = [];

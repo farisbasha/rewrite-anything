@@ -13,9 +13,11 @@ const support = [
   { title: 'Resources', content: '<p>Browse <a href="/docs/learning">Learning Material</a></p>' },
   { title: 'GitHub', content: '<p>Get support on <a href="https://github.com/testing-library/dom-testing-library">GitHub</a></p>' },
 ];
+// pages.07: the original page sets no title, so its document title is the site's ("Testing Library | Testing Library");
+// StarlightPage takes the visible title for it unless `head` gives one
 ---
 
-<StarlightPage frontmatter={{ title: 'Need help?', template: 'splash', pagefind: false }}>
+<StarlightPage frontmatter={{ title: 'Need help?', head: [{ tag: 'title', content: 'Testing Library | Testing Library' }], template: 'splash', pagefind: false }}>
   <div class="tl-page not-content">
     <div class="wrapper">
       <div class="mainContainer documentContainer postContainer helpContainer">
@@ -42,8 +44,8 @@ const support = [
           </p>
           <p class="textBlockWithLinks">
             Please consider helping us answer community questions and update documentation content via the help links above.
-            You can also help support <a href="https://kentcdodds.com" {...ext}>Kent C. Dodds</a> financially by purchasing his
-            <a href="https://kentcdodds.com/courses" {...ext}>courses</a> or
+            You can also help support <a href="https://kentcdodds.com" {...ext}>Kent C. Dodds</a> financially by purchasing his{' '}
+            <a href="https://kentcdodds.com/courses" {...ext}>courses</a>{' '}or{' '}
             <a href="https://kentcdodds.com/workshops/" {...ext}>remote workshops</a>.
           </p>
         </div>

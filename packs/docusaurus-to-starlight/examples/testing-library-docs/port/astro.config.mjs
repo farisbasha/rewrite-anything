@@ -33,6 +33,13 @@ export default defineConfig({
       sidebar: sidebars,
       // sidebar.01: one sidebar per page, as Docusaurus shows the sidebar the page belongs to
       routeMiddleware: './src/route-data.ts',
+      // code.02: Expressive Code takes a file-name comment on a block's first line as the block's title and removes the line;
+      // Docusaurus shows the line as code
+      // code.03: its text markers take the `+`/`-` of a `diff` block out of the code (drawn as markers) and remove the block's
+      // common indentation; Docusaurus shows the lines as written. This site marks no lines otherwise.
+      // code.04: it also replaces each tab of a block by two spaces (`tabWidth`); MDX 1's parser in Docusaurus 2 (remark-parse 8)
+      // expands a tab to four columns (svelte-testing-library/setup.mdx, tsconfig.json block)
+      expressiveCode: { frames: { extractFileNameFromCode: false }, textMarkers: false, tabWidth: 4 },
       lastUpdated: true,
       credits: false,
       components: {

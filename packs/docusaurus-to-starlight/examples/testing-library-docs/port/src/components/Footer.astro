@@ -1,6 +1,6 @@
 ---
 // nav.02: Starlight's own footer (edit link, last update, previous/next), then the site footer of docusaurus.config.js
-// (themeConfig.footer): its link columns and copyright. The GitHub star button (buttons.js) is left out: it loads a live count.
+// (themeConfig.footer) in a <footer> element as Docusaurus draws it: its link columns and copyright. The GitHub star button (buttons.js) is left out: it loads a live count.
 import Default from '@astrojs/starlight/components/Footer.astro';
 
 const columns = [
@@ -34,7 +34,7 @@ const year = new Date().getFullYear();
 ---
 
 <Default />
-<div class="tl-footer not-content">
+<footer class="tl-footer not-content">
   <div class="tl-columns">
     {columns.map((c) => (
       <div>
@@ -49,7 +49,7 @@ const year = new Date().getFullYear();
   </div>
   <img src="/img/octopus-128x128.png" alt="An octopus representing the DOM Testing Library Logo" width="128" height="128" />
   <p class="tl-copy">Copyright © 2018-{year} Kent C. Dodds and contributors</p>
-</div>
+</footer>
 
 <style>
   .tl-footer {

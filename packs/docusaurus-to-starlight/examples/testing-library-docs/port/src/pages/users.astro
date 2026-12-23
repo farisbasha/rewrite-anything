@@ -3,9 +3,11 @@
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import site from '../generated/site.json';
 import '../styles/site.css';
+// pages.07: the original page sets no title, so its document title is the site's ("Testing Library | Testing Library");
+// StarlightPage takes the visible title for it unless `head` gives one
 ---
 
-<StarlightPage frontmatter={{ title: 'Who is Using This?', template: 'splash', pagefind: false }}>
+<StarlightPage frontmatter={{ title: 'Who is Using This?', head: [{ tag: 'title', content: 'Testing Library | Testing Library' }], template: 'splash', pagefind: false }}>
   <div class="tl-page not-content">
     <div class="mainContainer">
       <div>

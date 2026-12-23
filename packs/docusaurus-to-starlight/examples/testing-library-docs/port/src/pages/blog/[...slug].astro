@@ -2,7 +2,7 @@
 // blog.01-.03: one page per post at its Docusaurus date address, the author line under the title.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { render } from 'astro:content';
-import { blogSidebar, longDate, posts } from './_posts';
+import { blogSidebar, longDate, posts, readingLabel } from './_posts';
 
 export async function getStaticPaths() {
   return (await posts()).map((post) => ({ params: { slug: post.data.url.replace(/^\/blog\//, '') }, props: { post } }));
@@ -14,10 +14,11 @@ const sidebar = await blogSidebar();
 
 <StarlightPage frontmatter={{ title: post.data.title, tableOfContents: false }} sidebar={sidebar}>
   <p class="tl-post-meta">
-    <time datetime={post.data.date.toISOString()}>{longDate(post.data.date)}</time>
+    <time datetime={post.data.date.toISOString()}>{longDate(post.data.date)}</time> · {readingLabel(post.body)}
   </p>
   {post.data.author && (
     <p class="tl-post-author">
+      {post.data.authorImageURL && (post.data.authorURL ? <a href={post.data.authorURL}><img src={post.data.authorImageURL} alt={post.data.author} width="48" height="48" /></a> : <img src={post.data.authorImageURL} alt={post.data.author} width="48" height="48" />)}
       {post.data.authorURL ? <a href={post.data.authorURL}>{post.data.author}</a> : post.data.author}
       {post.data.authorTitle && <small> {post.data.authorTitle}</small>}
     </p>

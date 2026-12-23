@@ -222,7 +222,36 @@ original's `Vary`, which lists Next.js router headers; the reason for the lower 
 **11 of 13 caught; 2 already failing in control; 0 missed.** Before: 11 of 13 caught and 2 missed (A12, A13,
 as predicted). The caught count is the same; A12 and A13 are no longer reported as "missed", because the unchanged port already
 fails 38 results and a defect that adds no failure to them is no evidence either way. Their predictions stand: no request of the corpus tells them apart from the clean port. The web defects
-W1 to W9 were not run again here.
+W1 to W9 are run again below.
+
+### Planted page defects W1 to W9 under the judge of 23 December 2026
+
+The nine page defects of [mutants.json](../packs/nextjs-to-laravel/examples/saas-starter/mutants.json) had only been run on a Mac
+(`packs/nextjs-to-laravel/proof/local-web-defects.txt`, 8 caught, 1 missed). They now have a hosted runner,
+[mutants.sh](../packs/nextjs-to-laravel/examples/saas-starter/mutants.sh) (the original built and captured once in the states the
+defects show in, then for each defect the Laravel port with one patch, built, started, captured twice at both viewports and judged by
+`compare.sh`), and were run with the judge of `main` (`ab4af7be`): [hosted run 51396441277](https://github.com/farisbasha/rewrite-anything/actions/runs/51396441277),
+`web-mutants.yml` on the branch that adds the runner, results in
+[web-mutants-2026-12-23.tsv](../packs/nextjs-to-laravel/proof/results/web-mutants-2026-12-23.tsv). The control (the port unchanged,
+built and judged the same way) passes all three checks. (A first run, 51374133273, had every verdict cell printed as `error`
+by a bug of the runner itself, which listed the report file as a viewport; its failing-results column matched this run's. It is not counted.)
+
+| Id | Result | Structure | Pixel | Strict pixel | Failing results (check, viewport) |
+|---|---|---|---|---|---|
+| W1 | caught | fail | fail | fail | desktop and phone |
+| W2 | caught | fail | fail | fail | desktop only |
+| W3 | caught | fail | fail | fail | desktop and phone |
+| W4 | caught | fail | fail | fail | desktop and phone |
+| W5 | caught | fail | fail | fail | desktop and phone |
+| W6 | caught | fail | fail | fail | desktop and phone |
+| W7 | caught | fail | fail | fail | desktop and phone |
+| W8 | caught | pass | fail | fail | both viewports, pixels only |
+| W9 | missed | pass | pass | pass | none |
+
+**8 of 9 caught, 1 missed (W9, the sidebar breakpoint `lg` to `md`), 0 already failing in control.** Before (the Mac run): 8 of 9 caught,
+W9 missed: no row differs, and the per-check and per-viewport cells match too (W2 only at desktop 1280, W8 by the pixel checks
+only). W9 stays missed for the reason found then: both states are captured at 1280 px and 384 px, and the breakpoints `lg`
+(1024 px) and `md` (768 px) give the same layout at both widths.
 
 ### Not covered
 

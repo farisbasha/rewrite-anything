@@ -1,0 +1,345 @@
+{
+  "schema": "rewrite-anything/seeded-defects@0",
+  "countedBeyondBaseline": true,
+  "baselineFindings": 6,
+  "mutants": [
+    {
+      "id": "baseline-unmodified",
+      "defect": "no defect (the run must stay green; a finding here is flakiness)",
+      "expectedCaught": false,
+      "caught": true,
+      "firstFinding": "GET /: body text differs (\"document title: Testing Library | Testing Library\ntitle: Tes...\" vs \"document title: Testing Library | Testing Library\ntitle: \nh2...\")",
+      "findings": 6,
+      "top": [
+        "GET /: body text differs (\"document title: Testing Library | Testing Library\ntitle: Tes...\" vs \"document title: Testing Library | Testing Library\ntitle: \nh2...\")",
+        "GET /blog: body text differs (\"document title: Blog | Testing Library\ntitle: Blog\nh2 #: Tes...\" vs \"document title: Blog | Testing Library\ntitle: \nh2 #: Testing...\")",
+        "GET /blog/archive: body text differs (\"document title: Archive | Testing Library\ntitle: Archive\nh3 ...\" vs \"document title: Archive | Testing Library\ntitle: \nh3 #: 2018...\")",
+        "GET /docs/nightwatch-testing-library/intro: body text differs (\"document title: Nightwatch Testing Library | Testing Library...\" vs \"document title: Nightwatch Testing Library | Testing Library...\")"
+      ]
+    },
+    {
+      "id": "admonition-type-lost",
+      "defect": "The converter writes every caution as a note (default title).",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /docs/svelte-testing-library/api: body text differs (\"document title: API | Testing Library\ntitle: API\nlink: @test...\" vs \"document title: API | Testing Library\ntitle: API\nlink: @test...\")",
+      "findings": 2,
+      "top": [
+        "GET /docs/svelte-testing-library/api: body text differs (\"document title: API | Testing Library\ntitle: API\nlink: @test...\" vs \"document title: API | Testing Library\ntitle: API\nlink: @test...\")",
+        "GET /docs/user-event/options: body text differs (\"document title: Options | Testing Library\ntitle: Options\nlin...\" vs \"document title: Options | Testing Library\ntitle: Options\nlin...\")"
+      ],
+      "rawCaught": true,
+      "rawFindings": 8,
+      "sharedWithControl": 6,
+      "beyondControlIds": [
+        "response:a101:value",
+        "response:a112:value"
+      ]
+    },
+    {
+      "id": "admonition-title-lost",
+      "defect": "A custom admonition title is dropped (`:::caution End of life` becomes `:::caution`).",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /docs/queries/byrole: body text differs (\"document title: ByRole | Testing Library\ntitle: ByRole\ntext:...\" vs \"document title: ByRole | Testing Library\ntitle: ByRole\ntext:...\")",
+      "findings": 3,
+      "top": [
+        "GET /docs/queries/byrole: body text differs (\"document title: ByRole | Testing Library\ntitle: ByRole\ntext:...\" vs \"document title: ByRole | Testing Library\ntitle: ByRole\ntext:...\")",
+        "GET /docs/user-event/intro: body text differs (\"document title: Introduction | Testing Library\ntitle: Introd...\" vs \"document title: Introduction | Testing Library\ntitle: Introd...\")",
+        "GET /docs/user-event/v13: body text differs (\"document title: user-event v13 | Testing Library\ntitle: user...\" vs \"document title: user-event v13 | Testing Library\ntitle: user...\")"
+      ],
+      "rawCaught": true,
+      "rawFindings": 9,
+      "sharedWithControl": 6,
+      "beyondControlIds": [
+        "response:a079:value",
+        "response:a110:value",
+        "response:a116:value"
+      ]
+    },
+    {
+      "id": "sidebar-order-changed",
+      "defect": "The first two entries of Getting Started are swapped.",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /docs: body text differs (\"document title: Introduction | Testing Library\ntitle: Introd...\" vs \"document title: Introduction | Testing Library\ntitle: Introd...\")",
+      "findings": 3,
+      "top": [
+        "GET /docs: body text differs (\"document title: Introduction | Testing Library\ntitle: Introd...\" vs \"document title: Introduction | Testing Library\ntitle: Introd...\")",
+        "GET /docs/dom-testing-library/faq: body text differs (\"document title: FAQ | Testing Library\ntitle: FAQ\ntext: Which...\" vs \"document title: FAQ | Testing Library\ntitle: FAQ\ntext: Which...\")",
+        "GET /docs/guiding-principles: body text differs (\"document title: Guiding Principles | Testing Library\ntitle: ...\" vs \"document title: Guiding Principles | Testing Library\ntitle: ...\")"
+      ],
+      "rawCaught": true,
+      "rawFindings": 9,
+      "sharedWithControl": 6,
+      "beyondControlIds": [
+        "response:a010:value",
+        "response:a030:value",
+        "response:a062:value"
+      ]
+    },
+    {
+      "id": "sidebar-collapsed-lost",
+      "defect": "Core API is drawn open.",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /docs: body text differs (\"document title: Introduction | Testing Library\ntitle: Introd...\" vs \"document title: Introduction | Testing Library\ntitle: Introd...\")",
+      "findings": 75,
+      "top": [
+        "GET /docs: body text differs (\"document title: Introduction | Testing Library\ntitle: Introd...\" vs \"document title: Introduction | Testing Library\ntitle: Introd...\")",
+        "GET /docs/angular-testing-library/api: body text differs (\"document title: API | Testing Library\ntitle: API\ntext: Angul...\" vs \"document title: API | Testing Library\ntitle: API\ntext: Angul...\")",
+        "GET /docs/angular-testing-library/examples: body text differs (\"document title: Example | Testing Library\ntitle: Example\nlin...\" vs \"document title: Example | Testing Library\ntitle: Example\nlin...\")",
+        "GET /docs/angular-testing-library/faq: body text differs (\"document title: FAQ | Testing Library\ntitle: FAQ\nlink: main ...\" vs \"document title: FAQ | Testing Library\ntitle: FAQ\nlink: main ...\")"
+      ],
+      "rawCaught": true,
+      "rawFindings": 81,
+      "sharedWithControl": 6,
+      "beyondControlIds": [
+        "response:a010:value",
+        "response:a011:value",
+        "response:a012:value",
+        "response:a013:value",
+        "response:a014:value",
+        "response:a015:value",
+        "response:a016:value",
+        "response:a017:value",
+        "response:a019:value",
+        "response:a020:value",
+        "response:a028:value",
+        "response:a029:value",
+        "response:a030:value",
+        "response:a031:value",
+        "response:a032:value",
+        "response:a033:value",
+        "response:a034:value",
+        "response:a035:value",
+        "response:a036:value",
+        "response:a037:value"
+      ]
+    },
+    {
+      "id": "heading-ids-changed",
+      "defect": "Heading ids written by another slugger (non-alphanumerics become underscores), a Sätteri hast plugin that runs before Astro's own heading ids.",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /blog/2019/04/25/new-org: body text differs (\"document title: Testing Library Updates: new release, github...\" vs \"document title: Testing Library Updates: new release, github...\")",
+      "findings": 66,
+      "top": [
+        "GET /blog/2019/04/25/new-org: body text differs (\"document title: Testing Library Updates: new release, github...\" vs \"document title: Testing Library Updates: new release, github...\")",
+        "GET /blog/atom.xml: body text differs (\"<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<feed xmlns=\"http://w...\" vs \"<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<feed xmlns=\"http://w...\")",
+        "GET /blog/feed.json: value of `items[0].content_html` differs",
+        "GET /blog/rss.xml: body text differs (\"<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<rss version=\"2.0\" xm...\" vs \"<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<rss version=\"2.0\" xm...\")"
+      ],
+      "rawCaught": true,
+      "rawFindings": 72,
+      "sharedWithControl": 6,
+      "beyondControlIds": [
+        "response:a005:value",
+        "response:a007:value",
+        "response:a008:value",
+        "response:a009:value",
+        "response:a010:value",
+        "response:a011:value",
+        "response:a012:value",
+        "response:a014:value",
+        "response:a016:value",
+        "response:a017:value",
+        "response:a018:value",
+        "response:a019:value",
+        "response:a021:value",
+        "response:a022:value",
+        "response:a023:value",
+        "response:a024:value",
+        "response:a025:value",
+        "response:a026:value",
+        "response:a028:value",
+        "response:a031:value"
+      ]
+    },
+    {
+      "id": "broken-internal-link",
+      "defect": "`.mdx` links are resolved from the file's folder only, not from the docs root.",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /docs/angular-testing-library/api: body text differs (\"document title: API | Testing Library\ntitle: API\ntext: Angul...\" vs \"document title: API | Testing Library\ntitle: API\ntext: Angul...\")",
+      "findings": 42,
+      "top": [
+        "GET /docs/angular-testing-library/api: body text differs (\"document title: API | Testing Library\ntitle: API\ntext: Angul...\" vs \"document title: API | Testing Library\ntitle: API\ntext: Angul...\")",
+        "GET /docs/angular-testing-library/faq: body text differs (\"document title: FAQ | Testing Library\ntitle: FAQ\nlink: main ...\" vs \"document title: FAQ | Testing Library\ntitle: FAQ\nlink: main ...\")",
+        "GET /docs/angular-testing-library/intro: body text differs (\"document title: Angular Testing Library | Testing Library\nti...\" vs \"document title: Angular Testing Library | Testing Library\nti...\")",
+        "GET /docs/dom-testing-library/api: body text differs (\"document title: API | Testing Library\ntitle: API\ntext: DOM T...\" vs \"document title: API | Testing Library\ntitle: API\ntext: DOM T...\")"
+      ],
+      "rawCaught": true,
+      "rawFindings": 48,
+      "sharedWithControl": 6,
+      "beyondControlIds": [
+        "response:a011:value",
+        "response:a013:value",
+        "response:a014:value",
+        "response:a020:value",
+        "response:a021:value",
+        "response:a022:value",
+        "response:a023:value",
+        "response:a024:value",
+        "response:a025:value",
+        "response:a026:value",
+        "response:a028:value",
+        "response:a030:value",
+        "response:a031:value",
+        "response:a032:value",
+        "response:a064:value",
+        "response:a065:value",
+        "response:a070:value",
+        "response:a072:value",
+        "response:a073:value",
+        "response:a074:value"
+      ]
+    },
+    {
+      "id": "code-language-lost",
+      "defect": "The language of every code block is dropped.",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /docs/angular-testing-library/api: body text differs (\"document title: API | Testing Library\ntitle: API\ntext: Angul...\" vs \"document title: API | Testing Library\ntitle: API\ntext: Angul...\")",
+      "findings": 96,
+      "top": [
+        "GET /docs/angular-testing-library/api: body text differs (\"document title: API | Testing Library\ntitle: API\ntext: Angul...\" vs \"document title: API | Testing Library\ntitle: API\ntext: Angul...\")",
+        "GET /docs/angular-testing-library/examples: body text differs (\"document title: Example | Testing Library\ntitle: Example\nlin...\" vs \"document title: Example | Testing Library\ntitle: Example\nlin...\")",
+        "GET /docs/angular-testing-library/faq: body text differs (\"document title: FAQ | Testing Library\ntitle: FAQ\nlink: main ...\" vs \"document title: FAQ | Testing Library\ntitle: FAQ\nlink: main ...\")",
+        "GET /docs/angular-testing-library/intro: body text differs (\"document title: Angular Testing Library | Testing Library\nti...\" vs \"document title: Angular Testing Library | Testing Library\nti...\")"
+      ],
+      "rawCaught": true,
+      "rawFindings": 102,
+      "sharedWithControl": 6,
+      "beyondControlIds": [
+        "response:a011:value",
+        "response:a012:value",
+        "response:a013:value",
+        "response:a014:value",
+        "response:a016:value",
+        "response:a017:value",
+        "response:a019:value",
+        "response:a021:value",
+        "response:a022:value",
+        "response:a023:value",
+        "response:a024:value",
+        "response:a025:value",
+        "response:a026:value",
+        "response:a027:value",
+        "response:a028:value",
+        "response:a029:value",
+        "response:a030:value",
+        "response:a031:value",
+        "response:a033:value",
+        "response:a034:value"
+      ]
+    },
+    {
+      "id": "tab-default-changed",
+      "defect": "`defaultValue` is ignored (the first tab is chosen, no warning).",
+      "expectedCaught": false,
+      "missReason": "Every defaultValue of this site is its first tab, so ignoring it changes no page (pre-registered as expected missed).",
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": [],
+      "rawCaught": true,
+      "rawFindings": 6,
+      "sharedWithControl": 6,
+      "beyondControlIds": [],
+      "alreadyFailingInControl": true
+    },
+    {
+      "id": "address-case-lost",
+      "defect": "File names are lower-cased in the addresses.",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /docs/example-findByText returns 404 on starlight; docusaurus returns 200",
+      "findings": 2,
+      "top": [
+        "GET /docs/example-findByText returns 404 on starlight; docusaurus returns 200",
+        "GET /docs/example-react-hooks-useReducer returns 404 on starlight; docusaurus returns 200"
+      ],
+      "rawCaught": true,
+      "rawFindings": 8,
+      "sharedWithControl": 6,
+      "beyondControlIds": [
+        "response:a048:status",
+        "response:a053:status"
+      ]
+    },
+    {
+      "id": "id-address-lost",
+      "defect": "The `id` front matter is ignored for the address (the file name is the address).",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /docs/example-react-formik returns 404 on starlight; docusaurus returns 200",
+      "findings": 49,
+      "top": [
+        "GET /docs/example-react-formik returns 404 on starlight; docusaurus returns 200",
+        "GET /docs/user-event/clipboard returns 404 on starlight; docusaurus returns 200",
+        "GET /docs/user-event/convenience returns 404 on starlight; docusaurus returns 200",
+        "GET /docs/user-event/keyboard returns 404 on starlight; docusaurus returns 200"
+      ],
+      "rawCaught": true,
+      "rawFindings": 55,
+      "sharedWithControl": 6,
+      "beyondControlIds": [
+        "response:a052:status",
+        "response:a107:status",
+        "response:a108:status",
+        "response:a111:status",
+        "response:a113:status",
+        "response:a115:status",
+        "response:a117:status",
+        "response:a018:value",
+        "response:a021:value",
+        "response:a022:value",
+        "response:a023:value",
+        "response:a024:value",
+        "response:a025:value",
+        "response:a026:value",
+        "response:a027:value",
+        "response:a045:value",
+        "response:a047:value",
+        "response:a048:value",
+        "response:a049:value",
+        "response:a050:value"
+      ]
+    },
+    {
+      "id": "theme-not-kept",
+      "defect": "The colour-mode toggle does not store the choice.",
+      "expectedCaught": false,
+      "missReason": "The content proof reads the HTML each address sends; the stored colour choice only shows in a browser (pre-registered as expected missed; the web proof's dark-kept state is the check).",
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": [],
+      "rawCaught": true,
+      "rawFindings": 6,
+      "sharedWithControl": 6,
+      "beyondControlIds": [],
+      "alreadyFailingInControl": true
+    },
+    {
+      "id": "not-found-default",
+      "defect": "The site's 404 page is replaced by Starlight's own.",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /docs/no-such-page: body text differs (\"document title: 404 | Testing Library\ntitle: 404\ntext: Page ...\" vs \"document title: Page Not Found | Testing Library\ntitle: Page...\")",
+      "findings": 2,
+      "top": [
+        "GET /docs/no-such-page: body text differs (\"document title: 404 | Testing Library\ntitle: 404\ntext: Page ...\" vs \"document title: Page Not Found | Testing Library\ntitle: Page...\")",
+        "GET /no-such-page: body text differs (\"document title: 404 | Testing Library\ntitle: 404\ntext: Page ...\" vs \"document title: Page Not Found | Testing Library\ntitle: Page...\")"
+      ],
+      "rawCaught": true,
+      "rawFindings": 8,
+      "sharedWithControl": 6,
+      "beyondControlIds": [
+        "response:a068:error-text",
+        "response:a203:error-text"
+      ]
+    }
+  ]
+}

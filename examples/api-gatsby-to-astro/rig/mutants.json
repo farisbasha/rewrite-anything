@@ -72,7 +72,8 @@
       "file": "src/lib/site.ts",
       "old": "n.entry.data.template === 'post' && n.entry.data.draft !== true",
       "new": "n.entry.data.template === 'post'",
-      "expectedCaught": false
+      "expectedCaught": false,
+      "missReason": "The sample has no draft post: the feed is the same with or without the filter (PREREG.md, amendment 2)."
     }
   ]
 }

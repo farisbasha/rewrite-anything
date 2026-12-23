@@ -1,0 +1,124 @@
+{
+  "schema": "rewrite-anything/seeded-defect-patches@0",
+  "pair": "prisma7->prisma8",
+  "root": ".",
+  "note": "One planted defect per entry, fixed in packs/prisma7-to-prisma8/proof/PREREG.md before the port: in port/<file> the text `old` (exactly once) becomes `new`. Run with scripts/api-proof/mutants.mjs. `expectedCaught: false` needs a `missReason`.",
+  "defects": [
+    {
+      "id": "increment-dropped",
+      "defect": "the views update writes viewCount back unchanged (the `increment` rewrite lost its +1)",
+      "file": "src/index.ts",
+      "old": "viewCount: fns.add(p.viewCount, 1),",
+      "new": "viewCount: fns.add(p.viewCount, 0),",
+      "expectedCaught": true
+    },
+    {
+      "id": "increment-read-then-write",
+      "defect": "`increment` rewritten as a read followed by a write of viewCount + 1",
+      "file": "src/index.ts",
+      "old": "    const post = await db.orm.public.Post.where({ id: requireInt(Number(id), 'id') }).updateFirst((p, { fns }) => ({\n      viewCount: fns.add(p.viewCount, 1),\n    }))\n",
+      "new": "    const current = await db.orm.public.Post.where({ id: requireInt(Number(id), 'id') }).first()\n    const post = current && (await db.orm.public.Post.where({ id: current.id }).updateFirst({ viewCount: current.viewCount + 1 }))\n",
+      "expectedCaught": false,
+      "missReason": "Requests are sent one at a time, so the lost update between the read and the write never happens; the answer and the stored count are the same."
+    },
+    {
+      "id": "search-filter-dropped",
+      "defect": "the feed's search filter, moved into with(), never applies",
+      "file": "src/index.ts",
+      "old": ".with((q) => pattern !== undefined && q.where(",
+      "new": ".with((q) => false && q.where(",
+      "expectedCaught": true
+    },
+    {
+      "id": "contains-as-ilike",
+      "defect": "`contains` ported as a case-insensitive ilike",
+      "file": "src/index.ts",
+      "old": "fns.or(p.title.like(pattern), p.content.like(pattern))",
+      "new": "fns.or(p.title.ilike(pattern), p.content.ilike(pattern))",
+      "expectedCaught": true
+    },
+    {
+      "id": "contains-escaped",
+      "defect": "`contains` ported with %, _ and \\ escaped, so they match literally (Prisma ORM 7 left them as wildcards)",
+      "file": "src/index.ts",
+      "old": "  const pattern = searchString ? `%${requireText(searchString, 'searchString')}%` : undefined\n",
+      "new": "  const pattern = searchString ? `%${requireText(searchString, 'searchString').replace(/[\\\\%_]/g, (c) => `\\\\${c}`)}%` : undefined\n",
+      "expectedCaught": true,
+      "predictionNote": "Amendment 1 of the PREREG: the original does not escape, so the planted unescaped pattern is the port itself; this is the opposite mistake, predicted caught (feed/05, feed/06) before any hosted run."
+    },
+    {
+      "id": "views-missing-row-unchecked",
+      "defect": "the views route sends Prisma 8's null for a missing post instead of the route's error",
+      "file": "src/index.ts",
+      "old": "    if (post === null) throw new Error(`Post ${id} not found`)\n\n",
+      "new": "\n",
+      "expectedCaught": true
+    },
+    {
+      "id": "delete-missing-row-unchecked",
+      "defect": "delete answers 200 null for a missing post (deleteFirst gives null; Prisma ORM 7 threw P2025)",
+      "file": "src/index.ts",
+      "old": "  if (post === null) throw new Error(`Post ${id} not found`)\n  res.json(post)",
+      "new": "  res.json(post)",
+      "expectedCaught": true
+    },
+    {
+      "id": "include-author-dropped",
+      "defect": "the feed no longer includes each post's author",
+      "file": "src/index.ts",
+      "old": "    .include('author')\n",
+      "new": "",
+      "expectedCaught": true
+    },
+    {
+      "id": "skip-ignored",
+      "defect": "the feed ignores skip (the offset() call is lost)",
+      "file": "src/index.ts",
+      "old": "    .with((q) => skipCount !== undefined && q.offset(Math.trunc(skipCount)))\n",
+      "new": "",
+      "expectedCaught": true
+    },
+    {
+      "id": "nested-create-drops-content",
+      "defect": "the nested post create at sign-up drops content",
+      "file": "src/index.ts",
+      "old": "    content: optionalText(p.content, 'content'),\n  }))",
+      "new": "  }))",
+      "expectedCaught": true
+    },
+    {
+      "id": "deploy-without-sign",
+      "defect": "the port deploys without `prisma db sign`, so `db migrate` meets an unsigned Prisma 7 database",
+      "file": "package.json",
+      "old": "\"deploy\": \"prisma db sign && prisma db migrate\"",
+      "new": "\"deploy\": \"prisma db migrate\"",
+      "expectedCaught": true
+    },
+    {
+      "id": "updatedat-timestamptz6",
+      "defect": "the contract widens updatedAt to timestamptz(6) and the deploy applies it (db update, with the consent Prisma 8 asks for)",
+      "file": "package.json",
+      "old": "\"deploy\": \"prisma db sign && prisma db migrate\"",
+      "new": "\"deploy\": \"prisma db sign && prisma db migrate && sed -i 's/updatedAt DateTime @updatedAt/updatedAt DateTime @updatedAt @db.Timestamptz(6)/' prisma/schema.prisma && prisma contract emit && prisma db update --delete Post.updatedAt\"",
+      "expectedCaught": true,
+      "predictionNote": "Caught by the database schema table only; the answers keep millisecond timestamps (PREREG)."
+    },
+    {
+      "id": "updatedat-not-refreshed",
+      "defect": "the publish update writes updatedAt back with the value it read, so @updatedAt does not move",
+      "file": "src/index.ts",
+      "old": "      published: !postData?.published,\n",
+      "new": "      published: !postData?.published,\n      updatedAt: (await db.orm.public.Post.whereUnique({ id: postId }).first())?.updatedAt,\n",
+      "expectedCaught": true,
+      "predictionNote": "Caught by the database rows only (updated_after_created); timestamps in bodies are masked (PREREG)."
+    },
+    {
+      "id": "unique-violation-409",
+      "defect": "a new branch answers the unique violation (SQL state 23505) with 409 instead of letting it reach Express",
+      "file": "src/index.ts",
+      "old": "  const result = await db.orm.public.User.create({\n    ...user,\n    ...(newPosts.length > 0 && { posts: (p) => p.create(newPosts) }),\n  })\n  res.json(result)",
+      "new": "  try {\n    const result = await db.orm.public.User.create({\n      ...user,\n      ...(newPosts.length > 0 && { posts: (p) => p.create(newPosts) }),\n    })\n    res.json(result)\n  } catch (error) {\n    if (error instanceof Error && 'sqlState' in error && error.sqlState === '23505') {\n      res.status(409).json({ error: 'Email already in use' })\n      return\n    }\n    throw error\n  }",
+      "expectedCaught": true
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 0,
+  "id": "prisma7-to-prisma8",
+  "title": "prisma-examples orm/express: Prisma ORM 7 to Prisma 8",
+  "pack": "prisma7-to-prisma8",
+  "config": "prisma7-vs-prisma8.api.json",
+  "newImage": "rwa-pp-new",
+  "portDir": "port",
+  "outDir": "results",
+  "failOn": "any",
+  "stack": [
+    {
+      "id": "node",
+      "version": "22",
+      "probe": "node -p process.versions.node"
+    },
+    {
+      "id": "prisma",
+      "version": "8.x",
+      "probe": "node -p \"require('prisma/package.json').version\""
+    }
+  ]
+}

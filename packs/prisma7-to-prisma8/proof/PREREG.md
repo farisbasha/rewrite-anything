@@ -133,3 +133,10 @@ plus the generated probes. The application has no authentication, so there is no
 ## Amendments
 
 <!-- Empty until the port starts. Each change after that: date, what changed, why. Never change a criterion to fit a result. -->
+
+1. 23 Dec 2026, after running the original with the corpus on Fida's Mac (Prisma ORM 7.0.0, PostgreSQL 17.7, before any
+   hosted run): `feed/05` and `feed/06` return every published post and `feed/09` none, so Prisma ORM 7's `contains` does
+   not escape `%`, `_` or `\`. By the rule fixed above, the planted "`like` without escaping" defect is missed: it is the
+   correct port itself, so a patch would change nothing and it is not planted. Its mirror is planted instead,
+   `contains-escaped` (the port escapes them), predicted caught by `feed/05` and `feed/06`. The prediction table above is
+   unchanged.

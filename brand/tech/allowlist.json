@@ -684,6 +684,17 @@
       "reason": "Microsoft trademark guidelines: no use of Microsoft logos, icons or designs; the word marks may be used without alteration in text to refer to the products. Text only.",
       "owner": "Microsoft Corporation",
       "clause": "\"Don't use Microsoft's logos, icons, or designs, in any manner.\"; \"Use without alteration in text to refer to Microsoft and its products and services.\""
+    },
+    {
+      "id": "astro",
+      "name": "Astro",
+      "category": "web",
+      "decision": "text",
+      "guidelineUrl": "https://astro.build/press/",
+      "checked": "2026-12-23",
+      "reason": "Text only, no logo: the press page lists the uses the logo may have (a link to Astro, built-in Astro support, a post or video about Astro), and a poster comparing migrations is not one of them; the logomark in illustrations needs written consent. The name is shown as text with our own category glyph. Every poster carries the no-endorsement line.",
+      "owner": "Astro contributors",
+      "clause": "\"Use our logo to link to Astro’s website or GitHub repository\"; \"Use our logo to show your product has built-in Astro support\"; \"Use our logo in a blog post or video about Astro\"; \"Please only use the logomark for very small representations of Astro and in illustrations with written consent by Astro.\" (astro.build/press, footer \"MIT License © 2026 Astro Contributors\")"
     }
   ]
 }

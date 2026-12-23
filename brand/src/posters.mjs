@@ -166,6 +166,7 @@ export const KINDS = [
       { from: 'react', fromLabel: 'Create React App', to: ['vite'], toLabels: ['Vite'], packs: ['cra-to-vite'] },
       { from: 'react', fromLabel: 'React (Vite)', to: ['nextjs'], packs: ['react-vite-to-nextjs'] },
       { from: 'gatsby', to: ['nextjs'], packs: ['gatsby-to-nextjs'] },
+      { from: 'gatsby', to: ['astro'], packs: ['gatsby-to-astro'] },
       { from: 'nuxt', fromLabel: 'Nuxt 2', to: ['nuxt'], toLabels: ['Nuxt 3'], packs: ['nuxt2-to-nuxt3'] },
       { from: 'react', fromLabel: 'Remix 2', to: ['react'], toLabels: ['React Router 7'], packs: ['remix-to-react-router7'] },
     ],
@@ -346,7 +347,7 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
       [['Backend, to Rust and Go', ['express-to-axum', 'spring-to-axum', 'django-to-axum', 'flask-to-axum', 'laravel-to-axum', 'rails-to-axum', 'fastapi-to-axum', 'express-to-go', 'spring-to-go', 'laravel-to-go', 'django-to-go', 'rails-to-go']]],
     ],
     [
-      [['Web frontend, upgrades', ['vue2-to-vue3', 'vue-options-to-composition', 'class-components-to-hooks', 'styled-components-to-tailwind', 'redux-to-zustand', 'cra-to-vite', 'react-vite-to-nextjs', 'gatsby-to-nextjs', 'nuxt2-to-nuxt3', 'remix-to-react-router7']]],
+      [['Web frontend, upgrades', ['vue2-to-vue3', 'vue-options-to-composition', 'class-components-to-hooks', 'styled-components-to-tailwind', 'redux-to-zustand', 'cra-to-vite', 'react-vite-to-nextjs', 'gatsby-to-nextjs', 'gatsby-to-astro', 'nuxt2-to-nuxt3', 'remix-to-react-router7']]],
       [
         ['Backend, other languages', ['django-to-express', 'django-to-fastapi', 'flask-to-fastapi', 'laravel-to-express', 'spring-to-nestjs', 'rails-to-express']],
         ['Full-stack and CMS', ['nextjs-to-laravel', 'symfony-to-laravel', 'wordpress-to-nextjs', 'wordpress-to-laravel', 'codeigniter-to-laravel']],

@@ -323,6 +323,12 @@ export function normaliseBody(value) {
   return value;
 }
 
+// A JSON body arrives parsed (kind json): the JSON Feed's post HTML is reduced like the text form above (amendment 1).
+export function normaliseJson(value) {
+  if (!value || typeof value !== 'object' || !String(value.version ?? '').startsWith('https://jsonfeed.org/version/')) return value;
+  return { ...value, items: (value.items ?? []).map((i) => (typeof i.content_html === 'string' ? { ...i, content_html: feedHtml(i.content_html) } : i)) };
+}
+
 function handle(req) {
   switch (req.op) {
     case 'handshake':
@@ -331,7 +337,7 @@ function handle(req) {
     case 'normalise': {
       const items = req.params?.items;
       if (!Array.isArray(items)) return fail(req.id, 'invalid-input', 'params.items must be a list');
-      return ok(req.id, { items: items.map((item) => ({ value: item.kind === 'text' ? normaliseBody(item.value) : item.value })) });
+      return ok(req.id, { items: items.map((item) => ({ value: item.kind === 'text' ? normaliseBody(item.value) : normaliseJson(item.value) })) });
     }
     default:
       return fail(req.id, 'unsupported-op', `unknown operation "${req.op}"`);

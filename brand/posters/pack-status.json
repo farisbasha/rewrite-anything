@@ -52,6 +52,7 @@
     "spring-to-ktor",
     "spring-to-nestjs",
     "symfony-to-laravel",
+    "vue-options-to-composition",
     "vue-to-react",
     "vue2-to-vue3",
     "wordpress-to-laravel",

@@ -6,7 +6,7 @@
     {
       "name": "sidebar-expanded",
       "start": "/docs",
-      "actions": [{ "click": ".navbar__toggle, starlight-menu-button button, main h1" }, { "wait": 500 }, { "tap": "Core API" }, { "wait": 500 }],
+      "actions": [{ "click": ".navbar__toggle, .sl-menu-button, main h1" }, { "wait": 500 }, { "tap": "Core API" }, { "wait": 500 }],
       "note": "phone: the menu first (desktop: a click on the h1 that does nothing); the collapsed Core API group opened"
     },
     { "name": "admonition", "start": "/docs/user-event/v13", "note": ":::caution End of life near the top" },
@@ -33,7 +33,7 @@
       "name": "dark-theme",
       "start": "/docs",
       "actions": [
-        { "click": ".navbar__toggle, starlight-menu-button button, main h1" }, { "wait": 500 },
+        { "click": ".navbar__toggle, .sl-menu-button, main h1" }, { "wait": 500 },
         { "click": "button[title^=\"Switch between dark and light mode\"]" }, { "wait": 500 }
       ],
       "note": "the colour-mode toggle turns the page dark"
@@ -42,7 +42,7 @@
       "name": "dark-kept",
       "start": "/docs",
       "actions": [
-        { "click": ".navbar__toggle, starlight-menu-button button, main h1" }, { "wait": 500 },
+        { "click": ".navbar__toggle, .sl-menu-button, main h1" }, { "wait": 500 },
         { "click": "button[title^=\"Switch between dark and light mode\"]" }, { "wait": 500 },
         { "goto": "/docs/queries/about" }, { "wait": 500 }
       ],

@@ -224,3 +224,9 @@ below.
    count loaded by `buttons.js`. The workflow's noise floor took it ("noise: desktop-1280/original captures differ"), and the
    original passed itself 38 of 38 with no waiver. The cause is outside the setup's control (a live count on github.com); kept as
    is and named here.
+3. **23 December 2026, after the port's first web run (51394487154).** The flow named Starlight's phone menu button as
+   `starlight-menu-button button`, from older Starlight versions. Starlight 0.43 draws it as `button.sl-menu-button` (a
+   `popovertarget` button, `dist/docs/index.html` of the port's build), so the first run clicked the page's `<h1>` instead on the
+   phone and could not capture sidebar-expanded, dark-theme and dark-kept there ("nothing to tap", "nothing to click"; 3 of 38
+   not captured). The selector list now names `.sl-menu-button`; nothing else in the flow changed. The first run's numbers are
+   kept in `PORT-LOG.md`.

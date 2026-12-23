@@ -1,0 +1,61 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "vue-options-to-composition",
+  "original": {
+    "repo": "https://github.com/bastienwirtz/homer",
+    "sha": "d63fb61a15cd9b779bb53023138147ee187fc59f"
+  },
+  "kind": "prove",
+  "mode": "web",
+  "surface": "web",
+  "recorded": "2026-12-23T01:42:38.615Z",
+  "result": "pass",
+  "run": {
+    "id": "51217934014",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/51217934014",
+    "workflow": "Web proof (hosted)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "06e4be7f95423914f7e5cc7b6e995be967caa246"
+  },
+  "port": {
+    "sha": "06e4be7f95423914f7e5cc7b6e995be967caa246",
+    "tree": "40ada54af7aff25c15bf6cb1e727a5d1d1e0c456"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "485c4b2ea4452d852efd282dd7a8daacf953a1401e2ace8ab0eaae33b79fe08a",
+    "verdict": "pass",
+    "generated": "2026-12-23T01:40:32.026Z"
+  },
+  "stack": [
+    {
+      "id": "vue",
+      "version": "3.5.47"
+    },
+    {
+      "id": "vite",
+      "version": "8.4.2"
+    },
+    {
+      "id": "chrome",
+      "version": "Google Chrome 159.0.8154.58"
+    },
+    {
+      "id": "node",
+      "version": "v22.24.0"
+    },
+    {
+      "id": "runner",
+      "version": "ubuntu26 20261214.36.1"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:485c4b2ea4452d852efd282dd7a8daacf953a1401e2ace8ab0eaae33b79fe08a"
+  },
+  "waivers": 0
+}

@@ -11,7 +11,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileNode, fluid, imageData, manifestIcons, publicURL } from '../src/lib/gatsby/images.mjs';
-import { remarkGatsby } from '../src/lib/remark-gatsby.mjs';
 
 // lumen's gatsby-config.ts
 const REMARK_IMAGES = { maxWidth: 960, withWebp: true };
@@ -105,16 +104,22 @@ async function build(root) {
   return { root, outDir, data: { markdown, publicURLs, avatar, iconDigest, iconSizes: ICON_SIZES, themeColor: MANIFEST.theme_color } };
 }
 
+/**
+ * The integration, and `remarkOptions` for remark-gatsby.mjs in `markdown.remarkPlugins`: filled in before the markdown is read.
+ * (A remark plugin added by updateConfig() here was not applied to the content collections by Astro 7.5, PORT-LOG.md.)
+ */
 export function gatsbyAssets() {
   let made;
+  const remarkOptions = { images: {}, root: '' };
   return {
+    remarkOptions,
     name: 'gatsby-assets',
     hooks: {
       'astro:config:setup': async ({ config, updateConfig }) => {
         made = await build(path.resolve(new URL(config.root).pathname));
         const json = JSON.stringify(made.data);
+        Object.assign(remarkOptions, { images: made.data.markdown, root: made.root });
         updateConfig({
-          markdown: { remarkPlugins: [[remarkGatsby, { images: made.data.markdown, root: made.root }]] },
           vite: {
             plugins: [
               {

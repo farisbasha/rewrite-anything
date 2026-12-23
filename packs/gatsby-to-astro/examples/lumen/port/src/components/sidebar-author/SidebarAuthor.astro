@@ -1,7 +1,9 @@
 ---
 // The original's SidebarAuthor as an Astro component, so that only the theme switch inside it is an island (islands.02):
 // a React parent rendered without a directive cannot hydrate a child. The avatar, a gatsby-plugin-image <GatsbyImage>
-// (constrained, formats AUTO, WEBP, AVIF), is an astro:assets <Picture> of the same file (images.01).
+// (constrained, formats AUTO, WEBP, AVIF), is an astro:assets <Picture> of the same file (images.01). GatsbyImage put its
+// className on the wrapper around the image, and the original's style is written for that (`.photo { ... img { ... } }`):
+// the class goes on the <picture>, the image inside it (images.06).
 import { Picture } from 'astro:assets';
 import { Link } from '@/components/link';
 import { ThemeSwitcher } from '@/components/theme-switcher';
@@ -16,7 +18,7 @@ const { author, isHome } = Astro.props;
 ---
 <div class={styles.sidebarAuthor}>
   <Link to="/">
-    <Picture src={photo} formats={['avif', 'webp']} alt={author.title} class={`${styles.photo} constrained-image`} />
+    <Picture src={photo} formats={['avif', 'webp']} alt={author.title} pictureAttributes={{ class: `${styles.photo} constrained-image` }} />
   </Link>
   <div class={styles.titleContainer}>
     {isHome ? (

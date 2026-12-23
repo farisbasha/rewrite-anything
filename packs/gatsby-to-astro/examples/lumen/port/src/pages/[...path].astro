@@ -5,6 +5,7 @@ import { render } from 'astro:content';
 import { getImage as image } from 'astro:assets';
 import { Feed } from '@/components/feed';
 import { Link } from '@/components/link';
+import Markdown from '@/components/markdown/Markdown.astro';
 import { Page } from '@/components/page';
 import { Pagination } from '@/components/pagination';
 import Post from '@/components/post/Post.astro';
@@ -50,14 +51,14 @@ if (route.template === 'index') {
 <Layout title={pageTitle} description={pageDescription} image={socialImage}>
   {route.template === 'post' ? (
     <Post title={route.node.entry.data.title} date={route.node.entry.data.date ?? ''} tags={route.node.entry.data.tags} tagSlugs={route.node.tagSlugs}>
-      {Content && <Content />}
+      {Content && <Markdown><Content /></Markdown>}
     </Post>
   ) : (
     <>
       <Sidebar isHome={route.template === 'index'} />
       {route.template === 'page' && (
         <Page title={route.node.entry.data.title}>
-          <div class="markdown">{Content && <Content />}</div>
+          <div class="markdown">{Content && <Markdown><Content /></Markdown>}</div>
         </Page>
       )}
       {(route.template === 'index' || route.template === 'tag' || route.template === 'category') && (

@@ -11,9 +11,26 @@
   margin-right: auto;
 }
 
-/* gatsby-plugin-image: the wrapper of a constrained image is `display: inline-block; vertical-align: top`. An <img> sits on
-   the text baseline instead, which adds the descender space below it and moves everything under the avatar down. */
-img.constrained-image {
+/* gatsby-plugin-image: the wrapper of a constrained image is `display: inline-block; vertical-align: top`, `position: relative;
+   overflow: hidden`, and the image fills it (`object-fit: cover`, the default). The port's wrapper is the <picture> that
+   astro:assets writes; a <picture> is inline and would sit on the text baseline, adding the descender space below it and moving
+   everything under the avatar down. */
+picture.constrained-image {
   display: inline-block;
   vertical-align: top;
+  position: relative;
+  overflow: hidden;
+}
+
+picture.constrained-image > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* gatsby-remark-images (linkImagesToOriginal, on by default): each markdown image is a block link to its full-size file, opened
+   in a new tab. The port writes the link around Astro's image (components/markdown/Markdown.astro). */
+.markdown a.image-link {
+  display: block;
 }

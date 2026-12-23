@@ -4,6 +4,9 @@
 # captures by compare.sh, as the proof does. The original is built and captured once, first.
 # Usage: RWA=... CHROME_BIN=... ./mutants.sh <workdir>       (the hosted workflow "Web seeded defects" runs exactly this)
 # Writes <workdir>/mutants/results.tsv: defect, then pass|fail per check (structure, pixel, console) and the failing states.
+# The first row, `none`, is the unchanged port: a defect is caught only by the failures it adds to that row (DEFECTS.md). A copy
+# that does not build, or whose capture stops (a flow step finds nothing to tap), gets the row `build-error` or `capture-error`
+# with the end of its log, and the next defect runs: the proof itself would stop there.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 root="$(cd "$here/../../../.." && pwd)"
@@ -19,15 +22,25 @@ mutate() { # name, file (under the port), text to find (must occur once), replac
   local name="$1" file="$2" from="$3" to="$4" d="$m/$1"
   rm -rf "$d" && mkdir -p "$d/src"
   (cd "$here/port" && tar c --exclude=node_modules --exclude=dist --exclude=.astro --exclude=content .) | tar x -C "$d/src"
-  python3 - "$d/src/$file" "$from" "$to" <<'PY'
+  if [ -n "$file" ]; then
+    python3 - "$d/src/$file" "$from" "$to" <<'PY'
 import sys
 p, a, b = sys.argv[1:4]
 s = open(p).read()
 assert s.count(a) == 1, f"expected one {a!r} in {p}"
 open(p, "w").write(s.replace(a, b))
 PY
-  bash "$here/build-port.sh" "$d/src" "$d/dist" > "$d/build.log" 2>&1
-  bash "$root/scripts/web-proof/capture.sh" "$here" "$d/dist" port "$d/captures" > "$d/capture.log" 2>&1
+  fi
+  if ! bash "$here/build-port.sh" "$d/src" "$d/dist" > "$d/build.log" 2>&1; then
+    printf '%s\tbuild-error\t\t\t%s\n' "$name" "$(tail -3 "$d/build.log" | tr '\t\n' '  ')" | tee -a "$m/results.tsv"
+    rm -rf "$d/src" "$d/dist"
+    return 0
+  fi
+  if ! bash "$root/scripts/web-proof/capture.sh" "$here" "$d/dist" port "$d/captures" > "$d/capture.log" 2>&1; then
+    printf '%s\tcapture-error\t\t\t%s\n' "$name" "$(tail -3 "$d/capture.log" | tr '\t\n' '  ')" | tee -a "$m/results.tsv"
+    rm -rf "$d/src" "$d/dist"
+    return 0
+  fi
   bash "$root/scripts/web-proof/compare.sh" "$here" "$work/original-captures" "$d/captures" "$d/judge" > "$d/judge.log" 2>&1 || true
   python3 - "$name" "$d/judge" <<'PY' | tee -a "$m/results.tsv"
 import json, os, sys
@@ -46,6 +59,7 @@ PY
   rm -rf "$d/src" "$d/dist"
 }
 
+mutate none '' '' ''
 mutate w-per-page src/lib/site.ts 'const limit = config.feedLimit ?? 1;' 'const limit = (config.feedLimit ?? 1) + 1;'
 mutate w-date-format src/components/feed/feed.tsx $'              year: "numeric",\n              month: "long",\n            })}' $'              year: "numeric",\n              month: "short",\n            })}'
 mutate w-no-tags src/components/post/Post.astro '{tags && tagSlugs && <PostTags tags={tags} tagSlugs={tagSlugs} />}' ''

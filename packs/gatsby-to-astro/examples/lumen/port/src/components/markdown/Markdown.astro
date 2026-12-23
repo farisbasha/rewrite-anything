@@ -1,0 +1,12 @@
+---
+// The markdown body of a post or a page. gatsby-remark-images (linkImagesToOriginal, its default) put every markdown image in
+// a link to the full-size file that opens in a new tab (pack rule images.08). Astro's image step resolves the image's address
+// after the remark and rehype plugins have run, so the link is written here around the rendered <img>, to the file Astro wrote
+// (Astro keeps markdown images at their full size, so that file is the full-size one).
+const html = await Astro.slots.render('default');
+const body = html.replace(
+  /<img\b[^>]*\bsrc="([^"]+)"[^>]*>/g,
+  (img, src) => `<a class="image-link" href="${src}" target="_blank" rel="noopener">${img}</a>`,
+);
+---
+<Fragment set:html={body} />

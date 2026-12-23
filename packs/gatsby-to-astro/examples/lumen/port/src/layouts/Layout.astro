@@ -83,5 +83,30 @@ const autolinkStyle = `
     <div class={styles.layout}>
       <Fragment set:html={body} />
     </div>
+    <div
+      id="route-announcer"
+      style="position: absolute; top: 0; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0"
+      aria-live="assertive"
+      aria-atomic="true"
+    ></div>
+    <script is:inline>
+      // Gatsby's router announces every client-side navigation to screen readers (gatsby/cache-dir/navigation.js,
+      // RouteAnnouncer, in a live region styled by route-announcer-props.js): "Navigated to " and the first <h1> of the new page, else the document title. With plain links each
+      // navigation is a full load, so the port announces when the page was reached from a link of the same site, and never on
+      // a page opened directly or reloaded, as Gatsby never announces its first render (pack rule pages.11).
+      void (function () {
+        var nav = performance.getEntriesByType("navigation")[0];
+        if (!nav || (nav.type !== "navigate" && nav.type !== "back_forward") || !document.referrer) return;
+        var from = new URL(document.referrer);
+        if (from.origin !== location.origin || from.pathname === location.pathname) return;
+        requestAnimationFrame(function () {
+          var name = "new page at " + location.pathname;
+          if (document.title) name = document.title;
+          var heading = document.querySelector("h1");
+          if (heading) name = heading.textContent;
+          document.getElementById("route-announcer").textContent = "Navigated to " + name;
+        });
+      })();
+    </script>
   </body>
 </html>

@@ -1,0 +1,69 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "remix-to-react-router7",
+  "original": {
+    "repo": "https://github.com/remix-run/indie-stack",
+    "sha": "82002859ab6a643d132aefc8444a9042b66f4b79"
+  },
+  "kind": "prove",
+  "mode": "web",
+  "surface": "web",
+  "recorded": "2026-12-23T11:32:53.509Z",
+  "result": "pass",
+  "run": {
+    "id": "51316550596",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/51316550596",
+    "workflow": "Web proof (hosted)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "1a45bcedc858d53dec85f935813cddbe1884407e"
+  },
+  "port": {
+    "sha": "1a45bcedc858d53dec85f935813cddbe1884407e",
+    "tree": "036f608c5942dea8aba7b8cd720b4e3af0b43013"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "999201dd1c7e26fcb13eb86028d5ee1743caf488d5cb29ae59626b68ef2232ac",
+    "verdict": "pass",
+    "generated": "2026-12-23T11:31:00.753Z"
+  },
+  "stack": [
+    {
+      "id": "react-router",
+      "version": "7.18"
+    },
+    {
+      "id": "react",
+      "version": "18.3"
+    },
+    {
+      "id": "vite",
+      "version": "5.4"
+    },
+    {
+      "id": "prisma",
+      "version": "5.22"
+    },
+    {
+      "id": "chrome",
+      "version": "Google Chrome 159.0.8154.58"
+    },
+    {
+      "id": "node",
+      "version": "v22.24.0"
+    },
+    {
+      "id": "runner",
+      "version": "ubuntu26 20261214.36.1"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:999201dd1c7e26fcb13eb86028d5ee1743caf488d5cb29ae59626b68ef2232ac"
+  },
+  "waivers": 0
+}

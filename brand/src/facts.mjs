@@ -28,6 +28,8 @@ export const TECH = {
   react: 'react',
   'react-vite': 'react',
   'react-web': 'react',
+  'react-class': 'react',
+  'react-hooks': 'react',
   'react-native-expo': 'expo',
   expo: 'expo',
   'jetpack-compose': 'jetpack-compose',

@@ -4,9 +4,35 @@ One application, Homer (a start page for a home server, Vue 3.5 in the Options A
 before the port was written. The pack's status comes from the proof ledger (`rwa ledger show vue-options-to-composition`), written
 only by the hosted run on `main`; nothing on this page is that run.
 
-## Result
+## Hosted preview (pull request branch, not the ledger)
 
-No port yet: this page is the pre-registration. The port, its hosted runs and the planted defects follow in their own pull request.
+GitHub-hosted ubuntu (image 20261214.36.1), Google Chrome 159.0.8154.58, node 22.24.0, Vue 3.5.47, Vite 8.4.2, judge and port at the
+branch. A preview never writes the ledger. The whole port was written first and compared once, as the pre-registration requires.
+
+| Run | Port | Result |
+|---|---|---|
+| 51205385687 | as first written | **26 of 26** (structure, replica at the noise floor, console), noise floor 0 px, no retry |
+
+[results/preview-51205385687.proof-report.v0.json](results/preview-51205385687.proof-report.v0.json) is its report.
+
+| | phone 384 x 762 | desktop 1280 x 900 |
+|---|---|---|
+| states passing structure, replica and console | 13 of 13 | 13 of 13 |
+| worst pixel difference | 0 px | 0 px |
+| noise floor (original against itself) | 0 px | 0 px |
+
+What the 26 cover is smaller than the page: the structure and replica checks compare the first screen of each state (the element
+tree stops at the bottom of the viewport, `contentBottom`, and the screenshot is the viewport). On `home` that is about 16 of the
+68 cards at 1280 x 900 and 3 at 384 x 762; the rest of the cards are seen only by the console check, which covers the whole page.
+The flow has no scrolled state (PREREG), so this pass says nothing about how the cards below the first screen look.
+
+Before the port was captured, Homer's own unit tests at the pin ran on the port's build checkout (PORT-LOG 18): the App, component
+and utils files pass; its cards file passes for all 68 cards once it reads `serverError` from the composable instead of
+`card.vm.serverError`, which a `<script setup>` card exposes only when it uses it itself.
+
+## Planted defects
+
+[DEFECTS.md](DEFECTS.md).
 
 ## Not covered
 
@@ -15,3 +41,8 @@ No port yet: this page is the pre-registration. The port, its hosted runs and th
 - Smart cards refreshing on their timers (frozen clock), the service worker and offline cache of the progressive web app.
 - The system dark setting, hover and focus styles, scrolling, other browsers, the real services behind the smart cards.
 - TypeScript types, Vuex or Pinia, Vue Router and filters: the application has none of them.
+- Everything below the first screen of a state, except console errors (see above).
+- The error path of `buildDashboard`: the capture's static server answers `assets/nope.yml` with the application's `index.html`
+  (its fallback for a missing file), so `unknown-page` shows the default page on both sides and `checkOffline()` is never called
+  through the template ref.
+- `inject` defaults: `App` always provides `config` and `isDark`, so no card ever uses its default.

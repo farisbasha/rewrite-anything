@@ -39,4 +39,4 @@ commands:
     purpose: Replica check, same browser on both sides, with the budget measured from the original against itself.
 # Status is never typed here: it is computed from the proof ledger (docs/proof-ledger.md).
 proof:
-  report: proof/results/branch-51172506630.proof-report.v0.json   # the hosted run of the port branch (42 of 42; editor-invalid compares the original's crash, see proof/README.md); the ledger entry comes from the run on main
+  report: proof/results/ledger-51208114412.proof-report.v0.json   # the ledger run from main: pass, 42 of 42 (editor-invalid compares the original's crash, see proof/README.md)

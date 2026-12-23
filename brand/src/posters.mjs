@@ -138,20 +138,31 @@ export const KINDS = [
     sub: 'Each page state of the original and the port, compared in the same browser.',
     rows: [
       { from: 'vue', to: ['react'], packs: ['vue-to-react'] },
-      { from: 'vue', fromLabel: 'Vue 2', to: ['vue'], toLabels: ['Vue 3'], packs: ['vue2-to-vue3'] },
       { from: 'angular', to: ['react'], packs: ['angular-to-react'] },
       { from: 'angular', to: ['vue'], packs: ['angular-to-vue'] },
       { from: 'angularjs', fromLabel: 'AngularJS', to: ['react'], packs: ['angularjs-to-react'] },
       { from: 'angularjs', fromLabel: 'AngularJS', to: ['angular'], packs: ['angularjs-to-angular'] },
       { from: 'angularjs', fromLabel: 'AngularJS', to: ['vue'], packs: ['angularjs-to-vue'] },
       { from: 'jquery', fromLabel: 'jQuery', to: ['react'], packs: ['jquery-to-react'] },
+      { from: 'jquery', fromLabel: 'jQuery', to: ['vue'], packs: ['jquery-to-vue'] },
       { from: 'html', fromLabel: 'HTML site', to: ['react'], packs: ['html-to-react'] },
       { from: 'backbone', fromLabel: 'Backbone.js', to: ['react'], packs: ['backbone-to-react'] },
       { from: 'ember', fromLabel: 'Ember.js', to: ['react'], packs: ['ember-to-react'] },
-      { from: 'react', fromLabel: 'React (Vite)', to: ['nextjs'], packs: ['react-vite-to-nextjs'] },
       { from: 'react', to: ['svelte'], packs: ['react-to-svelte'] },
-      { from: 'gatsby', to: ['nextjs'], packs: ['gatsby-to-nextjs'] },
+    ],
+  },
+  {
+    // the web frontend card held sixteen rows, its limit: new versions, builds and frameworks of the same family have their own poster
+    id: 'web-upgrades',
+    kind: 'Web frontend',
+    head: 'Upgrade a web frontend. Keep every page the same.',
+    sub: 'Each page state of the original and the upgrade, compared in the same browser.',
+    rows: [
+      { from: 'vue', fromLabel: 'Vue 2', to: ['vue'], toLabels: ['Vue 3'], packs: ['vue2-to-vue3'] },
+      { from: 'react', fromLabel: 'React classes', to: ['react'], toLabels: ['React hooks'], packs: ['class-components-to-hooks'] },
       { from: 'react', fromLabel: 'Create React App', to: ['vite'], toLabels: ['Vite'], packs: ['cra-to-vite'] },
+      { from: 'react', fromLabel: 'React (Vite)', to: ['nextjs'], packs: ['react-vite-to-nextjs'] },
+      { from: 'gatsby', to: ['nextjs'], packs: ['gatsby-to-nextjs'] },
       { from: 'nuxt', fromLabel: 'Nuxt 2', to: ['nuxt'], toLabels: ['Nuxt 3'], packs: ['nuxt2-to-nuxt3'] },
     ],
   },
@@ -301,29 +312,38 @@ const OVERVIEW_LABELS = {
   'aspnet-webapi2-to-aspnet-core': { from: 'Web API 2' },
   // ".NET MAUI" next to "Xamarin.Forms" pushes the result out of the Mobile column
   'xamarin-forms-to-maui': { to: 'MAUI' },
+  // both sides are React: the names say which kind of component
+  'class-components-to-hooks': { from: 'React classes', to: 'React hooks' },
 };
 
 /** The overview: every verified migration by kind, in one poster. */
 export function overviewPoster(f, size = { w: 1280, h: 640 }) {
   const claims = [];
-  // the two tallest columns share a grid row, so the grid is as short as it can be
+  // the two tallest columns share a grid row, so the grid is as short as it can be. A column is one or more lists, each under its
+  // own heading: the web frontend took sixteen rows on its own (the most the canvas holds next to Mobile), so its upgrades have a
+  // column in the second grid row, and the two short lists there share one column.
   const GROUPS = [
     [
-      ['Web frontend', ['vue-to-react', 'vue2-to-vue3', 'angular-to-react', 'angular-to-vue', 'angularjs-to-react', 'angularjs-to-angular', 'angularjs-to-vue', 'jquery-to-react', 'html-to-react', 'backbone-to-react', 'ember-to-react', 'react-vite-to-nextjs', 'react-to-svelte', 'gatsby-to-nextjs', 'cra-to-vite', 'nuxt2-to-nuxt3']],
-      ['Backend and API', ['express-to-fastify', 'express-to-hono', 'express-to-nestjs', 'nextjs-api-to-express', 'nextjs-api-to-fastify', 'nextjs-api-to-hono', 'spring-to-ktor', 'express-to-fastapi', 'spring-to-fastapi', 'django-to-nestjs', 'django-to-laravel', 'aspnet-webapi2-to-aspnet-core']],
-      ['Backend, to Rust and Go', ['express-to-axum', 'spring-to-axum', 'django-to-axum', 'flask-to-axum', 'laravel-to-axum', 'rails-to-axum', 'fastapi-to-axum', 'express-to-go', 'spring-to-go', 'laravel-to-go', 'django-to-go', 'rails-to-go']],
+      [['Web frontend', ['vue-to-react', 'angular-to-react', 'angular-to-vue', 'angularjs-to-react', 'angularjs-to-angular', 'angularjs-to-vue', 'jquery-to-react', 'jquery-to-vue', 'html-to-react', 'backbone-to-react', 'ember-to-react', 'react-to-svelte']]],
+      [['Backend and API', ['express-to-fastify', 'express-to-hono', 'express-to-nestjs', 'nextjs-api-to-express', 'nextjs-api-to-fastify', 'nextjs-api-to-hono', 'spring-to-ktor', 'express-to-fastapi', 'spring-to-fastapi', 'django-to-nestjs', 'django-to-laravel', 'aspnet-webapi2-to-aspnet-core']]],
+      [['Backend, to Rust and Go', ['express-to-axum', 'spring-to-axum', 'django-to-axum', 'flask-to-axum', 'laravel-to-axum', 'rails-to-axum', 'fastapi-to-axum', 'express-to-go', 'spring-to-go', 'laravel-to-go', 'django-to-go', 'rails-to-go']]],
     ],
     [
-      ['Mobile', ['expo-to-swiftui', 'expo-to-compose', 'expo-to-flutter', 'flutter-to-expo', 'android-views-to-compose', 'android-views-to-flutter', 'react-native-to-expo', 'xamarin-forms-to-maui']],
-      ['Full-stack and CMS', ['nextjs-to-laravel', 'symfony-to-laravel', 'wordpress-to-nextjs', 'wordpress-to-laravel', 'codeigniter-to-laravel']],
-      ['Backend, other languages', ['django-to-express', 'django-to-fastapi', 'flask-to-fastapi', 'laravel-to-express', 'spring-to-nestjs', 'rails-to-express']],
+      [['Web frontend, upgrades', ['vue2-to-vue3', 'class-components-to-hooks', 'cra-to-vite', 'react-vite-to-nextjs', 'gatsby-to-nextjs', 'nuxt2-to-nuxt3']]],
+      [
+        ['Backend, other languages', ['django-to-express', 'django-to-fastapi', 'flask-to-fastapi', 'laravel-to-express', 'spring-to-nestjs', 'rails-to-express']],
+        ['Full-stack and CMS', ['nextjs-to-laravel', 'symfony-to-laravel', 'wordpress-to-nextjs', 'wordpress-to-laravel', 'codeigniter-to-laravel']],
+      ],
+      [['Mobile', ['expo-to-swiftui', 'expo-to-compose', 'expo-to-flutter', 'flutter-to-expo', 'android-views-to-compose', 'android-views-to-flutter', 'react-native-to-expo', 'xamarin-forms-to-maui']]],
     ],
   ];
+  // a column's height in rows: its packs, and one row for each heading after the first
+  const colRows = (lists) => lists.reduce((n, [, ids]) => n + ids.length, 0) + lists.length - 1;
   // The row height comes from the tallest column of each grid row and the canvas height (the layout is 1280 wide, zoomed),
   // so a longer column shrinks every row instead of pushing the grid over the headline or the footer.
   const canvasH = Math.round(size.h / (size.w / 1280));
-  const tallest = GROUPS.reduce((n, g) => n + Math.max(...g.map(([, ids]) => ids.length)), 0);
-  const legend = needsLegend(GROUPS.flat().flatMap(([, ids]) => ids.flatMap((id) => [f.packs[id]?.fromTech, f.packs[id]?.toTech].filter(Boolean))));
+  const tallest = GROUPS.reduce((n, g) => n + Math.max(...g.map(colRows)), 0);
+  const legend = needsLegend(GROUPS.flat(2).flatMap(([, ids]) => ids.flatMap((id) => [f.packs[id]?.fromTech, f.packs[id]?.toTech].filter(Boolean))));
   const CHROME = 343 + (legend ? LEGEND_PX : 0); // padding, lockup, headline, gaps, footer (and a legend) and the two columns' headings, in px
   // rows fit the canvas (down to 18 px for a tall column or a footer legend; the text is a fixed 15 px). When 18 px rows leave no
   // spare pixel (ten web packs next to the CodeIgniter legend; CHROME is an estimate), the gaps around the grid give up the difference.
@@ -359,7 +379,7 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
     const own = OVERVIEW_LABELS[id] ?? {};
     return `<li data-box="ov-${id}">${slot(p?.fromTech ?? id.split('-to-')[0], plate, own.from ?? short(p?.from))}<span class="to">to</span>${slot(p?.toTech ?? id.split('-to-')[1], plate, own.to ?? short(p?.to))}${num}</li>`;
   };
-  const col = (title, ids) => `<div class="col"><h2>${esc(title)}</h2><ul>${ids.map(line).join('')}</ul></div>`;
+  const col = (lists) => `<div class="col">${lists.map(([title, ids]) => `<h2>${esc(title)}</h2><ul>${ids.map(line).join('')}</ul>`).join('')}</div>`;
   const body = `<style>
 .ov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:${tight ? 10 : 20}px ${20}px;margin-top:${squeezed ? 0 : packed ? 4 : tight ? 8 : 18}px}
 .col{background:var(--card);border:1px solid var(--card-line);border-radius:${T.radius.panel}px;padding:${packed ? '0 18px' : crowded ? '3px 18px 0' : densest ? '6px 18px 2px' : denser ? '8px 18px 4px' : '12px 18px 6px'};color:var(--ink)}
@@ -377,10 +397,10 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
 <div class="mid" style="padding:${denser ? 0 : dense ? 6 : 14}px 0 ${denser ? 0 : dense ? 6 : 14}px">
 <h1 data-box="head" style="font-size:${squeezed ? 20 : packed ? 24 : crowded ? 28 : densest ? 32 : denser ? 36 : 42}px">${verified} verified migrations, from web to mobile.</h1>
 <div class="ov" data-box="grid">
-${GROUPS[0].map(([t, ids]) => col(t, ids)).join('\n')}
+${GROUPS[0].map(col).join('\n')}
 </div>
 <div class="ov" style="margin-top:${crowded ? 0 : densest ? 3 : dense ? 6 : 10}px">
-${GROUPS[1].map(([t, ids]) => col(t, ids)).join('\n')}
+${GROUPS[1].map(col).join('\n')}
 </div>
 </div>${foot('Numbers are checks, page states or screens that match, from attested runs in the proof ledger.')}`;
   return { html: page(body, { ...size }), claims, text: [] };

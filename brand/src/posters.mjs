@@ -187,6 +187,7 @@ export const KINDS = [
       { from: 'aspnet-webapi', fromLabel: 'ASP.NET Web API 2', to: ['aspnet-core'], packs: ['aspnet-webapi2-to-aspnet-core'] },
       { from: 'express', fromLabel: 'Express 4', to: ['express'], toLabels: ['Express 5'], packs: ['express4-to-express5'] },
       { from: 'mongoose', fromLabel: 'Mongoose', to: ['prisma'], toLabels: ['Prisma'], packs: ['mongoose-to-prisma'] },
+      { from: 'sequelize', fromLabel: 'Sequelize', to: ['drizzle'], toLabels: ['Drizzle'], packs: ['sequelize-to-drizzle'] },
     ],
   },
   {
@@ -332,6 +333,7 @@ const OVERVIEW_LABELS = {
   'express4-to-express5': { from: 'Express 4', to: 'Express 5' },
   // the catalogue's framework ids are lower case; the overview shows the library names
   'mongoose-to-prisma': { from: 'Mongoose', to: 'Prisma' },
+  'sequelize-to-drizzle': { from: 'Sequelize', to: 'Drizzle' },
 };
 
 /** The overview: every verified migration by kind, in one poster. */
@@ -343,7 +345,7 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
   const GROUPS = [
     [
       [['Web frontend', ['vue-to-react', 'angular-to-react', 'angular-to-vue', 'angularjs-to-react', 'angularjs-to-angular', 'angularjs-to-vue', 'jquery-to-react', 'jquery-to-vue', 'html-to-react', 'backbone-to-react', 'ember-to-react', 'react-to-svelte']]],
-      [['Backend and API', ['express-to-fastify', 'express-to-hono', 'express-to-nestjs', 'nextjs-api-to-express', 'nextjs-api-to-fastify', 'nextjs-api-to-hono', 'spring-to-ktor', 'express-to-fastapi', 'spring-to-fastapi', 'django-to-nestjs', 'django-to-laravel']]],
+      [['Backend and API', ['express-to-fastify', 'express-to-hono', 'express-to-nestjs', 'nextjs-api-to-express', 'nextjs-api-to-fastify', 'nextjs-api-to-hono', 'spring-to-ktor', 'express-to-fastapi', 'spring-to-fastapi', 'django-to-nestjs', 'django-to-laravel', 'sequelize-to-drizzle']]],
       [['Backend, to Rust and Go', ['express-to-axum', 'spring-to-axum', 'django-to-axum', 'flask-to-axum', 'laravel-to-axum', 'rails-to-axum', 'fastapi-to-axum', 'express-to-go', 'spring-to-go', 'laravel-to-go', 'django-to-go', 'rails-to-go']]],
     ],
     [
@@ -355,7 +357,8 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
       [
         ['Mobile', ['expo-to-swiftui', 'expo-to-compose', 'expo-to-flutter', 'flutter-to-expo', 'android-views-to-compose', 'android-views-to-flutter', 'react-native-to-expo', 'xamarin-forms-to-maui']],
         // a thirteenth row in "Backend and API" pushed the first grid row into the headline and the footer: the two backend
-        // upgrades (same language, new major or new platform) share the shorter Mobile column
+        // upgrades (same language, new major or new platform) share the shorter Mobile column. A fourth upgrade made that column
+        // thirteen rows and pushed the headline into the lockup, so sequelize-to-drizzle takes the twelfth row of "Backend and API"
         ['Backend, upgrades', ['aspnet-webapi2-to-aspnet-core', 'express4-to-express5', 'mongoose-to-prisma']],
       ],
     ],

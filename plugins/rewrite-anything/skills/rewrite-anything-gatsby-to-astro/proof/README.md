@@ -1,7 +1,8 @@
 # Proof
 
 One application, the lumen blog starter (Gatsby 5.14.6) at `e112818`, moved to Astro as a static site. Pre-registered in
-[PREREG.md](PREREG.md): the pages by the web proof ([examples/lumen](../examples/lumen)).
+[PREREG.md](PREREG.md): the pages by the web proof ([examples/lumen](../examples/lumen)) and, since amendment 2, every address by
+the API proof ([examples/api-gatsby-to-astro](../../../examples/api-gatsby-to-astro)).
 
 Status: experimental until the ledger runs on `main` (`rwa ledger show gatsby-to-astro`).
 
@@ -22,12 +23,29 @@ got there: [PORT-LOG.md](PORT-LOG.md).
 Passing all three: `post-footer` on both viewports and `post-no-tags` on the desktop. Every other result fails for one of the two
 known differences below: the avatar markup (structure, the 12 states with the sidebar on both viewports, 24 results) and the
 markdown photograph (pixels, inside the photograph only: 1 to 29 px on 5 desktop results, 970 to 6,796 px on 4 phone results).
-The earlier 9 px of the desktop tag list are gone (PORT-LOG.md, entry 18). Planted defects ([DEFECTS.md](DEFECTS.md), run
+The earlier 9 px of the desktop tag list are gone (PORT-LOG.md, entry 18). Planted web defects ([DEFECTS.md](DEFECTS.md), run
 [51279071063](https://github.com/farisbasha/rewrite-anything/actions/runs/51279071063)): 9 of 10 caught by a comparator, 1 by the
-capture stopping, none missed. The pack stays experimental.
+capture stopping, none missed. The pack stays experimental: `verified` needs both proofs (PREREG.md, amendment 2).
 
 Earlier: run [51205082803](https://github.com/farisbasha/rewrite-anything/actions/runs/51205082803) (16 states), 0 of 32: structure
 8, pixels 21, console 32.
+
+## API proof (hosted run [51317863087](https://github.com/farisbasha/rewrite-anything/actions/runs/51317863087), 23 Dec 2026: 2 of 103, fail)
+
+Branch `astro-2-api` (`7312d30`), the 103 addresses of PREREG.md amendment 2, `failOn: none` for the report; noise floor 0 of 103
+(the original against itself). Report: [examples/api-gatsby-to-astro/results](../../../examples/api-gatsby-to-astro/results).
+
+| Requests | Result | Why |
+|---|---|---|
+| `/sitemap-index.xml`, `/sitemap-0.xml` | pass (2) | the sitemap entries carry gatsby-plugin-sitemap's `changefreq` and `priority` (plugins.01) |
+| `/no-such-page/`, `/posts/no-such-post` | close (2) | 404 on both sides; the 404 page's facts differ (the avatar's image addresses) |
+| 35 resized images at `/static/<md5>/<digest>/<name>.<ext>` | fail: 404 | Astro writes its images at `/_astro/` (images.03, known difference) |
+| `/manifest.webmanifest`, the favicon and 8 icons | fail: 404 | gatsby-plugin-manifest is not ported |
+| 53 pages (26 with and 26 without the trailing slash, and `/`) | fail: facts differ | every page names the avatar, whose `src`, `srcset` and `<source>` addresses differ by images.03; the run keeps only the first 4,000 characters of each body, so whether anything else differs was not read out |
+| `/rss.xml` | fail: body differs | `@astrojs/rss` writes other namespaces and elements than gatsby-plugin-feed's `rss` package |
+
+Earlier: run [51310289854](https://github.com/farisbasha/rewrite-anything/actions/runs/51310289854), 1 of 103 (before the sitemap
+options).
 
 ## Known difference: GatsbyImage's markup (rule images.07)
 
@@ -50,7 +68,6 @@ Matching them would mean shipping Gatsby's image files or its sharp version, whi
 
 ## Not covered
 
-- Every address that is not a page (feed, sitemaps, manifest, icons, image files): no API proof in this first application.
 - MDX, `GATSBY_` environment variables and client-only routes: the sample has none.
 - Pages without JavaScript, dark mode from the system setting, scrolling (except the end of one post, `post-footer`), hover, focus, animations.
 - Code highlighting and responsive iframes (configured, no content uses them); tag and category pages beyond one page.

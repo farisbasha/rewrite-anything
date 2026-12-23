@@ -1,0 +1,11 @@
+{
+  "schema": 0,
+  "id": "gatsby-to-astro",
+  "title": "Lumen blog: Gatsby 5 to Astro 7 (static output), every address",
+  "pack": "gatsby-to-astro",
+  "config": "../../packs/gatsby-to-astro/examples/lumen/lumen.api.json",
+  "newImage": "rwa-gatsby-astro",
+  "portDir": "../../packs/gatsby-to-astro/examples/lumen/port",
+  "outDir": "results",
+  "failOn": "any"
+}

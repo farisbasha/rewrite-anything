@@ -1,0 +1,79 @@
+{
+  "schema": "rewrite-anything/seeded-defect-patches@0",
+  "root": ".",
+  "defects": [
+    {
+      "id": "a-feed-order",
+      "defect": "Feed items oldest first.",
+      "file": "src/pages/rss.xml.ts",
+      "old": "const items = (await posts()).map((n) => ({",
+      "new": "const items = (await posts()).reverse().map((n) => ({",
+      "expectedCaught": true
+    },
+    {
+      "id": "a-feed-link-slash",
+      "defect": "Feed item links end in a slash.",
+      "file": "src/pages/rss.xml.ts",
+      "old": "    link: site.url + n.path,",
+      "new": "    link: `${site.url + n.path}/`,",
+      "expectedCaught": true
+    },
+    {
+      "id": "a-sitemap-no-tags",
+      "defect": "/tags/ is missing from the sitemap.",
+      "file": "astro.config.mjs",
+      "old": "sitemap({ filter: (page) => !/\\/404\\/?$/.test(new URL(page).pathname), changefreq",
+      "new": "sitemap({ filter: (page) => !/\\/404\\/?$/.test(new URL(page).pathname) && new URL(page).pathname !== '/tags/', changefreq",
+      "expectedCaught": true
+    },
+    {
+      "id": "a-page-path",
+      "defect": "The second index page at /page/2 instead of /page/1.",
+      "file": "src/lib/site.ts",
+      "old": "const paginationPath = (base: string, page: number) => [base === '/' ? '' : base, 'page', page].join('/');",
+      "new": "const paginationPath = (base: string, page: number) => [base === '/' ? '' : base, 'page', page + 1].join('/');",
+      "expectedCaught": true
+    },
+    {
+      "id": "a-tag-path",
+      "defect": "Tag pages at the tag itself (spaces and capitals; served URL-encoded) instead of kebab-case.",
+      "file": "src/lib/site.ts",
+      "old": "    for (const p of paginate(`/tag/${toKebabCase(fieldValue)}`, list, limit))",
+      "new": "    for (const p of paginate(`/tag/${fieldValue}`, list, limit))",
+      "expectedCaught": true
+    },
+    {
+      "id": "a-no-description",
+      "defect": "Pages without their meta description.",
+      "file": "src/components/meta/Meta.astro",
+      "old": "<meta name=\"description\" content={d} />",
+      "new": "",
+      "expectedCaught": true
+    },
+    {
+      "id": "a-no-target",
+      "defect": "Sidebar contact links without target=\"_blank\".",
+      "file": "src/components/sidebar-contacts/sidebar-contacts.tsx",
+      "old": "                  <a\n                    target=\"_blank\"\n",
+      "new": "                  <a\n",
+      "expectedCaught": true
+    },
+    {
+      "id": "a-image-relative",
+      "defect": "The social image meta without the site address.",
+      "file": "src/pages/[...path].astro",
+      "old": "socialImage = url + (await image({ src: data.socialImage })).src;",
+      "new": "socialImage = (await image({ src: data.socialImage })).src;",
+      "expectedCaught": true
+    },
+    {
+      "id": "a-drafts",
+      "defect": "Drafts not filtered out of the feed.",
+      "file": "src/lib/site.ts",
+      "old": "n.entry.data.template === 'post' && n.entry.data.draft !== true",
+      "new": "n.entry.data.template === 'post'",
+      "expectedCaught": false,
+      "missReason": "The sample has no draft post: the feed is the same with or without the filter (PREREG.md, amendment 2)."
+    }
+  ]
+}

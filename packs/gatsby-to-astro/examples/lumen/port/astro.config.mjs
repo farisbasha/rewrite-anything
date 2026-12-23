@@ -15,7 +15,11 @@ export default defineConfig({
   site: config.url,
   trailingSlash: 'always',
   build: { format: 'directory' },
-  integrations: [react(), sitemap({ filter: (page) => !/\/404\/?$/.test(new URL(page).pathname) })],
+  // gatsby-plugin-sitemap's default serialize writes `changefreq: daily` and `priority: 0.7` on every entry (pack rule plugins.01)
+  integrations: [
+    react(),
+    sitemap({ filter: (page) => !/\/404\/?$/.test(new URL(page).pathname), changefreq: 'daily', priority: 0.7 }),
+  ],
   markdown: { remarkPlugins: [remarkGatsby] },
   vite: {
     resolve: { alias: { '@': path.join(root, 'src') } },

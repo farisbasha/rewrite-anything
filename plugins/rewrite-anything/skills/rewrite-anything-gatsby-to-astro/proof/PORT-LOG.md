@@ -111,6 +111,20 @@ The lumen blog (Gatsby 5.14.6, `e112818`) to Astro 7.5 as a static site. Written
     Planted defects, run [51279071063](https://github.com/farisbasha/rewrite-anything/actions/runs/51279071063) (same commit):
     9 caught by a comparator (w-no-tags now on `post-footer`, w-avatar-square on both viewports), 1 by the capture stopping,
     none missed (DEFECTS.md).
+20. Pre-registration amendment 2 (committed before the rig): the API proof of every address, with `gatsby-to-nextjs`'s address list
+    and normaliser copied unchanged (same original, same pin), and a rig under `examples/api-gatsby-to-astro/` (the same static
+    host for both sides; the port built in its image on Node 22.24). First hosted run
+    [51310289854](https://github.com/farisbasha/rewrite-anything/actions/runs/51310289854): 1 of 103 (`/sitemap-index.xml`). The
+    sitemap's 27 entries were the same addresses but without `<changefreq>daily</changefreq><priority>0.7</priority>`, which
+    gatsby-plugin-sitemap's default `serialize` writes; `@astrojs/sitemap` takes both as options. -> plugins.01. Second run
+    [51317863087](https://github.com/farisbasha/rewrite-anything/actions/runs/51317863087) (`7312d30`): **2 of 103** (both
+    sitemaps), 2 close (the two unknown addresses: 404 on both sides, facts differ), 99 fail: 45 answer 404 on the port (the 35
+    resized images at Gatsby's `/static/<md5>/<digest>/` addresses, images.03; the manifest, the favicon and 8 icons:
+    gatsby-plugin-manifest is not ported), 53 pages whose facts differ (every page names the avatar, whose image addresses differ
+    by images.03; the run's exchanges keep only the first 4,000 characters of a body, so whether anything else differs was not
+    read out), and the feed (`@astrojs/rss` writes other namespaces than gatsby-plugin-feed's `rss` package). Noise floor 0 of 103.
+    Planted API defects: a-tag-path did not build as first written (`encodeURIComponent` in a route parameter) and is planted as the
+    raw tag instead, which is served URL-encoded, as registered; a-sitemap-no-tags was re-anchored after the sitemap change.
 
 ## Turned into rules
 
@@ -129,3 +143,4 @@ The lumen blog (Gatsby 5.14.6, `e112818`) to Astro 7.5 as a static site. Written
 - images.09: from entries 17 and 18
 - images.08: link to the widest entry, from entry 18
 - islands.08: from entry 18
+- plugins.01: changefreq and priority, from entry 20

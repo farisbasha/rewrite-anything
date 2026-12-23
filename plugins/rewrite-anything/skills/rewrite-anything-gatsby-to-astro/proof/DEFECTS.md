@@ -42,6 +42,32 @@ judges it), **none missed**.
 - **w-avatar-square on `theme-dark`.** Not caught there on either viewport: the squared corners are not drawn differently on the
   dark background (not looked into further). Every other state with the sidebar catches it.
 
+## API defects (PREREG.md, amendment 2)
+
+Hosted runs of "API seeded defects (hosted)" on the branch `astro-2-api`, script `scripts/api-proof/mutants.mjs`, table
+`examples/api-gatsby-to-astro/rig/mutants.json`: [51317927440](https://github.com/farisbasha/rewrite-anything/actions/runs/51317927440)
+(all nine) and [51320148286](https://github.com/farisbasha/rewrite-anything/actions/runs/51320148286) (a-sitemap-no-tags alone, after its patch text was re-anchored). The unchanged port's run has 146
+findings (the API proof fails, README.md), and a defect counts only by findings beyond those. The API proof reports one body finding
+per request, so a defect that changes only requests the unchanged port already fails is "already failing in control": no evidence
+either way.
+
+| Id | Defect | Result | Findings beyond the unchanged port |
+|---|---|---|---|
+| a-feed-order | feed items oldest first | already failing in control | none: `/rss.xml` already differs (another feed writer) |
+| a-feed-link-slash | feed item links end in a slash | already failing in control | none: `/rss.xml` already differs |
+| a-sitemap-no-tags | `/tags/` missing from the sitemap | caught | 1: `/sitemap-0.xml` (which the unchanged port now passes) |
+| a-page-path | the second index page at `/page/2` | caught | 3 (the first: `GET /page/1` answers 404) |
+| a-tag-path | tag pages at the raw tag (served URL-encoded) | caught | 25 (the first: `GET /tag/architecture` answers 404) |
+| a-no-description | pages without their meta description | already failing in control | none: every page's facts already differ (the avatar's image addresses) |
+| a-no-target | sidebar contact links without `target="_blank"` | already failing in control | none: same pages |
+| a-image-relative | the social image meta without the site address | already failing in control | none: same pages |
+| a-drafts | drafts not filtered out of the feed | expected miss (already failing in control) | none: the sample has no draft, and the feed already differs |
+
+**3 caught** (a-sitemap-no-tags, a-page-path, a-tag-path: each changes an address or a file the unchanged port gets right),
+**6 already failing in control** (no evidence either way: the feed and every page already differ), of which a-drafts was the
+registered miss. None missed. The page-level defects can only count once the pages' facts match, which needs the image addresses
+(images.03).
+
 ## History
 
 Run [51205088344](https://github.com/farisbasha/rewrite-anything/actions/runs/51205088344) (`59a3df3`, 16 states, before

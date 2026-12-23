@@ -1,0 +1,61 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "gatsby-to-astro",
+  "original": {
+    "repo": "https://github.com/alxshelepenok/lumen",
+    "sha": "e112818e95f28d74846565df380381b8ea534baf"
+  },
+  "kind": "prove",
+  "mode": "web",
+  "surface": "web",
+  "recorded": "2026-12-23T16:02:09.225Z",
+  "result": "pass",
+  "run": {
+    "id": "51370405710",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/51370405710",
+    "workflow": "Web proof (hosted)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "35167f49ef757ad3b8091b81ca68cbcd25ce2c38"
+  },
+  "port": {
+    "sha": "35167f49ef757ad3b8091b81ca68cbcd25ce2c38",
+    "tree": "1f47062e38a49f3420e79e30c0a8edf8571033a0"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "db8b634b73293547f60563a961abd590673e1469ee0b364e1827e52eaae6008a",
+    "verdict": "pass",
+    "generated": "2026-12-23T16:00:41.820Z"
+  },
+  "stack": [
+    {
+      "id": "astro",
+      "version": "7.5.3"
+    },
+    {
+      "id": "react",
+      "version": "19.3.1"
+    },
+    {
+      "id": "chrome",
+      "version": "Google Chrome 159.0.8154.58"
+    },
+    {
+      "id": "node",
+      "version": "v22.24.0"
+    },
+    {
+      "id": "runner",
+      "version": "ubuntu26 20261214.36.1"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:db8b634b73293547f60563a961abd590673e1469ee0b364e1827e52eaae6008a"
+  },
+  "waivers": 0
+}

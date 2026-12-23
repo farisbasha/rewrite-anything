@@ -1,0 +1,66 @@
+/* The port's one stylesheet. src/index.tsx imports sanitize.css first and this file after it (cascade.02). */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* theme.01: src/styles/theme/themes.ts, value for value. theme.05: the values the original computed from the theme at render
+     time with rgba$1,0.2) (focus rings) and rgba$1,0.75) (nav bar behind the blur). */
+  :root {
+    --primary: rgba(215, 113, 88, 1);
+    --text: rgba(58, 52, 51, 1);
+    --text-secondary: rgba(58, 52, 51, 0.7);
+    --background: rgba(255, 255, 255, 1);
+    --background-variant: rgba(251, 249, 249, 1);
+    --border: rgba(58, 52, 51, 0.12);
+    --border-light: rgba(58, 52, 51, 0.05);
+    --primary-ring: rgba(215, 113, 88, 0.2);
+    --background-nav: rgba(255, 255, 255, 0.75);
+  }
+  .dark {
+    --primary: rgba(220, 120, 95, 1);
+    --text: rgba(241, 233, 231, 1);
+    --text-secondary: rgba(241, 233, 231, 0.6);
+    --background: rgba(0, 0, 0, 1);
+    --background-variant: rgba(28, 26, 26, 1);
+    --border: rgba(241, 233, 231, 0.15);
+    --border-light: rgba(241, 233, 231, 0.05);
+    --primary-ring: rgba(220, 120, 95, 0.2);
+    --background-nav: rgba(0, 0, 0, 0.75);
+  }
+
+  /* theme.06: the rules of the original's createGlobalStyle (src/styles/global-styles.ts) */
+  html,
+  body {
+    height: 100%;
+    width: 100%;
+    line-height: 1.5;
+  }
+
+  body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    padding-top: 4rem; /* StyleConstants.NAV_BAR_HEIGHT */
+    background-color: var(--background);
+  }
+
+  body.fontLoaded {
+    font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  p,
+  label {
+    line-height: 1.5em;
+  }
+
+  input,
+  select,
+  button {
+    font-family: inherit;
+    font-size: inherit;
+  }
+
+  .icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}

@@ -6,12 +6,12 @@ its 13 class components ported to function components with hooks, checked with `
 
 Status: computed from the ledger. The ledger run from `main` (51208114412) passes 42 of 42 results (structure, replica at 0 px, console;
 noise floor 0 px): [proof/README.md](../../proof/README.md). Two of the 42 (`editor-invalid`, both viewports) compare the
-original's own crash on the editor's error response, not the error list its row names. Planted defects: 4 of 8 caught
-([proof/DEFECTS.md](../../proof/DEFECTS.md)).
+original's own crash on the editor's error response, not the error list its row names. Four states added later (PREREG
+amendments 2 and 3) pass on the branch, 50 of 50. Planted defects: 7 of 8 caught ([proof/DEFECTS.md](../../proof/DEFECTS.md)).
 
 ## What is compared
 
-The 21 states of [flow.json](flow.json) at a phone and a desktop size: the reasons are the rows of the pre-registration. The
+The 25 states of [flow.json](flow.json) at a phone and a desktop size: the reasons are the rows of the pre-registration. The
 original is built from its pinned commit by [build-original.sh](build-original.sh) with the committed lockfile, two recorded line
 changes (the API root, the stylesheet link) and the archived stylesheet in [assets/](assets/). The data comes from
 [mock-api/](mock-api/), offline and stateless.

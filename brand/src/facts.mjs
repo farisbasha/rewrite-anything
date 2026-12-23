@@ -30,6 +30,9 @@ export const TECH = {
   'react-web': 'react',
   'react-class': 'react',
   'react-hooks': 'react',
+  // no Remix or React Router logo in the tech layer: both are React frameworks, the labels say which
+  remix: 'react',
+  'react-router7': 'react',
   'react-native-expo': 'expo',
   expo: 'expo',
   'jetpack-compose': 'jetpack-compose',

@@ -4,7 +4,7 @@ The RealWorld Conduit app of GoThinkster (React 16.14, Redux, react-redux 5 `con
 its 13 class components ported to function components with hooks, checked with `rwa web compare` in the same browser. Pack:
 [packs/class-components-to-hooks](../..). The contract of this folder is [docs/web-proofs.md](../../../../docs/web-proofs.md).
 
-Status: experimental. A hosted run of the port's branch (51172506630) passes 42 of 42 results (structure, replica at 0 px, console;
+Status: computed from the ledger. The ledger run from `main` (51208114412) passes 42 of 42 results (structure, replica at 0 px, console;
 noise floor 0 px): [proof/README.md](../../proof/README.md). Two of the 42 (`editor-invalid`, both viewports) compare the
 original's own crash on the editor's error response, not the error list its row names. Planted defects: 4 of 8 caught
 ([proof/DEFECTS.md](../../proof/DEFECTS.md)).

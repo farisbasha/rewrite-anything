@@ -1,0 +1,15 @@
+/* Brand colours of the original's src/css/custom.css (theme.03): the link and primary colour per mode. */
+:root {
+  --sl-color-accent: #7fa8f1;
+  --sl-color-text-accent: #7fa8f1;
+}
+:root[data-theme='light'] {
+  --sl-color-accent: #1554b7;
+  --sl-color-text-accent: #1554b7;
+}
+
+/* theme.04: the site's fonts (custom.css body and code, loaded from the Google Fonts stylesheet of docusaurus.config.js) */
+:root {
+  --sl-font: 'Source Sans Pro', sans-serif;
+  --sl-font-mono: 'IBM Plex Mono', monospace;
+}

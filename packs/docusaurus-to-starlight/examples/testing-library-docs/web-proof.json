@@ -1,0 +1,42 @@
+{
+  "schema": 0,
+  "id": "docusaurus-to-starlight-testing-library-docs",
+  "title": "Testing Library docs: Docusaurus 2 to Astro Starlight",
+  "pack": "docusaurus-to-starlight",
+  "from": {
+    "framework": "docusaurus",
+    "version": "2.0"
+  },
+  "to": {
+    "framework": "starlight",
+    "version": "0.43"
+  },
+  "original": {
+    "repo": "https://github.com/testing-library/testing-library-docs",
+    "sha": "1f73e6ed196041116d5b924a375651c3c0344c5f"
+  },
+  "flow": "flow.json",
+  "devices": [
+    "galaxy-a22-5g",
+    "desktop-1280"
+  ],
+  "portDir": "port",
+  "buildOriginal": "build-original.sh",
+  "buildPort": "build-port.sh",
+  "pageChecks": {
+    "console": true
+  },
+  "failOn": "none",
+  "stack": [
+    {
+      "id": "astro",
+      "version": "7",
+      "package": "astro"
+    },
+    {
+      "id": "starlight",
+      "version": "0.43",
+      "package": "@astrojs/starlight"
+    }
+  ]
+}

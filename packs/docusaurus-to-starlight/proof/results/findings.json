@@ -1,0 +1,189 @@
+{
+  "schema": "rewrite-anything/api-findings@0",
+  "generated": "2026-12-23T18:57:03.880Z",
+  "title": "Testing Library docs: Docusaurus 2 to Astro Starlight, every address",
+  "verdict": "fail",
+  "old": {
+    "name": "docusaurus",
+    "baseUrl": "http://127.0.0.1:18131"
+  },
+  "new": {
+    "name": "starlight",
+    "baseUrl": "http://127.0.0.1:18132"
+  },
+  "totals": {
+    "requests": 207,
+    "findings": {
+      "high": 0,
+      "medium": 6,
+      "low": 0
+    },
+    "noise": 0,
+    "cascade": 0,
+    "waived": 0
+  },
+  "noiseFloor": {
+    "runs": 1,
+    "total": 207,
+    "differing": 0,
+    "steps": [],
+    "ids": []
+  },
+  "howToLoop": "Fix the findings in order (they are sorted by severity), start the NEW backend again, run the same command, and compare. A finding keeps the same id until it is fixed. Cascades go away when the request they depend on is fixed. Do not edit OLD.",
+  "nextActions": [
+    {
+      "id": "response:a001:value",
+      "severity": "medium",
+      "fix": "Return the body docusaurus returns: \"document title: Testing Library | Testing Library\\ntitle: \\nh2 #: Testing Library\\ntext: Simple and complete testing ut...."
+    },
+    {
+      "id": "response:a002:value",
+      "severity": "medium",
+      "fix": "Return the body docusaurus returns: \"document title: Blog | Testing Library\\ntitle: \\nh2 #: Testing Library Updates: new release, github org, open collectiv...."
+    },
+    {
+      "id": "response:a006:value",
+      "severity": "medium",
+      "fix": "Return the body docusaurus returns: \"document title: Archive | Testing Library\\ntitle: \\nh3 #: 2018\\nlink: December 29, 2018 - New Site -> /blog/2018/12/29/...."
+    },
+    {
+      "id": "response:a067:value",
+      "severity": "medium",
+      "fix": "Return the body docusaurus returns: \"document title: Nightwatch Testing Library | Testing Library\\ntitle: Nightwatch Testing Library\\nlink: nightwatch-testi...."
+    },
+    {
+      "id": "response:a106:value",
+      "severity": "medium",
+      "fix": "Return the body docusaurus returns: \"document title: Testcafe Testing Library | Testing Library\\ntitle: Testcafe Testing Library\\nh2 #introduction: Introduc...."
+    },
+    {
+      "id": "response:a205:value",
+      "severity": "medium",
+      "fix": "Return the body docusaurus returns: \"document title: Search the documentation | Testing Library\\ntitle: Search the documentation\\nlink:  -> https://www.algo...."
+    }
+  ],
+  "findings": [
+    {
+      "id": "response:a001:value",
+      "area": "response",
+      "step": "a001",
+      "repro": {
+        "method": "GET",
+        "path": "/",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "category": "value",
+      "severity": "medium",
+      "summary": "GET /: body text differs (\"document title: Testing Library | Testing Library\ntitle: Tes...\" vs \"document title: Testing Library | Testing Library\ntitle: \nh2...\")",
+      "fixHint": "Return the body docusaurus returns: \"document title: Testing Library | Testing Library\\ntitle: \\nh2 #: Testing Library\\ntext: Simple and complete testing ut....",
+      "evidence": {
+        "old": "document title: Testing Library | Testing Library\ntitle: \nh2 #: Testing Library\ntext: Simple and complete testing utilities that encourage good testing practice...",
+        "new": "document title: Testing Library | Testing Library\ntitle: Testing Library\ntext: Simple and complete testing utilities that encourage good testing practices\nlink:..."
+      }
+    },
+    {
+      "id": "response:a002:value",
+      "area": "response",
+      "step": "a002",
+      "repro": {
+        "method": "GET",
+        "path": "/blog",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "category": "value",
+      "severity": "medium",
+      "summary": "GET /blog: body text differs (\"document title: Blog | Testing Library\ntitle: Blog\nh2 #: Tes...\" vs \"document title: Blog | Testing Library\ntitle: \nh2 #: Testing...\")",
+      "fixHint": "Return the body docusaurus returns: \"document title: Blog | Testing Library\\ntitle: \\nh2 #: Testing Library Updates: new release, github org, open collectiv....",
+      "evidence": {
+        "old": "document title: Blog | Testing Library\ntitle: \nh2 #: Testing Library Updates: new release, github org, open collective, and twitter account\ntext: April 25, 2019...",
+        "new": "document title: Blog | Testing Library\ntitle: Blog\nh2 #: Testing Library Updates: new release, github org, open collective, and twitter account\ntext: April 25, ..."
+      }
+    },
+    {
+      "id": "response:a006:value",
+      "area": "response",
+      "step": "a006",
+      "repro": {
+        "method": "GET",
+        "path": "/blog/archive",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "category": "value",
+      "severity": "medium",
+      "summary": "GET /blog/archive: body text differs (\"document title: Archive | Testing Library\ntitle: Archive\nh3 ...\" vs \"document title: Archive | Testing Library\ntitle: \nh3 #: 2018...\")",
+      "fixHint": "Return the body docusaurus returns: \"document title: Archive | Testing Library\\ntitle: \\nh3 #: 2018\\nlink: December 29, 2018 - New Site -> /blog/2018/12/29/....",
+      "evidence": {
+        "old": "document title: Archive | Testing Library\ntitle: \nh3 #: 2018\nlink: December 29, 2018 - New Site -> /blog/2018/12/29/new-site\ntext: December 29, 2018 - New Site\n...",
+        "new": "document title: Archive | Testing Library\ntitle: Archive\nh3 #: 2019\nlink: April 25, 2019 - Testing Library Updates: new release, github org, open collective, an..."
+      }
+    },
+    {
+      "id": "response:a067:value",
+      "area": "response",
+      "step": "a067",
+      "repro": {
+        "method": "GET",
+        "path": "/docs/nightwatch-testing-library/intro",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "category": "value",
+      "severity": "medium",
+      "summary": "GET /docs/nightwatch-testing-library/intro: body text differs (\"document title: Nightwatch Testing Library | Testing Library...\" vs \"document title: Nightwatch Testing Library | Testing Library...\")",
+      "fixHint": "Return the body docusaurus returns: \"document title: Nightwatch Testing Library | Testing Library\\ntitle: Nightwatch Testing Library\\nlink: nightwatch-testi....",
+      "evidence": {
+        "old": "document title: Nightwatch Testing Library | Testing Library\ntitle: Nightwatch Testing Library\nlink: nightwatch-testing-library -> https://github.com/testing-li...",
+        "new": "document title: Nightwatch Testing Library | Testing Library\ntitle: Nightwatch Testing Library\nlink: nightwatch-testing-library -> https://github.com/testing-li..."
+      }
+    },
+    {
+      "id": "response:a106:value",
+      "area": "response",
+      "step": "a106",
+      "repro": {
+        "method": "GET",
+        "path": "/docs/testcafe-testing-library/intro",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "category": "value",
+      "severity": "medium",
+      "summary": "GET /docs/testcafe-testing-library/intro: body text differs (\"document title: Testcafe Testing Library | Testing Library\nt...\" vs \"document title: Testcafe Testing Library | Testing Library\nt...\")",
+      "fixHint": "Return the body docusaurus returns: \"document title: Testcafe Testing Library | Testing Library\\ntitle: Testcafe Testing Library\\nh2 #introduction: Introduc....",
+      "evidence": {
+        "old": "document title: Testcafe Testing Library | Testing Library\ntitle: Testcafe Testing Library\nh2 #introduction: Introduction\nlink: testcafe-testing-library -> http...",
+        "new": "document title: Testcafe Testing Library | Testing Library\ntitle: Testcafe Testing Library\nh2 #introduction: Introduction\nlink: testcafe-testing-library -> http..."
+      }
+    },
+    {
+      "id": "response:a205:value",
+      "area": "response",
+      "step": "a205",
+      "repro": {
+        "method": "GET",
+        "path": "/search",
+        "headers": {
+          "Accept": "*/*"
+        }
+      },
+      "category": "value",
+      "severity": "medium",
+      "summary": "GET /search: body text differs (\"document title: Search the documentation | Testing Library\nt...\" vs \"document title: Search the documentation | Testing Library\nt...\")",
+      "fixHint": "Return the body docusaurus returns: \"document title: Search the documentation | Testing Library\\ntitle: Search the documentation\\nlink:  -> https://www.algo....",
+      "evidence": {
+        "old": "document title: Search the documentation | Testing Library\ntitle: Search the documentation\nlink:  -> https://www.algolia.com/",
+        "new": "document title: Search the documentation | Testing Library\ntitle: Search the documentation"
+      }
+    }
+  ],
+  "unusedWaivers": [],
+  "warnings": []
+}

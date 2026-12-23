@@ -1,0 +1,22 @@
+---
+// search.03: the search page of @docusaurus/theme-search-algolia (/search?q=..., the address its opensearch.xml names), on
+// Starlight's Pagefind search: the page opens Starlight's search dialog with the query of the address.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+---
+
+<StarlightPage frontmatter={{ title: 'Search the documentation', template: 'splash', pagefind: false }}>
+  <script>
+    const q = new URLSearchParams(location.search).get('q');
+    if (q) {
+      const open = document.querySelector<HTMLButtonElement>('site-search button[data-open-modal]');
+      open?.click();
+      const fill = () => {
+        const input = document.querySelector<HTMLInputElement>('site-search .pagefind-ui__search-input');
+        if (!input) return void requestAnimationFrame(fill);
+        input.value = q;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      };
+      fill();
+    }
+  </script>
+</StarlightPage>

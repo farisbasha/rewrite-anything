@@ -1,0 +1,29 @@
+---
+// pages.01 and pages.05 (the page's own <h1> becomes Starlight's page title): the original's users page (src/pages/users.js).
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import site from '../generated/site.json';
+import '../styles/site.css';
+// pages.07: the original page sets no title, so its document title is the site's ("Testing Library | Testing Library");
+// StarlightPage takes the visible title for it unless `head` gives one
+---
+
+<StarlightPage frontmatter={{ title: 'Who is Using This?', head: [{ tag: 'title', content: 'Testing Library | Testing Library' }], template: 'splash', pagefind: false }}>
+  <div class="tl-page not-content">
+    <div class="mainContainer">
+      <div>
+        <div class="showcaseSection">
+          <div class="prose">
+            <p>This project is used by many folks</p>
+          </div>
+          <div class="logos">
+            {site.users.map((u) => (
+              <a href={u.infoLink}><img src={u.lightImage} alt={u.caption} title={u.caption} /></a>
+            ))}
+          </div>
+          <p>Are you using this project?</p>
+          <a href="https://github.com/testing-library/testing-library-docs/edit/main/docusaurus.config.js" class="button button--primary button--outline">Add your company</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</StarlightPage>

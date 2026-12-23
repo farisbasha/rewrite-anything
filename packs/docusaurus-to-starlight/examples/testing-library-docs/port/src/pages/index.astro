@@ -1,0 +1,148 @@
+---
+// pages.01: the original's home page (src/pages/index.js) inside a Starlight splash page: the hero carries the title,
+// tagline and "Get Started" of HomeSplash (its logo is hidden by the original's CSS, .projectLogo { display: none });
+// the sections below keep the original's markup, class names and CSS (src/styles/site.css).
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import Container from '../components/Container.astro';
+import GridBlock from '../components/GridBlock.astro';
+import site from '../generated/site.json';
+import '../styles/site.css';
+
+const pinned = site.users.filter((u) => u.pinned);
+const eco = [
+  ['react-128x128.png', 'React', 'react-testing-library/intro', 'React logo'],
+  ['vue-400x400.png', 'Vue', 'vue-testing-library/intro', 'Vue logo'],
+  ['angular-128x128.png', 'Angular', 'angular-testing-library/intro', 'Angular logo'],
+  ['svelte-logo.png', 'Svelte', 'svelte-testing-library/intro', 'Svelte logo'],
+  ['preact-128x128.png', 'Preact', 'preact-testing-library/intro', 'Preact logo'],
+  ['reason-200x200.png', 'ReasonReact', 'bs-react-testing-library/intro', 'ReasonReact logo'],
+  ['react-native-128x128.png', 'React Native', 'react-native-testing-library/intro', 'React Native logo'],
+  ['cypress-128x128.png', 'Cypress', 'cypress-testing-library/intro', 'Cypress logo'],
+  ['puppeteer-275x275.png', 'Puppeteer', 'pptr-testing-library/intro', 'Puppeteer logo'],
+  ['testcafe-128x128.jpg', 'Testcafe', 'testcafe-testing-library/intro', 'Testcafe logo'],
+  ['nightwatch-128x128.png', 'Nightwatch', 'nightwatch-testing-library/intro', 'Nightwatch logo'],
+  ['construction-128x128.png', 'And more...', 'user-event/intro', ''],
+].map(([img, name, doc, alt]) => ({
+  image: `/img/${img}`,
+  imageAlign: 'top' as const,
+  title: `<a href="/docs/${doc}">${name}</a>`,
+  imageAlt: alt,
+  imageHeight: 80,
+}));
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Testing Library',
+    description: 'Simple and complete testing utilities that encourage good testing practices',
+    template: 'splash',
+    hero: {
+      title: 'Testing Library',
+      tagline: 'Simple and complete testing utilities that encourage good testing practices',
+      actions: [{ text: 'Get Started', link: '/docs/', variant: 'secondary' }],
+    },
+  }}
+>
+  <div class="tl-page not-content">
+    <div class="mainContainer">
+      <Container background="light" padding={['top', 'bottom']}>
+        <div style="text-align: center">
+          <p><i>The more your tests resemble the way your software is used, <br />the more confidence they can give you.</i></p>
+        </div>
+      </Container>
+      <Container padding={['bottom', 'top']}>
+        <GridBlock
+          align="center"
+          layout="twoColumn"
+          contents={[
+            { content: '<p>Tests only break when your app breaks, not implementation details</p>', image: '/img/wrench-128x128.png', imageAlign: 'top', title: 'Write Maintainable Tests', imageAlt: '', imageWidth: 80, imageHeight: 80 },
+            { content: '<p>Interact with your app the same way as your users</p>', image: '/img/check-128x128.png', imageAlign: 'top', title: 'Develop with Confidence', imageAlt: '', imageWidth: 80, imageHeight: 80 },
+            { content: '<p>Built-in selectors find elements the way users do to help you write inclusive code</p>', image: '/img/tada-128x128.png', imageAlign: 'top', title: 'Accessible by Default', imageAlt: '', imageWidth: 80, imageHeight: 80 },
+          ]}
+        />
+      </Container>
+      <Container background="light" padding={['bottom', 'top']}>
+        <GridBlock
+          align="left"
+          contents={[
+            {
+              content:
+                "<h2>The Problem</h2><ul><li>You want tests for your UI that avoid including implementation details and rather focus on making your tests give you the confidence for which they are intended.</li><li>You want your tests to be maintainable so refactors <em>(changes to implementation but not functionality)</em> don't break your tests and slow you and your team down.</li></ul>",
+              image: '/img/interrobang-128x128.png',
+              imageAlt: 'The problem (picture of a question mark)',
+              imageHeight: 128,
+              imageAlign: 'left',
+            },
+          ]}
+        />
+      </Container>
+      <Container padding={['bottom', 'top']}>
+        <GridBlock
+          align="left"
+          contents={[
+            {
+              image: '/img/star-128x128.png',
+              imageAlign: 'right',
+              imageAlt: 'The solution (picture of a star)',
+              imageHeight: 128,
+              content:
+                '<h2>The Solution</h2><p>The Testing Library family of libraries is a very light-weight solution for testing without all the implementation details. The main utilities it provides involve querying for nodes similarly to how users would find them. In this way, testing-library helps ensure your tests give you confidence in your UI code.</p>',
+            },
+          ]}
+        />
+      </Container>
+      <Container background="light" padding={['bottom', 'top']}>
+        <GridBlock
+          align="left"
+          contents={[
+            {
+              title: 'Guiding Principle',
+              image: '/img/trophy-128x128.png',
+              imageAlign: 'left',
+              imageAlt: 'The guiding principle (picture of a brick wall)',
+              imageHeight: 128,
+              content: '<p><em>The more your tests resemble the way your software is used, the more confidence they can give you.</em></p>',
+            },
+          ]}
+        />
+      </Container>
+      <div class="productShowcaseSection paddingBottom paddingTop">
+        <h2>Who is Using This?</h2>
+        <div class="logos">
+          {pinned.map((u) => (
+            <a href={u.infoLink}><img src={u.lightImage} alt={u.caption} title={u.caption} /></a>
+          ))}
+        </div>
+        <a class="button button--primary button--outline" href="/users">More Testing Library Users</a>
+      </div>
+      <Container padding={['bottom', 'top']}>
+        <GridBlock align="center" layout="fourColumn" contents={eco} />
+      </Container>
+      <div class="awardsSection paddingBottom paddingTop">
+        <h2>Awards</h2>
+        <Container padding={['bottom', 'top']}>
+          <GridBlock
+            align="center"
+            layout="threeColumn"
+            contents={[
+              {
+                image: '/img/impactful-contribution-award-399x544.png',
+                imageAlign: 'top',
+                imageLink: 'https://osawards.com/react/2019',
+                imageAlt: 'Winner of the Open Source Awards 2019 in the category "The most impactful contribution to the community"',
+                imageHeight: 273,
+              },
+              {
+                image: '/img/highest-satisfaction-638x574.png',
+                imageAlign: 'top',
+                imageLink: 'https://2020.stateofjs.com/en-US/awards/',
+                imageAlt: 'Winner of the State of JS 2020 award for the technology with the highest percentage of satisfied users',
+                imageHeight: 180,
+              },
+            ]}
+          />
+        </Container>
+      </div>
+    </div>
+  </div>
+</StarlightPage>

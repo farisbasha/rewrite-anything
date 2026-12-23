@@ -1,0 +1,60 @@
+---
+// theme.01: one button switches light and dark, as the Docusaurus navbar toggle does. Its title is the toggle's text in
+// @docusaurus/theme-classic ("Switch between dark and light mode (currently {mode})"). The choice is kept in Starlight's
+// own storage key, which Starlight's ThemeProvider reads before the first paint of the next page (theme.02).
+import { Icon } from '@astrojs/starlight/components';
+---
+
+<tl-theme-toggle>
+  <button type="button" class="tl-theme-toggle" title="Switch between dark and light mode (currently light mode)" aria-label="Switch between dark and light mode (currently light mode)" aria-live="polite">
+    <Icon name="moon" class="tl-dark" />
+    <Icon name="sun" class="tl-light" />
+  </button>
+</tl-theme-toggle>
+
+<style is:global>
+  .tl-theme-toggle {
+    display: flex;
+    align-items: center;
+    background: none;
+    border: 0;
+    color: var(--sl-color-gray-2);
+    cursor: pointer;
+    padding: 0.25rem;
+    font-size: 1.25rem;
+  }
+  [data-theme='light'] .tl-theme-toggle .tl-dark,
+  [data-theme='dark'] .tl-theme-toggle .tl-light {
+    display: none;
+  }
+</style>
+
+<script>
+  const key = 'starlight-theme';
+  class ThemeToggle extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector('button');
+      if (!button) return;
+      const current = () => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+      const label = () => {
+        const text = `Switch between dark and light mode (currently ${current()} mode)`;
+        button.title = text;
+        button.setAttribute('aria-label', text);
+      };
+      label();
+      button.addEventListener('click', () => {
+        const next = current() === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try {
+          localStorage.setItem(key, next);
+        } catch {}
+        for (const el of document.querySelectorAll('tl-theme-toggle button')) {
+          const text = `Switch between dark and light mode (currently ${next} mode)`;
+          el.setAttribute('title', text);
+          el.setAttribute('aria-label', text);
+        }
+      });
+    }
+  }
+  customElements.define('tl-theme-toggle', ThemeToggle);
+</script>

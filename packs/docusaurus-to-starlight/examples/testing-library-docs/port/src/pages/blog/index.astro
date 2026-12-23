@@ -1,0 +1,25 @@
+---
+// blog.04: the blog list: every post in full, newest first, each title linking to its page.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { render } from 'astro:content';
+import { blogSidebar, longDate, posts, readingLabel } from './_posts';
+
+const list = await Promise.all((await posts()).map(async (p) => ({ p, Content: (await render(p)).Content })));
+const sidebar = await blogSidebar();
+---
+
+<StarlightPage frontmatter={{ title: 'Blog', tableOfContents: false }} sidebar={sidebar}>
+  {list.map(({ p, Content }) => (
+    <article>
+      <h2><a href={p.data.url}>{p.data.title}</a></h2>
+      <p class="tl-post-meta"><time datetime={p.data.date.toISOString()}>{longDate(p.data.date)}</time> · {readingLabel(p.body)}</p>
+      {p.data.author && (
+        <p class="tl-post-author">
+          {p.data.authorImageURL && (p.data.authorURL ? <a href={p.data.authorURL}><img src={p.data.authorImageURL} alt={p.data.author} width="48" height="48" /></a> : <img src={p.data.authorImageURL} alt={p.data.author} width="48" height="48" />)}
+          {p.data.authorURL ? <a href={p.data.authorURL}>{p.data.author}</a> : p.data.author}
+        </p>
+      )}
+      <Content />
+    </article>
+  ))}
+</StarlightPage>

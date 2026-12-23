@@ -1,0 +1,79 @@
+---
+// nav.02: Starlight's own footer (edit link, last update, previous/next), then the site footer of docusaurus.config.js
+// (themeConfig.footer) in a <footer> element as Docusaurus draws it: its link columns and copyright. The GitHub star button (buttons.js) is left out: it loads a live count.
+import Default from '@astrojs/starlight/components/Footer.astro';
+
+const columns = [
+  {
+    title: 'Docs',
+    items: [
+      { label: 'Getting Started', href: '/docs' },
+      { label: 'Examples', href: '/docs/example-codesandbox' },
+      { label: 'API', href: '/docs/dom-testing-library/api' },
+      { label: 'Help', href: '/docs/dom-testing-library/faq' },
+    ],
+  },
+  {
+    title: 'Community',
+    items: [
+      { label: 'Blog', href: '/blog' },
+      { label: 'Stack Overflow', href: 'https://stackoverflow.com/questions/tagged/react-testing-library' },
+      { label: 'Discord', href: 'https://discord.gg/testing-library' },
+    ],
+  },
+  {
+    title: 'More',
+    items: [
+      { label: 'GitHub', href: 'https://github.com/testing-library' },
+      { label: 'Edit Docs on GitHub', href: 'https://github.com/testing-library/testing-library-docs' },
+      { label: 'Hosted by Netlify', href: 'https://netlify.com' },
+    ],
+  },
+];
+const year = new Date().getFullYear();
+---
+
+<Default />
+<footer class="tl-footer not-content">
+  <div class="tl-columns">
+    {columns.map((c) => (
+      <div>
+        <p class="tl-title">{c.title}</p>
+        <ul>
+          {c.items.map((i) => (
+            <li><a href={i.href} {...(i.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{i.label}</a></li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <img src="/img/octopus-128x128.png" alt="An octopus representing the DOM Testing Library Logo" width="128" height="128" />
+  <p class="tl-copy">Copyright © 2018-{year} Kent C. Dodds and contributors</p>
+</footer>
+
+<style>
+  .tl-footer {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--sl-color-hairline);
+    text-align: center;
+    font-size: var(--sl-text-sm);
+  }
+  .tl-columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: space-around;
+    text-align: start;
+  }
+  .tl-title {
+    font-weight: 700;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+  img {
+    margin: 1.5rem auto 0.5rem;
+  }
+</style>

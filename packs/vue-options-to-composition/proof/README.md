@@ -18,34 +18,31 @@ branch. A preview never writes the ledger. The whole port was written first and 
 
 ## Ledger run from `main`
 
-Showcase run: [web-proof.yml run 51217934014](https://github.com/farisbasha/rewrite-anything/actions/runs/51217934014), dispatched on
-`main` (judge and port at `06e4be7f9542`, port tree `40ada54af7`, 23 December 2026): **pass, 26 of 26** (structure, replica and
-console), noise floor measured (original against itself), no waivers, attested. The report is
-[results/ledger-51217934014.proof-report.v0.json](results/ledger-51217934014.proof-report.v0.json), the ledger entry's `report.json`
-byte for byte (sha256 485c4b2e…).
+Showcase run: [web-proof.yml run 51284942359](https://github.com/farisbasha/rewrite-anything/actions/runs/51284942359), dispatched on
+`main` (judge and port at `885bac9ef2af` (#1004), port tree `40ada54af7`, 23 December 2026): **pass, 32 of 32** (structure, replica
+and console), noise floor measured (original against itself), no waivers, attested. The report is
+[results/ledger-51284942359.proof-report.v0.json](results/ledger-51284942359.proof-report.v0.json), the ledger entry's `report.json`
+byte for byte (sha256 89b044cd…). The port tree is the one of the first ledger run, 51217934014 (26 of 26, the flow before PREREG
+amendment 2).
 
 | | phone 384 x 762 | desktop 1280 x 900 |
 |---|---|---|
-| states passing structure, replica and console | 13 of 13 | 13 of 13 |
+| states passing structure, replica and console | 16 of 16 | 16 of 16 |
 | worst pixel difference | 0 px | 0 px |
 | noise floor (original against itself) | 0 px | 0 px |
 
-What the 26 cover is smaller than the page: the structure and replica checks compare the first screen of each state (the element
-tree stops at the bottom of the viewport, `contentBottom`, and the screenshot is the viewport). On `home` that is about 16 of the
-68 cards at 1280 x 900 and 3 at 384 x 762; the rest of the cards are seen only by the console check, which covers the whole page.
-The flow had no scrolled state then, so that pass says nothing about how the cards below the first screen look.
-
-Since PREREG amendment 2 the flow has three: `home` scrolled to 850, 1700 and 2550. Judged cards on `home`, counted from the card
-titles in the element trees of the captures:
+The structure and replica checks compare the first screen of each state (the element tree stops at the bottom of the viewport,
+`contentBottom`, and the screenshot is the viewport); the console check covers the whole page. Until PREREG amendment 2 the flow had
+no scrolled state, so `home` judged 16 of the 68 cards at 1280 x 900 and 3 at 384 x 762. The flow now has three: `home` scrolled to
+850, 1700 and 2550. Judged cards on `home`, counted from the card titles in the element trees of the captures:
 
 | | desktop 1280 x 900 (page 3480 px) | phone 384 x 762 (page 6907 px) |
 |---|---|---|
 | first screen only (ledger run 51217934014) | 16 of 68 | 3 of 68 |
-| with the scrolled states (branch run 51274187703) | **68 of 68** | **28 of 68** |
+| with the scrolled states (branch run 51274187703, ledger run 51284942359) | **68 of 68** | **28 of 68** |
 
 One flow serves both viewports and a `scroll` past the end of the page fails the state, so the offsets stop at the shorter desktop
-page; 40 cards of the phone page stay not compared. Branch run 51274187703 passed all 32 results; it is not the ledger, and the
-ledger report above still has 26 results until the next ledger run from `main`.
+page; 40 cards of the phone page stay not compared.
 
 Before the port was captured, Homer's own unit tests at the pin ran on the port's build checkout (PORT-LOG 18): the App, component
 and utils files pass; its cards file passes for all 68 cards once it reads `serverError` from the composable instead of

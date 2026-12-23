@@ -155,8 +155,8 @@ export const KINDS = [
     // the web frontend card held sixteen rows, its limit: new versions, builds and frameworks of the same family have their own poster
     id: 'web-upgrades',
     kind: 'Web frontend',
-    head: 'Upgrade the framework or the build. Keep every page the same.',
-    sub: 'Each page state of the original and the upgraded application, compared in the same browser.',
+    head: 'Upgrade a web frontend. Keep every page the same.',
+    sub: 'Each page state of the original and the upgrade, compared in the same browser.',
     rows: [
       { from: 'vue', fromLabel: 'Vue 2', to: ['vue'], toLabels: ['Vue 3'], packs: ['vue2-to-vue3'] },
       { from: 'react', fromLabel: 'React classes', to: ['react'], toLabels: ['React hooks'], packs: ['class-components-to-hooks'] },

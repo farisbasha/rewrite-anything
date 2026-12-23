@@ -1,6 +1,6 @@
 {
   "schema": "rewrite-anything/api-findings@0",
-  "generated": "2026-12-23T19:48:12.004Z",
+  "generated": "2026-12-23T22:15:30.026Z",
   "title": "prisma-examples orm/express: Prisma ORM 7 to Prisma 8",
   "verdict": "pass",
   "old": {

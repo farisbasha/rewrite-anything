@@ -5,9 +5,11 @@
 - Board: [report.html](../../../examples/api-prisma7-to-prisma8/results/report.html).
 - Agent file: `findings.json`, next to them.
 
-They come from the hosted workflow "API proof (hosted)" on a GitHub-hosted ubuntu runner, branch run
-[51419482166](https://github.com/farisbasha/rewrite-anything/actions/runs/51419482166) of `pack/prisma7-to-prisma8` at
-0281d41 (Node 22.24.0), 24 Dec 2026. A ledger run from `main` follows the merge.
+They come from the hosted workflow "API proof (hosted)" from `main`, on a GitHub-hosted ubuntu runner: ledger run
+[51448599010](https://github.com/farisbasha/rewrite-anything/actions/runs/51448599010) (judge and port commit 24776e60,
+Node 22.24.0 and Prisma 8.0.1 in the run's stack), 23 Dec 2026.
+
+The branch run before the merge gave the same numbers: 51419482166 (`pack/prisma7-to-prisma8` at 0281d41).
 
 Status: computed from the proof ledger, never written here. See
 [the style guide](https://github.com/farisbasha/rewrite-anything/blob/main/docs/packs/STYLE.md).

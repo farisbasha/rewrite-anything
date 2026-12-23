@@ -99,6 +99,7 @@ export const EXTRACT_TREE_SCRIPT = String.raw`(() => {
   // Inline boxes (spans, ruby columns) join without a space; block-level boundaries add one.
   // An <img> in the subtree adds its own text alternative (HTML-AAM: aria-label, else alt, else title), not its (empty) content: a
   // link that holds only <img alt="John Doe"> is named "John Doe" (#961). role=presentation/none or an empty alt adds nothing.
+  // Chrome sets an image's text apart from what is next to it ("Close" + "Close (no script)" is "Close Close (no script)").
   const imgName = (e) => {
     const r = (e.getAttribute('role') || '').trim().toLowerCase();
     if (r === 'presentation' || r === 'none') return '';
@@ -116,7 +117,7 @@ export const EXTRACT_TREE_SCRIPT = String.raw`(() => {
       const block = e !== root && /^(block|flex|grid|list-item|table|flow-root)/.test(c.display);
       if (e !== root && e.tagName.toUpperCase() === 'IMG') {
         const t = imgName(e);
-        if (t) parts.push(block ? ' ' + t + ' ' : t);
+        if (t) parts.push(' ' + t + ' ');
         return;
       }
       if (block) parts.push(' ');

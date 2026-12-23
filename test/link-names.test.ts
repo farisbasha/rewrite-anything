@@ -67,7 +67,9 @@ async function namesOf(scripting: boolean): Promise<{ ours: string[]; chrome: st
       }
       const ours = tree.items.filter((i) => i.role === 'link' || i.role === 'button').map((i) => i.name);
       const names = await chromeNames(send);
-      return { ours, chrome: ids.map((id) => names.get(id) ?? '') };
+      // Chrome keeps the white space around a name (" Home" after an image with alt=""); the tree collapses it
+      const collapse = (t: string) => t.replace(/\s+/g, ' ').trim();
+      return { ours, chrome: ids.map((id) => collapse(names.get(id) ?? '')) };
     } finally {
       await s.close();
     }
@@ -97,5 +99,7 @@ describe('link and button names from content follow Chrome', {
   it('scripting off: the rendered noscript content counts, as Chrome says', async () => {
     const { ours, chrome } = await namesOf(false);
     assert.deepEqual(ours, chrome);
+    assert.equal(ours[0], 'John Doe John Doe');
+    assert.equal(ours[7], 'Plain fallback');
   });
 });

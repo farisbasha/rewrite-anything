@@ -42,9 +42,9 @@ or run against it. This file is the contract: the port is written after it is me
 
 ## What will be compared
 
-### Web proof (pages): 16 states, 2 viewports, 32 results
+### Web proof (pages): 16 states, 2 viewports, 32 results (17 states, 34 results since amendment 1)
 
-[flow.json](../examples/lumen/flow.json), the same file as `packs/gatsby-to-nextjs/examples/lumen/flow.json`.
+[flow.json](../examples/lumen/flow.json), the same file as `packs/gatsby-to-nextjs/examples/lumen/flow.json` until amendment 1 added one state.
 
 | Id | Request or state | How it is reached | Why it matters |
 |---|---|---|---|
@@ -52,6 +52,7 @@ or run against it. This file is the contract: the port is written after it is me
 | home-page-2 | index page 2: one post, NEXT disabled | `/page/1` | the pagination paths `createPages` writes, reached without the trailing slash |
 | home-next | index page 2 | `/`, tap "→ NEXT" | a navigation by a Gatsby `Link` |
 | post | a post: body, processed image, figure, date, three tags, author line | `/posts/a-brief-history-of-typography` | markdown pipeline, remark images, tags |
+| post-footer | the post scrolled to its end: date, tags, author line (amendment 1) | `/posts/a-brief-history-of-typography`, four page-down key presses | the tag list and the footer, below the first viewport of `post` |
 | post-no-tags | a post without tags | `/posts/the-origins-of-social-stationery-lettering` | the optional tag list |
 | post-by-link | a post | `/`, tap a post title | navigation from the index to a post |
 | page-about | a page with a relative image | `/pages/about` | page template, remark image of a page |
@@ -123,3 +124,24 @@ Web (`examples/lumen/mutants.sh`, judged by structure, pixels and console on bot
 ## Amendments
 
 <!-- Empty until the port starts. Each change after that: date, what changed, why. Never change a criterion to fit a result. -->
+
+### Amendment 1, 23 December 2026: a state at the end of the post; a stronger w-avatar-square
+
+Written after the hosted runs [51205082803](https://github.com/farisbasha/rewrite-anything/actions/runs/51205082803) (web proof) and
+[51205088344](https://github.com/farisbasha/rewrite-anything/actions/runs/51205088344) (planted defects), before any run of the
+changed flow or script. No criterion changes: no waiver, no ignore rule, pixel budget = the original's noise floor, `failOn: any`.
+
+- **New state `post-footer`** (flow.json): the post `/posts/a-brief-history-of-typography` scrolled to its end by four page-down
+  key presses (Space on the page), so the first viewport shows the post's footer: the date, the three tags and the author line.
+  Why: w-no-tags was missed (DEFECTS.md) because the tag list is below the first viewport of `post` on both devices, and the judge
+  reads the first viewport only. One scroll offset cannot show the footer on both devices (the phone's page is about 330 dp taller
+  than the desktop's, and the flow's `scroll` fails when the page stops short), so the state presses the key until the page
+  stops; the last presses do nothing on either device. The proof now has **17 states, 34 results**, and its pass criterion is
+  34 of 34. The flow is no longer the same file as `gatsby-to-nextjs`'s (that pack is not changed).
+  Expected: w-no-tags caught on `post-footer`, both viewports (pixels; structure: one list and three links fewer).
+- **w-avatar-square** (mutants.sh): the defect is still "the avatar without its round corners", now planted as both of the
+  original style's `border-radius: 50%` lines removed (the wrapper's and the image's inside it). Why: since the port puts the
+  avatar's class on the `<picture>` (images.07), removing only the wrapper's rounding left the image round, and only the phone
+  saw its 1 px border squared (DEFECTS.md). Expected: caught on every state with the sidebar, both viewports.
+- The other nine defects and their text are unchanged. The scoring of DEFECTS.md (a defect counts only by the failures it adds
+  to the unchanged port's row) is unchanged.

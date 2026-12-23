@@ -65,3 +65,13 @@ three checks.
 
 **10 of 14 caught** on the hosted runner, every row the same as in the local run above; no row is an error.
 `carousel-next-ignored` is again caught by the pixel checks only.
+
+## Re-run on `main` after the judge changes of 23 December
+
+The judge changed on 23 December 2026 in four ways that touch a planted-defect table: a defect counts as caught only through
+failures beyond the control run (#999, new label "already failing in control"), link names come from the image's `alt` (#971), a
+form field's current value is compared when one side is empty (#972), and heading levels are compared (#991). All 14 defects were
+run again with the judge of `main` (`ab4af7be`), the same port and the same defects: hosted run
+[51353785527](https://github.com/farisbasha/rewrite-anything/actions/runs/51353785527) (23 December 2026, UTC).
+
+**Unchanged: 10 of 14 caught, 4 missed, 0 already failing in control, 0 errors.** The control (the unchanged port) passes all three checks, so the control-relative rule of #999 changes nothing here, and no verdict of any row differs from the table above.

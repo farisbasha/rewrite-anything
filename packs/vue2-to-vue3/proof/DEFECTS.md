@@ -68,3 +68,13 @@ structure, default pixel, strict pixel, console). The control passes all four ch
 
 **11 of 16 caught** on the hosted runner (the local table above: 12 of 16). No row is an error. The one change is
 `toast-route-watch-dropped`, for the reason in its row.
+
+## Re-run on `main` after the judge changes of 23 December
+
+The judge changed on 23 December 2026 in four ways that touch a planted-defect table: a defect counts as caught only through
+failures beyond the control run (#999, new label "already failing in control"), link names come from the image's `alt` (#971), a
+form field's current value is compared when one side is empty (#972), and heading levels are compared (#991). All 16 defects were
+run again with the judge of `main` (`ab4af7be`), the same port and the same defects: hosted run
+[51354729047](https://github.com/farisbasha/rewrite-anything/actions/runs/51354729047) (23 December 2026, UTC).
+
+**Unchanged: 11 of 16 caught, 5 missed, 0 already failing in control, 0 errors.** The control (the unchanged port) passes all three checks, so the control-relative rule of #999 changes nothing here, and no verdict of any row differs from the table above.

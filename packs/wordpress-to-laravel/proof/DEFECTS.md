@@ -53,3 +53,15 @@ What each was seen as (API: number of findings and the first one; web: the faili
   session-cookies 2,222 (`laravel_session` and `XSRF-TOKEN` set); cacheable-404 140 (70 404s × 2 headers); redirect-302 464;
   trailing-slash-rule 2,867 (308 where WordPress answers 404, 301 or 200); no-compression 569 (`vary` absent); escaped-title 3
   (the three titles with markup or entities); feed-whitespace 149.
+
+## Re-run on `main` after the judge changes of 23 December
+
+The judge changed on 23 December 2026 in four ways that touch a planted-defect table: a defect counts as caught only through
+failures beyond the control run (#999, new label "already failing in control"), link names come from the image's `alt` (#971), a
+form field's current value is compared when one side is empty (#972), and heading levels are compared (#991). All 5 defects were
+run again with the judge of `main` (`ab4af7be`), the same port and the same defects: hosted run
+[feed-whitespace](https://github.com/farisbasha/rewrite-anything/actions/runs/feed-whitespace) (23 December 2026, UTC).
+
+**Unchanged: 5 of 5 caught, 0 missed, 0 already failing in control, 0 errors.** The control (the unchanged port) passes all three checks, so the control-relative rule of #999 changes nothing here, and no verdict of any row differs from the table above.
+
+Only the five web rows are run here; the API rows of this table are judged by the API proof, whose control gave 0 findings, so #999 changes nothing for them.

@@ -47,3 +47,13 @@ Defects were planted and judged on the desktop viewport only.
 How it ran: hosted workflow "Web seeded defects (hosted)" (GitHub ubuntu runner, Chrome of the image), run
 [51277688737](https://github.com/farisbasha/rewrite-anything/actions/runs/51277688737), 23 December 2026, on branch
 `redux-to-zustand-port` at 8f59cfd1 (port tree 8bb299ea, the tree of the proof run below).
+
+## Re-run on `main` after the judge changes of 23 December
+
+The judge changed on 23 December 2026 in four ways that touch a planted-defect table: a defect counts as caught only through
+failures beyond the control run (#999, new label "already failing in control"), link names come from the image's `alt` (#971), a
+form field's current value is compared when one side is empty (#972), and heading levels are compared (#991). All 8 defects were
+run again with the judge of `main` (`ab4af7be`), the same port and the same defects: hosted run
+[51365135126](https://github.com/farisbasha/rewrite-anything/actions/runs/51365135126) (23 December 2026, UTC).
+
+**Unchanged: 5 of 8 caught, 2 missed, 0 already failing in control, 1 errors.** The control (the unchanged port) passes all three checks, so the control-relative rule of #999 changes nothing here, and no verdict of any row differs from the table above.

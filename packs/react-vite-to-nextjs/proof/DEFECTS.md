@@ -31,3 +31,13 @@ the same way, passes all three checks, so a "caught" is the defect and not the b
 The first hosted attempt of this run was cancelled before it produced a table (the structural verdicts were cut by a pipe, see the angular-to-react DEFECTS.md); the fixes were to the runner only. The `home-tag` state was added to the flow of this script before any run.
 
 How it ran: [web-mutants.yml run 50118305787](https://github.com/farisbasha/rewrite-anything/actions/runs/50118305787) on a GitHub-hosted ubuntu runner (Chrome of the image, node 22), desktop viewport 1280 only, states home, home-tag (tap a popular tag) and article, `packs/react-vite-to-nextjs/examples/conduit/mutants.sh` with the seven added defects of `scripts/web-proof/extra-mutants/react-vite-to-nextjs-conduit.sh` (18 December 2026). The nine older rows are the same defects as the table in README.md, re-run in this run.
+
+## Re-run on `main` after the judge changes of 23 December
+
+The judge changed on 23 December 2026 in four ways that touch a planted-defect table: a defect counts as caught only through
+failures beyond the control run (#999, new label "already failing in control"), link names come from the image's `alt` (#971), a
+form field's current value is compared when one side is empty (#972), and heading levels are compared (#991). All 16 defects were
+run again with the judge of `main` (`ab4af7be`), the same port and the same defects: hosted run
+[51351883081](https://github.com/farisbasha/rewrite-anything/actions/runs/51351883081) (23 December 2026, UTC).
+
+**Unchanged: 14 of 16 caught, 2 missed, 0 already failing in control, 0 errors.** The control (the unchanged port) passes all three checks, so the control-relative rule of #999 changes nothing here, and no verdict of any row differs from the table above.

@@ -60,3 +60,13 @@ seventeen states at both viewports.
 
 Reproduce: dispatch `web-mutants.yml` with `example=packs/html-to-react/examples/edumaster`, or run
 `RWA=dist/src/cli.js CHROME_BIN=... bash packs/html-to-react/examples/edumaster/mutants.sh <workdir>`.
+
+## Re-run on `main` after the judge changes of 23 December
+
+The judge changed on 23 December 2026 in four ways that touch a planted-defect table: a defect counts as caught only through
+failures beyond the control run (#999, new label "already failing in control"), link names come from the image's `alt` (#971), a
+form field's current value is compared when one side is empty (#972), and heading levels are compared (#991). All 20 defects were
+run again with the judge of `main` (`ab4af7be`), the same port and the same defects: hosted run
+[51359838520](https://github.com/farisbasha/rewrite-anything/actions/runs/51359838520) (23 December 2026, UTC).
+
+**Unchanged: 18 of 20 caught, 1 missed, 0 already failing in control, 1 errors.** The control (the unchanged port) passes all three checks, so the control-relative rule of #999 changes nothing here, and no verdict of any row differs from the table above.

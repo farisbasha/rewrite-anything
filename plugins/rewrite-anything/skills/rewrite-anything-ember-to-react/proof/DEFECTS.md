@@ -35,3 +35,13 @@ How it ran: [web-mutants.yml run 50664028964](https://github.com/farisbasha/rewr
 `ember-react/port` (commit of the port pull request), GitHub-hosted ubuntu, the Chrome of the image, 20 December 2026; the table is
 [results/mutants.tsv](results/mutants.tsv). **18 of 19 caught**; the one miss was pre-registered as expected (link targets are not
 compared). The console check caught none: no planted defect throws or logs.
+
+## Re-run on `main` after the judge changes of 23 December
+
+The judge changed on 23 December 2026 in four ways that touch a planted-defect table: a defect counts as caught only through
+failures beyond the control run (#999, new label "already failing in control"), link names come from the image's `alt` (#971), a
+form field's current value is compared when one side is empty (#972), and heading levels are compared (#991). All 19 defects were
+run again with the judge of `main` (`ab4af7be`), the same port and the same defects: hosted run
+[51356433017](https://github.com/farisbasha/rewrite-anything/actions/runs/51356433017) (23 December 2026, UTC).
+
+**Unchanged: 18 of 19 caught, 1 missed, 0 already failing in control, 0 errors.** The control (the unchanged port) passes all three checks, so the control-relative rule of #999 changes nothing here, and no verdict of any row differs from the table above.

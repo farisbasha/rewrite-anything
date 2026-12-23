@@ -127,3 +127,18 @@ but its own "worst over viewports" step had no `blank` case and turned `blank, b
 | strict-mode-added | pass, pass, pass, pass | missed | As pre-registered: React 16's production build ignores StrictMode. |
 
 **5 of 11 judged defects caught**, 6 missed, 4 errors.
+
+## Re-run on `main` after the judge changes of 23 December
+
+The judge changed on 23 December 2026 in four ways that touch a planted-defect table: a defect counts as caught only through
+failures beyond the control run (#999, new label "already failing in control"), link names come from the image's `alt` (#971), a
+form field's current value is compared when one side is empty (#972), and heading levels are compared (#991). All 15 defects were
+run again with the judge of `main` (`ab4af7be`), the same port and the same defects: hosted run
+[51359313994](https://github.com/farisbasha/rewrite-anything/actions/runs/51359313994) (23 December 2026, UTC).
+
+**Unchanged: 5 of 11 judged defects caught, 6 missed, 4 errors, 0 already failing in control.** The control passes all four checks
+on all 17 states, so the control-relative rule of #999 changes nothing here, and every row has the verdicts of the last section
+(run 50423255327): `relative-base` is caught as blank pages, `type-error` and the three API defects are errors. One note on the
+scoring script: `scripts/web-proof/score-defects.mjs` reads this table's `build-fail` cell as a failing-results column and so, run
+without options, scores the rows by the wrong key; with `--keys checks` it gives the numbers above for every row except `type-error`,
+which it counts as missed where the table (and the rule of #650) counts a failed build as an error. The script is not changed here.

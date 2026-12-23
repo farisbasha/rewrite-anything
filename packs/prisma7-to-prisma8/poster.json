@@ -1,0 +1,7 @@
+{
+  "title": "Prisma ORM 7 to Prisma 8",
+  "subtitle": "Replay one request corpus on the Prisma 7 original and its Prisma 8 upgrade and diff every response and database row.",
+  "from": { "label": "Prisma ORM 7" },
+  "to": { "label": "Prisma 8" },
+  "status": "experimental"
+}

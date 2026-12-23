@@ -5,10 +5,13 @@
 - Board: [report.html](../../../examples/api-sequelize-to-drizzle/results/report.html).
 - Agent file: `findings.json`, next to them.
 
-They come from the hosted workflow "API proof (hosted)" on a GitHub-hosted ubuntu runner: branch run
-[51390670055](https://github.com/farisbasha/rewrite-anything/actions/runs/51390670055) (judge and port commit 61c1e39b,
-Drizzle ORM 0.45.4, Express 5.3.0, pg 8.23.1 and Node 22.24.0 in the run's stack). The ledger run from `main` replaces
-them after the merge.
+They come from the hosted workflow "API proof (hosted)" from `main`, on a GitHub-hosted ubuntu runner: ledger run
+[51400929920](https://github.com/farisbasha/rewrite-anything/actions/runs/51400929920) (judge and port commit 0e13a477,
+Drizzle ORM 0.45.4, Express 5.3.0, pg 8.23.1 and Node 22 in the run's stack). Its entry is
+`sequelize-to-drizzle/2026-12-23-51400929920` on the `proofs` branch.
+
+The branch runs before the merge gave the same numbers: 51390670055 (with the noise run) and 51388913103
+(`--noise-runs 0`).
 
 Status: computed from the proof ledger, never written here. See
 [the style guide](https://github.com/farisbasha/rewrite-anything/blob/main/docs/packs/STYLE.md).

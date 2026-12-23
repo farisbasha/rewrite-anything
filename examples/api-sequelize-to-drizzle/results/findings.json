@@ -1,6 +1,6 @@
 {
   "schema": "rewrite-anything/api-findings@0",
-  "generated": "2026-12-23T17:13:28.411Z",
+  "generated": "2026-12-23T18:06:10.664Z",
   "title": "RealWorld (Conduit): Sequelize 6 to Drizzle ORM 0.45 (Express 5, Postgres 17)",
   "verdict": "pass",
   "old": {

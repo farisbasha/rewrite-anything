@@ -169,7 +169,9 @@ starts, except as a dated amendment below.
 - 23 December 2026, after the first seeded-defects run [51351053180](https://github.com/farisbasha/rewrite-anything/actions/runs/51351053180)
   (it wrote no table: one row was an error). (1) `query-getter-not-copied` was reported as "the patched port does not start":
   the rig called a side ready only when `/v1/users` answered 401, and this defect turns every request into a 500, as predicted
-  above. The rig now calls a side ready when it answers HTTP at all. (2) `rig/mutants.json` still carried the first prediction
+  above. The rig now calls a side ready when it answers HTTP at all (the first version of that change, run
+  [51354112190](https://github.com/farisbasha/rewrite-anything/actions/runs/51354112190), stopped the rig under `set -e` while the
+  side was still starting; fixed). (2) `rig/mutants.json` still carried the first prediction
   (missed) for `options-wildcard-misses-root`; the prediction registered above before that run is caught, and the table now says
   so. The run's own rows: 6 caught (that one among them), `catch-async-dropped` missed as predicted, the control clean. No
   defect, request or criterion changes.

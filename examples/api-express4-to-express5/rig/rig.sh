@@ -59,7 +59,7 @@ wait_ready() {
   for i in $(seq 1 ${READY_SECONDS:-90}); do
     # Up when the server answers HTTP at all (an anonymous user list is 401 on a healthy side). Any status counts, so a planted
     # defect that turns every request into a 500 is judged, not reported as a side that never started.
-    code="$(curl -s -m 3 -o /dev/null -w '%{http_code}' "http://127.0.0.1:$(port_of "$side")/v1/users")"
+    code="$(curl -s -m 3 -o /dev/null -w '%{http_code}' "http://127.0.0.1:$(port_of "$side")/v1/users" || true)"
     if [ "$code" != 000 ]; then echo "$side ready ($code)"; return 0; fi
     docker inspect -f '{{.State.Running}}' "$P-$side" 2>/dev/null | grep -q true || break
     sleep 1

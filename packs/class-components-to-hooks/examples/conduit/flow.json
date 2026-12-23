@@ -166,6 +166,31 @@
       "note": "sign-in form typed, then Need an account?: Login's unload empties the auth slice, so the sign-up form is empty"
     },
     {
+      "name": "login-error-to-register",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[type=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[type=password]",
+            "text": "wrong-password"
+          }
+        },
+        {
+          "click": "form button[type=submit]"
+        },
+        {
+          "tap": "Need an account?"
+        }
+      ],
+      "note": "wrong password submitted, then Need an account?: Login's unload empties the auth slice, errors included"
+    },
+    {
       "name": "home-signed-in",
       "start": "/login",
       "actions": [

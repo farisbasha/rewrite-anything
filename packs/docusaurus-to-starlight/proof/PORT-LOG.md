@@ -112,6 +112,11 @@ was built on the lane's own machine.
     (`markdown.processor: satteri({ hastPlugins })` from `@astrojs/markdown-satteri`); Astro's own heading-ids plugin keeps an id
     a plugin set before it (`satteri-processor.js`, `createHeadingIdsPlugin`). The defect is planted that way now (`links.05`).
 
+22. 24 December, from `main` after #1082: content ledger run 51423747672, 201 of 207 with the same six findings
+    (ledger entry `docusaurus-to-starlight/2026-12-23-51423747672`). Its report replaces the branch run's in `proof/results/`.
+    Web run 51416809785 on the final port: all 38 states captured, phone structure 0 of 19 and pixels 0 of 19. The desktop
+    pixels were not judged before the timeout (#1080). No rule came from this entry.
+
 ## Turned into rules
 
 - addresses.01: from entry 1

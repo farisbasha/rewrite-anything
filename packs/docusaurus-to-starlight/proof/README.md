@@ -5,7 +5,10 @@ Astro 7.5.3 with Starlight 0.43.4. Pre-registered in [PREREG.md](PREREG.md), wit
 content proof ([examples/api-docusaurus-to-starlight](../../../examples/api-docusaurus-to-starlight)), and 19 states on a phone and
 a desktop by the web proof ([examples/testing-library-docs](../examples/testing-library-docs)).
 
-Status: experimental. The ledger sets it (`rwa ledger show docusaurus-to-starlight`); this file never does.
+Status: experimental. The ledger sets it (`rwa ledger show docusaurus-to-starlight`); this file never does. The ledger entry from
+`main` is `docusaurus-to-starlight/2026-12-23-51423747672` (content proof, run
+[51423747672](https://github.com/farisbasha/rewrite-anything/actions/runs/51423747672), 201 of 207, `failOn: any`, so red on
+the six known differences).
 
 ## Content proof (hosted run [51408751888](https://github.com/farisbasha/rewrite-anything/actions/runs/51408751888), 24 Dec 2026: 201 of 207)
 
@@ -13,8 +16,9 @@ Branch `starlight/port`, `api-proof.yml`. The 207 addresses that the original's 
 served by the same static host. An HTML page is compared through its facts (`page-facts.mjs`: title, headings with ids, links
 with targets, code with language and title, admonition labels, tabs and the first selected, iframes, the sidebar as it loads,
 text); XML is compared whole and files by hash. Noise floor: 0 of 207 (the original against itself, 2 runs). No waiver, no ignore rule.
-The report: [results/proof-report.v0.json](results/proof-report.v0.json) (`rwa report validate`: valid), with
-[findings.json](results/findings.json) and [report.html](results/report.html).
+The report in [results/](results) is the ledger run from `main`,
+[51423747672](https://github.com/farisbasha/rewrite-anything/actions/runs/51423747672) (`ab9993f`, the same port tree, the same
+201 of 207 and the same six findings; `rwa report validate`: valid).
 
 | | Addresses |
 |---|---|
@@ -40,11 +44,11 @@ Planted defects ([DEFECTS.md](DEFECTS.md), run [51412924055](https://github.com/
 **10 of 12 caught**. The 2 missed are the 2 the pre-registration expected to miss: a tab default that changes no page on this
 site, and a colour-mode choice that only a browser keeps.
 
-## Web proof (hosted run [51400021798](https://github.com/farisbasha/rewrite-anything/actions/runs/51400021798), 23 Dec 2026: no report)
+## Web proof (hosted runs [51400021798](https://github.com/farisbasha/rewrite-anything/actions/runs/51400021798) and [51416809785](https://github.com/farisbasha/rewrite-anything/actions/runs/51416809785): no report)
 
-All 38 states were captured on both sides, with the flow of amendment 3. The phone results were judged: structure 0 of 19,
-pixels 0 of 19 (budget 0 px, the original's noise floor). The judge job was then cancelled by its 45-minute timeout while it
-compared the desktop pixels. Every state differs over most of the screen, and one pixel comparison of this pair takes 16 to 32 s
+Both runs captured all 38 states on both sides, with the flow of amendment 3. The second run is on the final port
+(`d772589`, the port tree of the PR). In both, the phone was judged: structure 0 of 19 and pixels 0 of 19 (budget 0 px, the
+original's noise floor). Both judge jobs were then cancelled by the 45-minute timeout while they compared the desktop pixels. Every state differs over most of the screen, and one pixel comparison of this pair takes 16 to 32 s
 ([#1080](https://github.com/farisbasha/rewrite-anything/issues/1080)). So there is no web proof report.
 
 The failures are the look, as [PREREG.md](PREREG.md) predicted: Starlight's header, sidebar, "On this page", asides, tabs and

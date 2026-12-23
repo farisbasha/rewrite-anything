@@ -1,6 +1,6 @@
 {
   "schema": "rewrite-anything/api-findings@0",
-  "generated": "2026-12-23T18:57:03.880Z",
+  "generated": "2026-12-23T20:00:21.218Z",
   "title": "Testing Library docs: Docusaurus 2 to Astro Starlight, every address",
   "verdict": "fail",
   "old": {

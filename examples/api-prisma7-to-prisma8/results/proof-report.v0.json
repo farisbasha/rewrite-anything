@@ -1,0 +1,4604 @@
+{
+  "schema": "rewrite-anything/proof-report@0",
+  "generated": "2026-12-23T19:48:12.004Z",
+  "tool": {
+    "name": "rewrite-anything",
+    "version": "0.5.1"
+  },
+  "title": "prisma-examples orm/express: Prisma ORM 7 to Prisma 8",
+  "mode": "api",
+  "direction": {
+    "from": {
+      "framework": "prisma7"
+    },
+    "to": {
+      "framework": "prisma8"
+    }
+  },
+  "boundary": {
+    "unit": "request (one HTTP exchange), plus logical DB table, side effect and endpoint-by-role cell",
+    "covers": [
+      "Status code, content type and these headers: content-type, location, refresh, www-authenticate, content-disposition, content-language, allow, accept, accept-patch, accept-post, accept-ranges, retry-after, access-control-allow-origin, access-control-allow-credentials, access-control-allow-methods, access-control-allow-headers, access-control-expose-headers, access-control-max-age, access-control-allow-private-network, cache-control, expires, pragma, vary, strict-transport-security, content-security-policy, content-security-policy-report-only, x-content-type-options, x-frame-options, referrer-policy, permissions-policy, cross-origin-opener-policy, cross-origin-embedder-policy, cross-origin-resource-policy",
+      "JSON bodies after normalisation (ids, timestamps, tokens, uuids, values captured per side; 0 mask and 0 ignore rule(s); float tolerance 1e-9; extra fields in NEW reported)",
+      "91 corpus request(s) and 152 generated edge probe(s), replayed on both sides from a clean reset",
+      "Database state after the run, through the logical mapping: tables users, posts, schema_columns, schema_indexes, schema_constraints",
+      "Access matrix: 37 endpoint(s) x roles anon, as-written"
+    ],
+    "excludes": [
+      "Anything the corpus does not request: endpoints, roles and states that no request or generated probe reaches",
+      "Live traffic capture and replay (use Diffy, Keploy or GoReplay for that; this tool replays a corpus)",
+      "Performance, load and latency",
+      "Streaming, websockets, file uploads and background jobs",
+      "Authentication beyond headers a request carries (no OAuth dance, no browser sessions)",
+      "Password-hash and token portability between the two backends",
+      "Database tables that have no logical mapping in the config; only mapped tables and named checks are compared",
+      "gRPC, GraphQL subscriptions and message queues"
+    ]
+  },
+  "corpus": {
+    "kind": "requests",
+    "count": 285,
+    "items": [
+      {
+        "id": "users/01-list-seeded",
+        "locator": "GET /users"
+      },
+      {
+        "id": "users/02-signup-ann",
+        "locator": "POST /signup"
+      },
+      {
+        "id": "users/03-signup-bob-with-posts",
+        "locator": "POST /signup"
+      },
+      {
+        "id": "users/04-signup-without-name",
+        "locator": "POST /signup"
+      },
+      {
+        "id": "users/05-signup-duplicate-email",
+        "locator": "POST /signup"
+      },
+      {
+        "id": "users/06-signup-without-email",
+        "locator": "POST /signup"
+      },
+      {
+        "id": "users/07-signup-empty-object",
+        "locator": "POST /signup"
+      },
+      {
+        "id": "users/08-signup-no-body",
+        "locator": "POST /signup"
+      },
+      {
+        "id": "users/09-signup-posts-not-a-list",
+        "locator": "POST /signup"
+      },
+      {
+        "id": "users/10-signup-post-extra-fields",
+        "locator": "POST /signup"
+      },
+      {
+        "id": "users/11-signup-email-number",
+        "locator": "POST /signup"
+      },
+      {
+        "id": "users/12-signup-name-null",
+        "locator": "POST /signup"
+      },
+      {
+        "id": "users/13-signup-empty-posts",
+        "locator": "POST /signup"
+      },
+      {
+        "id": "users/14-signup-post-without-title",
+        "locator": "POST /signup"
+      },
+      {
+        "id": "users/15-list-after",
+        "locator": "GET /users"
+      },
+      {
+        "id": "posts/01-create",
+        "locator": "POST /post"
+      },
+      {
+        "id": "posts/02-create-unknown-author",
+        "locator": "POST /post"
+      },
+      {
+        "id": "posts/03-create-without-author",
+        "locator": "POST /post"
+      },
+      {
+        "id": "posts/04-create-without-title",
+        "locator": "POST /post"
+      },
+      {
+        "id": "posts/05-create-without-content",
+        "locator": "POST /post"
+      },
+      {
+        "id": "posts/06-create-content-null",
+        "locator": "POST /post"
+      },
+      {
+        "id": "posts/07-create-title-number",
+        "locator": "POST /post"
+      },
+      {
+        "id": "posts/08-read",
+        "locator": "GET /post/{{pid}}"
+      },
+      {
+        "id": "posts/09-read-seeded",
+        "locator": "GET /post/1"
+      },
+      {
+        "id": "posts/10-read-unknown",
+        "locator": "GET /post/999999"
+      },
+      {
+        "id": "posts/11-read-not-a-number",
+        "locator": "GET /post/abc"
+      },
+      {
+        "id": "posts/12-read-negative",
+        "locator": "GET /post/-1"
+      },
+      {
+        "id": "posts/13-read-fraction",
+        "locator": "GET /post/1.5"
+      },
+      {
+        "id": "posts/14-read-zero",
+        "locator": "GET /post/0"
+      },
+      {
+        "id": "posts/15-read-too-big",
+        "locator": "GET /post/99999999999"
+      },
+      {
+        "id": "views/01-first",
+        "locator": "PUT /post/{{pid}}/views"
+      },
+      {
+        "id": "views/02-second",
+        "locator": "PUT /post/{{pid}}/views"
+      },
+      {
+        "id": "views/03-seeded",
+        "locator": "PUT /post/2/views"
+      },
+      {
+        "id": "views/04-unknown",
+        "locator": "PUT /post/999999/views"
+      },
+      {
+        "id": "views/05-not-a-number",
+        "locator": "PUT /post/abc/views"
+      },
+      {
+        "id": "views/06-read-back",
+        "locator": "GET /post/{{pid}}"
+      },
+      {
+        "id": "publish/01-publish",
+        "locator": "PUT /publish/{{pid}}"
+      },
+      {
+        "id": "publish/02-unpublish",
+        "locator": "PUT /publish/{{pid}}"
+      },
+      {
+        "id": "publish/03-publish-again",
+        "locator": "PUT /publish/{{pid}}"
+      },
+      {
+        "id": "publish/04-seeded-draft",
+        "locator": "PUT /publish/4"
+      },
+      {
+        "id": "publish/05-unknown",
+        "locator": "PUT /publish/999999"
+      },
+      {
+        "id": "publish/06-zero",
+        "locator": "PUT /publish/0"
+      },
+      {
+        "id": "publish/07-not-a-number",
+        "locator": "PUT /publish/abc"
+      },
+      {
+        "id": "publish/08-negative",
+        "locator": "PUT /publish/-1"
+      },
+      {
+        "id": "drafts/01-seeded-author",
+        "locator": "GET /user/3/drafts"
+      },
+      {
+        "id": "drafts/02-bob",
+        "locator": "GET /user/{{bob_id}}/drafts"
+      },
+      {
+        "id": "drafts/03-none",
+        "locator": "GET /user/1/drafts"
+      },
+      {
+        "id": "drafts/04-ann",
+        "locator": "GET /user/{{ann_id}}/drafts"
+      },
+      {
+        "id": "drafts/05-unknown-user",
+        "locator": "GET /user/999999/drafts"
+      },
+      {
+        "id": "drafts/06-not-a-number",
+        "locator": "GET /user/abc/drafts"
+      },
+      {
+        "id": "drafts/07-dee",
+        "locator": "GET /user/{{dee_id}}/drafts"
+      },
+      {
+        "id": "feed/01-all",
+        "locator": "GET /feed"
+      },
+      {
+        "id": "feed/02-search-title",
+        "locator": "GET /feed?searchString=Prisma"
+      },
+      {
+        "id": "feed/03-search-lower-case",
+        "locator": "GET /feed?searchString=prisma"
+      },
+      {
+        "id": "feed/04-search-content",
+        "locator": "GET /feed?searchString=discord"
+      },
+      {
+        "id": "feed/05-search-percent",
+        "locator": "GET /feed?searchString=%25"
+      },
+      {
+        "id": "feed/06-search-underscore",
+        "locator": "GET /feed?searchString=_"
+      },
+      {
+        "id": "feed/07-search-empty",
+        "locator": "GET /feed?searchString="
+      },
+      {
+        "id": "feed/08-search-ann",
+        "locator": "GET /feed?searchString=Ann"
+      },
+      {
+        "id": "feed/09-search-backslash",
+        "locator": "GET /feed?searchString=%5C"
+      },
+      {
+        "id": "feed/10-take",
+        "locator": "GET /feed?take=2"
+      },
+      {
+        "id": "feed/11-take-skip",
+        "locator": "GET /feed?take=2&skip=1"
+      },
+      {
+        "id": "feed/12-skip",
+        "locator": "GET /feed?skip=1"
+      },
+      {
+        "id": "feed/13-take-zero",
+        "locator": "GET /feed?take=0"
+      },
+      {
+        "id": "feed/14-take-negative",
+        "locator": "GET /feed?take=-1"
+      },
+      {
+        "id": "feed/15-take-not-a-number",
+        "locator": "GET /feed?take=abc"
+      },
+      {
+        "id": "feed/16-take-fraction",
+        "locator": "GET /feed?take=1.5"
+      },
+      {
+        "id": "feed/17-skip-negative",
+        "locator": "GET /feed?skip=-1"
+      },
+      {
+        "id": "feed/18-order-asc",
+        "locator": "GET /feed?orderBy=asc"
+      },
+      {
+        "id": "feed/19-order-desc",
+        "locator": "GET /feed?orderBy=desc"
+      },
+      {
+        "id": "feed/20-order-bogus",
+        "locator": "GET /feed?orderBy=bogus"
+      },
+      {
+        "id": "feed/21-order-empty",
+        "locator": "GET /feed?orderBy="
+      },
+      {
+        "id": "feed/22-combined",
+        "locator": "GET /feed?searchString=Prisma&orderBy=desc&take=2"
+      },
+      {
+        "id": "feed/23-search-list",
+        "locator": "GET /feed?searchString[]=a"
+      },
+      {
+        "id": "feed/24-take-twice",
+        "locator": "GET /feed?take=2&take=3"
+      },
+      {
+        "id": "delete/01-delete",
+        "locator": "DELETE /post/{{pid}}"
+      },
+      {
+        "id": "delete/02-delete-again",
+        "locator": "DELETE /post/{{pid}}"
+      },
+      {
+        "id": "delete/03-read-deleted",
+        "locator": "GET /post/{{pid}}"
+      },
+      {
+        "id": "delete/04-unknown",
+        "locator": "DELETE /post/999999"
+      },
+      {
+        "id": "delete/05-not-a-number",
+        "locator": "DELETE /post/abc"
+      },
+      {
+        "id": "delete/06-seeded",
+        "locator": "DELETE /post/3"
+      },
+      {
+        "id": "delete/07-feed-after",
+        "locator": "GET /feed"
+      },
+      {
+        "id": "delete/08-users-after",
+        "locator": "GET /users"
+      },
+      {
+        "id": "protocol/01-unknown-route",
+        "locator": "GET /nope"
+      },
+      {
+        "id": "protocol/02-malformed-json",
+        "locator": "POST /signup"
+      },
+      {
+        "id": "protocol/03-text-body",
+        "locator": "POST /signup"
+      },
+      {
+        "id": "protocol/04-head",
+        "locator": "HEAD /users"
+      },
+      {
+        "id": "protocol/05-options",
+        "locator": "OPTIONS /users"
+      },
+      {
+        "id": "protocol/06-trailing-slash",
+        "locator": "GET /users/"
+      },
+      {
+        "id": "protocol/07-wrong-method",
+        "locator": "PATCH /post/1"
+      },
+      {
+        "id": "protocol/08-upper-case-path",
+        "locator": "GET /USERS"
+      },
+      {
+        "id": "probe/users-01-list-seeded/pagination-limit-0",
+        "locator": "GET /users?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/users-01-list-seeded/pagination-limit-1",
+        "locator": "GET /users?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/users-01-list-seeded/pagination-limit-abc",
+        "locator": "GET /users?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/users-01-list-seeded/pagination-limit-1000000",
+        "locator": "GET /users?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/users-01-list-seeded/pagination-offset-1",
+        "locator": "GET /users?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/users-01-list-seeded/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /users",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
+        "id": "probe/users-02-signup-ann/body-empty-object-body-is",
+        "locator": "POST /signup",
+        "note": "probe (body-empty-object): body is {}"
+      },
+      {
+        "id": "probe/users-02-signup-ann/body-bad-json-body-is-not-valid-json",
+        "locator": "POST /signup",
+        "note": "probe (body-bad-json): body is not valid JSON"
+      },
+      {
+        "id": "probe/users-02-signup-ann/body-null-body-is-null",
+        "locator": "POST /signup",
+        "note": "probe (body-null): body is null"
+      },
+      {
+        "id": "probe/users-02-signup-ann/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+        "locator": "POST /signup",
+        "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
+        "id": "probe/users-02-signup-ann/body-no-content-type-sent-without-content-type",
+        "locator": "POST /signup",
+        "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/users-02-signup-ann/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /signup",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/users-02-signup-ann/field-missing-name-omitted",
+        "locator": "POST /signup",
+        "note": "probe (field-missing): name omitted"
+      },
+      {
+        "id": "probe/users-02-signup-ann/field-null-name-is-null",
+        "locator": "POST /signup",
+        "note": "probe (field-null): name is null"
+      },
+      {
+        "id": "probe/users-02-signup-ann/field-wrong-type-name-has-the-wrong-type",
+        "locator": "POST /signup",
+        "note": "probe (field-wrong-type): name has the wrong type"
+      },
+      {
+        "id": "probe/users-02-signup-ann/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /signup",
+        "note": "probe (method-unsupported): DELETE on a POST route"
+      },
+      {
+        "id": "probe/posts-01-create/body-empty-object-body-is",
+        "locator": "POST /post",
+        "note": "probe (body-empty-object): body is {}"
+      },
+      {
+        "id": "probe/posts-01-create/body-bad-json-body-is-not-valid-json",
+        "locator": "POST /post",
+        "note": "probe (body-bad-json): body is not valid JSON"
+      },
+      {
+        "id": "probe/posts-01-create/body-null-body-is-null",
+        "locator": "POST /post",
+        "note": "probe (body-null): body is null"
+      },
+      {
+        "id": "probe/posts-01-create/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+        "locator": "POST /post",
+        "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
+        "id": "probe/posts-01-create/body-no-content-type-sent-without-content-type",
+        "locator": "POST /post",
+        "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/posts-01-create/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /post",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/posts-01-create/field-missing-title-omitted",
+        "locator": "POST /post",
+        "note": "probe (field-missing): title omitted"
+      },
+      {
+        "id": "probe/posts-01-create/field-null-title-is-null",
+        "locator": "POST /post",
+        "note": "probe (field-null): title is null"
+      },
+      {
+        "id": "probe/posts-01-create/field-wrong-type-title-has-the-wrong-type",
+        "locator": "POST /post",
+        "note": "probe (field-wrong-type): title has the wrong type"
+      },
+      {
+        "id": "probe/posts-01-create/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /post",
+        "note": "probe (method-unsupported): DELETE on a POST route"
+      },
+      {
+        "id": "probe/posts-08-read/unknown-id-resource-id-that-does-not-exist",
+        "locator": "GET /post/rwa-does-not-exist-0",
+        "note": "probe (unknown-id): resource id that does not exist"
+      },
+      {
+        "id": "probe/posts-08-read/unknown-id-resource-id-is-a-negative-number",
+        "locator": "GET /post/-1",
+        "note": "probe (unknown-id): resource id is a negative number"
+      },
+      {
+        "id": "probe/posts-09-read-seeded/pagination-limit-0",
+        "locator": "GET /post/1?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/posts-09-read-seeded/pagination-limit-1",
+        "locator": "GET /post/1?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/posts-09-read-seeded/pagination-limit-abc",
+        "locator": "GET /post/1?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/posts-09-read-seeded/pagination-limit-1000000",
+        "locator": "GET /post/1?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/posts-09-read-seeded/pagination-offset-1",
+        "locator": "GET /post/1?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/posts-09-read-seeded/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /post/1",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
+        "id": "probe/posts-10-read-unknown/pagination-limit-0",
+        "locator": "GET /post/999999?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/posts-10-read-unknown/pagination-limit-1",
+        "locator": "GET /post/999999?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/posts-10-read-unknown/pagination-limit-abc",
+        "locator": "GET /post/999999?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/posts-10-read-unknown/pagination-limit-1000000",
+        "locator": "GET /post/999999?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/posts-10-read-unknown/pagination-offset-1",
+        "locator": "GET /post/999999?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/posts-10-read-unknown/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /post/999999",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
+        "id": "probe/posts-11-read-not-a-number/pagination-limit-0",
+        "locator": "GET /post/abc?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/posts-11-read-not-a-number/pagination-limit-1",
+        "locator": "GET /post/abc?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/posts-11-read-not-a-number/pagination-limit-abc",
+        "locator": "GET /post/abc?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/posts-11-read-not-a-number/pagination-limit-1000000",
+        "locator": "GET /post/abc?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/posts-11-read-not-a-number/pagination-offset-1",
+        "locator": "GET /post/abc?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/posts-11-read-not-a-number/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /post/abc",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
+        "id": "probe/posts-12-read-negative/pagination-limit-0",
+        "locator": "GET /post/-1?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/posts-12-read-negative/pagination-limit-1",
+        "locator": "GET /post/-1?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/posts-12-read-negative/pagination-limit-abc",
+        "locator": "GET /post/-1?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/posts-12-read-negative/pagination-limit-1000000",
+        "locator": "GET /post/-1?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/posts-12-read-negative/pagination-offset-1",
+        "locator": "GET /post/-1?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/posts-12-read-negative/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /post/-1",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
+        "id": "probe/posts-13-read-fraction/pagination-limit-0",
+        "locator": "GET /post/1.5?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/posts-13-read-fraction/pagination-limit-1",
+        "locator": "GET /post/1.5?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/posts-13-read-fraction/pagination-limit-abc",
+        "locator": "GET /post/1.5?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/posts-13-read-fraction/pagination-limit-1000000",
+        "locator": "GET /post/1.5?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/posts-13-read-fraction/pagination-offset-1",
+        "locator": "GET /post/1.5?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/posts-13-read-fraction/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /post/1.5",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
+        "id": "probe/posts-14-read-zero/pagination-limit-0",
+        "locator": "GET /post/0?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/posts-14-read-zero/pagination-limit-1",
+        "locator": "GET /post/0?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/posts-14-read-zero/pagination-limit-abc",
+        "locator": "GET /post/0?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/posts-14-read-zero/pagination-limit-1000000",
+        "locator": "GET /post/0?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/posts-14-read-zero/pagination-offset-1",
+        "locator": "GET /post/0?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/posts-14-read-zero/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /post/0",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
+        "id": "probe/posts-15-read-too-big/pagination-limit-0",
+        "locator": "GET /post/99999999999?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/posts-15-read-too-big/pagination-limit-1",
+        "locator": "GET /post/99999999999?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/posts-15-read-too-big/pagination-limit-abc",
+        "locator": "GET /post/99999999999?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/posts-15-read-too-big/pagination-limit-1000000",
+        "locator": "GET /post/99999999999?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/posts-15-read-too-big/pagination-offset-1",
+        "locator": "GET /post/99999999999?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/posts-15-read-too-big/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /post/99999999999",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
+        "id": "probe/views-01-first/unknown-id-resource-id-that-does-not-exist",
+        "locator": "PUT /post/rwa-does-not-exist-0/views",
+        "note": "probe (unknown-id): resource id that does not exist"
+      },
+      {
+        "id": "probe/views-01-first/unknown-id-resource-id-is-a-negative-number",
+        "locator": "PUT /post/-1/views",
+        "note": "probe (unknown-id): resource id is a negative number"
+      },
+      {
+        "id": "probe/views-03-seeded/method-unsupported-delete-on-a-put-route",
+        "locator": "DELETE /post/2/views",
+        "note": "probe (method-unsupported): DELETE on a PUT route"
+      },
+      {
+        "id": "probe/views-04-unknown/method-unsupported-delete-on-a-put-route",
+        "locator": "DELETE /post/999999/views",
+        "note": "probe (method-unsupported): DELETE on a PUT route"
+      },
+      {
+        "id": "probe/views-05-not-a-number/method-unsupported-delete-on-a-put-route",
+        "locator": "DELETE /post/abc/views",
+        "note": "probe (method-unsupported): DELETE on a PUT route"
+      },
+      {
+        "id": "probe/publish-01-publish/unknown-id-resource-id-that-does-not-exist",
+        "locator": "PUT /publish/rwa-does-not-exist-0",
+        "note": "probe (unknown-id): resource id that does not exist"
+      },
+      {
+        "id": "probe/publish-01-publish/unknown-id-resource-id-is-a-negative-number",
+        "locator": "PUT /publish/-1",
+        "note": "probe (unknown-id): resource id is a negative number"
+      },
+      {
+        "id": "probe/publish-04-seeded-draft/method-unsupported-delete-on-a-put-route",
+        "locator": "DELETE /publish/4",
+        "note": "probe (method-unsupported): DELETE on a PUT route"
+      },
+      {
+        "id": "probe/publish-05-unknown/method-unsupported-delete-on-a-put-route",
+        "locator": "DELETE /publish/999999",
+        "note": "probe (method-unsupported): DELETE on a PUT route"
+      },
+      {
+        "id": "probe/publish-06-zero/method-unsupported-delete-on-a-put-route",
+        "locator": "DELETE /publish/0",
+        "note": "probe (method-unsupported): DELETE on a PUT route"
+      },
+      {
+        "id": "probe/publish-07-not-a-number/method-unsupported-delete-on-a-put-route",
+        "locator": "DELETE /publish/abc",
+        "note": "probe (method-unsupported): DELETE on a PUT route"
+      },
+      {
+        "id": "probe/publish-08-negative/method-unsupported-delete-on-a-put-route",
+        "locator": "DELETE /publish/-1",
+        "note": "probe (method-unsupported): DELETE on a PUT route"
+      },
+      {
+        "id": "probe/drafts-01-seeded-author/pagination-limit-0",
+        "locator": "GET /user/3/drafts?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/drafts-01-seeded-author/pagination-limit-1",
+        "locator": "GET /user/3/drafts?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/drafts-01-seeded-author/pagination-limit-abc",
+        "locator": "GET /user/3/drafts?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/drafts-01-seeded-author/pagination-limit-1000000",
+        "locator": "GET /user/3/drafts?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/drafts-01-seeded-author/pagination-offset-1",
+        "locator": "GET /user/3/drafts?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/drafts-01-seeded-author/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /user/3/drafts",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
+        "id": "probe/drafts-02-bob/unknown-id-resource-id-that-does-not-exist",
+        "locator": "GET /user/rwa-does-not-exist-0/drafts",
+        "note": "probe (unknown-id): resource id that does not exist"
+      },
+      {
+        "id": "probe/drafts-02-bob/unknown-id-resource-id-is-a-negative-number",
+        "locator": "GET /user/-1/drafts",
+        "note": "probe (unknown-id): resource id is a negative number"
+      },
+      {
+        "id": "probe/drafts-02-bob/pagination-limit-0",
+        "locator": "GET /user/{{bob_id}}/drafts?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/drafts-02-bob/pagination-limit-1",
+        "locator": "GET /user/{{bob_id}}/drafts?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/drafts-02-bob/pagination-limit-abc",
+        "locator": "GET /user/{{bob_id}}/drafts?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/drafts-02-bob/pagination-limit-1000000",
+        "locator": "GET /user/{{bob_id}}/drafts?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/drafts-02-bob/pagination-offset-1",
+        "locator": "GET /user/{{bob_id}}/drafts?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/drafts-03-none/pagination-limit-0",
+        "locator": "GET /user/1/drafts?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/drafts-03-none/pagination-limit-1",
+        "locator": "GET /user/1/drafts?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/drafts-03-none/pagination-limit-abc",
+        "locator": "GET /user/1/drafts?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/drafts-03-none/pagination-limit-1000000",
+        "locator": "GET /user/1/drafts?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/drafts-03-none/pagination-offset-1",
+        "locator": "GET /user/1/drafts?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/drafts-03-none/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /user/1/drafts",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
+        "id": "probe/drafts-04-ann/pagination-limit-0",
+        "locator": "GET /user/{{ann_id}}/drafts?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/drafts-04-ann/pagination-limit-1",
+        "locator": "GET /user/{{ann_id}}/drafts?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/drafts-04-ann/pagination-limit-abc",
+        "locator": "GET /user/{{ann_id}}/drafts?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/drafts-04-ann/pagination-limit-1000000",
+        "locator": "GET /user/{{ann_id}}/drafts?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/drafts-04-ann/pagination-offset-1",
+        "locator": "GET /user/{{ann_id}}/drafts?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/drafts-05-unknown-user/pagination-limit-0",
+        "locator": "GET /user/999999/drafts?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/drafts-05-unknown-user/pagination-limit-1",
+        "locator": "GET /user/999999/drafts?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/drafts-05-unknown-user/pagination-limit-abc",
+        "locator": "GET /user/999999/drafts?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/drafts-05-unknown-user/pagination-limit-1000000",
+        "locator": "GET /user/999999/drafts?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/drafts-05-unknown-user/pagination-offset-1",
+        "locator": "GET /user/999999/drafts?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/drafts-05-unknown-user/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /user/999999/drafts",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
+        "id": "probe/drafts-06-not-a-number/pagination-limit-0",
+        "locator": "GET /user/abc/drafts?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/drafts-06-not-a-number/pagination-limit-1",
+        "locator": "GET /user/abc/drafts?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/drafts-06-not-a-number/pagination-limit-abc",
+        "locator": "GET /user/abc/drafts?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/drafts-06-not-a-number/pagination-limit-1000000",
+        "locator": "GET /user/abc/drafts?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/drafts-06-not-a-number/pagination-offset-1",
+        "locator": "GET /user/abc/drafts?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/drafts-06-not-a-number/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /user/abc/drafts",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
+        "id": "probe/drafts-07-dee/pagination-limit-0",
+        "locator": "GET /user/{{dee_id}}/drafts?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/drafts-07-dee/pagination-limit-1",
+        "locator": "GET /user/{{dee_id}}/drafts?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/drafts-07-dee/pagination-limit-abc",
+        "locator": "GET /user/{{dee_id}}/drafts?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/drafts-07-dee/pagination-limit-1000000",
+        "locator": "GET /user/{{dee_id}}/drafts?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/drafts-07-dee/pagination-offset-1",
+        "locator": "GET /user/{{dee_id}}/drafts?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/feed-01-all/pagination-limit-0",
+        "locator": "GET /feed?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/feed-01-all/pagination-limit-1",
+        "locator": "GET /feed?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/feed-01-all/pagination-limit-abc",
+        "locator": "GET /feed?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/feed-01-all/pagination-limit-1000000",
+        "locator": "GET /feed?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/feed-01-all/pagination-offset-1",
+        "locator": "GET /feed?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/feed-01-all/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /feed",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
+        "id": "probe/delete-01-delete/unknown-id-resource-id-that-does-not-exist",
+        "locator": "DELETE /post/rwa-does-not-exist-0",
+        "note": "probe (unknown-id): resource id that does not exist"
+      },
+      {
+        "id": "probe/delete-04-unknown/method-unsupported-put-on-a-delete-route",
+        "locator": "PUT /post/999999",
+        "note": "probe (method-unsupported): PUT on a DELETE route"
+      },
+      {
+        "id": "probe/delete-05-not-a-number/method-unsupported-put-on-a-delete-route",
+        "locator": "PUT /post/abc",
+        "note": "probe (method-unsupported): PUT on a DELETE route"
+      },
+      {
+        "id": "probe/delete-06-seeded/method-unsupported-put-on-a-delete-route",
+        "locator": "PUT /post/3",
+        "note": "probe (method-unsupported): PUT on a DELETE route"
+      },
+      {
+        "id": "probe/protocol-01-unknown-route/pagination-limit-0",
+        "locator": "GET /nope?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/protocol-01-unknown-route/pagination-limit-1",
+        "locator": "GET /nope?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/protocol-01-unknown-route/pagination-limit-abc",
+        "locator": "GET /nope?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/protocol-01-unknown-route/pagination-limit-1000000",
+        "locator": "GET /nope?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/protocol-01-unknown-route/pagination-offset-1",
+        "locator": "GET /nope?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/protocol-01-unknown-route/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /nope",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
+        "id": "probe/protocol-06-trailing-slash/pagination-limit-0",
+        "locator": "GET /users/?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/protocol-06-trailing-slash/pagination-limit-1",
+        "locator": "GET /users/?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/protocol-06-trailing-slash/pagination-limit-abc",
+        "locator": "GET /users/?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/protocol-06-trailing-slash/pagination-limit-1000000",
+        "locator": "GET /users/?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/protocol-06-trailing-slash/pagination-offset-1",
+        "locator": "GET /users/?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/protocol-06-trailing-slash/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /users/",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
+        "id": "probe/protocol-08-upper-case-path/pagination-limit-0",
+        "locator": "GET /USERS?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/protocol-08-upper-case-path/pagination-limit-1",
+        "locator": "GET /USERS?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/protocol-08-upper-case-path/pagination-limit-abc",
+        "locator": "GET /USERS?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/protocol-08-upper-case-path/pagination-limit-1000000",
+        "locator": "GET /USERS?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/protocol-08-upper-case-path/pagination-offset-1",
+        "locator": "GET /USERS?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/protocol-08-upper-case-path/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /USERS",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
+        "id": "probe/unknown-route",
+        "locator": "GET /rwa-unknown-route",
+        "note": "probe (unknown-route): route that does not exist"
+      },
+      {
+        "id": "db:users",
+        "locator": "logical table users"
+      },
+      {
+        "id": "db:posts",
+        "locator": "logical table posts"
+      },
+      {
+        "id": "db:schema_columns",
+        "locator": "logical table schema_columns"
+      },
+      {
+        "id": "db:schema_indexes",
+        "locator": "logical table schema_indexes"
+      },
+      {
+        "id": "db:schema_constraints",
+        "locator": "logical table schema_constraints"
+      },
+      {
+        "id": "permission:GET /users",
+        "locator": "GET /users",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:POST /signup",
+        "locator": "POST /signup",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:POST /post",
+        "locator": "POST /post",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:GET /post/{{pid}}",
+        "locator": "GET /post/{{pid}}",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:GET /post/1",
+        "locator": "GET /post/1",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:GET /post/999999",
+        "locator": "GET /post/999999",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:GET /post/abc",
+        "locator": "GET /post/abc",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:GET /post/-1",
+        "locator": "GET /post/-1",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:GET /post/1.5",
+        "locator": "GET /post/1.5",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:GET /post/0",
+        "locator": "GET /post/0",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:GET /post/99999999999",
+        "locator": "GET /post/99999999999",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:PUT /post/{{pid}}/views",
+        "locator": "PUT /post/{{pid}}/views",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:PUT /post/2/views",
+        "locator": "PUT /post/2/views",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:PUT /post/999999/views",
+        "locator": "PUT /post/999999/views",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:PUT /post/abc/views",
+        "locator": "PUT /post/abc/views",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:PUT /publish/{{pid}}",
+        "locator": "PUT /publish/{{pid}}",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:PUT /publish/4",
+        "locator": "PUT /publish/4",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:PUT /publish/999999",
+        "locator": "PUT /publish/999999",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:PUT /publish/0",
+        "locator": "PUT /publish/0",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:PUT /publish/abc",
+        "locator": "PUT /publish/abc",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:PUT /publish/-1",
+        "locator": "PUT /publish/-1",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:GET /user/3/drafts",
+        "locator": "GET /user/3/drafts",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:GET /user/{{bob_id}}/drafts",
+        "locator": "GET /user/{{bob_id}}/drafts",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:GET /user/1/drafts",
+        "locator": "GET /user/1/drafts",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:GET /user/{{ann_id}}/drafts",
+        "locator": "GET /user/{{ann_id}}/drafts",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:GET /user/999999/drafts",
+        "locator": "GET /user/999999/drafts",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:GET /user/abc/drafts",
+        "locator": "GET /user/abc/drafts",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:GET /user/{{dee_id}}/drafts",
+        "locator": "GET /user/{{dee_id}}/drafts",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:GET /feed",
+        "locator": "GET /feed",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:DELETE /post/{{pid}}",
+        "locator": "DELETE /post/{{pid}}",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:DELETE /post/999999",
+        "locator": "DELETE /post/999999",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:DELETE /post/abc",
+        "locator": "DELETE /post/abc",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:DELETE /post/3",
+        "locator": "DELETE /post/3",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:GET /nope",
+        "locator": "GET /nope",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:GET /users/",
+        "locator": "GET /users/",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:PATCH /post/1",
+        "locator": "PATCH /post/1",
+        "note": "roles: anon, as-written"
+      },
+      {
+        "id": "permission:GET /USERS",
+        "locator": "GET /USERS",
+        "note": "roles: anon, as-written"
+      }
+    ]
+  },
+  "noiseFloor": {
+    "status": "measured",
+    "method": "prisma7 was run 2 times from a clean reset with the same corpus and run id; the runs were compared with the same comparators",
+    "runs": 2,
+    "total": 243,
+    "differing": 0,
+    "note": "No request differed between runs of the original: the normalisation is sufficient for this corpus."
+  },
+  "comparator": {
+    "id": "api-differential",
+    "description": "Black-box replay of one corpus against OLD and NEW; normalised status/header/body diff, DB state diff through a logical mapping, side-effect diff, access matrix. The script decides, no model is involved. OLD is the reference.",
+    "thresholds": {
+      "floatTolerance": 1e-9,
+      "allowExtraFields": false,
+      "nullEqualsMissing": false,
+      "probesPerRequest": 8,
+      "noiseRuns": 1
+    }
+  },
+  "results": [
+    {
+      "id": "users/01-list-seeded",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "sourceExpectedStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "users/02-signup-ann",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "sourceExpectedStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "users/03-signup-bob-with-posts",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "sourceExpectedStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "users/04-signup-without-name",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "users/05-signup-duplicate-email",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "users/06-signup-without-email",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "users/07-signup-empty-object",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "users/08-signup-no-body",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "users/09-signup-posts-not-a-list",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "users/10-signup-post-extra-fields",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "users/11-signup-email-number",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "users/12-signup-name-null",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "users/13-signup-empty-posts",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "users/14-signup-post-without-title",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "users/15-list-after",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "sourceExpectedStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "posts/01-create",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "sourceExpectedStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "posts/02-create-unknown-author",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "posts/03-create-without-author",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "posts/04-create-without-title",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "posts/05-create-without-content",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "posts/06-create-content-null",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "posts/07-create-title-number",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "posts/08-read",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "sourceExpectedStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "posts/09-read-seeded",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "sourceExpectedStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "posts/10-read-unknown",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "posts/11-read-not-a-number",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "posts/12-read-negative",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "posts/13-read-fraction",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "posts/14-read-zero",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "posts/15-read-too-big",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "views/01-first",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "views/02-second",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "views/03-seeded",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "views/04-unknown",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "views/05-not-a-number",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "views/06-read-back",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "publish/01-publish",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "publish/02-unpublish",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "publish/03-publish-again",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "publish/04-seeded-draft",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "publish/05-unknown",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "publish/06-zero",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "publish/07-not-a-number",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "publish/08-negative",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "drafts/01-seeded-author",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "drafts/02-bob",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "drafts/03-none",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "drafts/04-ann",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "drafts/05-unknown-user",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "drafts/06-not-a-number",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "drafts/07-dee",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "feed/01-all",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "feed/02-search-title",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "feed/03-search-lower-case",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "feed/04-search-content",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "feed/05-search-percent",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "feed/06-search-underscore",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "feed/07-search-empty",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "feed/08-search-ann",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "feed/09-search-backslash",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "feed/10-take",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "feed/11-take-skip",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "feed/12-skip",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "feed/13-take-zero",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "feed/14-take-negative",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "feed/15-take-not-a-number",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "feed/16-take-fraction",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "feed/17-skip-negative",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "feed/18-order-asc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "feed/19-order-desc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "feed/20-order-bogus",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "feed/21-order-empty",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "feed/22-combined",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "feed/23-search-list",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "feed/24-take-twice",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "delete/01-delete",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "delete/02-delete-again",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "delete/03-read-deleted",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "delete/04-unknown",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "delete/05-not-a-number",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "delete/06-seeded",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "delete/07-feed-after",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "delete/08-users-after",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "protocol/01-unknown-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "protocol/02-malformed-json",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "protocol/03-text-body",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "protocol/04-head",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "protocol/05-options",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "protocol/06-trailing-slash",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "protocol/07-wrong-method",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "protocol/08-upper-case-path",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/users-01-list-seeded/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/users-01-list-seeded/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/users-01-list-seeded/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/users-01-list-seeded/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/users-01-list-seeded/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/users-01-list-seeded/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/users-02-signup-ann/body-empty-object-body-is",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/users-02-signup-ann/body-bad-json-body-is-not-valid-json",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/users-02-signup-ann/body-null-body-is-null",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/users-02-signup-ann/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/users-02-signup-ann/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/users-02-signup-ann/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/users-02-signup-ann/field-missing-name-omitted",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/users-02-signup-ann/field-null-name-is-null",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/users-02-signup-ann/field-wrong-type-name-has-the-wrong-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/users-02-signup-ann/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-01-create/body-empty-object-body-is",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-01-create/body-bad-json-body-is-not-valid-json",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-01-create/body-null-body-is-null",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-01-create/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-01-create/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-01-create/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-01-create/field-missing-title-omitted",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-01-create/field-null-title-is-null",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-01-create/field-wrong-type-title-has-the-wrong-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-01-create/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-08-read/unknown-id-resource-id-that-does-not-exist",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-08-read/unknown-id-resource-id-is-a-negative-number",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-09-read-seeded/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-09-read-seeded/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-09-read-seeded/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-09-read-seeded/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-09-read-seeded/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-09-read-seeded/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-10-read-unknown/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-10-read-unknown/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-10-read-unknown/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-10-read-unknown/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-10-read-unknown/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-10-read-unknown/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-11-read-not-a-number/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-11-read-not-a-number/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-11-read-not-a-number/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-11-read-not-a-number/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-11-read-not-a-number/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-11-read-not-a-number/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-12-read-negative/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-12-read-negative/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-12-read-negative/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-12-read-negative/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-12-read-negative/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-12-read-negative/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-13-read-fraction/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-13-read-fraction/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-13-read-fraction/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-13-read-fraction/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-13-read-fraction/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-13-read-fraction/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-14-read-zero/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-14-read-zero/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-14-read-zero/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-14-read-zero/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-14-read-zero/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-14-read-zero/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-15-read-too-big/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-15-read-too-big/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-15-read-too-big/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-15-read-too-big/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-15-read-too-big/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/posts-15-read-too-big/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/views-01-first/unknown-id-resource-id-that-does-not-exist",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/views-01-first/unknown-id-resource-id-is-a-negative-number",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/views-03-seeded/method-unsupported-delete-on-a-put-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/views-04-unknown/method-unsupported-delete-on-a-put-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/views-05-not-a-number/method-unsupported-delete-on-a-put-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/publish-01-publish/unknown-id-resource-id-that-does-not-exist",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/publish-01-publish/unknown-id-resource-id-is-a-negative-number",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/publish-04-seeded-draft/method-unsupported-delete-on-a-put-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/publish-05-unknown/method-unsupported-delete-on-a-put-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/publish-06-zero/method-unsupported-delete-on-a-put-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/publish-07-not-a-number/method-unsupported-delete-on-a-put-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/publish-08-negative/method-unsupported-delete-on-a-put-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-01-seeded-author/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-01-seeded-author/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-01-seeded-author/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-01-seeded-author/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-01-seeded-author/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-01-seeded-author/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-02-bob/unknown-id-resource-id-that-does-not-exist",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-02-bob/unknown-id-resource-id-is-a-negative-number",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-02-bob/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-02-bob/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-02-bob/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-02-bob/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-02-bob/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-03-none/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-03-none/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-03-none/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-03-none/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-03-none/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-03-none/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-04-ann/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-04-ann/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-04-ann/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-04-ann/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-04-ann/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-05-unknown-user/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-05-unknown-user/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-05-unknown-user/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-05-unknown-user/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-05-unknown-user/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-05-unknown-user/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-06-not-a-number/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-06-not-a-number/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-06-not-a-number/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-06-not-a-number/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-06-not-a-number/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-06-not-a-number/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-07-dee/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-07-dee/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-07-dee/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-07-dee/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/drafts-07-dee/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/feed-01-all/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/feed-01-all/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/feed-01-all/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/feed-01-all/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/feed-01-all/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/feed-01-all/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/delete-01-delete/unknown-id-resource-id-that-does-not-exist",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/delete-04-unknown/method-unsupported-put-on-a-delete-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/delete-05-not-a-number/method-unsupported-put-on-a-delete-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/delete-06-seeded/method-unsupported-put-on-a-delete-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/protocol-01-unknown-route/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/protocol-01-unknown-route/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/protocol-01-unknown-route/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/protocol-01-unknown-route/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/protocol-01-unknown-route/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/protocol-01-unknown-route/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/protocol-06-trailing-slash/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/protocol-06-trailing-slash/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/protocol-06-trailing-slash/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/protocol-06-trailing-slash/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/protocol-06-trailing-slash/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/protocol-06-trailing-slash/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/protocol-08-upper-case-path/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/protocol-08-upper-case-path/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/protocol-08-upper-case-path/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/protocol-08-upper-case-path/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/protocol-08-upper-case-path/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/protocol-08-upper-case-path/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/unknown-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "db:users",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "old": {
+          "raw": 9,
+          "live": 9,
+          "softDeleted": 0
+        },
+        "new": {
+          "raw": 9,
+          "live": 9,
+          "softDeleted": 0
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "db:posts",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "old": {
+          "raw": 7,
+          "live": 7,
+          "softDeleted": 0
+        },
+        "new": {
+          "raw": 7,
+          "live": 7,
+          "softDeleted": 0
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "db:schema_columns",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "old": {
+          "raw": 11,
+          "live": 11,
+          "softDeleted": 0
+        },
+        "new": {
+          "raw": 11,
+          "live": 11,
+          "softDeleted": 0
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "db:schema_indexes",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "old": {
+          "raw": 3,
+          "live": 3,
+          "softDeleted": 0
+        },
+        "new": {
+          "raw": 3,
+          "live": 3,
+          "softDeleted": 0
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "db:schema_constraints",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "old": {
+          "raw": 3,
+          "live": 3,
+          "softDeleted": 0
+        },
+        "new": {
+          "raw": 3,
+          "live": 3,
+          "softDeleted": 0
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /users",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:POST /signup",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:POST /post",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /post/{{pid}}",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /post/1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /post/999999",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /post/abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 500,
+            "new": 500
+          },
+          "as-written": {
+            "old": 500,
+            "new": 500
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /post/-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /post/1.5",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /post/0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /post/99999999999",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 500,
+            "new": 500
+          },
+          "as-written": {
+            "old": 500,
+            "new": 500
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:PUT /post/{{pid}}/views",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:PUT /post/2/views",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:PUT /post/999999/views",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:PUT /post/abc/views",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:PUT /publish/{{pid}}",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:PUT /publish/4",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:PUT /publish/999999",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:PUT /publish/0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:PUT /publish/abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:PUT /publish/-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /user/3/drafts",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /user/{{bob_id}}/drafts",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /user/1/drafts",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /user/{{ann_id}}/drafts",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /user/999999/drafts",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /user/abc/drafts",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /user/{{dee_id}}/drafts",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /feed",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:DELETE /post/{{pid}}",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:DELETE /post/999999",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 500,
+            "new": 500
+          },
+          "as-written": {
+            "old": 500,
+            "new": 500
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:DELETE /post/abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 500,
+            "new": 500
+          },
+          "as-written": {
+            "old": 500,
+            "new": 500
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:DELETE /post/3",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /nope",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 404,
+            "new": 404
+          },
+          "as-written": {
+            "old": 404,
+            "new": 404
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /users/",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:PATCH /post/1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 404,
+            "new": 404
+          },
+          "as-written": {
+            "old": 404,
+            "new": 404
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /USERS",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    }
+  ],
+  "summary": {
+    "total": 285,
+    "pass": 285,
+    "candidate": 0,
+    "close": 0,
+    "fail": 0,
+    "verdict": "pass"
+  },
+  "waivers": [],
+  "environment": {
+    "tools": {
+      "node": "v22.24.0",
+      "rewrite-anything": "0.5.1",
+      "old": "prisma7 (http://127.0.0.1:18411)",
+      "new": "prisma8 (http://127.0.0.1:18412)"
+    }
+  }
+}

@@ -126,3 +126,11 @@ states count: they are where ports differ. -->
    the port reads lists with the typed client's `take`. The port reads them with `findRaw`, and the planted patch passed
    the negative limit to `findRaw`, which MongoDB answers like the original's driver. The row stays in DEFECTS.md as
    missed with this reason; the prediction table above is unchanged.
+2. 24 Dec 2026, before merging the port's dependency bump: the port's `yarn.lock` takes the in-range fixes of the open
+   Dependabot alerts (async, extend, is-my-json-valid, jws, jsonpointer, lodash 4, moment, on-headers, qs 6.0, sshpk,
+   stringstream and the entries they pull in; lockfile only, each inside its range and major) and `morgan` moves from
+   1.7.0 to 1.12.1 (the Dependabot bump, same major). This departs from the pass criterion "every other dependency at the
+   original's locked version" for those packages. Not taken: `body-parser` 1.20.9 (Dependabot #1056) changes the error
+   body for a JSON `null` body (`Unexpected token 'n', "null" is not valid JSON` against the original's `Unexpected token
+   n`): branch run 51407137634 gave 445 of 457, 12 low findings, all of that wording; the port keeps 1.15.0. Majors
+   (express-jwt, jsonwebtoken, ejs 3, mongoose) and exact pins without an in-range fix stay at the original's versions.

@@ -2,7 +2,7 @@
 when: phase=plan|scaffold, mode=web
 level: should
 check: review
-evidence: packs/redux-to-zustand/proof/PREREG.md
+evidence: packs/redux-to-zustand/proof/PORT-LOG.md
 ---
 # Before the port
 
@@ -14,3 +14,4 @@ evidence: packs/redux-to-zustand/proof/PREREG.md
 - pre-port.06 List every side effect: `grep -rnE "redux-saga|takeLatest|takeEvery|createAsyncThunk|redux-thunk|dispatch\(.*=>" src`; for each saga or thunk note its cancellation, debounce and the moment it reads the store (`async.01` to `async.03`).
 - pre-port.07 List every read and write of storage and every value computed when a module loads (`localStorage`, `matchMedia`), and keep their format and moment (`store.05`, `mw.02`).
 - pre-port.08 Keep every other dependency at its locked version: this pair changes how state is held, nothing else.
+- pre-port.09 Copy the original's build configuration unchanged into the port (ESLint and Prettier config, Babel macro config, `.env` files): Create React App reads them, and an `eslint-disable` comment that names a rule fails the build without the plugin config.

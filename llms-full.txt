@@ -3445,8 +3445,8 @@ Ids are short; the full id is `react-web-to-expo/<id>`. Cite them in your mappin
 
 Same capture and compare loop as `packs/vue-to-react/SKILL.md`; this file keeps what is specific to the Redux-to-Zustand rewrite.
 
-Status: pre-registered on one application, the React Boilerplate CRA template (Redux Toolkit, redux-saga, redux-injectors, MIT), in
-`proof/PREREG.md`; the port and its runs come next. The pack's status comes from the proof ledger (`rwa ledger show redux-to-zustand`),
+Status: one application ported, the React Boilerplate CRA template (Redux Toolkit, redux-saga, redux-injectors, MIT), pre-registered
+in `proof/PREREG.md`. Its runs and planted defects are in `proof/README.md`. The pack's status comes from the proof ledger (`rwa ledger show redux-to-zustand`),
 not from this file.
 
 Requirements: Node 20+, Chrome or Chromium (`CHROME_BIN`), the original's own build tools, React 18 or later. Run `npx rewrite-anything doctor`.
@@ -3488,7 +3488,7 @@ Ids are short; the full id is `redux-to-zustand/<id>`. Cite them in your mapping
 
 | File | Phases | Areas | Rule ids |
 |---|---|---|---|
-| [checklists/pre-port.md](checklists/pre-port.md) | plan, scaffold | all | `pre-port.*` (8) |
+| [checklists/pre-port.md](checklists/pre-port.md) | plan, scaffold | all | `pre-port.*` (9) |
 | [checklists/per-unit.md](checklists/per-unit.md) | port, fix | all | `per-unit.*` (8) |
 | [checklists/done-when.md](checklists/done-when.md) | prove, signoff | all | `done-when.*` (5) |
 | [mappings/store.md](mappings/store.md) | port, fix | store, reducers | `store.*` (7) |

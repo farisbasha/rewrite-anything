@@ -34,6 +34,33 @@ Written while preparing the pre-registration and, later, during the port. The fi
    500 ms delay is waited for, a pending request is not. So `very-slow-user` (30 s) is still loading when captured, and
    `slow-user` (2.5 s) answers during the 3.5 s wait of `repos-latest-wins`.
 
+6. Port: the first build of the port failed ("Definition for rule 'react-hooks/exhaustive-deps' was not found", in
+   `GithubRepoForm/index.tsx`, whose `eslint-disable` comment names the rule). The original's build reads its root `.eslintrc.js`
+   (and `.prettierrc` through it), `.babel-plugin-macrosrc.js` (styled-components' `displayName`) and `.env.local` /
+   `.env.production`; all of them were copied into `port/` unchanged. Rule: `pre-port.09`.
+7. Port: the lockfile. The original's `yarn.lock` was installed with Yarn 1.22.22 (`--ignore-scripts`) after the Redux packages were
+   removed from `package.json` and `zustand` 5.1.1 added. The diff against the original drops `@reduxjs/toolkit`, `react-redux`,
+   `@types/react-redux`, `redux`, `redux-thunk`, `reselect`, `redux-saga` with its five `@redux-saga/*` packages, `redux-injectors`
+   with three `typescript-*` helpers, and adds `zustand@5.1.1`; no other version moved. Rule: `pre-port.08`.
+8. Port: TypeScript 4.6.4 (the original's) compiles Zustand 5.1.1's types (its migration page asks for 4.5 or later); the build
+   passed on the first try after entry 6 (Fida's Mac, node 22.23.1, react-scripts 5.0.1).
+9. Port: the theme slice became `useThemeStore` (`store.01`), its initial state still read from `localStorage` when the module loads
+   (`store.05`); the selectors take the store's state; `selectTheme` returns one of the two theme objects of `themes.ts`, so it
+   needs no memoisation (`select.03`). The selectors file imports the store's type with `import type`, so the selectors and the
+   store do not import each other at run time. `ThemeSwitch` still writes `selectedTheme` itself before it calls the action
+   (`mw.02`).
+10. Port: the repository form's slice and saga became one store, `useGithubRepoFormStore`, with `loadRepos` as an async action: it
+    sets every field the reducer set (`store.02`), waits 500 ms (`async.02`), reads the username with `get()` (`async.03`), and
+    checks a module-level request number after each `await` (`async.01`); the five results are the saga's branches in its order
+    (`async.04`). The URL line is kept as it was, so `build-port.sh` changes the same line as `build-original.sh`.
+11. Port: `Provider`, `configureStore`, `store/`, `utils/@reduxjs/`, `utils/redux-injectors.ts`, `utils/types/` and `RootState`
+    were removed; no selector needs the `|| initialState` fallback (`store.04`, `store.06`). The component's change handler calls
+    `changeUsername` then `loadRepos`, as it dispatched both; the mount effect calls `loadRepos` (`async.05`).
+12. Proof: the first hosted run of the port, 51277683970, passed 26 of 26 at 0 px (noise floor 0 px); nothing was changed after it.
+    The planted-defect run 51277688737 caught 5 of the 7 it judged; the two misses (`username-from-closure`, `debounce-dropped`) were predicted in
+    PREREG. `selector-new-object` (not judged: its page checks print `error`) crashed the page with React error #185 (maximum update depth), the loop the Zustand 5 migration page
+    describes. Evidence for `select.02`, `async.01`, `store.02`, `mw.02`, `async.05`.
+
 ## Turned into rules
 
 - async.01: from entry 2
@@ -43,7 +70,14 @@ Written while preparing the pre-registration and, later, during the port. The fi
 - store.05: from entry 4
 - mw.02: from entry 4
 - pre-port.04: from entry 1
+- pre-port.09: from entry 6
+- pre-port.08: from entry 7
+- select.03: from entry 9
+- store.04: from entry 11
+- store.06: from entry 11
+- async.05: from entry 11
 
 ## Not turned into rules
 
+- Entry 8 is a fact about these versions, kept as evidence for `pre-port.04`.
 - Entry 5 is about the capture driver's timing, recorded for the flow of this proof.

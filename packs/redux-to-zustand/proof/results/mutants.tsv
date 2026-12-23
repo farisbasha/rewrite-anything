@@ -1,0 +1,10 @@
+mutant	states	structural	pixel-default	pixel-strict	console
+control-unchanged	home home-dark home-light theme-after-reload not-found not-found-dark repos-not-found repos-empty repos-server-error repos-network-error repos-username-empty repos-loading repos-latest-wins	pass	pass	pass	pass
+latest-wins-dropped	home home-dark home-light theme-after-reload not-found not-found-dark repos-not-found repos-empty repos-server-error repos-network-error repos-username-empty repos-loading repos-latest-wins	fail	fail	fail	pass
+load-keeps-list	home home-dark home-light theme-after-reload not-found not-found-dark repos-not-found repos-empty repos-server-error repos-network-error repos-username-empty repos-loading repos-latest-wins	fail	fail	fail	pass
+loading-not-reset	home home-dark home-light theme-after-reload not-found not-found-dark repos-not-found repos-empty repos-server-error repos-network-error repos-username-empty repos-loading repos-latest-wins	fail	fail	fail	pass
+theme-not-saved	home home-dark home-light theme-after-reload not-found not-found-dark repos-not-found repos-empty repos-server-error repos-network-error repos-username-empty repos-loading repos-latest-wins	fail	fail	fail	pass
+selector-new-object	home home-dark home-light theme-after-reload not-found not-found-dark repos-not-found repos-empty repos-server-error repos-network-error repos-username-empty repos-loading repos-latest-wins	error	error	error	fail
+mount-load-dropped	home home-dark home-light theme-after-reload not-found not-found-dark repos-not-found repos-empty repos-server-error repos-network-error repos-username-empty repos-loading repos-latest-wins	fail	fail	fail	pass
+username-from-closure	home home-dark home-light theme-after-reload not-found not-found-dark repos-not-found repos-empty repos-server-error repos-network-error repos-username-empty repos-loading repos-latest-wins	pass	pass	pass	pass
+debounce-dropped	home home-dark home-light theme-after-reload not-found not-found-dark repos-not-found repos-empty repos-server-error repos-network-error repos-username-empty repos-loading repos-latest-wins	pass	pass	pass	pass

@@ -28,7 +28,7 @@ port was written first and compared once, as the pre-registration requires; noth
 [web-proof.yml run 51248397939](https://github.com/farisbasha/rewrite-anything/actions/runs/51248397939), dispatched on `main`
 (judge and port at `d9c2d81f`, port tree `434630b9`, the same tree as the preview, 23 December 2026): **pass, 24 of 24** (structure,
 replica and console), noise floor 0 px, 0 differing pixels, no waivers; recorded in the proof ledger by prove-publish run
-51250690105. The report is [results/ledger-51248397939.proof-report.v0.json](results/ledger-51248397939.proof-report.v0.json).
+51250690105. The report is [proof-report.v0.json](proof-report.v0.json).
 
 ## Planted defects
 

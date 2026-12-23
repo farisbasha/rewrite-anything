@@ -44,7 +44,7 @@ Chrome 159.0.8154.58, node 22. Both attested in the ledger: `rwa ledger show nux
 | web, [run 50412098524](https://github.com/farisbasha/rewrite-anything/actions/runs/50412098524) | **42 of 42** (structure, replica, console, without JavaScript) | 0 px in all 42 | `nuxt2-to-nuxt3/2026-12-19-50412098524` |
 | API, [run 50412103013](https://github.com/farisbasha/rewrite-anything/actions/runs/50412103013) | **40 of 40**, no finding | 0 of 40 | `nuxt2-to-nuxt3/2026-12-18-50412103013` |
 
-No waiver, no ignore rule, no hand-typed tolerance. Reports: [results/ledger-50412098524.proof-report.v0.json](results/ledger-50412098524.proof-report.v0.json)
+No waiver, no ignore rule, no hand-typed tolerance. Reports: [proof-report.v0.json](proof-report.v0.json)
 (linked in `pack.yaml`) and [examples/api-nuxt2-to-nuxt3/results/proof-report.v0.json](../../../examples/api-nuxt2-to-nuxt3/results/proof-report.v0.json).
 
 ## Dependencies

@@ -7,7 +7,7 @@ this page is that run.
 
 ## Newest ledger run of the first application: pass, 36 of 36
 
-[results/ledger-50101104715.proof-report.v0.json](results/ledger-50101104715.proof-report.v0.json) is the report of run 50101104715 on `main`, after the
+[proof-report.v0.json](proof-report.v0.json) is the report of run 50101104715 on `main`, after the
 hydration fix (#449): 36 of 36, noise floor 0 px, attested. Its runner image (20261129) and Chrome (158.0.8127.88) differ from the
 runs before it (20261214, 159.0.8154.58).
 

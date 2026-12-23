@@ -24,7 +24,7 @@ run on a branch never writes the ledger.
 [web-proof.yml run 51308012131](https://github.com/farisbasha/rewrite-anything/actions/runs/51308012131), dispatched on `main`
 (judge and port at `2b7ab6fa`, port tree `8bb299ea`, the same tree as the preview, 23 December 2026): **pass, 26 of 26** (structure,
 replica and console), noise floor 0 px, 0 differing pixels, no waivers; recorded in the proof ledger by prove-publish run
-51313651312. The report is [results/ledger-51308012131.proof-report.v0.json](results/ledger-51308012131.proof-report.v0.json).
+51313651312. The report is [proof-report.v0.json](proof-report.v0.json).
 
 The states were checked against their rows in the scout run (PREREG "Amendments"), and the port's desktop capture of
 `repos-latest-wins` was opened (anna's two repositories). Three limits of what the captures show: the theme radios are compared only

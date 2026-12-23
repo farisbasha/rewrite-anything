@@ -172,6 +172,11 @@ export interface TreeItem {
    * and control lists and checks it only against the accessibility labels of the other side.
    */
   visuallyHidden?: boolean;
+  /**
+   * An image the accessibility tree leaves out although it is drawn: aria-hidden (itself or above), role presentation/none, or
+   * `<img alt="">` with no other name (web driver only). The structural check does not count it as an image; the pixels still see it.
+   */
+  axIgnored?: boolean;
   /** Drawn under a layer that blurs what is behind it (`backdrop-filter`): its screenshot colours are not compared. */
   underBackdrop?: boolean;
   style?: ItemStyle;

@@ -406,6 +406,9 @@ export function normalise(
     } else if (text) {
       texts.push(mk('text', compact(text), text));
     } else if (item.role === 'image') {
+      // Not in the accessibility tree (a GatsbyImage sizer, alt="", aria-hidden): no one is told an image is there, so it is not an
+      // image to find on the other side. Its pixels are still compared.
+      if (item.axIgnored) continue;
       others.push(mk('image', 'image', name || 'image'));
     } else if (item.role === 'container') {
       if (r.w * r.h >= area * 0.95) continue; // page background

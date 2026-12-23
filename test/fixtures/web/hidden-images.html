@@ -1,0 +1,32 @@
+<!doctype html>
+<html><head><meta name="viewport" content="width=device-width"><title>hidden images</title>
+<style>
+  body { margin: 8px; } .row { display: block; height: 32px; margin: 4px 0; }
+  img, svg, canvas, [role="img"] { display: inline-block; width: 24px; height: 24px; background: #c33; }
+</style>
+</head>
+<body>
+<h1>Images</h1>
+<p id="lbl">Labelled by me</p>
+<!-- the GatsbyImage sizer of gatsby-to-astro/lumen, then the picture it sizes -->
+<div class="row"><img id="i1" aria-hidden="true" role="presentation" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img id="i2" alt="John Doe" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>
+<div class="row"><img id="i3" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>
+<div class="row"><img id="i4" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>
+<div class="row"><img id="i5" alt="" aria-label="Named" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>
+<div class="row"><img id="i6" alt="" title="Tip" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>
+<div class="row"><img id="i7" alt="" aria-labelledby="lbl" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>
+<div class="row"><img id="i8" role="presentation" alt="Logo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>
+<div class="row"><img id="i9" role="none" alt="Logo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>
+<div class="row"><img id="i10" role="presentation" aria-label="Logo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>
+<div class="row"><img id="i11" role="none" alt="Logo" tabindex="0" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>
+<div class="row"><img id="i12" aria-hidden="true" alt="Shown" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>
+<div class="row" aria-hidden="true"><img id="i13" alt="Under hidden" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>
+<div class="row"><svg id="i14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg></div>
+<div class="row"><svg id="i15" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg></div>
+<div class="row"><svg id="i16" role="img" aria-label="Star" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg></div>
+<div class="row"><svg id="i17" role="presentation" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg></div>
+<div class="row"><canvas id="i18" width="24" height="24"></canvas></div>
+<div class="row"><canvas id="i19" aria-hidden="true" width="24" height="24"></canvas></div>
+<div class="row"><span id="i20" role="img" aria-label="Map"></span></div>
+<div class="row"><span id="i21" role="img" aria-label="Map" aria-hidden="true"></span></div>
+</body></html>

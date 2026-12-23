@@ -38,6 +38,7 @@ import { python } from './detectors/python.js';
 import { rails } from './detectors/rails.js';
 import { reactNative } from './detectors/react-native.js';
 import { reactWeb } from './detectors/react-web.js';
+import { remix } from './detectors/remix.js';
 import { rust } from './detectors/rust.js';
 import { springBoot } from './detectors/spring-boot.js';
 import { svelte } from './detectors/svelte.js';
@@ -74,6 +75,7 @@ for (const d of [
   nuxt,
   nuxt2,
   gatsby,
+  remix,
   sveltekit,
   angular,
   angularjs,

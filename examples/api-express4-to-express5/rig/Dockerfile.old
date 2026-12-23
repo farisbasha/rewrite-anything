@@ -1,0 +1,9 @@
+# The original: hagopj13/node-express-boilerplate at its pin (pins.env), Express 4.17.1 from its own yarn.lock. Nothing in
+# the checkout changes. Install scripts off (husky), production dependencies only, started as `node src/index.js` (the
+# upstream image starts it with pm2, which only adds a process manager). Node 22: the oldest line both sides share.
+FROM mirror.gcr.io/library/node:22-slim
+WORKDIR /app
+COPY package.json yarn.lock ./
+RUN npx --yes yarn@1.22.22 install --frozen-lockfile --production --ignore-scripts --non-interactive --network-timeout 600000
+COPY . ./
+CMD ["node", "src/index.js"]

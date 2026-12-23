@@ -1,0 +1,10 @@
+# The port: the same application on Express 5. Built from the port directory; this Dockerfile comes from the judge checkout.
+# RWA_FRESH=1 (build arg FRESH=1): the monthly fresh run resolves the newest versions the ranges allow.
+FROM mirror.gcr.io/library/node:22-slim
+ARG FRESH=0
+WORKDIR /app
+COPY package.json yarn.lock ./
+RUN if [ "$FRESH" = 1 ]; then rm yarn.lock; fi; \
+    npx --yes yarn@1.22.22 install $([ "$FRESH" = 1 ] || echo --frozen-lockfile) --production --ignore-scripts --non-interactive --network-timeout 600000
+COPY . ./
+CMD ["node", "src/index.js"]

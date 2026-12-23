@@ -1,0 +1,38 @@
+# From the wanted catalogue (packs/wanted.yaml, entry express4-to-express5): Express 5 changes query parsing, path matching and removed APIs; an unchecked bump breaks routes quietly.
+# Proof: api. Difficulty S: A handful of removed APIs and new defaults; examples/upgrade-express shows five of them.
+# Note: An in-place upgrade: `rwa upgrade` replays the same requests before and after.
+# Pack manifest, schema v0 (src/core/schema/pack.v0.json). Packs hold knowledge, never engine code.
+# Run `rwa pack ready express4-to-express5` after every change: it lists what is still open. Each unfinished marker is a warning.
+schema_version: 0
+id: express4-to-express5
+title: "Express 4 to Express 5"
+mode: api
+from:
+  framework: express4
+  tested_versions: ["Express 4.17.1 (body-parser 1.19.0, path-to-regexp 0.1.7, qs 6.7.0) on node 22, node-express-boilerplate 179ae84e with MongoDB 5.0.31"]
+to:
+  framework: express
+  tested_versions: ["Express 5.3.0 (router 2.3.0, path-to-regexp 8.4.2, body-parser 2.4.0, qs 6.17.2, send 1.2.1) on node 22"]
+profiles: []
+maintainers:
+  - farisbasha
+targets_schema:
+  proof_report: 0
+entry:
+  skill: SKILL.md
+  poster: poster.json
+examples:
+  licence: MIT
+  source: https://github.com/hagopj13/node-express-boilerplate
+commands:
+  - run: npx rewrite-anything doctor
+    purpose: Check the machine before the first port.
+  - run: npx rewrite-anything prove api --config rewrite-anything.api.json
+    purpose: Replay the corpus against the original and the port, then diff responses, database rows and the access matrix.
+# Status is never typed here: it is computed from the proof ledger (docs/proof-ledger.md).
+# After your proof run: copy out/proof-report.v0.json and out/report.html into examples/api-express4-to-express5/results/ and
+# uncomment the next three lines, then run `rwa report validate` on the report (docs/api-proofs.md, "Add another pair").
+# proof:
+#   report: ../../examples/api-express4-to-express5/results/proof-report.v0.json
+#   board: ../../examples/api-express4-to-express5/results/report.html
+proof: {}

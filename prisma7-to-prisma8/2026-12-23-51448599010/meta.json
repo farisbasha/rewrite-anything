@@ -1,0 +1,49 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "prisma7-to-prisma8",
+  "original": {
+    "repo": "https://github.com/prisma/prisma-examples",
+    "sha": "b8732b161e856fd79a1822f04640c095161ab13a"
+  },
+  "kind": "prove",
+  "mode": "api",
+  "surface": "api",
+  "recorded": "2026-12-23T22:17:37.371Z",
+  "result": "pass",
+  "run": {
+    "id": "51448599010",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/51448599010",
+    "workflow": "API proof (hosted)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "24776e60f6cc2caf04f85a25064cf529fa576875"
+  },
+  "port": {
+    "sha": "24776e60f6cc2caf04f85a25064cf529fa576875",
+    "tree": "c98524560db551a134995623428dbdbb238613c8"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "80211694780f6e56bd2e57dfabafd58445b32388d83759edcc9097eaf2539971",
+    "verdict": "pass",
+    "generated": "2026-12-23T22:15:30.026Z"
+  },
+  "stack": [
+    {
+      "id": "node",
+      "version": "22.24.0"
+    },
+    {
+      "id": "prisma",
+      "version": "8.0.1"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:80211694780f6e56bd2e57dfabafd58445b32388d83759edcc9097eaf2539971"
+  },
+  "waivers": 0
+}

@@ -53,3 +53,56 @@ Endpoints: 8 of 10 caught with defect-specific evidence (A4 from the clean-basel
 Pages: 8 of 12 caught; 2 of the 4 misses were predicted.
 
 How it ran: GitHub-hosted ubuntu runners (Docker, Chrome of the image), 18 Dec 2026; endpoints with `--noise-runs 0`.
+
+## Pages re-run on `main` after the judge changes of 23 December
+
+The judge changed on 23 December 2026 in four ways that touch a planted-defect table: a defect counts as caught only through failures beyond
+the control run (#999, new label "already failing in control"), link names come from the image's `alt` (#971), a form field's current
+value is compared when one side is empty (#972), and heading levels are compared (#991). The 12 page defects were run again with the judge
+of `main` (`ab4af7be`), the same port and defects, twice: hosted runs
+[51372499859](https://github.com/farisbasha/rewrite-anything/actions/runs/51372499859) and
+[51402142528](https://github.com/farisbasha/rewrite-anything/actions/runs/51402142528) (23 December 2026, UTC). The two runs agree on every
+row. The control (the port unchanged, over the eight states the defects touch) passes in both, so nothing is "already failing in control".
+
+**6 of 12 caught, 6 missed** (18 December: 8 of 12 caught, 4 missed). Two rows differ from the table above:
+
+| Id | 18 December | Both runs on 23 December | What is known |
+|---|---|---|---|
+| W3 | caught (only `team-members` on the phone) | **missed** | Not explained. The 18 December catch was one state at one viewport (a borderline catch); the port and the capture have changed since (dependency updates on the port, and the capture now waits for the page's own timeouts, #683). Not looked into further. |
+| W8 | caught | **missed** | `<Toaster />` dropped: the toast removes itself after its duration and a capture now waits up to 5 s for such timeouts on both sides (#683), so on `account-name-saved`, `team-invite-sent` and `join-existing-email` it is gone on both sides whether or not the toaster exists. The same row as `vue2-to-vue3`'s `toast-route-watch-dropped` and `PW5` of the pages-api example (missed in two of three runs before). A hypothesis from the dates, not confirmed by a run that waits less. |
+
+W1, W4, W5, W6, W7 and W9 are caught as before (W1, W4 to W7, W9 at both viewports); W2, W10, W11 and W12 are missed as before, for the reasons in
+the table.
+
+## Endpoints re-run on `main` after the judge changes of 23 December
+
+The unchanged port's run is not clean here (the `Vary` header of the known difference, `api.12`), which is the case #999 is about: the table
+above counted each defect by hand ("a defect counts only when the run names a finding that the defect itself causes"); the runner now does it
+(`sharedWithControl`, `beyondControlIds`). The 10 endpoint defects were run again with the judge of `main` (`ab4af7be`):
+[hosted run 51402100230](https://github.com/farisbasha/rewrite-anything/actions/runs/51402100230) (`api-mutants.yml`, the workflow's default
+arguments `--no-probes --noise-runs 0`; the registered run above used `--noise-runs 0` with probes on), results in
+[examples/api-nextjs-pages-to-app-router/results/mutants-2026-12-23.json](../../../examples/api-nextjs-pages-to-app-router/results/mutants-2026-12-23.json).
+The unchanged port gave 65 findings in this run (the runner exits 2).
+
+| Id | 18 December (by hand) | 23 December (runner) | Findings beyond the unchanged port's 65 |
+|---|---|---|---|
+| A1 | caught | caught | 2 |
+| A2 | caught | caught | 1 |
+| A3 | missed (not attributable, undecided) | **caught** | 10 |
+| A4 | caught | caught | 1 |
+| A5 | caught | caught | 1 |
+| A6 | caught | caught | 4 |
+| A7 | caught | caught | 1 |
+| A8 | caught | caught | 12 |
+| A9 | caught (`body-bad-json` probes) | **already failing in control** | 0 |
+| A10 | missed (pre-registered) | **caught** | 43 |
+
+**9 of 10 caught, 1 already failing in control, 0 missed** (18 December: 8 of 10 caught, A3 and A10 counted as missed). Read each change for what it is:
+
+- A9: this run used `--no-probes`, and A9's evidence on 18 December was the probes (`body-bad-json`: 500 against 400). Without probes the defect adds no
+  finding to the 65, so the runner calls it already failing in control. That is a property of the arguments, not a new fact about the proof: a run
+  with probes on (hosted run 51426015863, dispatched with `--noise-runs 0`) is the like-for-like one; its result is not in this table yet.
+- A3: now caught, with 10 findings beyond the unchanged port's; the 18 December run could not attribute the findings it had to the defect because of the unclean baseline.
+- A10 (the session lasts one day): pre-registered as a miss because the cookie comparison read only whether `Expires` is present; the
+  comparison has read the lifetime since #467 (see issue 467 and the pages-api API run 50390352004 in `proof/README.md`), so it is caught now, 43 findings beyond.
+

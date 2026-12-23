@@ -1,0 +1,246 @@
+{
+  "schema": "rewrite-anything/seeded-defects@0",
+  "pair": "nextjs-pages->nextjs-app",
+  "countedBeyondBaseline": true,
+  "baselineFindings": 65,
+  "mutants": [
+    {
+      "id": "baseline-unmodified",
+      "defect": "no defect (the run must stay green; a finding here is flakiness)",
+      "expectedCaught": false,
+      "caught": true,
+      "firstFinding": "PUT /api/password: header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router",
+      "findings": 65,
+      "top": [
+        "PUT /api/password: header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router",
+        "PUT /api/password: header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router",
+        "PUT /api/users: header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"(absent)\" on pages-router",
+        "PUT /api/users: header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
+      ]
+    },
+    {
+      "id": "A1-allow-header-dropped",
+      "defect": "the members handler no longer exports POST: Next's own empty 405 answers instead of the JSON error and Allow",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /api/teams/acme/members: content type is \"none\" on app-router, \"application/json\" on pages-router",
+      "findings": 2,
+      "top": [
+        "POST /api/teams/acme/members: content type is \"none\" on app-router, \"application/json\" on pages-router",
+        "POST /api/teams/acme/members: header allow is \"(absent)\" on app-router, \"GET, DELETE, PUT, PATCH\" on pages-router"
+      ],
+      "rawCaught": true,
+      "rawFindings": 67,
+      "sharedWithControl": 65,
+      "beyondControlIds": [
+        "response:members/method-not-allowed:content-type",
+        "response:members/method-not-allowed:header:allow"
+      ]
+    },
+    {
+      "id": "A2-create-team-201",
+      "defect": "POST /api/teams answers 201 instead of 200",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /api/teams returns 201 on app-router; pages-router returns 200",
+      "findings": 1,
+      "top": [
+        "POST /api/teams returns 201 on app-router; pages-router returns 200"
+      ],
+      "rawCaught": true,
+      "rawFindings": 66,
+      "sharedWithControl": 65,
+      "beyondControlIds": [
+        "response:teams/create:status"
+      ]
+    },
+    {
+      "id": "A3-team-access-check-dropped",
+      "defect": "the [slug] team route no longer calls throwIfNoTeamAccess before its method switch",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "DELETE /api/teams/bobs-lab: cookie next-auth.csrf-token attributes differ: app-router [HttpOnly; SameSite=lax; Path=/], pages-router [HttpOnly; SameSite=lax; Path=/] then [HttpOnly; SameSite=lax; Path=/]",
+      "findings": 10,
+      "top": [
+        "DELETE /api/teams/bobs-lab: cookie next-auth.csrf-token attributes differ: app-router [HttpOnly; SameSite=lax; Path=/], pages-router [HttpOnly; SameSite=lax; Path=/] then [HttpOnly; SameSite=lax; Path=/]",
+        "DELETE /api/teams/bobs-lab: cookie next-auth.session-token attributes differ: app-router [HttpOnly; SameSite=lax; Path=/; Expires=+20160min], pages-router [HttpOnly; SameSite=lax; Path=/; Expires=+20160min] then [HttpOnly; SameSite=lax; Path=/; Expires=+20160min]",
+        "GET /api/teams/acme: cookie next-auth.csrf-token attributes differ: app-router [HttpOnly; SameSite=lax; Path=/], pages-router [HttpOnly; SameSite=lax; Path=/] then [HttpOnly; SameSite=lax; Path=/]",
+        "GET /api/teams/acme: cookie next-auth.session-token attributes differ: app-router [HttpOnly; SameSite=lax; Path=/; Expires=+20160min], pages-router [HttpOnly; SameSite=lax; Path=/; Expires=+20160min] then [HttpOnly; SameSite=lax; Path=/; Expires=+20160min]"
+      ],
+      "rawCaught": true,
+      "rawFindings": 75,
+      "sharedWithControl": 65,
+      "beyondControlIds": [
+        "response:teams/delete-bob-lab:cookie:next-auth.csrf-token",
+        "response:teams/delete-bob-lab:cookie:next-auth.session-token",
+        "response:teams/get-ada:cookie:next-auth.csrf-token",
+        "response:teams/get-ada:cookie:next-auth.session-token",
+        "response:teams/get-bob:cookie:next-auth.csrf-token",
+        "response:teams/get-bob:cookie:next-auth.session-token",
+        "response:teams/update-ada:cookie:next-auth.csrf-token",
+        "response:teams/update-ada:cookie:next-auth.session-token",
+        "response:teams/update-bob:cookie:next-auth.csrf-token",
+        "response:teams/update-bob:cookie:next-auth.session-token"
+      ]
+    },
+    {
+      "id": "A4-member-role-check-dropped",
+      "defect": "DELETE members skips throwIfNotAllowed(team_member, delete)",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "DELETE /api/teams/acme/members: error body wording differs (status 403)",
+      "findings": 1,
+      "top": [
+        "DELETE /api/teams/acme/members: error body wording differs (status 403)"
+      ],
+      "rawCaught": true,
+      "rawFindings": 66,
+      "sharedWithControl": 65,
+      "beyondControlIds": [
+        "response:members/remove-bob-tries:error-text"
+      ]
+    },
+    {
+      "id": "A5-member-id-from-body",
+      "defect": "DELETE members reads memberId from the JSON body instead of the query string",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "DELETE /api/teams/acme/members as ada: pages-router allowed (200), app-router rejected (422)",
+      "findings": 1,
+      "top": [
+        "DELETE /api/teams/acme/members as ada: pages-router allowed (200), app-router rejected (422)"
+      ],
+      "rawCaught": true,
+      "rawFindings": 66,
+      "sharedWithControl": 65,
+      "beyondControlIds": [
+        "permission:DELETE /api/teams/acme/members:ada"
+      ]
+    },
+    {
+      "id": "A6-invitation-mail-dropped",
+      "defect": "the invitation handler no longer sends the invitation mail",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /api/teams/acme/invitations returns 204 on app-router; pages-router returns 500",
+      "findings": 4,
+      "top": [
+        "POST /api/teams/acme/invitations returns 204 on app-router; pages-router returns 500",
+        "POST /api/teams/acme/invitations as ada: pages-router error (500), app-router allowed (204)",
+        "POST /api/teams/acme/invitations as bob: pages-router error (500), app-router allowed (204)",
+        "POST /api/teams/acme/invitations: content type is \"none\" on app-router, \"application/json\" on pages-router"
+      ],
+      "rawCaught": true,
+      "rawFindings": 69,
+      "sharedWithControl": 65,
+      "beyondControlIds": [
+        "response:invitations/invite-email:status",
+        "permission:POST /api/teams/acme/invitations:ada",
+        "permission:POST /api/teams/acme/invitations:bob",
+        "response:invitations/invite-email:content-type"
+      ]
+    },
+    {
+      "id": "A7-bcrypt-cost-10",
+      "defect": "passwords are hashed with bcrypt cost 10 instead of 12 (join, password change)",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "users.password: stored value differs for 2 row(s), e.g. {email=ada@example.com}: \"bcrypt12\" vs \"bcrypt10\"",
+      "findings": 1,
+      "top": [
+        "users.password: stored value differs for 2 row(s), e.g. {email=ada@example.com}: \"bcrypt12\" vs \"bcrypt10\""
+      ],
+      "rawCaught": true,
+      "rawFindings": 66,
+      "sharedWithControl": 65,
+      "beyondControlIds": [
+        "db:users:column-value:password"
+      ]
+    },
+    {
+      "id": "A8-guard-308",
+      "defect": "the middleware redirects a visitor without a session with 308 instead of 307",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /api/teams/acme/members returns 308 on app-router; pages-router returns 307",
+      "findings": 12,
+      "top": [
+        "GET /api/teams/acme/members returns 308 on app-router; pages-router returns 307",
+        "GET /api/teams returns 308 on app-router; pages-router returns 307",
+        "GET /api/teams returns 308 on app-router; pages-router returns 307",
+        "GET /teams/acme/settings returns 308 on app-router; pages-router returns 307"
+      ],
+      "rawCaught": true,
+      "rawFindings": 77,
+      "sharedWithControl": 65,
+      "beyondControlIds": [
+        "response:guard/api-query-anon:status",
+        "response:guard/api-teams-anon:status",
+        "response:guard/api-teams-garbage-cookie:status",
+        "response:guard/page-anon:status",
+        "response:guard/page-locale-anon:status",
+        "response:unknown/api-route:status",
+        "response:guard/api-query-anon:header:refresh",
+        "response:guard/api-teams-anon:header:refresh",
+        "response:guard/api-teams-garbage-cookie:header:refresh",
+        "response:guard/page-anon:header:refresh",
+        "response:guard/page-locale-anon:header:refresh",
+        "response:unknown/api-route:header:refresh"
+      ]
+    },
+    {
+      "id": "A9-bad-json-unhandled",
+      "defect": "a broken JSON body is no longer answered like the body parser (400 Invalid JSON): the error escapes the handler",
+      "expectedCaught": true,
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": [],
+      "rawCaught": true,
+      "rawFindings": 65,
+      "sharedWithControl": 65,
+      "beyondControlIds": [],
+      "alreadyFailingInControl": true
+    },
+    {
+      "id": "A10-session-max-age-1-day",
+      "defect": "NextAuth session.maxAge is one day instead of 14 days",
+      "expectedCaught": false,
+      "missReason": "pre-registered miss: the cookie comparison reads whether Expires is present, not its date, and no request reads the session expiry back (the /api/auth/session body's `expires` is a timestamp, masked by the normaliser)",
+      "caught": true,
+      "firstFinding": "PUT /api/password: cookie next-auth.session-token attributes differ: app-router [HttpOnly; SameSite=lax; Path=/; Expires=+1440min], pages-router [HttpOnly; SameSite=lax; Path=/; Expires=+20160min]",
+      "findings": 43,
+      "top": [
+        "PUT /api/password: cookie next-auth.session-token attributes differ: app-router [HttpOnly; SameSite=lax; Path=/; Expires=+1440min], pages-router [HttpOnly; SameSite=lax; Path=/; Expires=+20160min]",
+        "PUT /api/password: cookie next-auth.session-token attributes differ: app-router [HttpOnly; SameSite=lax; Path=/; Expires=+1440min], pages-router [HttpOnly; SameSite=lax; Path=/; Expires=+20160min]",
+        "PUT /api/users: cookie next-auth.session-token attributes differ: app-router [HttpOnly; SameSite=lax; Path=/; Expires=+1440min], pages-router [HttpOnly; SameSite=lax; Path=/; Expires=+20160min]",
+        "POST /api/teams/acme/api-keys: cookie next-auth.session-token attributes differ: app-router [HttpOnly; SameSite=lax; Path=/; Expires=+1440min] then [HttpOnly; SameSite=lax; Path=/; Expires=+1440min], pages-router [HttpOnly; SameSite=lax; Path=/; Expires=+20160min] then [HttpOnly; SameSite=lax; Path=/; Expires=+20160min]"
+      ],
+      "rawCaught": true,
+      "rawFindings": 108,
+      "sharedWithControl": 65,
+      "beyondControlIds": [
+        "response:account/password-change:cookie:next-auth.session-token",
+        "response:account/password-wrong-current:cookie:next-auth.session-token",
+        "response:account/update-name:cookie:next-auth.session-token",
+        "response:api-keys/create:cookie:next-auth.session-token",
+        "response:api-keys/delete-unknown:cookie:next-auth.session-token",
+        "response:api-keys/delete:cookie:next-auth.session-token",
+        "response:api-keys/list-ada:cookie:next-auth.session-token",
+        "response:api-keys/list-bob:cookie:next-auth.session-token",
+        "response:auth/session-ada:cookie:next-auth.session-token",
+        "response:auth/signin-ada:cookie:next-auth.session-token",
+        "response:auth/signin-bob:cookie:next-auth.session-token",
+        "response:auth/signin-cara:cookie:next-auth.session-token",
+        "response:invitations/accept-wrong-user:cookie:next-auth.session-token",
+        "response:invitations/delete-again:cookie:next-auth.session-token",
+        "response:invitations/delete:cookie:next-auth.session-token",
+        "response:invitations/invite-email-again:cookie:next-auth.session-token",
+        "response:invitations/invite-email:cookie:next-auth.session-token",
+        "response:invitations/invite-existing-member:cookie:next-auth.session-token",
+        "response:invitations/invite-member-cara-tries:cookie:next-auth.session-token",
+        "response:invitations/list-email:cookie:next-auth.session-token"
+      ]
+    }
+  ]
+}

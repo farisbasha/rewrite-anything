@@ -3,9 +3,9 @@
 // `lang="en"` on <html>, Gatsby's default head metas, the global styles, the RSS and sitemap links, the gtag snippet and
 // gatsby-remark-autolink-headers' style and script in <head>; the theme script of onRenderBody first in <body>, as written.
 import '@/assets/styles/main.scss';
-import '@/assets/styles/gatsby-images.css';
 import * as styles from '@/components/layout/layout.module.scss';
 import Meta from '@/components/meta/Meta.astro';
+import gatsby from 'virtual:gatsby-assets';
 import { site } from '@/lib/site';
 
 interface Props {
@@ -22,6 +22,16 @@ const body = (await Astro.slots.render('default')).replace(
   (tag, href) => (href === here ? `${tag} aria-current="page"` : tag),
 );
 const gaId = site.googleAnalyticsId;
+// gatsby-plugin-manifest's head links (gatsby-ssr.js, `legacy: true`, the default): the favicon, the manifest and one
+// apple-touch-icon per size, every icon address with `?v=<md5 of the icon>` (pack rule images.13)
+const v = gatsby.iconDigest;
+// gatsby-plugin-image's head elements (gatsby-ssr.js): the wrapper styles, the no-JavaScript styles and the fade-in script
+const imageStyle =
+  '.gatsby-image-wrapper{position:relative;overflow:hidden}.gatsby-image-wrapper picture.object-fit-polyfill{position:static!important}.gatsby-image-wrapper img{bottom:0;height:100%;left:0;margin:0;max-width:none;padding:0;position:absolute;right:0;top:0;width:100%;object-fit:cover}.gatsby-image-wrapper [data-main-image]{opacity:0;transform:translateZ(0);transition:opacity .25s linear;will-change:opacity}.gatsby-image-wrapper-constrained{display:inline-block;vertical-align:top}';
+const imageNoscript =
+  '<style>.gatsby-image-wrapper noscript [data-main-image]{opacity:1!important}.gatsby-image-wrapper [data-placeholder-image]{opacity:0!important}</style>';
+const imageScript =
+  'const e="undefined"!=typeof HTMLImageElement&&"loading"in HTMLImageElement.prototype;e&&document.body.addEventListener("load",(function(e){const t=e.target;if(void 0===t.dataset.mainImage)return;if(void 0===t.dataset.gatsbyImageSsr)return;let a=null,n=t;for(;null===a&&n;)void 0!==n.parentNode.dataset.gatsbyImageWrapper&&(a=n.parentNode),n=n.parentNode;const o=a.querySelector("[data-placeholder-image]"),r=new Image;r.src=t.currentSrc,r.decode().catch((()=>{})).then((()=>{t.style.opacity=1,o&&(o.style.opacity=0,o.style.transition="opacity 500ms linear")}))}),!0);';
 const autolinkStyle = `
     .anchor.before { position: absolute; top: 0; left: 0; transform: translateX(-100%); padding-right: 4px; }
     .anchor.after { display: inline-block; padding-left: 4px; }
@@ -35,9 +45,13 @@ const autolinkStyle = `
     <meta charset="utf-8" />
     <meta http-equiv="x-ua-compatible" content="ie=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="theme-color" content={gatsby.themeColor} />
     <Meta title={title} description={description} image={image} />
     <link rel="alternate" type="application/rss+xml" title={site.title} href="/rss.xml" />
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <link rel="icon" href={`/favicon-32x32.png?v=${v}`} type="image/png" />
+    <link rel="manifest" href="/manifest.webmanifest" crossorigin="anonymous" />
+    {gatsby.iconSizes.map((n) => <link rel="apple-touch-icon" sizes={`${n}x${n}`} href={`/icons/icon-${n}x${n}.png?v=${v}`} />)}
     <style is:inline set:html={autolinkStyle} />
     <script is:inline>
       document.addEventListener("DOMContentLoaded", function () {
@@ -62,6 +76,9 @@ const autolinkStyle = `
       gtag("js", new Date());
       gtag("config", gaId, { send_page_view: false });
     </script>
+    <style is:inline set:html={imageStyle} />
+    <noscript set:html={imageNoscript} />
+    <script is:inline type="module" set:html={imageScript} />
   </head>
   <body>
     <script is:inline>

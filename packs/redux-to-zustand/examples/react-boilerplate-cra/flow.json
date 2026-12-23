@@ -1,0 +1,252 @@
+{
+  "start": "/",
+  "states": [
+    {
+      "name": "home",
+      "actions": [
+        {
+          "wait": 1500
+        }
+      ],
+      "note": "page load: the theme store at 'system' (light in the capture browser), the form store's initial username react-boilerplate, loaded once at mount (saga: 500 ms delay, then the fetch): six repositories"
+    },
+    {
+      "name": "home-dark",
+      "actions": [
+        {
+          "wait": 1500
+        },
+        {
+          "click": "label[for=\"dark\"]"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "note": "the theme store set to dark from ThemeSwitch: ThemeProvider reads the selected theme, every themed component and the body background change, the Dark radio is checked"
+    },
+    {
+      "name": "home-light",
+      "actions": [
+        {
+          "wait": 1500
+        },
+        {
+          "click": "label[for=\"light\"]"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "note": "light chosen by hand: same colours as 'system' in a light browser, the Light radio checked instead of System"
+    },
+    {
+      "name": "theme-after-reload",
+      "actions": [
+        {
+          "wait": 1500
+        },
+        {
+          "click": "label[for=\"dark\"]"
+        },
+        {
+          "wait": 300
+        },
+        {
+          "goto": "/"
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "note": "dark chosen, then the page loaded again in the same profile: the store's initial theme is read from localStorage (key selectedTheme), so the page opens dark with the Dark radio checked"
+    },
+    {
+      "name": "not-found",
+      "start": "/no-such-page",
+      "note": "the catch-all route: nav bar and 'Page not found.' in the theme read from the store",
+      "actions": [
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "name": "not-found-dark",
+      "actions": [
+        {
+          "wait": 1500
+        },
+        {
+          "click": "label[for=\"dark\"]"
+        },
+        {
+          "wait": 300
+        },
+        {
+          "goto": "/no-such-page"
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "note": "dark chosen on the home page, then the 404 address loaded: the saved theme is read again on a page without the form"
+    },
+    {
+      "name": "repos-not-found",
+      "actions": [
+        {
+          "wait": 1500
+        },
+        {
+          "type": {
+            "selector": "input[type=\"text\"]",
+            "text": "nobody-here"
+          }
+        },
+        {
+          "blur": true
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "note": "404 from the mock after the six repositories were shown: the load clears the list, the error text 'There is no such user' replaces it"
+    },
+    {
+      "name": "repos-empty",
+      "actions": [
+        {
+          "wait": 1500
+        },
+        {
+          "type": {
+            "selector": "input[type=\"text\"]",
+            "text": "no-repos-user"
+          }
+        },
+        {
+          "blur": true
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "note": "200 with an empty list: 'User has no repository'"
+    },
+    {
+      "name": "repos-server-error",
+      "actions": [
+        {
+          "wait": 1500
+        },
+        {
+          "type": {
+            "selector": "input[type=\"text\"]",
+            "text": "server-down"
+          }
+        },
+        {
+          "blur": true
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "note": "500: 'An error has occurred!'"
+    },
+    {
+      "name": "repos-network-error",
+      "actions": [
+        {
+          "wait": 1500
+        },
+        {
+          "type": {
+            "selector": "input[type=\"text\"]",
+            "text": "no-cors-user"
+          }
+        },
+        {
+          "blur": true
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "note": "an answer without a CORS header: fetch rejects with 'Failed to fetch', the rate-limit text; Chrome's CORS console error on both sides"
+    },
+    {
+      "name": "repos-username-empty",
+      "actions": [
+        {
+          "wait": 1500
+        },
+        {
+          "type": {
+            "selector": "input[type=\"text\"]",
+            "text": ""
+          }
+        },
+        {
+          "blur": true
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "note": "the field emptied: the saga reads the empty username from the store after its delay and sets 'Type any Github username'"
+    },
+    {
+      "name": "repos-loading",
+      "actions": [
+        {
+          "wait": 1500
+        },
+        {
+          "type": {
+            "selector": "input[type=\"text\"]",
+            "text": "very-slow-user"
+          }
+        },
+        {
+          "blur": true
+        },
+        {
+          "wait": 1000
+        }
+      ],
+      "note": "a request still pending when the page is captured (the mock answers after 30 s): the list cleared, the small loading indicator next to the field"
+    },
+    {
+      "name": "repos-latest-wins",
+      "actions": [
+        {
+          "wait": 1500
+        },
+        {
+          "type": {
+            "selector": "input[type=\"text\"]",
+            "text": "slow-user"
+          }
+        },
+        {
+          "wait": 300
+        },
+        {
+          "type": {
+            "selector": "input[type=\"text\"]",
+            "text": "anna"
+          }
+        },
+        {
+          "blur": true
+        },
+        {
+          "wait": 3500
+        }
+      ],
+      "note": "slow-user's request is in flight (answer after 2.5 s) when anna is typed: anna's two repositories arrive first, and slow-user's later answer must not replace them (the saga's takeLatest cancels the older task)"
+    }
+  ]
+}

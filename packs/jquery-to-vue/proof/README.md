@@ -50,3 +50,25 @@ porting:
 - the carousel's keyboard and touch controls are not ported and not compared;
 - planted defects at desktop size only; a non-admin sign-in, the detail page after a write and a dashboard load after logout are
   not in the flow (four of the misses).
+
+## Hardest patterns
+
+Asked often: which jQuery pattern is hardest to port, plugins or modals? This pack has one application, the job board, and it has
+no modal and no DataTables-style plugin; its only plugin is Bootstrap's carousel. So the answer here comes from what was hard in
+that port ([port log](PORT-LOG.md)). For a modal and a pagination plugin, see the second application of
+[jquery-to-react](../../jquery-to-react/proof/README.md).
+
+- **Fades.** The dashboard runs `fadeOut` and `fadeIn` in one handler, so both run at once for 400 ms; Vue's `mode="out-in"` runs
+  them one after the other (entry 4, rule `fade.04`). The port uses `<Transition :css="false">` with JavaScript hooks (entry 12).
+  The planted defect `out-in-fades` was missed: both versions end before the flow captures, and no state is captured during a fade
+  (entry 16, [DEFECTS](DEFECTS.md)).
+- **Whitespace.** The links in the navigation are separated by line breaks only; Vue's default compiler drops that whitespace and
+  the links would touch (entry 2, rule `dom.03`). The planted defect `whitespace-condensed` was caught.
+- **The wrapped plugin.** Bootstrap's carousel leaves `class=""` on an indicator that lost `active` and nothing on one that never had
+  it; a `:class` binding writes `class=""` on all of them, so the indicators use `v-bind` with an object that leaves the key out
+  (entry 8, rule `dom.20`).
+- **Mounting and hydration.** `app.mount` replaces everything inside its container, so the template holds all of `<body>` (entry 3).
+  Vue rewrites `value` on inputs while hydrating, which repaints a button label after the first paint; the submit inputs take
+  `value` only from the server render (entries 9 and 10, rule `dom.21`).
+
+Rules for a wrapped plugin with `onBeforeUnmount` have no sample in this proof (see "Not covered" above).

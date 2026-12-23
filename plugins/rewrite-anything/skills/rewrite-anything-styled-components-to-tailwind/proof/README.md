@@ -32,9 +32,9 @@ replica and console), noise floor 0 px, 0 differing pixels, no waivers; recorded
 
 ## Planted defects
 
-[DEFECTS.md](DEFECTS.md): **11 of 14 caught** (hosted run 51242018971), with an unchanged control copy that passes. The 3 misses are explained
-there: two elements below the first screen of the one state their defect was registered on, and a heading level (`h1` for `h2`)
-that the structure check does not compare.
+[DEFECTS.md](DEFECTS.md): **12 of 14 caught** (hosted run 51330500763, the judge of `main` on 23 December), with an unchanged control
+copy that passes. The 2 misses are explained there: elements below the first screen of the one state their defect was registered on.
+Run 51242018971 caught 11 of 14: the heading level (`h1` for `h2`) was not compared by the structure check until #991.
 
 ## Not covered
 

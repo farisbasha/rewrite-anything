@@ -194,6 +194,36 @@ runner's own column marks every run caught, the clean one included. The table co
 whose id the clean port's run does not have (the rule of `defects-md.mjs --findings-dir`, applied by hand to the kept
 `findings.json` of each run in the run's artifact).
 
+### Planted API defects re-run under the judge of 23 December 2026
+
+Four judge changes landed on 23 December (#999: a defect is caught only through findings beyond the control run, with the new label
+"already failing in control"; #971, #972, #991: checks of the web proof). All 13 API defects were run again with the judge of
+`main` (`c1abf4e4`): [hosted run 51330524196](https://github.com/farisbasha/rewrite-anything/actions/runs/51330524196),
+`api-mutants.yml`, `rwa prove api --no-probes --noise-runs 0`, results in
+`examples/api-nextjs-to-laravel/results/mutants-2026-12-23.json`. The clean port's run is still not green: 38 findings (80 on 18 December; the first is again the
+original's `Vary`, which lists Next.js router headers; the reason for the lower count was not looked into). The runner applies the rule itself now (`sharedWithControl`, `beyondControlIds` in the file).
+
+| Id | Result | Findings beyond the clean port's run |
+|---|---|---|
+| A1 | caught | 1 |
+| A2 | caught | 2 |
+| A3 | caught | 4 |
+| A4 | caught | 5 |
+| A5 | caught | 4 |
+| A6 | caught | 1 |
+| A7 | caught | 3 |
+| A8 | caught | 2 |
+| A9 | caught | 3 |
+| A10 | caught | 6 |
+| A11 | caught | 2 |
+| A12 | already failing in control | 0 |
+| A13 | already failing in control | 0 |
+
+**11 of 13 caught; 2 already failing in control; 0 missed.** Before: 11 of 13 caught and 2 missed (A12, A13,
+as predicted). The caught count is the same; A12 and A13 are no longer reported as "missed", because the unchanged port already
+fails 38 results and a defect that adds no failure to them is no evidence either way. Their predictions stand: no request of the corpus tells them apart from the clean port. The web defects
+W1 to W9 were not run again here.
+
 ### Not covered
 
 Stripe-hosted checkout and the billing portal pages, the webhook with a valid signature (its timestamp must be fresh), email (the

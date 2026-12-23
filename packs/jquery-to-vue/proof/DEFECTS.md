@@ -39,3 +39,17 @@ only: every slide is in the DOM on both sides, so the structure is the same. Fou
 How it ran: the hosted workflow "Web seeded defects (hosted)", run 51165982593, `example=packs/jquery-to-vue/examples/job-listing`,
 ref `jquery-to-vue/port`, 22 December 2026 (UTC), GitHub-hosted ubuntu with its Google Chrome, desktop 1280 x 900, the command
 `RWA=dist/src/cli.js mutants.sh <workdir>`.
+
+## Re-run on `main` after the judge changes of 23 December
+
+The judge changed on 23 December 2026 in four ways that touch a planted-defect table: a defect counts as caught only through
+failures beyond the control run (#999, new label "already failing in control"), link names come from the image's `alt` (#971), a
+form field's current value is compared (#972), and heading levels are compared (#991). All 16 defects were run again with the
+judge of `main` (`c1abf4e4`), the same port and the same defects: hosted run
+[51330512972](https://github.com/farisbasha/rewrite-anything/actions/runs/51330512972) (23 December 2026, UTC).
+
+**Unchanged: 11 of 16 caught, 5 missed, 0 already failing in control, 0 errors.** The control passes all three checks, so the
+control-relative rule of #999 changes nothing here, and no verdict of any row differs from run 51165982593 (the committed
+[results/mutants.tsv](results/mutants.tsv) is the same rows). The newer checks catch nothing more on this flow: the five misses
+(`signin-ignores-admin`, `out-in-fades`, `option-value-sent`, `select-bug-fixed`, `logout-keeps-user`) change no state the flow
+captures, for the reasons in the table above.

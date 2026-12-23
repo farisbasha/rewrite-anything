@@ -42,6 +42,20 @@ judges it), **none missed**.
 - **w-avatar-square on `theme-dark`.** Not caught there on either viewport: the squared corners are not drawn differently on the
   dark background (not looked into further). Every other state with the sidebar catches it.
 
+## Re-run on `main` after the judge changes of 23 December
+
+The judge changed on 23 December 2026 in four ways that touch a planted-defect table: a defect counts as caught only through
+failures beyond the control run (#999, which made the rule of "How a defect is scored" a script), link names come from the image's
+`alt` (#971), a form field's current value is compared (#972), and heading levels are compared (#991). The ten web defects were run
+again with the judge of `main` (`c1abf4e4`), same port, same defects: hosted run
+[51330506513](https://github.com/farisbasha/rewrite-anything/actions/runs/51330506513) (23 December 2026, UTC).
+
+**Unchanged: 9 caught by a comparator, 1 caught by the capture stopping, none missed, none already failing in control.** The unchanged
+port still fails 33 results (the same count as run 51279071063), and `scripts/web-proof/score-defects.mjs` on the run's files scores
+every comparator row as caught with the same numbers of added failures as the table above (4, 14, 4, 3, 20, 2, 2, 4 and, for
+w-hydration, 34 console results). `w-island-static` stops the capture, as before, so the script lists it as "error" (nothing to
+score); the table keeps it as caught by the capture. The control's 33 are again 24 structure and 9 pixel results.
+
 ## API defects (PREREG.md, amendment 2)
 
 Hosted runs of "API seeded defects (hosted)" on the branch `astro-2-api`, script `scripts/api-proof/mutants.mjs`, table

@@ -37,6 +37,7 @@ How it ran: hosted workflow "Web seeded defects (hosted)" (GitHub ubuntu runner,
 23 December 2026, on branch `remix-pack-port` at 01fe867f (the port as in the proof run 51293933615). An earlier dispatch on the first
 port commit, 51291063610, was cancelled before any row.
 
-`scripts/web-proof/score-defects.mjs --keys failing` scores the same 8 caught, but reads the `-` of an empty failing column as a
-failing key, so it lists the four passing rows as "already failing in control" instead of missed; the control row has no failing
-result (all 46 pass).
+`scripts/web-proof/score-defects.mjs --keys failing` read the `-` of an empty failing column as a failing key, so it listed the four
+passing rows as "already failing in control" instead of missed. Pull request #1036 (a judge change, open for review) fixes that;
+with the fix the script scores this run as caught 8, missed 4, error 1, the same as the table (the control row has no failing
+result: all 46 pass).

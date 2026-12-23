@@ -10,13 +10,15 @@ The defects and the state each was expected to show in are the pre-registration'
 A control row comes first: the port unchanged, built and judged the same way, over all twelve states. It passes all four checks, so
 a "caught" below is the defect, not the build or the data.
 
-## Hosted run 51242018971
+## Hosted run 51330500763 (the judge of `main` on 23 December)
+
+This table is the re-run of run 51242018971 under the judge changes of 23 December 2026 (see "History" below for the earlier result).
 
 | Id | Defect | Where | Expected finding | Result | Why missed |
 |---|---|---|---|---|---|
 | preflight-on | Tailwind's Preflight left on next to `sanitize.css` | tailwind.config.js | margins and headings move on `home` | caught | |
 | title-text-3xl | the `Title` size written as `text-3xl` instead of `text-[32px]` | src/app/pages/HomePage/components/Title.tsx | the masthead title 25 % shorter on `home` | caught | |
-| as-prop-dropped | the Features title rendered as `h1` (the `as="h2"` lost) | src/app/pages/HomePage/Features/index.tsx | a heading of another level on `home` | missed | The title is on the first screen at both viewports, but it keeps its classes, so it has the same text, box and colour. The element tree records the tag (`kind`), yet the structure check passed the `h1` against the original's `h2`. Reported to the maintainers as a gap of the structure check; not changed here. |
+| as-prop-dropped | the Features title rendered as `h1` (the `as="h2"` lost) | src/app/pages/HomePage/Features/index.tsx | a heading of another level on `home` | caught | |
 | nav-icon-margin | the nav links lose the nested `.icon { margin-right: 0.25rem }` | src/app/components/NavBar/Nav.tsx | the link texts move 4 px on `home` | caught | |
 | label-margin-global | the switch's label margin (`0.625rem`) moved into `FormLabel` for every label, the repository form's own `0.25rem` lost | src/app/components/FormLabel/index.tsx, ThemeSwitch, GithubRepoForm | the repository form moves on `home` | missed | The only label that changes is the repository form's, and in `home` it is below the first screen (about 1,000 px down at 1280 x 900); the structure and pixel checks compare the first screen. No state of the flow scrolls to it. |
 | odd-rows-even | the repository rows striped with `even:` instead of `odd:` | src/app/pages/HomePage/Features/GithubRepoForm/RepoItem.tsx | other rows shaded on `home` | missed | The rows start about 1,100 px down in `home`. `home-light` and `home-dark` scroll the last two rows into view, but the pre-registration put this defect on `home` only, so only `home` was captured for it. |
@@ -29,12 +31,21 @@ a "caught" below is the defect, not the build or the data.
 | error-text-secondary | the repository error text in the secondary text colour | src/app/pages/HomePage/Features/GithubRepoForm/index.tsx | a lighter message on `repos-not-found` | caught | Caught by the two pixel checks only: the two colours differ only in alpha (`rgba(58,52,51,1)` against `0.7`) and the structure check reported a colour difference of 0. |
 | notfound-span-size | the 404 title's nested `span { font-size: 3.125rem }` lost | src/app/pages/NotFoundPage/index.tsx | a larger emoji on `not-found` | caught | |
 
-**11 of 14 caught**, with the control passing. Two misses are the flow's reach (an element below the first screen of the one state the
-defect was registered on); one (`as-prop-dropped`) is a tag the structure check does not compare. Two catches (`radio-dot-no-content`,
-`error-text-secondary`) came from the pixel checks only, which is why the replica check runs next to the structure check.
+**12 of 14 caught**, with the control passing (it passes all four checks, so the control-relative rule of #999 changes nothing:
+0 defects "already failing in control"). The two misses are the flow's reach (an element below the first screen of the one state the
+defect was registered on). `as-prop-dropped` was missed in run 51242018971 and is caught now: the structure check compares heading
+levels since #991 and reports `"Features" is a level 2 heading in the original and a level 1 heading in the port` on `home`. Two
+catches (`radio-dot-no-content`, `error-text-secondary`) come from the pixel checks only, which is why the replica check runs next
+to the structure check. The other 13 rows have the same verdicts as in run 51242018971.
 
 How it ran: the hosted workflow "Web seeded defects (hosted)", run
-[51242018971](https://github.com/farisbasha/rewrite-anything/actions/runs/51242018971),
-`example=packs/styled-components-to-tailwind/examples/react-boilerplate-cra`, ref `sc-tailwind-port`, 23 December 2026 (UTC),
-GitHub-hosted ubuntu with its Google Chrome, desktop 1280 x 900. An earlier run, 51238367791, did not start the mock API for the
+[51330500763](https://github.com/farisbasha/rewrite-anything/actions/runs/51330500763),
+`example=packs/styled-components-to-tailwind/examples/react-boilerplate-cra`, ref `main` (`c1abf4e4`), 23 December 2026 (UTC),
+GitHub-hosted ubuntu with its Google Chrome, desktop 1280 x 900.
+
+## History
+
+Run [51242018971](https://github.com/farisbasha/rewrite-anything/actions/runs/51242018971) (ref `sc-tailwind-port`, before the
+judge changes of 23 December): **11 of 14 caught**. `as-prop-dropped` was missed there: the structure check passed the `h1` against the
+original's `h2` (reported as a gap of the structure check; closed by #991). An earlier run, 51238367791, did not start the mock API for the
 port copies, so its control row failed; it is not counted (PORT-LOG 14).

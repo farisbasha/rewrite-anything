@@ -338,7 +338,7 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
   const GROUPS = [
     [
       [['Web frontend', ['vue-to-react', 'angular-to-react', 'angular-to-vue', 'angularjs-to-react', 'angularjs-to-angular', 'angularjs-to-vue', 'jquery-to-react', 'jquery-to-vue', 'html-to-react', 'backbone-to-react', 'ember-to-react', 'react-to-svelte']]],
-      [['Backend and API', ['express-to-fastify', 'express-to-hono', 'express-to-nestjs', 'nextjs-api-to-express', 'nextjs-api-to-fastify', 'nextjs-api-to-hono', 'spring-to-ktor', 'express-to-fastapi', 'spring-to-fastapi', 'django-to-nestjs', 'django-to-laravel', 'aspnet-webapi2-to-aspnet-core', 'express4-to-express5']]],
+      [['Backend and API', ['express-to-fastify', 'express-to-hono', 'express-to-nestjs', 'nextjs-api-to-express', 'nextjs-api-to-fastify', 'nextjs-api-to-hono', 'spring-to-ktor', 'express-to-fastapi', 'spring-to-fastapi', 'django-to-nestjs', 'django-to-laravel']]],
       [['Backend, to Rust and Go', ['express-to-axum', 'spring-to-axum', 'django-to-axum', 'flask-to-axum', 'laravel-to-axum', 'rails-to-axum', 'fastapi-to-axum', 'express-to-go', 'spring-to-go', 'laravel-to-go', 'django-to-go', 'rails-to-go']]],
     ],
     [
@@ -347,7 +347,12 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
         ['Backend, other languages', ['django-to-express', 'django-to-fastapi', 'flask-to-fastapi', 'laravel-to-express', 'spring-to-nestjs', 'rails-to-express']],
         ['Full-stack and CMS', ['nextjs-to-laravel', 'symfony-to-laravel', 'wordpress-to-nextjs', 'wordpress-to-laravel', 'codeigniter-to-laravel']],
       ],
-      [['Mobile', ['expo-to-swiftui', 'expo-to-compose', 'expo-to-flutter', 'flutter-to-expo', 'android-views-to-compose', 'android-views-to-flutter', 'react-native-to-expo', 'xamarin-forms-to-maui']]],
+      [
+        ['Mobile', ['expo-to-swiftui', 'expo-to-compose', 'expo-to-flutter', 'flutter-to-expo', 'android-views-to-compose', 'android-views-to-flutter', 'react-native-to-expo', 'xamarin-forms-to-maui']],
+        // a thirteenth row in "Backend and API" pushed the first grid row into the headline and the footer: the two backend
+        // upgrades (same language, new major or new platform) share the shorter Mobile column
+        ['Backend, upgrades', ['aspnet-webapi2-to-aspnet-core', 'express4-to-express5']],
+      ],
     ],
   ];
   // a column's height in rows: its packs, and one row for each heading after the first

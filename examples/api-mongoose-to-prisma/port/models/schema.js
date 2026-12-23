@@ -60,18 +60,21 @@ function castDate(value, path) {
   throw CastError('date', value, path);
 }
 
-// bson 0.4 ObjectID.isValid: 12 characters (raw bytes) or 24 hex digits; the stored form here is the hex string
+// SchemaObjectId.prototype.cast -> bson 0.4.21 ObjectID.createFromHexString: any 24-character string is accepted, each
+// pair read with parseInt(pair, 16) (a pair that does not parse is byte 0); every other value is a CastError. The
+// stored form here is the lower-case hex string.
 function castObjectId(value, path) {
   if (value === null || value === undefined) return value;
-  if (typeof value === 'string') {
-    if (/^[0-9a-fA-F]{24}$/.test(value)) return value.toLowerCase();
-    if (value.length === 12) {
-      let hex = '';
-      for (let i = 0; i < 12; i++) hex += (value.charCodeAt(i) & 0xff).toString(16).padStart(2, '0');
-      return hex;
-    }
+  if (value._id && typeof value._id.toString === 'function') {
+    const inner = String(value._id);
+    if (inner.length === 24) return castObjectId(inner, path);
   }
-  if (value && typeof value._id === 'string') return castObjectId(value._id, path);
+  const text = typeof value.toString === 'function' ? value.toString() : undefined;
+  if (typeof text === 'string' && text.length === 24) {
+    let hex = '';
+    for (let i = 0; i < 24; i += 2) hex += ((parseInt(text.substr(i, 2), 16) || 0) & 0xff).toString(16).padStart(2, '0');
+    return hex;
+  }
   throw CastError('ObjectId', value, path);
 }
 

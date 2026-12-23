@@ -76,6 +76,11 @@ describe('planted defects scored against the control run', () => {
       'tags@phone (structural)',
     ]);
     assert.deepEqual(failingColumnKeys(''), []);
+    // the `-` of a row with no failing state is no key: a missed defect must not match the control's `-`
+    assert.deepEqual(failingColumnKeys('-'), []);
+    assert.deepEqual(failingColumnKeys(' - '), []);
+    assert.deepEqual(failingColumnKeys('home@phone (pixel), -'), ['home@phone (pixel)']);
+    assert.equal(scoreAgainstControl(failingColumnKeys('-'), failingColumnKeys('-')).result, 'missed');
     assert.deepEqual(checkVerdictKeys(['s', 'p', 'q'], ['fail', 'pass', 'blank']), ['s|fail', 'q|blank']);
   });
 });

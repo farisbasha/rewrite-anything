@@ -92,13 +92,15 @@ export function webReportKeys(source: string, report: { states?: Record<string, 
 
 /**
  * The keys of a results.tsv row that lists its failing states in a last column (`state@viewport (check), ...`, as the
- * gatsby-to-astro mutants.sh writes it). Empty cells give no key.
+ * gatsby-to-astro mutants.sh writes it). Empty cells give no key, and neither does `-`, the placeholder a runner writes for a row
+ * with no failing state (a `-` read as a key made a missed defect look "already failing in control", because the control's `-`
+ * matched it).
  */
 export function failingColumnKeys(cell: string): string[] {
   return cell
     .split(',')
     .map((s) => s.trim())
-    .filter(Boolean);
+    .filter((s) => s !== '' && s !== '-');
 }
 
 /**

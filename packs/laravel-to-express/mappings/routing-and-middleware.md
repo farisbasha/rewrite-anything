@@ -21,6 +21,7 @@ in the order Laravel runs it, because the order decides which error a client see
 | routing.08 | Unknown URL | 404 `{"message": ""}` | Laravel's production message for `NotFoundHttpException` is empty. |
 | routing.09 | Known URL, wrong method | 405 + `Allow`, message `The X method is not supported for this route. Supported methods: GET, HEAD.` | List `HEAD` after `GET`. Build the list from the same table that registers the routes. |
 | routing.10 | Case-sensitive paths | `app.set('case sensitive routing', true)` | Express is case-insensitive by default, Laravel is not. |
+| routing.11 | Known URL, `OPTIONS` without `Access-Control-Request-Method` | 200, empty body, `Allow: GET,HEAD` (no spaces, `Router::$verbs` order, every verb any route matches the path with), `text/html; charset=UTF-8`, no `throttle` | `AbstractRouteCollection::getRouteForMethods` builds its own route with no middleware. Answer it before the `api` group: Express's sub-routers answer OPTIONS themselves with `text/plain`, `nosniff` and the methods as the body. |
 
 Evidence: [routes and middleware in the example port](../../../examples/api-laravel-express/port/src/app.ts),
 [body cleaning](../../../examples/api-laravel-express/port/src/http/input.ts),

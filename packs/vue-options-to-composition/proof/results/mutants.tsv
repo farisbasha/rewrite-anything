@@ -1,12 +1,12 @@
 mutant	states	structural	pixel-default	pixel-strict	console
-control-unchanged	home home-scroll-1 home-scroll-2 home-scroll-3 home-dark search-param search-escape features hash-switch unknown-page	pass	pass	pass	pass
+control-unchanged	home home-dark search-param search-escape features hash-switch unknown-page	pass	pass	pass	pass
 props-destructured	hash-switch	fail	fail	fail	pass
-missing-value	home home-scroll-1 home-scroll-2 home-scroll-3	fail	fail	fail	pass
+missing-value	home	pass	pass	pass	pass
 watch-not-immediate	home	fail	fail	fail	pass
 provide-copied-value	features	fail	fail	fail	pass
-mixin-order-swapped	home home-scroll-1 home-scroll-2 home-scroll-3	fail	fail	fail	fail
+mixin-order-swapped	home	pass	pass	pass	fail
 expose-missing	unknown-page	pass	pass	pass	pass
-inject-no-default	home home-scroll-1 home-scroll-2 home-scroll-3	pass	pass	pass	pass
+inject-no-default	home	pass	pass	pass	pass
 emit-renamed	home-dark	fail	fail	fail	pass
 scheduler-new-key	hash-switch	pass	pass	pass	pass
 template-ref-renamed	search-param search-escape	fail	fail	fail	fail

@@ -766,6 +766,41 @@ function fieldValueFindings(r: Norm, c: Norm, both: Pick<Finding, 'ref' | 'cand'
 }
 
 /**
+ * Heading level of an item of a web tree: `level` when the driver records it, else the h1-h6 tag (`kind`) of a heading. 0 = not a
+ * heading. undefined = unknown (a heading of an older recording without a tag): not compared.
+ */
+function headingLevel(item: TreeItem): number | undefined {
+  if (item.role !== 'heading') return 0;
+  if (item.level !== undefined) return item.level;
+  const m = /^h([1-6])$/i.exec(item.kind ?? '');
+  return m ? Number(m[1]) : undefined;
+}
+
+/**
+ * The same text is a heading of the same level on both sides. The level is the document outline a screen reader navigates by and
+ * announces ("heading level 2"); classes can make an h1 look like an h2, so neither the pixels nor the geometry see a change of
+ * level (styled-components-to-tailwind, planted defect `as-prop-dropped`, run 51242018971: an h2 rendered as h1 passed; #988).
+ * A heading that became plain text, or the other way round, is the same difference.
+ */
+function headingFindings(r: Norm, c: Norm, both: Pick<Finding, 'ref' | 'cand'>): Finding[] {
+  const a = headingLevel(r.item);
+  const b = headingLevel(c.item);
+  if (a === undefined || b === undefined || a === b) return [];
+  const say = (n: number) => (n ? `a level ${n} heading` : 'not a heading');
+  return [
+    {
+      kind: 'role',
+      severity: 'error',
+      message: `${q(r.label)} is ${say(a)} in the original and ${say(b)} in the port`,
+      hint: a
+        ? `Render it as <h${a}> (or keep aria-level="${a}") as the original does.`
+        : 'Render it as the element the original uses, not a heading.',
+      ...both,
+    },
+  ];
+}
+
+/**
  * What two web trees from the same browser can say beyond geometry and the text key (compare.ts `sameBrowser`): the visible
  * text of a control whose accessible name differs from it, the colour of a control's text, borders, underline, opacity and
  * the state a page declares (checked, selected, aria-current, expanded, pressed, disabled). Each is something a person sees
@@ -782,6 +817,7 @@ function sameBrowserFindings(
 ): Finding[] {
   const out: Finding[] = [];
   const both = { ref: refOf(r), cand: refOf(c) };
+  out.push(...headingFindings(r, c, both));
   const rs = r.item.style;
   const cs = c.item.style;
   if (r.kind === 'control' && c.kind === 'control') {

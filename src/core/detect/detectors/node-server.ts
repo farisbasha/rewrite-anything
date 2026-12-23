@@ -1,9 +1,12 @@
 import { filesMatching, jsServerEntry, routesFrom } from '../lib.js';
 import type { DetectorMatch } from '../types.js';
 import type { DirView } from '../view.js';
-import { jsMatch } from './js-common.js';
+import { jsDep, jsMatch } from './js-common.js';
 
-/** Shared by the Node HTTP framework detectors (Express, Fastify, Hono, Koa). Internal. */
+/**
+ * Shared by the Node HTTP framework detectors (Express, Fastify, Hono, Koa). Internal. Mongoose in package.json adds the
+ * feature `mongoose`, which offers the packs that start from `mongoose` (Mongoose to Prisma).
+ */
 export function nodeServer(
   v: DirView,
   deps: string[],
@@ -21,6 +24,6 @@ export function nodeServer(
     portFiles: entry,
     defaultPort: 3000,
     commands: entry.length ? { run: `node ${entry[0].replace(/\.ts$/, '.js')}` } : {},
-    features: feature ? [feature] : [],
+    features: [...(feature ? [feature] : []), ...(jsDep(v, 'mongoose') ? ['mongoose'] : [])],
   });
 }

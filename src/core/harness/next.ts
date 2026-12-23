@@ -1,3 +1,4 @@
+import { gapLines, planGaps } from './gaps.js';
 import { approvalsMode } from './loop.js';
 import { type PhaseId, phase } from './phases.js';
 import { readCoverage } from './signoff.js';
@@ -42,6 +43,12 @@ export interface NextStep {
   if_blocked: string[];
   recent: string[];
   progress: Record<string, number>;
+  /**
+   * At plan approval only (gate G7): what the plan does not map yet, one line each (detector and route reader
+   * warnings, unread files, routes found but not in discovery.json, open questions, out of scope). Approving accepts
+   * them.
+   */
+  not_mapped?: string[];
 }
 
 const H = '.rewrite-anything';
@@ -167,15 +174,29 @@ export function nextStep(ctx: Context, opts: { unit?: string; rulesFor?: RulesFo
         if_blocked: ['List what cannot be proved under out_of_scope with a reason.'],
       });
     const auto = approvalsMode(ctx) === 'auto';
+    const gaps = gapLines(planGaps(ctx.root, ctx.plan));
+    const accept = gaps.length
+      ? auto
+        ? ` Approving accepts the ${gaps.length} gap${gaps.length === 1 ? '' : 's'} under NOT MAPPED YET; list them in your report.`
+        : ` Show the user the ${gaps.length} gap${gaps.length === 1 ? '' : 's'} under NOT MAPPED YET as they are: approving the plan accepts them; to fix one first, add it to discovery.json with its evidence and to a unit (or out_of_scope with a reason), then validate both files again.`
+      : '';
     return done({
       open_gates: open,
       inputs: [`${H}/plan.json`],
-      action: auto
-        ? 'Approvals are auto: run rwa approve plan (recorded as "not approved by a person").'
-        : 'Stop and ask the user to review .rewrite-anything/plan.json and run rwa approve plan in their terminal. Do not run it yourself.',
+      action: `${
+        auto
+          ? 'Approvals are auto: run rwa approve plan (recorded as "not approved by a person").'
+          : 'Stop and ask the user to review .rewrite-anything/plan.json and run rwa approve plan in their terminal. Do not run it yourself.'
+      }${accept}`,
       produce: null,
       check: { command: 'rwa approve plan', passes_when: 'plan-approved recorded for the current plan (G7)' },
-      if_blocked: ['Change the plan if the user asks, validate it again, ask again.'],
+      if_blocked: [
+        'Change the plan if the user asks, validate it again, ask again.',
+        ...(gaps.length
+          ? ['A gap the user will not accept: fix it in discovery.json and plan.json first.']
+          : []),
+      ],
+      not_mapped: gaps,
     });
   }
   if (s.phase === 'scaffold' && planChangedSinceLock(ctx))
@@ -296,6 +317,16 @@ export function renderNext(n: NextStep): string {
   if (n.open_gates.length)
     out.push(`  open gates: ${n.open_gates.map((g) => `${g.id} ${g.title}`).join('; ')}`);
   if (n.inputs.length) out.push('', 'READ', ...n.inputs.map((i) => `  ${i}`));
+  if (n.not_mapped)
+    out.push(
+      '',
+      'NOT MAPPED YET (approving the plan accepts these; fix them first or accept them)',
+      ...(n.not_mapped.length
+        ? n.not_mapped.map((g) => `  - ${g}`)
+        : [
+            '  nothing: no detector or route reader warning, every route found is listed, no open question, nothing out of scope',
+          ]),
+    );
   // no section when no stack, pack or local rule matched: the kernel always applies
   if (n.rules.length || n.more_rules.length) {
     out.push('', 'RULES FOR THIS STEP (kernel K1-K10 always apply)');

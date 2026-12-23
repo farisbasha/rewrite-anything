@@ -16,7 +16,16 @@ import {
   scanUploads,
 } from './common.js';
 import type { AdapterDetection, Discovery, Evidence, FrameworkAdapter, PageRoute, Param } from './types.js';
-import { CODE_EXTS, listFiles, loadSources, manifestLine, matchBracket, type Src, splitTop } from './util.js';
+import {
+  CODE_EXTS,
+  listFiles,
+  loadSources,
+  manifestLine,
+  matchBracket,
+  type Src,
+  splitTop,
+  unreadWarning,
+} from './util.js';
 
 type RouterKind = PageRoute['router'];
 
@@ -418,9 +427,11 @@ export const reactWeb: FrameworkAdapter = {
         evidence: det?.evidence ?? [],
       },
     );
-    const rels = listFiles(root, [...CODE_EXTS]);
-
-    const srcs = loadSources(root, rels);
+    const unread: string[] = [];
+    const rels = listFiles(root, [...CODE_EXTS], undefined, unread);
+    const srcs = loadSources(root, rels, unread);
+    const unreadNote = unreadWarning(unread);
+    if (unreadNote) d.warnings.push(unreadNote);
     const rendering = 'client' as const;
 
     // React Router 7 Framework Mode routes

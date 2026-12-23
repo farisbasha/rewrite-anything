@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { gapLines, planGaps } from './gaps.js';
 import { appendEvent, lastOf } from './journal.js';
 import { harnessDir, harnessFile, hasMigration } from './layout.js';
 import { claimFile, snapshotPort } from './prove.js';
@@ -130,8 +131,14 @@ export function approver(ctx: Context, who: ApprovalWho): { by: string; by_perso
   return { by: who.by, by_person: true };
 }
 
-/** Gate G7: the plan as it is now (its digest) is approved. Needs G4 first. */
-export function approvePlan(root: string, who: ApprovalWho): { digest: string; by_person: boolean } {
+/**
+ * Gate G7: the plan as it is now (its digest) is approved. Needs G4 first. The approval accepts what the plan does not
+ * map yet (`not_mapped`, the same list rwa next shows), which is recorded with it.
+ */
+export function approvePlan(
+  root: string,
+  who: ApprovalWho,
+): { digest: string; by_person: boolean; not_mapped: string[] } {
   const ctx = loadContext(root);
   need(ctx);
   const digest = ctx.digests.plan;
@@ -144,6 +151,7 @@ export function approvePlan(root: string, who: ApprovalWho): { digest: string; b
     );
   const a = approver(ctx, who);
   const p = ctx.plan;
+  const notMapped = gapLines(planGaps(root, p));
   appendEvent(
     root,
     'plan-approved',
@@ -152,12 +160,13 @@ export function approvePlan(root: string, who: ApprovalWho): { digest: string; b
       by_person: a.by_person,
       units: p?.units.length,
       intended_differences: (p?.intended_differences ?? []).map((d) => d.id),
+      not_mapped: notMapped,
     },
     { by: a.by },
   );
   // the rule set is pinned with the plan (design 2.5): rules do not change under a running migration
   if (!pinnedRules(ctx)) appendEvent(root, 'rules-pinned', { rules: currentPin(ctx) }, { by: a.by });
-  return { digest, by_person: a.by_person };
+  return { digest, by_person: a.by_person, not_mapped: notMapped };
 }
 
 export const journalPath = (root: string) => harnessFile(root, 'journal');

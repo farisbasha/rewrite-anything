@@ -1,0 +1,294 @@
+{
+  "schema": "rewrite-anything/seeded-defects@0",
+  "pair": "nextjs-pages->nextjs-app",
+  "countedBeyondBaseline": true,
+  "baselineFindings": 235,
+  "mutants": [
+    {
+      "id": "baseline-unmodified",
+      "defect": "no defect (the run must stay green; a finding here is flakiness)",
+      "expectedCaught": false,
+      "caught": true,
+      "firstFinding": "PUT /api/password: header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router",
+      "findings": 235,
+      "top": [
+        "PUT /api/password: header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router",
+        "PUT /api/password: header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router",
+        "PUT /api/users: header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"(absent)\" on pages-router",
+        "PUT /api/users: header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
+      ]
+    },
+    {
+      "id": "A1-allow-header-dropped",
+      "defect": "the members handler no longer exports POST: Next's own empty 405 answers instead of the JSON error and Allow",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /api/teams/acme/members: content type is \"none\" on app-router, \"application/json\" on pages-router",
+      "findings": 11,
+      "top": [
+        "POST /api/teams/acme/members: content type is \"none\" on app-router, \"application/json\" on pages-router",
+        "POST /api/teams/acme/members (Cookie uses the scheme Bearer): content type is \"none\" on app-router, \"application/json\" on pages-router",
+        "POST /api/teams/acme/members (body is not valid JSON) returns 405 on app-router; pages-router returns 400",
+        "POST /api/teams/acme/members (body is null): content type is \"none\" on app-router, \"application/json\" on pages-router"
+      ],
+      "rawCaught": true,
+      "rawFindings": 246,
+      "sharedWithControl": 235,
+      "beyondControlIds": [
+        "response:members/method-not-allowed:content-type",
+        "response:probe/members-method-not-allowed/auth-wrong-scheme-cookie-uses-the-scheme-bearer:content-type",
+        "response:probe/members-method-not-allowed/body-bad-json-body-is-not-valid-json:status",
+        "response:probe/members-method-not-allowed/body-null-body-is-null:content-type",
+        "response:probe/members-method-not-allowed/body-wrong-content-type-sent-as-application-x-www-form-urlencoded:content-type",
+        "response:probe/members-method-not-allowed/media-type-unsupported-json-body-sent-as-text-plain:content-type",
+        "response:members/method-not-allowed:header:allow",
+        "response:probe/members-method-not-allowed/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:allow",
+        "response:probe/members-method-not-allowed/body-null-body-is-null:header:allow",
+        "response:probe/members-method-not-allowed/body-wrong-content-type-sent-as-application-x-www-form-urlencoded:header:allow",
+        "response:probe/members-method-not-allowed/media-type-unsupported-json-body-sent-as-text-plain:header:allow"
+      ]
+    },
+    {
+      "id": "A2-create-team-201",
+      "defect": "POST /api/teams answers 201 instead of 200",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /api/teams returns 201 on app-router; pages-router returns 200",
+      "findings": 1,
+      "top": [
+        "POST /api/teams returns 201 on app-router; pages-router returns 200"
+      ],
+      "rawCaught": true,
+      "rawFindings": 236,
+      "sharedWithControl": 235,
+      "beyondControlIds": [
+        "response:teams/create:status"
+      ]
+    },
+    {
+      "id": "A3-team-access-check-dropped",
+      "defect": "the [slug] team route no longer calls throwIfNoTeamAccess before its method switch",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /api/teams/acme (Cookie uses the scheme Bearer): cookie next-auth.csrf-token attributes differ: app-router [HttpOnly; SameSite=lax; Path=/], pages-router [HttpOnly; SameSite=lax; Path=/] then [HttpOnly; SameSite=lax; Path=/]",
+      "findings": 34,
+      "top": [
+        "GET /api/teams/acme (Cookie uses the scheme Bearer): cookie next-auth.csrf-token attributes differ: app-router [HttpOnly; SameSite=lax; Path=/], pages-router [HttpOnly; SameSite=lax; Path=/] then [HttpOnly; SameSite=lax; Path=/]",
+        "GET /api/teams/acme (Cookie uses the scheme Bearer): cookie next-auth.session-token attributes differ: app-router [HttpOnly; SameSite=lax; Path=/; Expires=+20160min], pages-router [HttpOnly; SameSite=lax; Path=/; Expires=+20160min] then [HttpOnly; SameSite=lax; Path=/; Expires=+20160min]",
+        "GET /api/teams/acme (limit=0): cookie next-auth.csrf-token attributes differ: app-router [HttpOnly; SameSite=lax; Path=/], pages-router [HttpOnly; SameSite=lax; Path=/] then [HttpOnly; SameSite=lax; Path=/]",
+        "GET /api/teams/acme (limit=0): cookie next-auth.session-token attributes differ: app-router [HttpOnly; SameSite=lax; Path=/; Expires=+20160min], pages-router [HttpOnly; SameSite=lax; Path=/; Expires=+20160min] then [HttpOnly; SameSite=lax; Path=/; Expires=+20160min]"
+      ],
+      "rawCaught": true,
+      "rawFindings": 269,
+      "sharedWithControl": 235,
+      "beyondControlIds": [
+        "response:probe/teams-get-ada/auth-wrong-scheme-cookie-uses-the-scheme-bearer:cookie:next-auth.csrf-token",
+        "response:probe/teams-get-ada/auth-wrong-scheme-cookie-uses-the-scheme-bearer:cookie:next-auth.session-token",
+        "response:probe/teams-get-ada/pagination-limit-0:cookie:next-auth.csrf-token",
+        "response:probe/teams-get-ada/pagination-limit-0:cookie:next-auth.session-token",
+        "response:probe/teams-get-ada/pagination-limit-1:cookie:next-auth.csrf-token",
+        "response:probe/teams-get-ada/pagination-limit-1:cookie:next-auth.session-token",
+        "response:probe/teams-get-ada/pagination-limit-1000000:cookie:next-auth.csrf-token",
+        "response:probe/teams-get-ada/pagination-limit-1000000:cookie:next-auth.session-token",
+        "response:probe/teams-get-ada/pagination-limit-abc:cookie:next-auth.csrf-token",
+        "response:probe/teams-get-ada/pagination-limit-abc:cookie:next-auth.session-token",
+        "response:probe/teams-get-ada/pagination-offset-1:cookie:next-auth.csrf-token",
+        "response:probe/teams-get-ada/pagination-offset-1:cookie:next-auth.session-token",
+        "response:probe/teams-update-bob/auth-wrong-scheme-cookie-uses-the-scheme-bearer:cookie:next-auth.csrf-token",
+        "response:probe/teams-update-bob/auth-wrong-scheme-cookie-uses-the-scheme-bearer:cookie:next-auth.session-token",
+        "response:probe/teams-update-bob/body-empty-object-body-is:cookie:next-auth.csrf-token",
+        "response:probe/teams-update-bob/body-empty-object-body-is:cookie:next-auth.session-token",
+        "response:probe/teams-update-bob/body-null-body-is-null:cookie:next-auth.csrf-token",
+        "response:probe/teams-update-bob/body-null-body-is-null:cookie:next-auth.session-token",
+        "response:probe/teams-update-bob/body-wrong-content-type-sent-as-application-x-www-form-urlencoded:cookie:next-auth.csrf-token",
+        "response:probe/teams-update-bob/body-wrong-content-type-sent-as-application-x-www-form-urlencoded:cookie:next-auth.session-token"
+      ]
+    },
+    {
+      "id": "A4-member-role-check-dropped",
+      "defect": "DELETE members skips throwIfNotAllowed(team_member, delete)",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "DELETE /api/teams/acme/members: error body wording differs (status 403)",
+      "findings": 1,
+      "top": [
+        "DELETE /api/teams/acme/members: error body wording differs (status 403)"
+      ],
+      "rawCaught": true,
+      "rawFindings": 236,
+      "sharedWithControl": 235,
+      "beyondControlIds": [
+        "response:members/remove-bob-tries:error-text"
+      ]
+    },
+    {
+      "id": "A5-member-id-from-body",
+      "defect": "DELETE members reads memberId from the JSON body instead of the query string",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "DELETE /api/teams/acme/members as ada: pages-router allowed (200), app-router rejected (422)",
+      "findings": 2,
+      "top": [
+        "DELETE /api/teams/acme/members as ada: pages-router allowed (200), app-router rejected (422)",
+        "DELETE /api/teams/acme/members (Cookie uses the scheme Bearer) returns 422 on app-router; pages-router returns 403"
+      ],
+      "rawCaught": true,
+      "rawFindings": 237,
+      "sharedWithControl": 235,
+      "beyondControlIds": [
+        "permission:DELETE /api/teams/acme/members:ada",
+        "response:probe/members-remove-bob-tries/auth-wrong-scheme-cookie-uses-the-scheme-bearer:status"
+      ]
+    },
+    {
+      "id": "A6-invitation-mail-dropped",
+      "defect": "the invitation handler no longer sends the invitation mail",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /api/teams/acme/invitations returns 204 on app-router; pages-router returns 500",
+      "findings": 4,
+      "top": [
+        "POST /api/teams/acme/invitations returns 204 on app-router; pages-router returns 500",
+        "POST /api/teams/acme/invitations as ada: pages-router error (500), app-router allowed (204)",
+        "POST /api/teams/acme/invitations as bob: pages-router error (500), app-router allowed (204)",
+        "POST /api/teams/acme/invitations: content type is \"none\" on app-router, \"application/json\" on pages-router"
+      ],
+      "rawCaught": true,
+      "rawFindings": 239,
+      "sharedWithControl": 235,
+      "beyondControlIds": [
+        "response:invitations/invite-email:status",
+        "permission:POST /api/teams/acme/invitations:ada",
+        "permission:POST /api/teams/acme/invitations:bob",
+        "response:invitations/invite-email:content-type"
+      ]
+    },
+    {
+      "id": "A7-bcrypt-cost-10",
+      "defect": "passwords are hashed with bcrypt cost 10 instead of 12 (join, password change)",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "users.password: stored value differs for 2 row(s), e.g. {email=eve.ross@example.com}: \"bcrypt12\" vs \"bcrypt10\"",
+      "findings": 1,
+      "top": [
+        "users.password: stored value differs for 2 row(s), e.g. {email=eve.ross@example.com}: \"bcrypt12\" vs \"bcrypt10\""
+      ],
+      "rawCaught": true,
+      "rawFindings": 236,
+      "sharedWithControl": 235,
+      "beyondControlIds": [
+        "db:users:column-value:password"
+      ]
+    },
+    {
+      "id": "A8-guard-308",
+      "defect": "the middleware redirects a visitor without a session with 308 instead of 307",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /api/teams/acme/members returns 308 on app-router; pages-router returns 307",
+      "findings": 186,
+      "top": [
+        "GET /api/teams/acme/members returns 308 on app-router; pages-router returns 307",
+        "GET /api/teams returns 308 on app-router; pages-router returns 307",
+        "GET /api/teams returns 308 on app-router; pages-router returns 307",
+        "GET /teams/acme/settings returns 308 on app-router; pages-router returns 307"
+      ],
+      "rawCaught": true,
+      "rawFindings": 421,
+      "sharedWithControl": 235,
+      "beyondControlIds": [
+        "response:guard/api-query-anon:status",
+        "response:guard/api-teams-anon:status",
+        "response:guard/api-teams-garbage-cookie:status",
+        "response:guard/page-anon:status",
+        "response:guard/page-locale-anon:status",
+        "response:probe/account-password-wrong-current/auth-garbage-cookie-is-a-malformed-token:status",
+        "response:probe/account-password-wrong-current/auth-missing-no-cookie-header:status",
+        "response:probe/account-password-wrong-current/method-unsupported-delete-on-a-put-route:status",
+        "response:probe/account-update-name/auth-garbage-cookie-is-a-malformed-token:status",
+        "response:probe/account-update-name/auth-missing-no-cookie-header:status",
+        "response:probe/account-update-name/method-unsupported-delete-on-a-put-route:status",
+        "response:probe/api-keys-create/auth-garbage-cookie-is-a-malformed-token:status",
+        "response:probe/api-keys-create/auth-missing-no-cookie-header:status",
+        "response:probe/api-keys-delete-unknown/auth-garbage-cookie-is-a-malformed-token:status",
+        "response:probe/api-keys-delete-unknown/auth-missing-no-cookie-header:status",
+        "response:probe/api-keys-delete-unknown/method-unsupported-put-on-a-delete-route:status",
+        "response:probe/api-keys-delete/auth-garbage-cookie-is-a-malformed-token:status",
+        "response:probe/api-keys-delete/auth-missing-no-cookie-header:status",
+        "response:probe/api-keys-delete/method-unsupported-put-on-a-delete-route:status",
+        "response:probe/api-keys-list-ada/auth-garbage-cookie-is-a-malformed-token:status"
+      ]
+    },
+    {
+      "id": "A9-bad-json-unhandled",
+      "defect": "a broken JSON body is no longer answered like the body parser (400 Invalid JSON): the error escapes the handler",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "PUT /api/password (body is not valid JSON) returns 500 on app-router; pages-router returns 400",
+      "findings": 12,
+      "top": [
+        "PUT /api/password (body is not valid JSON) returns 500 on app-router; pages-router returns 400",
+        "PUT /api/users (body is not valid JSON) returns 500 on app-router; pages-router returns 400",
+        "POST /api/teams/acme/api-keys (body is not valid JSON) returns 500 on app-router; pages-router returns 400",
+        "POST /api/auth/forgot-password (body is not valid JSON) returns 500 on app-router; pages-router returns 400"
+      ],
+      "rawCaught": true,
+      "rawFindings": 247,
+      "sharedWithControl": 235,
+      "beyondControlIds": [
+        "response:probe/account-password-wrong-current/body-bad-json-body-is-not-valid-json:status",
+        "response:probe/account-update-name/body-bad-json-body-is-not-valid-json:status",
+        "response:probe/api-keys-create/body-bad-json-body-is-not-valid-json:status",
+        "response:probe/forgot-known/body-bad-json-body-is-not-valid-json:status",
+        "response:probe/invitations-accept-wrong-user/body-bad-json-body-is-not-valid-json:status",
+        "response:probe/invitations-invite-member-cara-tries/body-bad-json-body-is-not-valid-json:status",
+        "response:probe/join-new/body-bad-json-body-is-not-valid-json:status",
+        "response:probe/members-method-not-allowed/body-bad-json-body-is-not-valid-json:status",
+        "response:probe/members-role-bob-tries/body-bad-json-body-is-not-valid-json:status",
+        "response:probe/teams-create/body-bad-json-body-is-not-valid-json:status",
+        "response:probe/teams-method-not-allowed/body-bad-json-body-is-not-valid-json:status",
+        "response:probe/teams-update-bob/body-bad-json-body-is-not-valid-json:status"
+      ]
+    },
+    {
+      "id": "A10-session-max-age-1-day",
+      "defect": "NextAuth session.maxAge is one day instead of 14 days",
+      "expectedCaught": false,
+      "missReason": "pre-registered miss: the cookie comparison reads whether Expires is present, not its date, and no request reads the session expiry back (the /api/auth/session body's `expires` is a timestamp, masked by the normaliser)",
+      "caught": true,
+      "firstFinding": "PUT /api/password: cookie next-auth.session-token attributes differ: app-router [HttpOnly; SameSite=lax; Path=/; Expires=+1440min], pages-router [HttpOnly; SameSite=lax; Path=/; Expires=+20160min]",
+      "findings": 111,
+      "top": [
+        "PUT /api/password: cookie next-auth.session-token attributes differ: app-router [HttpOnly; SameSite=lax; Path=/; Expires=+1440min], pages-router [HttpOnly; SameSite=lax; Path=/; Expires=+20160min]",
+        "PUT /api/password: cookie next-auth.session-token attributes differ: app-router [HttpOnly; SameSite=lax; Path=/; Expires=+1440min], pages-router [HttpOnly; SameSite=lax; Path=/; Expires=+20160min]",
+        "PUT /api/users: cookie next-auth.session-token attributes differ: app-router [HttpOnly; SameSite=lax; Path=/; Expires=+1440min], pages-router [HttpOnly; SameSite=lax; Path=/; Expires=+20160min]",
+        "POST /api/teams/acme/api-keys: cookie next-auth.session-token attributes differ: app-router [HttpOnly; SameSite=lax; Path=/; Expires=+1440min] then [HttpOnly; SameSite=lax; Path=/; Expires=+1440min], pages-router [HttpOnly; SameSite=lax; Path=/; Expires=+20160min] then [HttpOnly; SameSite=lax; Path=/; Expires=+20160min]"
+      ],
+      "rawCaught": true,
+      "rawFindings": 346,
+      "sharedWithControl": 235,
+      "beyondControlIds": [
+        "response:account/password-change:cookie:next-auth.session-token",
+        "response:account/password-wrong-current:cookie:next-auth.session-token",
+        "response:account/update-name:cookie:next-auth.session-token",
+        "response:api-keys/create:cookie:next-auth.session-token",
+        "response:api-keys/delete-unknown:cookie:next-auth.session-token",
+        "response:api-keys/delete:cookie:next-auth.session-token",
+        "response:api-keys/list-ada:cookie:next-auth.session-token",
+        "response:api-keys/list-bob:cookie:next-auth.session-token",
+        "response:auth/session-ada:cookie:next-auth.session-token",
+        "response:auth/signin-ada:cookie:next-auth.session-token",
+        "response:auth/signin-bob:cookie:next-auth.session-token",
+        "response:auth/signin-cara:cookie:next-auth.session-token",
+        "response:invitations/accept-wrong-user:cookie:next-auth.session-token",
+        "response:invitations/delete-again:cookie:next-auth.session-token",
+        "response:invitations/delete:cookie:next-auth.session-token",
+        "response:invitations/invite-email-again:cookie:next-auth.session-token",
+        "response:invitations/invite-email:cookie:next-auth.session-token",
+        "response:invitations/invite-existing-member:cookie:next-auth.session-token",
+        "response:invitations/invite-member-cara-tries:cookie:next-auth.session-token",
+        "response:invitations/list-email:cookie:next-auth.session-token"
+      ]
+    }
+  ]
+}

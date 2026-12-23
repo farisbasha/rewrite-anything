@@ -100,9 +100,33 @@ The unchanged port gave 65 findings in this run (the runner exits 2).
 **9 of 10 caught, 1 already failing in control, 0 missed** (18 December: 8 of 10 caught, A3 and A10 counted as missed). Read each change for what it is:
 
 - A9: this run used `--no-probes`, and A9's evidence on 18 December was the probes (`body-bad-json`: 500 against 400). Without probes the defect adds no
-  finding to the 65, so the runner calls it already failing in control. That is a property of the arguments, not a new fact about the proof: a run
-  with probes on (hosted run 51426015863, dispatched with `--noise-runs 0`) is the like-for-like one; its result is not in this table yet.
+  finding to the 65, so the runner calls it already failing in control. That is a property of the arguments, not a new fact about the proof: with
+  probes on (the run below) A9 is caught again by the same probe, 12 findings beyond the unchanged port's.
 - A3: now caught, with 10 findings beyond the unchanged port's; the 18 December run could not attribute the findings it had to the defect because of the unclean baseline.
 - A10 (the session lasts one day): pre-registered as a miss because the cookie comparison read only whether `Expires` is present; the
   comparison has read the lifetime since #467 (see issue 467 and the pages-api API run 50390352004 in `proof/README.md`), so it is caught now, 43 findings beyond.
+
+### With probes on, like the registered run
+
+The same 10 defects, same port and judge of 23 December, with the registered arguments (`--noise-runs 0`, probes and access matrix on):
+[hosted run 51426015863](https://github.com/farisbasha/rewrite-anything/actions/runs/51426015863), results in
+[examples/api-nextjs-pages-to-app-router/results/mutants-probes-2026-12-23.json](../../../examples/api-nextjs-pages-to-app-router/results/mutants-probes-2026-12-23.json).
+The unchanged port gave 235 findings (the probes add requests, so the known `Vary` difference shows on more of them; the runner exits 2,
+which is why the workflow job is red).
+
+| Id | Findings beyond the unchanged port's 235 | Result |
+|---|---|---|
+| A1 | 11 | caught |
+| A2 | 1 | caught |
+| A3 | 34 | caught |
+| A4 | 1 | caught |
+| A5 | 2 | caught |
+| A6 | 4 | caught |
+| A7 | 1 | caught |
+| A8 | 186 | caught |
+| A9 | 12 | caught (`PUT /api/password (body is not valid JSON) returns 500 on app-router; pages-router returns 400`) |
+| A10 | 111 | caught |
+
+**10 of 10 caught, 0 already failing in control, 0 missed.** A9's "already failing in control" in the run above came only from `--no-probes`
+hiding its evidence.
 

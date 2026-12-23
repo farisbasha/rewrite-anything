@@ -7,15 +7,14 @@ A Rust port (Axum, Tokio, sqlx with PostgreSQL) of the FastAPI RealWorld backend
 
 | old | new | items passing | findings (high / medium / low) | noise floor |
 |---|---|---|---|---|
-| FastAPI 0.79.1 + pydantic 1.9.2 + uvicorn 0.18.2 + asyncpg on Python 3.9 + PostgreSQL 17 | Axum 0.8 + Tokio + sqlx-postgres 0.8.6 (Rust 1.92) + PostgreSQL 17, same schema | 1025 of 1025 (verdict `pass`) | 0 / 0 / 0, one waiver (`corpus-cascade-both-sides`) | 0 of 988 requests differ between two runs of the original |
+| FastAPI 0.79.1 + pydantic 1.9.2 + uvicorn 0.18.2 + asyncpg on Python 3.9 + PostgreSQL 17 | Axum 0.8 + Tokio + sqlx-postgres 0.8.6 (Rust 1.92) + PostgreSQL 17, same schema | 1092 of 1092 (verdict `pass`) | 0 / 0 / 0, one waiver (`corpus-cascade-both-sides`) | 0 of 1054 requests differ between two runs of the original |
 
 The report is [results/proof-report.v0.json](results/proof-report.v0.json), the board
 [results/report.html](results/report.html), the agent file `results/findings.json`: the artifact of the ledger run
-[50984499295](https://github.com/farisbasha/rewrite-anything/actions/runs/50984499295) from `main` (commit a5ed4c1b,
-entry `fastapi-to-axum/2026-12-22-50984499295` on the `proofs` branch, workflow "API proof (hosted)"), before the
-list corpus. Since issue 937 the proof also replays `examples/corpora/realworld-lists.api.json`: the branch run
-[51204353879](https://github.com/farisbasha/rewrite-anything/actions/runs/51204353879) gave 1092 of 1092, noise floor
-0 of 1054, findings 0 / 0 / 0; the committed report follows with the next ledger run from `main`. Pre-registration, port log and planted defects:
+[51212408763](https://github.com/farisbasha/rewrite-anything/actions/runs/51212408763) from `main` (commit 7929b1df,
+entry `fastapi-to-axum/2026-12-23-51212408763` on the `proofs` branch, workflow "API proof (hosted)"). Since issue 937
+the proof also replays `examples/corpora/realworld-lists.api.json`; the ledger run before it,
+[50984499295](https://github.com/farisbasha/rewrite-anything/actions/runs/50984499295), gave 1025 of 1025 without it. Pre-registration, port log and planted defects:
 [packs/fastapi-to-axum/proof](../../packs/fastapi-to-axum/proof).
 
 ## What is compared

@@ -10,13 +10,12 @@ Status comes from the proof ledger, not from this file. See
 
 ## Result
 
-Ledger run [50984499295](https://github.com/farisbasha/rewrite-anything/actions/runs/50984499295) from `main` (entry
-`fastapi-to-axum/2026-12-22-50984499295` on the `proofs` branch, judge and port commit a5ed4c1b), and the branch run
-50975769264 before it (generated probes and a noise run): 1025 of 1025 items, noise floor 0 of 988, findings
-0 / 0 / 0, the one pre-registered waiver (`corpus-cascade-both-sides`). With the 21-article list corpus and the rig's
-PostgreSQL at `autovacuum=off` (issue 937, PREREG.md Amendments), branch run
-[51204353879](https://github.com/farisbasha/rewrite-anything/actions/runs/51204353879): 1092 of 1092, noise floor 0 of
-1054, findings 0 / 0 / 0; the committed report follows with the next ledger run from `main`. The fast run before it (50974726494, no
+Ledger run [51212408763](https://github.com/farisbasha/rewrite-anything/actions/runs/51212408763) from `main` (entry
+`fastapi-to-axum/2026-12-23-51212408763` on the `proofs` branch, judge and port commit 7929b1df, after #949), with the
+21-article list corpus and the rig's PostgreSQL at `autovacuum=off` (issue 937, PREREG.md Amendments): 1092 of 1092 items,
+noise floor 0 of 1054, findings 0 / 0 / 0, the one pre-registered waiver (`corpus-cascade-both-sides`). Before the list
+corpus, ledger run [50984499295](https://github.com/farisbasha/rewrite-anything/actions/runs/50984499295) (commit a5ed4c1b)
+gave 1025 of 1025, noise floor 0 of 988. The fast run before it (50974726494, no
 probes, no noise run): 473 of 473. Pre-registration: [PREREG.md](PREREG.md). Port log: [PORT-LOG.md](PORT-LOG.md).
 Planted defects: 22 of 23 caught, see [DEFECTS.md](DEFECTS.md).
 

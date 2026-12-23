@@ -105,6 +105,16 @@ export const EXTRACT_TREE_SCRIPT = String.raw`(() => {
     if (r === 'presentation' || r === 'none') return '';
     return e.getAttribute('aria-label') || e.getAttribute('alt') || (e.hasAttribute('alt') ? '' : e.getAttribute('title') || '');
   };
+  // An image that Chrome leaves out of its accessibility tree although it is drawn (#961 follow-up): role presentation/none, or an
+  // <img alt=""> with no other name. A name (aria-label, aria-labelledby) or focus overrides the presentational role (ARIA conflict
+  // resolution). With aria-hidden above it, the image is out of the tree whatever it says. GatsbyImage draws such a sizer
+  // <img aria-hidden="true" role="presentation" alt=""> next to the real picture; the structural check counted it as a second image.
+  const presentational = (el, tag) => {
+    if (el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || el.hasAttribute('tabindex')) return false;
+    const r = (el.getAttribute('role') || '').trim().toLowerCase().split(/\s+/)[0];
+    if (r === 'presentation' || r === 'none') return true;
+    return tag === 'IMG' && !r && el.getAttribute('alt') === '' && !el.getAttribute('title');
+  };
   const accName = (root) => {
     const parts = [];
     const rec = (e) => {
@@ -521,6 +531,7 @@ export const EXTRACT_TREE_SCRIPT = String.raw`(() => {
           const hn = /^H([1-6])$/.exec(tag);
           entry.level = al >= 1 ? al : hn ? +hn[1] : 2;
         }
+        if (role === 'image' && (hidden || presentational(el, tag))) entry.axIgnored = true;
         if (foldedBy.has(el)) entry.spanOf = foldedBy.get(el);
         if ((entry.role === 'text' || entry.role === 'heading') && entry.text && tag !== 'INPUT' && tag !== 'TEXTAREA') {
           const sp = inlineSpans(el, entry.id);

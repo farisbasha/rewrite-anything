@@ -169,6 +169,7 @@ export const KINDS = [
       { from: 'gatsby', to: ['astro'], packs: ['gatsby-to-astro'] },
       { from: 'nuxt', fromLabel: 'Nuxt 2', to: ['nuxt'], toLabels: ['Nuxt 3'], packs: ['nuxt2-to-nuxt3'] },
       { from: 'react', fromLabel: 'Remix 2', to: ['react'], toLabels: ['React Router 7'], packs: ['remix-to-react-router7'] },
+      { from: 'docusaurus', fromLabel: 'Docusaurus', to: ['astro'], toLabels: ['Astro Starlight'], packs: ['docusaurus-to-starlight'] },
     ],
   },
   {

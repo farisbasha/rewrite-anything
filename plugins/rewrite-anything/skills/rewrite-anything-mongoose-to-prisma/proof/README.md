@@ -6,8 +6,9 @@
 - Agent file: `findings.json`, next to them.
 
 They come from the hosted workflow "API proof (hosted)" on a GitHub-hosted ubuntu runner: branch run
-[51352178942](https://github.com/farisbasha/rewrite-anything/actions/runs/51352178942) (judge and port commit 9b3c7cd8).
-The run from `main` that writes the ledger entry follows the merge.
+[51359778134](https://github.com/farisbasha/rewrite-anything/actions/runs/51359778134) (judge and port commit 2bf2f078).
+Branch run 51352178942 at the port's final code (commit 9b3c7cd8, before the docs and the Prisma stack probe) gave the
+same numbers. The run from `main` that writes the ledger entry follows the merge.
 
 Status: computed from the proof ledger, never written here. See
 [the style guide](https://github.com/farisbasha/rewrite-anything/blob/main/docs/packs/STYLE.md).

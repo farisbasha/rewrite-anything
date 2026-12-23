@@ -1,7 +1,8 @@
 import { filesMatching, routesFrom } from '../lib.js';
 import type { Detector } from '../types.js';
-import { found, jsMatch } from './js-common.js';
+import { found, jsDep, jsMatch } from './js-common.js';
 
+/** NestJS. `typeorm` in package.json adds the feature `typeorm`, which offers the packs that start from it (TypeORM to Prisma). */
 export const nestjs: Detector = {
   id: 'nestjs',
   title: 'NestJS',
@@ -30,6 +31,7 @@ export const nestjs: Detector = {
       features: [
         ...(v.pkg()?.deps['@nestjs/platform-fastify'] ? ['platform-fastify'] : []),
         ...(v.pkg()?.deps['@nestjs/swagger'] ? ['swagger'] : []),
+        ...(jsDep(v, 'typeorm') ? ['typeorm'] : []),
       ],
       extra: found(v, 'Nest CLI config', 'nest-cli.json'),
     });

@@ -165,6 +165,26 @@ describe('plan', () => {
     }
   });
 
+  it('a NestJS app or a Node server with TypeORM is offered the packs that start from typeorm', () => {
+    const withDeps = (name: string, typeorm: boolean) => {
+      const app = copy(name);
+      const pkgFile = path.join(app, 'package.json');
+      const pkg = readJson(pkgFile);
+      const { typeorm: _drop, ...rest } = pkg.dependencies ?? {};
+      pkg.dependencies = typeorm ? { ...rest, typeorm: '0.3.28', pg: '^8.20.0' } : rest;
+      fs.writeFileSync(pkgFile, JSON.stringify(pkg, null, 2));
+      return detectStacks(app).stacks[0];
+    };
+    for (const name of ['nestjs', 'express']) {
+      const yes = withDeps(name, true);
+      assert.ok(yes.features.includes('typeorm'), name);
+      assert.ok(packSources(yes).includes('typeorm'), name);
+      const no = withDeps(name, false);
+      assert.ok(!no.features.includes('typeorm'), name);
+      assert.ok(!packSources(no).includes('typeorm'), name);
+    }
+  });
+
   it('a Next.js app with API routes gets app, web and api targets with packs and exact commands', () => {
     const plan = buildPlan(detectStacks(fx('nextjs')));
     const s = plan.stacks[0];

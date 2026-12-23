@@ -4,7 +4,7 @@ The lumen blog starter (Gatsby 5.14.6, MIT, `alxshelepenok/lumen` at `e112818`, 
 site, checked page by page in the same browser. Pack: [packs/gatsby-to-astro](../..). Pre-registration:
 [proof/PREREG.md](../../proof/PREREG.md). The contract of this folder is [docs/web-proofs.md](../../../../docs/web-proofs.md).
 
-Status: experimental until the ledger runs on `main`. The port is in [port/](port) (Astro 7.5, the original's React components with
+Status: from the ledger; both proofs pass from `main` (web 51370405710, API 51370397901). The port is in [port/](port) (Astro 7.5, the original's React components with
 the theme switch as the only island; Gatsby's image files, manifest and icons made at Gatsby's addresses by an integration,
 `port/integrations/gatsby-assets.mjs`). Hosted run [51341639844](https://github.com/farisbasha/rewrite-anything/actions/runs/51341639844):
 **34 of 34** results pass all three checks ([proof/README.md](../../proof/README.md)). The API proof of every address

@@ -7,9 +7,8 @@ at ba04b70c31af81ca7935096740a6e083563b3a4a (31 Jan 2018, the last Mongoose comm
 mongoose-unique-validator 1.0.2, Passport and express-jwt, 19 endpoints. The rig clones it at run time; it is not copied
 here. The port in `port/` keeps everything but the data layer and runs on Prisma ORM 6.19.3.
 
-Status: hosted branch run [51359778134](https://github.com/farisbasha/rewrite-anything/actions/runs/51359778134)
-(judge and port commit 2bf2f078). The committed report in `results/` comes from that branch run; the ledger run from `main` is named in
-[the pack's proof README](../../packs/mongoose-to-prisma/proof/README.md) once it has run.
+Status: ledger run [51367784212](https://github.com/farisbasha/rewrite-anything/actions/runs/51367784212) from `main` (judge and port commit e06d33ca); its
+report, board and findings are in `results/`. Details in [the pack's proof README](../../packs/mongoose-to-prisma/proof/README.md).
 
 | old | new | items passing | findings (high / medium / low) | noise floor |
 |---|---|---|---|---|

@@ -5,10 +5,12 @@
 - Board: [report.html](../../../examples/api-mongoose-to-prisma/results/report.html).
 - Agent file: `findings.json`, next to them.
 
-They come from the hosted workflow "API proof (hosted)" on a GitHub-hosted ubuntu runner: branch run
-[51359778134](https://github.com/farisbasha/rewrite-anything/actions/runs/51359778134) (judge and port commit 2bf2f078).
-Branch run 51352178942 at the port's final code (commit 9b3c7cd8, before the docs and the Prisma stack probe) gave the
-same numbers. The run from `main` that writes the ledger entry follows the merge.
+They come from the hosted workflow "API proof (hosted)" from `main`, on a GitHub-hosted ubuntu runner: ledger run
+[51367784212](https://github.com/farisbasha/rewrite-anything/actions/runs/51367784212) (judge and port commit e06d33ca, Prisma 6.19.3 and Node 22.24.0 in the run's stack). Its entry is
+`mongoose-to-prisma/2026-12-23-51367784212` on the `proofs` branch.
+
+The branch runs before the merge gave the same numbers: 51359778134 (the pull request's head) and 51352178942 (the
+port's final code, before the docs and the Prisma stack probe).
 
 Status: computed from the proof ledger, never written here. See
 [the style guide](https://github.com/farisbasha/rewrite-anything/blob/main/docs/packs/STYLE.md).

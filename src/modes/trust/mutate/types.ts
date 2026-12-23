@@ -6,6 +6,8 @@ export type Family = 'api' | 'web';
 export interface Operator {
   id: string;
   family: Family;
+  /** Sites planted per pack for this class when the default (3 for an API port) is too few for its rules. */
+  sites?: number;
   /** Plain words: the mistake a porter makes. */
   mistake: string;
   /** What to add to the proof when a mutant of this class gets through (used for follow-up issues). */

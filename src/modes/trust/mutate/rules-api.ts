@@ -63,6 +63,7 @@ export const API_OPERATORS: Operator[] = [
   {
     id: 'sort-order',
     family: 'api',
+    sites: 4,
     mistake: 'a list comes back in another order',
     probe: 'seed two or more rows with distinct timestamps before every list request and compare array order',
   },
@@ -90,6 +91,12 @@ const swapStatus = (n: string) => STATUS_SWAP[n] ?? null;
 /** Keys that appear in a Conduit-style response; deleting one of these lines is a "missing field". */
 const FIELD =
   '(?:slug|title|description|body|createdAt|updatedAt|favorited|favoritesCount|tagList|author|following|bio|image|username|token)';
+
+// true when the `.orderBy(...)` match directly follows another `.orderBy(...)` of the same chain
+const laterKey = (m: RegExpExecArray): boolean =>
+  /\.orderBy\(\s*(['"])[^'"\n]+\1\s*(?:,\s*(['"])\w+\2\s*)?\)\s*$/.test(
+    m.input.slice(Math.max(0, m.index - 300), m.index),
+  );
 
 export const API_RULES: Rule[] = [
   // status-code
@@ -333,21 +340,34 @@ export const API_RULES: Rule[] = [
     pattern: /(["'])DESC\1/g,
     replace: (m) => `${m[1]}ASC${m[1]}`,
   },
+  // knex: `.orderBy(key[, dir])` calls chained one after the other. The first key decides the order, a later key only
+  // breaks ties, so the first key and the later keys are separate rules: a later-key flip never crowds out the
+  // first-key flips when the plan picks one site per rule
   {
     id: 'order-knex',
     operator: 'sort-order',
     files: anyCode,
     pattern: /(\.orderBy\([^\n)]*?,\s*)(['"])desc\2/g,
-    replace: (m) => `${m[1]}${m[2]}asc${m[2]}`,
+    replace: (m) => (laterKey(m) ? null : `${m[1]}${m[2]}asc${m[2]}`),
   },
   {
-    // a sort key read ascending (written 'asc' or with no direction): flip it to descending. order-knex covers the
-    // other direction. A key after a server-set timestamp is skipped by both rules (equivalents.ts)
+    // a first key read ascending (written 'asc' or with no direction): flip it to descending
     id: 'order-knex-ascending',
     operator: 'sort-order',
     files: anyCode,
     pattern: /\.orderBy\(\s*(['"])([^'"\n]+)\1\s*(?:,\s*(['"])asc\3\s*)?\)/g,
-    replace: (m) => `.orderBy(${m[1]}${m[2]}${m[1]}, ${m[1]}desc${m[1]})`,
+    replace: (m) => (laterKey(m) ? null : `.orderBy(${m[1]}${m[2]}${m[1]}, ${m[1]}desc${m[1]})`),
+  },
+  {
+    // a key after another sort key, either direction
+    id: 'order-knex-later-key',
+    operator: 'sort-order',
+    files: anyCode,
+    pattern: /\.orderBy\(\s*(['"])([^'"\n]+)\1\s*(?:,\s*(['"])(asc|desc)\3\s*)?\)/g,
+    replace: (m) =>
+      laterKey(m)
+        ? `.orderBy(${m[1]}${m[2]}${m[1]}, ${m[1]}${m[4] === 'desc' ? 'asc' : 'desc'}${m[1]})`
+        : null,
   },
   {
     id: 'order-sorted-list',

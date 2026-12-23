@@ -174,7 +174,8 @@ export const KINDS = [
     id: 'backend-node',
     kind: 'Backend and API',
     head: 'Change the server framework. Keep every answer.',
-    sub: 'The same requests on the old and the new server: responses, database rows and access rules.',
+    // mongoose-to-prisma compares no stored documents (no MongoDB database adapter yet), so the rows are "where read"
+    sub: 'The same requests on the old and the new server: responses, access rules and, where read, database rows.',
     rows: [
       { from: 'express', to: ['fastify'], packs: ['express-to-fastify'] },
       { from: 'express', to: ['hono'], packs: ['express-to-hono'] },
@@ -184,6 +185,7 @@ export const KINDS = [
       { from: 'nextjs', fromLabel: 'Next.js API', to: ['hono'], packs: ['nextjs-api-to-hono'] },
       { from: 'aspnet-webapi', fromLabel: 'ASP.NET Web API 2', to: ['aspnet-core'], packs: ['aspnet-webapi2-to-aspnet-core'] },
       { from: 'express', fromLabel: 'Express 4', to: ['express'], toLabels: ['Express 5'], packs: ['express4-to-express5'] },
+      { from: 'mongoose', fromLabel: 'Mongoose', to: ['prisma'], toLabels: ['Prisma'], packs: ['mongoose-to-prisma'] },
     ],
   },
   {
@@ -327,6 +329,8 @@ const OVERVIEW_LABELS = {
   'redux-to-zustand': { from: 'Redux', to: 'Zustand' },
   // both sides are Express: the names say which major
   'express4-to-express5': { from: 'Express 4', to: 'Express 5' },
+  // the catalogue's framework ids are lower case; the overview shows the library names
+  'mongoose-to-prisma': { from: 'Mongoose', to: 'Prisma' },
 };
 
 /** The overview: every verified migration by kind, in one poster. */
@@ -351,7 +355,7 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
         ['Mobile', ['expo-to-swiftui', 'expo-to-compose', 'expo-to-flutter', 'flutter-to-expo', 'android-views-to-compose', 'android-views-to-flutter', 'react-native-to-expo', 'xamarin-forms-to-maui']],
         // a thirteenth row in "Backend and API" pushed the first grid row into the headline and the footer: the two backend
         // upgrades (same language, new major or new platform) share the shorter Mobile column
-        ['Backend, upgrades', ['aspnet-webapi2-to-aspnet-core', 'express4-to-express5']],
+        ['Backend, upgrades', ['aspnet-webapi2-to-aspnet-core', 'express4-to-express5', 'mongoose-to-prisma']],
       ],
     ],
   ];

@@ -142,6 +142,29 @@ describe('plan', () => {
     assert.ok(!packSources(plain).includes('sequelize'));
   });
 
+  it('an Express app on Prisma ORM 7 is offered the packs that start from prisma7, Prisma 6 and 8 are not', () => {
+    for (const [client, cli, seven] of [
+      ['7.0.0', '7.0.0', true],
+      ['^7.10.1', undefined, true],
+      [undefined, '~7.2.0', true],
+      ['6.19.3', '6.19.3', false],
+      [undefined, '^8.0.1', false],
+      ['latest', undefined, false],
+    ] as const) {
+      const app = copy('express');
+      const pkgFile = path.join(app, 'package.json');
+      const pkg = readJson(pkgFile);
+      if (client) pkg.dependencies['@prisma/client'] = client;
+      if (cli) pkg.devDependencies = { ...(pkg.devDependencies ?? {}), prisma: cli };
+      fs.writeFileSync(pkgFile, JSON.stringify(pkg, null, 2));
+      const [s] = detectStacks(app).stacks;
+      const what = `${client} ${cli}`;
+      assert.equal(s.frameworkId, 'express', what);
+      assert.equal(s.features.includes('prisma7'), seven, what);
+      assert.equal(packSources(s).includes('prisma7'), seven, what);
+    }
+  });
+
   it('a Next.js app with API routes gets app, web and api targets with packs and exact commands', () => {
     const plan = buildPlan(detectStacks(fx('nextjs')));
     const s = plan.stacks[0];

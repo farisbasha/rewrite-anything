@@ -1158,6 +1158,15 @@
           "area": "admin"
         },
         {
+          "id": "admin/delete-07b-bob-refresh",
+          "method": "POST",
+          "path": "/api/v1/auth/refresh",
+          "headers": {
+            "Authorization": "Bearer {{bob_refresh}}"
+          },
+          "area": "admin"
+        },
+        {
           "id": "admin/delete-08-cy-delete-me",
           "method": "DELETE",
           "path": "/api/v1/auth/me",
@@ -1172,6 +1181,15 @@
           "path": "/api/v1/auth/me",
           "headers": {
             "Authorization": "Bearer {{cy}}"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/delete-09b-cy-refresh-after",
+          "method": "POST",
+          "path": "/api/v1/auth/refresh",
+          "headers": {
+            "Authorization": "Bearer {{cy_refresh}}"
           },
           "area": "admin"
         },

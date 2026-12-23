@@ -9,7 +9,7 @@ rounding and keyboard inset differ from React Native 0.63 (mappings/text.md text
 judge counts them. The stock ledger run from `main` after the patch removal (PORT-LOG 29, PREREG amendment 3) is the pack's
 result: ledger run [51086228479](https://github.com/farisbasha/rewrite-anything/actions/runs/51086228479) from `main` at `09d5b56`
 (#918), light, all screens and flows, noise floor on: **fail, 4 of 13 screens, 0 of 13 checkpoints** (report
-[results/proof-report.v0.json](results/proof-report.v0.json)). Passing: export, tips,
+[results/ledger-51086228479.proof-report.v0.json](results/ledger-51086228479.proof-report.v0.json)). Passing: export, tips,
 tip-not-feeling-well, ventilation. Every other screen and checkpoint fails on text width (text.01) and text-node rounding
 (text.04); `new-person` 03-name-typed also on the keyboard inset (system-bars.05).
 

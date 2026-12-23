@@ -140,3 +140,10 @@ plus the generated probes. The application has no authentication, so there is no
    correct port itself, so a patch would change nothing and it is not planted. Its mirror is planted instead,
    `contains-escaped` (the port escapes them), predicted caught by `feed/05` and `feed/06`. The prediction table above is
    unchanged.
+2. 24 Dec 2026, after the first hosted run (51406350168: 279 of 285 items pass, 6 candidates, 0 findings, noise 0). The
+   six candidates were `drafts/04-ann` and its five probes, which could not be sent because `ann_id` was never
+   captured. The access matrix (on by default) had sent the first `POST /signup` once before the corpus request, so
+   the corpus's own `users/02-signup-ann` met a duplicate email on both sides. A debug run (51415813749, PostgreSQL
+   statement log) showed the two inserts. The config now sets `matrix.isolatedWrites: true`
+   (docs/api-mode.md), so every write endpoint is tried in its own reset trial. Requests, tables, keys, failOn and the
+   predictions do not change.

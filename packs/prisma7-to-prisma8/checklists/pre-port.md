@@ -16,4 +16,4 @@ evidence: examples/api-prisma7-to-prisma8/rig/rig.sh
 - pre-port.04 Run the original with every failing input you can think of (wrong types, `NaN` ids, fractions, negative
   `take`, unknown `orderBy`, `%` and `_` in searches) and write down each answer: Prisma 7 decided many of them, and
   Prisma 8 does not (`keep.*`).
-- pre-port.05 Know every existing database the port will meet: each needs `prisma db sign` once (`setup.04`).
+- pre-port.05 Know every existing database the port will meet and whether its tables still match `schema.prisma`: each gets `prisma db sign` once (`setup.04`).

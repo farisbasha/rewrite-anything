@@ -714,6 +714,10 @@
   "probes": {
     "maxPerRequest": 8
   },
+  "matrix": {
+    "enabled": true,
+    "isolatedWrites": true
+  },
   "db": {
     "logical": {
       "users": {

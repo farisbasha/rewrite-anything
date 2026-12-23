@@ -58,12 +58,17 @@ found a difference, add one entry. Then turn the entries that will happen again 
     throws when there is none (Prisma 7's P2025, a 500 here), then connects by id (`query.03`).
 12. Planting `updatedat-timestamptz6`: `prisma db update` refused the `ALTER TYPE` with `CLI.CONSENT_REQUIRED` and
     named `--delete Post.updatedAt` (`setup.08`).
+13. The planted `deploy-without-sign` (deploy runs `prisma db migrate` alone) was predicted caught and was missed in the
+    hosted seeded-defect run 51406407272. Repeated by hand on Fida's Mac on a fresh database set up by Prisma 7: `db
+    migrate` printed "Applied 1 migration(s) (1 of 5 operation(s); the other 4 had nothing to do, since their
+    postchecks already held)" and signed the database. The schema and rows are the same as with `db sign`, so the proof
+    has nothing to see. `setup.04` now says so.
 
 ## Turned into rules
 
 - setup.01: from entry 1
 - setup.06: from entry 2
-- setup.04, setup.05: from entries 3 and 4
+- setup.04, setup.05: from entries 3, 4 and 13
 - setup.08: from entry 12
 - keep.01: from entry 5
 - query.02: from entry 6

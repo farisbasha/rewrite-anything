@@ -42,38 +42,17 @@
     }
   },
   "express-to-hono": {},
-  "express-to-nestjs": {
-    "sort-order-1": {
-      "file": "src/articles/articles.service.ts",
-      "class": "corpus-gap",
-      "text": "Article lists hold at most one article in the corpus (the original answers the plain list with 500 on both sides and the flow creates a single article), so ascending and descending order return the same rows. Probe: seed two or more articles with distinct creation times before every list request."
-    },
-    "sort-order-2": {
-      "file": "src/articles/articles.service.ts",
-      "class": "corpus-gap",
-      "text": "The feed returns a single article in the flow, so the order cannot show. Probe: seed several followed articles."
-    },
-    "pagination-off-by-one-3": {
-      "file": "src/articles/articles.service.ts",
-      "class": "corpus-gap",
-      "text": "The default page size of the feed changes from 3 to 4, but the feed never has more than three articles in the corpus. Probe: seed more than the default page size and ask without a limit."
-    }
-  },
+  "express-to-nestjs": {},
   "django-to-express": {
     "sort-order-1": {
       "file": "src/routes/comments.ts",
-      "class": "corpus-gap",
-      "text": "An article never has two comments at the time of the list in the corpus (the flow posts one), so descending and ascending order give the same answer. Probe: post several comments with distinct creation times before listing."
-    },
-    "pagination-off-by-one-2": {
-      "file": "src/routes/articles.ts",
-      "class": "corpus-gap",
-      "text": "The default page size changes from 20 to 21, but no list in the corpus has more than 20 rows, so both sizes return every row. Probe: seed more than the default page size and ask without a limit."
+      "class": "equivalent",
+      "text": "The change flips only the second sort key (id) after created, descending. The original orders comments by -created alone (apps/comments/api.py, order_by(\"-created\")), and created is set by the server per comment to the microsecond, so no two comments of a run share it and the id key never decides the order. The list corpus (three comments listed in order) catches a change of the created order; this one shows only on equal timestamps, which no request can make."
     },
     "sort-order-3": {
       "file": "src/routes/articles.ts",
-      "class": "corpus-gap",
-      "text": "The article list holds at most one article in the corpus, so descending and ascending id order return the same rows. Probe: seed two or more articles before every list request."
+      "class": "equivalent",
+      "text": "The change flips only the second sort key (a.id) after a.created, descending. The original orders the list by -created alone (apps/articles/api.py, order_by(\"-created\")), and created is set by the server per article to the microsecond, so no two articles of a run share it and the id key never decides the order. The list corpus (21 articles by one author) catches a change of the created order and of the page size; this one shows only on equal timestamps, which no request can make."
     }
   }
 }

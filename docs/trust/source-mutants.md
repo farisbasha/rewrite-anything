@@ -25,9 +25,9 @@ How it is kept honest:
 
 | Pack | Mode | Judged | Caught | Missed | Catch rate |
 |---|---|---:|---:|---:|---:|
-| django-to-express | api | 24 | 21 | 3 | 87.5% |
+| django-to-express | api | 24 | 22 | 2 | 91.7% |
 | express-to-hono | api | 27 | 27 | 0 | 100% |
-| express-to-nestjs | api | 25 | 22 | 3 | 88% |
+| express-to-nestjs | api | 25 | 25 | 0 | 100% |
 | vue-to-react | web | 24 | 16 | 8 | 66.7% |
 
 Reproduce: `rwa trust mutate <pack> --out docs/trust` (needs Docker for API packs, Chrome for web packs; see
@@ -35,16 +35,16 @@ Reproduce: `rwa trust mutate <pack> --out docs/trust` (needs Docker for API pack
 
 ## django-to-express
 
-API proof `examples/api-django-express`, port source `examples/api-django-express/port` (digest `ad27ab162bc8`). Clean baseline: **pass** (219/219 items pass, 0 counted finding(s)). Proof arguments, the same for the baseline and every mutant: `--no-probes --noise-runs 0`.
+API proof `examples/api-django-express`, port source `examples/api-django-express/port` (digest `ad27ab162bc8`). Clean baseline: **pass** (259/259 items pass, 0 counted finding(s)). Proof arguments, the same for the baseline and every mutant: `--no-probes --noise-runs 0`.
 
-**21 of 24 mutants caught (87.5%)**, 3 missed, 3 stillborn (did not build or start, not counted).
+**22 of 24 mutants caught (91.7%)**, 2 missed, 3 stillborn (did not build or start, not counted).
 
 | Class of mistake | Judged | Caught | Missed |
 |---|---:|---:|---:|
 | a handler answers with the wrong HTTP status code | 3 | 3 | 0 |
 | a field of the response (or of a stored row) is not written | 3 | 3 | 0 |
 | a value that was null (or false) is left out of the JSON instead | 1 | 1 | 0 |
-| the page size, limit or offset is one too many or too few | 3 | 2 | 1 |
+| the page size, limit or offset is one too many or too few | 3 | 3 | 0 |
 | a timestamp is written in another format or zone | 2 | 2 | 0 |
 | an authentication or ownership check is left out | 3 | 3 | 0 |
 | an error answers with a different JSON shape or message | 2 | 2 | 0 |
@@ -59,15 +59,15 @@ API proof `examples/api-django-express`, port source `examples/api-django-expres
 | null-vs-missing-1 | `src/resources.ts:16` | `\|\| null` to `\|\| undefined` | caught | response:field-removed |  |
 | pagination-off-by-one-1 | `src/routes/articles.ts:105` | `.offset(offset)` to `.offset(offset + 1)` | caught | response:field-removed, response:value |  |
 | date-format-1 | `src/resources.ts:90` | `createdAt: c.created` to `createdAt: new Date(c.created).toISOString().slice(0, 19)` | caught | response:value |  |
-| missing-auth-1 | `src/routes/users.ts:107` | `auth: 'required'` to `auth: 'none'` | caught | permission:access-class, permission:error, permission:now-rejected +5 |  |
+| missing-auth-1 | `src/routes/users.ts:107` | `auth: 'required'` to `auth: 'none'` | caught | db:row-missing, permission:access-class, permission:error +6 |  |
 | error-body-1 | `src/errors.ts:22` | `new Reply(status, { errors: errs }` to `new Reply(status, { error: errs }` | caught | response:error-shape |  |
 | dropped-header-1 | `src/app.ts:56` | `.type('application/json; charset=utf-8')` to `` | caught | response:content-type |  |
 | number-as-string-1 | `src/routes/articles.ts:137` | `articlesCount: Number(total.n) }` to `articlesCount: String(Number(total.n)) }` | caught | response:field-type |  |
-| sort-order-1 | `src/routes/comments.ts:26` | `.orderBy('id', 'desc'` to `.orderBy('id', 'asc'` | **missed** |  | corpus-gap: An article never has two comments at the time of the list in the corpus (the flow posts one), so descending and ascending order give the same answer. Probe: post several comments with distinct creation times before listing. |
+| sort-order-1 | `src/routes/comments.ts:26` | `.orderBy('id', 'desc'` to `.orderBy('id', 'asc'` | **missed** |  | equivalent: The change flips only the second sort key (id) after created, descending. The original orders comments by -created alone (apps/comments/api.py, order_by("-created")), and created is set by the server per comment to the microsecond, so no two comments of a run share it and the id key never decides the order. The list corpus (three comments listed in order) catches a change of the created order; this one shows only on equal timestamps, which no request can make. |
 | status-code-2 | `src/routes/articles.ts:78` | `status: 200` to `status: 201` | caught | response:status |  |
 | missing-field-2 | `src/resources.ts:72` | `title: a.title,` to `` | caught | response:field-removed |  |
 | null-vs-missing-2 | `src/routes/users.ts:16` | `?? null` to `?? undefined` | stillborn: the port does not build: 10 \| RUN for p in $(echo "$PLANT" … |  |  |
-| pagination-off-by-one-2 | `src/routes/articles.ts:57` | `intParam(c, 'limit', last(req.query.limit), 20)` to `intParam(c, 'limit', last(req.query.limit), 21)` | **missed** |  | corpus-gap: The default page size changes from 20 to 21, but no list in the corpus has more than 20 rows, so both sizes return every row. Probe: seed more than the default page size and ask without a limit. |
+| pagination-off-by-one-2 | `src/routes/articles.ts:57` | `intParam(c, 'limit', last(req.query.limit), 20)` to `intParam(c, 'limit', last(req.query.limit), 21)` | caught | response:field-added |  |
 | date-format-2 | `src/resources.ts:75` | `createdAt: a.created` to `createdAt: new Date(a.created).toISOString().slice(0, 19)` | caught | response:value |  |
 | missing-auth-2 | `src/routes/articles.ts:207` | `auth: 'required'` to `auth: 'none'` | caught | permission:error, response:content-type, response:field-added +2 |  |
 | error-body-2 | `src/errors.ts:24` | `['not found']` to `['Not found']` | caught | response:error-text |  |
@@ -80,7 +80,7 @@ API proof `examples/api-django-express`, port source `examples/api-django-expres
 | date-format-3 | `src/resources.ts:76` | `updatedAt: s.updated` to `updatedAt: new Date(s.updated).toISOString().slice(0, 19)` | stillborn: the port does not build: 10 \| RUN for p in $(echo "$PLANT" … |  |  |
 | missing-auth-3 | `src/routes/comments.ts:41` | `auth: 'required'` to `auth: 'none'` | caught | db:retention, db:row-missing, permission:access-class +5 |  |
 | number-as-string-3 | `src/routes/articles.ts:108` | `articlesCount: Number(total.n),` to `articlesCount: String(Number(total.n)),` | caught | response:field-type |  |
-| sort-order-3 | `src/routes/articles.ts:105` | `.orderBy('a.id', 'desc'` to `.orderBy('a.id', 'asc'` | **missed** |  | corpus-gap: The article list holds at most one article in the corpus, so descending and ascending id order return the same rows. Probe: seed two or more articles before every list request. |
+| sort-order-3 | `src/routes/articles.ts:105` | `.orderBy('a.id', 'desc'` to `.orderBy('a.id', 'asc'` | **missed** |  | equivalent: The change flips only the second sort key (a.id) after a.created, descending. The original orders the list by -created alone (apps/articles/api.py, order_by("-created")), and created is set by the server per article to the microsecond, so no two articles of a run share it and the id key never decides the order. The list corpus (21 articles by one author) catches a change of the created order and of the page size; this one shows only on equal timestamps, which no request can make. |
 
 ## express-to-hono
 
@@ -133,48 +133,48 @@ API proof `examples/api-express-to-hono`, port source `examples/api-express-to-h
 
 ## express-to-nestjs
 
-API proof `examples/api-express-to-nestjs`, port source `examples/api-express-to-nestjs/port` (digest `6a6d0d428bbf`). Clean baseline: **pass** (451/451 items pass, 0 counted finding(s)). The proof ran with its default arguments.
+API proof `examples/api-express-to-nestjs`, port source `examples/api-express-to-nestjs/port` (digest `6a6d0d428bbf`). Clean baseline: **pass** (510/510 items pass, 0 counted finding(s)). The proof ran with its default arguments.
 
-**22 of 25 mutants caught (88%)**, 3 missed.
+**25 of 25 mutants caught (100%)**, 0 missed.
 
 | Class of mistake | Judged | Caught | Missed |
 |---|---:|---:|---:|
 | a handler answers with the wrong HTTP status code | 3 | 3 | 0 |
 | a field of the response (or of a stored row) is not written | 3 | 3 | 0 |
 | a value that was null (or false) is left out of the JSON instead | 3 | 3 | 0 |
-| the page size, limit or offset is one too many or too few | 3 | 2 | 1 |
+| the page size, limit or offset is one too many or too few | 3 | 3 | 0 |
 | a timestamp is written in another format or zone | 2 | 2 | 0 |
 | an authentication or ownership check is left out | 3 | 3 | 0 |
 | an error answers with a different JSON shape or message | 2 | 2 | 0 |
 | a response header the original sends is not sent | 1 | 1 | 0 |
 | a number is serialised as a string | 3 | 3 | 0 |
-| a list comes back in another order | 2 | 0 | 2 |
+| a list comes back in another order | 2 | 2 | 0 |
 
 | Mutant | Where | Planted | Result | Fired | Why it was missed |
 |---|---|---|---|---|---|
 | status-code-1 | `src/common/all-exceptions.filter.ts:25` | `.status(404)` to `.status(400)` | caught | response:status |  |
 | missing-field-1 | `src/legacy/helper/helpers.js:26` | `toAppend.author.dataValues.following = loggedUser ? followi…` to `` | caught | response:field-removed |  |
 | null-vs-missing-1 | `src/legacy/helper/helpers.js:35` | `? following : false;` to `? following : undefined;` | caught | response:field-removed |  |
-| pagination-off-by-one-1 | `src/articles/articles.service.ts:46` | `limit: parseInt(limit)` to `limit: parseInt(limit) - 1` | caught | response:status |  |
+| pagination-off-by-one-1 | `src/articles/articles.service.ts:46` | `limit: parseInt(limit)` to `limit: parseInt(limit) - 1` | caught | response:field-removed, response:status |  |
 | date-format-1 | `src/legacy/models/Comment.js:18` | `toJSON() { return { ...this.get(),` to `toJSON() { return { ...this.get(), createdAt: this.createdA…` | caught | response:value |  |
 | missing-auth-1 | `src/profiles/profiles.service.ts:26` | `if (!loggedUser) throw new UnauthorizedError();` to `` | caught | response:status |  |
 | error-body-1 | `src/common/all-exceptions.filter.ts:21` | `{ errors: { body: ["Not found"] } }` to `{ error: "Not found" }` | caught | response:error-shape |  |
 | dropped-header-1 | `src/common/all-exceptions.filter.ts:26` | `.set({ "Content-Security-Policy": "default-src 'none'", "X-…` to `` | caught | response:header |  |
 | number-as-string-1 | `src/legacy/helper/helpers.js:29` | `.dataValues.followersCount = followersCount;` to `.dataValues.followersCount = String(followersCount);` | caught | response:field-type |  |
-| sort-order-1 | `src/articles/articles.service.ts:48` | `"DESC"` to `"ASC"` | **missed** |  | corpus-gap: Article lists hold at most one article in the corpus (the original answers the plain list with 500 on both sides and the flow creates a single article), so ascending and descending order return the same rows. Probe: seed two or more articles with distinct creation times before every list request. |
+| sort-order-1 | `src/articles/articles.service.ts:48` | `"DESC"` to `"ASC"` | caught | response:status, response:value |  |
 | status-code-2 | `src/users/users.controller.ts:15` | `@HttpCode(200)` to `@HttpCode(201)` | caught | response:status |  |
 | missing-field-2 | `src/articles/articles.service.ts:140` | `, articlesCount: articles.count` to `` | caught | response:field-removed |  |
 | null-vs-missing-2 | `src/legacy/helper/helpers.js:14` | `? favorited : false;` to `? favorited : undefined;` | caught | response:field-removed |  |
-| pagination-off-by-one-2 | `src/articles/articles.service.ts:47` | `offset: offset * limit` to `offset: offset * limit + 1` | caught | response:field-removed |  |
+| pagination-off-by-one-2 | `src/articles/articles.service.ts:47` | `offset: offset * limit` to `offset: offset * limit + 1` | caught | response:field-removed, response:value |  |
 | date-format-2 | `src/legacy/models/Article.js:36` | `toJSON() { return { ...this.get(),` to `toJSON() { return { ...this.get(), createdAt: this.createdA…` | caught | response:value |  |
-| missing-auth-2 | `src/profiles/profiles.controller.ts:6` | `@UseGuards(AuthGuard)` to `` | caught | response:field-removed, response:status, response:value |  |
+| missing-auth-2 | `src/profiles/profiles.controller.ts:6` | `@UseGuards(AuthGuard)` to `` | caught | db:row-missing, response:field-removed, response:status +1 |  |
 | error-body-2 | `src/common/all-exceptions.filter.ts:39` | `{ errors: { body: [error.message] } }` to `{ error: error.message }` | caught | response:error-shape |  |
 | number-as-string-2 | `src/articles/articles.service.ts:71` | `articlesCount: articles.count }` to `articlesCount: String(articles.count) }` | caught | response:field-type |  |
-| sort-order-2 | `src/articles/articles.service.ts:128` | `"DESC"` to `"ASC"` | **missed** |  | corpus-gap: The feed returns a single article in the flow, so the order cannot show. Probe: seed several followed articles. |
+| sort-order-2 | `src/articles/articles.service.ts:128` | `"DESC"` to `"ASC"` | caught | db:row-extra, db:row-missing, response:field-removed +1 |  |
 | status-code-3 | `src/common/all-exceptions.filter.ts:21` | `.status(404)` to `.status(400)` | caught | response:status |  |
 | missing-field-3 | `src/legacy/models/User.js:48` | `createdAt: undefined,` to `` | caught | response:field-added |  |
 | null-vs-missing-3 | `src/legacy/helper/helpers.js:26` | `? following : false;` to `? following : undefined;` | caught | response:field-removed |  |
-| pagination-off-by-one-3 | `src/articles/articles.service.ts:121` | `limit = 3` to `limit = 4` | **missed** |  | corpus-gap: The default page size of the feed changes from 3 to 4, but the feed never has more than three articles in the corpus. Probe: seed more than the default page size and ask without a limit. |
+| pagination-off-by-one-3 | `src/articles/articles.service.ts:121` | `limit = 3` to `limit = 4` | caught | response:field-added |  |
 | missing-auth-3 | `src/articles/articles.service.ts:119` | `if (!loggedUser) throw new UnauthorizedError();` to `` | caught | permission:error, response:status |  |
 | number-as-string-3 | `src/legacy/helper/helpers.js:38` | `.dataValues.followersCount = followersCount;` to `.dataValues.followersCount = String(followersCount);` | caught | response:field-type |  |
 

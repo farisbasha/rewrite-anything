@@ -5,10 +5,12 @@ Written 23 December 2026. The original was built (Fida's Mac, and on GitHub-host
 to check that each one is reached. No capture was made on the owner's machine (no Chrome there for lanes).
 
 Order, said plainly: the draft of this file, with the states, the pass criteria and the planted defects, was committed on a work
-branch (`d048f0f8`, branch `wip/styled-components-to-tailwind`) before the first port file (`b54f9247`, the next commit of the same
-session). That port draft was built but never captured or compared. This file was completed from that draft and
+branch (`d048f0f8`, branch `wip/styled-components-to-tailwind`) in the commit before the first port file (`b54f9247`); both commits
+carry the same timestamp, so their order is the only evidence. That port draft was built but never captured or compared. This file was completed from that draft and
 the A/A run alone: the states table, the noise floor and the state of one planted defect were filled in, no criterion was changed,
-and the port draft was not opened while doing it. The port comes in its own pull request after this one.
+and the port draft was not opened while doing it. Later, after the port draft had been read to write the planted-defect script,
+three sentences of this file were corrected in wording only (this paragraph, the `home` row and the A/A row); no state, criterion
+or defect changed. The port comes in its own pull request after this one.
 
 Why this pair: styled-components injects styles at runtime from React context, so under React Server Components every styled
 component must be a client component and server rendering needs a style registry; Tailwind CSS writes a static stylesheet at build
@@ -66,7 +68,7 @@ starts from a fresh page load and an empty `localStorage`.
 
 | Id | State | How it is reached | Why it matters |
 |---|---|---|---|
-| home | page load, system theme (light in the capture browser): nav bar, masthead, the features, the six repositories of the mock | `/`, wait 1.5 s | `ThemeProvider` light theme, `createGlobalStyle`, component and nested selectors, `as="h2"`, `odd:` rows; no radio checked (the language detector reads `en-US`) |
+| home | page load, system theme (light in the capture browser): nav bar, masthead, the features, the six repositories of the mock | `/`, wait 1.5 s | `ThemeProvider` light theme, `createGlobalStyle`, component and nested selectors, `as="h2"`, `odd:` rows; the System theme radio checked, no language radio checked (the language detector reads `en-US`) |
 | home-dark | the dark theme | `/`, click the label of "Dark" | every theme value through `ThemeProvider` and the body background of `createGlobalStyle`; the checked radio's `::before`/`::after` |
 | home-light | the light theme chosen by hand | `/`, click the label of "Light" | same colours as `home`, the Light radio checked |
 | home-de | German | `/`, click the label of "Deutsch" | four translated features, longer texts in the same styles, the Deutsch radio checked |
@@ -85,7 +87,7 @@ The radios are reached by clicking their labels: the original's inputs are 0 x 0
 
 | Run | Where | Result | What it showed |
 |---|---|---|---|
-| web [51202500127](https://github.com/farisbasha/rewrite-anything/actions/runs/51202500127) | hosted, branch `sc/aa` (its `build-port.sh` builds the original a second time; not merged) | **pass, 24 of 24**, noise floor 0 px in every state at both viewports, structure and console pass | the original builds on runners from its `yarn.lock`. Looked at the element trees and captures: `home` lists the six repositories of the mock, `home-dark` and `not-found-dark` are dark with the Dark radio checked, `home-de` shows the German texts, each `repos-*` state shows its own message, both `not-found` states show the 404 page |
+| web [51202500127](https://github.com/farisbasha/rewrite-anything/actions/runs/51202500127) | hosted, branch `sc/aa` (its `build-port.sh` builds the original a second time; not merged) | **pass, 24 of 24**, noise floor 0 px in every state at both viewports, structure and console pass | the original builds on runners from its `yarn.lock`. Looked at the element trees and captures: `home` lists the six repositories of the mock, `home-dark` is dark with the Dark radio checked, `home-light` has the Light radio checked, `not-found-dark` is dark, `home-de` shows the German texts, each `repos-*` state shows its own message, both `not-found` states show the 404 page |
 
 Every run of this proof measures the floor again from its own two captures of the original. A non-zero floor is reported, not tuned
 away.

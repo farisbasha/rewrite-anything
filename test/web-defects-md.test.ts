@@ -8,7 +8,11 @@ import { describe, it } from 'node:test';
 // scripts/web-proof/defects-md.py turns the results.tsv of web-mutants.yml into DEFECTS.md. A defect whose page never loaded (every
 // mutants.sh prints "error" for a state that was not captured) or whose build failed is an error, never caught and never missed.
 const repo = path.resolve(import.meta.dirname, '../..');
-const run = (rows: string[][], control = ['control-unmodified', 'pass', 'pass', 'pass']) => {
+const run = (
+  rows: string[][],
+  control = ['control-unmodified', 'pass', 'pass', 'pass'],
+  withScores = false,
+) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rwa-wdm-'));
   const tsv = path.join(dir, 'results.tsv');
   fs.writeFileSync(tsv, [control, ...rows].map((r) => r.join('\t')).join('\n') + '\n');
@@ -23,11 +27,23 @@ const run = (rows: string[][], control = ['control-unmodified', 'pass', 'pass', 
     }),
   );
   const out = path.join(dir, 'DEFECTS.md');
-  const r = spawnSync('python3', [path.join(repo, 'scripts/web-proof/defects-md.py'), tsv, desc, out], {
-    encoding: 'utf8',
-  });
+  const scores = path.join(dir, 'scores.json');
+  const extra: string[] = [];
+  if (withScores) {
+    const sc = spawnSync(process.execPath, [score, dir, '--out', scores], { encoding: 'utf8' });
+    assert.equal(sc.status, 0, sc.stderr);
+    extra.push(scores);
+  }
+  const r = spawnSync(
+    'python3',
+    [path.join(repo, 'scripts/web-proof/defects-md.py'), tsv, desc, out, ...extra],
+    {
+      encoding: 'utf8',
+    },
+  );
   return { r, md: fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : '' };
 };
+const score = path.join(repo, 'scripts/web-proof/score-defects.mjs');
 
 describe('web planted defects (defects-md.py)', () => {
   it('a defect whose page did not load is an error, not caught', () => {
@@ -70,5 +86,105 @@ describe('web planted defects (defects-md.py)', () => {
   it('a failing comparison on a loaded page is still caught', () => {
     const { md } = run([['caught-one', 'fail', 'pass', 'pass']]);
     assert.match(md, /\| caught-one \|.*\| caught \|/);
+  });
+
+  it('a dirty control without scores stops: every row would look caught (#841)', () => {
+    const { r } = run([['d', 'fail', 'pass', 'pass']], ['control-unmodified', 'fail', 'pass', 'pass']);
+    assert.notEqual(r.status, 0);
+    assert.match(r.stderr, /score-defects\.mjs/);
+  });
+
+  it('with a dirty control a row is caught only by a check the control passes; the rest are already failing in control', () => {
+    const { r, md } = run(
+      [
+        ['adds-pixel', 'fail', 'fail', 'pass'],
+        ['structure-only', 'fail', 'pass', 'pass'],
+        ['nothing', 'pass', 'pass', 'pass'],
+      ],
+      ['control-unmodified', 'fail', 'pass', 'pass'],
+      true,
+    );
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(md, /\| control-unmodified \|.*\| not clean \|/);
+    assert.match(md, /\| adds-pixel \|.*\| caught \|/);
+    assert.match(md, /\| structure-only \|.*\| already failing in control \| not evidence/);
+    assert.match(md, /\| nothing \|.*\| missed \| reason \|/);
+    assert.match(md, /\*\*1 of 3 judged defects caught\.\*\* 1 of the others already failing in control/);
+  });
+
+  it('a clean control gives the same table with or without scores', () => {
+    const rows = [
+      ['caught-one', 'fail', 'pass', 'pass'],
+      ['missed-one', 'pass', 'pass', 'pass'],
+    ];
+    assert.equal(run(rows, undefined, true).md, run(rows).md);
+  });
+});
+
+// scripts/web-proof/score-defects.mjs reads the finest keys the control row has: kept reports, a failing column, or check verdicts
+describe('web planted defects scored against the control (score-defects.mjs)', () => {
+  const scoreDir = (tsv: string[][], files: Record<string, object> = {}) => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rwa-wsd-'));
+    fs.writeFileSync(path.join(dir, 'results.tsv'), `${tsv.map((r) => r.join('\t')).join('\n')}\n`);
+    for (const [f, j] of Object.entries(files)) {
+      fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });
+      fs.writeFileSync(path.join(dir, f), JSON.stringify(j));
+    }
+    const r = spawnSync(process.execPath, [score, dir, '--out', path.join(dir, 's.json')], {
+      encoding: 'utf8',
+    });
+    assert.equal(r.status, 0, r.stderr);
+    return JSON.parse(fs.readFileSync(path.join(dir, 's.json'), 'utf8'));
+  };
+
+  it('kept reports: a state the control fails cannot catch; another state can', () => {
+    const fail = (...st: string[]) => ({
+      states: Object.fromEntries(
+        ['home', 'post'].map((n) => [n, { verdict: st.includes(n) ? 'fail' : 'pass' }]),
+      ),
+    });
+    const s = scoreDir(
+      [
+        ['control-unmodified', 'fail', 'pass', 'pass'],
+        ['on-home', 'fail', 'pass', 'pass'],
+        ['on-post', 'fail', 'pass', 'pass'],
+      ],
+      {
+        'control-unmodified/cmp-s.json': fail('home'),
+        'on-home/cmp-s.json': fail('home'),
+        'on-post/cmp-s.json': fail('home', 'post'),
+      },
+    );
+    assert.equal(s.keys, 'reports');
+    assert.equal(s.rows['on-home'].result, 'already-failing-in-control');
+    assert.equal(s.rows['on-post'].result, 'caught');
+    assert.deepEqual(s.rows['on-post'].beyond, ['cmp-s.json|post']);
+  });
+
+  it('a failing column (gatsby-to-astro) and a capture error', () => {
+    const s = scoreDir([
+      ['none', 'fail', 'fail', 'pass', 'home@d (structural), tags@d (pixel)'],
+      ['same', 'fail', 'fail', 'pass', 'home@d (structural), tags@d (pixel)'],
+      ['adds', 'fail', 'fail', 'pass', 'home@d (structural), tags@d (pixel), tags@p (pixel)'],
+      ['stops', 'capture-error', '', '', 'no button'],
+    ]);
+    assert.equal(s.control, 'none');
+    assert.equal(s.keys, 'failing');
+    assert.equal(s.rows.same.result, 'already-failing-in-control');
+    assert.deepEqual(s.rows.adds.beyond, ['tags@p (pixel)']);
+    assert.equal(s.rows.stops.result, 'error');
+  });
+
+  it('check verdicts only, with a column of state names (jquery-to-react empadmin)', () => {
+    const s = scoreDir([
+      ['control-unchanged', 'home post', 'fail', 'pass', 'pass'],
+      ['on-structure', 'home', 'fail', 'pass', 'pass'],
+      ['on-pixel', 'home', 'fail', 'fail', 'pass'],
+      ['blanked', 'home', 'blank', 'pass', 'pass'],
+    ]);
+    assert.equal(s.keys, 'checks');
+    assert.equal(s.rows['on-structure'].result, 'already-failing-in-control');
+    assert.deepEqual(s.rows['on-pixel'].beyond, ['check2|fail']);
+    assert.equal(s.rows.blanked.result, 'caught');
   });
 });

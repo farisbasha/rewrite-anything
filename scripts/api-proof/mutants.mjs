@@ -11,13 +11,17 @@
 // (false needs a `missReason`). A patch that does not apply, or a port that no longer builds, is an ERROR (exit 1):
 // fix the table, it is never counted as a miss. A baseline run (no defect) always goes first and must be green.
 // Exit codes: 0 every defect behaves as expected, 1 error (patch, build, run), 2 a result differs from `expectedCaught`.
-// Findings that count: not waived, not noise, not cascades. Run it where the proof runs (Linux, Docker); it sends writes.
+// Findings that count: not waived, not noise, not cascades. A defect is caught only through finding ids the baseline run does
+// not have (#841): with a dirty baseline, a defect whose findings are all in the baseline too is "already failing in control"
+// (`alreadyFailingInControl`), not caught; the raw count stays in `rawCaught`/`rawFindings`. A dirty baseline still exits 2.
+// Run it where the proof runs (Linux, Docker); it sends writes. Needs `npm run build` (the scoring is dist/src/core/packs/defect-control.js).
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '../..');
+const { apiFindingKeys, scoreAgainstControl } = await import(path.join(root, 'dist/src/core/packs/defect-control.js'));
 const argv = process.argv.slice(2);
 const flag = (n) => argv.includes(`--${n}`);
 const opt = (n) => (argv.includes(`--${n}`) ? argv[argv.indexOf(`--${n}`) + 1] : undefined);
@@ -89,6 +93,8 @@ function prove(id) {
 }
 
 const results = [];
+/** finding ids of the baseline run (the untouched port): a defect counts only through ids beyond these */
+let controlIds = [];
 let setupFailed = false;
 const tmpDirs = [];
 try {
@@ -143,15 +149,41 @@ try {
       fs.mkdirSync(path.join(process.env.RWA_KEEP_OUT, d.id), { recursive: true });
       fs.copyFileSync(path.join(r.out, 'findings.json'), path.join(process.env.RWA_KEEP_OUT, d.id, 'findings.json'));
     }
-    const first = r.counted[0];
+    if (d.baseline) {
+      controlIds = apiFindingKeys(r.counted);
+      const first = r.counted[0];
+      results.push({
+        ...entry,
+        caught: r.counted.length > 0,
+        firstFinding: first?.summary ?? '',
+        findings: r.counted.length,
+        top: r.counted.slice(0, 4).map((x) => x.summary),
+      });
+      log(`${d.id}: ${r.counted.length ? `NOT CLEAN (${r.counted.length}): a defect counts only through findings beyond these` : 'clean'}`);
+      continue;
+    }
+    const score = scoreAgainstControl(controlIds, apiFindingKeys(r.counted));
+    const beyond = new Set(score.beyond);
+    const own = r.counted.filter((x) => beyond.has(apiFindingKeys([x])[0]));
+    const first = own[0];
     results.push({
       ...entry,
-      caught: r.counted.length > 0,
+      caught: score.result === 'caught',
       firstFinding: first?.summary ?? '',
-      findings: r.counted.length,
-      top: r.counted.slice(0, 4).map((x) => x.summary),
+      findings: own.length,
+      top: own.slice(0, 4).map((x) => x.summary),
+      ...(controlIds.length
+        ? {
+            rawCaught: r.counted.length > 0,
+            rawFindings: r.counted.length,
+            sharedWithControl: score.shared.length,
+            beyondControlIds: score.beyond.slice(0, 20),
+          }
+        : {}),
+      ...(score.result === 'already-failing-in-control' ? { alreadyFailingInControl: true } : {}),
     });
-    log(`${d.id}: ${r.counted.length ? 'caught' : 'MISSED'} (${r.counted.length}) ${first?.summary?.slice(0, 110) ?? ''}`);
+    const word = score.result === 'caught' ? 'caught' : score.result === 'missed' ? 'MISSED' : 'ALREADY FAILING IN CONTROL';
+    log(`${d.id}: ${word} (${own.length}${controlIds.length ? ` beyond the baseline, ${score.shared.length} shared` : ''}) ${first?.summary?.slice(0, 110) ?? ''}`);
   }
 } finally {
   if (!setupFailed && !flag('no-up')) {
@@ -164,12 +196,19 @@ try {
 }
 
 const mismatches = results.filter((r) => r.caught !== undefined && r.caught !== r.expectedCaught);
-const doc = { schema: 'rewrite-anything/seeded-defects@0', pair: table.pair, mutants: results };
+const doc = {
+  schema: 'rewrite-anything/seeded-defects@0',
+  pair: table.pair,
+  // a dirty baseline: every `caught` below already counts only finding ids beyond the baseline's (#841)
+  ...(controlIds.length ? { countedBeyondBaseline: true, baselineFindings: controlIds.length } : {}),
+  mutants: results,
+};
 if (problems.length === 0) {
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   fs.writeFileSync(outFile, `${JSON.stringify(doc, null, 2)}\n`);
   log(`wrote ${outFile}`);
 } else log('NOT written: fix the errors above (a defect that cannot be planted is not a miss)');
 const planted = results.filter((r) => !r.id.startsWith('baseline'));
-log(`caught ${planted.filter((r) => r.caught).length} of ${planted.length}; unexpected: ${mismatches.map((m) => m.id).join(', ') || 'none'}`);
+const masked = planted.filter((r) => r.alreadyFailingInControl).length;
+log(`caught ${planted.filter((r) => r.caught).length} of ${planted.length}${masked ? ` (${masked} already failing in control: not evidence)` : ''}; unexpected: ${mismatches.map((m) => m.id).join(', ') || 'none'}`);
 process.exit(problems.length ? 1 : mismatches.length ? 2 : 0);

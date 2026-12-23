@@ -7,6 +7,7 @@
 //   <dir>/original-a, <dir>/original-b          the original captured twice (the second is the noise pair)
 //   <dir>/<defect>/out  or  <dir>/<defect>      the port with one seeded defect, captured with the same flow
 // The capture folders are what packs/*/examples/*/mutants.sh keeps as <workdir>/mutants/<defect>/out.
+// Its output saved as <dir>/results.tsv scores against a control folder with `score-defects.mjs <dir> --control <name>` (#841).
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';

@@ -177,3 +177,9 @@ starts, except as a dated amendment below.
   defect, request or criterion changes.
 - 23 December 2026, counting: the request-group table above lists `write` as 18; the corpus has 19 `write` requests, and the
   total of 94 stated above is right.
+- 23 December 2026, after the ledger run from `main` (51362231670, pass): the port's `yarn.lock` takes the in-range fixes of
+  seven Dependabot alerts (qs, semver, cross-spawn, http-cache-semantics, ws, joi, systeminformation; lockfile only, each inside
+  its range and major). The original keeps its own lock; mongoose 5 to 6 is left out (a major changes the application under
+  test). This departs from the pass criterion "every other dependency at the original's locked version" for these seven
+  packages; the branch proof [51365060297](https://github.com/farisbasha/rewrite-anything/actions/runs/51365060297) passed 359 of
+  359 with them, noise 0, and the next ledger run from `main` is the one that counts.

@@ -15,6 +15,14 @@ branch. A preview never writes the ledger. The whole port was written first and 
 
 [results/preview-51205385687.proof-report.v0.json](results/preview-51205385687.proof-report.v0.json) is its report.
 
+## Ledger run from `main`
+
+Showcase run: [web-proof.yml run 51217934014](https://github.com/farisbasha/rewrite-anything/actions/runs/51217934014), dispatched on
+`main` (judge and port at `06e4be7f9542`, port tree `40ada54af7`, 23 December 2026): **pass, 26 of 26** (structure, replica and
+console), noise floor measured (original against itself), no waivers, attested. The report is
+[results/ledger-51217934014.proof-report.v0.json](results/ledger-51217934014.proof-report.v0.json), the ledger entry's `report.json`
+byte for byte (sha256 485c4b2e…).
+
 | | phone 384 x 762 | desktop 1280 x 900 |
 |---|---|---|
 | states passing structure, replica and console | 13 of 13 | 13 of 13 |

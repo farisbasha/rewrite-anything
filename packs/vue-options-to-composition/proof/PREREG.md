@@ -93,3 +93,9 @@ application has no store) and filters (Vue 3 has none).
 ## Amendments
 
 <!-- Empty until the port starts. Each change after that: date, what changed, why. Never change a criterion to fit a result. -->
+
+1. 23 December 2026, while writing the port, before anything was built or compared: the planted defect "a watcher without `deep`"
+   cannot be planted, because the original has no `deep: true` watcher at the pin (`grep -rn deep src` finds none; the description
+   above was wrong to say "`watch` (with `deep` and `immediate`)"). It is replaced by `provide-copied-value`: the getter `App`
+   provides for `isDark` turned into a value copied once at setup (`inject.01`), so the cards stop following the theme. The other
+   seven stay as listed. The "mixin hook order swapped" defect goes into PiHole, the one card with its own `created`.

@@ -62,11 +62,18 @@ start_side() {
   docker run -d --name "$(container_of "$side")" --network host -e "PORT=$(svc_port_of "$side")" \
     -e "DATABASE_URL=postgresql://postgres:$PGPASS@127.0.0.1:$PGPORT/$db" -e "SECRET_KEY=$SECRET_KEY" "$image" >/dev/null
 }
+# autovacuum=off: the original reads an article's tags without ORDER BY (app/db/queries/sql/articles.sql,
+# get-tags-for-article-by-slug), so their order is whatever plan PostgreSQL picks. With autovacuum on, autoanalyze
+# writes table statistics during a run; TRUNCATE keeps them, so the next run of the original started with the last
+# run's statistics, PostgreSQL picked the index plan (tags in byte order) instead of the fresh-database plan (tags in
+# insertion order), and the noise run differed from the first run (issue 937). Without autoanalyze every run plans
+# from the same empty statistics, whatever ran before and however long a run takes; the port sends the same SQL text,
+# so it gets the same plan. Both sides share this server.
 start_pg() {
   docker rm -f -v rwa-fa2-pg >/dev/null 2>&1 || true
   docker run -d --name rwa-fa2-pg --network host --tmpfs /var/lib/postgresql/data -e POSTGRES_PASSWORD=$PGPASS \
     --health-cmd "pg_isready -p $PGPORT -U postgres" --health-interval 2s --health-retries 30 \
-    postgres:17-alpine postgres -c port=$PGPORT -c fsync=off >/dev/null
+    postgres:17-alpine postgres -c port=$PGPORT -c fsync=off -c autovacuum=off >/dev/null
   local i
   for i in $(seq 1 60); do
     [ "$(docker inspect -f '{{.State.Health.Status}}' rwa-fa2-pg)" = healthy ] && break
@@ -113,7 +120,8 @@ case "${1:-}" in
     s=${2:?usage: rig.sh reset old|new}
     case $s in old | fastapi | new | axum) ;; *) echo "unknown side $s" >&2; exit 2 ;; esac
     # Later resets empty the application tables and restart the identity counters: neither side keeps state outside
-    # the database, so this is a fresh database for both. RIG_FULL_RESET=1 recreates the container instead.
+    # the database, and with autovacuum off (start_pg) no table statistics survive either, so this is a fresh database
+    # for both. RIG_FULL_RESET=1 recreates the container instead.
     if running "$(container_of "$s")" && [ -z "${RIG_FULL_RESET:-}" ]; then
       psqlx -d "$(db_of "$s")" -c "truncate $TABLES restart identity cascade" >/dev/null
     else

@@ -12,14 +12,17 @@ A Rust port (Axum, Tokio, sqlx with PostgreSQL) of the FastAPI RealWorld backend
 The report is [results/proof-report.v0.json](results/proof-report.v0.json), the board
 [results/report.html](results/report.html), the agent file `results/findings.json`: the artifact of the ledger run
 [50984499295](https://github.com/farisbasha/rewrite-anything/actions/runs/50984499295) from `main` (commit a5ed4c1b,
-entry `fastapi-to-axum/2026-12-22-50984499295` on the `proofs` branch, workflow "API proof (hosted)"); the branch run
-50975769264 before the merge gave the same numbers. Pre-registration, port log and planted defects:
+entry `fastapi-to-axum/2026-12-22-50984499295` on the `proofs` branch, workflow "API proof (hosted)"), before the
+list corpus. Since issue 937 the proof also replays `examples/corpora/realworld-lists.api.json`: the branch run
+[51204353879](https://github.com/farisbasha/rewrite-anything/actions/runs/51204353879) gave 1092 of 1092, noise floor
+0 of 1054, findings 0 / 0 / 0; the committed report follows with the next ledger run from `main`. Pre-registration, port log and planted defects:
 [packs/fastapi-to-axum/proof](../../packs/fastapi-to-axum/proof).
 
 ## What is compared
 
 The RealWorld Bruno collection, the `flow/`, `edge/`, `cors/` and `quirks/` requests of other RealWorld proofs and
-`examples/corpora/realworld-edges.api.json`, imported through `examples/adapters/config-requests`, plus 128 `fapi/`
+`examples/corpora/realworld-edges.api.json` and `examples/corpora/realworld-lists.api.json` (21 articles by one author,
+listed and paged), imported through `examples/adapters/config-requests`, plus 128 `fapi/`
 requests written for FastAPI and pydantic 1 behaviour; up to 8 generated probes per request; six tables and three
 counts read from each side's database; the access matrix. The list is in
 [packs/fastapi-to-axum/proof/PREREG.md](../../packs/fastapi-to-axum/proof/PREREG.md), committed before the port.
@@ -48,6 +51,12 @@ the original answers on 18361, the port on 18362 (each behind an nginx front wit
 `node scripts/api-proof/mutants.mjs examples/api-fastapi-to-axum` (`rig/mutants.json`).
 
 ## Limits and licences
+
+The original reads an article's tags without `ORDER BY`, so its `tagList` order is whatever plan PostgreSQL picks:
+insertion order on a fresh database, byte order once autoanalyze has written table statistics. The proof compares the
+fresh-database order: the rig runs PostgreSQL with `autovacuum=off` (a reset truncates the tables, and statistics from
+the run before would otherwise change the plan of the next run, issue 937), and the port sends the same SQL text, so
+it gets the same plan. A deployed original with statistics can answer in the other order.
 
 One waiver, `corpus-cascade-both-sides`, the shared RealWorld one: the Bruno collection expects a second article with
 the same title to get its own slug; this original answers 400, so the follow-up request goes out with the

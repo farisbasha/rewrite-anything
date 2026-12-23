@@ -6,7 +6,7 @@ evidence: packs/class-components-to-hooks/examples/conduit/port/src/components/
 ---
 # Lifecycle methods to effects
 
-Proved on the Conduit port (`examples/conduit/port` (examples/conduit/port, added with the port)); upstream:
+Proved on the Conduit port ([examples/conduit/port](../examples/conduit/port/src/components/)); upstream:
 [Component](https://react.dev/reference/react/Component), [useEffect](https://react.dev/reference/react/useEffect).
 
 | id | Class | Function component | Why |

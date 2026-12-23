@@ -1,0 +1,4 @@
+node_modules/
+build/
+# the lockfile is ../package-lock.original.json, copied in by build-port.sh
+package-lock.json

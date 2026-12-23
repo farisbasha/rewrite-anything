@@ -4,7 +4,7 @@
 import { render } from 'astro:content';
 import { getImage as image } from 'astro:assets';
 import { Feed } from '@/components/feed';
-import { Link } from '@/components/link';
+import { GroupList } from '@/components/group-list';
 import Markdown from '@/components/markdown/Markdown.astro';
 import { Page } from '@/components/page';
 import { Pagination } from '@/components/pagination';
@@ -12,7 +12,6 @@ import Post from '@/components/post/Post.astro';
 import Sidebar from '@/components/sidebar/Sidebar.astro';
 import Layout from '@/layouts/Layout.astro';
 import { groups, type Route, routes, site, toEdge } from '@/lib/site';
-import { toKebabCase } from '@/utils/to-kebab-case';
 
 export async function getStaticPaths() {
   return (await routes()).map((route) => ({
@@ -69,15 +68,7 @@ if (route.template === 'index') {
       )}
       {(route.template === 'tags' || route.template === 'categories') && (
         <Page title={route.template === 'tags' ? 'Tags' : 'Categories'}>
-          <ul>
-            {list.map((g) => (
-              <li>
-                <Link to={`/${route.template === 'tags' ? 'tag' : 'category'}/${toKebabCase(g.fieldValue)}/`}>
-                  {g.fieldValue} ({g.totalCount})
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <GroupList path={route.template === 'tags' ? 'tag' : 'category'} groups={list} />
         </Page>
       )}
     </>

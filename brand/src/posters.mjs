@@ -188,6 +188,7 @@ export const KINDS = [
       { from: 'aspnet-webapi', fromLabel: 'ASP.NET Web API 2', to: ['aspnet-core'], packs: ['aspnet-webapi2-to-aspnet-core'] },
       { from: 'express', fromLabel: 'Express 4', to: ['express'], toLabels: ['Express 5'], packs: ['express4-to-express5'] },
       { from: 'mongoose', fromLabel: 'Mongoose', to: ['prisma'], toLabels: ['Prisma'], packs: ['mongoose-to-prisma'] },
+      { from: 'prisma', fromLabel: 'Prisma 7', to: ['prisma'], toLabels: ['Prisma 8'], packs: ['prisma7-to-prisma8'] },
       { from: 'sequelize', fromLabel: 'Sequelize', to: ['drizzle'], toLabels: ['Drizzle'], packs: ['sequelize-to-drizzle'] },
     ],
   },
@@ -335,6 +336,8 @@ const OVERVIEW_LABELS = {
   // the catalogue's framework ids are lower case; the overview shows the library names
   'mongoose-to-prisma': { from: 'Mongoose', to: 'Prisma' },
   'sequelize-to-drizzle': { from: 'Sequelize', to: 'Drizzle' },
+  // both sides are Prisma: the names say which major
+  'prisma7-to-prisma8': { from: 'Prisma 7', to: 'Prisma 8' },
 };
 
 /** The overview: every verified migration by kind, in one poster. */
@@ -360,7 +363,8 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
         // a thirteenth row in "Backend and API" pushed the first grid row into the headline and the footer: the two backend
         // upgrades (same language, new major or new platform) share the shorter Mobile column. A fourth upgrade made that column
         // thirteen rows and pushed the headline into the lockup, so sequelize-to-drizzle takes the twelfth row of "Backend and API"
-        ['Backend, upgrades', ['aspnet-webapi2-to-aspnet-core', 'express4-to-express5', 'mongoose-to-prisma']],
+        // prisma7-to-prisma8 makes it thirteen again, with every column of both grid rows full: the rows go down a step (`jammed`)
+        ['Backend, upgrades', ['aspnet-webapi2-to-aspnet-core', 'express4-to-express5', 'mongoose-to-prisma', 'prisma7-to-prisma8']],
       ],
     ],
   ];
@@ -380,7 +384,9 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
   // web packs) the headline and the columns also give up some height (`denser`): a 36 px headline instead of 42, no padding above
   // and below the grids, less padding inside the columns.
   const fit = Math.floor((canvasH - CHROME) / tallest);
-  const rowH = Math.max(tallest >= 18 ? 16 : tallest >= 17 ? 17 : 18, Math.min(28, fit));
+  // twenty-five rows (every column of both grid rows full, one with thirteen): 15 px rows with 14 px text (`jammed`)
+  const jammed = tallest >= 25;
+  const rowH = jammed ? 15 : Math.max(tallest >= 18 ? 16 : tallest >= 17 ? 17 : 18, Math.min(28, fit));
   const tight = fit < 19;
   const dense = tallest >= 19;
   const denser = tallest >= 20;
@@ -412,12 +418,12 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
 .col{background:var(--card);border:1px solid var(--card-line);border-radius:${T.radius.panel}px;padding:${packed ? '0 18px' : crowded ? '3px 18px 0' : densest ? '6px 18px 2px' : denser ? '8px 18px 4px' : '12px 18px 6px'};color:var(--ink)}
 .col h2{font-size:14px;font-weight:600;color:var(--mute);letter-spacing:0;margin-bottom:${packed ? 0 : 2}px${squeezed ? ';line-height:15px' : ''}}
 .col ul{list-style:none}
-.col li{display:flex;align-items:center;gap:7px;height:${rowH}px;border-top:1px solid var(--line);font-size:15px${tight ? ';line-height:16px' : ''}}
+.col li{display:flex;align-items:center;gap:7px;height:${rowH}px;border-top:1px solid var(--line);font-size:${jammed ? 14 : 15}px${jammed ? ';line-height:15px' : tight ? ';line-height:16px' : ''}}
 .col li:first-child{border-top:0}
 .col .plate{border-radius:7px}
 .col .slot{gap:7px}
 .col .to{color:var(--mute);font-size:14px}
-.col .n{margin-left:auto;font-weight:620;color:var(--accent-text);font-variant-numeric:tabular-nums;font-size:15.5px}
+.col .n{margin-left:auto;font-weight:620;color:var(--accent-text);font-variant-numeric:tabular-nums;font-size:${jammed ? 14.5 : 15.5}px}
 .col .n.none{color:var(--mute);font-weight:500;font-size:14px}
 .col h2+ul{margin-bottom:${packed ? 0 : crowded ? 2 : dense ? 4 : 8}px}
 </style>${top('Migrations')}

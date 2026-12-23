@@ -91,6 +91,27 @@ describe('plan', () => {
     assert.ok(!packSources(plain).includes('redux'));
   });
 
+  it('an Express 4 app is offered the packs that start from express4, an Express 5 app is not', () => {
+    for (const [range, four] of [
+      ['^4.17.1', true],
+      ['~4.18.2', true],
+      ['4.21.0', true],
+      ['^5.1.0', false],
+      ['latest', false],
+    ] as const) {
+      const app = copy('express');
+      const pkgFile = path.join(app, 'package.json');
+      const pkg = readJson(pkgFile);
+      pkg.dependencies.express = range;
+      fs.writeFileSync(pkgFile, JSON.stringify(pkg, null, 2));
+      const [s] = detectStacks(app).stacks;
+      assert.equal(s.frameworkId, 'express', range);
+      assert.equal(s.features.includes('express4'), four, range);
+      assert.equal(packSources(s).includes('express4'), four, range);
+      assert.ok(packSources(s).includes('express'), range);
+    }
+  });
+
   it('a Next.js app with API routes gets app, web and api targets with packs and exact commands', () => {
     const plan = buildPlan(detectStacks(fx('nextjs')));
     const s = plan.stacks[0];

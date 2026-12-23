@@ -1,6 +1,6 @@
 {
   "schema": "rewrite-anything/proof-report@0",
-  "generated": "2026-12-23T11:17:44.335Z",
+  "generated": "2026-12-23T13:21:31.122Z",
   "tool": {
     "name": "rewrite-anything",
     "version": "0.5.1"
@@ -473,873 +473,403 @@
   "results": [
     {
       "id": "a001",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a001:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /: body text differs (\"title: Blog by John Doe\nmeta description: Pellentesque odio ...\" vs \"title: Blog by John Doe\nmeta description: Pellentesque odio ...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricies in, diam. Sed arcu...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a002",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a002:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /categories: body text differs (\"title: Categories - Blog by John Doe\nmeta description: Pelle...\" vs \"title: Categories - Blog by John Doe\nmeta description: Pelle...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Categories - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricies in, d...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a003",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a003:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /categories/: body text differs (\"title: Categories - Blog by John Doe\nmeta description: Pelle...\" vs \"title: Categories - Blog by John Doe\nmeta description: Pelle...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Categories - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricies in, d...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a004",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a004:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /category/creative-process: body text differs (\"title: Creative Process - Blog by John Doe\nmeta description:...\" vs \"title: Creative Process - Blog by John Doe\nmeta description:...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Creative Process - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricies...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a005",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a005:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /category/creative-process/: body text differs (\"title: Creative Process - Blog by John Doe\nmeta description:...\" vs \"title: Creative Process - Blog by John Doe\nmeta description:...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Creative Process - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricies...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a006",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a006:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /category/design-culture: body text differs (\"title: Design Culture - Blog by John Doe\nmeta description: P...\" vs \"title: Design Culture - Blog by John Doe\nmeta description: P...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Design Culture - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricies i...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a007",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a007:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /category/design-culture/: body text differs (\"title: Design Culture - Blog by John Doe\nmeta description: P...\" vs \"title: Design Culture - Blog by John Doe\nmeta description: P...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Design Culture - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricies i...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a008",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a008:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /category/design-inspiration: body text differs (\"title: Design Inspiration - Blog by John Doe\nmeta descriptio...\" vs \"title: Design Inspiration - Blog by John Doe\nmeta descriptio...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Design Inspiration - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultrici...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a009",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a009:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /category/design-inspiration/: body text differs (\"title: Design Inspiration - Blog by John Doe\nmeta descriptio...\" vs \"title: Design Inspiration - Blog by John Doe\nmeta descriptio...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Design Inspiration - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultrici...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a010",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a010:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /category/technology-trends: body text differs (\"title: Technology Trends - Blog by John Doe\nmeta description...\" vs \"title: Technology Trends - Blog by John Doe\nmeta description...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Technology Trends - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricie...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a011",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a011:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /category/technology-trends/: body text differs (\"title: Technology Trends - Blog by John Doe\nmeta description...\" vs \"title: Technology Trends - Blog by John Doe\nmeta description...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Technology Trends - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricie...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a012",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a012:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /favicon-32x32.png returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a012:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /favicon-32x32.png: content type is \"text/html\" on astro, \"image/png\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /favicon-32x32.png returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/png from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a013",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a013:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /icons/icon-144x144.png returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a013:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /icons/icon-144x144.png: content type is \"text/html\" on astro, \"image/png\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /icons/icon-144x144.png returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/png from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a014",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a014:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /icons/icon-192x192.png returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a014:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /icons/icon-192x192.png: content type is \"text/html\" on astro, \"image/png\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /icons/icon-192x192.png returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/png from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a015",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a015:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /icons/icon-256x256.png returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a015:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /icons/icon-256x256.png: content type is \"text/html\" on astro, \"image/png\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /icons/icon-256x256.png returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/png from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a016",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a016:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /icons/icon-384x384.png returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a016:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /icons/icon-384x384.png: content type is \"text/html\" on astro, \"image/png\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /icons/icon-384x384.png returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/png from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a017",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a017:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /icons/icon-48x48.png returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a017:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /icons/icon-48x48.png: content type is \"text/html\" on astro, \"image/png\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /icons/icon-48x48.png returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/png from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a018",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a018:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /icons/icon-512x512.png returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a018:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /icons/icon-512x512.png: content type is \"text/html\" on astro, \"image/png\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /icons/icon-512x512.png returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/png from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a019",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a019:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /icons/icon-72x72.png returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a019:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /icons/icon-72x72.png: content type is \"text/html\" on astro, \"image/png\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /icons/icon-72x72.png returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/png from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a020",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a020:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /icons/icon-96x96.png returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a020:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /icons/icon-96x96.png: content type is \"text/html\" on astro, \"image/png\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /icons/icon-96x96.png returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/png from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a021",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a021:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /manifest.webmanifest returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a021:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /manifest.webmanifest: content type is \"text/html\" on astro, \"application/manifest+json\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /manifest.webmanifest returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type application/manifest+json from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a022",
-      "status": "close",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 404,
         "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a022:error-text",
-            "severity": "low",
-            "category": "error-text",
-            "summary": "GET /no-such-page/: body text differs (\"title: Not Found - Blog by John Doe\nmeta description: Pellen...\" vs \"title: Not Found - Blog by John Doe\nmeta description: Pellen...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Not Found - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricies in, di...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a023",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a023:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /page/1: body text differs (\"title: Posts - Page 1 - Blog by John Doe\nmeta description: P...\" vs \"title: Posts - Page 1 - Blog by John Doe\nmeta description: P...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Posts - Page 1 - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricies i...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a024",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a024:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /page/1/: body text differs (\"title: Posts - Page 1 - Blog by John Doe\nmeta description: P...\" vs \"title: Posts - Page 1 - Blog by John Doe\nmeta description: P...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Posts - Page 1 - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricies i...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a025",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a025:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /pages/about: body text differs (\"title: About me - Blog by John Doe\nmeta description: \nmeta t...\" vs \"title: About me - Blog by John Doe\nmeta description: \nmeta t...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: About me - Blog by John Doe\\nmeta description: \\nmeta twitter:card: summary_large_image\\nmeta twitter:title: Abo...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a026",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a026:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /pages/about/: body text differs (\"title: About me - Blog by John Doe\nmeta description: \nmeta t...\" vs \"title: About me - Blog by John Doe\nmeta description: \nmeta t...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: About me - Blog by John Doe\\nmeta description: \\nmeta twitter:card: summary_large_image\\nmeta twitter:title: Abo...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a027",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a027:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /pages/contacts: body text differs (\"title: Contact me - Blog by John Doe\nmeta description: \nmeta...\" vs \"title: Contact me - Blog by John Doe\nmeta description: \nmeta...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Contact me - Blog by John Doe\\nmeta description: \\nmeta twitter:card: summary_large_image\\nmeta twitter:title: C...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a028",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a028:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /pages/contacts/: body text differs (\"title: Contact me - Blog by John Doe\nmeta description: \nmeta...\" vs \"title: Contact me - Blog by John Doe\nmeta description: \nmeta...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Contact me - Blog by John Doe\\nmeta description: \\nmeta twitter:card: summary_large_image\\nmeta twitter:title: C...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a029",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a029:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /posts/a-brief-history-of-typography: body text differs (\"title: A Brief History of Typography - Blog by John Doe\nmeta...\" vs \"title: A Brief History of Typography - Blog by John Doe\nmeta...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: A Brief History of Typography - Blog by John Doe\\nmeta description: Morbi in sem quis dui placerat ornare. Pelle...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a030",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a030:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /posts/a-brief-history-of-typography/: body text differs (\"title: A Brief History of Typography - Blog by John Doe\nmeta...\" vs \"title: A Brief History of Typography - Blog by John Doe\nmeta...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: A Brief History of Typography - Blog by John Doe\\nmeta description: Morbi in sem quis dui placerat ornare. Pelle...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a031",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a031:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /posts/exploring-depths-of-innovation: body text differs (\"title: Exploring the Depths of Innovation - Blog by John Doe...\" vs \"title: Exploring the Depths of Innovation - Blog by John Doe...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Exploring the Depths of Innovation - Blog by John Doe\\nmeta description: Quisque cursus, metus vitae pharetra au...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a032",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a032:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /posts/exploring-depths-of-innovation/: body text differs (\"title: Exploring the Depths of Innovation - Blog by John Doe...\" vs \"title: Exploring the Depths of Innovation - Blog by John Doe...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Exploring the Depths of Innovation - Blog by John Doe\\nmeta description: Quisque cursus, metus vitae pharetra au...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a033",
-      "status": "close",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 404,
         "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a033:error-text",
-            "severity": "low",
-            "category": "error-text",
-            "summary": "GET /posts/no-such-post: body text differs (\"title: Not Found - Blog by John Doe\nmeta description: Pellen...\" vs \"title: Not Found - Blog by John Doe\nmeta description: Pellen...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Not Found - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricies in, di...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a034",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a034:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /posts/perfecting-the-art-of-perfection: body text differs (\"title: Perfecting the Art of Perfection - Blog by John Doe\nm...\" vs \"title: Perfecting the Art of Perfection - Blog by John Doe\nm...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Perfecting the Art of Perfection - Blog by John Doe\\nmeta description: Quisque cursus, metus vitae pharetra auct...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a035",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a035:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /posts/perfecting-the-art-of-perfection/: body text differs (\"title: Perfecting the Art of Perfection - Blog by John Doe\nm...\" vs \"title: Perfecting the Art of Perfection - Blog by John Doe\nm...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Perfecting the Art of Perfection - Blog by John Doe\\nmeta description: Quisque cursus, metus vitae pharetra auct...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a036",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a036:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /posts/quantum-leap-digital-architecture: body text differs (\"title: The Quantum Leap in Digital Architecture - Blog by Jo...\" vs \"title: The Quantum Leap in Digital Architecture - Blog by Jo...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: The Quantum Leap in Digital Architecture - Blog by John Doe\\nmeta description: Lorem ipsum dolor sit amet, conse...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a037",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a037:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /posts/quantum-leap-digital-architecture/: body text differs (\"title: The Quantum Leap in Digital Architecture - Blog by Jo...\" vs \"title: The Quantum Leap in Digital Architecture - Blog by Jo...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: The Quantum Leap in Digital Architecture - Blog by John Doe\\nmeta description: Lorem ipsum dolor sit amet, conse...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a038",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a038:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /posts/the-origins-of-social-stationery-lettering: body text differs (\"title: The Origins of Social Stationery Lettering - Blog by ...\" vs \"title: The Origins of Social Stationery Lettering - Blog by ...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: The Origins of Social Stationery Lettering - Blog by John Doe\\nmeta description: Pellentesque habitant morbi tri...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a039",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a039:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /posts/the-origins-of-social-stationery-lettering/: body text differs (\"title: The Origins of Social Stationery Lettering - Blog by ...\" vs \"title: The Origins of Social Stationery Lettering - Blog by ...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: The Origins of Social Stationery Lettering - Blog by John Doe\\nmeta description: Pellentesque habitant morbi tri...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a040",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a040:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /rss.xml: body text differs (\"<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\" xml...\" vs \"<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss xmlns:dc=\"http://...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?><rss xmlns:dc=\\\"http://purl.org/dc/elements/1.1/\\\" xmlns:content=\\\"http://pur...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a041",
@@ -1363,1477 +893,622 @@
     },
     {
       "id": "a043",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a043:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/14a757c94d7ffb632ec309d049c669b1/061e5/image.webp returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a043:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/14a757c94d7ffb632ec309d049c669b1/061e5/image.webp: content type is \"text/html\" on astro, \"image/webp\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/14a757c94d7ffb632ec309d049c669b1/061e5/image.webp returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/webp from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a044",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a044:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/14a757c94d7ffb632ec309d049c669b1/09b79/image.jpg returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a044:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/14a757c94d7ffb632ec309d049c669b1/09b79/image.jpg: content type is \"text/html\" on astro, \"image/jpeg\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/14a757c94d7ffb632ec309d049c669b1/09b79/image.jpg returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/jpeg from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a045",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a045:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/14a757c94d7ffb632ec309d049c669b1/0f98f/image.jpg returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a045:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/14a757c94d7ffb632ec309d049c669b1/0f98f/image.jpg: content type is \"text/html\" on astro, \"image/jpeg\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/14a757c94d7ffb632ec309d049c669b1/0f98f/image.jpg returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/jpeg from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a046",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a046:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/14a757c94d7ffb632ec309d049c669b1/35f32/image.jpg returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a046:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/14a757c94d7ffb632ec309d049c669b1/35f32/image.jpg: content type is \"text/html\" on astro, \"image/jpeg\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/14a757c94d7ffb632ec309d049c669b1/35f32/image.jpg returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/jpeg from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a047",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a047:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/14a757c94d7ffb632ec309d049c669b1/644c5/image.jpg returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a047:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/14a757c94d7ffb632ec309d049c669b1/644c5/image.jpg: content type is \"text/html\" on astro, \"image/jpeg\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/14a757c94d7ffb632ec309d049c669b1/644c5/image.jpg returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/jpeg from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a048",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a048:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/14a757c94d7ffb632ec309d049c669b1/6a068/image.jpg returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a048:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/14a757c94d7ffb632ec309d049c669b1/6a068/image.jpg: content type is \"text/html\" on astro, \"image/jpeg\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/14a757c94d7ffb632ec309d049c669b1/6a068/image.jpg returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/jpeg from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a049",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a049:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/14a757c94d7ffb632ec309d049c669b1/7cc5e/image.jpg returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a049:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/14a757c94d7ffb632ec309d049c669b1/7cc5e/image.jpg: content type is \"text/html\" on astro, \"image/jpeg\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/14a757c94d7ffb632ec309d049c669b1/7cc5e/image.jpg returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/jpeg from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a050",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a050:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/14a757c94d7ffb632ec309d049c669b1/882b9/image.webp returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a050:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/14a757c94d7ffb632ec309d049c669b1/882b9/image.webp: content type is \"text/html\" on astro, \"image/webp\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/14a757c94d7ffb632ec309d049c669b1/882b9/image.webp returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/webp from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a051",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a051:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/14a757c94d7ffb632ec309d049c669b1/8ac56/image.webp returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a051:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/14a757c94d7ffb632ec309d049c669b1/8ac56/image.webp: content type is \"text/html\" on astro, \"image/webp\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/14a757c94d7ffb632ec309d049c669b1/8ac56/image.webp returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/webp from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a052",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a052:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/14a757c94d7ffb632ec309d049c669b1/d3be9/image.webp returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a052:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/14a757c94d7ffb632ec309d049c669b1/d3be9/image.webp: content type is \"text/html\" on astro, \"image/webp\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/14a757c94d7ffb632ec309d049c669b1/d3be9/image.webp returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/webp from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a053",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a053:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/14a757c94d7ffb632ec309d049c669b1/e46b2/image.webp returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a053:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/14a757c94d7ffb632ec309d049c669b1/e46b2/image.webp: content type is \"text/html\" on astro, \"image/webp\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/14a757c94d7ffb632ec309d049c669b1/e46b2/image.webp returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/webp from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a054",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a054:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/14a757c94d7ffb632ec309d049c669b1/f992d/image.webp returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a054:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/14a757c94d7ffb632ec309d049c669b1/f992d/image.webp: content type is \"text/html\" on astro, \"image/webp\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/14a757c94d7ffb632ec309d049c669b1/f992d/image.webp returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/webp from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a055",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a055:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/14a757c94d7ffb632ec309d049c669b1/image.jpg returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a055:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/14a757c94d7ffb632ec309d049c669b1/image.jpg: content type is \"text/html\" on astro, \"image/jpeg\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/14a757c94d7ffb632ec309d049c669b1/image.jpg returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/jpeg from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a056",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a056:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/27f6eecfae4d758d4d455e6725e8d1bf/22bfc/logo.webp returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a056:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/27f6eecfae4d758d4d455e6725e8d1bf/22bfc/logo.webp: content type is \"text/html\" on astro, \"image/webp\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/27f6eecfae4d758d4d455e6725e8d1bf/22bfc/logo.webp returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/webp from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a057",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a057:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/27f6eecfae4d758d4d455e6725e8d1bf/3c49f/logo.avif returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a057:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/27f6eecfae4d758d4d455e6725e8d1bf/3c49f/logo.avif: content type is \"text/html\" on astro, \"image/avif\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/27f6eecfae4d758d4d455e6725e8d1bf/3c49f/logo.avif returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/avif from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a058",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a058:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/27f6eecfae4d758d4d455e6725e8d1bf/5a128/logo.avif returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a058:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/27f6eecfae4d758d4d455e6725e8d1bf/5a128/logo.avif: content type is \"text/html\" on astro, \"image/avif\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/27f6eecfae4d758d4d455e6725e8d1bf/5a128/logo.avif returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/avif from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a059",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a059:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/27f6eecfae4d758d4d455e6725e8d1bf/65c8c/logo.avif returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a059:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/27f6eecfae4d758d4d455e6725e8d1bf/65c8c/logo.avif: content type is \"text/html\" on astro, \"image/avif\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/27f6eecfae4d758d4d455e6725e8d1bf/65c8c/logo.avif returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/avif from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a060",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a060:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/27f6eecfae4d758d4d455e6725e8d1bf/6766a/logo.webp returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a060:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/27f6eecfae4d758d4d455e6725e8d1bf/6766a/logo.webp: content type is \"text/html\" on astro, \"image/webp\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/27f6eecfae4d758d4d455e6725e8d1bf/6766a/logo.webp returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/webp from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a061",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a061:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/27f6eecfae4d758d4d455e6725e8d1bf/acb7c/logo.png returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a061:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/27f6eecfae4d758d4d455e6725e8d1bf/acb7c/logo.png: content type is \"text/html\" on astro, \"image/png\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/27f6eecfae4d758d4d455e6725e8d1bf/acb7c/logo.png returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/png from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a062",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a062:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/27f6eecfae4d758d4d455e6725e8d1bf/bf8e1/logo.png returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a062:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/27f6eecfae4d758d4d455e6725e8d1bf/bf8e1/logo.png: content type is \"text/html\" on astro, \"image/png\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/27f6eecfae4d758d4d455e6725e8d1bf/bf8e1/logo.png returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/png from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a063",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a063:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/27f6eecfae4d758d4d455e6725e8d1bf/ccc41/logo.png returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a063:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/27f6eecfae4d758d4d455e6725e8d1bf/ccc41/logo.png: content type is \"text/html\" on astro, \"image/png\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/27f6eecfae4d758d4d455e6725e8d1bf/ccc41/logo.png returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/png from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a064",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a064:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/27f6eecfae4d758d4d455e6725e8d1bf/d689f/logo.webp returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a064:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/27f6eecfae4d758d4d455e6725e8d1bf/d689f/logo.webp: content type is \"text/html\" on astro, \"image/webp\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/27f6eecfae4d758d4d455e6725e8d1bf/d689f/logo.webp returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/webp from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a065",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a065:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/09b79/image.jpg returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a065:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/09b79/image.jpg: content type is \"text/html\" on astro, \"image/jpeg\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/09b79/image.jpg returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/jpeg from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a066",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a066:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/0f98f/image.jpg returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a066:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/0f98f/image.jpg: content type is \"text/html\" on astro, \"image/jpeg\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/0f98f/image.jpg returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/jpeg from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a067",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a067:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/20e0b/image.jpg returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a067:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/20e0b/image.jpg: content type is \"text/html\" on astro, \"image/jpeg\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/20e0b/image.jpg returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/jpeg from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a068",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a068:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/5fc5c/image.webp returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a068:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/5fc5c/image.webp: content type is \"text/html\" on astro, \"image/webp\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/5fc5c/image.webp returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/webp from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a069",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a069:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/644c5/image.jpg returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a069:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/644c5/image.jpg: content type is \"text/html\" on astro, \"image/jpeg\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/644c5/image.jpg returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/jpeg from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a070",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a070:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/6a068/image.jpg returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a070:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/6a068/image.jpg: content type is \"text/html\" on astro, \"image/jpeg\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/6a068/image.jpg returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/jpeg from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a071",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a071:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/7cc5e/image.jpg returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a071:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/7cc5e/image.jpg: content type is \"text/html\" on astro, \"image/jpeg\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/7cc5e/image.jpg returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/jpeg from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a072",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a072:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/882b9/image.webp returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a072:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/882b9/image.webp: content type is \"text/html\" on astro, \"image/webp\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/882b9/image.webp returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/webp from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a073",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a073:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/8ac56/image.webp returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a073:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/8ac56/image.webp: content type is \"text/html\" on astro, \"image/webp\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/8ac56/image.webp returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/webp from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a074",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a074:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/d3be9/image.webp returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a074:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/d3be9/image.webp: content type is \"text/html\" on astro, \"image/webp\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/d3be9/image.webp returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/webp from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a075",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a075:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/e46b2/image.webp returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a075:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/e46b2/image.webp: content type is \"text/html\" on astro, \"image/webp\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/e46b2/image.webp returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/webp from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a076",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a076:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/f992d/image.webp returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a076:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/f992d/image.webp: content type is \"text/html\" on astro, \"image/webp\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/f992d/image.webp returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/webp from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a077",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:a077:status",
-            "severity": "high",
-            "category": "status",
-            "summary": "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/image.jpg returns 404 on astro; gatsby returns 200"
-          },
-          {
-            "id": "response:a077:content-type",
-            "severity": "medium",
-            "category": "content-type",
-            "summary": "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/image.jpg: content type is \"text/html\" on astro, \"image/jpeg\" on gatsby"
-          }
-        ]
-      },
-      "reasons": [
-        "GET /static/9197cf7985a10ef1d2faf9ec63c98bbb/image.jpg returns 404 on astro; gatsby returns 200. Make astro return 200 here.",
-        "Send Content-Type image/jpeg from astro for this request."
-      ]
+        "newStatus": 200,
+        "findings": []
+      }
     },
     {
       "id": "a078",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a078:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /tag/architecture: body text differs (\"title: Architecture - Blog by John Doe\nmeta description: Pel...\" vs \"title: Architecture - Blog by John Doe\nmeta description: Pel...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Architecture - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricies in,...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a079",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a079:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /tag/architecture/: body text differs (\"title: Architecture - Blog by John Doe\nmeta description: Pel...\" vs \"title: Architecture - Blog by John Doe\nmeta description: Pel...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Architecture - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricies in,...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a080",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a080:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /tag/creative-thinking: body text differs (\"title: Creative Thinking - Blog by John Doe\nmeta description...\" vs \"title: Creative Thinking - Blog by John Doe\nmeta description...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Creative Thinking - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricie...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a081",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a081:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /tag/creative-thinking/: body text differs (\"title: Creative Thinking - Blog by John Doe\nmeta description...\" vs \"title: Creative Thinking - Blog by John Doe\nmeta description...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Creative Thinking - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricie...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a082",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a082:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /tag/digital-evolution: body text differs (\"title: Digital Evolution - Blog by John Doe\nmeta description...\" vs \"title: Digital Evolution - Blog by John Doe\nmeta description...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Digital Evolution - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricie...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a083",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a083:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /tag/digital-evolution/: body text differs (\"title: Digital Evolution - Blog by John Doe\nmeta description...\" vs \"title: Digital Evolution - Blog by John Doe\nmeta description...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Digital Evolution - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricie...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a084",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a084:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /tag/future-tech: body text differs (\"title: Future Tech - Blog by John Doe\nmeta description: Pell...\" vs \"title: Future Tech - Blog by John Doe\nmeta description: Pell...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Future Tech - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricies in, ...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a085",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a085:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /tag/future-tech/: body text differs (\"title: Future Tech - Blog by John Doe\nmeta description: Pell...\" vs \"title: Future Tech - Blog by John Doe\nmeta description: Pell...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Future Tech - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricies in, ...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a086",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a086:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /tag/handwriting: body text differs (\"title: Handwriting - Blog by John Doe\nmeta description: Pell...\" vs \"title: Handwriting - Blog by John Doe\nmeta description: Pell...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Handwriting - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricies in, ...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a087",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a087:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /tag/handwriting/: body text differs (\"title: Handwriting - Blog by John Doe\nmeta description: Pell...\" vs \"title: Handwriting - Blog by John Doe\nmeta description: Pell...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Handwriting - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricies in, ...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a088",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a088:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /tag/helvetica: body text differs (\"title: Helvetica - Blog by John Doe\nmeta description: Pellen...\" vs \"title: Helvetica - Blog by John Doe\nmeta description: Pellen...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Helvetica - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricies in, di...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a089",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a089:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /tag/helvetica/: body text differs (\"title: Helvetica - Blog by John Doe\nmeta description: Pellen...\" vs \"title: Helvetica - Blog by John Doe\nmeta description: Pellen...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Helvetica - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricies in, di...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a090",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a090:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /tag/history-of-typography: body text differs (\"title: History of typography - Blog by John Doe\nmeta descrip...\" vs \"title: History of typography - Blog by John Doe\nmeta descrip...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: History of typography - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultr...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a091",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a091:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /tag/history-of-typography/: body text differs (\"title: History of typography - Blog by John Doe\nmeta descrip...\" vs \"title: History of typography - Blog by John Doe\nmeta descrip...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: History of typography - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultr...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a092",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a092:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /tag/ideation: body text differs (\"title: Ideation - Blog by John Doe\nmeta description: Pellent...\" vs \"title: Ideation - Blog by John Doe\nmeta description: Pellent...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Ideation - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricies in, dia...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a093",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a093:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /tag/ideation/: body text differs (\"title: Ideation - Blog by John Doe\nmeta description: Pellent...\" vs \"title: Ideation - Blog by John Doe\nmeta description: Pellent...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Ideation - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricies in, dia...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a094",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a094:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /tag/innovation: body text differs (\"title: Innovation - Blog by John Doe\nmeta description: Pelle...\" vs \"title: Innovation - Blog by John Doe\nmeta description: Pelle...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Innovation - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricies in, d...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a095",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a095:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /tag/innovation-methods: body text differs (\"title: Innovation Methods - Blog by John Doe\nmeta descriptio...\" vs \"title: Innovation Methods - Blog by John Doe\nmeta descriptio...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Innovation Methods - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultrici...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a096",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a096:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /tag/innovation-methods/: body text differs (\"title: Innovation Methods - Blog by John Doe\nmeta descriptio...\" vs \"title: Innovation Methods - Blog by John Doe\nmeta descriptio...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Innovation Methods - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultrici...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a097",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a097:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /tag/innovation/: body text differs (\"title: Innovation - Blog by John Doe\nmeta description: Pelle...\" vs \"title: Innovation - Blog by John Doe\nmeta description: Pelle...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Innovation - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricies in, d...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a098",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a098:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /tag/learning-to-write: body text differs (\"title: Learning to write - Blog by John Doe\nmeta description...\" vs \"title: Learning to write - Blog by John Doe\nmeta description...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Learning to write - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricie...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a099",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a099:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /tag/learning-to-write/: body text differs (\"title: Learning to write - Blog by John Doe\nmeta description...\" vs \"title: Learning to write - Blog by John Doe\nmeta description...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Learning to write - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricie...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a100",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a100:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /tag/linotype: body text differs (\"title: Linotype - Blog by John Doe\nmeta description: Pellent...\" vs \"title: Linotype - Blog by John Doe\nmeta description: Pellent...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Linotype - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricies in, dia...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a101",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a101:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /tag/linotype/: body text differs (\"title: Linotype - Blog by John Doe\nmeta description: Pellent...\" vs \"title: Linotype - Blog by John Doe\nmeta description: Pellent...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Linotype - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricies in, dia...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a102",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a102:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /tags: body text differs (\"title: Tags - Blog by John Doe\nmeta description: Pellentesqu...\" vs \"title: Tags - Blog by John Doe\nmeta description: Pellentesqu...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Tags - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricies in, diam. S...."
-      ]
+        "findings": []
+      }
     },
     {
       "id": "a103",
-      "status": "fail",
+      "status": "pass",
       "iterations": 1,
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:a103:value",
-            "severity": "medium",
-            "category": "value",
-            "summary": "GET /tags/: body text differs (\"title: Tags - Blog by John Doe\nmeta description: Pellentesqu...\" vs \"title: Tags - Blog by John Doe\nmeta description: Pellentesqu...\")"
-          }
-        ]
-      },
-      "reasons": [
-        "Return the body gatsby returns: \"title: Tags - Blog by John Doe\\nmeta description: Pellentesque odio nisi, euismod in, pharetra a, ultricies in, diam. S...."
-      ]
+        "findings": []
+      }
     }
   ],
   "summary": {
     "total": 103,
-    "pass": 2,
+    "pass": 103,
     "candidate": 0,
-    "close": 2,
-    "fail": 99,
-    "verdict": "fail"
+    "close": 0,
+    "fail": 0,
+    "verdict": "pass"
   },
   "waivers": [],
   "environment": {

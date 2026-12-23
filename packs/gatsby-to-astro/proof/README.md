@@ -30,22 +30,24 @@ capture stopping, none missed. The pack stays experimental: `verified` needs bot
 Earlier: run [51205082803](https://github.com/farisbasha/rewrite-anything/actions/runs/51205082803) (16 states), 0 of 32: structure
 8, pixels 21, console 32.
 
-## API proof (hosted run [51317863087](https://github.com/farisbasha/rewrite-anything/actions/runs/51317863087), 23 Dec 2026: 2 of 103, fail)
+## API proof (hosted run [51341646965](https://github.com/farisbasha/rewrite-anything/actions/runs/51341646965), 23 Dec 2026: 103 of 103, pass)
 
-Branch `astro-2-api` (`7312d30`), the 103 addresses of PREREG.md amendment 2, `failOn: none` for the report; noise floor 0 of 103
-(the original against itself). Report: [examples/api-gatsby-to-astro/results](../../../examples/api-gatsby-to-astro/results).
+Branch `astro/api-faithful` (`ffa0023`), the 103 addresses of PREREG.md amendment 2, `failOn: any`; noise floor 0 of 103 (the
+original against itself), no waiver, no ignore rule. Report: [examples/api-gatsby-to-astro/results](../../../examples/api-gatsby-to-astro/results).
+Every page, the feed, both sitemaps, the manifest, the favicon, the 8 icons and the 35 resized images answer as the original's.
 
-| Requests | Result | Why |
-|---|---|---|
-| `/sitemap-index.xml`, `/sitemap-0.xml` | pass (2) | the sitemap entries carry gatsby-plugin-sitemap's `changefreq` and `priority` (plugins.01) |
-| `/no-such-page/`, `/posts/no-such-post` | close (2) | 404 on both sides; the 404 page's facts differ (the avatar's image addresses) |
-| 35 resized images at `/static/<md5>/<digest>/<name>.<ext>` | fail: 404 | Astro writes its images at `/_astro/` (images.03, known difference) |
-| `/manifest.webmanifest`, the favicon and 8 icons | fail: 404 | gatsby-plugin-manifest is not ported |
-| 53 pages (26 with and 26 without the trailing slash, and `/`) | fail: facts differ | every page names the avatar, whose `src`, `srcset` and `<source>` addresses differ by images.03; the run keeps only the first 4,000 characters of each body, so whether anything else differs was not read out |
-| `/rss.xml` | fail: body differs | `@astrojs/rss` writes other namespaces and elements than gatsby-plugin-feed's `rss` package |
+What it took (PORT-LOG.md, entries 21 to 23): Gatsby's image files made at Gatsby's addresses by Gatsby's own pipeline on the
+original's sharp 0.32.6 (images.10 to images.12), gatsby-remark-images' HTML and GatsbyImage's server markup written as the plugins
+wrote them, gatsby-plugin-manifest's icons and manifest (images.13), and the feed built with gatsby-plugin-feed's library `rss` 1.2.2
+(plugins.02). The image bytes match when the port is built on Linux, as the proof builds it; built on macOS the same sharp writes
+other bytes.
 
-Earlier: run [51310289854](https://github.com/farisbasha/rewrite-anything/actions/runs/51310289854), 1 of 103 (before the sitemap
-options).
+Earlier: ledger run from `main` [51323877167](https://github.com/farisbasha/rewrite-anything/actions/runs/51323877167) and branch run
+[51317863087](https://github.com/farisbasha/rewrite-anything/actions/runs/51317863087), 2 of 103 (astro:assets: 45 addresses
+answered 404, the 53 pages and the feed differed); branch runs on the way: 88 of 103
+([51331640414](https://github.com/farisbasha/rewrite-anything/actions/runs/51331640414)), 102 of 103
+([51334377539](https://github.com/farisbasha/rewrite-anything/actions/runs/51334377539)), 103 of 103
+([51336009225](https://github.com/farisbasha/rewrite-anything/actions/runs/51336009225)).
 
 ## Known difference: GatsbyImage's markup (rule images.07)
 

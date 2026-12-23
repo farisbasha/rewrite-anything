@@ -44,29 +44,31 @@ judges it), **none missed**.
 
 ## API defects (PREREG.md, amendment 2)
 
-Hosted runs of "API seeded defects (hosted)" on the branch `astro-2-api`, script `scripts/api-proof/mutants.mjs`, table
-`examples/api-gatsby-to-astro/rig/mutants.json`: [51317927440](https://github.com/farisbasha/rewrite-anything/actions/runs/51317927440)
-(all nine) and [51320148286](https://github.com/farisbasha/rewrite-anything/actions/runs/51320148286) (a-sitemap-no-tags alone, after its patch text was re-anchored). The unchanged port's run has 146
-findings (the API proof fails, README.md), and a defect counts only by findings beyond those. The API proof reports one body finding
-per request, so a defect that changes only requests the unchanged port already fails is "already failing in control": no evidence
-either way.
+Hosted run [51337637328](https://github.com/farisbasha/rewrite-anything/actions/runs/51337637328) of "API seeded defects (hosted)"
+on the branch `astro/api-faithful` (`5a943f1`, the commit of the API proof run
+[51336009225](https://github.com/farisbasha/rewrite-anything/actions/runs/51336009225), 103 of 103), script
+`scripts/api-proof/mutants.mjs`, table `examples/api-gatsby-to-astro/rig/mutants.json` (the feed and social-image patches
+re-anchored on the rewritten lines, same defects). The unchanged port's row (`baseline-unmodified`) has no finding, so every
+finding of a defect is beyond the control run.
 
-| Id | Defect | Result | Findings beyond the unchanged port |
+| Id | Defect | Result | Findings (the first) |
 |---|---|---|---|
-| a-feed-order | feed items oldest first | already failing in control | none: `/rss.xml` already differs (another feed writer) |
-| a-feed-link-slash | feed item links end in a slash | already failing in control | none: `/rss.xml` already differs |
-| a-sitemap-no-tags | `/tags/` missing from the sitemap | caught | 1: `/sitemap-0.xml` (which the unchanged port now passes) |
-| a-page-path | the second index page at `/page/2` | caught | 3 (the first: `GET /page/1` answers 404) |
-| a-tag-path | tag pages at the raw tag (served URL-encoded) | caught | 25 (the first: `GET /tag/architecture` answers 404) |
-| a-no-description | pages without their meta description | already failing in control | none: every page's facts already differ (the avatar's image addresses) |
-| a-no-target | sidebar contact links without `target="_blank"` | already failing in control | none: same pages |
-| a-image-relative | the social image meta without the site address | already failing in control | none: same pages |
-| a-drafts | drafts not filtered out of the feed | expected miss (already failing in control) | none: the sample has no draft, and the feed already differs |
+| a-feed-order | feed items oldest first | caught | 1: `/rss.xml` |
+| a-feed-link-slash | feed item links end in a slash | caught | 1: `/rss.xml` |
+| a-sitemap-no-tags | `/tags/` missing from the sitemap | caught | 1: `/sitemap-0.xml` |
+| a-page-path | the second index page at `/page/2` | caught | 4: `GET /page/1` answers 404 |
+| a-tag-path | tag pages at the raw tag (served URL-encoded) | caught | 25: `GET /tag/architecture` answers 404 |
+| a-no-description | pages without their meta description | caught | 55: the facts of `/` |
+| a-no-target | sidebar contact links without `target="_blank"` | caught | 45: the facts of `/` |
+| a-image-relative | the social image meta without the site address | caught | 14: the facts of `/pages/about` |
+| a-drafts | drafts not filtered out of the feed | missed, as registered | none: the sample has no draft post |
 
-**3 caught** (a-sitemap-no-tags, a-page-path, a-tag-path: each changes an address or a file the unchanged port gets right),
-**6 already failing in control** (no evidence either way: the feed and every page already differ), of which a-drafts was the
-registered miss. None missed. The page-level defects can only count once the pages' facts match, which needs the image addresses
-(images.03).
+**8 of 8 caught**, a-drafts missed as registered (the sample cannot show it).
+
+Before (runs [51317927440](https://github.com/farisbasha/rewrite-anything/actions/runs/51317927440) and
+[51320148286](https://github.com/farisbasha/rewrite-anything/actions/runs/51320148286), branch `astro-2-api`, the port without
+Gatsby's image addresses, 146 findings in its control run): 3 caught, 6 already failing in control (the feed and every page
+already differed).
 
 ## History
 

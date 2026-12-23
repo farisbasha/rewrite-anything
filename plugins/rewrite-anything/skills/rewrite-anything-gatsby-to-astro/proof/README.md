@@ -22,7 +22,9 @@ before this change) until the ledger runs again; how it got there: [PORT-LOG.md]
 
 The two known differences of the earlier runs are gone with the port that keeps Gatsby's addresses (PORT-LOG.md, entries 21 to
 24): the avatar is GatsbyImage's own markup (images.11, was images.07) and the photographs are gatsby-plugin-sharp's own files
-(images.10, was images.09). Planted web defects: [DEFECTS.md](DEFECTS.md). The ledger decides the status (both proofs from `main`).
+(images.10, was images.09). Planted web defects ([DEFECTS.md](DEFECTS.md), run
+[51341706847](https://github.com/farisbasha/rewrite-anything/actions/runs/51341706847), against a control row that passes all 34): 9 of 10
+caught by a comparator, 1 by the capture stopping, none missed. The ledger decides the status (both proofs from `main`).
 
 Earlier: run [51334400418](https://github.com/farisbasha/rewrite-anything/actions/runs/51334400418) (`8bc9b25`, before
 gatsby-remark-images' browser script), 30 of 34: pixels and console 34 of 34, structure failed on `page-about`, `page-contacts`

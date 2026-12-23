@@ -1,19 +1,19 @@
 # Proof
 
-TODO(pack): link the proof report that backs this pack (schema v0, check it with
-`rwa report validate <file>`) and say where and when it was produced.
+Pre-registered in [PREREG.md](PREREG.md): node-express-boilerplate (MIT, pinned at 179ae84e), Express 4.17.1 upgraded in place
+to Express 5.3.0, 94 requests with generated probes and the access matrix against a MongoDB per side. The proof folder is
+[examples/api-express4-to-express5](../../../examples/api-express4-to-express5/).
 
-Status: experimental until the report is reproduced in this project's CI. See
-[the style guide](https://github.com/farisbasha/rewrite-anything/blob/main/docs/packs/STYLE.md) for what each status needs.
+The pack's status comes from the proof ledger (`rwa ledger show express4-to-express5`), written only by the hosted run on `main`.
 
 ## Result
 
-TODO(pack) the numbers of your local run, copied from the report: items that pass, findings, noise floor, planted
-defects caught (see DEFECTS.md). Say where and when it ran.
+No run of a port yet. The two scouts are in PREREG ("Amendments").
 
 ## Not covered
 
-<!-- What this proof does not show. `rwa pack done` needs at least one line. -->
-
-- TODO(pack) for example: behaviour after the first paint, dark mode, uploads, concurrency, other versions
-
+- Views and templates (`res.render`), static files and dotfiles, cookies and sessions, `res.redirect('back')`, `req.host`,
+  uploads, streaming, websockets: the application has none of them.
+- `app.del`, `req.param()` and `res.send(status)` in the original: the application uses none of them; they are planted defects only.
+- Production mode (`NODE_ENV=production` hides some error texts), rate limiting (on in production only), concurrency, performance.
+- Other Express 4 versions than 4.17.1 and other Node versions than 22.

@@ -1,24 +1,21 @@
-# Example: RealWorld (Conduit): Express4 to Express5
+# Example: node-express-boilerplate, Express 4 to Express 5
 
-A Express5 port of an Express4 backend, checked with `rwa prove api`. Pack: [packs/express4-to-express5](../../packs/express4-to-express5).
+The same application upgraded in place from Express 4.17.1 to Express 5.3.0, checked with `rwa prove api`. Pack:
+[packs/express4-to-express5](../../packs/express4-to-express5).
 
-Status: **not run yet.** TODO(proof): replace this paragraph with the numbers of your first run and say where it ran
-(your machine, or the hosted workflow). Never write a number that is not in `results/proof-report.v0.json`.
+The original is [hagopj13/node-express-boilerplate](https://github.com/hagopj13/node-express-boilerplate) at
+`179ae84efec61b14206d0305d941daed6c6d07f9` (MIT, Hagop Jamkojian): users and auth over MongoDB with Mongoose, JWT through
+Passport, Joi validation, helmet, xss-clean, express-mongo-sanitize, compression, cors and nodemailer.
 
-| old | new | items passing | findings (high / medium / low) | noise floor |
-|---|---|---|---|---|
-| TODO(proof): the original and its stack | TODO(proof): the port and its stack | TODO(proof) | TODO(proof) | TODO(proof) |
+Status: no port yet. This folder holds the rig, the seed and the corpus, registered in
+[PREREG.md](../../packs/express4-to-express5/proof/PREREG.md) before the port.
 
 ## What is compared
 
-Keep this section if you kept the RealWorld corpus and probes of the folder this one was generated from
-(examples/api-express-to-fastify): requests of the RealWorld conformance collection, hand-written `flow/` requests, generated edge
-probes, six database tables through one SQL per table per side, and the access matrix. Change it if you changed the config.
-
-## How the port was made
-
-TODO(proof): what you kept (models, config), what you rewrote (the HTTP layer), and what the first run found and how
-you fixed it. A short list of known differences the corpus cannot see belongs here too.
+[express4-vs-express5.api.json](express4-vs-express5.api.json): 94 requests in eight groups (auth, register, tokens, mail, list,
+user, write, http), logged in as an admin and a user, with up to 8 generated probes per request and the access matrix of the GET
+routes. Each side has its own MongoDB, seeded with the same three users ([rig/seed.js](rig/seed.js)); mail goes to the run's
+SMTP sink. No mask, normaliser, ignore or waiver.
 
 ## Reproduce it
 
@@ -28,17 +25,3 @@ Needs Docker, Node 20 or newer, git, curl and bash (see [docs/api-proofs.md](../
 npm ci && npm run build
 scripts/api-proof/run.sh examples/api-express4-to-express5 out     # report, findings, board, logs in ./out
 ```
-
-Fast loop while fixing: add `--no-probes --noise-runs 0`. Containers, network and images are named `rwa-ee-*`
-and the host ports are 18381 (original) and 18382 (port).
-For the hosted run, ask a maintainer to add the `run-proof` label to your pull request.
-
-When the run is green: copy `out/proof-report.v0.json`, `out/report.html` and `out/findings.json` into `results/`,
-set `proof.report` and `proof.board` in `packs/express4-to-express5/pack.yaml`, and run `rwa report validate` on the report.
-
-## Limits and licences
-
-The corpus waiver `corpus-cascade-both-sides` in the config is copied from examples/api-express-to-fastify: keep it only if the original
-is the same RealWorld app, and say so here. TODO(proof): list the other waivers and the behaviour the corpus cannot see.
-Licences: the original and the port must be permissive (MIT, Apache-2.0, BSD). `port/LICENSE-original` keeps the
-original's notice.

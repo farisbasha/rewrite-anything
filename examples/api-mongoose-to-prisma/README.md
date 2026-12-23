@@ -7,6 +7,15 @@ at ba04b70c31af81ca7935096740a6e083563b3a4a (31 Jan 2018, the last Mongoose comm
 mongoose-unique-validator 1.0.2, Passport and express-jwt, 19 endpoints. The rig clones it at run time; it is not copied
 here. The port in `port/` keeps everything but the data layer and runs on Prisma ORM 6.19.3.
 
+**Prisma version.** The port pins Prisma ORM 6.19.3 on purpose: `prisma` and `@prisma/client` are exact versions (no caret) in
+`port/package.json`, which the rig installs. Since 22 Dec 2026 a plain `npm i prisma`
+installs Prisma 8 (8.0.1 on npm's `latest` tag), a rebuilt ORM whose CLI has no `generate` command and whose client has
+a different query API. Prisma ORM 7 has no MongoDB connector, and in Prisma 8 MongoDB is at Early Access
+(`@prisma/orm-mongo` 8.0.1-ea.0, where any new version may change the package). Sources: the
+[Prisma 8.0.1 release notes](https://github.com/prisma/orm/releases/tag/v8.0.1) ("Maturity levels") and the
+[Prisma ORM 6 to 8 (MongoDB) guide](https://www.prisma.io/docs/guides/upgrade-prisma-orm/mongodb). Everything here was
+proved on 6.19.3; moving this port to Prisma 8 is a separate change that needs its own proof.
+
 Status: ledger run [51367784212](https://github.com/farisbasha/rewrite-anything/actions/runs/51367784212) from `main` (judge and port commit e06d33ca); its
 report, board and findings are in `results/`. Details in [the pack's proof README](../../packs/mongoose-to-prisma/proof/README.md).
 

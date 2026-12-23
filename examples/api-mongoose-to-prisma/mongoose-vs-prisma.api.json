@@ -1,0 +1,1692 @@
+{
+  "title": "RealWorld (Conduit): Mongoose to Prisma (MongoDB)",
+  "outDir": "results",
+  "old": {
+    "name": "mongoose",
+    "baseUrl": "http://127.0.0.1:18381",
+    "reset": "${PAIR_DIR}/rig/rig.sh reset old >/dev/null",
+    "ready": {
+      "path": "/api/tags",
+      "timeoutMs": 90000
+    }
+  },
+  "new": {
+    "name": "prisma",
+    "baseUrl": "http://127.0.0.1:18382",
+    "reset": "${PAIR_DIR}/rig/rig.sh reset new >/dev/null",
+    "ready": {
+      "path": "/api/tags",
+      "timeoutMs": 90000
+    }
+  },
+  "corpus": [
+    {
+      "kind": "requests",
+      "requests": [
+        {
+          "id": "users/01-register-ann",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": {
+              "username": "ann{{uid}}",
+              "email": "ann{{uid}}@example.com",
+              "password": "password123",
+              "bio": "ignored on register"
+            }
+          },
+          "captures": [
+            {
+              "var": "ann",
+              "from": "body.user.token"
+            }
+          ]
+        },
+        {
+          "id": "users/02-register-bob",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": {
+              "username": "bob{{uid}}",
+              "email": "bob{{uid}}@example.com",
+              "password": "password123"
+            }
+          },
+          "captures": [
+            {
+              "var": "bob",
+              "from": "body.user.token"
+            }
+          ]
+        },
+        {
+          "id": "users/03-register-mixed-case",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": {
+              "username": "Cy{{uid}}",
+              "email": "Cy{{uid}}@Example.COM",
+              "password": "password123"
+            }
+          },
+          "captures": [
+            {
+              "var": "cy",
+              "from": "body.user.token"
+            }
+          ]
+        },
+        {
+          "id": "users/04-register-duplicate-username",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": {
+              "username": "ann{{uid}}",
+              "email": "ann2{{uid}}@example.com",
+              "password": "password123"
+            }
+          }
+        },
+        {
+          "id": "users/05-register-duplicate-email-other-case",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": {
+              "username": "ann3{{uid}}",
+              "email": "ANN{{uid}}@example.com",
+              "password": "password123"
+            }
+          }
+        },
+        {
+          "id": "users/06-register-username-underscore",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": {
+              "username": "an_{{uid}}",
+              "email": "an_{{uid}}@example.com",
+              "password": "password123"
+            }
+          }
+        },
+        {
+          "id": "users/07-register-email-invalid",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": {
+              "username": "eve{{uid}}",
+              "email": "not-an-email",
+              "password": "password123"
+            }
+          }
+        },
+        {
+          "id": "users/08-register-missing-email",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": {
+              "username": "dan{{uid}}",
+              "password": "password123"
+            }
+          }
+        },
+        {
+          "id": "users/09-register-blank-fields",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": {
+              "username": "",
+              "email": "",
+              "password": "password123"
+            }
+          }
+        },
+        {
+          "id": "users/10-register-no-password",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": {
+              "username": "fay{{uid}}",
+              "email": "fay{{uid}}@example.com"
+            }
+          }
+        },
+        {
+          "id": "users/11-register-no-user-key",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {}
+        },
+        {
+          "id": "users/12-register-username-number",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": {
+              "username": 12345,
+              "email": "num{{uid}}@example.com",
+              "password": "password123"
+            }
+          }
+        },
+        {
+          "id": "users/13-register-username-object",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": {
+              "username": {
+                "a": 1
+              },
+              "email": "obj{{uid}}@example.com",
+              "password": "password123"
+            }
+          }
+        },
+        {
+          "id": "users/14-register-username-array",
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": {
+              "username": [
+                "gil{{uid}}"
+              ],
+              "email": "gil{{uid}}@example.com",
+              "password": "password123"
+            }
+          }
+        },
+        {
+          "id": "users/15-login",
+          "method": "POST",
+          "path": "/api/users/login",
+          "json": {
+            "user": {
+              "email": "ann{{uid}}@example.com",
+              "password": "password123"
+            }
+          },
+          "captures": [
+            {
+              "var": "ann2",
+              "from": "body.user.token"
+            }
+          ]
+        },
+        {
+          "id": "users/16-login-wrong-password",
+          "method": "POST",
+          "path": "/api/users/login",
+          "json": {
+            "user": {
+              "email": "ann{{uid}}@example.com",
+              "password": "nope"
+            }
+          }
+        },
+        {
+          "id": "users/17-login-unknown-email",
+          "method": "POST",
+          "path": "/api/users/login",
+          "json": {
+            "user": {
+              "email": "nobody{{uid}}@example.com",
+              "password": "password123"
+            }
+          }
+        },
+        {
+          "id": "users/18-login-upper-case-email",
+          "method": "POST",
+          "path": "/api/users/login",
+          "json": {
+            "user": {
+              "email": "ANN{{uid}}@EXAMPLE.COM",
+              "password": "password123"
+            }
+          }
+        },
+        {
+          "id": "users/19-login-mixed-case-user-lower",
+          "method": "POST",
+          "path": "/api/users/login",
+          "json": {
+            "user": {
+              "email": "cy{{uid}}@example.com",
+              "password": "password123"
+            }
+          }
+        },
+        {
+          "id": "users/20-login-missing-email",
+          "method": "POST",
+          "path": "/api/users/login",
+          "json": {
+            "user": {
+              "password": "password123"
+            }
+          }
+        },
+        {
+          "id": "users/21-login-missing-password",
+          "method": "POST",
+          "path": "/api/users/login",
+          "json": {
+            "user": {
+              "email": "ann{{uid}}@example.com"
+            }
+          }
+        },
+        {
+          "id": "users/22-login-no-user-key",
+          "method": "POST",
+          "path": "/api/users/login",
+          "json": {}
+        },
+        {
+          "id": "users/23-current-user",
+          "method": "GET",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          }
+        },
+        {
+          "id": "users/24-current-user-bearer",
+          "method": "GET",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "Bearer {{ann}}"
+          }
+        },
+        {
+          "id": "users/25-current-user-no-token",
+          "method": "GET",
+          "path": "/api/user"
+        },
+        {
+          "id": "users/26-current-user-garbage-token",
+          "method": "GET",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "Token abc.def.ghi"
+          }
+        },
+        {
+          "id": "users/27-current-user-wrong-scheme",
+          "method": "GET",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "Basic {{ann}}"
+          }
+        },
+        {
+          "id": "users/28-update-bio-image",
+          "method": "PUT",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          },
+          "json": {
+            "user": {
+              "bio": "ann bio",
+              "image": "https://img.example.com/ann.png"
+            }
+          }
+        },
+        {
+          "id": "users/29-update-username-taken",
+          "method": "PUT",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          },
+          "json": {
+            "user": {
+              "username": "bob{{uid}}"
+            }
+          }
+        },
+        {
+          "id": "users/30-update-email-invalid",
+          "method": "PUT",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          },
+          "json": {
+            "user": {
+              "email": "broken"
+            }
+          }
+        },
+        {
+          "id": "users/31-update-username-blank",
+          "method": "PUT",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          },
+          "json": {
+            "user": {
+              "username": ""
+            }
+          }
+        },
+        {
+          "id": "users/32-update-password",
+          "method": "PUT",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          },
+          "json": {
+            "user": {
+              "password": "password456"
+            }
+          }
+        },
+        {
+          "id": "users/33-login-new-password",
+          "method": "POST",
+          "path": "/api/users/login",
+          "json": {
+            "user": {
+              "email": "ann{{uid}}@example.com",
+              "password": "password456"
+            }
+          }
+        },
+        {
+          "id": "users/34-login-old-password",
+          "method": "POST",
+          "path": "/api/users/login",
+          "json": {
+            "user": {
+              "email": "ann{{uid}}@example.com",
+              "password": "password123"
+            }
+          }
+        },
+        {
+          "id": "users/35-update-no-user-key",
+          "method": "PUT",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          },
+          "json": {}
+        },
+        {
+          "id": "users/36-update-bio-null",
+          "method": "PUT",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "Token {{cy}}"
+          },
+          "json": {
+            "user": {
+              "bio": null
+            }
+          }
+        },
+        {
+          "id": "users/37-update-bio-object",
+          "method": "PUT",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "Token {{cy}}"
+          },
+          "json": {
+            "user": {
+              "bio": {
+                "x": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "users/38-update-username-upper",
+          "method": "PUT",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "Token {{cy}}"
+          },
+          "json": {
+            "user": {
+              "username": "CyNew{{uid}}"
+            }
+          }
+        },
+        {
+          "id": "users/39-update-no-token",
+          "method": "PUT",
+          "path": "/api/user",
+          "json": {
+            "user": {
+              "bio": "x"
+            }
+          }
+        },
+        {
+          "id": "profiles/01-get-anon",
+          "method": "GET",
+          "path": "/api/profiles/bob{{uid}}"
+        },
+        {
+          "id": "profiles/02-get-signed-in",
+          "method": "GET",
+          "path": "/api/profiles/bob{{uid}}",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          }
+        },
+        {
+          "id": "profiles/03-get-unknown",
+          "method": "GET",
+          "path": "/api/profiles/nobody{{uid}}"
+        },
+        {
+          "id": "profiles/04-get-upper-case",
+          "method": "GET",
+          "path": "/api/profiles/BOB{{uid}}"
+        },
+        {
+          "id": "profiles/05-follow",
+          "method": "POST",
+          "path": "/api/profiles/bob{{uid}}/follow",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          }
+        },
+        {
+          "id": "profiles/06-follow-again",
+          "method": "POST",
+          "path": "/api/profiles/bob{{uid}}/follow",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          }
+        },
+        {
+          "id": "profiles/07-get-following",
+          "method": "GET",
+          "path": "/api/profiles/bob{{uid}}",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          }
+        },
+        {
+          "id": "profiles/08-follow-self",
+          "method": "POST",
+          "path": "/api/profiles/bob{{uid}}/follow",
+          "headers": {
+            "Authorization": "Token {{bob}}"
+          }
+        },
+        {
+          "id": "profiles/09-follow-no-token",
+          "method": "POST",
+          "path": "/api/profiles/bob{{uid}}/follow"
+        },
+        {
+          "id": "profiles/10-follow-unknown",
+          "method": "POST",
+          "path": "/api/profiles/nobody{{uid}}/follow",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          }
+        },
+        {
+          "id": "profiles/11-cy-follows-ann",
+          "method": "POST",
+          "path": "/api/profiles/ann{{uid}}/follow",
+          "headers": {
+            "Authorization": "Token {{cy}}"
+          }
+        },
+        {
+          "id": "profiles/12-cy-unfollows-ann",
+          "method": "DELETE",
+          "path": "/api/profiles/ann{{uid}}/follow",
+          "headers": {
+            "Authorization": "Token {{cy}}"
+          }
+        },
+        {
+          "id": "profiles/13-unfollow-not-followed",
+          "method": "DELETE",
+          "path": "/api/profiles/ann{{uid}}/follow",
+          "headers": {
+            "Authorization": "Token {{cy}}"
+          }
+        },
+        {
+          "id": "articles/01-create",
+          "method": "POST",
+          "path": "/api/articles",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          },
+          "json": {
+            "article": {
+              "title": "How to train your dragon",
+              "description": "Ever wonder how?",
+              "body": "You have to believe",
+              "tagList": [
+                "dragons",
+                "training"
+              ]
+            }
+          },
+          "captures": [
+            {
+              "var": "a1",
+              "from": "body.article.slug"
+            }
+          ]
+        },
+        {
+          "id": "articles/02-create-no-tags",
+          "method": "POST",
+          "path": "/api/articles",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          },
+          "json": {
+            "article": {
+              "title": "Second post {{uid}}",
+              "description": "d2",
+              "body": "b2"
+            }
+          },
+          "captures": [
+            {
+              "var": "a2",
+              "from": "body.article.slug"
+            }
+          ]
+        },
+        {
+          "id": "articles/03-create-same-title",
+          "method": "POST",
+          "path": "/api/articles",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          },
+          "json": {
+            "article": {
+              "title": "How to train your dragon",
+              "description": "again",
+              "body": "again",
+              "tagList": [
+                "dragons"
+              ]
+            }
+          },
+          "captures": [
+            {
+              "var": "a3",
+              "from": "body.article.slug"
+            }
+          ]
+        },
+        {
+          "id": "articles/04-create-bob",
+          "method": "POST",
+          "path": "/api/articles",
+          "headers": {
+            "Authorization": "Token {{bob}}"
+          },
+          "json": {
+            "article": {
+              "title": "Bob's Ünïcode & Symbols!",
+              "description": "bob d",
+              "body": "bob b",
+              "tagList": [
+                "Mixed Case",
+                "dragons",
+                "dragons"
+              ]
+            }
+          },
+          "captures": [
+            {
+              "var": "b1",
+              "from": "body.article.slug"
+            }
+          ]
+        },
+        {
+          "id": "articles/05-create-tag-string",
+          "method": "POST",
+          "path": "/api/articles",
+          "headers": {
+            "Authorization": "Token {{bob}}"
+          },
+          "json": {
+            "article": {
+              "title": "Tag as string",
+              "description": "d",
+              "body": "b",
+              "tagList": "single"
+            }
+          },
+          "captures": [
+            {
+              "var": "b2",
+              "from": "body.article.slug"
+            }
+          ]
+        },
+        {
+          "id": "articles/06-create-client-fields",
+          "method": "POST",
+          "path": "/api/articles",
+          "headers": {
+            "Authorization": "Token {{bob}}"
+          },
+          "json": {
+            "article": {
+              "title": "Client fields",
+              "description": "d",
+              "body": "b",
+              "slug": "Custom-Slug-{{uid}}",
+              "favoritesCount": 7,
+              "tagList": [
+                1,
+                true
+              ]
+            }
+          },
+          "captures": [
+            {
+              "var": "b3",
+              "from": "body.article.slug"
+            }
+          ]
+        },
+        {
+          "id": "articles/07-create-duplicate-slug",
+          "method": "POST",
+          "path": "/api/articles",
+          "headers": {
+            "Authorization": "Token {{bob}}"
+          },
+          "json": {
+            "article": {
+              "title": "Dup slug",
+              "description": "d",
+              "body": "b",
+              "slug": "custom-slug-{{uid}}"
+            }
+          }
+        },
+        {
+          "id": "articles/08-create-no-title",
+          "method": "POST",
+          "path": "/api/articles",
+          "headers": {
+            "Authorization": "Token {{bob}}"
+          },
+          "json": {
+            "article": {
+              "description": "d",
+              "body": "b"
+            }
+          }
+        },
+        {
+          "id": "articles/09-create-no-article-key",
+          "method": "POST",
+          "path": "/api/articles",
+          "headers": {
+            "Authorization": "Token {{bob}}"
+          },
+          "json": {}
+        },
+        {
+          "id": "articles/10-create-no-token",
+          "method": "POST",
+          "path": "/api/articles",
+          "json": {
+            "article": {
+              "title": "t",
+              "description": "d",
+              "body": "b"
+            }
+          }
+        },
+        {
+          "id": "articles/11-create-title-number",
+          "method": "POST",
+          "path": "/api/articles",
+          "headers": {
+            "Authorization": "Token {{cy}}"
+          },
+          "json": {
+            "article": {
+              "title": 42,
+              "description": "d",
+              "body": "b"
+            }
+          },
+          "captures": [
+            {
+              "var": "c1",
+              "from": "body.article.slug"
+            }
+          ]
+        },
+        {
+          "id": "articles/12-create-favorites-count-text",
+          "method": "POST",
+          "path": "/api/articles",
+          "headers": {
+            "Authorization": "Token {{cy}}"
+          },
+          "json": {
+            "article": {
+              "title": "Count text",
+              "description": "d",
+              "body": "b",
+              "favoritesCount": "many"
+            }
+          }
+        },
+        {
+          "id": "articles/13-create-tags-object",
+          "method": "POST",
+          "path": "/api/articles",
+          "headers": {
+            "Authorization": "Token {{cy}}"
+          },
+          "json": {
+            "article": {
+              "title": "Tags object",
+              "description": "d",
+              "body": "b",
+              "tagList": {
+                "a": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "articles/28-create-client-created-at",
+          "method": "POST",
+          "path": "/api/articles",
+          "headers": {
+            "Authorization": "Token {{cy}}"
+          },
+          "json": {
+            "article": {
+              "title": "Back dated",
+              "description": "d",
+              "body": "b",
+              "createdAt": "2001-02-03T04:05:06.007Z"
+            }
+          },
+          "captures": [
+            {
+              "var": "c2",
+              "from": "body.article.slug"
+            }
+          ]
+        },
+        {
+          "id": "articles/29-create-created-at-invalid",
+          "method": "POST",
+          "path": "/api/articles",
+          "headers": {
+            "Authorization": "Token {{cy}}"
+          },
+          "json": {
+            "article": {
+              "title": "Bad date",
+              "description": "d",
+              "body": "b",
+              "createdAt": "yesterday"
+            }
+          }
+        },
+        {
+          "id": "articles/30-create-favorites-count-decimal",
+          "method": "POST",
+          "path": "/api/articles",
+          "headers": {
+            "Authorization": "Token {{cy}}"
+          },
+          "json": {
+            "article": {
+              "title": "Decimal count",
+              "description": "d",
+              "body": "b",
+              "favoritesCount": 2.5
+            }
+          },
+          "captures": [
+            {
+              "var": "c3",
+              "from": "body.article.slug"
+            }
+          ]
+        },
+        {
+          "id": "articles/14-get",
+          "method": "GET",
+          "path": "/api/articles/{{a1}}"
+        },
+        {
+          "id": "articles/15-get-signed-in",
+          "method": "GET",
+          "path": "/api/articles/{{a1}}",
+          "headers": {
+            "Authorization": "Token {{bob}}"
+          }
+        },
+        {
+          "id": "articles/16-get-unknown",
+          "method": "GET",
+          "path": "/api/articles/no-such-article-{{uid}}"
+        },
+        {
+          "id": "articles/17-get-upper-case-slug",
+          "method": "GET",
+          "path": "/api/articles/CUSTOM-SLUG-{{uid}}"
+        },
+        {
+          "id": "articles/18-get-custom-slug",
+          "method": "GET",
+          "path": "/api/articles/custom-slug-{{uid}}"
+        },
+        {
+          "id": "lists/01-list",
+          "method": "GET",
+          "path": "/api/articles"
+        },
+        {
+          "id": "lists/02-list",
+          "method": "GET",
+          "path": "/api/articles",
+          "headers": {
+            "Authorization": "Token {{bob}}"
+          }
+        },
+        {
+          "id": "lists/03-list-tag-dragons",
+          "method": "GET",
+          "path": "/api/articles?tag=dragons"
+        },
+        {
+          "id": "lists/04-list-tag-Mixed-Case",
+          "method": "GET",
+          "path": "/api/articles?tag=Mixed%20Case"
+        },
+        {
+          "id": "lists/05-list-tag-nothing",
+          "method": "GET",
+          "path": "/api/articles?tag=nothing{{uid}}"
+        },
+        {
+          "id": "lists/06-list-author-ann",
+          "method": "GET",
+          "path": "/api/articles?author=ann{{uid}}"
+        },
+        {
+          "id": "lists/07-list-author-nobody",
+          "method": "GET",
+          "path": "/api/articles?author=nobody{{uid}}"
+        },
+        {
+          "id": "lists/08-list-author-ANN",
+          "method": "GET",
+          "path": "/api/articles?author=ANN{{uid}}"
+        },
+        {
+          "id": "lists/09-list-limit-2",
+          "method": "GET",
+          "path": "/api/articles?limit=2"
+        },
+        {
+          "id": "lists/10-list-limit-2-offset-1",
+          "method": "GET",
+          "path": "/api/articles?limit=2&offset=1"
+        },
+        {
+          "id": "lists/11-list-limit-2-offset-2",
+          "method": "GET",
+          "path": "/api/articles?limit=2&offset=2",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          }
+        },
+        {
+          "id": "lists/12-list-offset-3",
+          "method": "GET",
+          "path": "/api/articles?offset=3"
+        },
+        {
+          "id": "lists/13-list-limit-0",
+          "method": "GET",
+          "path": "/api/articles?limit=0"
+        },
+        {
+          "id": "lists/14-list-limit--2",
+          "method": "GET",
+          "path": "/api/articles?limit=-2"
+        },
+        {
+          "id": "lists/15-list-offset--1",
+          "method": "GET",
+          "path": "/api/articles?offset=-1"
+        },
+        {
+          "id": "lists/16-list-limit-abc",
+          "method": "GET",
+          "path": "/api/articles?limit=abc"
+        },
+        {
+          "id": "lists/17-list-offset-abc",
+          "method": "GET",
+          "path": "/api/articles?offset=abc"
+        },
+        {
+          "id": "lists/18-list-limit-1.5",
+          "method": "GET",
+          "path": "/api/articles?limit=1.5"
+        },
+        {
+          "id": "lists/19-list-limit-2-offset-1.7",
+          "method": "GET",
+          "path": "/api/articles?limit=2&offset=1.7"
+        },
+        {
+          "id": "lists/20-list-limit-1000",
+          "method": "GET",
+          "path": "/api/articles?limit=1000"
+        },
+        {
+          "id": "lists/21-list-tag-dragons-author-bob",
+          "method": "GET",
+          "path": "/api/articles?tag=dragons&author=bob{{uid}}"
+        },
+        {
+          "id": "lists/22-list-tag-dragons-limit-1-offset-1",
+          "method": "GET",
+          "path": "/api/articles?tag=dragons&limit=1&offset=1"
+        },
+        {
+          "id": "lists/23-list-tag-arr-dragons",
+          "method": "GET",
+          "path": "/api/articles?tag[]=dragons"
+        },
+        {
+          "id": "lists/24-list-author-",
+          "method": "GET",
+          "path": "/api/articles?author="
+        },
+        {
+          "id": "lists/25-list-favorited-",
+          "method": "GET",
+          "path": "/api/articles?favorited="
+        },
+        {
+          "id": "articles/19-update-not-author",
+          "method": "PUT",
+          "path": "/api/articles/{{a1}}",
+          "headers": {
+            "Authorization": "Token {{bob}}"
+          },
+          "json": {
+            "article": {
+              "title": "hijack"
+            }
+          }
+        },
+        {
+          "id": "articles/20-update-title",
+          "method": "PUT",
+          "path": "/api/articles/{{a1}}",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          },
+          "json": {
+            "article": {
+              "title": "A new title",
+              "body": "new body"
+            }
+          }
+        },
+        {
+          "id": "articles/21-update-tags",
+          "method": "PUT",
+          "path": "/api/articles/{{a1}}",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          },
+          "json": {
+            "article": {
+              "tagList": [
+                "training",
+                "flying"
+              ]
+            }
+          }
+        },
+        {
+          "id": "articles/22-update-description-null",
+          "method": "PUT",
+          "path": "/api/articles/{{a1}}",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          },
+          "json": {
+            "article": {
+              "description": null
+            }
+          }
+        },
+        {
+          "id": "articles/23-update-no-token",
+          "method": "PUT",
+          "path": "/api/articles/{{a1}}",
+          "json": {
+            "article": {
+              "title": "x"
+            }
+          }
+        },
+        {
+          "id": "articles/24-update-unknown",
+          "method": "PUT",
+          "path": "/api/articles/no-such-{{uid}}",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          },
+          "json": {
+            "article": {
+              "title": "x"
+            }
+          }
+        },
+        {
+          "id": "articles/25-get-after-update",
+          "method": "GET",
+          "path": "/api/articles/{{a1}}",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          }
+        },
+        {
+          "id": "articles/26-update-slug-field",
+          "method": "PUT",
+          "path": "/api/articles/{{a2}}",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          },
+          "json": {
+            "article": {
+              "slug": "ignored-{{uid}}",
+              "title": "Renamed second"
+            }
+          }
+        },
+        {
+          "id": "articles/27-update-no-article-key",
+          "method": "PUT",
+          "path": "/api/articles/{{a2}}",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          },
+          "json": {}
+        },
+        {
+          "id": "favorites/01-favorite",
+          "method": "POST",
+          "path": "/api/articles/{{a1}}/favorite",
+          "headers": {
+            "Authorization": "Token {{bob}}"
+          }
+        },
+        {
+          "id": "favorites/02-favorite-again",
+          "method": "POST",
+          "path": "/api/articles/{{a1}}/favorite",
+          "headers": {
+            "Authorization": "Token {{bob}}"
+          }
+        },
+        {
+          "id": "favorites/03-favorite-by-cy",
+          "method": "POST",
+          "path": "/api/articles/{{a1}}/favorite",
+          "headers": {
+            "Authorization": "Token {{cy}}"
+          }
+        },
+        {
+          "id": "favorites/04-favorite-b1-by-bob",
+          "method": "POST",
+          "path": "/api/articles/{{b1}}/favorite",
+          "headers": {
+            "Authorization": "Token {{bob}}"
+          }
+        },
+        {
+          "id": "favorites/05-get-as-bob",
+          "method": "GET",
+          "path": "/api/articles/{{a1}}",
+          "headers": {
+            "Authorization": "Token {{bob}}"
+          }
+        },
+        {
+          "id": "favorites/06-list-favorited-bob",
+          "method": "GET",
+          "path": "/api/articles?favorited=bob{{uid}}",
+          "headers": {
+            "Authorization": "Token {{bob}}"
+          }
+        },
+        {
+          "id": "favorites/07-list-favorited-unknown",
+          "method": "GET",
+          "path": "/api/articles?favorited=nobody{{uid}}"
+        },
+        {
+          "id": "favorites/08-unfavorite",
+          "method": "DELETE",
+          "path": "/api/articles/{{a1}}/favorite",
+          "headers": {
+            "Authorization": "Token {{cy}}"
+          }
+        },
+        {
+          "id": "favorites/09-unfavorite-again",
+          "method": "DELETE",
+          "path": "/api/articles/{{a1}}/favorite",
+          "headers": {
+            "Authorization": "Token {{cy}}"
+          }
+        },
+        {
+          "id": "favorites/10-favorite-no-token",
+          "method": "POST",
+          "path": "/api/articles/{{a1}}/favorite"
+        },
+        {
+          "id": "favorites/11-favorite-unknown",
+          "method": "POST",
+          "path": "/api/articles/no-such-{{uid}}/favorite",
+          "headers": {
+            "Authorization": "Token {{bob}}"
+          }
+        },
+        {
+          "id": "favorites/12-favorite-client-count",
+          "method": "POST",
+          "path": "/api/articles/{{b3}}/favorite",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          }
+        },
+        {
+          "id": "favorites/13-list-as-bob",
+          "method": "GET",
+          "path": "/api/articles?limit=3",
+          "headers": {
+            "Authorization": "Token {{bob}}"
+          }
+        },
+        {
+          "id": "feed/01-feed-ann",
+          "method": "GET",
+          "path": "/api/articles/feed",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          }
+        },
+        {
+          "id": "feed/02-feed-limit",
+          "method": "GET",
+          "path": "/api/articles/feed?limit=1&offset=1",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          }
+        },
+        {
+          "id": "feed/03-feed-none",
+          "method": "GET",
+          "path": "/api/articles/feed",
+          "headers": {
+            "Authorization": "Token {{cy}}"
+          }
+        },
+        {
+          "id": "feed/04-feed-no-token",
+          "method": "GET",
+          "path": "/api/articles/feed"
+        },
+        {
+          "id": "feed/05-feed-limit-negative",
+          "method": "GET",
+          "path": "/api/articles/feed?limit=-1",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          }
+        },
+        {
+          "id": "comments/01-create",
+          "method": "POST",
+          "path": "/api/articles/{{a1}}/comments",
+          "headers": {
+            "Authorization": "Token {{bob}}"
+          },
+          "json": {
+            "comment": {
+              "body": "Nice one"
+            }
+          },
+          "captures": [
+            {
+              "var": "cb",
+              "from": "body.comment.id"
+            }
+          ]
+        },
+        {
+          "id": "comments/02-create-by-author",
+          "method": "POST",
+          "path": "/api/articles/{{a1}}/comments",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          },
+          "json": {
+            "comment": {
+              "body": "Thanks"
+            }
+          },
+          "captures": [
+            {
+              "var": "ca",
+              "from": "body.comment.id"
+            }
+          ]
+        },
+        {
+          "id": "comments/03-create-third",
+          "method": "POST",
+          "path": "/api/articles/{{a1}}/comments",
+          "headers": {
+            "Authorization": "Token {{cy}}"
+          },
+          "json": {
+            "comment": {
+              "body": "Third"
+            }
+          },
+          "captures": [
+            {
+              "var": "cc",
+              "from": "body.comment.id"
+            }
+          ]
+        },
+        {
+          "id": "comments/04-list-anon",
+          "method": "GET",
+          "path": "/api/articles/{{a1}}/comments"
+        },
+        {
+          "id": "comments/05-list-signed-in",
+          "method": "GET",
+          "path": "/api/articles/{{a1}}/comments",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          }
+        },
+        {
+          "id": "comments/06-create-no-body-key",
+          "method": "POST",
+          "path": "/api/articles/{{a2}}/comments",
+          "headers": {
+            "Authorization": "Token {{bob}}"
+          },
+          "json": {}
+        },
+        {
+          "id": "comments/07-create-body-number",
+          "method": "POST",
+          "path": "/api/articles/{{a2}}/comments",
+          "headers": {
+            "Authorization": "Token {{bob}}"
+          },
+          "json": {
+            "comment": {
+              "body": 5
+            }
+          }
+        },
+        {
+          "id": "comments/08-create-no-token",
+          "method": "POST",
+          "path": "/api/articles/{{a1}}/comments",
+          "json": {
+            "comment": {
+              "body": "x"
+            }
+          }
+        },
+        {
+          "id": "comments/09-create-unknown-article",
+          "method": "POST",
+          "path": "/api/articles/no-such-{{uid}}/comments",
+          "headers": {
+            "Authorization": "Token {{bob}}"
+          },
+          "json": {
+            "comment": {
+              "body": "x"
+            }
+          }
+        },
+        {
+          "id": "comments/10-list-empty",
+          "method": "GET",
+          "path": "/api/articles/{{b2}}/comments"
+        },
+        {
+          "id": "comments/11-list-unknown-article",
+          "method": "GET",
+          "path": "/api/articles/no-such-{{uid}}/comments"
+        },
+        {
+          "id": "comments/12-delete-not-author",
+          "method": "DELETE",
+          "path": "/api/articles/{{a1}}/comments/{{ca}}",
+          "headers": {
+            "Authorization": "Token {{bob}}"
+          }
+        },
+        {
+          "id": "comments/13-delete",
+          "method": "DELETE",
+          "path": "/api/articles/{{a1}}/comments/{{cb}}",
+          "headers": {
+            "Authorization": "Token {{bob}}"
+          }
+        },
+        {
+          "id": "comments/14-delete-invalid-id",
+          "method": "DELETE",
+          "path": "/api/articles/{{a1}}/comments/not-an-id",
+          "headers": {
+            "Authorization": "Token {{bob}}"
+          }
+        },
+        {
+          "id": "comments/15-delete-unknown-id",
+          "method": "DELETE",
+          "path": "/api/articles/{{a1}}/comments/0123456789abcdef01234567",
+          "headers": {
+            "Authorization": "Token {{bob}}"
+          }
+        },
+        {
+          "id": "comments/16-delete-no-token",
+          "method": "DELETE",
+          "path": "/api/articles/{{a1}}/comments/{{ca}}"
+        },
+        {
+          "id": "comments/17-list-after-delete",
+          "method": "GET",
+          "path": "/api/articles/{{a1}}/comments",
+          "headers": {
+            "Authorization": "Token {{bob}}"
+          }
+        },
+        {
+          "id": "comments/18-list-a2",
+          "method": "GET",
+          "path": "/api/articles/{{a2}}/comments"
+        },
+        {
+          "id": "comments/19-create-body-object",
+          "method": "POST",
+          "path": "/api/articles/{{a2}}/comments",
+          "headers": {
+            "Authorization": "Token {{bob}}"
+          },
+          "json": {
+            "comment": {
+              "body": {
+                "x": 1
+              }
+            }
+          }
+        },
+        {
+          "id": "comments/20-delete-twelve-char-id",
+          "method": "DELETE",
+          "path": "/api/articles/{{a1}}/comments/abcdefghijkl",
+          "headers": {
+            "Authorization": "Token {{bob}}"
+          }
+        },
+        {
+          "id": "tags/01-tags",
+          "method": "GET",
+          "path": "/api/tags"
+        },
+        {
+          "id": "delete/01-not-author",
+          "method": "DELETE",
+          "path": "/api/articles/{{a3}}",
+          "headers": {
+            "Authorization": "Token {{bob}}"
+          }
+        },
+        {
+          "id": "delete/02-no-token",
+          "method": "DELETE",
+          "path": "/api/articles/{{a3}}"
+        },
+        {
+          "id": "delete/03-delete",
+          "method": "DELETE",
+          "path": "/api/articles/{{a3}}",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          }
+        },
+        {
+          "id": "delete/04-get-deleted",
+          "method": "GET",
+          "path": "/api/articles/{{a3}}"
+        },
+        {
+          "id": "delete/05-delete-again",
+          "method": "DELETE",
+          "path": "/api/articles/{{a3}}",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          }
+        },
+        {
+          "id": "delete/06-delete-b2",
+          "method": "DELETE",
+          "path": "/api/articles/{{b2}}",
+          "headers": {
+            "Authorization": "Token {{bob}}"
+          }
+        },
+        {
+          "id": "delete/07-tags-after",
+          "method": "GET",
+          "path": "/api/tags"
+        },
+        {
+          "id": "delete/08-list-after",
+          "method": "GET",
+          "path": "/api/articles",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          }
+        },
+        {
+          "id": "delete/09-feed-after",
+          "method": "GET",
+          "path": "/api/articles/feed",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          }
+        },
+        {
+          "id": "protocol/01-unknown-route",
+          "method": "GET",
+          "path": "/api/nothing"
+        },
+        {
+          "id": "protocol/02-root",
+          "method": "GET",
+          "path": "/"
+        },
+        {
+          "id": "protocol/03-malformed-json",
+          "method": "POST",
+          "path": "/api/users/login",
+          "body": "{\"user\": {\"email\": ",
+          "contentType": "application/json"
+        },
+        {
+          "id": "protocol/04-form-body",
+          "method": "POST",
+          "path": "/api/users/login",
+          "body": "user[email]=ann{{uid}}@example.com&user[password]=password456",
+          "contentType": "application/x-www-form-urlencoded"
+        },
+        {
+          "id": "protocol/05-text-body",
+          "method": "POST",
+          "path": "/api/users/login",
+          "body": "{\"user\":{}}",
+          "contentType": "text/plain"
+        },
+        {
+          "id": "protocol/06-method-override",
+          "method": "POST",
+          "path": "/api/user",
+          "headers": {
+            "X-HTTP-Method-Override": "PUT",
+            "Authorization": "Token {{ann}}"
+          },
+          "json": {
+            "user": {
+              "bio": "via override"
+            }
+          }
+        },
+        {
+          "id": "protocol/07-preflight",
+          "method": "OPTIONS",
+          "path": "/api/articles",
+          "headers": {
+            "Origin": "https://app.example.com",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "authorization,content-type"
+          }
+        },
+        {
+          "id": "protocol/08-cors-get",
+          "method": "GET",
+          "path": "/api/tags",
+          "headers": {
+            "Origin": "https://app.example.com"
+          }
+        },
+        {
+          "id": "protocol/09-head",
+          "method": "HEAD",
+          "path": "/api/tags"
+        },
+        {
+          "id": "protocol/10-trailing-slash",
+          "method": "GET",
+          "path": "/api/articles/"
+        },
+        {
+          "id": "protocol/11-wrong-method",
+          "method": "PATCH",
+          "path": "/api/articles/{{a1}}",
+          "headers": {
+            "Authorization": "Token {{ann}}"
+          },
+          "json": {
+            "article": {
+              "title": "x"
+            }
+          }
+        },
+        {
+          "id": "protocol/12-deleted-user-token-shape",
+          "method": "GET",
+          "path": "/api/user",
+          "headers": {
+            "Authorization": "Token"
+          }
+        }
+      ]
+    }
+  ],
+  "probes": {
+    "maxPerRequest": 8
+  },
+  "noiseRuns": 1,
+  "timeoutMs": 20000,
+  "determinism": {
+    "runId": "r1"
+  },
+  "matrix": {
+    "methods": [
+      "GET"
+    ]
+  },
+  "roles": [
+    {
+      "name": "other-user",
+      "setup": [
+        {
+          "method": "POST",
+          "path": "/api/users",
+          "json": {
+            "user": {
+              "username": "roleother{{uid}}",
+              "email": "roleother{{uid}}@example.com",
+              "password": "password123"
+            }
+          },
+          "captures": [
+            {
+              "var": "tok_other",
+              "from": "body.user.token"
+            }
+          ]
+        }
+      ],
+      "headers": {
+        "Authorization": "Token {{tok_other}}"
+      }
+    }
+  ],
+  "waivers": []
+}

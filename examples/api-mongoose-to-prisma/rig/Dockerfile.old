@@ -1,0 +1,11 @@
+# The original: gothinkster/node-express-realworld-example-app at its last Mongoose commit (Express 4.13, Mongoose 4.4.10).
+# Context: src/old (the repository root). Setup only, no source change:
+# - Node 22, the runtime the port needs (Prisma 6.19 asks for Node 18.18+), so both sides answer with the same V8 error
+#   texts; the original names no engine.
+# - yarn.lock as committed (--frozen-lockfile), production dependencies only.
+FROM node:22
+WORKDIR /app
+COPY package.json yarn.lock ./
+RUN yarn install --frozen-lockfile --production --ignore-engines --non-interactive && yarn cache clean
+COPY . ./
+CMD ["node","app.js"]

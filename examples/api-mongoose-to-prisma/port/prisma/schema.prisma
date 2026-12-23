@@ -1,0 +1,61 @@
+// The Mongoose schemas of models/User.js, models/Article.js and models/Comment.js of the original, as Prisma models on
+// the same MongoDB collections (Mongoose names a collection after the lower-case plural of the model).
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("MONGODB_URI")
+}
+
+model User {
+  id        String    @id @default(auto()) @map("_id") @db.ObjectId
+  // Mongoose: lowercase, required, match, unique (index + mongoose-unique-validator). Only the index lives here; the
+  // casts, setters and validators are in models/schema.js.
+  username  String?   @unique
+  email     String?   @unique
+  bio       String?
+  image     String?
+  favorites String[]  @db.ObjectId
+  following String[]  @db.ObjectId
+  hash      String?
+  salt      String?
+  // {timestamps: true}: set by models/document.js on save, never by the database
+  createdAt DateTime?
+  updatedAt DateTime?
+  // Mongoose's version key, written as 0 on insert so documents stay alike for code that still reads them
+  v         Int?      @map("__v")
+
+  @@map("users")
+}
+
+model Article {
+  id             String    @id @default(auto()) @map("_id") @db.ObjectId
+  slug           String?   @unique
+  title          String?
+  description    String?
+  body           String?
+  // Mongoose Number is a double: Float keeps 2.5 a 2.5
+  favoritesCount Float?
+  comments       String[]  @db.ObjectId
+  tagList        String[]
+  author         String?   @db.ObjectId
+  createdAt      DateTime?
+  updatedAt      DateTime?
+  v              Int?      @map("__v")
+
+  @@map("articles")
+}
+
+model Comment {
+  id        String    @id @default(auto()) @map("_id") @db.ObjectId
+  body      String?
+  author    String?   @db.ObjectId
+  article   String?   @db.ObjectId
+  createdAt DateTime?
+  updatedAt DateTime?
+  v         Int?      @map("__v")
+
+  @@map("comments")
+}

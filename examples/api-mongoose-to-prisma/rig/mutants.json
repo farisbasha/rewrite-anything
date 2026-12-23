@@ -1,0 +1,131 @@
+{
+  "schema": "rewrite-anything/seeded-defect-patches@0",
+  "pair": "mongoose->prisma",
+  "root": ".",
+  "note": "One planted defect per entry: in port/<file> the text `old` (exactly once) becomes `new`. Run with scripts/api-proof/mutants.mjs. `expectedCaught: false` needs a `missReason`. Predictions are the ones of packs/mongoose-to-prisma/proof/PREREG.md.",
+  "defects": [
+    {
+      "id": "populate-dropped",
+      "defect": "lists return articles without loading their authors (populate('author') dropped)",
+      "file": "models/Article.js",
+      "old": "    const rows = await this.findRaw(filter, options);\n    return this.populateAuthors(rows);",
+      "new": "    const rows = await this.findRaw(filter, options);\n    return rows;",
+      "expectedCaught": true
+    },
+    {
+      "id": "default-lost",
+      "defect": "favoritesCount loses its default of 0",
+      "file": "models/Article.js",
+      "old": "  favoritesCount: { type: 'Number', default: () => 0 },",
+      "new": "  favoritesCount: { type: 'Number' },",
+      "expectedCaught": true
+    },
+    {
+      "id": "absent-becomes-null",
+      "defect": "a field the document does not have is read as null, as Prisma's typed client returns it",
+      "file": "models/document.js",
+      "old": "      for (const p of Object.keys(paths)) if (p in values) this.$v[p] = values[p];",
+      "new": "      for (const p of Object.keys(paths)) this.$v[p] = p in values ? values[p] : null;",
+      "expectedCaught": true
+    },
+    {
+      "id": "unique-check-dropped",
+      "defect": "the mongoose-unique-validator count query is gone; the unique index answers (Prisma P2002)",
+      "file": "models/document.js",
+      "old": "      if (spec.unique && v !== undefined) {",
+      "new": "      if (spec.checkUnique && v !== undefined) {",
+      "expectedCaught": true
+    },
+    {
+      "id": "unique-message-no-full-stop",
+      "defect": "the username taken message loses its full stop",
+      "file": "models/User.js",
+      "old": "    match: [/^[a-zA-Z0-9]+$/, 'is invalid'],\n    unique: 'is already taken.',",
+      "new": "    match: [/^[a-zA-Z0-9]+$/, 'is invalid'],\n    unique: 'is already taken',",
+      "expectedCaught": true
+    },
+    {
+      "id": "lowercase-dropped",
+      "defect": "username keeps its case (lowercase setter not ported)",
+      "file": "models/User.js",
+      "old": "  username: {\n    type: 'String',\n    lowercase: true,",
+      "new": "  username: {\n    type: 'String',",
+      "expectedCaught": true
+    },
+    {
+      "id": "password-update-ignored",
+      "defect": "PUT /api/user ignores a new password (setPassword not called)",
+      "file": "routes/api/users.js",
+      "old": "      if (typeof req.body.user.password !== 'undefined') {\n        user.setPassword(req.body.user.password);\n      }",
+      "new": "      if (typeof req.body.user.password !== 'undefined') {\n      }",
+      "expectedCaught": true
+    },
+    {
+      "id": "slug-no-suffix",
+      "defect": "the pre-validate slug has no random suffix",
+      "file": "models/Article.js",
+      "old": "    this.slug = `${slug(this.title)}-${((Math.random() * 36 ** 6) | 0).toString(36)}`;",
+      "new": "    this.slug = `${slug(this.title)}`;",
+      "expectedCaught": true
+    },
+    {
+      "id": "list-oldest-first",
+      "defect": "the article list is sorted by createdAt ascending",
+      "file": "routes/api/articles.js",
+      "old": "findWindow(limit, offset), { createdAt: -1 });",
+      "new": "findWindow(limit, offset), { createdAt: 1 });",
+      "expectedCaught": true
+    },
+    {
+      "id": "negative-limit-passed",
+      "defect": "a negative limit reaches the query as it is (not the 2.1 driver's absolute value)",
+      "file": "routes/api/articles.js",
+      "old": "  return { limit: Math.abs(l), skip: s };",
+      "new": "  return { limit: l, skip: s };",
+      "expectedCaught": true
+    },
+    {
+      "id": "tags-server-distinct",
+      "defect": "tags come from the new server's distinct command (sorted) instead of MongoDB 3.4's order",
+      "file": "models/Article.js",
+      "old": "  static async distinctTags() {\n",
+      "new": "  static async distinctTags() {\n    const d = await prisma.$runCommandRaw({ distinct: 'articles', key: 'tagList' });\n    if (d) return d.values;\n",
+      "expectedCaught": true
+    },
+    {
+      "id": "hang-becomes-500",
+      "defect": "the update the original leaves hanging answers through the error handler",
+      "file": "routes/api/articles.js",
+      "old": "        return res.sendStatus(403);\n      }\n    })\n    .catch(leaveOpen);\n});\n\n// delete article",
+      "new": "        return res.sendStatus(403);\n      }\n    })\n    .catch(next);\n});\n\n// delete article",
+      "expectedCaught": true
+    },
+    {
+      "id": "updated-at-not-refreshed",
+      "defect": "updatedAt is not refreshed by a save after the insert",
+      "file": "models/document.js",
+      "old": "    this.$v.updatedAt = this.$isNew ? this.$v.createdAt : new Date();",
+      "new": "    if (this.$isNew) this.$v.updatedAt = this.$v.createdAt;",
+      "expectedCaught": false,
+      "missReason": "timestamps are masked to their shape: a stale updatedAt has the same shape as a fresh one"
+    },
+    {
+      "id": "comment-id-upper-case",
+      "defect": "comment ids are sent as upper-case hex",
+      "file": "models/Comment.js",
+      "old": "      id: this._id,",
+      "new": "      id: this._id.toUpperCase(),",
+      "expectedCaught": false,
+      "missReason": "values under an `id` key are masked; the upper-case id is captured per side and the port accepts it back"
+    },
+    {
+      "id": "created-at-whole-seconds",
+      "defect": "createdAt is cut to whole seconds",
+      "file": "models/document.js",
+      "old": "    if (!this.$v.createdAt) this.$v.createdAt = new Date();",
+      "new": "    if (!this.$v.createdAt) this.$v.createdAt = new Date(Math.floor(Date.now() / 1000) * 1000);",
+      "expectedCaught": false,
+      "missReason": "the timestamp shape .999Z stays; only an order inside one second could show it, and the corpus has no list whose order depends on that"
+    }
+  ]
+}

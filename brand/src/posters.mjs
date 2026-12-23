@@ -187,6 +187,7 @@ export const KINDS = [
       { from: 'aspnet-webapi', fromLabel: 'ASP.NET Web API 2', to: ['aspnet-core'], packs: ['aspnet-webapi2-to-aspnet-core'] },
       { from: 'express', fromLabel: 'Express 4', to: ['express'], toLabels: ['Express 5'], packs: ['express4-to-express5'] },
       { from: 'mongoose', fromLabel: 'Mongoose', to: ['prisma'], toLabels: ['Prisma'], packs: ['mongoose-to-prisma'] },
+      { from: 'sequelize', fromLabel: 'Sequelize', to: ['drizzle'], toLabels: ['Drizzle'], packs: ['sequelize-to-drizzle'] },
     ],
   },
   {
@@ -332,6 +333,7 @@ const OVERVIEW_LABELS = {
   'express4-to-express5': { from: 'Express 4', to: 'Express 5' },
   // the catalogue's framework ids are lower case; the overview shows the library names
   'mongoose-to-prisma': { from: 'Mongoose', to: 'Prisma' },
+  'sequelize-to-drizzle': { from: 'Sequelize', to: 'Drizzle' },
 };
 
 /** The overview: every verified migration by kind, in one poster. */
@@ -356,7 +358,7 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
         ['Mobile', ['expo-to-swiftui', 'expo-to-compose', 'expo-to-flutter', 'flutter-to-expo', 'android-views-to-compose', 'android-views-to-flutter', 'react-native-to-expo', 'xamarin-forms-to-maui']],
         // a thirteenth row in "Backend and API" pushed the first grid row into the headline and the footer: the two backend
         // upgrades (same language, new major or new platform) share the shorter Mobile column
-        ['Backend, upgrades', ['aspnet-webapi2-to-aspnet-core', 'express4-to-express5', 'mongoose-to-prisma']],
+        ['Backend, upgrades', ['aspnet-webapi2-to-aspnet-core', 'express4-to-express5', 'mongoose-to-prisma', 'sequelize-to-drizzle']],
       ],
     ],
   ];

@@ -39,6 +39,7 @@ export const TECH = {
   'android-views': 'android',
   codeigniter: 'codeigniter',
   gatsby: 'gatsby',
+  astro: 'astro',
   vite: 'vite',
   cra: 'react',
   swiftui: 'swiftui',

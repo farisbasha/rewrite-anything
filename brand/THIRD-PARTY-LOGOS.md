@@ -59,6 +59,7 @@ also quotes the clause of the guideline it relies on.
 | ASP.NET Core | text | name as text | [guideline](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks) | 2026-12-21 |  |
 | Xamarin.Forms | text | name as text | [guideline](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks) | 2026-12-22 |  |
 | .NET MAUI | text | name as text | [guideline](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks) | 2026-12-22 |  |
+| Astro | text | name as text | [guideline](https://astro.build/press/) | 2026-12-23 |  |
 
 ## Why, for decisions made after a closer reading
 

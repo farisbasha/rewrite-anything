@@ -37,3 +37,13 @@ defects that were expected to be caught were missed, and each corrected a rule (
 How it ran: hosted workflow `web-mutants.yml`, run 50215362640 on the final port (after PORT-LOG entry 18), 18 December 2026,
 GitHub-hosted ubuntu runner and its Chrome, desktop viewport (`desktop-1280`) only, reference = the original built and captured
 twice in the same job. The first port gave the same 19 rows (run 50213320435).
+
+## Re-run on `main` after the judge changes of 23 December
+
+The judge changed on 23 December 2026 in four ways that touch a planted-defect table: a defect counts as caught only through
+failures beyond the control run (#999, new label "already failing in control"), link names come from the image's `alt` (#971), a
+form field's current value is compared when one side is empty (#972), and heading levels are compared (#991). All 18 defects were
+run again with the judge of `main` (`ab4af7be`), the same port and the same defects: hosted run
+[resolver-to-fetch](https://github.com/farisbasha/rewrite-anything/actions/runs/resolver-to-fetch) (23 December 2026, UTC).
+
+**Unchanged: 14 of 18 caught, 4 missed, 0 already failing in control, 0 errors.** The control (the unchanged port) passes all three checks, so the control-relative rule of #999 changes nothing here, and no verdict of any row differs from the table above.

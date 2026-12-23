@@ -49,3 +49,15 @@ captured on those states only).
 How it ran: pages, "Web seeded defects (hosted)" run 50386481753 (GitHub ubuntu, Docker, Chrome of the runner), 19 December 2026,
 on the port at branch commit `ab68a639`; server routes, "API seeded defects (hosted)" run 50383628676, the same day, on the same commit. Result tables: [results/mutants-web.tsv](results/mutants-web.tsv),
 [examples/api-nuxt2-to-nuxt3/results/mutants.json](../../../examples/api-nuxt2-to-nuxt3/results/mutants.json).
+
+## Re-run on `main` after the judge changes of 23 December
+
+The judge changed on 23 December 2026 in four ways that touch a planted-defect table: a defect counts as caught only through
+failures beyond the control run (#999, new label "already failing in control"), link names come from the image's `alt` (#971), a
+form field's current value is compared when one side is empty (#972), and heading levels are compared (#991). All 16 defects were
+run again with the judge of `main` (`ab4af7be`), the same port and the same defects: hosted run
+[51355680036](https://github.com/farisbasha/rewrite-anything/actions/runs/51355680036) (23 December 2026, UTC).
+
+**Unchanged: 14 of 16 caught, 2 missed, 0 already failing in control, 0 errors.** The control (the unchanged port) passes the structure and the pixel check on all its states, so the control-relative rule of #999 changes nothing here, and no verdict of any row differs from the table above.
+
+Only the 16 web defects are run here; the four API defects of this file (`cache-header-swr` and the others) are judged by the API proof, whose control is green, so the rule of #999 changes nothing for them.

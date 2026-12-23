@@ -43,3 +43,13 @@ How it ran: [web-mutants.yml run 50678824976](https://github.com/farisbasha/rewr
 ubuntu runner (Chrome of the image, node 22), desktop viewport 1280, on commit 4d852126 of the port branch, the same port as the hosted
 proof run 50678803633 (20 December 2026). Raw table: [results/mutants.tsv](results/mutants.tsv).
 Reproduce: `RWA=dist/src/cli.js CHROME_BIN=... bash packs/angular-to-vue/examples/conduit/mutants.sh <workdir>`.
+
+## Re-run on `main` after the judge changes of 23 December
+
+The judge changed on 23 December 2026 in four ways that touch a planted-defect table: a defect counts as caught only through
+failures beyond the control run (#999, new label "already failing in control"), link names come from the image's `alt` (#971), a
+form field's current value is compared when one side is empty (#972), and heading levels are compared (#991). All 22 defects were
+run again with the judge of `main` (`ab4af7be`), the same port and the same defects: hosted run
+[51351779987](https://github.com/farisbasha/rewrite-anything/actions/runs/51351779987) (23 December 2026, UTC).
+
+**Unchanged: 20 of 22 caught, 2 missed, 0 already failing in control, 0 errors.** The control (the unchanged port) passes all three checks, so the control-relative rule of #999 changes nothing here, and no verdict of any row differs from the table above.

@@ -30,3 +30,13 @@ the same way, passes all three checks, so a "caught" is the defect and not the b
 Two earlier hosted runs of the same table are not counted: the first (run 50110955738) had every structural verdict as `error` because the compare output was piped and cut at 64 KB on Linux; the second (run 50116883164) had a failing control (the port was 8.2 dp off) because the mutant build skipped `scripts/fetch-assets.mjs`, which `npm run build` runs. Both were fixes of the runner (`scripts/web-proof/mutants-lib.sh`, the build line); no defect was changed. The `home-tag` state was added to the flow of this script before any run.
 
 How it ran: [web-mutants.yml run 50118196611](https://github.com/farisbasha/rewrite-anything/actions/runs/50118196611) on a GitHub-hosted ubuntu runner (Chrome of the image, node 22), desktop viewport 1280 only, states home, home-tag (tap a popular tag) and article, `packs/angular-to-react/examples/conduit/mutants.sh` (18 December 2026). Reproduce: `RWA=dist/src/cli.js CHROME_BIN=... bash mutants.sh <workdir>`.
+
+## Re-run on `main` after the judge changes of 23 December
+
+The judge changed on 23 December 2026 in four ways that touch a planted-defect table: a defect counts as caught only through
+failures beyond the control run (#999, new label "already failing in control"), link names come from the image's `alt` (#971), a
+form field's current value is compared when one side is empty (#972), and heading levels are compared (#991). All 15 defects were
+run again with the judge of `main` (`ab4af7be`), the same port and the same defects: hosted run
+[51351724797](https://github.com/farisbasha/rewrite-anything/actions/runs/51351724797) (23 December 2026, UTC).
+
+**Unchanged: 13 of 15 caught, 2 missed, 0 already failing in control, 0 errors.** The control (the unchanged port) passes all three checks, so the control-relative rule of #999 changes nothing here, and no verdict of any row differs from the table above.

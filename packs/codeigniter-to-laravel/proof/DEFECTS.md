@@ -54,3 +54,15 @@ Runs: the web rows are from hosted run 50176897577, the API rows from hosted run
 | api | overdue-today | dashboard and lists: an invoice due today counts as overdue (is_overdue) | `app/Models/Invoices.php` | any finding | missed | the seed has no invoice due on the frozen date (1 June 2026): every due date is either past (20 May) or later (3 June on), so `>= 0` and `> 0` agree |  |
 | api | schema-default-lost | ci.06, ci.07: ip_clients.client_active loses its default | `database/schema/mysql-schema.sql` | any finding | caught |  | 1 finding(s), e.g. schema.dflt: stored value differs for 1 row(s), e.g. {tbl=ip_clients, col=client_active}: "1" vs "" |
 | api | admin-headers-dropped | ci.01: the administrator pages lose X-Frame-Options | `app/Http/Controllers/AdminController.php` | any finding | caught |  | 63 finding(s), e.g. GET /index.php/clients/view/1/invoices: header x-frame-options is "(absent)" on port, "SAMEORIGIN" on original |
+
+## Re-run on `main` after the judge changes of 23 December
+
+The judge changed on 23 December 2026 in four ways that touch a planted-defect table: a defect counts as caught only through
+failures beyond the control run (#999, new label "already failing in control"), link names come from the image's `alt` (#971), a
+form field's current value is compared when one side is empty (#972), and heading levels are compared (#991). All 10 defects were
+run again with the judge of `main` (`ab4af7be`), the same port and the same defects: hosted run
+[api](https://github.com/farisbasha/rewrite-anything/actions/runs/api) (23 December 2026, UTC).
+
+**Unchanged: 6 of 10 caught, 4 missed, 0 already failing in control, 0 errors.** The control (the unchanged port) passes all three checks, so the control-relative rule of #999 changes nothing here, and no verdict of any row differs from the table above.
+
+Only the 10 web defects are run here (the 12 API defects of this file are judged by the API proof, whose control is clean, so #999 changes nothing for them).

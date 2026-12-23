@@ -57,10 +57,11 @@ Written while preparing the pre-registration and, later, during the port. The fi
     address (checked with `curl` against both built servers on the build machine). So the port needs no root `ErrorBoundary`
     (`routes.06`) and the planted defect `default-boundary`, conditional on one, does not exist: it is dropped by the dated
     amendment in PREREG.md.
-14. Port: `rwa detect` on `main` reads React Router 7 framework mode (pull request #922): routes written in `app/routes.ts` with
-    `route()`, `index()`, `layout()` and `prefix()` are listed; with `flatRoutes()` it warns "File-based routes were not expanded."
-    and lists none. The port keeps `flatRoutes()` (the upgrade guide's step and `routes.01`, which keeps route ids); the route
-    list of the port is therefore the one gap of `rwa detect` here. Rule: `routes.01` (note added).
+14. Port: on `main`, `rwa detect` calls the port React (web), not Remix (no `@remix-run/*` left), and `rwa routes` reads React
+    Router 7 framework mode (pull request #922): it lists routes written in `app/routes.ts` with `route()`, `index()`, `layout()`
+    and `prefix()`, and for this port, which keeps `flatRoutes()` (the upgrade guide's step and `routes.01`, which keeps route
+    ids), it reports "React Router flatRoutes() detected. File-based routes were not expanded." and 0 pages. That is the one gap
+    of the tools here; the proof does not need it (the flow opens the pages). Rule: `routes.01` (note added).
 
 ## Turned into rules
 

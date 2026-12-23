@@ -62,7 +62,7 @@ judge = os.path.join(d, "judge")
 checks = (("structural", "structural"), ("pixel-tolerant", "pixel"), ("pixel", "pixel-strict"))
 row, failed = [name, states], set()
 verdicts = {c: "pass" for _, c in checks}
-for device in sorted(os.listdir(judge)) if os.path.isdir(judge) else []:
+for device in sorted(x for x in os.listdir(judge) if os.path.isdir(os.path.join(judge, x))) if os.path.isdir(judge) else []:
     for fname, label in checks:
         f = os.path.join(judge, device, fname + ".json")
         if not os.path.isfile(f):

@@ -1,0 +1,18 @@
+{
+  "schema": 0,
+  "id": "sequelize-to-drizzle",
+  "title": "RealWorld (Conduit): Sequelize to Drizzle",
+  "pack": "sequelize-to-drizzle",
+  "config": "sequelize-vs-drizzle.api.json",
+  "newImage": "rwa-sd-new",
+  "portDir": "port",
+  "outDir": "results",
+  "failOn": "any",
+  "stack": [
+    {
+      "id": "node",
+      "version": "22",
+      "probe": "node -p process.versions.node"
+    }
+  ]
+}

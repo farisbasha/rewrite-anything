@@ -9,7 +9,8 @@ export async function posts() {
 export const longDate = (d: Date) =>
   new Intl.DateTimeFormat('en', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d);
 
-// blog.03: the blog sidebar of Docusaurus ("All posts", blogSidebarCount: 'ALL') as a Starlight sidebar
+// blog.03: the blog sidebar of Docusaurus (blogSidebarCount: 'ALL', titled with the default blogSidebarTitle "Recent posts")
+// as a Starlight sidebar
 export async function blogSidebar() {
-  return [{ label: 'All posts', items: (await posts()).map((p) => ({ label: p.data.title, link: p.data.url })) }];
+  return [{ label: 'Recent posts', items: (await posts()).map((p) => ({ label: p.data.title, link: p.data.url })) }];
 }

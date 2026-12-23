@@ -1,0 +1,623 @@
+[
+ {
+  "path": "/"
+ },
+ {
+  "path": "/blog"
+ },
+ {
+  "path": "/blog/2018/12/29/new-site"
+ },
+ {
+  "path": "/blog/2019/03/17/code-blocks"
+ },
+ {
+  "path": "/blog/2019/04/25/new-org"
+ },
+ {
+  "path": "/blog/archive"
+ },
+ {
+  "path": "/blog/atom.xml"
+ },
+ {
+  "path": "/blog/feed.json"
+ },
+ {
+  "path": "/blog/rss.xml"
+ },
+ {
+  "path": "/docs"
+ },
+ {
+  "path": "/docs/angular-testing-library/api"
+ },
+ {
+  "path": "/docs/angular-testing-library/examples"
+ },
+ {
+  "path": "/docs/angular-testing-library/faq"
+ },
+ {
+  "path": "/docs/angular-testing-library/intro"
+ },
+ {
+  "path": "/docs/angular-testing-library/version-compatibility"
+ },
+ {
+  "path": "/docs/bs-react-testing-library/examples"
+ },
+ {
+  "path": "/docs/bs-react-testing-library/intro"
+ },
+ {
+  "path": "/docs/contributing"
+ },
+ {
+  "path": "/docs/cypress-testing-library/intro"
+ },
+ {
+  "path": "/docs/dom-testing-library/api"
+ },
+ {
+  "path": "/docs/dom-testing-library/api-accessibility"
+ },
+ {
+  "path": "/docs/dom-testing-library/api-async"
+ },
+ {
+  "path": "/docs/dom-testing-library/api-configuration"
+ },
+ {
+  "path": "/docs/dom-testing-library/api-custom-queries"
+ },
+ {
+  "path": "/docs/dom-testing-library/api-debugging"
+ },
+ {
+  "path": "/docs/dom-testing-library/api-events"
+ },
+ {
+  "path": "/docs/dom-testing-library/api-within"
+ },
+ {
+  "path": "/docs/dom-testing-library/cheatsheet"
+ },
+ {
+  "path": "/docs/dom-testing-library/example-intro"
+ },
+ {
+  "path": "/docs/dom-testing-library/faq"
+ },
+ {
+  "path": "/docs/dom-testing-library/install"
+ },
+ {
+  "path": "/docs/dom-testing-library/intro"
+ },
+ {
+  "path": "/docs/dom-testing-library/setup"
+ },
+ {
+  "path": "/docs/ecosystem-bs-jest-dom"
+ },
+ {
+  "path": "/docs/ecosystem-cli-testing-library"
+ },
+ {
+  "path": "/docs/ecosystem-eslint-plugin-jest-dom"
+ },
+ {
+  "path": "/docs/ecosystem-eslint-plugin-testing-library"
+ },
+ {
+  "path": "/docs/ecosystem-jasmine-dom"
+ },
+ {
+  "path": "/docs/ecosystem-jest-dom"
+ },
+ {
+  "path": "/docs/ecosystem-query-extensions"
+ },
+ {
+  "path": "/docs/ecosystem-react-select-event"
+ },
+ {
+  "path": "/docs/ecosystem-riot-testing-library"
+ },
+ {
+  "path": "/docs/ecosystem-rtl-simple-queries"
+ },
+ {
+  "path": "/docs/ecosystem-testing-library-selector"
+ },
+ {
+  "path": "/docs/example-codesandbox"
+ },
+ {
+  "path": "/docs/example-drag"
+ },
+ {
+  "path": "/docs/example-external"
+ },
+ {
+  "path": "/docs/example-findByText"
+ },
+ {
+  "path": "/docs/example-input-event"
+ },
+ {
+  "path": "/docs/example-reach-router"
+ },
+ {
+  "path": "/docs/example-react-context"
+ },
+ {
+  "path": "/docs/example-react-formik"
+ },
+ {
+  "path": "/docs/example-react-hooks-useReducer"
+ },
+ {
+  "path": "/docs/example-react-intl"
+ },
+ {
+  "path": "/docs/example-react-modal"
+ },
+ {
+  "path": "/docs/example-react-redux"
+ },
+ {
+  "path": "/docs/example-react-router"
+ },
+ {
+  "path": "/docs/example-react-transition-group"
+ },
+ {
+  "path": "/docs/example-update-props"
+ },
+ {
+  "path": "/docs/guide-disappearance"
+ },
+ {
+  "path": "/docs/guide-events"
+ },
+ {
+  "path": "/docs/guiding-principles"
+ },
+ {
+  "path": "/docs/learning"
+ },
+ {
+  "path": "/docs/marko-testing-library/api"
+ },
+ {
+  "path": "/docs/marko-testing-library/intro"
+ },
+ {
+  "path": "/docs/marko-testing-library/setup"
+ },
+ {
+  "path": "/docs/nightwatch-testing-library/intro"
+ },
+ {
+  "path": "/docs/no-such-page"
+ },
+ {
+  "path": "/docs/pptr-testing-library/intro"
+ },
+ {
+  "path": "/docs/preact-testing-library/api"
+ },
+ {
+  "path": "/docs/preact-testing-library/example"
+ },
+ {
+  "path": "/docs/preact-testing-library/intro"
+ },
+ {
+  "path": "/docs/preact-testing-library/learn"
+ },
+ {
+  "path": "/docs/queries/about"
+ },
+ {
+  "path": "/docs/queries/byalttext"
+ },
+ {
+  "path": "/docs/queries/bydisplayvalue"
+ },
+ {
+  "path": "/docs/queries/bylabeltext"
+ },
+ {
+  "path": "/docs/queries/byplaceholdertext"
+ },
+ {
+  "path": "/docs/queries/byrole"
+ },
+ {
+  "path": "/docs/queries/bytestid"
+ },
+ {
+  "path": "/docs/queries/bytext"
+ },
+ {
+  "path": "/docs/queries/bytitle"
+ },
+ {
+  "path": "/docs/qwik-testing-library/api"
+ },
+ {
+  "path": "/docs/qwik-testing-library/example"
+ },
+ {
+  "path": "/docs/qwik-testing-library/faq"
+ },
+ {
+  "path": "/docs/qwik-testing-library/intro"
+ },
+ {
+  "path": "/docs/qwik-testing-library/setup"
+ },
+ {
+  "path": "/docs/react-native-testing-library/example-intro"
+ },
+ {
+  "path": "/docs/react-native-testing-library/intro"
+ },
+ {
+  "path": "/docs/react-native-testing-library/setup"
+ },
+ {
+  "path": "/docs/react-testing-library/api"
+ },
+ {
+  "path": "/docs/react-testing-library/cheatsheet"
+ },
+ {
+  "path": "/docs/react-testing-library/example-intro"
+ },
+ {
+  "path": "/docs/react-testing-library/faq"
+ },
+ {
+  "path": "/docs/react-testing-library/intro"
+ },
+ {
+  "path": "/docs/react-testing-library/migrate-from-enzyme"
+ },
+ {
+  "path": "/docs/react-testing-library/setup"
+ },
+ {
+  "path": "/docs/recipes"
+ },
+ {
+  "path": "/docs/solid-testing-library/api"
+ },
+ {
+  "path": "/docs/solid-testing-library/intro"
+ },
+ {
+  "path": "/docs/svelte-testing-library/api"
+ },
+ {
+  "path": "/docs/svelte-testing-library/example"
+ },
+ {
+  "path": "/docs/svelte-testing-library/faq"
+ },
+ {
+  "path": "/docs/svelte-testing-library/intro"
+ },
+ {
+  "path": "/docs/svelte-testing-library/setup"
+ },
+ {
+  "path": "/docs/testcafe-testing-library/intro"
+ },
+ {
+  "path": "/docs/user-event/clipboard"
+ },
+ {
+  "path": "/docs/user-event/convenience"
+ },
+ {
+  "path": "/docs/user-event/install"
+ },
+ {
+  "path": "/docs/user-event/intro"
+ },
+ {
+  "path": "/docs/user-event/keyboard"
+ },
+ {
+  "path": "/docs/user-event/options"
+ },
+ {
+  "path": "/docs/user-event/pointer"
+ },
+ {
+  "path": "/docs/user-event/setup"
+ },
+ {
+  "path": "/docs/user-event/utility"
+ },
+ {
+  "path": "/docs/user-event/v13"
+ },
+ {
+  "path": "/docs/using-fake-timers"
+ },
+ {
+  "path": "/docs/vue-testing-library/api"
+ },
+ {
+  "path": "/docs/vue-testing-library/cheatsheet"
+ },
+ {
+  "path": "/docs/vue-testing-library/examples"
+ },
+ {
+  "path": "/docs/vue-testing-library/faq"
+ },
+ {
+  "path": "/docs/vue-testing-library/intro"
+ },
+ {
+  "path": "/docs/vue-testing-library/setup"
+ },
+ {
+  "path": "/docs/webdriverio-testing-library/intro"
+ },
+ {
+  "path": "/help"
+ },
+ {
+  "path": "/img/100-128x128.png"
+ },
+ {
+  "path": "/img/angular-128x128.png"
+ },
+ {
+  "path": "/img/atom-128x128.png"
+ },
+ {
+  "path": "/img/blog/award.jpg"
+ },
+ {
+  "path": "/img/bricks-128x128.png"
+ },
+ {
+  "path": "/img/check-128x128.png"
+ },
+ {
+  "path": "/img/construction-128x128.png"
+ },
+ {
+  "path": "/img/cypress-128x128.png"
+ },
+ {
+  "path": "/img/cypress-403x135.png"
+ },
+ {
+  "path": "/img/eslint-plugin-screenshot.png"
+ },
+ {
+  "path": "/img/favicon/favicon.png"
+ },
+ {
+  "path": "/img/goat-128x128.png"
+ },
+ {
+  "path": "/img/goat-32x32.png"
+ },
+ {
+  "path": "/img/goat-64x64.png"
+ },
+ {
+  "path": "/img/hammer-wrench-128x128.png"
+ },
+ {
+  "path": "/img/highest-satisfaction-638x574.png"
+ },
+ {
+  "path": "/img/impactful-contribution-award-399x544.png"
+ },
+ {
+  "path": "/img/interrobang-128x128.png"
+ },
+ {
+  "path": "/img/logo-large.png"
+ },
+ {
+  "path": "/img/nightwatch-128x128.png"
+ },
+ {
+  "path": "/img/octopus-128x128.png"
+ },
+ {
+  "path": "/img/octopus-32x32.png"
+ },
+ {
+  "path": "/img/octopus-64x64.png"
+ },
+ {
+  "path": "/img/preact-128x128.png"
+ },
+ {
+  "path": "/img/puppeteer-275x275.png"
+ },
+ {
+  "path": "/img/react-128x128.png"
+ },
+ {
+  "path": "/img/react-native-128x128.png"
+ },
+ {
+  "path": "/img/reason-200x200.png"
+ },
+ {
+  "path": "/img/star-128x128.png"
+ },
+ {
+  "path": "/img/stickers/angular-testing-library.pdf"
+ },
+ {
+  "path": "/img/stickers/cypress-testing-library.pdf"
+ },
+ {
+  "path": "/img/stickers/jest-dom.pdf"
+ },
+ {
+  "path": "/img/stickers/jest-native.pdf"
+ },
+ {
+  "path": "/img/stickers/native-testing-library.pdf"
+ },
+ {
+  "path": "/img/stickers/react-hooks-testing-library.pdf"
+ },
+ {
+  "path": "/img/stickers/react-testing-library.pdf"
+ },
+ {
+  "path": "/img/stickers/svelte-testing-library.pdf"
+ },
+ {
+  "path": "/img/stickers/testcafe-testing-library.pdf"
+ },
+ {
+  "path": "/img/stickers/testing-library.pdf"
+ },
+ {
+  "path": "/img/stickers/vue-testing-library.pdf"
+ },
+ {
+  "path": "/img/svelte-logo.png"
+ },
+ {
+  "path": "/img/tada-128x128.png"
+ },
+ {
+  "path": "/img/testcafe-128x128.jpg"
+ },
+ {
+  "path": "/img/testingjavascript.jpg"
+ },
+ {
+  "path": "/img/trophy-128x128.png"
+ },
+ {
+  "path": "/img/users/autodesk.svg"
+ },
+ {
+  "path": "/img/users/coches.svg"
+ },
+ {
+  "path": "/img/users/codecademy.svg"
+ },
+ {
+  "path": "/img/users/expediagroup.svg"
+ },
+ {
+  "path": "/img/users/facebook-open-source.png"
+ },
+ {
+  "path": "/img/users/fotocasa.svg"
+ },
+ {
+  "path": "/img/users/global-cto-forum.svg"
+ },
+ {
+  "path": "/img/users/gusto.svg"
+ },
+ {
+  "path": "/img/users/habitaclia.svg"
+ },
+ {
+  "path": "/img/users/ifood.png"
+ },
+ {
+  "path": "/img/users/infojobs.svg"
+ },
+ {
+  "path": "/img/users/intellihr.svg"
+ },
+ {
+  "path": "/img/users/milanuncios.svg"
+ },
+ {
+  "path": "/img/users/parsleyhealth.svg"
+ },
+ {
+  "path": "/img/users/paypal.svg"
+ },
+ {
+  "path": "/img/users/quizlet.svg"
+ },
+ {
+  "path": "/img/users/radity.svg"
+ },
+ {
+  "path": "/img/users/sui.svg"
+ },
+ {
+  "path": "/img/users/sunhat.svg"
+ },
+ {
+  "path": "/img/users/sweepbright.svg"
+ },
+ {
+  "path": "/img/users/testsigma.svg"
+ },
+ {
+  "path": "/img/users/tiller.svg"
+ },
+ {
+  "path": "/img/users/travelperk.svg"
+ },
+ {
+  "path": "/img/users/velopayments.svg"
+ },
+ {
+  "path": "/img/users/walmart.png"
+ },
+ {
+  "path": "/img/users/wix.svg"
+ },
+ {
+  "path": "/img/users/zup.png"
+ },
+ {
+  "path": "/img/vs-128x128.png"
+ },
+ {
+  "path": "/img/vue-400x400.png"
+ },
+ {
+  "path": "/img/warning-128x128.png"
+ },
+ {
+  "path": "/img/wrench-128x128.png"
+ },
+ {
+  "path": "/img/x-128x128.png"
+ },
+ {
+  "path": "/no-such-page"
+ },
+ {
+  "path": "/opensearch.xml"
+ },
+ {
+  "path": "/search"
+ },
+ {
+  "path": "/sitemap.xml"
+ },
+ {
+  "path": "/users"
+ }
+]

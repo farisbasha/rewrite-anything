@@ -10,6 +10,9 @@ export default defineConfig({
   site: 'https://testing-library.com',
   // addresses.04: Docusaurus 2 writes and links addresses without a trailing slash
   trailingSlash: 'never',
+  // text.01: Astro turns straight quotes, `--` and `...` into typographic ones by default (smartypants); MDX 1 in Docusaurus 2
+  // keeps the text as written
+  markdown: { smartypants: false },
   integrations: [
     starlight({
       title: 'Testing Library',

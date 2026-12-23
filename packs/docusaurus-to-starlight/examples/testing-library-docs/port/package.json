@@ -9,8 +9,10 @@
   "dependencies": {
     "@astrojs/starlight": "^0.43.4",
     "astro": "^7.5.3",
+    "feed": "4.2.2",
     "npm-to-yarn": "1.0.1",
     "sharp": "^0.35.4",
+    "sitemap": "7.1.1",
     "yaml": "^2.9.1"
   }
 }

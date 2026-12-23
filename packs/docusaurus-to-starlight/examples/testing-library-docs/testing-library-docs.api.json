@@ -1,0 +1,1094 @@
+{
+  "title": "Testing Library docs: Docusaurus 2 to Astro Starlight, every address",
+  "outDir": "out",
+  "headers": {
+    "Accept": "*/*"
+  },
+  "old": {
+    "name": "docusaurus",
+    "baseUrl": "${RWA_OLD_URL:-http://127.0.0.1:18131}",
+    "reset": "true",
+    "ready": {
+      "path": "/",
+      "timeoutMs": 120000
+    }
+  },
+  "new": {
+    "name": "starlight",
+    "baseUrl": "${RWA_NEW_URL:-http://127.0.0.1:18132}",
+    "reset": "true",
+    "ready": {
+      "path": "/",
+      "timeoutMs": 120000
+    }
+  },
+  "corpus": [
+    {
+      "kind": "requests",
+      "requests": [
+        {
+          "id": "a001",
+          "method": "GET",
+          "path": "/"
+        },
+        {
+          "id": "a002",
+          "method": "GET",
+          "path": "/blog"
+        },
+        {
+          "id": "a003",
+          "method": "GET",
+          "path": "/blog/2018/12/29/new-site"
+        },
+        {
+          "id": "a004",
+          "method": "GET",
+          "path": "/blog/2019/03/17/code-blocks"
+        },
+        {
+          "id": "a005",
+          "method": "GET",
+          "path": "/blog/2019/04/25/new-org"
+        },
+        {
+          "id": "a006",
+          "method": "GET",
+          "path": "/blog/archive"
+        },
+        {
+          "id": "a007",
+          "method": "GET",
+          "path": "/blog/atom.xml"
+        },
+        {
+          "id": "a008",
+          "method": "GET",
+          "path": "/blog/feed.json"
+        },
+        {
+          "id": "a009",
+          "method": "GET",
+          "path": "/blog/rss.xml"
+        },
+        {
+          "id": "a010",
+          "method": "GET",
+          "path": "/docs"
+        },
+        {
+          "id": "a011",
+          "method": "GET",
+          "path": "/docs/angular-testing-library/api"
+        },
+        {
+          "id": "a012",
+          "method": "GET",
+          "path": "/docs/angular-testing-library/examples"
+        },
+        {
+          "id": "a013",
+          "method": "GET",
+          "path": "/docs/angular-testing-library/faq"
+        },
+        {
+          "id": "a014",
+          "method": "GET",
+          "path": "/docs/angular-testing-library/intro"
+        },
+        {
+          "id": "a015",
+          "method": "GET",
+          "path": "/docs/angular-testing-library/version-compatibility"
+        },
+        {
+          "id": "a016",
+          "method": "GET",
+          "path": "/docs/bs-react-testing-library/examples"
+        },
+        {
+          "id": "a017",
+          "method": "GET",
+          "path": "/docs/bs-react-testing-library/intro"
+        },
+        {
+          "id": "a018",
+          "method": "GET",
+          "path": "/docs/contributing"
+        },
+        {
+          "id": "a019",
+          "method": "GET",
+          "path": "/docs/cypress-testing-library/intro"
+        },
+        {
+          "id": "a020",
+          "method": "GET",
+          "path": "/docs/dom-testing-library/api"
+        },
+        {
+          "id": "a021",
+          "method": "GET",
+          "path": "/docs/dom-testing-library/api-accessibility"
+        },
+        {
+          "id": "a022",
+          "method": "GET",
+          "path": "/docs/dom-testing-library/api-async"
+        },
+        {
+          "id": "a023",
+          "method": "GET",
+          "path": "/docs/dom-testing-library/api-configuration"
+        },
+        {
+          "id": "a024",
+          "method": "GET",
+          "path": "/docs/dom-testing-library/api-custom-queries"
+        },
+        {
+          "id": "a025",
+          "method": "GET",
+          "path": "/docs/dom-testing-library/api-debugging"
+        },
+        {
+          "id": "a026",
+          "method": "GET",
+          "path": "/docs/dom-testing-library/api-events"
+        },
+        {
+          "id": "a027",
+          "method": "GET",
+          "path": "/docs/dom-testing-library/api-within"
+        },
+        {
+          "id": "a028",
+          "method": "GET",
+          "path": "/docs/dom-testing-library/cheatsheet"
+        },
+        {
+          "id": "a029",
+          "method": "GET",
+          "path": "/docs/dom-testing-library/example-intro"
+        },
+        {
+          "id": "a030",
+          "method": "GET",
+          "path": "/docs/dom-testing-library/faq"
+        },
+        {
+          "id": "a031",
+          "method": "GET",
+          "path": "/docs/dom-testing-library/install"
+        },
+        {
+          "id": "a032",
+          "method": "GET",
+          "path": "/docs/dom-testing-library/intro"
+        },
+        {
+          "id": "a033",
+          "method": "GET",
+          "path": "/docs/dom-testing-library/setup"
+        },
+        {
+          "id": "a034",
+          "method": "GET",
+          "path": "/docs/ecosystem-bs-jest-dom"
+        },
+        {
+          "id": "a035",
+          "method": "GET",
+          "path": "/docs/ecosystem-cli-testing-library"
+        },
+        {
+          "id": "a036",
+          "method": "GET",
+          "path": "/docs/ecosystem-eslint-plugin-jest-dom"
+        },
+        {
+          "id": "a037",
+          "method": "GET",
+          "path": "/docs/ecosystem-eslint-plugin-testing-library"
+        },
+        {
+          "id": "a038",
+          "method": "GET",
+          "path": "/docs/ecosystem-jasmine-dom"
+        },
+        {
+          "id": "a039",
+          "method": "GET",
+          "path": "/docs/ecosystem-jest-dom"
+        },
+        {
+          "id": "a040",
+          "method": "GET",
+          "path": "/docs/ecosystem-query-extensions"
+        },
+        {
+          "id": "a041",
+          "method": "GET",
+          "path": "/docs/ecosystem-react-select-event"
+        },
+        {
+          "id": "a042",
+          "method": "GET",
+          "path": "/docs/ecosystem-riot-testing-library"
+        },
+        {
+          "id": "a043",
+          "method": "GET",
+          "path": "/docs/ecosystem-rtl-simple-queries"
+        },
+        {
+          "id": "a044",
+          "method": "GET",
+          "path": "/docs/ecosystem-testing-library-selector"
+        },
+        {
+          "id": "a045",
+          "method": "GET",
+          "path": "/docs/example-codesandbox"
+        },
+        {
+          "id": "a046",
+          "method": "GET",
+          "path": "/docs/example-drag"
+        },
+        {
+          "id": "a047",
+          "method": "GET",
+          "path": "/docs/example-external"
+        },
+        {
+          "id": "a048",
+          "method": "GET",
+          "path": "/docs/example-findByText"
+        },
+        {
+          "id": "a049",
+          "method": "GET",
+          "path": "/docs/example-input-event"
+        },
+        {
+          "id": "a050",
+          "method": "GET",
+          "path": "/docs/example-reach-router"
+        },
+        {
+          "id": "a051",
+          "method": "GET",
+          "path": "/docs/example-react-context"
+        },
+        {
+          "id": "a052",
+          "method": "GET",
+          "path": "/docs/example-react-formik"
+        },
+        {
+          "id": "a053",
+          "method": "GET",
+          "path": "/docs/example-react-hooks-useReducer"
+        },
+        {
+          "id": "a054",
+          "method": "GET",
+          "path": "/docs/example-react-intl"
+        },
+        {
+          "id": "a055",
+          "method": "GET",
+          "path": "/docs/example-react-modal"
+        },
+        {
+          "id": "a056",
+          "method": "GET",
+          "path": "/docs/example-react-redux"
+        },
+        {
+          "id": "a057",
+          "method": "GET",
+          "path": "/docs/example-react-router"
+        },
+        {
+          "id": "a058",
+          "method": "GET",
+          "path": "/docs/example-react-transition-group"
+        },
+        {
+          "id": "a059",
+          "method": "GET",
+          "path": "/docs/example-update-props"
+        },
+        {
+          "id": "a060",
+          "method": "GET",
+          "path": "/docs/guide-disappearance"
+        },
+        {
+          "id": "a061",
+          "method": "GET",
+          "path": "/docs/guide-events"
+        },
+        {
+          "id": "a062",
+          "method": "GET",
+          "path": "/docs/guiding-principles"
+        },
+        {
+          "id": "a063",
+          "method": "GET",
+          "path": "/docs/learning"
+        },
+        {
+          "id": "a064",
+          "method": "GET",
+          "path": "/docs/marko-testing-library/api"
+        },
+        {
+          "id": "a065",
+          "method": "GET",
+          "path": "/docs/marko-testing-library/intro"
+        },
+        {
+          "id": "a066",
+          "method": "GET",
+          "path": "/docs/marko-testing-library/setup"
+        },
+        {
+          "id": "a067",
+          "method": "GET",
+          "path": "/docs/nightwatch-testing-library/intro"
+        },
+        {
+          "id": "a068",
+          "method": "GET",
+          "path": "/docs/no-such-page"
+        },
+        {
+          "id": "a069",
+          "method": "GET",
+          "path": "/docs/pptr-testing-library/intro"
+        },
+        {
+          "id": "a070",
+          "method": "GET",
+          "path": "/docs/preact-testing-library/api"
+        },
+        {
+          "id": "a071",
+          "method": "GET",
+          "path": "/docs/preact-testing-library/example"
+        },
+        {
+          "id": "a072",
+          "method": "GET",
+          "path": "/docs/preact-testing-library/intro"
+        },
+        {
+          "id": "a073",
+          "method": "GET",
+          "path": "/docs/preact-testing-library/learn"
+        },
+        {
+          "id": "a074",
+          "method": "GET",
+          "path": "/docs/queries/about"
+        },
+        {
+          "id": "a075",
+          "method": "GET",
+          "path": "/docs/queries/byalttext"
+        },
+        {
+          "id": "a076",
+          "method": "GET",
+          "path": "/docs/queries/bydisplayvalue"
+        },
+        {
+          "id": "a077",
+          "method": "GET",
+          "path": "/docs/queries/bylabeltext"
+        },
+        {
+          "id": "a078",
+          "method": "GET",
+          "path": "/docs/queries/byplaceholdertext"
+        },
+        {
+          "id": "a079",
+          "method": "GET",
+          "path": "/docs/queries/byrole"
+        },
+        {
+          "id": "a080",
+          "method": "GET",
+          "path": "/docs/queries/bytestid"
+        },
+        {
+          "id": "a081",
+          "method": "GET",
+          "path": "/docs/queries/bytext"
+        },
+        {
+          "id": "a082",
+          "method": "GET",
+          "path": "/docs/queries/bytitle"
+        },
+        {
+          "id": "a083",
+          "method": "GET",
+          "path": "/docs/qwik-testing-library/api"
+        },
+        {
+          "id": "a084",
+          "method": "GET",
+          "path": "/docs/qwik-testing-library/example"
+        },
+        {
+          "id": "a085",
+          "method": "GET",
+          "path": "/docs/qwik-testing-library/faq"
+        },
+        {
+          "id": "a086",
+          "method": "GET",
+          "path": "/docs/qwik-testing-library/intro"
+        },
+        {
+          "id": "a087",
+          "method": "GET",
+          "path": "/docs/qwik-testing-library/setup"
+        },
+        {
+          "id": "a088",
+          "method": "GET",
+          "path": "/docs/react-native-testing-library/example-intro"
+        },
+        {
+          "id": "a089",
+          "method": "GET",
+          "path": "/docs/react-native-testing-library/intro"
+        },
+        {
+          "id": "a090",
+          "method": "GET",
+          "path": "/docs/react-native-testing-library/setup"
+        },
+        {
+          "id": "a091",
+          "method": "GET",
+          "path": "/docs/react-testing-library/api"
+        },
+        {
+          "id": "a092",
+          "method": "GET",
+          "path": "/docs/react-testing-library/cheatsheet"
+        },
+        {
+          "id": "a093",
+          "method": "GET",
+          "path": "/docs/react-testing-library/example-intro"
+        },
+        {
+          "id": "a094",
+          "method": "GET",
+          "path": "/docs/react-testing-library/faq"
+        },
+        {
+          "id": "a095",
+          "method": "GET",
+          "path": "/docs/react-testing-library/intro"
+        },
+        {
+          "id": "a096",
+          "method": "GET",
+          "path": "/docs/react-testing-library/migrate-from-enzyme"
+        },
+        {
+          "id": "a097",
+          "method": "GET",
+          "path": "/docs/react-testing-library/setup"
+        },
+        {
+          "id": "a098",
+          "method": "GET",
+          "path": "/docs/recipes"
+        },
+        {
+          "id": "a099",
+          "method": "GET",
+          "path": "/docs/solid-testing-library/api"
+        },
+        {
+          "id": "a100",
+          "method": "GET",
+          "path": "/docs/solid-testing-library/intro"
+        },
+        {
+          "id": "a101",
+          "method": "GET",
+          "path": "/docs/svelte-testing-library/api"
+        },
+        {
+          "id": "a102",
+          "method": "GET",
+          "path": "/docs/svelte-testing-library/example"
+        },
+        {
+          "id": "a103",
+          "method": "GET",
+          "path": "/docs/svelte-testing-library/faq"
+        },
+        {
+          "id": "a104",
+          "method": "GET",
+          "path": "/docs/svelte-testing-library/intro"
+        },
+        {
+          "id": "a105",
+          "method": "GET",
+          "path": "/docs/svelte-testing-library/setup"
+        },
+        {
+          "id": "a106",
+          "method": "GET",
+          "path": "/docs/testcafe-testing-library/intro"
+        },
+        {
+          "id": "a107",
+          "method": "GET",
+          "path": "/docs/user-event/clipboard"
+        },
+        {
+          "id": "a108",
+          "method": "GET",
+          "path": "/docs/user-event/convenience"
+        },
+        {
+          "id": "a109",
+          "method": "GET",
+          "path": "/docs/user-event/install"
+        },
+        {
+          "id": "a110",
+          "method": "GET",
+          "path": "/docs/user-event/intro"
+        },
+        {
+          "id": "a111",
+          "method": "GET",
+          "path": "/docs/user-event/keyboard"
+        },
+        {
+          "id": "a112",
+          "method": "GET",
+          "path": "/docs/user-event/options"
+        },
+        {
+          "id": "a113",
+          "method": "GET",
+          "path": "/docs/user-event/pointer"
+        },
+        {
+          "id": "a114",
+          "method": "GET",
+          "path": "/docs/user-event/setup"
+        },
+        {
+          "id": "a115",
+          "method": "GET",
+          "path": "/docs/user-event/utility"
+        },
+        {
+          "id": "a116",
+          "method": "GET",
+          "path": "/docs/user-event/v13"
+        },
+        {
+          "id": "a117",
+          "method": "GET",
+          "path": "/docs/using-fake-timers"
+        },
+        {
+          "id": "a118",
+          "method": "GET",
+          "path": "/docs/vue-testing-library/api"
+        },
+        {
+          "id": "a119",
+          "method": "GET",
+          "path": "/docs/vue-testing-library/cheatsheet"
+        },
+        {
+          "id": "a120",
+          "method": "GET",
+          "path": "/docs/vue-testing-library/examples"
+        },
+        {
+          "id": "a121",
+          "method": "GET",
+          "path": "/docs/vue-testing-library/faq"
+        },
+        {
+          "id": "a122",
+          "method": "GET",
+          "path": "/docs/vue-testing-library/intro"
+        },
+        {
+          "id": "a123",
+          "method": "GET",
+          "path": "/docs/vue-testing-library/setup"
+        },
+        {
+          "id": "a124",
+          "method": "GET",
+          "path": "/docs/webdriverio-testing-library/intro"
+        },
+        {
+          "id": "a125",
+          "method": "GET",
+          "path": "/help"
+        },
+        {
+          "id": "a126",
+          "method": "GET",
+          "path": "/img/100-128x128.png"
+        },
+        {
+          "id": "a127",
+          "method": "GET",
+          "path": "/img/angular-128x128.png"
+        },
+        {
+          "id": "a128",
+          "method": "GET",
+          "path": "/img/atom-128x128.png"
+        },
+        {
+          "id": "a129",
+          "method": "GET",
+          "path": "/img/blog/award.jpg"
+        },
+        {
+          "id": "a130",
+          "method": "GET",
+          "path": "/img/bricks-128x128.png"
+        },
+        {
+          "id": "a131",
+          "method": "GET",
+          "path": "/img/check-128x128.png"
+        },
+        {
+          "id": "a132",
+          "method": "GET",
+          "path": "/img/construction-128x128.png"
+        },
+        {
+          "id": "a133",
+          "method": "GET",
+          "path": "/img/cypress-128x128.png"
+        },
+        {
+          "id": "a134",
+          "method": "GET",
+          "path": "/img/cypress-403x135.png"
+        },
+        {
+          "id": "a135",
+          "method": "GET",
+          "path": "/img/eslint-plugin-screenshot.png"
+        },
+        {
+          "id": "a136",
+          "method": "GET",
+          "path": "/img/favicon/favicon.png"
+        },
+        {
+          "id": "a137",
+          "method": "GET",
+          "path": "/img/goat-128x128.png"
+        },
+        {
+          "id": "a138",
+          "method": "GET",
+          "path": "/img/goat-32x32.png"
+        },
+        {
+          "id": "a139",
+          "method": "GET",
+          "path": "/img/goat-64x64.png"
+        },
+        {
+          "id": "a140",
+          "method": "GET",
+          "path": "/img/hammer-wrench-128x128.png"
+        },
+        {
+          "id": "a141",
+          "method": "GET",
+          "path": "/img/highest-satisfaction-638x574.png"
+        },
+        {
+          "id": "a142",
+          "method": "GET",
+          "path": "/img/impactful-contribution-award-399x544.png"
+        },
+        {
+          "id": "a143",
+          "method": "GET",
+          "path": "/img/interrobang-128x128.png"
+        },
+        {
+          "id": "a144",
+          "method": "GET",
+          "path": "/img/logo-large.png"
+        },
+        {
+          "id": "a145",
+          "method": "GET",
+          "path": "/img/nightwatch-128x128.png"
+        },
+        {
+          "id": "a146",
+          "method": "GET",
+          "path": "/img/octopus-128x128.png"
+        },
+        {
+          "id": "a147",
+          "method": "GET",
+          "path": "/img/octopus-32x32.png"
+        },
+        {
+          "id": "a148",
+          "method": "GET",
+          "path": "/img/octopus-64x64.png"
+        },
+        {
+          "id": "a149",
+          "method": "GET",
+          "path": "/img/preact-128x128.png"
+        },
+        {
+          "id": "a150",
+          "method": "GET",
+          "path": "/img/puppeteer-275x275.png"
+        },
+        {
+          "id": "a151",
+          "method": "GET",
+          "path": "/img/react-128x128.png"
+        },
+        {
+          "id": "a152",
+          "method": "GET",
+          "path": "/img/react-native-128x128.png"
+        },
+        {
+          "id": "a153",
+          "method": "GET",
+          "path": "/img/reason-200x200.png"
+        },
+        {
+          "id": "a154",
+          "method": "GET",
+          "path": "/img/star-128x128.png"
+        },
+        {
+          "id": "a155",
+          "method": "GET",
+          "path": "/img/stickers/angular-testing-library.pdf"
+        },
+        {
+          "id": "a156",
+          "method": "GET",
+          "path": "/img/stickers/cypress-testing-library.pdf"
+        },
+        {
+          "id": "a157",
+          "method": "GET",
+          "path": "/img/stickers/jest-dom.pdf"
+        },
+        {
+          "id": "a158",
+          "method": "GET",
+          "path": "/img/stickers/jest-native.pdf"
+        },
+        {
+          "id": "a159",
+          "method": "GET",
+          "path": "/img/stickers/native-testing-library.pdf"
+        },
+        {
+          "id": "a160",
+          "method": "GET",
+          "path": "/img/stickers/react-hooks-testing-library.pdf"
+        },
+        {
+          "id": "a161",
+          "method": "GET",
+          "path": "/img/stickers/react-testing-library.pdf"
+        },
+        {
+          "id": "a162",
+          "method": "GET",
+          "path": "/img/stickers/svelte-testing-library.pdf"
+        },
+        {
+          "id": "a163",
+          "method": "GET",
+          "path": "/img/stickers/testcafe-testing-library.pdf"
+        },
+        {
+          "id": "a164",
+          "method": "GET",
+          "path": "/img/stickers/testing-library.pdf"
+        },
+        {
+          "id": "a165",
+          "method": "GET",
+          "path": "/img/stickers/vue-testing-library.pdf"
+        },
+        {
+          "id": "a166",
+          "method": "GET",
+          "path": "/img/svelte-logo.png"
+        },
+        {
+          "id": "a167",
+          "method": "GET",
+          "path": "/img/tada-128x128.png"
+        },
+        {
+          "id": "a168",
+          "method": "GET",
+          "path": "/img/testcafe-128x128.jpg"
+        },
+        {
+          "id": "a169",
+          "method": "GET",
+          "path": "/img/testingjavascript.jpg"
+        },
+        {
+          "id": "a170",
+          "method": "GET",
+          "path": "/img/trophy-128x128.png"
+        },
+        {
+          "id": "a171",
+          "method": "GET",
+          "path": "/img/users/autodesk.svg"
+        },
+        {
+          "id": "a172",
+          "method": "GET",
+          "path": "/img/users/coches.svg"
+        },
+        {
+          "id": "a173",
+          "method": "GET",
+          "path": "/img/users/codecademy.svg"
+        },
+        {
+          "id": "a174",
+          "method": "GET",
+          "path": "/img/users/expediagroup.svg"
+        },
+        {
+          "id": "a175",
+          "method": "GET",
+          "path": "/img/users/facebook-open-source.png"
+        },
+        {
+          "id": "a176",
+          "method": "GET",
+          "path": "/img/users/fotocasa.svg"
+        },
+        {
+          "id": "a177",
+          "method": "GET",
+          "path": "/img/users/global-cto-forum.svg"
+        },
+        {
+          "id": "a178",
+          "method": "GET",
+          "path": "/img/users/gusto.svg"
+        },
+        {
+          "id": "a179",
+          "method": "GET",
+          "path": "/img/users/habitaclia.svg"
+        },
+        {
+          "id": "a180",
+          "method": "GET",
+          "path": "/img/users/ifood.png"
+        },
+        {
+          "id": "a181",
+          "method": "GET",
+          "path": "/img/users/infojobs.svg"
+        },
+        {
+          "id": "a182",
+          "method": "GET",
+          "path": "/img/users/intellihr.svg"
+        },
+        {
+          "id": "a183",
+          "method": "GET",
+          "path": "/img/users/milanuncios.svg"
+        },
+        {
+          "id": "a184",
+          "method": "GET",
+          "path": "/img/users/parsleyhealth.svg"
+        },
+        {
+          "id": "a185",
+          "method": "GET",
+          "path": "/img/users/paypal.svg"
+        },
+        {
+          "id": "a186",
+          "method": "GET",
+          "path": "/img/users/quizlet.svg"
+        },
+        {
+          "id": "a187",
+          "method": "GET",
+          "path": "/img/users/radity.svg"
+        },
+        {
+          "id": "a188",
+          "method": "GET",
+          "path": "/img/users/sui.svg"
+        },
+        {
+          "id": "a189",
+          "method": "GET",
+          "path": "/img/users/sunhat.svg"
+        },
+        {
+          "id": "a190",
+          "method": "GET",
+          "path": "/img/users/sweepbright.svg"
+        },
+        {
+          "id": "a191",
+          "method": "GET",
+          "path": "/img/users/testsigma.svg"
+        },
+        {
+          "id": "a192",
+          "method": "GET",
+          "path": "/img/users/tiller.svg"
+        },
+        {
+          "id": "a193",
+          "method": "GET",
+          "path": "/img/users/travelperk.svg"
+        },
+        {
+          "id": "a194",
+          "method": "GET",
+          "path": "/img/users/velopayments.svg"
+        },
+        {
+          "id": "a195",
+          "method": "GET",
+          "path": "/img/users/walmart.png"
+        },
+        {
+          "id": "a196",
+          "method": "GET",
+          "path": "/img/users/wix.svg"
+        },
+        {
+          "id": "a197",
+          "method": "GET",
+          "path": "/img/users/zup.png"
+        },
+        {
+          "id": "a198",
+          "method": "GET",
+          "path": "/img/vs-128x128.png"
+        },
+        {
+          "id": "a199",
+          "method": "GET",
+          "path": "/img/vue-400x400.png"
+        },
+        {
+          "id": "a200",
+          "method": "GET",
+          "path": "/img/warning-128x128.png"
+        },
+        {
+          "id": "a201",
+          "method": "GET",
+          "path": "/img/wrench-128x128.png"
+        },
+        {
+          "id": "a202",
+          "method": "GET",
+          "path": "/img/x-128x128.png"
+        },
+        {
+          "id": "a203",
+          "method": "GET",
+          "path": "/no-such-page"
+        },
+        {
+          "id": "a204",
+          "method": "GET",
+          "path": "/opensearch.xml"
+        },
+        {
+          "id": "a205",
+          "method": "GET",
+          "path": "/search"
+        },
+        {
+          "id": "a206",
+          "method": "GET",
+          "path": "/sitemap.xml"
+        },
+        {
+          "id": "a207",
+          "method": "GET",
+          "path": "/users"
+        }
+      ]
+    }
+  ],
+  "probes": {
+    "enabled": false
+  },
+  "matrix": {
+    "enabled": false
+  },
+  "normalise": {
+    "headers": [
+      "content-type",
+      "location"
+    ],
+    "body": {
+      "ids": false,
+      "timestamps": false,
+      "tokens": false,
+      "uuids": false,
+      "captured": false
+    },
+    "commands": [
+      {
+        "id": "page-facts",
+        "command": "node ./page-facts.mjs"
+      }
+    ]
+  },
+  "noiseRuns": 1,
+  "timeoutMs": 30000
+}

@@ -1,0 +1,11 @@
+{
+  "schema": 0,
+  "id": "docusaurus-to-starlight",
+  "title": "Testing Library docs: Docusaurus 2 to Astro Starlight (static output), every address",
+  "pack": "docusaurus-to-starlight",
+  "config": "../../packs/docusaurus-to-starlight/examples/testing-library-docs/testing-library-docs.api.json",
+  "newImage": "rwa-docusaurus-starlight",
+  "portDir": "../../packs/docusaurus-to-starlight/examples/testing-library-docs/port",
+  "outDir": "results",
+  "failOn": "any"
+}

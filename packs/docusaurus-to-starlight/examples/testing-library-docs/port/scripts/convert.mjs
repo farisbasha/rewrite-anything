@@ -286,6 +286,7 @@ for (const file of walk(path.join(original, 'blog')).filter((f) => /\.mdx?$/.tes
     // blog.01: the address is /blog/YYYY/MM/DD/<rest of the file name>
     url: `/blog/${m[1]}/${m[2]}/${m[3]}/${data.slug ?? m[4]}`,
     date: `${m[1]}-${m[2]}-${m[3]}T00:00:00.000Z`,
+    description: data.description,
     author: data.author,
     authorURL: data.authorURL,
     authorImageURL: data.authorImageURL,

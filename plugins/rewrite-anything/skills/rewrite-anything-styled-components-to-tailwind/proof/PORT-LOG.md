@@ -36,6 +36,24 @@ found a difference, add one entry. Then turn the entries that will happen again 
   Rules: `style.06`, `style.09`, `style.08`.
 - 7. Before the port: the radio is drawn by the label's `::before` and `::after`, reached through `input[type='radio']:checked + label`;
   the input itself is 0 x 0 and transparent. Rules: `style.07`, `cascade.04`.
+- 8. Port: the original's radio `&::after` declares `display: none;` and then `display: inline-block;` in one block, so the dot is
+  always drawn, in the background colour until the radio is checked. The port draws it always (`Radio/index.tsx`). New rule: `style.13`.
+- 9. Port: `createGlobalStyle` sizes every `.icon`, and the only places that write `class="icon"` are the SVG files the components
+  import as React components. Moved to `@layer base`, the rule is dropped unless the SVGs are in `content` ("only be included in your
+  compiled CSS if those styles are actually used", Tailwind v3 adding-custom-styles). The port's `content` lists `svg`. New rule: `build.07`.
+- 10. Port: react-scripts 5.0.1 already depends on `tailwindcss@^3.0.2` (3.0.23 in the original's lockfile). The port adds 3.4.19 and
+  pins it in `resolutions`; its `yarn.lock` has one copy (the range `^3.0.2` resolves to 3.4.19). Of the 1,448 lockfile entries the
+  original and the port share, that is the only version that differs. New rule: `build.08`; `build.05` confirmed.
+- 11. Port: the port's `package.json` drops the template's test, lint, commit and generator tools (Jest helpers, stylelint,
+  plop, husky, ...) with styled-components; none of them is in the built application and the proof does not compare them
+  (PREREG "Not compared"). Every runtime dependency keeps its version. Rules: `build.04`, `done-when.04`.
+- 12. Port: the nav bar's background is computed from the theme at render time with alpha 0.75 (`rgba$1,0.75)`), a second case of
+  `theme.05`; the port adds `--background-nav` per theme. Rule: `theme.05` confirmed.
+- 13. Proof: the first complete hosted run of the port as first written,
+  [51235853961](https://github.com/farisbasha/rewrite-anything/actions/runs/51235853961) (branch `sc-tailwind-port`), passed 24 of
+  24: structure, replica at the noise floor (0 px) and console, 0 differing pixels in every state at both viewports. Nothing in the
+  port was changed after it. A check that the run compared the Tailwind build: its built CSS has `.pl-\[1\.375rem\]` and the `--tw-*`
+  variables, and no `data-styled` attribute or styled-components runtime is in the bundle.
 
 ## Turned into rules
 
@@ -55,6 +73,9 @@ found a difference, add one entry. Then turn the entries that will happen again 
 - style.08: from entry 6
 - style.07: from entry 7
 - cascade.04: from entry 7
+- style.13: from entry 8
+- build.07: from entry 9
+- build.08: from entry 10
 
 ## Not turned into rules
 

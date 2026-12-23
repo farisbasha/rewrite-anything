@@ -3776,8 +3776,9 @@ deletes. `docs/api-proofs.md` in the rewrite-anything repository describes the h
 
 Same capture and compare loop as `packs/vue-to-react/SKILL.md`; this file keeps what is specific to styled-components and Tailwind.
 
-Status: one application pre-registered, the React Boilerplate CRA template (MIT), in `proof/PREREG.md`. The pack's status comes from
-the proof ledger (`rwa ledger show styled-components-to-tailwind`), not from this file.
+Status: one application, the React Boilerplate CRA template (MIT), pre-registered in `proof/PREREG.md` and ported to Tailwind CSS
+3.4; its hosted preview passed 24 of 24 (`proof/README.md`). The pack's status comes from the proof ledger
+(`rwa ledger show styled-components-to-tailwind`), not from this file.
 
 Requirements: Node 20+, Chrome or Chromium (`CHROME_BIN`), the original's own build tools. Run `npx rewrite-anything doctor`.
 
@@ -3817,10 +3818,10 @@ Ids are short; the full id is `styled-components-to-tailwind/<id>`. Cite them in
 | [checklists/done-when.md](checklists/done-when.md) | prove, signoff | all | `done-when.*` (5) |
 | [checklists/per-unit.md](checklists/per-unit.md) | port, fix | all | `per-unit.*` (8) |
 | [checklists/pre-port.md](checklists/pre-port.md) | plan, scaffold | all | `pre-port.*` (7) |
-| [mappings/styles.md](mappings/styles.md) | port, fix | styles | `style.*` (12) |
+| [mappings/styles.md](mappings/styles.md) | port, fix | styles | `style.*` (13) |
 | [mappings/theme.md](mappings/theme.md) | scaffold, port, fix | theme | `theme.*` (8) |
 | [mappings/cascade.md](mappings/cascade.md) | scaffold, port, fix | cascade | `cascade.*` (5) |
-| [mappings/build.md](mappings/build.md) | scaffold, port | build | `build.*` (6) |
+| [mappings/build.md](mappings/build.md) | scaffold, port | build | `build.*` (8) |
 | [mappings/not-exercised.md](mappings/not-exercised.md) | plan, port | all | `docs.*` (5), docs only |
 
 ## What the check cannot see

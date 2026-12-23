@@ -1,0 +1,7 @@
+{
+  "title": "Docusaurus to Astro Starlight",
+  "subtitle": "TODO(pack): one line, what this pack proves",
+  "from": { "label": "Docusaurus" },
+  "to": { "label": "Astro Starlight" },
+  "example": "TODO(pack): name of the sample the proof ran on"
+}

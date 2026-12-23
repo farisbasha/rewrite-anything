@@ -1,0 +1,43 @@
+# From the wanted catalogue (packs/wanted.yaml, entry docusaurus-to-starlight): Starlight ships less client JavaScript for documentation pages.
+# Proof: web. Difficulty S: MDX docs carry over; sidebars, admonitions and custom React pages need porting.
+# Pack manifest, schema v0 (src/core/schema/pack.v0.json). Packs hold knowledge, never engine code.
+# Run `rwa pack check packs/docusaurus-to-starlight` after every change. Each unfinished marker is a warning until you remove it.
+schema_version: 0
+id: docusaurus-to-starlight
+title: "Docusaurus to Astro Starlight"
+mode: app
+from:
+  framework: docusaurus
+  tested_versions: ["Docusaurus 2.0.1 (preset-classic, theme-search-algolia, remark-plugin-npm2yarn), React 16.13.1, MDX 1.6.22, built on Node 22", "headless Chrome (desktop 1280 x 900 and phone 384 x 762)"]
+to:
+  framework: starlight
+  platform: web
+  tested_versions: ["Astro 7.5 with @astrojs/starlight 0.43, static output, Node 22.24 (versions fixed by the port's lockfile)", "headless Chrome (same build as the original)"]
+profiles: []
+driver: web
+comparator: structural
+maintainers:
+  - farisbasha
+targets_schema:
+  proof_report: 0
+entry:
+  skill: SKILL.md
+  poster: poster.json
+examples:
+  licence: MIT
+  source: https://github.com/testing-library/testing-library-docs
+commands:
+  - run: npx rewrite-anything doctor
+    purpose: Check the machine before the first port.
+  - run: npx rewrite-anything detect .
+    purpose: Confirm the site is Docusaurus and list its features (blog, Algolia search, versioned docs, i18n).
+  - run: node packs/docusaurus-to-starlight/examples/testing-library-docs/addresses.mjs <original-build> urls.json
+    purpose: List every address the original's build answers (pages, feeds, sitemap, static files, two unknown addresses).
+  - run: node packs/docusaurus-to-starlight/examples/testing-library-docs/page-facts.mjs --file <page.html>
+    purpose: Print the facts the content proof compares for one built page (title, headings and ids, links, code, admonitions, tabs, sidebar, text).
+  - run: scripts/api-proof/run.sh examples/api-docusaurus-to-starlight out
+    purpose: The content proof, every address of the original asked of both builds (Docker, Linux).
+  - run: RWA=$PWD/dist/src/cli.js packs/docusaurus-to-starlight/examples/testing-library-docs/gate.sh <workdir>
+    purpose: The web proof, both viewports, structure and pixels against the original captured twice.
+# Status is never typed here: it is computed from the proof ledger (docs/proof-ledger.md).
+proof: {}

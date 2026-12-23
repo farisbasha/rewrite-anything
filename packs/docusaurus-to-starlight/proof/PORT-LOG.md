@@ -106,6 +106,12 @@ was built on the lane's own machine.
     lines (`known.03`), MDX 1 reading `By*, query[All]By*` as emphasis where CommonMark does not (`known.04`), and the Algolia logo
     link of `/search` (`known.05`).
 
+21. The first planted-defect run (api-mutants 51408807886) could not plant `heading-ids-changed`: Astro 7's default Markdown
+    processor is Sätteri, and `markdown.rehypePlugins` needs the old `unified` processor (`@astrojs/markdown-remark`, not
+    installed). The build stopped with that message. A Markdown plugin for this port is a Sätteri hast plugin
+    (`markdown.processor: satteri({ hastPlugins })` from `@astrojs/markdown-satteri`); Astro's own heading-ids plugin keeps an id
+    a plugin set before it (`satteri-processor.js`, `createHeadingIdsPlugin`). The defect is planted that way now (`links.05`).
+
 ## Turned into rules
 
 - addresses.01: from entry 1

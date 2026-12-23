@@ -36,10 +36,10 @@
     },
     {
       "id": "heading-ids-changed",
-      "defect": "Heading ids written by another slugger (hyphens become underscores).",
+      "defect": "Heading ids written by another slugger (non-alphanumerics become underscores), a Sätteri hast plugin that runs before Astro's own heading ids.",
       "file": "astro.config.mjs",
       "old": "  markdown: { smartypants: false },",
-      "new": "  markdown: { smartypants: false, rehypePlugins: [() => (tree) => { const walk = (n) => { if (/^h[2-6]$/.test(n.tagName ?? '') && n.properties?.id) n.properties.id = String(n.properties.id).replace(/-/g, '_'); for (const k of n.children ?? []) walk(k); }; walk(tree); }] },",
+      "new": "  markdown: { smartypants: false, processor: (await import('@astrojs/markdown-satteri')).satteri({ hastPlugins: [{ name: 'other-slugger', element: { filter: ['h2', 'h3', 'h4', 'h5', 'h6'], visit(node, ctx) { ctx.setProperty(node, 'id', ctx.textContent(node).toLowerCase().trim().replace(/[^a-z0-9]+/g, '_')); } } }] }) },",
       "expectedCaught": true
     },
     {

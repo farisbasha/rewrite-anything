@@ -108,6 +108,9 @@ The lumen blog (Gatsby 5.14.6, `e112818`) to Astro 7.5 as a static site. Written
     The same port judged by the judge of PR #971 (link names from `alt`, never from `<noscript>`): run
     [51276172993](https://github.com/farisbasha/rewrite-anything/actions/runs/51276172993), structure still fails the same 24
     results; the link findings are gone, GatsbyImage's sizer image (`aria-hidden`, `role="presentation"`) still counts as an image.
+    Planted defects, run [51279071063](https://github.com/farisbasha/rewrite-anything/actions/runs/51279071063) (same commit):
+    9 caught by a comparator (w-no-tags now on `post-footer`, w-avatar-square on both viewports), 1 by the capture stopping,
+    none missed (DEFECTS.md).
 
 ## Turned into rules
 

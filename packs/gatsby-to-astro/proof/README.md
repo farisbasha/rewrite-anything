@@ -22,8 +22,9 @@ got there: [PORT-LOG.md](PORT-LOG.md).
 Passing all three: `post-footer` on both viewports and `post-no-tags` on the desktop. Every other result fails for one of the two
 known differences below: the avatar markup (structure, the 12 states with the sidebar on both viewports, 24 results) and the
 markdown photograph (pixels, inside the photograph only: 1 to 29 px on 5 desktop results, 970 to 6,796 px on 4 phone results).
-The earlier 9 px of the desktop tag list are gone (PORT-LOG.md, entry 18). Planted defects: [DEFECTS.md](DEFECTS.md). The pack
-stays experimental.
+The earlier 9 px of the desktop tag list are gone (PORT-LOG.md, entry 18). Planted defects ([DEFECTS.md](DEFECTS.md), run
+[51279071063](https://github.com/farisbasha/rewrite-anything/actions/runs/51279071063)): 9 of 10 caught by a comparator, 1 by the
+capture stopping, none missed. The pack stays experimental.
 
 Earlier: run [51205082803](https://github.com/farisbasha/rewrite-anything/actions/runs/51205082803) (16 states), 0 of 32: structure
 8, pixels 21, console 32.

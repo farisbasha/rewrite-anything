@@ -27,7 +27,11 @@ The original runs Mongoose 4.4.10 on MongoDB 3.4.24 and the port Prisma 6.19.3 o
 two earlier branch runs failed: 51348480748 never started the port's database (PORT-LOG entry 10) and 51349929765 passed
 453 of 457 (a 12-character comment id, PORT-LOG entry 11).
 
-Planted defects: see [DEFECTS.md](DEFECTS.md).
+Planted defects: **12 of 15 caught** in hosted run
+[51354520606](https://github.com/farisbasha/rewrite-anything/actions/runs/51354520606). Two misses were predicted
+(`updatedAt` not refreshed, upper-case ids: both masked). `negative-limit-passed` was predicted caught and is missed,
+because the planted patch did not change behaviour; `created-at-whole-seconds` was predicted missed and is caught.
+Details in [DEFECTS.md](DEFECTS.md).
 
 ## Not covered
 

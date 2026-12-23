@@ -1,6 +1,6 @@
 {
   "schema": "rewrite-anything/api-findings@0",
-  "generated": "2026-12-22T05:54:09.535Z",
+  "generated": "2026-12-23T00:56:11.363Z",
   "title": "RealWorld (Conduit): FastAPI (pydantic 1) to Axum 0.8",
   "verdict": "pass",
   "old": {
@@ -12,7 +12,7 @@
     "baseUrl": "http://127.0.0.1:18362"
   },
   "totals": {
-    "requests": 988,
+    "requests": 1054,
     "findings": {
       "high": 0,
       "medium": 0,
@@ -24,7 +24,7 @@
   },
   "noiseFloor": {
     "runs": 1,
-    "total": 988,
+    "total": 1054,
     "differing": 0,
     "steps": [],
     "ids": []
@@ -65,52 +65,52 @@
       {
         "table": "users",
         "old": {
-          "raw": 38,
-          "live": 38,
+          "raw": 40,
+          "live": 40,
           "softDeleted": 0
         },
         "new": {
-          "raw": 38,
-          "live": 38,
+          "raw": 40,
+          "live": 40,
           "softDeleted": 0
         }
       },
       {
         "table": "articles",
         "old": {
-          "raw": 19,
-          "live": 19,
+          "raw": 40,
+          "live": 40,
           "softDeleted": 0
         },
         "new": {
-          "raw": 19,
-          "live": 19,
+          "raw": 40,
+          "live": 40,
           "softDeleted": 0
         }
       },
       {
         "table": "comments",
         "old": {
-          "raw": 4,
-          "live": 4,
+          "raw": 7,
+          "live": 7,
           "softDeleted": 0
         },
         "new": {
-          "raw": 4,
-          "live": 4,
+          "raw": 7,
+          "live": 7,
           "softDeleted": 0
         }
       },
       {
         "table": "follows",
         "old": {
-          "raw": 3,
-          "live": 3,
+          "raw": 4,
+          "live": 4,
           "softDeleted": 0
         },
         "new": {
-          "raw": 3,
-          "live": 3,
+          "raw": 4,
+          "live": 4,
           "softDeleted": 0
         }
       },
@@ -130,13 +130,13 @@
       {
         "table": "tags",
         "old": {
-          "raw": 24,
-          "live": 24,
+          "raw": 25,
+          "live": 25,
           "softDeleted": 0
         },
         "new": {
-          "raw": 24,
-          "live": 24,
+          "raw": 25,
+          "live": 25,
           "softDeleted": 0
         }
       }
@@ -149,13 +149,13 @@
       },
       {
         "name": "article_ids",
-        "old": 32,
-        "new": 32
+        "old": 53,
+        "new": 53
       },
       {
         "name": "comment_ids",
-        "old": 11,
-        "new": 11
+        "old": 14,
+        "new": 14
       }
     ]
   },
@@ -853,6 +853,42 @@
       {
         "endpoint": "GET /api/articles/{{slug_ord1}}",
         "step": "edges/fav-02-get-favorited",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/articles/{{slug_lst21}}/comments",
+        "step": "lists/cmt-04-list",
         "cells": {
           "anon": {
             "old": {

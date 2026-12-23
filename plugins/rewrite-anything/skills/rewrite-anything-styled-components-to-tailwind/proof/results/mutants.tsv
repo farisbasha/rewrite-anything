@@ -1,0 +1,16 @@
+mutant	states	structural	pixel-default	pixel-strict	console
+control-unchanged	home home-dark home-light home-de repos-not-found repos-empty repos-server-error repos-network-error repos-username-empty not-found not-found-link not-found-dark	pass	pass	pass	pass
+preflight-on	home	fail	fail	fail	pass
+title-text-3xl	home	fail	fail	fail	pass
+as-prop-dropped	home	pass	pass	pass	pass
+nav-icon-margin	home	fail	fail	fail	pass
+label-margin-global	home	pass	pass	pass	pass
+odd-rows-even	home	pass	pass	pass	pass
+radio-padding-rounded	home-light	fail	fail	fail	pass
+radio-dot-no-content	home-light	pass	fail	fail	pass
+dark-class-missing	home-dark	fail	fail	fail	pass
+dark-variant-row	home-dark	fail	fail	fail	pass
+body-bg-fixed	home-dark	fail	fail	fail	pass
+theme-not-restored	not-found-dark	fail	fail	fail	pass
+error-text-secondary	repos-not-found	pass	fail	fail	pass
+notfound-span-size	not-found	fail	fail	fail	pass

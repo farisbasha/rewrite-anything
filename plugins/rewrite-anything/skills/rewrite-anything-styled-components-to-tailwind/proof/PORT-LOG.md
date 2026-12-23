@@ -54,6 +54,13 @@ found a difference, add one entry. Then turn the entries that will happen again 
   24: structure, replica at the noise floor (0 px) and console, 0 differing pixels in every state at both viewports. Nothing in the
   port was changed after it. A check that the run compared the Tailwind build: its built CSS has `.pl-\[1\.375rem\]` and the `--tw-*`
   variables, and no `data-styled` attribute or styled-components runtime is in the bundle.
+- 14. Planted defects: the first hosted run of `mutants.sh` (51238367791) captured the port copies without the mock API (the proof's
+  `capture.sh` starts it; the script called `rwa web capture` directly), so the control row failed and no row could be read.
+  `mutants.sh` now starts the mock API on the port `web-proof.json` names; run 51242018971: the control passes, 11 of 14 caught.
+- 15. Planted defects: `as-prop-dropped` (the Features title as `h1` instead of `h2`, same classes) passed every check although the
+  element tree records the tag (`kind`); a lost `as` prop is only seen by the structure check when it changes the look. The rule
+  `style.09` stays; the gap is reported to the maintainers, the judge is not changed here. Two more misses are elements below the
+  first screen of `home` (DEFECTS.md).
 
 ## Turned into rules
 
@@ -79,4 +86,5 @@ found a difference, add one entry. Then turn the entries that will happen again 
 
 ## Not turned into rules
 
+- Entry 14 is a mistake in this proof's defect script, fixed there; entry 15 is about the judge, not the pair.
 - The one-line change of the API address in `saga.ts` on both sides is setup of this proof, not a rule of the pair.

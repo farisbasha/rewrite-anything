@@ -2,6 +2,7 @@
 
 import logging
 from contextlib import asynccontextmanager
+from urllib.parse import urlsplit
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -66,6 +67,20 @@ def patch_vary(response: Response, name: str) -> None:
     response.headers["Vary"] = ", ".join([*names, name])
 
 
+# django-cors-headers 4.3.1 `corsheaders/defaults.py`; the original's settings change neither list nor the max age
+CORS_ALLOW_HEADERS = ("accept", "authorization", "content-type", "user-agent", "x-csrftoken", "x-requested-with")
+CORS_ALLOW_METHODS = ("DELETE", "GET", "OPTIONS", "PATCH", "POST", "PUT")
+
+
+def valid_origin(origin: str) -> bool:
+    """`add_response_headers` skips the CORS headers when `urlsplit(origin)` raises `ValueError`."""
+    try:
+        urlsplit(origin)
+    except ValueError:
+        return False
+    return True
+
+
 @app.middleware("http")
 async def django_middleware(request: Request, call_next) -> Response:
     """The response half of the original's `MIDDLEWARE` (config/settings.py), on every answer, 404/405/500 pages
@@ -75,18 +90,31 @@ async def django_middleware(request: Request, call_next) -> Response:
     - `XFrameOptionsMiddleware`: `X-Frame-Options: DENY`; `SecurityMiddleware`: `X-Content-Type-Options: nosniff`,
       `Referrer-Policy: same-origin`, `Cross-Origin-Opener-Policy: same-origin` (Django 5.2 defaults), each only when
       the answer does not have it (`setdefault`).
-    - `CorsMiddleware` (django-cors-headers, `CORS_ORIGIN_ALLOW_ALL = True`): `Vary: origin` always,
-      `Access-Control-Allow-Origin: *` when the request has an `Origin`. Starlette's `CORSMiddleware` sends neither
-      `Vary` for `*` nor anything without an `Origin`.
+    - `CorsMiddleware` (django-cors-headers 4.3.1, `CORS_ORIGIN_ALLOW_ALL = True`, every other setting at its
+      default), placed after `XFrameOptionsMiddleware`, so the headers above still apply to its answers:
+      `check_preflight` answers any OPTIONS with `Access-Control-Request-Method` itself, on every path, with an empty
+      200 (`HttpResponse`, `text/html; charset=utf-8`) before routing; `add_response_headers` patches `Vary: origin`
+      on every answer and, when the request has a non-empty `Origin`, sets `Access-Control-Allow-Origin: *` and, on
+      any OPTIONS (a 405 included), the default allowed headers and methods and `Access-Control-Max-Age: 86400`.
+      Starlette's `CORSMiddleware` sends no `Vary` for `*`, nothing without an `Origin` and no CORS headers on an
+      OPTIONS that is not a preflight, so this is written out.
     """
-    try:
-        response = await call_next(request)
-    except Exception as exc:  # Starlette's Exception handler runs outside this middleware; Django's 500 page is inside
-        log.error("unhandled %s: %s", type(exc).__name__, exc)
-        response = render(server_error(), request)
+    if request.method == "OPTIONS" and "access-control-request-method" in request.headers:
+        response = html_response("", 200)
+    else:
+        try:
+            response = await call_next(request)
+        except Exception as exc:  # Starlette's Exception handler runs outside this middleware; Django's 500 is inside
+            log.error("unhandled %s: %s", type(exc).__name__, exc)
+            response = render(server_error(), request)
     patch_vary(response, "origin")
-    if "origin" in request.headers:
-        response.headers.setdefault("Access-Control-Allow-Origin", "*")
+    origin = request.headers.get("origin")
+    if origin and valid_origin(origin):
+        response.headers["Access-Control-Allow-Origin"] = "*"
+        if request.method == "OPTIONS":
+            response.headers["Access-Control-Allow-Headers"] = ", ".join(CORS_ALLOW_HEADERS)
+            response.headers["Access-Control-Allow-Methods"] = ", ".join(CORS_ALLOW_METHODS)
+            response.headers["Access-Control-Max-Age"] = "86400"
     if getattr(request.state, "session_accessed", False):
         patch_vary(response, "Cookie")
     for name, value in (

@@ -8,7 +8,10 @@ Status: experimental. The port is in [port/](port) (Astro 7.5, the original's Re
 island). Hosted run [51279064711](https://github.com/farisbasha/rewrite-anything/actions/runs/51279064711): **3 of 34** results
 pass all three checks (structure 10 of 34, pixels 25 of 34, console 34 of 34); the two known differences behind it, GatsbyImage's
 markup and the re-encoded photographs, are in [proof/README.md](../../proof/README.md). Planted defects:
-[proof/DEFECTS.md](../../proof/DEFECTS.md) (9 of 10 caught by a comparator, 1 by the capture stopping, none missed). The ledger decides (`rwa ledger show gatsby-to-astro`).
+[proof/DEFECTS.md](../../proof/DEFECTS.md) (9 of 10 caught by a comparator, 1 by the capture stopping, none missed). The API proof of every address
+([examples/api-gatsby-to-astro](../../../../examples/api-gatsby-to-astro), pre-registration amendment 2) answers 2 of 103 on the
+branch (the image addresses, the manifest and icons, the pages that name them, the feed). The ledger decides
+(`rwa ledger show gatsby-to-astro`).
 
 ## What is compared
 

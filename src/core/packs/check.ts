@@ -100,6 +100,7 @@ export const PLACEHOLDER_HANDLE = 'your-github-handle';
 const WARN_BYTES = 1_000_000;
 const MAX_BYTES = 5_000_000;
 const SCRIPT_EXT = /\.(sh|bash|zsh|js|mjs|cjs|ts|py|rb|php|ps1|bat|cmd)$/i;
+const LOGO_EXT = /\.(svg|png|jpe?g|gif|webp|avif|ico|bmp|tiff?|pdf|ai|eps|psd|sketch|fig)$/i;
 const SCRIPT_OK_DIRS = new Set(['snippets', 'examples']);
 export const PERMISSIVE = new Set([
   'mit',
@@ -260,7 +261,8 @@ export function checkPack(dir: string, opts: CheckOptions = {}): PackCheckResult
         'packs hold knowledge, not code: scripts belong in snippets/ or examples/',
         r,
       );
-    if (/(^|[-_./])(logo|wordmark|brandmark)([-_.]|$)/i.test(path.basename(r)))
+    // a picture or a design file named like a logo; a component such as `Logo.vue` that draws one from data is code, not a logo
+    if (/(^|[-_./])(logo|wordmark|brandmark)([-_.]|$)/i.test(path.basename(r)) && LOGO_EXT.test(r))
       add('warn', 'logo', 'looks like a logo: packs must not include third-party logos', r);
   }
   if (bytes > MAX_BYTES) add('error', 'too-large', `pack is ${(bytes / 1e6).toFixed(1)} MB; the cap is 5 MB`);

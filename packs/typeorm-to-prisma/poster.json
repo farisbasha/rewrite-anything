@@ -1,0 +1,7 @@
+{
+  "title": "TypeORM to Prisma",
+  "subtitle": "TODO(pack): one line, what this pack proves",
+  "from": { "label": "TypeORM" },
+  "to": { "label": "Prisma" },
+  "status": "experimental"
+}

@@ -1,0 +1,1479 @@
+{
+  "title": "nestjs-boilerplate: TypeORM 0.3 to Prisma ORM 8 (NestJS 11, PostgreSQL 17)",
+  "outDir": "results",
+  "old": {
+    "name": "typeorm",
+    "baseUrl": "http://127.0.0.1:18411",
+    "reset": "${PAIR_DIR}/rig/rig.sh reset old >/dev/null",
+    "ready": {
+      "path": "/",
+      "timeoutMs": 120000
+    }
+  },
+  "new": {
+    "name": "prisma",
+    "baseUrl": "http://127.0.0.1:18412",
+    "reset": "${PAIR_DIR}/rig/rig.sh reset new >/dev/null",
+    "ready": {
+      "path": "/",
+      "timeoutMs": 120000
+    }
+  },
+  "corpus": [
+    {
+      "kind": "requests",
+      "requests": [
+        {
+          "id": "auth/register-01-ann",
+          "method": "POST",
+          "path": "/api/v1/auth/email/register",
+          "json": {
+            "email": "ann@example.com",
+            "password": "secret1",
+            "firstName": "Ann",
+            "lastName": "Lee"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/register-02-bob",
+          "method": "POST",
+          "path": "/api/v1/auth/email/register",
+          "json": {
+            "email": "bob@example.com",
+            "password": "secret1",
+            "firstName": "Bob",
+            "lastName": "Ray"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/register-03-duplicate",
+          "method": "POST",
+          "path": "/api/v1/auth/email/register",
+          "json": {
+            "email": "ann@example.com",
+            "password": "secret1",
+            "firstName": "Ann",
+            "lastName": "Lee"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/register-04-mixed-case-and-role",
+          "method": "POST",
+          "path": "/api/v1/auth/email/register",
+          "json": {
+            "email": "Cy@Example.COM",
+            "password": "secret1",
+            "firstName": "Cy",
+            "lastName": "Zed",
+            "role": {
+              "id": 1
+            },
+            "status": {
+              "id": 1
+            }
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/register-05-invalid",
+          "method": "POST",
+          "path": "/api/v1/auth/email/register",
+          "json": {
+            "email": "nope",
+            "password": "1",
+            "firstName": "",
+            "lastName": ""
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/register-06-empty",
+          "method": "POST",
+          "path": "/api/v1/auth/email/register",
+          "json": {},
+          "area": "auth"
+        },
+        {
+          "id": "auth/register-07-dee",
+          "method": "POST",
+          "path": "/api/v1/auth/email/register",
+          "json": {
+            "email": "dee@example.com",
+            "password": "secret1",
+            "firstName": "Dee",
+            "lastName": "Kay"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/login-01-admin",
+          "method": "POST",
+          "path": "/api/v1/auth/email/login",
+          "json": {
+            "email": "admin@example.com",
+            "password": "secret"
+          },
+          "captures": [
+            {
+              "var": "admin",
+              "from": "body.token"
+            },
+            {
+              "var": "admin_refresh",
+              "from": "body.refreshToken"
+            }
+          ],
+          "area": "auth"
+        },
+        {
+          "id": "auth/login-02-john",
+          "method": "POST",
+          "path": "/api/v1/auth/email/login",
+          "json": {
+            "email": "john.doe@example.com",
+            "password": "secret"
+          },
+          "captures": [
+            {
+              "var": "john",
+              "from": "body.token"
+            },
+            {
+              "var": "john_refresh",
+              "from": "body.refreshToken"
+            }
+          ],
+          "area": "auth"
+        },
+        {
+          "id": "auth/login-03-ann-inactive",
+          "method": "POST",
+          "path": "/api/v1/auth/email/login",
+          "json": {
+            "email": "ann@example.com",
+            "password": "secret1"
+          },
+          "captures": [
+            {
+              "var": "ann",
+              "from": "body.token"
+            },
+            {
+              "var": "ann_refresh",
+              "from": "body.refreshToken"
+            }
+          ],
+          "area": "auth"
+        },
+        {
+          "id": "auth/login-04-bob",
+          "method": "POST",
+          "path": "/api/v1/auth/email/login",
+          "json": {
+            "email": "bob@example.com",
+            "password": "secret1"
+          },
+          "captures": [
+            {
+              "var": "bob",
+              "from": "body.token"
+            },
+            {
+              "var": "bob_refresh",
+              "from": "body.refreshToken"
+            }
+          ],
+          "area": "auth"
+        },
+        {
+          "id": "auth/login-05-cy",
+          "method": "POST",
+          "path": "/api/v1/auth/email/login",
+          "json": {
+            "email": "cy@example.com",
+            "password": "secret1"
+          },
+          "captures": [
+            {
+              "var": "cy",
+              "from": "body.token"
+            },
+            {
+              "var": "cy_refresh",
+              "from": "body.refreshToken"
+            }
+          ],
+          "area": "auth"
+        },
+        {
+          "id": "auth/login-06-dee",
+          "method": "POST",
+          "path": "/api/v1/auth/email/login",
+          "json": {
+            "email": "dee@example.com",
+            "password": "secret1"
+          },
+          "captures": [
+            {
+              "var": "dee",
+              "from": "body.token"
+            },
+            {
+              "var": "dee_refresh",
+              "from": "body.refreshToken"
+            }
+          ],
+          "area": "auth"
+        },
+        {
+          "id": "auth/login-07-wrong-password",
+          "method": "POST",
+          "path": "/api/v1/auth/email/login",
+          "json": {
+            "email": "ann@example.com",
+            "password": "secret9"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/login-08-unknown",
+          "method": "POST",
+          "path": "/api/v1/auth/email/login",
+          "json": {
+            "email": "nobody@example.com",
+            "password": "secret1"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/login-09-upper-case",
+          "method": "POST",
+          "path": "/api/v1/auth/email/login",
+          "json": {
+            "email": "ANN@EXAMPLE.COM",
+            "password": "secret1"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/login-10-no-password",
+          "method": "POST",
+          "path": "/api/v1/auth/email/login",
+          "json": {
+            "email": "ann@example.com"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/confirm-01-ann",
+          "method": "POST",
+          "path": "/api/v1/auth/email/confirm",
+          "json": {
+            "hash": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjb25maXJtRW1haWxVc2VySWQiOjMsImlhdCI6MTc3MjQ1MjgwMCwiZXhwIjo0MTAyNDQ0ODAwfQ.FNX4K20HQJygRPH_mVAXepomPbSftVF37_00FtW-M5Y"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/confirm-02-again",
+          "method": "POST",
+          "path": "/api/v1/auth/email/confirm",
+          "json": {
+            "hash": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjb25maXJtRW1haWxVc2VySWQiOjMsImlhdCI6MTc3MjQ1MjgwMCwiZXhwIjo0MTAyNDQ0ODAwfQ.FNX4K20HQJygRPH_mVAXepomPbSftVF37_00FtW-M5Y"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/confirm-03-garbage",
+          "method": "POST",
+          "path": "/api/v1/auth/email/confirm",
+          "json": {
+            "hash": "not-a-token"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/confirm-new-01-garbage",
+          "method": "POST",
+          "path": "/api/v1/auth/email/confirm/new",
+          "json": {
+            "hash": "not-a-token"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/me-01-ann",
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "headers": {
+            "Authorization": "Bearer {{ann}}"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/me-02-ann-names",
+          "method": "PATCH",
+          "path": "/api/v1/auth/me",
+          "headers": {
+            "Authorization": "Bearer {{ann}}"
+          },
+          "json": {
+            "firstName": "Annie",
+            "lastName": "Lee-Ray"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/me-03-dee-nothing",
+          "method": "PATCH",
+          "path": "/api/v1/auth/me",
+          "headers": {
+            "Authorization": "Bearer {{dee}}"
+          },
+          "json": {},
+          "area": "auth"
+        },
+        {
+          "id": "auth/me-04-password-no-old",
+          "method": "PATCH",
+          "path": "/api/v1/auth/me",
+          "headers": {
+            "Authorization": "Bearer {{ann}}"
+          },
+          "json": {
+            "password": "secret2"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/me-05-password-wrong-old",
+          "method": "PATCH",
+          "path": "/api/v1/auth/me",
+          "headers": {
+            "Authorization": "Bearer {{ann}}"
+          },
+          "json": {
+            "password": "secret2",
+            "oldPassword": "nope99"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/me-06-password-right-old",
+          "method": "PATCH",
+          "path": "/api/v1/auth/me",
+          "headers": {
+            "Authorization": "Bearer {{ann}}"
+          },
+          "json": {
+            "password": "secret2",
+            "oldPassword": "secret1"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/me-07-login-new-password",
+          "method": "POST",
+          "path": "/api/v1/auth/email/login",
+          "json": {
+            "email": "ann@example.com",
+            "password": "secret2"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/me-08-login-old-password",
+          "method": "POST",
+          "path": "/api/v1/auth/email/login",
+          "json": {
+            "email": "ann@example.com",
+            "password": "secret1"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/me-09-email-taken",
+          "method": "PATCH",
+          "path": "/api/v1/auth/me",
+          "headers": {
+            "Authorization": "Bearer {{ann}}"
+          },
+          "json": {
+            "email": "john.doe@example.com"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/me-10-email-new",
+          "method": "PATCH",
+          "path": "/api/v1/auth/me",
+          "headers": {
+            "Authorization": "Bearer {{ann}}"
+          },
+          "json": {
+            "email": "annie@example.com"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/me-11-firstname-null",
+          "method": "PATCH",
+          "path": "/api/v1/auth/me",
+          "headers": {
+            "Authorization": "Bearer {{bob}}"
+          },
+          "json": {
+            "firstName": null
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/me-12-john",
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "headers": {
+            "Authorization": "Bearer {{john}}"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/refresh-01-ann",
+          "method": "POST",
+          "path": "/api/v1/auth/refresh",
+          "headers": {
+            "Authorization": "Bearer {{ann_refresh}}"
+          },
+          "captures": [
+            {
+              "var": "ann_refresh2",
+              "from": "body.refreshToken"
+            }
+          ],
+          "area": "auth"
+        },
+        {
+          "id": "auth/refresh-02-rotated",
+          "method": "POST",
+          "path": "/api/v1/auth/refresh",
+          "headers": {
+            "Authorization": "Bearer {{ann_refresh}}"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/refresh-03-access-token",
+          "method": "POST",
+          "path": "/api/v1/auth/refresh",
+          "headers": {
+            "Authorization": "Bearer {{ann}}"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/logout-01-ann",
+          "method": "POST",
+          "path": "/api/v1/auth/logout",
+          "headers": {
+            "Authorization": "Bearer {{ann}}"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/refresh-04-after-logout",
+          "method": "POST",
+          "path": "/api/v1/auth/refresh",
+          "headers": {
+            "Authorization": "Bearer {{ann_refresh2}}"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/me-13-after-logout",
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "headers": {
+            "Authorization": "Bearer {{ann}}"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/logout-02-again",
+          "method": "POST",
+          "path": "/api/v1/auth/logout",
+          "headers": {
+            "Authorization": "Bearer {{ann}}"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/forgot-01-john",
+          "method": "POST",
+          "path": "/api/v1/auth/forgot/password",
+          "json": {
+            "email": "john.doe@example.com"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/forgot-02-unknown",
+          "method": "POST",
+          "path": "/api/v1/auth/forgot/password",
+          "json": {
+            "email": "nobody@example.com"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "auth/reset-01-garbage",
+          "method": "POST",
+          "path": "/api/v1/auth/reset/password",
+          "json": {
+            "password": "secret3",
+            "hash": "not-a-token"
+          },
+          "area": "auth"
+        },
+        {
+          "id": "files/upload-01-png",
+          "method": "POST",
+          "path": "/api/v1/files/upload",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "captures": [
+            {
+              "var": "file_id",
+              "from": "body.file.id"
+            },
+            {
+              "var": "file_name",
+              "from": "match:files/([0-9a-f]+\\.png)"
+            }
+          ],
+          "form": {
+            "files": [
+              {
+                "field": "file",
+                "filename": "dot.png",
+                "contentType": "image/png",
+                "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP4z8DwHwAFAAIBpfbNLwAAAABJRU5ErkJggg=="
+              }
+            ]
+          },
+          "area": "files"
+        },
+        {
+          "id": "files/upload-02-no-file",
+          "method": "POST",
+          "path": "/api/v1/files/upload",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "form": {
+            "fields": {
+              "x": "1"
+            }
+          },
+          "area": "files"
+        },
+        {
+          "id": "files/upload-03-text",
+          "method": "POST",
+          "path": "/api/v1/files/upload",
+          "headers": {
+            "Authorization": "Bearer {{john}}"
+          },
+          "form": {
+            "files": [
+              {
+                "field": "file",
+                "filename": "a.txt",
+                "contentType": "text/plain",
+                "text": "hello"
+              }
+            ]
+          },
+          "area": "files"
+        },
+        {
+          "id": "files/upload-04-anonymous",
+          "method": "POST",
+          "path": "/api/v1/files/upload",
+          "form": {
+            "files": [
+              {
+                "field": "file",
+                "filename": "dot.png",
+                "contentType": "image/png",
+                "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP4z8DwHwAFAAIBpfbNLwAAAABJRU5ErkJggg=="
+              }
+            ]
+          },
+          "area": "files"
+        },
+        {
+          "id": "files/read-01-uploaded",
+          "method": "GET",
+          "path": "/api/v1/files/{{file_name}}",
+          "area": "files"
+        },
+        {
+          "id": "files/read-02-unknown",
+          "method": "GET",
+          "path": "/api/v1/files/nothing.png",
+          "area": "files"
+        },
+        {
+          "id": "files/photo-01-john-set",
+          "method": "PATCH",
+          "path": "/api/v1/auth/me",
+          "headers": {
+            "Authorization": "Bearer {{john}}"
+          },
+          "json": {
+            "photo": {
+              "id": "{{file_id}}"
+            }
+          },
+          "area": "files"
+        },
+        {
+          "id": "files/photo-02-john-me",
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "headers": {
+            "Authorization": "Bearer {{john}}"
+          },
+          "area": "files"
+        },
+        {
+          "id": "files/photo-03-unknown",
+          "method": "PATCH",
+          "path": "/api/v1/auth/me",
+          "headers": {
+            "Authorization": "Bearer {{john}}"
+          },
+          "json": {
+            "photo": {
+              "id": "6b0c6a1e-0000-4000-8000-000000000000"
+            }
+          },
+          "area": "files"
+        },
+        {
+          "id": "files/photo-04-john-clear",
+          "method": "PATCH",
+          "path": "/api/v1/auth/me",
+          "headers": {
+            "Authorization": "Bearer {{john}}"
+          },
+          "json": {
+            "photo": null
+          },
+          "area": "files"
+        },
+        {
+          "id": "admin/list-01-first",
+          "method": "GET",
+          "path": "/api/v1/users",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/update-01-john-lastname",
+          "method": "PATCH",
+          "path": "/api/v1/users/2",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "json": {
+            "lastName": "Doe-Two"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/list-02-after-update",
+          "method": "GET",
+          "path": "/api/v1/users?page=1&limit=10",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/list-03-limit-2-page-1",
+          "method": "GET",
+          "path": "/api/v1/users?page=1&limit=2",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/list-04-limit-2-page-2",
+          "method": "GET",
+          "path": "/api/v1/users?page=2&limit=2",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/list-05-page-past-end",
+          "method": "GET",
+          "path": "/api/v1/users?page=9&limit=10",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/list-06-limit-100",
+          "method": "GET",
+          "path": "/api/v1/users?limit=100",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/list-07-role-admin",
+          "method": "GET",
+          "path": "/api/v1/users?filters=%7B%22roles%22%3A%5B%7B%22id%22%3A1%7D%5D%7D",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/list-08-role-user",
+          "method": "GET",
+          "path": "/api/v1/users?filters=%7B%22roles%22%3A%5B%7B%22id%22%3A2%7D%5D%7D",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/list-09-sort-email-asc",
+          "method": "GET",
+          "path": "/api/v1/users?sort=%5B%7B%22orderBy%22%3A%22email%22%2C%22order%22%3A%22ASC%22%7D%5D",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/list-10-sort-firstname-desc",
+          "method": "GET",
+          "path": "/api/v1/users?sort=%5B%7B%22orderBy%22%3A%22firstName%22%2C%22order%22%3A%22DESC%22%7D%5D",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/list-11-sort-not-json",
+          "method": "GET",
+          "path": "/api/v1/users?sort=notjson",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/list-12-filters-not-json",
+          "method": "GET",
+          "path": "/api/v1/users?filters=notjson",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/list-13-page-zero",
+          "method": "GET",
+          "path": "/api/v1/users?page=0&limit=2",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/create-01-eve-role-status",
+          "method": "POST",
+          "path": "/api/v1/users",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "json": {
+            "email": "eve@example.com",
+            "password": "secret1",
+            "firstName": "Eve",
+            "lastName": "Ng",
+            "role": {
+              "id": 2
+            },
+            "status": {
+              "id": 1
+            }
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/create-02-fay-bare",
+          "method": "POST",
+          "path": "/api/v1/users",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "json": {
+            "email": "fay@example.com",
+            "password": "secret1",
+            "firstName": "Fay",
+            "lastName": "Ow"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/create-03-unknown-role",
+          "method": "POST",
+          "path": "/api/v1/users",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "json": {
+            "email": "gus@example.com",
+            "password": "secret1",
+            "firstName": "Gus",
+            "lastName": "Pi",
+            "role": {
+              "id": 9
+            }
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/create-04-unknown-status",
+          "method": "POST",
+          "path": "/api/v1/users",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "json": {
+            "email": "gus@example.com",
+            "password": "secret1",
+            "firstName": "Gus",
+            "lastName": "Pi",
+            "status": {
+              "id": 9
+            }
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/create-05-duplicate",
+          "method": "POST",
+          "path": "/api/v1/users",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "json": {
+            "email": "eve@example.com",
+            "password": "secret1",
+            "firstName": "Eve",
+            "lastName": "Ng"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/create-06-with-photo",
+          "method": "POST",
+          "path": "/api/v1/users",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "json": {
+            "email": "hal@example.com",
+            "password": "secret1",
+            "firstName": "Hal",
+            "lastName": "Qu",
+            "photo": {
+              "id": "{{file_id}}"
+            },
+            "role": {
+              "id": 1
+            }
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/create-07-no-email",
+          "method": "POST",
+          "path": "/api/v1/users",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "json": {
+            "password": "secret1",
+            "firstName": "Ivy",
+            "lastName": "Ro"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/create-08-invalid",
+          "method": "POST",
+          "path": "/api/v1/users",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "json": {
+            "email": "x",
+            "firstName": 5
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/get-01-john",
+          "method": "GET",
+          "path": "/api/v1/users/2",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/get-02-hal-with-photo",
+          "method": "GET",
+          "path": "/api/v1/users/9",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/get-03-unknown",
+          "method": "GET",
+          "path": "/api/v1/users/999",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/get-04-not-a-number",
+          "method": "GET",
+          "path": "/api/v1/users/abc",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/update-02-eve-email-taken",
+          "method": "PATCH",
+          "path": "/api/v1/users/7",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "json": {
+            "email": "john.doe@example.com"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/update-03-eve-role-admin",
+          "method": "PATCH",
+          "path": "/api/v1/users/7",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "json": {
+            "role": {
+              "id": 1
+            }
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/update-04-eve-status-inactive",
+          "method": "PATCH",
+          "path": "/api/v1/users/7",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "json": {
+            "status": {
+              "id": 2
+            }
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/update-05-eve-password",
+          "method": "PATCH",
+          "path": "/api/v1/users/7",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "json": {
+            "password": "secret5"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/update-06-unknown-role",
+          "method": "PATCH",
+          "path": "/api/v1/users/7",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "json": {
+            "role": {
+              "id": 9
+            }
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/update-07-unknown-user",
+          "method": "PATCH",
+          "path": "/api/v1/users/999",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "json": {
+            "firstName": "No"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/update-08-fay-same-values",
+          "method": "PATCH",
+          "path": "/api/v1/users/8",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "json": {
+            "firstName": "Fay",
+            "lastName": "Ow"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/update-09-eve-new-password",
+          "method": "POST",
+          "path": "/api/v1/auth/email/login",
+          "json": {
+            "email": "eve@example.com",
+            "password": "secret5"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/delete-01-bob",
+          "method": "DELETE",
+          "path": "/api/v1/users/4",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/delete-02-bob-again",
+          "method": "DELETE",
+          "path": "/api/v1/users/4",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/delete-03-unknown",
+          "method": "DELETE",
+          "path": "/api/v1/users/999",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/get-05-bob-deleted",
+          "method": "GET",
+          "path": "/api/v1/users/4",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/delete-04-bob-login",
+          "method": "POST",
+          "path": "/api/v1/auth/email/login",
+          "json": {
+            "email": "bob@example.com",
+            "password": "secret1"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/delete-05-bob-register-again",
+          "method": "POST",
+          "path": "/api/v1/auth/email/register",
+          "json": {
+            "email": "bob@example.com",
+            "password": "secret1",
+            "firstName": "Bob",
+            "lastName": "Ray"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/delete-06-bob-create-again",
+          "method": "POST",
+          "path": "/api/v1/users",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "json": {
+            "email": "bob@example.com",
+            "password": "secret1",
+            "firstName": "Bob",
+            "lastName": "Ray"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/delete-07-bob-token-me",
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "headers": {
+            "Authorization": "Bearer {{bob}}"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/delete-08-cy-delete-me",
+          "method": "DELETE",
+          "path": "/api/v1/auth/me",
+          "headers": {
+            "Authorization": "Bearer {{cy}}"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/delete-09-cy-me-after",
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "headers": {
+            "Authorization": "Bearer {{cy}}"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/delete-10-cy-patch-after",
+          "method": "PATCH",
+          "path": "/api/v1/auth/me",
+          "headers": {
+            "Authorization": "Bearer {{cy}}"
+          },
+          "json": {
+            "firstName": "Ghost"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/list-14-after-deletes",
+          "method": "GET",
+          "path": "/api/v1/users",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "admin/list-15-after-deletes-limit-3",
+          "method": "GET",
+          "path": "/api/v1/users?page=2&limit=3",
+          "headers": {
+            "Authorization": "Bearer {{admin}}"
+          },
+          "area": "admin"
+        },
+        {
+          "id": "access/01-user-on-users",
+          "method": "GET",
+          "path": "/api/v1/users",
+          "headers": {
+            "Authorization": "Bearer {{john}}"
+          },
+          "area": "access"
+        },
+        {
+          "id": "access/02-user-creates-user",
+          "method": "POST",
+          "path": "/api/v1/users",
+          "headers": {
+            "Authorization": "Bearer {{john}}"
+          },
+          "json": {
+            "email": "zed@example.com",
+            "password": "secret1",
+            "firstName": "Z",
+            "lastName": "Z"
+          },
+          "area": "access"
+        },
+        {
+          "id": "access/03-anonymous-users",
+          "method": "GET",
+          "path": "/api/v1/users",
+          "area": "access"
+        },
+        {
+          "id": "access/04-anonymous-me",
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "area": "access"
+        },
+        {
+          "id": "access/05-garbage-token",
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "headers": {
+            "Authorization": "Bearer abc.def.ghi"
+          },
+          "area": "access"
+        },
+        {
+          "id": "access/06-user-deletes-user",
+          "method": "DELETE",
+          "path": "/api/v1/users/2",
+          "headers": {
+            "Authorization": "Bearer {{john}}"
+          },
+          "area": "access"
+        },
+        {
+          "id": "protocol/01-home",
+          "method": "GET",
+          "path": "/",
+          "area": "protocol"
+        },
+        {
+          "id": "protocol/02-unknown-route",
+          "method": "GET",
+          "path": "/api/v1/nothing",
+          "area": "protocol"
+        },
+        {
+          "id": "protocol/03-no-version",
+          "method": "GET",
+          "path": "/api/users",
+          "area": "protocol"
+        },
+        {
+          "id": "protocol/04-malformed-json",
+          "method": "POST",
+          "path": "/api/v1/auth/email/login",
+          "body": "{\"email\":",
+          "contentType": "application/json",
+          "area": "protocol"
+        },
+        {
+          "id": "protocol/05-text-body",
+          "method": "POST",
+          "path": "/api/v1/auth/email/login",
+          "body": "email=a",
+          "contentType": "text/plain",
+          "area": "protocol"
+        },
+        {
+          "id": "protocol/06-head-home",
+          "method": "HEAD",
+          "path": "/",
+          "area": "protocol"
+        },
+        {
+          "id": "protocol/07-options",
+          "method": "OPTIONS",
+          "path": "/api/v1/auth/email/login",
+          "headers": {
+            "Origin": "http://localhost:3000",
+            "Access-Control-Request-Method": "POST"
+          },
+          "area": "protocol"
+        },
+        {
+          "id": "protocol/08-cors-origin",
+          "method": "GET",
+          "path": "/",
+          "headers": {
+            "Origin": "http://localhost:3000"
+          },
+          "area": "protocol"
+        }
+      ]
+    }
+  ],
+  "probes": {
+    "maxPerRequest": 8
+  },
+  "noiseRuns": 1,
+  "timeoutMs": 20000,
+  "determinism": {
+    "runId": "r1"
+  },
+  "db": {
+    "logical": {
+      "users": {
+        "key": [
+          "email"
+        ],
+        "columns": {
+          "password": {
+            "as": "bcrypt-cost"
+          }
+        },
+        "softDelete": "deleted"
+      },
+      "user_ids": {
+        "key": [
+          "id"
+        ]
+      },
+      "sessions": {
+        "key": [
+          "email"
+        ]
+      },
+      "files": {
+        "key": [
+          "path"
+        ]
+      },
+      "roles": {
+        "key": [
+          "id"
+        ]
+      },
+      "statuses": {
+        "key": [
+          "id"
+        ]
+      },
+      "schema_columns": {
+        "key": [
+          "table",
+          "column"
+        ]
+      },
+      "schema_indexes": {
+        "key": [
+          "indexname"
+        ]
+      },
+      "schema_constraints": {
+        "key": [
+          "conname"
+        ]
+      },
+      "schema_extensions": {
+        "key": [
+          "extname"
+        ]
+      },
+      "timestamps": {
+        "key": [
+          "table"
+        ]
+      }
+    },
+    "old": {
+      "connection": {
+        "kind": "command",
+        "command": "${PAIR_DIR}/rig/sqlq-pg.sh old"
+      },
+      "tables": {
+        "users": "select coalesce(u.email, '(none) ' || coalesce(u.\"firstName\", '')) as email, u.\"firstName\" as first_name, u.\"lastName\" as last_name, u.provider, u.\"socialId\" as social_id, r.name as role, s.name as status, (f.path is not null)::text as has_photo, coalesce(regexp_replace(f.path, '[0-9a-f]+\\.png$', 'NAME.png'), '') as photo_path, u.password, (u.\"deletedAt\" is not null) as deleted from \"user\" u left join role r on r.id = u.\"roleId\" left join status s on s.id = u.\"statusId\" left join file f on f.id = u.\"photoId\"",
+        "user_ids": "select u.id::text as id, coalesce(u.email, '') as email from \"user\" u",
+        "sessions": "select coalesce(u.email, '(none)') as email, count(*)::text as total, count(*) filter (where se.\"deletedAt\" is not null)::text as deleted, count(distinct se.hash)::text as distinct_hashes from session se left join \"user\" u on u.id = se.\"userId\" group by 1",
+        "files": "select regexp_replace(path, '[0-9a-f]+\\.png$', 'NAME.png') as path, count(*)::text as n, (select count(*) from \"user\" u where u.\"photoId\" in (select id from file f2 where f2.path = file.path))::text as used_by from file group by path",
+        "roles": "select id::text as id, name from role",
+        "statuses": "select id::text as id, name from status",
+        "schema_columns": "select table_name as \"table\", column_name as \"column\", ordinal_position::text as position, data_type, coalesce(character_maximum_length::text, '') as length, coalesce(datetime_precision::text, '') as datetime_precision, is_nullable, coalesce(column_default, '') as column_default from information_schema.columns where table_schema = 'public' and table_name <> 'migrations'",
+        "schema_indexes": "select tablename as \"table\", indexname, indexdef from pg_indexes where schemaname = 'public' and tablename <> 'migrations'",
+        "schema_constraints": "select t.relname as \"table\", c.conname, c.contype::text as type, pg_get_constraintdef(c.oid) as def from pg_constraint c join pg_class t on t.oid = c.conrelid join pg_namespace n on n.oid = t.relnamespace where n.nspname = 'public' and t.relname <> 'migrations'",
+        "schema_extensions": "select extname, n.nspname as schema from pg_extension e join pg_namespace n on n.oid = e.extnamespace",
+        "timestamps": "select 'user' as \"table\", count(*)::text as rows, count(*) filter (where \"updatedAt\" > \"createdAt\")::text as updated_after_created, count(*) filter (where \"updatedAt\" < \"createdAt\")::text as updated_before_created, count(*) filter (where date_trunc('milliseconds', \"createdAt\") <> \"createdAt\")::text as created_sub_ms, count(*) filter (where date_trunc('milliseconds', \"updatedAt\") <> \"updatedAt\")::text as updated_sub_ms, count(*) filter (where date_trunc('milliseconds', \"deletedAt\") <> \"deletedAt\")::text as deleted_sub_ms, count(\"deletedAt\")::text as deleted, count(*) filter (where \"deletedAt\" = \"updatedAt\")::text as deleted_equals_updated, count(*) filter (where least(\"createdAt\", \"updatedAt\", coalesce(\"deletedAt\", \"createdAt\")) < pg_postmaster_start_time() at time zone 'UTC')::text as before_db_start from \"user\" union all select 'session', count(*)::text, count(*) filter (where \"updatedAt\" > \"createdAt\")::text, count(*) filter (where \"updatedAt\" < \"createdAt\")::text, count(*) filter (where date_trunc('milliseconds', \"createdAt\") <> \"createdAt\")::text, count(*) filter (where date_trunc('milliseconds', \"updatedAt\") <> \"updatedAt\")::text, count(*) filter (where date_trunc('milliseconds', \"deletedAt\") <> \"deletedAt\")::text, count(\"deletedAt\")::text, count(*) filter (where \"deletedAt\" = \"updatedAt\")::text, count(*) filter (where least(\"createdAt\", \"updatedAt\", coalesce(\"deletedAt\", \"createdAt\")) < pg_postmaster_start_time() at time zone 'UTC')::text from session"
+      }
+    },
+    "new": {
+      "connection": {
+        "kind": "command",
+        "command": "${PAIR_DIR}/rig/sqlq-pg.sh new"
+      },
+      "tables": {
+        "users": "select coalesce(u.email, '(none) ' || coalesce(u.\"firstName\", '')) as email, u.\"firstName\" as first_name, u.\"lastName\" as last_name, u.provider, u.\"socialId\" as social_id, r.name as role, s.name as status, (f.path is not null)::text as has_photo, coalesce(regexp_replace(f.path, '[0-9a-f]+\\.png$', 'NAME.png'), '') as photo_path, u.password, (u.\"deletedAt\" is not null) as deleted from \"user\" u left join role r on r.id = u.\"roleId\" left join status s on s.id = u.\"statusId\" left join file f on f.id = u.\"photoId\"",
+        "user_ids": "select u.id::text as id, coalesce(u.email, '') as email from \"user\" u",
+        "sessions": "select coalesce(u.email, '(none)') as email, count(*)::text as total, count(*) filter (where se.\"deletedAt\" is not null)::text as deleted, count(distinct se.hash)::text as distinct_hashes from session se left join \"user\" u on u.id = se.\"userId\" group by 1",
+        "files": "select regexp_replace(path, '[0-9a-f]+\\.png$', 'NAME.png') as path, count(*)::text as n, (select count(*) from \"user\" u where u.\"photoId\" in (select id from file f2 where f2.path = file.path))::text as used_by from file group by path",
+        "roles": "select id::text as id, name from role",
+        "statuses": "select id::text as id, name from status",
+        "schema_columns": "select table_name as \"table\", column_name as \"column\", ordinal_position::text as position, data_type, coalesce(character_maximum_length::text, '') as length, coalesce(datetime_precision::text, '') as datetime_precision, is_nullable, coalesce(column_default, '') as column_default from information_schema.columns where table_schema = 'public' and table_name <> 'migrations'",
+        "schema_indexes": "select tablename as \"table\", indexname, indexdef from pg_indexes where schemaname = 'public' and tablename <> 'migrations'",
+        "schema_constraints": "select t.relname as \"table\", c.conname, c.contype::text as type, pg_get_constraintdef(c.oid) as def from pg_constraint c join pg_class t on t.oid = c.conrelid join pg_namespace n on n.oid = t.relnamespace where n.nspname = 'public' and t.relname <> 'migrations'",
+        "schema_extensions": "select extname, n.nspname as schema from pg_extension e join pg_namespace n on n.oid = e.extnamespace",
+        "timestamps": "select 'user' as \"table\", count(*)::text as rows, count(*) filter (where \"updatedAt\" > \"createdAt\")::text as updated_after_created, count(*) filter (where \"updatedAt\" < \"createdAt\")::text as updated_before_created, count(*) filter (where date_trunc('milliseconds', \"createdAt\") <> \"createdAt\")::text as created_sub_ms, count(*) filter (where date_trunc('milliseconds', \"updatedAt\") <> \"updatedAt\")::text as updated_sub_ms, count(*) filter (where date_trunc('milliseconds', \"deletedAt\") <> \"deletedAt\")::text as deleted_sub_ms, count(\"deletedAt\")::text as deleted, count(*) filter (where \"deletedAt\" = \"updatedAt\")::text as deleted_equals_updated, count(*) filter (where least(\"createdAt\", \"updatedAt\", coalesce(\"deletedAt\", \"createdAt\")) < pg_postmaster_start_time() at time zone 'UTC')::text as before_db_start from \"user\" union all select 'session', count(*)::text, count(*) filter (where \"updatedAt\" > \"createdAt\")::text, count(*) filter (where \"updatedAt\" < \"createdAt\")::text, count(*) filter (where date_trunc('milliseconds', \"createdAt\") <> \"createdAt\")::text, count(*) filter (where date_trunc('milliseconds', \"updatedAt\") <> \"updatedAt\")::text, count(*) filter (where date_trunc('milliseconds', \"deletedAt\") <> \"deletedAt\")::text, count(\"deletedAt\")::text, count(*) filter (where \"deletedAt\" = \"updatedAt\")::text, count(*) filter (where least(\"createdAt\", \"updatedAt\", coalesce(\"deletedAt\", \"createdAt\")) < pg_postmaster_start_time() at time zone 'UTC')::text from session"
+      }
+    }
+  },
+  "matrix": {
+    "methods": [
+      "GET"
+    ]
+  },
+  "roles": [
+    {
+      "name": "user",
+      "setup": [
+        {
+          "method": "POST",
+          "path": "/api/v1/auth/email/login",
+          "json": {
+            "email": "john.doe@example.com",
+            "password": "secret"
+          },
+          "captures": [
+            {
+              "var": "tok_user",
+              "from": "body.token"
+            }
+          ]
+        }
+      ],
+      "headers": {
+        "Authorization": "Bearer {{tok_user}}"
+      }
+    }
+  ],
+  "normalise": {
+    "headers": [
+      "content-type",
+      "www-authenticate",
+      "allow",
+      "location",
+      "vary",
+      "access-control-allow-origin",
+      "access-control-allow-methods",
+      "access-control-allow-headers",
+      "access-control-allow-credentials",
+      "access-control-max-age"
+    ]
+  }
+}

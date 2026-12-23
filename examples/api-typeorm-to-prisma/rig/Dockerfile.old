@@ -1,0 +1,15 @@
+# The original: brocoders/nestjs-boilerplate @ pins.env, relational variant (TypeORM 0.3 on PostgreSQL). Context: src/old
+# Setup, each named in proof/PREREG.md:
+# - node:24.14.1, the Node of the project's own CI images (relational.e2e.Dockerfile); the port runs the same Node.
+# - `npm install`, as the project's own e2e Dockerfile does: its package-lock.json is out of step with package.json
+#   (`npm ci` stops with "Missing: gcp-metadata@7.0.1 from lock file"). The stack probes record what was resolved.
+# - an empty .env, as relational.e2e.Dockerfile writes: `env-cmd` in the typeorm script needs the file; every value comes
+#   from the container's environment (rig/app.env and rig.sh).
+# - start in the order of startup.relational.ci.sh: migrations, seeds, then the server.
+FROM node:24.14.1
+WORKDIR /usr/src/app
+COPY package.json package-lock.json ./
+RUN npm install --no-audit --no-fund && npm cache clean --force
+COPY . ./
+RUN echo "" > .env && npm run build
+CMD ["sh","-c","npm run migration:run && npm run seed:run:relational && exec node dist/main"]

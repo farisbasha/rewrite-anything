@@ -1,0 +1,38 @@
+# From the wanted catalogue (packs/wanted.yaml, entry typeorm-to-prisma): Prisma's generated client gives typed results for every query, including relations.
+# Proof: api. Difficulty M: Decorated entities become a schema; lazy relations and listeners need explicit code.
+# Note: Proved through the HTTP API in front of the database: responses and database rows on both sides.
+# Pack manifest, schema v0 (src/core/schema/pack.v0.json). Packs hold knowledge, never engine code.
+# Run `rwa pack ready typeorm-to-prisma` after every change: it lists what is still open. Each unfinished marker is a warning.
+schema_version: 0
+id: typeorm-to-prisma
+title: "TypeORM to Prisma"
+mode: api
+from:
+  framework: typeorm
+  tested_versions: ["TODO(pack): the exact version you tested, for example 'Framework 5.2'"]
+to:
+  framework: prisma
+  tested_versions: ["TODO(pack): the exact version you tested"]
+profiles: []   # TODO(pack): engine profiles this pack relies on (see docs/packs/WRITING-A-PACK.md)
+maintainers:
+  - your-github-handle
+targets_schema:
+  proof_report: 0
+entry:
+  skill: SKILL.md
+  poster: poster.json
+examples:
+  licence: MIT   # checked when the entry was added; check it again
+  source: https://github.com/hhsadiq/realworld-nestjs-medium-blog
+commands:
+  - run: npx rewrite-anything doctor
+    purpose: Check the machine before the first port.
+  - run: npx rewrite-anything prove api --config rewrite-anything.api.json
+    purpose: Replay the corpus against the original and the port, then diff responses, database rows and the access matrix.
+# Status is never typed here: it is computed from the proof ledger (docs/proof-ledger.md).
+# After your proof run: copy out/proof-report.v0.json and out/report.html into examples/api-typeorm-to-prisma/results/ and
+# uncomment the next three lines, then run `rwa report validate` on the report (docs/api-proofs.md, "Add another pair").
+# proof:
+#   report: ../../examples/api-typeorm-to-prisma/results/proof-report.v0.json
+#   board: ../../examples/api-typeorm-to-prisma/results/report.html
+proof: {}

@@ -1,0 +1,33 @@
+{
+  "schema": 0,
+  "id": "typeorm-to-prisma",
+  "title": "nestjs-boilerplate: TypeORM 0.3 to Prisma ORM 8 (NestJS 11, PostgreSQL 17)",
+  "pack": "typeorm-to-prisma",
+  "config": "typeorm-vs-prisma.api.json",
+  "newImage": "rwa-tp-new",
+  "portDir": "port",
+  "outDir": "results",
+  "failOn": "any",
+  "stack": [
+    {
+      "id": "node",
+      "version": "24",
+      "probe": "node -p process.versions.node"
+    },
+    {
+      "id": "@prisma/orm-postgres",
+      "version": "8.0.1",
+      "probe": "node -p \"require('@prisma/orm-postgres/package.json').version\""
+    },
+    {
+      "id": "@nestjs/core",
+      "version": "11.x",
+      "probe": "node -p \"require('@nestjs/core/package.json').version\""
+    },
+    {
+      "id": "pg",
+      "version": "8.x",
+      "probe": "node -p \"require('pg/package.json').version\""
+    }
+  ]
+}

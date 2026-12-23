@@ -79,6 +79,23 @@ app.use((req, res, next) => {
   next(new ApiError(httpStatus.NOT_FOUND, 'Not found'));
 });
 
+// Express 5: body-parser 2 quotes the rejected body in the error text of a JSON body that is not an object or array
+// ("null" is not valid JSON); body-parser 1 printed '#' in its place, and clients see this text. Keep body-parser 1's.
+app.use((err, req, res, next) => {
+  if (err && err.type === 'entity.parse.failed' && typeof err.body === 'string') {
+    const lead = /^[\x20\x09\x0a\x0d]*/.exec(err.body)[0];
+    const first = err.body.charAt(lead.length);
+    if (first && first !== '{' && first !== '[') {
+      try {
+        JSON.parse(`${lead}#`);
+      } catch (e) {
+        err.message = e.message.replace('#', first); // eslint-disable-line no-param-reassign
+      }
+    }
+  }
+  next(err);
+});
+
 // convert error to ApiError, if needed
 app.use(errorConverter);
 

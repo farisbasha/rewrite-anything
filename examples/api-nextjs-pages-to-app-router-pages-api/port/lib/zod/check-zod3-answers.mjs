@@ -25,8 +25,8 @@ const prismaClient = {
 const modules = new Map();
 const load = (file) => {
   if (modules.has(file)) return modules.get(file).exports;
-  const module = { exports: {} };
-  modules.set(file, module);
+  const mod = { exports: {} };
+  modules.set(file, mod);
   const { outputText } = ts.transpileModule(readFileSync(file, 'utf8'), {
     compilerOptions: {
       module: ts.ModuleKind.CommonJS,
@@ -49,10 +49,10 @@ const load = (file) => {
   };
   new Function('require', 'module', 'exports', outputText)(
     localRequire,
-    module,
-    module.exports
+    mod,
+    mod.exports
   );
-  return module.exports;
+  return mod.exports;
 };
 
 const lib = load(join(here, 'index.ts'));

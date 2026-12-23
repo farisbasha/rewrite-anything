@@ -6,7 +6,7 @@ import { typeError, zod3Checks } from './messages';
 // zod 3's email pattern (zod 3.25.76, v3/types.js). Zod 4 ships a different
 // one, which would accept or refuse other addresses than the original.
 const zod3EmailPattern =
-  /^(?!\.)(?!.*\.\.)([A-Z0-9_'+\-\.]*)[A-Z0-9_+-]@([A-Z0-9][A-Z0-9\-]*\.)+[A-Z]{2,}$/i;
+  /^(?!\.)(?!.*\.\.)([A-Z0-9_'+\-.]*)[A-Z0-9_+-]@([A-Z0-9][A-Z0-9-]*\.)+[A-Z]{2,}$/i;
 
 // zod 3's .url(): any string the WHATWG URL parser accepts, kept as sent.
 // Zod 4's .url() also trims the value and rewrites tabs and newlines.

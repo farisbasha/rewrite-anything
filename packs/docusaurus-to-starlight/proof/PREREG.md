@@ -25,7 +25,7 @@ records that honestly instead of hiding it.
   the docs repository itself has 478 stars and 737 forks. Docusaurus 2.0.1
   (`package-lock.json` at the pin: `@docusaurus/core` 2.0.1, `@docusaurus/preset-classic` 2.0.1, React 16.13.1, MDX 1.6.22).
 - Size: 114 documentation files (`.md` and `.mdx`) in two sidebars (`docs` with nested categories, `recipes`), 3 blog posts, 3
-  React pages (`/`, `/help`, `/users`), the 404 page; 18 states compared at 2 viewports (36 results) in the web proof, and every
+  React pages (`/`, `/help`, `/users`), the 404 page; 19 states compared at 2 viewports (38 results) in the web proof, and every
   address the original's build answers in the content proof (below).
 - Candidates you looked at and why you did not use them:
   - immerjs/immer `website/` (MIT, about 29,000 stars, Docusaurus 2.4, English and Chinese): no admonition and no code tabs in
@@ -95,7 +95,7 @@ Two proofs of the same port, both on GitHub-hosted runners (shared machine rules
 
 ## What will be compared
 
-### Web proof: 18 states x 2 viewports = 36 results
+### Web proof: 19 states x 2 viewports = 38 results
 
 Every state starts in a new browser with no stored theme.
 
@@ -142,9 +142,9 @@ the doc's `article`; Starlight: `.sl-markdown-content` and the page title), writ
 
 ## Pass criteria
 
-- **Web proof**: every one of the 36 results passes the structural compare and the replica (pixel) compare at the project's
+- **Web proof**: every one of the 38 results passes the structural compare and the replica (pixel) compare at the project's
   default thresholds, with the budget measured from the original against itself, and the console check. No waiver, no ignore
-  rule, no hand-typed tolerance; a state that is not captured fails. **Expected now, before any result: most or all of the 36
+  rule, no hand-typed tolerance; a state that is not captured fails. **Expected now, before any result: most or all of the 38
   fail**, because Starlight draws its own header, sidebar, table of contents, typography and colours, by design. The port does not
   restyle Starlight to look like Infima: the failures are recorded as they are, each kind explained once with evidence
   (`mappings/`, known differences), never waived.

@@ -4,7 +4,10 @@ The RealWorld Conduit app of GoThinkster (React 16.14, Redux, react-redux 5 `con
 its 13 class components ported to function components with hooks, checked with `rwa web compare` in the same browser. Pack:
 [packs/class-components-to-hooks](../..). The contract of this folder is [docs/web-proofs.md](../../../../docs/web-proofs.md).
 
-Status: pre-registered ([../../proof/PREREG.md](../../proof/PREREG.md)); the port comes in its own pull request.
+Status: experimental. A hosted run of the port's branch (51172506630) passes 42 of 42 results (structure, replica at 0 px, console;
+noise floor 0 px): [proof/README.md](../../proof/README.md). Two of the 42 (`editor-invalid`, both viewports) compare the
+original's own crash on the editor's error response, not the error list its row names. Planted defects: 4 of 8 caught
+([proof/DEFECTS.md](../../proof/DEFECTS.md)).
 
 ## What is compared
 
@@ -20,4 +23,16 @@ from `REACT_APP_API_ROOT`) and `public/` of the original, and rewrites each clas
 
 ## Reproduce it
 
-The proof scripts (`web-proof.json`, `build-port.sh`, `gate.sh`, `mutants.sh`) come with the port, after the pre-registration.
+Hosted (what the reports come from): dispatch the workflow "Web proof (hosted)" with the proof id
+`class-components-to-hooks-conduit` ([web-proof.json](web-proof.json)), and "Web seeded defects (hosted)" for the planted defects.
+
+Locally (node 22, git, npm, Chrome and `rwa` built from this repository):
+
+```sh
+RWA=dist/src/cli.js CHROME_BIN=/path/to/chrome packs/class-components-to-hooks/examples/conduit/gate.sh out/hooks
+RWA=dist/src/cli.js CHROME_BIN=/path/to/chrome packs/class-components-to-hooks/examples/conduit/mutants.sh out/hooks
+```
+
+[build-original.sh](build-original.sh) builds the original from its pinned commit, [build-port.sh](build-port.sh) builds
+[port/](port/) with the same lockfile, [gate.sh](gate.sh) captures both twice and judges them, [mutants.sh](mutants.sh) plants the
+defects one at a time (result in `<workdir>/mutants/results.tsv`).

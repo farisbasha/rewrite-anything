@@ -110,3 +110,9 @@ page load and an empty `localStorage`; signed-in states sign in through the form
 ## Amendments
 
 <!-- Empty until the port starts. Each change after that: date, what changed, why. Never change a criterion to fit a result. -->
+
+- 23 December 2026: the row `editor-invalid` is not covered. Opening the screenshots and page logs of run 51172506630 (both
+  viewports) shows that the original never draws the API's errors: `reducers/common.js` (unchanged upstream code) reads
+  `action.payload.article.slug` for every `ARTICLE_SUBMITTED`, so the 422 response throws `TypeError: Cannot read properties of
+  undefined (reading 'slug')` and the Publish button stays disabled. The state stays in the flow and is judged (the port throws the
+  same error), but it is reported as not covering the error list. Neither the row nor the criteria were changed.

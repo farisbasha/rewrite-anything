@@ -1,0 +1,25 @@
+{
+  "schema": 0,
+  "id": "remix-to-react-router7-indie-stack",
+  "title": "Remix Indie Stack (notes): Remix 2 on the classic compiler to React Router 7 framework mode with Vite",
+  "pack": "remix-to-react-router7",
+  "from": { "framework": "remix", "version": "2.17" },
+  "to": { "framework": "react-router7", "version": "7.18" },
+  "original": { "repo": "https://github.com/remix-run/indie-stack", "sha": "82002859ab6a643d132aefc8444a9042b66f4b79" },
+  "flow": "flow.json",
+  "devices": ["galaxy-a22-5g", "desktop-1280"],
+  "portDir": "port",
+  "buildOriginal": "build-original.sh",
+  "buildPort": "build-port.sh",
+  "originalServer": { "script": "start-original.sh", "port": 18440, "startSeconds": 300 },
+  "portServer": { "script": "start-port.sh", "port": 18440, "startSeconds": 300 },
+  "reset": "reset.sh",
+  "pageChecks": { "console": true, "withoutJavaScript": ["home", "login", "notes", "note"] },
+  "stack": [
+    { "id": "react-router", "version": "7.18", "package": "react-router" },
+    { "id": "react", "version": "18.3", "package": "react" },
+    { "id": "vite", "version": "5.4", "package": "vite" },
+    { "id": "prisma", "version": "5.22", "package": "prisma" }
+  ],
+  "failOn": "any"
+}

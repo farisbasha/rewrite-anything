@@ -5,14 +5,20 @@ ee72eba4), 13 class components, 21 states at a phone and a desktop size (42 resu
 [examples/conduit/port](../examples/conduit/port/). Everything else (Redux, react-redux 5 `connect`, react-router 4, react-scripts
 1.1.1, the lockfile) stays.
 
-Status: experimental until the run on `main` writes the ledger.
+Status: computed from the ledger (`rwa pack check --ledger`), never typed here.
+
+Ledger run from `main`: [web-proof.yml run 51208114412](https://github.com/farisbasha/rewrite-anything/actions/runs/51208114412)
+(the port as merged in #948, 23 December 2026): **pass, 42 of 42**, 0 differing pixels, noise floor 0 px, no waiver, attested;
+the report is [results/ledger-51208114412.proof-report.v0.json](results/ledger-51208114412.proof-report.v0.json). The same
+caveat as the branch runs applies: the 2 `editor-invalid` results compare the original's crash, not the error list (below).
 
 ## Result
 
 | Run | Where | Result |
 |---|---|---|
 | 51165068397 | hosted, branch, the first complete port | 42 of 42, verdict pass |
-| 51172506630 | hosted, branch, the final port (commit 0de71aff; later branch commits change only `mutants.sh` and PORT-LOG) | **42 of 42** ([report](results/branch-51172506630.proof-report.v0.json)) |
+| 51172506630 | hosted, branch, the final port (commit 0de71aff; later branch commits change only `mutants.sh` and PORT-LOG) | 42 of 42 ([report, as committed in #948](https://github.com/farisbasha/rewrite-anything/blob/cb73bf5956ef1e924f444787a656644302d961d6/packs/class-components-to-hooks/proof/results/branch-51172506630.proof-report.v0.json); removed from the pack when the ledger report replaced it, to keep the pack under 1 MB) |
+| 51208114412 | hosted, `main` at cb73bf59 (#948), ledger | **42 of 42**, pass ([report](results/ledger-51208114412.proof-report.v0.json)) |
 
 Run 51172506630 (GitHub-hosted ubuntu, Google Chrome 159.0.8154.58, node 22): every result passes structure, replica at 0 differing
 pixels and the console check, no waiver; noise floor of the original against itself 0 px in all 21 pairs. A run on a branch never

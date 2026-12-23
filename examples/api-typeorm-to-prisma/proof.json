@@ -15,12 +15,12 @@
       "probe": "node -p process.versions.node"
     },
     {
-      "id": "@prisma/orm-postgres",
+      "id": "prisma-orm-postgres",
       "version": "8.0.1",
       "probe": "node -p \"require('@prisma/orm-postgres/package.json').version\""
     },
     {
-      "id": "@nestjs/core",
+      "id": "nestjs-core",
       "version": "11.x",
       "probe": "node -p \"require('@nestjs/core/package.json').version\""
     },

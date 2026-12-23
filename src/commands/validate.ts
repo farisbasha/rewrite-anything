@@ -1,7 +1,11 @@
+import fs from 'node:fs';
+
 import type { Values } from '../cli-options.js';
 import { recordAcceptance } from '../core/harness/accept.js';
 import { renderValidation, validateArtifactFile } from '../core/harness/artifacts.js';
+import { gapLines, planGaps } from '../core/harness/gaps.js';
 import { actor } from '../core/harness/journal.js';
+import type { Plan } from '../core/harness/plan.js';
 
 /**
  * `rwa validate <file>... [--dir <root>] [--json]`: checks a file of a migration (plan.json, mapping.json,
@@ -16,6 +20,17 @@ export function cmdValidate(values: Values, rest: string[]): number {
   // in a started migration, a clean discovery, plan or mapping file is recorded (gates G1, G4, G12)
   for (const v of all) recordAcceptance(v, actor());
   if (values.json) console.log(JSON.stringify(all.length === 1 ? all[0] : all, null, 2));
-  else for (const v of all) process.stdout.write(renderValidation(v));
+  else
+    for (const v of all) {
+      process.stdout.write(renderValidation(v));
+      // a clean plan: what it does not map yet, so the gaps show before the person approves it
+      if (v.ok && v.schema === 'rewrite-anything/plan@0') {
+        const gaps = gapLines(planGaps(v.root, JSON.parse(fs.readFileSync(v.file, 'utf8')) as Plan));
+        if (gaps.length)
+          process.stdout.write(
+            `NOT MAPPED YET (approving the plan accepts these)\n${gaps.map((g) => `  - ${g}`).join('\n')}\n`,
+          );
+      }
+    }
   return all.every((v) => v.ok) ? 0 : 1;
 }

@@ -30,7 +30,7 @@ import type {
   Runtime,
   ServerAction,
 } from './types.js';
-import { CODE_EXTS, listFiles, loadSources, manifestLine, type Src } from './util.js';
+import { CODE_EXTS, listFiles, loadSources, manifestLine, type Src, unreadWarning } from './util.js';
 
 const VERBS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'];
 const VERB_RE = VERBS.join('|');
@@ -220,8 +220,11 @@ export const nextjs: FrameworkAdapter = {
         'Both an App Router and a Pages Router folder exist (routes are merged; same URL in both is a build error in Next.js).',
       );
 
-    const rels = listFiles(root, EXTS);
-    const srcs = loadSources(root, rels);
+    const unread: string[] = [];
+    const rels = listFiles(root, EXTS, undefined, unread);
+    const srcs = loadSources(root, rels, unread);
+    const unreadNote = unreadWarning(unread);
+    if (unreadNote) d.warnings.push(unreadNote);
     const byRel = new Map(srcs.map((s) => [s.rel, s]));
     const codeSrcs = srcs.filter((s) => CODE_EXTS.some((e) => s.rel.endsWith(e)));
 

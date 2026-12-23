@@ -16,7 +16,16 @@ import {
   scanUploads,
 } from './common.js';
 import type { AdapterDetection, Discovery, Evidence, FrameworkAdapter, PageRoute, Param } from './types.js';
-import { CODE_EXTS, listFiles, loadSources, manifestLine, matchBracket, type Src, splitTop } from './util.js';
+import {
+  CODE_EXTS,
+  listFiles,
+  loadSources,
+  manifestLine,
+  matchBracket,
+  type Src,
+  splitTop,
+  unreadWarning,
+} from './util.js';
 
 type RouterKind = PageRoute['router'];
 
@@ -418,17 +427,22 @@ export const reactWeb: FrameworkAdapter = {
         evidence: det?.evidence ?? [],
       },
     );
-    const rels = listFiles(root, [...CODE_EXTS]);
-
-    const srcs = loadSources(root, rels);
+    const unread: string[] = [];
+    const rels = listFiles(root, [...CODE_EXTS], undefined, unread);
+    const srcs = loadSources(root, rels, unread);
+    const unreadNote = unreadWarning(unread);
+    if (unreadNote) d.warnings.push(unreadNote);
     const rendering = 'client' as const;
 
+    // a router whose routes are files this reader does not expand: no "no router found" guess after it
+    let fileRoutes = false;
     // React Router 7 Framework Mode routes
     if (routerLib === 'react-router-framework') {
       const routesFile = srcs.find((s) => s.rel === 'app/routes.ts');
 
       if (routesFile) {
         if (/\bflatRoutes\s*\(/.test(routesFile.text) && /@react-router\/fs-routes/.test(routesFile.raw)) {
+          fileRoutes = true;
           d.warnings.push('React Router flatRoutes() detected. File-based routes were not expanded.');
         } else {
           const defaultExport = /\bexport\s+default\s*\[/.exec(routesFile.text);
@@ -541,7 +555,7 @@ export const reactWeb: FrameworkAdapter = {
     }
 
     // no router found: page-like folders, clearly marked as a guess
-    if (d.pages.length === 0) {
+    if (d.pages.length === 0 && !fileRoutes) {
       const guesses = srcs.filter((s) => /^src\/(pages|screens|views|routes)\/[^/]+\.(tsx|jsx)$/.test(s.rel));
       for (const s of guesses) {
         const name = path.posix.basename(s.rel).replace(/\.(tsx|jsx)$/, '');

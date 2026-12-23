@@ -144,8 +144,14 @@ const TEST_FILE =
   /(\.|\/)(test|spec|stories|story)\.[jt]sx?$|(^|\/)(__tests__|__mocks__|cypress|e2e|\.storybook)\//;
 const EXTRA_SKIP = new Set(['out', 'tmp', '.turbo']);
 
-/** Sorted relative posix paths below `root` with one of `exts`. Bounded, skips dependency/build folders. */
-export function listFiles(root: string, exts: string[], limit = 8000): string[] {
+/** Marks the file limit in a `skipped` list. */
+const STOPPED = '\0stopped-after:';
+
+/**
+ * Sorted relative posix paths below `root` with one of `exts`. Bounded, skips dependency/build folders. Folders it
+ * cannot list go to `skipped` (with a trailing slash).
+ */
+export function listFiles(root: string, exts: string[], limit = 8000, skipped?: string[]): string[] {
   const out: string[] = [];
   const stack = [root];
   while (stack.length && out.length < limit) {
@@ -154,6 +160,7 @@ export function listFiles(root: string, exts: string[], limit = 8000): string[] 
     try {
       entries = fs.readdirSync(dir, { withFileTypes: true });
     } catch {
+      skipped?.push(`${path.relative(root, dir).split(path.sep).join('/') || '.'}/`);
       continue;
     }
     for (const e of entries) {
@@ -166,19 +173,37 @@ export function listFiles(root: string, exts: string[], limit = 8000): string[] 
       }
     }
   }
+  if (out.length > limit || (out.length === limit && stack.length)) skipped?.push(`${STOPPED}${limit}`);
   return out.sort().slice(0, limit);
 }
 
 export const CODE_EXTS = ['.tsx', '.ts', '.jsx', '.js', '.mjs', '.cjs'];
 
-/** Reads and indexes source files (max 400 KB each). */
-export function loadSources(root: string, rels: string[]): Src[] {
+/** Reads and indexes source files (max 400 KB each). Files it cannot read, or larger ones, go to `skipped`. */
+export function loadSources(root: string, rels: string[], skipped?: string[]): Src[] {
   const out: Src[] = [];
   for (const rel of rels) {
     const t = readText(path.join(root, rel), 400_000);
     if (t !== undefined) out.push(new Src(rel, t));
+    else skipped?.push(rel);
   }
   return out;
+}
+
+/** The reader warning for files and folders it could not read, or undefined when there are none. */
+export function unreadWarning(skipped: string[]): string | undefined {
+  const stop = skipped.find((x) => x.startsWith(STOPPED));
+  const files = skipped.filter((x) => !x.startsWith(STOPPED));
+  const out: string[] = [];
+  if (stop) out.push(`Stopped after ${stop.slice(STOPPED.length)} source files: the rest were not read.`);
+  if (files.length) {
+    const n = files.length === 1 ? '' : 's';
+    const list = `${files.slice(0, 10).join(', ')}${files.length > 10 ? ', ...' : ''}`;
+    out.push(
+      `Could not read ${files.length} file${n} or folder${n} (unreadable, or larger than 400 KB), so their routes were not read: ${list}.`,
+    );
+  }
+  return out.length ? out.join(' ') : undefined;
 }
 
 /** Line (1-based) of the first line of package.json that mentions `"name"`, or 1. */

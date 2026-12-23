@@ -25,6 +25,11 @@
       }
     },
     "action": { "type": "string", "minLength": 1 },
+    "not_mapped": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "At plan approval only (gate G7): what the plan does not map yet, one line each. Approving the plan accepts these."
+    },
     "inputs": { "type": "array", "items": { "type": "string" } },
     "open_gates": {
       "type": "array",

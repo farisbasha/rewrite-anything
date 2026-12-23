@@ -320,6 +320,8 @@ const OVERVIEW_LABELS = {
   'vue-options-to-composition': { from: 'Vue options', to: 'Composition' },
   // "styled-components" next to "Tailwind CSS" and the result spills out of the upgrades column; the kind poster names both
   'styled-components-to-tailwind': { from: 'CSS-in-JS', to: 'Tailwind' },
+  // the catalogue's framework ids are lower case; the overview shows the library names
+  'redux-to-zustand': { from: 'Redux', to: 'Zustand' },
 };
 
 /** The overview: every verified migration by kind, in one poster. */

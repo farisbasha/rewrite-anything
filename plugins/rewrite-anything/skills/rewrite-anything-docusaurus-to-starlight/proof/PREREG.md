@@ -230,3 +230,9 @@ below.
    phone and could not capture sidebar-expanded, dark-theme and dark-kept there ("nothing to tap", "nothing to click"; 3 of 38
    not captured). The selector list now names `.sl-menu-button`; nothing else in the flow changed. The first run's numbers are
    kept in `PORT-LOG.md`.
+4. **24 December 2026, after content run 51402931578 (200 of 207).** One of its seven findings was `/blog/feed.json`: the
+   `content_html` of its three posts was compared as raw HTML. Amendment 1 (a) already said this HTML is reduced to page facts,
+   but the normaliser only applied that to bodies it received as text. A JSON body reaches the adapter already parsed (`kind:
+   json`), so the JSON Feed skipped the reduction. `page-facts.mjs` now reduces `content_html` in a parsed JSON Feed the same way.
+   The comparison is the one amendment 1 describes, and it is the same for both sides. With this change and no change to the port, the next run
+   (51408751888) gave 201 of 207. The 200 of 207 is kept in `PORT-LOG.md` and `README.md`.

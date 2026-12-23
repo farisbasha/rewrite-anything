@@ -10,8 +10,8 @@ Status: experimental until the ledger runs on `main` (`rwa ledger show gatsby-to
 
 Web proof on hosted runners from the branch `astro/api-faithful` (`ffa0023`, the same commit as the API proof below), Astro 7.5.3,
 Chrome 159, Node 22.24.0; the criteria of PREREG.md with its amendment 1 (17 states, both viewports), no waiver, no ignore rule,
-pixel budget = the original's noise floor, 0 px. Report: [results/proof-report.v0.json](results/proof-report.v0.json), how it got
-there: [PORT-LOG.md](PORT-LOG.md).
+pixel budget = the original's noise floor, 0 px. The report in [results/](results) is the newest ledger run from `main` (the port
+before this change) until the ledger runs again; how it got there: [PORT-LOG.md](PORT-LOG.md).
 
 | Check | Phone | Desktop | All |
 |---|---|---|---|
@@ -33,7 +33,8 @@ pixels 25, console 34; run [51205082803](https://github.com/farisbasha/rewrite-a
 ## API proof (hosted run [51341646965](https://github.com/farisbasha/rewrite-anything/actions/runs/51341646965), 23 Dec 2026: 103 of 103, pass)
 
 Branch `astro/api-faithful` (`ffa0023`), the 103 addresses of PREREG.md amendment 2, `failOn: any`; noise floor 0 of 103 (the
-original against itself), no waiver, no ignore rule. Report: [examples/api-gatsby-to-astro/results](../../../examples/api-gatsby-to-astro/results).
+original against itself), no waiver, no ignore rule. The report in [examples/api-gatsby-to-astro/results](../../../examples/api-gatsby-to-astro/results) is the
+newest ledger run from `main` until the ledger runs again.
 Every page, the feed, both sitemaps, the manifest, the favicon, the 8 icons and the 35 resized images answer as the original's.
 
 What it took (PORT-LOG.md, entries 21 to 23): Gatsby's image files made at Gatsby's addresses by Gatsby's own pipeline on the

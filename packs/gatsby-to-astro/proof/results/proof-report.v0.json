@@ -1,6 +1,6 @@
 {
   "schema": "rewrite-anything/proof-report@0",
-  "generated": "2026-12-23T13:38:52.815Z",
+  "generated": "2026-12-23T08:23:09.743Z",
   "tool": {
     "name": "rewrite-anything",
     "version": "0.5.1"
@@ -442,7 +442,7 @@
   "results": [
     {
       "id": "categories@desktop-1280",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
         "inkMatch": 100,
@@ -450,11 +450,11 @@
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
-          "verdict": "pass",
-          "coverage": 1,
-          "matched": 22,
-          "missing": 0,
-          "extra": 0,
+          "verdict": "fail",
+          "coverage": 0.91,
+          "matched": 20,
+          "missing": 2,
+          "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
@@ -464,11 +464,17 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
+        "structure, missing: image is in the original but not in the port",
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
+      ]
     },
     {
       "id": "category@desktop-1280",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
         "inkMatch": 100,
@@ -476,11 +482,11 @@
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
-          "verdict": "pass",
-          "coverage": 1,
-          "matched": 30,
-          "missing": 0,
-          "extra": 0,
+          "verdict": "fail",
+          "coverage": 0.93,
+          "matched": 28,
+          "missing": 2,
+          "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
@@ -490,11 +496,17 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
+        "structure, missing: image is in the original but not in the port",
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
+      ]
     },
     {
       "id": "home@desktop-1280",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
         "inkMatch": 100,
@@ -502,11 +514,11 @@
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
-          "verdict": "pass",
-          "coverage": 1,
-          "matched": 34,
-          "missing": 0,
-          "extra": 0,
+          "verdict": "fail",
+          "coverage": 0.94,
+          "matched": 32,
+          "missing": 2,
+          "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
@@ -516,11 +528,17 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
+        "structure, missing: image is in the original but not in the port",
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
+      ]
     },
     {
       "id": "home-next@desktop-1280",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
         "inkMatch": 100,
@@ -528,11 +546,11 @@
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
-          "verdict": "pass",
-          "coverage": 1,
-          "matched": 24,
-          "missing": 0,
-          "extra": 0,
+          "verdict": "fail",
+          "coverage": 0.92,
+          "matched": 22,
+          "missing": 2,
+          "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
@@ -542,11 +560,17 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
+        "structure, missing: image is in the original but not in the port",
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
+      ]
     },
     {
       "id": "home-page-2@desktop-1280",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
         "inkMatch": 100,
@@ -554,11 +578,11 @@
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
-          "verdict": "pass",
-          "coverage": 1,
-          "matched": 24,
-          "missing": 0,
-          "extra": 0,
+          "verdict": "fail",
+          "coverage": 0.92,
+          "matched": 22,
+          "missing": 2,
+          "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
@@ -568,11 +592,17 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
+        "structure, missing: image is in the original but not in the port",
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
+      ]
     },
     {
       "id": "not-found@desktop-1280",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
         "inkMatch": 100,
@@ -580,11 +610,11 @@
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
-          "verdict": "pass",
-          "coverage": 1,
-          "matched": 19,
-          "missing": 0,
-          "extra": 0,
+          "verdict": "fail",
+          "coverage": 0.89,
+          "matched": 17,
+          "missing": 2,
+          "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
@@ -594,23 +624,29 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
+        "structure, missing: image is in the original but not in the port",
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
+      ]
     },
     {
       "id": "page-about@desktop-1280",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
         "inkMatch": 100,
-        "diffPx": 0,
+        "diffPx": 1,
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
-          "verdict": "pass",
-          "coverage": 1,
-          "matched": 22,
-          "missing": 0,
-          "extra": 0,
+          "verdict": "fail",
+          "coverage": 0.91,
+          "matched": 20,
+          "missing": 2,
+          "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
@@ -620,23 +656,30 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
+        "structure, missing: image is in the original but not in the port",
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)",
+        "replica: 1 px differ, more than the budget of 0 px"
+      ]
     },
     {
       "id": "page-contacts@desktop-1280",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
-        "inkMatch": 100,
-        "diffPx": 0,
+        "inkMatch": 99.99,
+        "diffPx": 29,
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
-          "verdict": "pass",
-          "coverage": 1,
-          "matched": 22,
-          "missing": 0,
-          "extra": 0,
+          "verdict": "fail",
+          "coverage": 0.91,
+          "matched": 20,
+          "missing": 2,
+          "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
@@ -646,15 +689,22 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
+        "structure, missing: image is in the original but not in the port",
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)",
+        "replica: 29 px differ, more than the budget of 0 px"
+      ]
     },
     {
       "id": "post@desktop-1280",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
-        "inkMatch": 100,
-        "diffPx": 0,
+        "inkMatch": 99.99,
+        "diffPx": 18,
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
@@ -672,15 +722,18 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "replica: 18 px differ, more than the budget of 0 px"
+      ]
     },
     {
       "id": "post-by-link@desktop-1280",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
         "inkMatch": 100,
-        "diffPx": 0,
+        "diffPx": 10,
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
@@ -698,7 +751,10 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "replica: 10 px differ, more than the budget of 0 px"
+      ]
     },
     {
       "id": "post-footer@desktop-1280",
@@ -754,7 +810,7 @@
     },
     {
       "id": "tag@desktop-1280",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
         "inkMatch": 100,
@@ -762,11 +818,11 @@
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
-          "verdict": "pass",
-          "coverage": 1,
-          "matched": 25,
-          "missing": 0,
-          "extra": 0,
+          "verdict": "fail",
+          "coverage": 0.92,
+          "matched": 23,
+          "missing": 2,
+          "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
@@ -776,11 +832,17 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
+        "structure, missing: image is in the original but not in the port",
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
+      ]
     },
     {
       "id": "tag-by-link@desktop-1280",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
         "inkMatch": 100,
@@ -788,11 +850,11 @@
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
-          "verdict": "pass",
-          "coverage": 1,
-          "matched": 25,
-          "missing": 0,
-          "extra": 0,
+          "verdict": "fail",
+          "coverage": 0.92,
+          "matched": 23,
+          "missing": 2,
+          "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
@@ -802,11 +864,17 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
+        "structure, missing: image is in the original but not in the port",
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
+      ]
     },
     {
       "id": "tags@desktop-1280",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
         "inkMatch": 100,
@@ -814,11 +882,11 @@
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
-          "verdict": "pass",
-          "coverage": 1,
-          "matched": 30,
-          "missing": 0,
-          "extra": 0,
+          "verdict": "fail",
+          "coverage": 0.93,
+          "matched": 28,
+          "missing": 2,
+          "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
@@ -828,11 +896,17 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
+        "structure, missing: image is in the original but not in the port",
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
+      ]
     },
     {
       "id": "theme-dark@desktop-1280",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
         "inkMatch": 100,
@@ -840,11 +914,11 @@
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
-          "verdict": "pass",
-          "coverage": 1,
-          "matched": 34,
-          "missing": 0,
-          "extra": 0,
+          "verdict": "fail",
+          "coverage": 0.94,
+          "matched": 32,
+          "missing": 2,
+          "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
@@ -854,15 +928,21 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
+        "structure, missing: image is in the original but not in the port",
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
+      ]
     },
     {
       "id": "theme-dark-kept@desktop-1280",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
-        "inkMatch": 100,
-        "diffPx": 0,
+        "inkMatch": 99.99,
+        "diffPx": 18,
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
@@ -880,11 +960,14 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "replica: 18 px differ, more than the budget of 0 px"
+      ]
     },
     {
       "id": "categories@galaxy-a22-5g",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
         "inkMatch": 100,
@@ -892,11 +975,11 @@
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
-          "verdict": "pass",
-          "coverage": 1,
-          "matched": 21,
-          "missing": 0,
-          "extra": 0,
+          "verdict": "fail",
+          "coverage": 0.9,
+          "matched": 19,
+          "missing": 2,
+          "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
@@ -906,11 +989,17 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
+        "structure, missing: image is in the original but not in the port",
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
+      ]
     },
     {
       "id": "category@galaxy-a22-5g",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
         "inkMatch": 100,
@@ -918,11 +1007,11 @@
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
-          "verdict": "pass",
-          "coverage": 1,
-          "matched": 19,
-          "missing": 0,
-          "extra": 0,
+          "verdict": "fail",
+          "coverage": 0.89,
+          "matched": 17,
+          "missing": 2,
+          "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
@@ -932,11 +1021,17 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
+        "structure, missing: image is in the original but not in the port",
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
+      ]
     },
     {
       "id": "home@galaxy-a22-5g",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
         "inkMatch": 100,
@@ -944,11 +1039,11 @@
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
-          "verdict": "pass",
-          "coverage": 1,
-          "matched": 20,
-          "missing": 0,
-          "extra": 0,
+          "verdict": "fail",
+          "coverage": 0.9,
+          "matched": 18,
+          "missing": 2,
+          "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
@@ -958,11 +1053,17 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
+        "structure, missing: image is in the original but not in the port",
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
+      ]
     },
     {
       "id": "home-next@galaxy-a22-5g",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
         "inkMatch": 100,
@@ -970,11 +1071,11 @@
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
-          "verdict": "pass",
-          "coverage": 1,
-          "matched": 20,
-          "missing": 0,
-          "extra": 0,
+          "verdict": "fail",
+          "coverage": 0.9,
+          "matched": 18,
+          "missing": 2,
+          "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
@@ -984,11 +1085,17 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
+        "structure, missing: image is in the original but not in the port",
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
+      ]
     },
     {
       "id": "home-page-2@galaxy-a22-5g",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
         "inkMatch": 100,
@@ -996,11 +1103,11 @@
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
-          "verdict": "pass",
-          "coverage": 1,
-          "matched": 20,
-          "missing": 0,
-          "extra": 0,
+          "verdict": "fail",
+          "coverage": 0.9,
+          "matched": 18,
+          "missing": 2,
+          "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
@@ -1010,11 +1117,17 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
+        "structure, missing: image is in the original but not in the port",
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
+      ]
     },
     {
       "id": "not-found@galaxy-a22-5g",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
         "inkMatch": 100,
@@ -1022,11 +1135,11 @@
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
-          "verdict": "pass",
-          "coverage": 1,
-          "matched": 18,
-          "missing": 0,
-          "extra": 0,
+          "verdict": "fail",
+          "coverage": 0.89,
+          "matched": 16,
+          "missing": 2,
+          "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
@@ -1036,11 +1149,17 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
+        "structure, missing: image is in the original but not in the port",
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
+      ]
     },
     {
       "id": "page-about@galaxy-a22-5g",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
         "inkMatch": 100,
@@ -1048,11 +1167,11 @@
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
-          "verdict": "pass",
-          "coverage": 1,
-          "matched": 18,
-          "missing": 0,
-          "extra": 0,
+          "verdict": "fail",
+          "coverage": 0.89,
+          "matched": 16,
+          "missing": 2,
+          "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
@@ -1062,11 +1181,17 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
+        "structure, missing: image is in the original but not in the port",
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
+      ]
     },
     {
       "id": "page-contacts@galaxy-a22-5g",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
         "inkMatch": 100,
@@ -1074,11 +1199,11 @@
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
-          "verdict": "pass",
-          "coverage": 1,
-          "matched": 18,
-          "missing": 0,
-          "extra": 0,
+          "verdict": "fail",
+          "coverage": 0.89,
+          "matched": 16,
+          "missing": 2,
+          "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
@@ -1088,16 +1213,22 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
+        "structure, missing: image is in the original but not in the port",
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
+      ]
     },
     {
       "id": "post@galaxy-a22-5g",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
-        "inkMatch": 100,
-        "diffPx": 0,
-        "largestClusterPx": 0,
+        "inkMatch": 99.21,
+        "diffPx": 5825,
+        "largestClusterPx": 2,
         "surfaceClusterPx": 0,
         "structure": {
           "verdict": "pass",
@@ -1114,16 +1245,19 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "replica: 5825 px differ, more than the budget of 0 px"
+      ]
     },
     {
       "id": "post-by-link@galaxy-a22-5g",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
-        "inkMatch": 100,
-        "diffPx": 0,
-        "largestClusterPx": 0,
+        "inkMatch": 99.17,
+        "diffPx": 6796,
+        "largestClusterPx": 2,
         "surfaceClusterPx": 0,
         "structure": {
           "verdict": "pass",
@@ -1140,7 +1274,10 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "replica: 6796 px differ, more than the budget of 0 px"
+      ]
     },
     {
       "id": "post-footer@galaxy-a22-5g",
@@ -1170,11 +1307,11 @@
     },
     {
       "id": "post-no-tags@galaxy-a22-5g",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
-        "inkMatch": 100,
-        "diffPx": 0,
+        "inkMatch": 99.79,
+        "diffPx": 970,
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
@@ -1192,11 +1329,14 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "replica: 970 px differ, more than the budget of 0 px"
+      ]
     },
     {
       "id": "tag@galaxy-a22-5g",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
         "inkMatch": 100,
@@ -1204,11 +1344,11 @@
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
-          "verdict": "pass",
-          "coverage": 1,
-          "matched": 20,
-          "missing": 0,
-          "extra": 0,
+          "verdict": "fail",
+          "coverage": 0.9,
+          "matched": 18,
+          "missing": 2,
+          "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
@@ -1218,11 +1358,17 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
+        "structure, missing: image is in the original but not in the port",
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
+      ]
     },
     {
       "id": "tag-by-link@galaxy-a22-5g",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
         "inkMatch": 100,
@@ -1230,11 +1376,11 @@
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
-          "verdict": "pass",
-          "coverage": 1,
-          "matched": 20,
-          "missing": 0,
-          "extra": 0,
+          "verdict": "fail",
+          "coverage": 0.9,
+          "matched": 18,
+          "missing": 2,
+          "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
@@ -1244,11 +1390,17 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
+        "structure, missing: image is in the original but not in the port",
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
+      ]
     },
     {
       "id": "tags@galaxy-a22-5g",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
         "inkMatch": 100,
@@ -1256,11 +1408,11 @@
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
-          "verdict": "pass",
-          "coverage": 1,
-          "matched": 21,
-          "missing": 0,
-          "extra": 0,
+          "verdict": "fail",
+          "coverage": 0.9,
+          "matched": 19,
+          "missing": 2,
+          "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
@@ -1270,11 +1422,17 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
+        "structure, missing: image is in the original but not in the port",
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
+      ]
     },
     {
       "id": "theme-dark@galaxy-a22-5g",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
         "inkMatch": 100,
@@ -1282,11 +1440,11 @@
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
-          "verdict": "pass",
-          "coverage": 1,
-          "matched": 20,
-          "missing": 0,
-          "extra": 0,
+          "verdict": "fail",
+          "coverage": 0.9,
+          "matched": 18,
+          "missing": 2,
+          "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
@@ -1296,16 +1454,22 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
+        "structure, missing: image is in the original but not in the port",
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
+      ]
     },
     {
       "id": "theme-dark-kept@galaxy-a22-5g",
-      "status": "pass",
+      "status": "fail",
       "iterations": 1,
       "metrics": {
-        "inkMatch": 100,
-        "diffPx": 0,
-        "largestClusterPx": 0,
+        "inkMatch": 99.2,
+        "diffPx": 5828,
+        "largestClusterPx": 2,
         "surfaceClusterPx": 0,
         "structure": {
           "verdict": "pass",
@@ -1322,16 +1486,19 @@
           }
         },
         "console": "pass"
-      }
+      },
+      "reasons": [
+        "replica: 5828 px differ, more than the budget of 0 px"
+      ]
     }
   ],
   "summary": {
     "total": 34,
-    "pass": 34,
+    "pass": 3,
     "candidate": 0,
     "close": 0,
-    "fail": 0,
-    "verdict": "pass"
+    "fail": 31,
+    "verdict": "fail"
   },
   "waivers": [],
   "environment": {

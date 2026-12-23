@@ -307,6 +307,10 @@ If your current stack works for you, stay on it. Migrate for a concrete reason: 
 you measured a performance problem, or you need a platform it does not reach. The proof shows that the port behaves the same
 as the original. It does not say the move is worth it; that decision is yours.
 
+If the stack is fine and the code is the problem, a rewrite is often the costlier route. Record what the code does today with
+characterization (approval) tests, then refactor in place, replacing parts one at a time behind the same interface (the
+strangler fig pattern).
+
 ## What ported code looks like
 
 Ordinary, idiomatic code in the target framework, written the way a maintainer of that framework would write it. It is not

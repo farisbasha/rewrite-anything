@@ -1,0 +1,73 @@
+{
+  "schema": "rewrite-anything/seeded-defect-patches@0",
+  "pair": "express4->express5",
+  "root": ".",
+  "note": "One planted defect per entry, fixed in packs/express4-to-express5/proof/PREREG.md before the port: in port/<file> the text `old` (exactly once) becomes `new`. Run with scripts/api-proof/mutants.mjs. `expectedCaught: false` needs a `missReason`.",
+  "defects": [
+    {
+      "id": "query-getter-not-copied",
+      "defect": "req.query keeps Express 5's read-only getter: xss-clean, express-mongo-sanitize and validate() cannot assign it",
+      "file": "src/app.js",
+      "old": "  Object.defineProperty(req, 'query', { value: req.query, writable: true, enumerable: true, configurable: true });\n",
+      "new": "",
+      "expectedCaught": true
+    },
+    {
+      "id": "query-parser-simple",
+      "defect": "the query parser stays at Express 5's default 'simple' (no qs objects or arrays)",
+      "file": "src/app.js",
+      "old": "app.set('query parser', 'extended');\n",
+      "new": "",
+      "expectedCaught": true
+    },
+    {
+      "id": "body-not-defaulted",
+      "defect": "req.body stays undefined when body-parser 2 parsed nothing (Express 4's parsers set {})",
+      "file": "src/app.js",
+      "old": "  if (req.body === undefined) req.body = {};\n",
+      "new": "",
+      "expectedCaught": true
+    },
+    {
+      "id": "urlencoded-extended-dropped",
+      "defect": "express.urlencoded() without { extended: true }: Express 5 defaults to the simple parser",
+      "file": "src/app.js",
+      "old": "app.use(express.urlencoded({ extended: true }));",
+      "new": "app.use(express.urlencoded());",
+      "expectedCaught": true
+    },
+    {
+      "id": "options-wildcard-misses-root",
+      "defect": "the '*' OPTIONS route becomes '/*splat' (the migration guide's first form), which no longer matches '/'",
+      "file": "src/app.js",
+      "old": "app.options(/^(\\/.*)$/, cors());",
+      "new": "app.options('/*splat', cors());",
+      "expectedCaught": true
+    },
+    {
+      "id": "send-status-signature",
+      "defect": "createUser answers with the Express 4 signature res.send(status, body)",
+      "file": "src/controllers/user.controller.js",
+      "old": "  res.status(httpStatus.CREATED).send(user);",
+      "new": "  res.send(httpStatus.CREATED, user);",
+      "expectedCaught": true
+    },
+    {
+      "id": "req-param-kept",
+      "defect": "getUser reads req.param('userId'), removed in Express 5",
+      "file": "src/controllers/user.controller.js",
+      "old": "  const user = await userService.getUserById(req.params.userId);\n  if (!user) {",
+      "new": "  const user = await userService.getUserById(req.param('userId'));\n  if (!user) {",
+      "expectedCaught": true
+    },
+    {
+      "id": "catch-async-dropped",
+      "defect": "getUser loses its catchAsync wrapper, so its rejections reach Express directly",
+      "file": "src/controllers/user.controller.js",
+      "old": "const getUser = catchAsync(async (req, res) => {",
+      "new": "const getUser = (async (req, res) => {",
+      "expectedCaught": false,
+      "missReason": "Express 5 passes a rejected promise from a handler to next(err), so the rejection reaches the same errorConverter and errorHandler that catchAsync called: the answers are the same."
+    }
+  ]
+}

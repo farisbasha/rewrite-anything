@@ -156,3 +156,24 @@ starts, except as a dated amendment below.
 - 23 December 2026, rig: the original's mailer logs in (`auth` from `SMTP_USERNAME`/`SMTP_PASSWORD`); without them
   `mail/send-verification-ben` answered 500 `Missing credentials for "PLAIN"` on both sides and no mail reached the sink. The
   rig now passes a fixed user name and password; the run's SMTP sink accepts any login. No request or criterion changes.
+- 23 December 2026, after the port's first hosted run [51346741137](https://github.com/farisbasha/rewrite-anything/actions/runs/51346741137)
+  (read; its numbers are kept in `PORT-LOG.md`). The port's OPTIONS route is now the RegExp `/^(\/.*)$/` instead of
+  `'/{*splat}'` (PORT-LOG entry 4). The planted defect `options-wildcard-misses-root` therefore replaces that RegExp with
+  `'/*splat'`; its idea (the wildcard written in the form that does not match `/`) is unchanged. Its prediction changes from
+  missed to **caught**, written before any seeded-defects run: run 51346741137 showed that the route's form decides the text of
+  the 400 for a bad percent escape, and `'/*splat'` decodes segment by segment like `'/{*splat}'`, so `http/94-bad-percent`
+  and its probes should differ.
+- 23 December 2026, same run: the 10 `body-null` probes differ in the 400's text (body-parser 2 quotes the body where
+  body-parser 1 printed `#`). The port reproduces body-parser 1's text (rule `request.08`, PORT-LOG entry 5); no criterion
+  changes.
+- 23 December 2026, after the first seeded-defects run [51351053180](https://github.com/farisbasha/rewrite-anything/actions/runs/51351053180)
+  (it wrote no table: one row was an error). (1) `query-getter-not-copied` was reported as "the patched port does not start":
+  the rig called a side ready only when `/v1/users` answered 401, and this defect turns every request into a 500, as predicted
+  above. The rig now calls a side ready when it answers HTTP at all (the first version of that change, run
+  [51354112190](https://github.com/farisbasha/rewrite-anything/actions/runs/51354112190), stopped the rig under `set -e` while the
+  side was still starting; fixed). (2) `rig/mutants.json` still carried the first prediction
+  (missed) for `options-wildcard-misses-root`; the prediction registered above before that run is caught, and the table now says
+  so. The run's own rows: 6 caught (that one among them), `catch-async-dropped` missed as predicted, the control clean. No
+  defect, request or criterion changes.
+- 23 December 2026, counting: the request-group table above lists `write` as 18; the corpus has 19 `write` requests, and the
+  total of 94 stated above is right.

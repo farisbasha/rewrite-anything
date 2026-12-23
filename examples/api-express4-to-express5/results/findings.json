@@ -1,0 +1,793 @@
+{
+  "schema": "rewrite-anything/api-findings@0",
+  "generated": "2026-12-23T14:29:09.102Z",
+  "title": "node-express-boilerplate: Express 4.17 to Express 5",
+  "verdict": "pass",
+  "old": {
+    "name": "express4",
+    "baseUrl": "http://127.0.0.1:18381"
+  },
+  "new": {
+    "name": "express5",
+    "baseUrl": "http://127.0.0.1:18382"
+  },
+  "totals": {
+    "requests": 343,
+    "findings": {
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "noise": 0,
+    "cascade": 0,
+    "waived": 0
+  },
+  "noiseFloor": {
+    "runs": 1,
+    "total": 343,
+    "differing": 0,
+    "steps": [],
+    "ids": []
+  },
+  "howToLoop": "Fix the findings in order (they are sorted by severity), start the NEW backend again, run the same command, and compare. A finding keeps the same id until it is fixed. Cascades go away when the request they depend on is fixed. Do not edit OLD.",
+  "nextActions": [],
+  "findings": [],
+  "permissionMatrix": {
+    "roles": [
+      "anon",
+      "admin",
+      "user",
+      "as-written"
+    ],
+    "rows": [
+      {
+        "endpoint": "GET /v1/users",
+        "step": "list/37-admin-default",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 401,
+              "access": "denied"
+            },
+            "new": {
+              "status": 401,
+              "access": "denied"
+            }
+          },
+          "admin": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "user": {
+            "old": {
+              "status": 403,
+              "access": "denied"
+            },
+            "new": {
+              "status": 403,
+              "access": "denied"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /v1/users/64d71a000000000000000002",
+        "step": "user/55-admin-gets-ben",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 401,
+              "access": "denied"
+            },
+            "new": {
+              "status": 401,
+              "access": "denied"
+            }
+          },
+          "admin": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "user": {
+            "old": {
+              "status": 403,
+              "access": "denied"
+            },
+            "new": {
+              "status": 403,
+              "access": "denied"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /v1/users/64d71a000000000000000003",
+        "step": "user/57-ben-gets-cleo",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 401,
+              "access": "denied"
+            },
+            "new": {
+              "status": 401,
+              "access": "denied"
+            }
+          },
+          "admin": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "user": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 403,
+              "access": "denied"
+            },
+            "new": {
+              "status": 403,
+              "access": "denied"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /v1/users/64d71a0000000000000000ff",
+        "step": "user/58-unknown-id",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 401,
+              "access": "denied"
+            },
+            "new": {
+              "status": 401,
+              "access": "denied"
+            }
+          },
+          "admin": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "user": {
+            "old": {
+              "status": 403,
+              "access": "denied"
+            },
+            "new": {
+              "status": 403,
+              "access": "denied"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /v1/users/not-an-id",
+        "step": "user/59-invalid-id",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 401,
+              "access": "denied"
+            },
+            "new": {
+              "status": 401,
+              "access": "denied"
+            }
+          },
+          "admin": {
+            "old": {
+              "status": 400,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 400,
+              "access": "rejected"
+            }
+          },
+          "user": {
+            "old": {
+              "status": 403,
+              "access": "denied"
+            },
+            "new": {
+              "status": 403,
+              "access": "denied"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 400,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 400,
+              "access": "rejected"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /v1/users/64d71a000000000000000002.json",
+        "step": "user/60-id-with-dot",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 401,
+              "access": "denied"
+            },
+            "new": {
+              "status": 401,
+              "access": "denied"
+            }
+          },
+          "admin": {
+            "old": {
+              "status": 400,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 400,
+              "access": "rejected"
+            }
+          },
+          "user": {
+            "old": {
+              "status": 403,
+              "access": "denied"
+            },
+            "new": {
+              "status": 403,
+              "access": "denied"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 400,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 400,
+              "access": "rejected"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /v1/users/64d71a000000000000000002/",
+        "step": "user/61-trailing-slash",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 401,
+              "access": "denied"
+            },
+            "new": {
+              "status": 401,
+              "access": "denied"
+            }
+          },
+          "admin": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "user": {
+            "old": {
+              "status": 403,
+              "access": "denied"
+            },
+            "new": {
+              "status": 403,
+              "access": "denied"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /v1/users/{{id_fay}}",
+        "step": "user/62-fay-stored-name",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 401,
+              "access": "denied"
+            },
+            "new": {
+              "status": 401,
+              "access": "denied"
+            }
+          },
+          "admin": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "user": {
+            "old": {
+              "status": 403,
+              "access": "denied"
+            },
+            "new": {
+              "status": 403,
+              "access": "denied"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /v1/users/{{id_dora}}",
+        "step": "write/81-dora-reads-self",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 401,
+              "access": "denied"
+            },
+            "new": {
+              "status": 401,
+              "access": "denied"
+            }
+          },
+          "admin": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "user": {
+            "old": {
+              "status": 403,
+              "access": "denied"
+            },
+            "new": {
+              "status": 403,
+              "access": "denied"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /v1/nothing-here",
+        "step": "http/82-unknown-route",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "admin": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "user": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /",
+        "step": "http/83-root",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "admin": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "user": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /v1/docs",
+        "step": "http/84-docs-in-test-env",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "admin": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "user": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /V1/USERS",
+        "step": "http/91-case-path",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 401,
+              "access": "denied"
+            },
+            "new": {
+              "status": 401,
+              "access": "denied"
+            }
+          },
+          "admin": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "user": {
+            "old": {
+              "status": 403,
+              "access": "denied"
+            },
+            "new": {
+              "status": 403,
+              "access": "denied"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET //v1/users",
+        "step": "http/92-double-slash",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 0,
+              "access": "none"
+            },
+            "new": {
+              "status": 0,
+              "access": "none"
+            }
+          },
+          "admin": {
+            "old": {
+              "status": 0,
+              "access": "none"
+            },
+            "new": {
+              "status": 0,
+              "access": "none"
+            }
+          },
+          "user": {
+            "old": {
+              "status": 0,
+              "access": "none"
+            },
+            "new": {
+              "status": 0,
+              "access": "none"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 0,
+              "access": "none"
+            },
+            "new": {
+              "status": 0,
+              "access": "none"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /v1/users/64d71a00%2F0000000000000002",
+        "step": "http/93-encoded-slash-id",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 401,
+              "access": "denied"
+            },
+            "new": {
+              "status": 401,
+              "access": "denied"
+            }
+          },
+          "admin": {
+            "old": {
+              "status": 400,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 400,
+              "access": "rejected"
+            }
+          },
+          "user": {
+            "old": {
+              "status": 403,
+              "access": "denied"
+            },
+            "new": {
+              "status": 403,
+              "access": "denied"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 400,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 400,
+              "access": "rejected"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /v1/users/%E0%A4%A",
+        "step": "http/94-bad-percent",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 400,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 400,
+              "access": "rejected"
+            }
+          },
+          "admin": {
+            "old": {
+              "status": 400,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 400,
+              "access": "rejected"
+            }
+          },
+          "user": {
+            "old": {
+              "status": 400,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 400,
+              "access": "rejected"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 400,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 400,
+              "access": "rejected"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "sideEffects": {
+    "old": {
+      "email": 2,
+      "http": 0
+    },
+    "new": {
+      "email": 2,
+      "http": 0
+    }
+  },
+  "unusedWaivers": [],
+  "warnings": []
+}

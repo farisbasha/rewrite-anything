@@ -1,0 +1,5643 @@
+{
+  "schema": "rewrite-anything/proof-report@0",
+  "generated": "2026-12-23T14:29:09.102Z",
+  "tool": {
+    "name": "rewrite-anything",
+    "version": "0.5.1"
+  },
+  "title": "node-express-boilerplate: Express 4.17 to Express 5",
+  "mode": "api",
+  "direction": {
+    "from": {
+      "framework": "express4"
+    },
+    "to": {
+      "framework": "express5"
+    }
+  },
+  "boundary": {
+    "unit": "request (one HTTP exchange), plus logical DB table, side effect and endpoint-by-role cell",
+    "covers": [
+      "Status code, content type and these headers: content-type, location, refresh, www-authenticate, content-disposition, content-language, allow, accept, accept-patch, accept-post, accept-ranges, retry-after, access-control-allow-origin, access-control-allow-credentials, access-control-allow-methods, access-control-allow-headers, access-control-expose-headers, access-control-max-age, access-control-allow-private-network, cache-control, expires, pragma, vary, strict-transport-security, content-security-policy, content-security-policy-report-only, x-content-type-options, x-frame-options, referrer-policy, permissions-policy, cross-origin-opener-policy, cross-origin-embedder-policy, cross-origin-resource-policy",
+      "JSON bodies after normalisation (ids, timestamps, tokens, uuids, values captured per side; 0 mask and 0 ignore rule(s); float tolerance 1e-9; extra fields in NEW reported)",
+      "94 corpus request(s) and 249 generated edge probe(s), replayed on both sides from a clean reset",
+      "Outbound side effects per request: email (SMTP sink); 2 captured on express4, 2 on express5",
+      "Access matrix: 16 endpoint(s) x roles anon, admin, user, as-written"
+    ],
+    "excludes": [
+      "Anything the corpus does not request: endpoints, roles and states that no request or generated probe reaches",
+      "Live traffic capture and replay (use Diffy, Keploy or GoReplay for that; this tool replays a corpus)",
+      "Performance, load and latency",
+      "Streaming, websockets, file uploads and background jobs",
+      "Authentication beyond headers a request carries (no OAuth dance, no browser sessions)",
+      "Password-hash and token portability between the two backends",
+      "Database tables that have no logical mapping in the config; only mapped tables and named checks are compared",
+      "gRPC, GraphQL subscriptions and message queues"
+    ]
+  },
+  "corpus": {
+    "kind": "requests",
+    "count": 359,
+    "items": [
+      {
+        "id": "auth/01-login-admin",
+        "locator": "POST /v1/auth/login"
+      },
+      {
+        "id": "auth/02-login-ben",
+        "locator": "POST /v1/auth/login"
+      },
+      {
+        "id": "auth/03-login-wrong-password",
+        "locator": "POST /v1/auth/login"
+      },
+      {
+        "id": "auth/04-login-unknown-email",
+        "locator": "POST /v1/auth/login"
+      },
+      {
+        "id": "auth/05-login-missing-password",
+        "locator": "POST /v1/auth/login"
+      },
+      {
+        "id": "auth/06-login-no-body",
+        "locator": "POST /v1/auth/login"
+      },
+      {
+        "id": "auth/07-login-form-encoded",
+        "locator": "POST /v1/auth/login"
+      },
+      {
+        "id": "auth/08-login-form-nested-email",
+        "locator": "POST /v1/auth/login"
+      },
+      {
+        "id": "auth/09-login-malformed-json",
+        "locator": "POST /v1/auth/login"
+      },
+      {
+        "id": "register/10-dora",
+        "locator": "POST /v1/auth/register"
+      },
+      {
+        "id": "register/11-duplicate-email",
+        "locator": "POST /v1/auth/register"
+      },
+      {
+        "id": "register/12-weak-password",
+        "locator": "POST /v1/auth/register"
+      },
+      {
+        "id": "register/13-short-password",
+        "locator": "POST /v1/auth/register"
+      },
+      {
+        "id": "register/14-bad-email",
+        "locator": "POST /v1/auth/register"
+      },
+      {
+        "id": "register/15-unknown-field",
+        "locator": "POST /v1/auth/register"
+      },
+      {
+        "id": "register/16-no-body",
+        "locator": "POST /v1/auth/register"
+      },
+      {
+        "id": "register/17-text-plain-body",
+        "locator": "POST /v1/auth/register"
+      },
+      {
+        "id": "register/18-html-in-name",
+        "locator": "POST /v1/auth/register"
+      },
+      {
+        "id": "register/19-operator-in-email",
+        "locator": "POST /v1/auth/register"
+      },
+      {
+        "id": "tokens/20-refresh-ben",
+        "locator": "POST /v1/auth/refresh-tokens"
+      },
+      {
+        "id": "tokens/21-refresh-reused",
+        "locator": "POST /v1/auth/refresh-tokens"
+      },
+      {
+        "id": "tokens/22-refresh-garbage",
+        "locator": "POST /v1/auth/refresh-tokens"
+      },
+      {
+        "id": "tokens/23-refresh-missing",
+        "locator": "POST /v1/auth/refresh-tokens"
+      },
+      {
+        "id": "tokens/24-logout-dora",
+        "locator": "POST /v1/auth/logout"
+      },
+      {
+        "id": "tokens/25-logout-again",
+        "locator": "POST /v1/auth/logout"
+      },
+      {
+        "id": "tokens/26-logout-no-body",
+        "locator": "POST /v1/auth/logout"
+      },
+      {
+        "id": "mail/27-forgot-ben",
+        "locator": "POST /v1/auth/forgot-password"
+      },
+      {
+        "id": "mail/28-forgot-unknown",
+        "locator": "POST /v1/auth/forgot-password"
+      },
+      {
+        "id": "mail/29-forgot-bad-email",
+        "locator": "POST /v1/auth/forgot-password"
+      },
+      {
+        "id": "mail/30-reset-bad-token",
+        "locator": "POST /v1/auth/reset-password?token=not-a-token"
+      },
+      {
+        "id": "mail/31-reset-no-token",
+        "locator": "POST /v1/auth/reset-password"
+      },
+      {
+        "id": "mail/32-reset-token-twice",
+        "locator": "POST /v1/auth/reset-password?token=a&token=b"
+      },
+      {
+        "id": "mail/33-send-verification-ben",
+        "locator": "POST /v1/auth/send-verification-email"
+      },
+      {
+        "id": "mail/34-send-verification-anonymous",
+        "locator": "POST /v1/auth/send-verification-email"
+      },
+      {
+        "id": "mail/35-verify-bad-token",
+        "locator": "POST /v1/auth/verify-email?token=not-a-token"
+      },
+      {
+        "id": "mail/36-verify-no-token",
+        "locator": "POST /v1/auth/verify-email"
+      },
+      {
+        "id": "list/37-admin-default",
+        "locator": "GET /v1/users"
+      },
+      {
+        "id": "list/38-role-user",
+        "locator": "GET /v1/users?role=user"
+      },
+      {
+        "id": "list/39-name-exact",
+        "locator": "GET /v1/users?name=Cleo%20User"
+      },
+      {
+        "id": "list/40-sort-name-desc",
+        "locator": "GET /v1/users?sortBy=name:desc"
+      },
+      {
+        "id": "list/41-sort-two-keys",
+        "locator": "GET /v1/users?sortBy=role:asc,name:desc"
+      },
+      {
+        "id": "list/42-page-2-limit-2",
+        "locator": "GET /v1/users?limit=2&page=2"
+      },
+      {
+        "id": "list/43-page-past-end",
+        "locator": "GET /v1/users?limit=2&page=9"
+      },
+      {
+        "id": "list/44-limit-not-number",
+        "locator": "GET /v1/users?limit=abc"
+      },
+      {
+        "id": "list/45-limit-zero",
+        "locator": "GET /v1/users?limit=0"
+      },
+      {
+        "id": "list/46-unknown-query-key",
+        "locator": "GET /v1/users?email=ben@example.com"
+      },
+      {
+        "id": "list/47-operator-in-query",
+        "locator": "GET /v1/users?role[$ne]=user"
+      },
+      {
+        "id": "list/48-bracket-array",
+        "locator": "GET /v1/users?role[]=admin"
+      },
+      {
+        "id": "list/49-nested-object",
+        "locator": "GET /v1/users?name[first]=Ben"
+      },
+      {
+        "id": "list/50-repeated-key",
+        "locator": "GET /v1/users?role=user&role=admin"
+      },
+      {
+        "id": "list/51-html-in-query",
+        "locator": "GET /v1/users?name=%3Cb%3EFay%3C%2Fb%3E%20%3Cscript%3Ex()%3C%2Fscript%3E"
+      },
+      {
+        "id": "list/52-as-user",
+        "locator": "GET /v1/users"
+      },
+      {
+        "id": "list/53-anonymous",
+        "locator": "GET /v1/users"
+      },
+      {
+        "id": "list/54-garbage-token",
+        "locator": "GET /v1/users"
+      },
+      {
+        "id": "user/55-admin-gets-ben",
+        "locator": "GET /v1/users/64d71a000000000000000002"
+      },
+      {
+        "id": "user/56-ben-gets-self",
+        "locator": "GET /v1/users/64d71a000000000000000002"
+      },
+      {
+        "id": "user/57-ben-gets-cleo",
+        "locator": "GET /v1/users/64d71a000000000000000003"
+      },
+      {
+        "id": "user/58-unknown-id",
+        "locator": "GET /v1/users/64d71a0000000000000000ff"
+      },
+      {
+        "id": "user/59-invalid-id",
+        "locator": "GET /v1/users/not-an-id"
+      },
+      {
+        "id": "user/60-id-with-dot",
+        "locator": "GET /v1/users/64d71a000000000000000002.json"
+      },
+      {
+        "id": "user/61-trailing-slash",
+        "locator": "GET /v1/users/64d71a000000000000000002/"
+      },
+      {
+        "id": "user/62-fay-stored-name",
+        "locator": "GET /v1/users/{{id_fay}}"
+      },
+      {
+        "id": "write/63-admin-creates",
+        "locator": "POST /v1/users"
+      },
+      {
+        "id": "write/64-admin-creates-duplicate",
+        "locator": "POST /v1/users"
+      },
+      {
+        "id": "write/65-admin-creates-bad-role",
+        "locator": "POST /v1/users"
+      },
+      {
+        "id": "write/66-admin-creates-no-body",
+        "locator": "POST /v1/users"
+      },
+      {
+        "id": "write/67-user-creates",
+        "locator": "POST /v1/users"
+      },
+      {
+        "id": "write/68-ben-renames-self",
+        "locator": "PATCH /v1/users/64d71a000000000000000002"
+      },
+      {
+        "id": "write/69-ben-renames-cleo",
+        "locator": "PATCH /v1/users/64d71a000000000000000003"
+      },
+      {
+        "id": "write/70-ben-email-taken",
+        "locator": "PATCH /v1/users/64d71a000000000000000002"
+      },
+      {
+        "id": "write/71-ben-empty-patch",
+        "locator": "PATCH /v1/users/64d71a000000000000000002"
+      },
+      {
+        "id": "write/72-ben-patch-no-body",
+        "locator": "PATCH /v1/users/64d71a000000000000000002"
+      },
+      {
+        "id": "write/73-ben-patch-role",
+        "locator": "PATCH /v1/users/64d71a000000000000000002"
+      },
+      {
+        "id": "write/74-ben-html-name",
+        "locator": "PATCH /v1/users/64d71a000000000000000002"
+      },
+      {
+        "id": "write/75-admin-patches-dora",
+        "locator": "PATCH /v1/users/{{id_dora}}"
+      },
+      {
+        "id": "write/76-dora-login-new-password",
+        "locator": "POST /v1/auth/login"
+      },
+      {
+        "id": "write/77-ben-deletes-cleo",
+        "locator": "DELETE /v1/users/64d71a000000000000000003"
+      },
+      {
+        "id": "write/78-admin-deletes-hal",
+        "locator": "DELETE /v1/users/{{id_hal}}"
+      },
+      {
+        "id": "write/79-admin-deletes-hal-again",
+        "locator": "DELETE /v1/users/{{id_hal}}"
+      },
+      {
+        "id": "write/80-list-after-writes",
+        "locator": "GET /v1/users?sortBy=email:asc&limit=20"
+      },
+      {
+        "id": "write/81-dora-reads-self",
+        "locator": "GET /v1/users/{{id_dora}}"
+      },
+      {
+        "id": "http/82-unknown-route",
+        "locator": "GET /v1/nothing-here"
+      },
+      {
+        "id": "http/83-root",
+        "locator": "GET /"
+      },
+      {
+        "id": "http/84-docs-in-test-env",
+        "locator": "GET /v1/docs"
+      },
+      {
+        "id": "http/85-preflight",
+        "locator": "OPTIONS /v1/users"
+      },
+      {
+        "id": "http/86-options-no-preflight",
+        "locator": "OPTIONS /v1/auth/login"
+      },
+      {
+        "id": "http/87-options-root",
+        "locator": "OPTIONS /"
+      },
+      {
+        "id": "http/88-cors-simple",
+        "locator": "GET /v1/users"
+      },
+      {
+        "id": "http/89-head-list",
+        "locator": "HEAD /v1/users"
+      },
+      {
+        "id": "http/90-wrong-method",
+        "locator": "PUT /v1/users"
+      },
+      {
+        "id": "http/91-case-path",
+        "locator": "GET /V1/USERS"
+      },
+      {
+        "id": "http/92-double-slash",
+        "locator": "GET //v1/users"
+      },
+      {
+        "id": "http/93-encoded-slash-id",
+        "locator": "GET /v1/users/64d71a00%2F0000000000000002"
+      },
+      {
+        "id": "http/94-bad-percent",
+        "locator": "GET /v1/users/%E0%A4%A"
+      },
+      {
+        "id": "probe/auth-01-login-admin/body-empty-object-body-is",
+        "locator": "POST /v1/auth/login",
+        "note": "probe (body-empty-object): body is {}"
+      },
+      {
+        "id": "probe/auth-01-login-admin/body-bad-json-body-is-not-valid-json",
+        "locator": "POST /v1/auth/login",
+        "note": "probe (body-bad-json): body is not valid JSON"
+      },
+      {
+        "id": "probe/auth-01-login-admin/body-null-body-is-null",
+        "locator": "POST /v1/auth/login",
+        "note": "probe (body-null): body is null"
+      },
+      {
+        "id": "probe/auth-01-login-admin/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+        "locator": "POST /v1/auth/login",
+        "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
+        "id": "probe/auth-01-login-admin/body-no-content-type-sent-without-content-type",
+        "locator": "POST /v1/auth/login",
+        "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/auth-01-login-admin/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /v1/auth/login",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/auth-01-login-admin/field-missing-email-omitted",
+        "locator": "POST /v1/auth/login",
+        "note": "probe (field-missing): email omitted"
+      },
+      {
+        "id": "probe/auth-01-login-admin/field-null-email-is-null",
+        "locator": "POST /v1/auth/login",
+        "note": "probe (field-null): email is null"
+      },
+      {
+        "id": "probe/auth-01-login-admin/field-wrong-type-email-has-the-wrong-type",
+        "locator": "POST /v1/auth/login",
+        "note": "probe (field-wrong-type): email has the wrong type"
+      },
+      {
+        "id": "probe/auth-01-login-admin/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /v1/auth/login",
+        "note": "probe (method-unsupported): DELETE on a POST route"
+      },
+      {
+        "id": "probe/register-10-dora/body-empty-object-body-is",
+        "locator": "POST /v1/auth/register",
+        "note": "probe (body-empty-object): body is {}"
+      },
+      {
+        "id": "probe/register-10-dora/body-bad-json-body-is-not-valid-json",
+        "locator": "POST /v1/auth/register",
+        "note": "probe (body-bad-json): body is not valid JSON"
+      },
+      {
+        "id": "probe/register-10-dora/body-null-body-is-null",
+        "locator": "POST /v1/auth/register",
+        "note": "probe (body-null): body is null"
+      },
+      {
+        "id": "probe/register-10-dora/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+        "locator": "POST /v1/auth/register",
+        "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
+        "id": "probe/register-10-dora/body-no-content-type-sent-without-content-type",
+        "locator": "POST /v1/auth/register",
+        "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/register-10-dora/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /v1/auth/register",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/register-10-dora/field-missing-name-omitted",
+        "locator": "POST /v1/auth/register",
+        "note": "probe (field-missing): name omitted"
+      },
+      {
+        "id": "probe/register-10-dora/field-null-name-is-null",
+        "locator": "POST /v1/auth/register",
+        "note": "probe (field-null): name is null"
+      },
+      {
+        "id": "probe/register-10-dora/field-wrong-type-name-has-the-wrong-type",
+        "locator": "POST /v1/auth/register",
+        "note": "probe (field-wrong-type): name has the wrong type"
+      },
+      {
+        "id": "probe/register-10-dora/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /v1/auth/register",
+        "note": "probe (method-unsupported): DELETE on a POST route"
+      },
+      {
+        "id": "probe/tokens-20-refresh-ben/body-empty-object-body-is",
+        "locator": "POST /v1/auth/refresh-tokens",
+        "note": "probe (body-empty-object): body is {}"
+      },
+      {
+        "id": "probe/tokens-20-refresh-ben/body-bad-json-body-is-not-valid-json",
+        "locator": "POST /v1/auth/refresh-tokens",
+        "note": "probe (body-bad-json): body is not valid JSON"
+      },
+      {
+        "id": "probe/tokens-20-refresh-ben/body-null-body-is-null",
+        "locator": "POST /v1/auth/refresh-tokens",
+        "note": "probe (body-null): body is null"
+      },
+      {
+        "id": "probe/tokens-20-refresh-ben/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+        "locator": "POST /v1/auth/refresh-tokens",
+        "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
+        "id": "probe/tokens-20-refresh-ben/body-no-content-type-sent-without-content-type",
+        "locator": "POST /v1/auth/refresh-tokens",
+        "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/tokens-20-refresh-ben/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /v1/auth/refresh-tokens",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/tokens-20-refresh-ben/field-null-refreshtoken-is-null",
+        "locator": "POST /v1/auth/refresh-tokens",
+        "note": "probe (field-null): refreshToken is null"
+      },
+      {
+        "id": "probe/tokens-20-refresh-ben/field-wrong-type-refreshtoken-has-the-wrong-type",
+        "locator": "POST /v1/auth/refresh-tokens",
+        "note": "probe (field-wrong-type): refreshToken has the wrong type"
+      },
+      {
+        "id": "probe/tokens-20-refresh-ben/field-empty-string-refreshtoken-is",
+        "locator": "POST /v1/auth/refresh-tokens",
+        "note": "probe (field-empty-string): refreshToken is \"\""
+      },
+      {
+        "id": "probe/tokens-20-refresh-ben/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /v1/auth/refresh-tokens",
+        "note": "probe (method-unsupported): DELETE on a POST route"
+      },
+      {
+        "id": "probe/tokens-24-logout-dora/body-empty-object-body-is",
+        "locator": "POST /v1/auth/logout",
+        "note": "probe (body-empty-object): body is {}"
+      },
+      {
+        "id": "probe/tokens-24-logout-dora/body-bad-json-body-is-not-valid-json",
+        "locator": "POST /v1/auth/logout",
+        "note": "probe (body-bad-json): body is not valid JSON"
+      },
+      {
+        "id": "probe/tokens-24-logout-dora/body-null-body-is-null",
+        "locator": "POST /v1/auth/logout",
+        "note": "probe (body-null): body is null"
+      },
+      {
+        "id": "probe/tokens-24-logout-dora/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+        "locator": "POST /v1/auth/logout",
+        "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
+        "id": "probe/tokens-24-logout-dora/body-no-content-type-sent-without-content-type",
+        "locator": "POST /v1/auth/logout",
+        "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/tokens-24-logout-dora/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /v1/auth/logout",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/tokens-24-logout-dora/field-null-refreshtoken-is-null",
+        "locator": "POST /v1/auth/logout",
+        "note": "probe (field-null): refreshToken is null"
+      },
+      {
+        "id": "probe/tokens-24-logout-dora/field-wrong-type-refreshtoken-has-the-wrong-type",
+        "locator": "POST /v1/auth/logout",
+        "note": "probe (field-wrong-type): refreshToken has the wrong type"
+      },
+      {
+        "id": "probe/tokens-24-logout-dora/field-empty-string-refreshtoken-is",
+        "locator": "POST /v1/auth/logout",
+        "note": "probe (field-empty-string): refreshToken is \"\""
+      },
+      {
+        "id": "probe/tokens-24-logout-dora/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /v1/auth/logout",
+        "note": "probe (method-unsupported): DELETE on a POST route"
+      },
+      {
+        "id": "probe/mail-27-forgot-ben/body-empty-object-body-is",
+        "locator": "POST /v1/auth/forgot-password",
+        "note": "probe (body-empty-object): body is {}"
+      },
+      {
+        "id": "probe/mail-27-forgot-ben/body-bad-json-body-is-not-valid-json",
+        "locator": "POST /v1/auth/forgot-password",
+        "note": "probe (body-bad-json): body is not valid JSON"
+      },
+      {
+        "id": "probe/mail-27-forgot-ben/body-null-body-is-null",
+        "locator": "POST /v1/auth/forgot-password",
+        "note": "probe (body-null): body is null"
+      },
+      {
+        "id": "probe/mail-27-forgot-ben/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+        "locator": "POST /v1/auth/forgot-password",
+        "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
+        "id": "probe/mail-27-forgot-ben/body-no-content-type-sent-without-content-type",
+        "locator": "POST /v1/auth/forgot-password",
+        "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/mail-27-forgot-ben/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /v1/auth/forgot-password",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/mail-27-forgot-ben/field-null-email-is-null",
+        "locator": "POST /v1/auth/forgot-password",
+        "note": "probe (field-null): email is null"
+      },
+      {
+        "id": "probe/mail-27-forgot-ben/field-wrong-type-email-has-the-wrong-type",
+        "locator": "POST /v1/auth/forgot-password",
+        "note": "probe (field-wrong-type): email has the wrong type"
+      },
+      {
+        "id": "probe/mail-27-forgot-ben/field-empty-string-email-is",
+        "locator": "POST /v1/auth/forgot-password",
+        "note": "probe (field-empty-string): email is \"\""
+      },
+      {
+        "id": "probe/mail-27-forgot-ben/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /v1/auth/forgot-password",
+        "note": "probe (method-unsupported): DELETE on a POST route"
+      },
+      {
+        "id": "probe/mail-30-reset-bad-token/body-empty-object-body-is",
+        "locator": "POST /v1/auth/reset-password?token=not-a-token",
+        "note": "probe (body-empty-object): body is {}"
+      },
+      {
+        "id": "probe/mail-30-reset-bad-token/body-bad-json-body-is-not-valid-json",
+        "locator": "POST /v1/auth/reset-password?token=not-a-token",
+        "note": "probe (body-bad-json): body is not valid JSON"
+      },
+      {
+        "id": "probe/mail-30-reset-bad-token/body-null-body-is-null",
+        "locator": "POST /v1/auth/reset-password?token=not-a-token",
+        "note": "probe (body-null): body is null"
+      },
+      {
+        "id": "probe/mail-30-reset-bad-token/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+        "locator": "POST /v1/auth/reset-password?token=not-a-token",
+        "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
+        "id": "probe/mail-30-reset-bad-token/body-no-content-type-sent-without-content-type",
+        "locator": "POST /v1/auth/reset-password?token=not-a-token",
+        "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/mail-30-reset-bad-token/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /v1/auth/reset-password?token=not-a-token",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/mail-30-reset-bad-token/field-null-password-is-null",
+        "locator": "POST /v1/auth/reset-password?token=not-a-token",
+        "note": "probe (field-null): password is null"
+      },
+      {
+        "id": "probe/mail-30-reset-bad-token/field-wrong-type-password-has-the-wrong-type",
+        "locator": "POST /v1/auth/reset-password?token=not-a-token",
+        "note": "probe (field-wrong-type): password has the wrong type"
+      },
+      {
+        "id": "probe/mail-30-reset-bad-token/field-empty-string-password-is",
+        "locator": "POST /v1/auth/reset-password?token=not-a-token",
+        "note": "probe (field-empty-string): password is \"\""
+      },
+      {
+        "id": "probe/mail-30-reset-bad-token/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /v1/auth/reset-password?token=not-a-token",
+        "note": "probe (method-unsupported): DELETE on a POST route"
+      },
+      {
+        "id": "probe/mail-33-send-verification-ben/auth-missing-no-authorization-header",
+        "locator": "POST /v1/auth/send-verification-email",
+        "note": "probe (auth-missing): no Authorization header"
+      },
+      {
+        "id": "probe/mail-33-send-verification-ben/auth-garbage-authorization-is-a-malformed-token",
+        "locator": "POST /v1/auth/send-verification-email",
+        "note": "probe (auth-garbage): Authorization is a malformed token"
+      },
+      {
+        "id": "probe/mail-33-send-verification-ben/auth-wrong-scheme-authorization-uses-the-scheme-token",
+        "locator": "POST /v1/auth/send-verification-email",
+        "note": "probe (auth-wrong-scheme): Authorization uses the scheme Token"
+      },
+      {
+        "id": "probe/mail-33-send-verification-ben/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /v1/auth/send-verification-email",
+        "note": "probe (method-unsupported): DELETE on a POST route"
+      },
+      {
+        "id": "probe/mail-35-verify-bad-token/method-unsupported-delete-on-a-post-route",
+        "locator": "DELETE /v1/auth/verify-email?token=not-a-token",
+        "note": "probe (method-unsupported): DELETE on a POST route"
+      },
+      {
+        "id": "probe/list-37-admin-default/auth-missing-no-authorization-header",
+        "locator": "GET /v1/users",
+        "note": "probe (auth-missing): no Authorization header"
+      },
+      {
+        "id": "probe/list-37-admin-default/auth-garbage-authorization-is-a-malformed-token",
+        "locator": "GET /v1/users",
+        "note": "probe (auth-garbage): Authorization is a malformed token"
+      },
+      {
+        "id": "probe/list-37-admin-default/auth-wrong-scheme-authorization-uses-the-scheme-token",
+        "locator": "GET /v1/users",
+        "note": "probe (auth-wrong-scheme): Authorization uses the scheme Token"
+      },
+      {
+        "id": "probe/list-37-admin-default/pagination-limit-0",
+        "locator": "GET /v1/users?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/list-37-admin-default/pagination-limit-1",
+        "locator": "GET /v1/users?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/list-37-admin-default/pagination-limit-abc",
+        "locator": "GET /v1/users?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/list-37-admin-default/pagination-limit-1000000",
+        "locator": "GET /v1/users?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/list-37-admin-default/pagination-offset-1",
+        "locator": "GET /v1/users?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/list-37-admin-default/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /v1/users",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
+        "id": "probe/user-55-admin-gets-ben/auth-missing-no-authorization-header",
+        "locator": "GET /v1/users/64d71a000000000000000002",
+        "note": "probe (auth-missing): no Authorization header"
+      },
+      {
+        "id": "probe/user-55-admin-gets-ben/auth-garbage-authorization-is-a-malformed-token",
+        "locator": "GET /v1/users/64d71a000000000000000002",
+        "note": "probe (auth-garbage): Authorization is a malformed token"
+      },
+      {
+        "id": "probe/user-55-admin-gets-ben/auth-wrong-scheme-authorization-uses-the-scheme-token",
+        "locator": "GET /v1/users/64d71a000000000000000002",
+        "note": "probe (auth-wrong-scheme): Authorization uses the scheme Token"
+      },
+      {
+        "id": "probe/user-55-admin-gets-ben/pagination-limit-0",
+        "locator": "GET /v1/users/64d71a000000000000000002?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/user-55-admin-gets-ben/pagination-limit-1",
+        "locator": "GET /v1/users/64d71a000000000000000002?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/user-55-admin-gets-ben/pagination-limit-abc",
+        "locator": "GET /v1/users/64d71a000000000000000002?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/user-55-admin-gets-ben/pagination-limit-1000000",
+        "locator": "GET /v1/users/64d71a000000000000000002?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/user-55-admin-gets-ben/pagination-offset-1",
+        "locator": "GET /v1/users/64d71a000000000000000002?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/user-55-admin-gets-ben/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /v1/users/64d71a000000000000000002",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
+        "id": "probe/user-57-ben-gets-cleo/auth-missing-no-authorization-header",
+        "locator": "GET /v1/users/64d71a000000000000000003",
+        "note": "probe (auth-missing): no Authorization header"
+      },
+      {
+        "id": "probe/user-57-ben-gets-cleo/auth-garbage-authorization-is-a-malformed-token",
+        "locator": "GET /v1/users/64d71a000000000000000003",
+        "note": "probe (auth-garbage): Authorization is a malformed token"
+      },
+      {
+        "id": "probe/user-57-ben-gets-cleo/auth-wrong-scheme-authorization-uses-the-scheme-token",
+        "locator": "GET /v1/users/64d71a000000000000000003",
+        "note": "probe (auth-wrong-scheme): Authorization uses the scheme Token"
+      },
+      {
+        "id": "probe/user-57-ben-gets-cleo/pagination-limit-0",
+        "locator": "GET /v1/users/64d71a000000000000000003?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/user-57-ben-gets-cleo/pagination-limit-1",
+        "locator": "GET /v1/users/64d71a000000000000000003?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/user-57-ben-gets-cleo/pagination-limit-abc",
+        "locator": "GET /v1/users/64d71a000000000000000003?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/user-57-ben-gets-cleo/pagination-limit-1000000",
+        "locator": "GET /v1/users/64d71a000000000000000003?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/user-57-ben-gets-cleo/pagination-offset-1",
+        "locator": "GET /v1/users/64d71a000000000000000003?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/user-57-ben-gets-cleo/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /v1/users/64d71a000000000000000003",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
+        "id": "probe/user-58-unknown-id/auth-missing-no-authorization-header",
+        "locator": "GET /v1/users/64d71a0000000000000000ff",
+        "note": "probe (auth-missing): no Authorization header"
+      },
+      {
+        "id": "probe/user-58-unknown-id/auth-garbage-authorization-is-a-malformed-token",
+        "locator": "GET /v1/users/64d71a0000000000000000ff",
+        "note": "probe (auth-garbage): Authorization is a malformed token"
+      },
+      {
+        "id": "probe/user-58-unknown-id/auth-wrong-scheme-authorization-uses-the-scheme-token",
+        "locator": "GET /v1/users/64d71a0000000000000000ff",
+        "note": "probe (auth-wrong-scheme): Authorization uses the scheme Token"
+      },
+      {
+        "id": "probe/user-58-unknown-id/pagination-limit-0",
+        "locator": "GET /v1/users/64d71a0000000000000000ff?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/user-58-unknown-id/pagination-limit-1",
+        "locator": "GET /v1/users/64d71a0000000000000000ff?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/user-58-unknown-id/pagination-limit-abc",
+        "locator": "GET /v1/users/64d71a0000000000000000ff?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/user-58-unknown-id/pagination-limit-1000000",
+        "locator": "GET /v1/users/64d71a0000000000000000ff?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/user-58-unknown-id/pagination-offset-1",
+        "locator": "GET /v1/users/64d71a0000000000000000ff?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/user-58-unknown-id/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /v1/users/64d71a0000000000000000ff",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
+        "id": "probe/user-59-invalid-id/auth-missing-no-authorization-header",
+        "locator": "GET /v1/users/not-an-id",
+        "note": "probe (auth-missing): no Authorization header"
+      },
+      {
+        "id": "probe/user-59-invalid-id/auth-garbage-authorization-is-a-malformed-token",
+        "locator": "GET /v1/users/not-an-id",
+        "note": "probe (auth-garbage): Authorization is a malformed token"
+      },
+      {
+        "id": "probe/user-59-invalid-id/auth-wrong-scheme-authorization-uses-the-scheme-token",
+        "locator": "GET /v1/users/not-an-id",
+        "note": "probe (auth-wrong-scheme): Authorization uses the scheme Token"
+      },
+      {
+        "id": "probe/user-59-invalid-id/pagination-limit-0",
+        "locator": "GET /v1/users/not-an-id?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/user-59-invalid-id/pagination-limit-1",
+        "locator": "GET /v1/users/not-an-id?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/user-59-invalid-id/pagination-limit-abc",
+        "locator": "GET /v1/users/not-an-id?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/user-59-invalid-id/pagination-limit-1000000",
+        "locator": "GET /v1/users/not-an-id?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/user-59-invalid-id/pagination-offset-1",
+        "locator": "GET /v1/users/not-an-id?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/user-59-invalid-id/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /v1/users/not-an-id",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
+        "id": "probe/user-60-id-with-dot/auth-missing-no-authorization-header",
+        "locator": "GET /v1/users/64d71a000000000000000002.json",
+        "note": "probe (auth-missing): no Authorization header"
+      },
+      {
+        "id": "probe/user-60-id-with-dot/auth-garbage-authorization-is-a-malformed-token",
+        "locator": "GET /v1/users/64d71a000000000000000002.json",
+        "note": "probe (auth-garbage): Authorization is a malformed token"
+      },
+      {
+        "id": "probe/user-60-id-with-dot/auth-wrong-scheme-authorization-uses-the-scheme-token",
+        "locator": "GET /v1/users/64d71a000000000000000002.json",
+        "note": "probe (auth-wrong-scheme): Authorization uses the scheme Token"
+      },
+      {
+        "id": "probe/user-60-id-with-dot/pagination-limit-0",
+        "locator": "GET /v1/users/64d71a000000000000000002.json?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/user-60-id-with-dot/pagination-limit-1",
+        "locator": "GET /v1/users/64d71a000000000000000002.json?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/user-60-id-with-dot/pagination-limit-abc",
+        "locator": "GET /v1/users/64d71a000000000000000002.json?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/user-60-id-with-dot/pagination-limit-1000000",
+        "locator": "GET /v1/users/64d71a000000000000000002.json?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/user-60-id-with-dot/pagination-offset-1",
+        "locator": "GET /v1/users/64d71a000000000000000002.json?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/user-60-id-with-dot/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /v1/users/64d71a000000000000000002.json",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
+        "id": "probe/user-61-trailing-slash/auth-missing-no-authorization-header",
+        "locator": "GET /v1/users/64d71a000000000000000002/",
+        "note": "probe (auth-missing): no Authorization header"
+      },
+      {
+        "id": "probe/user-61-trailing-slash/auth-garbage-authorization-is-a-malformed-token",
+        "locator": "GET /v1/users/64d71a000000000000000002/",
+        "note": "probe (auth-garbage): Authorization is a malformed token"
+      },
+      {
+        "id": "probe/user-61-trailing-slash/auth-wrong-scheme-authorization-uses-the-scheme-token",
+        "locator": "GET /v1/users/64d71a000000000000000002/",
+        "note": "probe (auth-wrong-scheme): Authorization uses the scheme Token"
+      },
+      {
+        "id": "probe/user-61-trailing-slash/pagination-limit-0",
+        "locator": "GET /v1/users/64d71a000000000000000002/?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/user-61-trailing-slash/pagination-limit-1",
+        "locator": "GET /v1/users/64d71a000000000000000002/?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/user-61-trailing-slash/pagination-limit-abc",
+        "locator": "GET /v1/users/64d71a000000000000000002/?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/user-61-trailing-slash/pagination-limit-1000000",
+        "locator": "GET /v1/users/64d71a000000000000000002/?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/user-61-trailing-slash/pagination-offset-1",
+        "locator": "GET /v1/users/64d71a000000000000000002/?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/user-61-trailing-slash/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /v1/users/64d71a000000000000000002/",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
+        "id": "probe/user-62-fay-stored-name/auth-missing-no-authorization-header",
+        "locator": "GET /v1/users/{{id_fay}}",
+        "note": "probe (auth-missing): no Authorization header"
+      },
+      {
+        "id": "probe/user-62-fay-stored-name/auth-garbage-authorization-is-a-malformed-token",
+        "locator": "GET /v1/users/{{id_fay}}",
+        "note": "probe (auth-garbage): Authorization is a malformed token"
+      },
+      {
+        "id": "probe/user-62-fay-stored-name/auth-wrong-scheme-authorization-uses-the-scheme-token",
+        "locator": "GET /v1/users/{{id_fay}}",
+        "note": "probe (auth-wrong-scheme): Authorization uses the scheme Token"
+      },
+      {
+        "id": "probe/user-62-fay-stored-name/unknown-id-resource-id-that-does-not-exist",
+        "locator": "GET /v1/users/rwa-does-not-exist-0",
+        "note": "probe (unknown-id): resource id that does not exist"
+      },
+      {
+        "id": "probe/user-62-fay-stored-name/unknown-id-resource-id-is-a-negative-number",
+        "locator": "GET /v1/users/-1",
+        "note": "probe (unknown-id): resource id is a negative number"
+      },
+      {
+        "id": "probe/write-63-admin-creates/auth-missing-no-authorization-header",
+        "locator": "POST /v1/users",
+        "note": "probe (auth-missing): no Authorization header"
+      },
+      {
+        "id": "probe/write-63-admin-creates/auth-garbage-authorization-is-a-malformed-token",
+        "locator": "POST /v1/users",
+        "note": "probe (auth-garbage): Authorization is a malformed token"
+      },
+      {
+        "id": "probe/write-63-admin-creates/auth-wrong-scheme-authorization-uses-the-scheme-token",
+        "locator": "POST /v1/users",
+        "note": "probe (auth-wrong-scheme): Authorization uses the scheme Token"
+      },
+      {
+        "id": "probe/write-63-admin-creates/body-empty-object-body-is",
+        "locator": "POST /v1/users",
+        "note": "probe (body-empty-object): body is {}"
+      },
+      {
+        "id": "probe/write-63-admin-creates/body-bad-json-body-is-not-valid-json",
+        "locator": "POST /v1/users",
+        "note": "probe (body-bad-json): body is not valid JSON"
+      },
+      {
+        "id": "probe/write-63-admin-creates/body-null-body-is-null",
+        "locator": "POST /v1/users",
+        "note": "probe (body-null): body is null"
+      },
+      {
+        "id": "probe/write-63-admin-creates/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+        "locator": "POST /v1/users",
+        "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
+        "id": "probe/write-63-admin-creates/body-no-content-type-sent-without-content-type",
+        "locator": "POST /v1/users",
+        "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/write-63-admin-creates/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /v1/users",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/write-68-ben-renames-self/auth-missing-no-authorization-header",
+        "locator": "PATCH /v1/users/64d71a000000000000000002",
+        "note": "probe (auth-missing): no Authorization header"
+      },
+      {
+        "id": "probe/write-68-ben-renames-self/auth-garbage-authorization-is-a-malformed-token",
+        "locator": "PATCH /v1/users/64d71a000000000000000002",
+        "note": "probe (auth-garbage): Authorization is a malformed token"
+      },
+      {
+        "id": "probe/write-68-ben-renames-self/auth-wrong-scheme-authorization-uses-the-scheme-token",
+        "locator": "PATCH /v1/users/64d71a000000000000000002",
+        "note": "probe (auth-wrong-scheme): Authorization uses the scheme Token"
+      },
+      {
+        "id": "probe/write-68-ben-renames-self/body-empty-object-body-is",
+        "locator": "PATCH /v1/users/64d71a000000000000000002",
+        "note": "probe (body-empty-object): body is {}"
+      },
+      {
+        "id": "probe/write-68-ben-renames-self/body-bad-json-body-is-not-valid-json",
+        "locator": "PATCH /v1/users/64d71a000000000000000002",
+        "note": "probe (body-bad-json): body is not valid JSON"
+      },
+      {
+        "id": "probe/write-68-ben-renames-self/body-null-body-is-null",
+        "locator": "PATCH /v1/users/64d71a000000000000000002",
+        "note": "probe (body-null): body is null"
+      },
+      {
+        "id": "probe/write-68-ben-renames-self/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+        "locator": "PATCH /v1/users/64d71a000000000000000002",
+        "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
+        "id": "probe/write-68-ben-renames-self/body-no-content-type-sent-without-content-type",
+        "locator": "PATCH /v1/users/64d71a000000000000000002",
+        "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/write-68-ben-renames-self/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PATCH /v1/users/64d71a000000000000000002",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/write-69-ben-renames-cleo/auth-missing-no-authorization-header",
+        "locator": "PATCH /v1/users/64d71a000000000000000003",
+        "note": "probe (auth-missing): no Authorization header"
+      },
+      {
+        "id": "probe/write-69-ben-renames-cleo/auth-garbage-authorization-is-a-malformed-token",
+        "locator": "PATCH /v1/users/64d71a000000000000000003",
+        "note": "probe (auth-garbage): Authorization is a malformed token"
+      },
+      {
+        "id": "probe/write-69-ben-renames-cleo/auth-wrong-scheme-authorization-uses-the-scheme-token",
+        "locator": "PATCH /v1/users/64d71a000000000000000003",
+        "note": "probe (auth-wrong-scheme): Authorization uses the scheme Token"
+      },
+      {
+        "id": "probe/write-69-ben-renames-cleo/body-empty-object-body-is",
+        "locator": "PATCH /v1/users/64d71a000000000000000003",
+        "note": "probe (body-empty-object): body is {}"
+      },
+      {
+        "id": "probe/write-69-ben-renames-cleo/body-bad-json-body-is-not-valid-json",
+        "locator": "PATCH /v1/users/64d71a000000000000000003",
+        "note": "probe (body-bad-json): body is not valid JSON"
+      },
+      {
+        "id": "probe/write-69-ben-renames-cleo/body-null-body-is-null",
+        "locator": "PATCH /v1/users/64d71a000000000000000003",
+        "note": "probe (body-null): body is null"
+      },
+      {
+        "id": "probe/write-69-ben-renames-cleo/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+        "locator": "PATCH /v1/users/64d71a000000000000000003",
+        "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
+        "id": "probe/write-69-ben-renames-cleo/body-no-content-type-sent-without-content-type",
+        "locator": "PATCH /v1/users/64d71a000000000000000003",
+        "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/write-69-ben-renames-cleo/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PATCH /v1/users/64d71a000000000000000003",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/write-75-admin-patches-dora/auth-missing-no-authorization-header",
+        "locator": "PATCH /v1/users/{{id_dora}}",
+        "note": "probe (auth-missing): no Authorization header"
+      },
+      {
+        "id": "probe/write-75-admin-patches-dora/auth-garbage-authorization-is-a-malformed-token",
+        "locator": "PATCH /v1/users/{{id_dora}}",
+        "note": "probe (auth-garbage): Authorization is a malformed token"
+      },
+      {
+        "id": "probe/write-75-admin-patches-dora/auth-wrong-scheme-authorization-uses-the-scheme-token",
+        "locator": "PATCH /v1/users/{{id_dora}}",
+        "note": "probe (auth-wrong-scheme): Authorization uses the scheme Token"
+      },
+      {
+        "id": "probe/write-75-admin-patches-dora/body-empty-object-body-is",
+        "locator": "PATCH /v1/users/{{id_dora}}",
+        "note": "probe (body-empty-object): body is {}"
+      },
+      {
+        "id": "probe/write-75-admin-patches-dora/body-bad-json-body-is-not-valid-json",
+        "locator": "PATCH /v1/users/{{id_dora}}",
+        "note": "probe (body-bad-json): body is not valid JSON"
+      },
+      {
+        "id": "probe/write-75-admin-patches-dora/body-null-body-is-null",
+        "locator": "PATCH /v1/users/{{id_dora}}",
+        "note": "probe (body-null): body is null"
+      },
+      {
+        "id": "probe/write-75-admin-patches-dora/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+        "locator": "PATCH /v1/users/{{id_dora}}",
+        "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
+        "id": "probe/write-75-admin-patches-dora/body-no-content-type-sent-without-content-type",
+        "locator": "PATCH /v1/users/{{id_dora}}",
+        "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/write-75-admin-patches-dora/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PATCH /v1/users/{{id_dora}}",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/write-77-ben-deletes-cleo/auth-garbage-authorization-is-a-malformed-token",
+        "locator": "DELETE /v1/users/64d71a000000000000000003",
+        "note": "probe (auth-garbage): Authorization is a malformed token"
+      },
+      {
+        "id": "probe/write-77-ben-deletes-cleo/auth-wrong-scheme-authorization-uses-the-scheme-token",
+        "locator": "DELETE /v1/users/64d71a000000000000000003",
+        "note": "probe (auth-wrong-scheme): Authorization uses the scheme Token"
+      },
+      {
+        "id": "probe/write-77-ben-deletes-cleo/method-unsupported-put-on-a-delete-route",
+        "locator": "PUT /v1/users/64d71a000000000000000003",
+        "note": "probe (method-unsupported): PUT on a DELETE route"
+      },
+      {
+        "id": "probe/write-78-admin-deletes-hal/auth-missing-no-authorization-header",
+        "locator": "DELETE /v1/users/{{id_hal}}",
+        "note": "probe (auth-missing): no Authorization header"
+      },
+      {
+        "id": "probe/write-78-admin-deletes-hal/auth-garbage-authorization-is-a-malformed-token",
+        "locator": "DELETE /v1/users/{{id_hal}}",
+        "note": "probe (auth-garbage): Authorization is a malformed token"
+      },
+      {
+        "id": "probe/write-78-admin-deletes-hal/auth-wrong-scheme-authorization-uses-the-scheme-token",
+        "locator": "DELETE /v1/users/{{id_hal}}",
+        "note": "probe (auth-wrong-scheme): Authorization uses the scheme Token"
+      },
+      {
+        "id": "probe/write-78-admin-deletes-hal/unknown-id-resource-id-that-does-not-exist",
+        "locator": "DELETE /v1/users/rwa-does-not-exist-0",
+        "note": "probe (unknown-id): resource id that does not exist"
+      },
+      {
+        "id": "probe/write-78-admin-deletes-hal/unknown-id-resource-id-is-a-negative-number",
+        "locator": "DELETE /v1/users/-1",
+        "note": "probe (unknown-id): resource id is a negative number"
+      },
+      {
+        "id": "probe/write-81-dora-reads-self/auth-missing-no-authorization-header",
+        "locator": "GET /v1/users/{{id_dora}}",
+        "note": "probe (auth-missing): no Authorization header"
+      },
+      {
+        "id": "probe/write-81-dora-reads-self/auth-garbage-authorization-is-a-malformed-token",
+        "locator": "GET /v1/users/{{id_dora}}",
+        "note": "probe (auth-garbage): Authorization is a malformed token"
+      },
+      {
+        "id": "probe/write-81-dora-reads-self/auth-wrong-scheme-authorization-uses-the-scheme-token",
+        "locator": "GET /v1/users/{{id_dora}}",
+        "note": "probe (auth-wrong-scheme): Authorization uses the scheme Token"
+      },
+      {
+        "id": "probe/write-81-dora-reads-self/unknown-id-resource-id-that-does-not-exist",
+        "locator": "GET /v1/users/rwa-does-not-exist-0",
+        "note": "probe (unknown-id): resource id that does not exist"
+      },
+      {
+        "id": "probe/write-81-dora-reads-self/unknown-id-resource-id-is-a-negative-number",
+        "locator": "GET /v1/users/-1",
+        "note": "probe (unknown-id): resource id is a negative number"
+      },
+      {
+        "id": "probe/http-82-unknown-route/pagination-limit-0",
+        "locator": "GET /v1/nothing-here?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/http-82-unknown-route/pagination-limit-1",
+        "locator": "GET /v1/nothing-here?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/http-82-unknown-route/pagination-limit-abc",
+        "locator": "GET /v1/nothing-here?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/http-82-unknown-route/pagination-limit-1000000",
+        "locator": "GET /v1/nothing-here?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/http-82-unknown-route/pagination-offset-1",
+        "locator": "GET /v1/nothing-here?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/http-82-unknown-route/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /v1/nothing-here",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
+        "id": "probe/http-83-root/pagination-limit-0",
+        "locator": "GET /?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/http-83-root/pagination-limit-1",
+        "locator": "GET /?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/http-83-root/pagination-limit-abc",
+        "locator": "GET /?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/http-83-root/pagination-limit-1000000",
+        "locator": "GET /?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/http-83-root/pagination-offset-1",
+        "locator": "GET /?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/http-83-root/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
+        "id": "probe/http-84-docs-in-test-env/pagination-limit-0",
+        "locator": "GET /v1/docs?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/http-84-docs-in-test-env/pagination-limit-1",
+        "locator": "GET /v1/docs?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/http-84-docs-in-test-env/pagination-limit-abc",
+        "locator": "GET /v1/docs?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/http-84-docs-in-test-env/pagination-limit-1000000",
+        "locator": "GET /v1/docs?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/http-84-docs-in-test-env/pagination-offset-1",
+        "locator": "GET /v1/docs?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/http-84-docs-in-test-env/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /v1/docs",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
+        "id": "probe/http-89-head-list/auth-missing-no-authorization-header",
+        "locator": "HEAD /v1/users",
+        "note": "probe (auth-missing): no Authorization header"
+      },
+      {
+        "id": "probe/http-89-head-list/auth-garbage-authorization-is-a-malformed-token",
+        "locator": "HEAD /v1/users",
+        "note": "probe (auth-garbage): Authorization is a malformed token"
+      },
+      {
+        "id": "probe/http-89-head-list/auth-wrong-scheme-authorization-uses-the-scheme-token",
+        "locator": "HEAD /v1/users",
+        "note": "probe (auth-wrong-scheme): Authorization uses the scheme Token"
+      },
+      {
+        "id": "probe/http-90-wrong-method/auth-missing-no-authorization-header",
+        "locator": "PUT /v1/users",
+        "note": "probe (auth-missing): no Authorization header"
+      },
+      {
+        "id": "probe/http-90-wrong-method/auth-garbage-authorization-is-a-malformed-token",
+        "locator": "PUT /v1/users",
+        "note": "probe (auth-garbage): Authorization is a malformed token"
+      },
+      {
+        "id": "probe/http-90-wrong-method/auth-wrong-scheme-authorization-uses-the-scheme-token",
+        "locator": "PUT /v1/users",
+        "note": "probe (auth-wrong-scheme): Authorization uses the scheme Token"
+      },
+      {
+        "id": "probe/http-90-wrong-method/body-empty-object-body-is",
+        "locator": "PUT /v1/users",
+        "note": "probe (body-empty-object): body is {}"
+      },
+      {
+        "id": "probe/http-90-wrong-method/body-bad-json-body-is-not-valid-json",
+        "locator": "PUT /v1/users",
+        "note": "probe (body-bad-json): body is not valid JSON"
+      },
+      {
+        "id": "probe/http-90-wrong-method/body-null-body-is-null",
+        "locator": "PUT /v1/users",
+        "note": "probe (body-null): body is null"
+      },
+      {
+        "id": "probe/http-90-wrong-method/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+        "locator": "PUT /v1/users",
+        "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
+        "id": "probe/http-90-wrong-method/body-no-content-type-sent-without-content-type",
+        "locator": "PUT /v1/users",
+        "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/http-90-wrong-method/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "PUT /v1/users",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/http-91-case-path/auth-missing-no-authorization-header",
+        "locator": "GET /V1/USERS",
+        "note": "probe (auth-missing): no Authorization header"
+      },
+      {
+        "id": "probe/http-91-case-path/auth-garbage-authorization-is-a-malformed-token",
+        "locator": "GET /V1/USERS",
+        "note": "probe (auth-garbage): Authorization is a malformed token"
+      },
+      {
+        "id": "probe/http-91-case-path/auth-wrong-scheme-authorization-uses-the-scheme-token",
+        "locator": "GET /V1/USERS",
+        "note": "probe (auth-wrong-scheme): Authorization uses the scheme Token"
+      },
+      {
+        "id": "probe/http-91-case-path/pagination-limit-0",
+        "locator": "GET /V1/USERS?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/http-91-case-path/pagination-limit-1",
+        "locator": "GET /V1/USERS?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/http-91-case-path/pagination-limit-abc",
+        "locator": "GET /V1/USERS?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/http-91-case-path/pagination-limit-1000000",
+        "locator": "GET /V1/USERS?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/http-91-case-path/pagination-offset-1",
+        "locator": "GET /V1/USERS?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/http-91-case-path/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /V1/USERS",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
+        "id": "probe/http-92-double-slash/auth-missing-no-authorization-header",
+        "locator": "GET //v1/users",
+        "note": "probe (auth-missing): no Authorization header"
+      },
+      {
+        "id": "probe/http-92-double-slash/auth-garbage-authorization-is-a-malformed-token",
+        "locator": "GET //v1/users",
+        "note": "probe (auth-garbage): Authorization is a malformed token"
+      },
+      {
+        "id": "probe/http-92-double-slash/auth-wrong-scheme-authorization-uses-the-scheme-token",
+        "locator": "GET //v1/users",
+        "note": "probe (auth-wrong-scheme): Authorization uses the scheme Token"
+      },
+      {
+        "id": "probe/http-92-double-slash/pagination-limit-0",
+        "locator": "GET //v1/users?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/http-92-double-slash/pagination-limit-1",
+        "locator": "GET //v1/users?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/http-92-double-slash/pagination-limit-abc",
+        "locator": "GET //v1/users?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/http-92-double-slash/pagination-limit-1000000",
+        "locator": "GET //v1/users?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/http-92-double-slash/pagination-offset-1",
+        "locator": "GET //v1/users?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/http-92-double-slash/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE //v1/users",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
+        "id": "probe/http-93-encoded-slash-id/auth-missing-no-authorization-header",
+        "locator": "GET /v1/users/64d71a00%2F0000000000000002",
+        "note": "probe (auth-missing): no Authorization header"
+      },
+      {
+        "id": "probe/http-93-encoded-slash-id/auth-garbage-authorization-is-a-malformed-token",
+        "locator": "GET /v1/users/64d71a00%2F0000000000000002",
+        "note": "probe (auth-garbage): Authorization is a malformed token"
+      },
+      {
+        "id": "probe/http-93-encoded-slash-id/auth-wrong-scheme-authorization-uses-the-scheme-token",
+        "locator": "GET /v1/users/64d71a00%2F0000000000000002",
+        "note": "probe (auth-wrong-scheme): Authorization uses the scheme Token"
+      },
+      {
+        "id": "probe/http-93-encoded-slash-id/pagination-limit-0",
+        "locator": "GET /v1/users/64d71a00%2F0000000000000002?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/http-93-encoded-slash-id/pagination-limit-1",
+        "locator": "GET /v1/users/64d71a00%2F0000000000000002?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/http-93-encoded-slash-id/pagination-limit-abc",
+        "locator": "GET /v1/users/64d71a00%2F0000000000000002?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/http-93-encoded-slash-id/pagination-limit-1000000",
+        "locator": "GET /v1/users/64d71a00%2F0000000000000002?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/http-93-encoded-slash-id/pagination-offset-1",
+        "locator": "GET /v1/users/64d71a00%2F0000000000000002?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/http-93-encoded-slash-id/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /v1/users/64d71a00%2F0000000000000002",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
+        "id": "probe/http-94-bad-percent/auth-missing-no-authorization-header",
+        "locator": "GET /v1/users/%E0%A4%A",
+        "note": "probe (auth-missing): no Authorization header"
+      },
+      {
+        "id": "probe/http-94-bad-percent/auth-garbage-authorization-is-a-malformed-token",
+        "locator": "GET /v1/users/%E0%A4%A",
+        "note": "probe (auth-garbage): Authorization is a malformed token"
+      },
+      {
+        "id": "probe/http-94-bad-percent/auth-wrong-scheme-authorization-uses-the-scheme-token",
+        "locator": "GET /v1/users/%E0%A4%A",
+        "note": "probe (auth-wrong-scheme): Authorization uses the scheme Token"
+      },
+      {
+        "id": "probe/http-94-bad-percent/pagination-limit-0",
+        "locator": "GET /v1/users/%E0%A4%A?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/http-94-bad-percent/pagination-limit-1",
+        "locator": "GET /v1/users/%E0%A4%A?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/http-94-bad-percent/pagination-limit-abc",
+        "locator": "GET /v1/users/%E0%A4%A?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/http-94-bad-percent/pagination-limit-1000000",
+        "locator": "GET /v1/users/%E0%A4%A?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/http-94-bad-percent/pagination-offset-1",
+        "locator": "GET /v1/users/%E0%A4%A?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
+        "id": "probe/http-94-bad-percent/method-unsupported-delete-on-a-get-route",
+        "locator": "DELETE /v1/users/%E0%A4%A",
+        "note": "probe (method-unsupported): DELETE on a GET route"
+      },
+      {
+        "id": "probe/unknown-route",
+        "locator": "GET /rwa-unknown-route",
+        "note": "probe (unknown-route): route that does not exist"
+      },
+      {
+        "id": "permission:GET /v1/users",
+        "locator": "GET /v1/users",
+        "note": "roles: anon, admin, user, as-written"
+      },
+      {
+        "id": "permission:GET /v1/users/64d71a000000000000000002",
+        "locator": "GET /v1/users/64d71a000000000000000002",
+        "note": "roles: anon, admin, user, as-written"
+      },
+      {
+        "id": "permission:GET /v1/users/64d71a000000000000000003",
+        "locator": "GET /v1/users/64d71a000000000000000003",
+        "note": "roles: anon, admin, user, as-written"
+      },
+      {
+        "id": "permission:GET /v1/users/64d71a0000000000000000ff",
+        "locator": "GET /v1/users/64d71a0000000000000000ff",
+        "note": "roles: anon, admin, user, as-written"
+      },
+      {
+        "id": "permission:GET /v1/users/not-an-id",
+        "locator": "GET /v1/users/not-an-id",
+        "note": "roles: anon, admin, user, as-written"
+      },
+      {
+        "id": "permission:GET /v1/users/64d71a000000000000000002.json",
+        "locator": "GET /v1/users/64d71a000000000000000002.json",
+        "note": "roles: anon, admin, user, as-written"
+      },
+      {
+        "id": "permission:GET /v1/users/64d71a000000000000000002/",
+        "locator": "GET /v1/users/64d71a000000000000000002/",
+        "note": "roles: anon, admin, user, as-written"
+      },
+      {
+        "id": "permission:GET /v1/users/{{id_fay}}",
+        "locator": "GET /v1/users/{{id_fay}}",
+        "note": "roles: anon, admin, user, as-written"
+      },
+      {
+        "id": "permission:GET /v1/users/{{id_dora}}",
+        "locator": "GET /v1/users/{{id_dora}}",
+        "note": "roles: anon, admin, user, as-written"
+      },
+      {
+        "id": "permission:GET /v1/nothing-here",
+        "locator": "GET /v1/nothing-here",
+        "note": "roles: anon, admin, user, as-written"
+      },
+      {
+        "id": "permission:GET /",
+        "locator": "GET /",
+        "note": "roles: anon, admin, user, as-written"
+      },
+      {
+        "id": "permission:GET /v1/docs",
+        "locator": "GET /v1/docs",
+        "note": "roles: anon, admin, user, as-written"
+      },
+      {
+        "id": "permission:GET /V1/USERS",
+        "locator": "GET /V1/USERS",
+        "note": "roles: anon, admin, user, as-written"
+      },
+      {
+        "id": "permission:GET //v1/users",
+        "locator": "GET //v1/users",
+        "note": "roles: anon, admin, user, as-written"
+      },
+      {
+        "id": "permission:GET /v1/users/64d71a00%2F0000000000000002",
+        "locator": "GET /v1/users/64d71a00%2F0000000000000002",
+        "note": "roles: anon, admin, user, as-written"
+      },
+      {
+        "id": "permission:GET /v1/users/%E0%A4%A",
+        "locator": "GET /v1/users/%E0%A4%A",
+        "note": "roles: anon, admin, user, as-written"
+      }
+    ]
+  },
+  "noiseFloor": {
+    "status": "measured",
+    "method": "express4 was run 2 times from a clean reset with the same corpus and run id; the runs were compared with the same comparators",
+    "runs": 2,
+    "total": 343,
+    "differing": 0,
+    "note": "No request differed between runs of the original: the normalisation is sufficient for this corpus."
+  },
+  "comparator": {
+    "id": "api-differential",
+    "description": "Black-box replay of one corpus against OLD and NEW; normalised status/header/body diff, DB state diff through a logical mapping, side-effect diff, access matrix. The script decides, no model is involved. OLD is the reference.",
+    "thresholds": {
+      "floatTolerance": 1e-9,
+      "allowExtraFields": false,
+      "nullEqualsMissing": false,
+      "probesPerRequest": 8,
+      "noiseRuns": 1
+    }
+  },
+  "results": [
+    {
+      "id": "auth/01-login-admin",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "sourceExpectedStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "auth/02-login-ben",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "sourceExpectedStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "auth/03-login-wrong-password",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "auth/04-login-unknown-email",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "auth/05-login-missing-password",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "auth/06-login-no-body",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "auth/07-login-form-encoded",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "auth/08-login-form-nested-email",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "auth/09-login-malformed-json",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "register/10-dora",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "sourceExpectedStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "register/11-duplicate-email",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "register/12-weak-password",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "register/13-short-password",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "register/14-bad-email",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "register/15-unknown-field",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "register/16-no-body",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "register/17-text-plain-body",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "register/18-html-in-name",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "register/19-operator-in-email",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "tokens/20-refresh-ben",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "sourceExpectedStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "tokens/21-refresh-reused",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "tokens/22-refresh-garbage",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "tokens/23-refresh-missing",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "tokens/24-logout-dora",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 204,
+        "newStatus": 204,
+        "sourceExpectedStatus": 204,
+        "findings": []
+      }
+    },
+    {
+      "id": "tokens/25-logout-again",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "tokens/26-logout-no-body",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "mail/27-forgot-ben",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 204,
+        "newStatus": 204,
+        "sourceExpectedStatus": 204,
+        "findings": []
+      }
+    },
+    {
+      "id": "mail/28-forgot-unknown",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "mail/29-forgot-bad-email",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "mail/30-reset-bad-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "mail/31-reset-no-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "mail/32-reset-token-twice",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "mail/33-send-verification-ben",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 204,
+        "newStatus": 204,
+        "sourceExpectedStatus": 204,
+        "findings": []
+      }
+    },
+    {
+      "id": "mail/34-send-verification-anonymous",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "mail/35-verify-bad-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "mail/36-verify-no-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "list/37-admin-default",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "sourceExpectedStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "list/38-role-user",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "list/39-name-exact",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "list/40-sort-name-desc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "list/41-sort-two-keys",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "list/42-page-2-limit-2",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "list/43-page-past-end",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "list/44-limit-not-number",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "list/45-limit-zero",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "list/46-unknown-query-key",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "list/47-operator-in-query",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "list/48-bracket-array",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "list/49-nested-object",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "list/50-repeated-key",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "list/51-html-in-query",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "list/52-as-user",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
+      "id": "list/53-anonymous",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "list/54-garbage-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "user/55-admin-gets-ben",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "sourceExpectedStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "user/56-ben-gets-self",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "sourceExpectedStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "user/57-ben-gets-cleo",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
+      "id": "user/58-unknown-id",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "user/59-invalid-id",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "user/60-id-with-dot",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "user/61-trailing-slash",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "user/62-fay-stored-name",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "write/63-admin-creates",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "sourceExpectedStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "write/64-admin-creates-duplicate",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "write/65-admin-creates-bad-role",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "write/66-admin-creates-no-body",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "write/67-user-creates",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
+      "id": "write/68-ben-renames-self",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "sourceExpectedStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "write/69-ben-renames-cleo",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
+      "id": "write/70-ben-email-taken",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "write/71-ben-empty-patch",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "write/72-ben-patch-no-body",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "write/73-ben-patch-role",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "write/74-ben-html-name",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "write/75-admin-patches-dora",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "write/76-dora-login-new-password",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "write/77-ben-deletes-cleo",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
+      "id": "write/78-admin-deletes-hal",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 204,
+        "newStatus": 204,
+        "sourceExpectedStatus": 204,
+        "findings": []
+      }
+    },
+    {
+      "id": "write/79-admin-deletes-hal-again",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "write/80-list-after-writes",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "sourceExpectedStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "write/81-dora-reads-self",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "http/82-unknown-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "http/83-root",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "http/84-docs-in-test-env",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "http/85-preflight",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 204,
+        "newStatus": 204,
+        "findings": []
+      }
+    },
+    {
+      "id": "http/86-options-no-preflight",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 204,
+        "newStatus": 204,
+        "findings": []
+      }
+    },
+    {
+      "id": "http/87-options-root",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 204,
+        "newStatus": 204,
+        "findings": []
+      }
+    },
+    {
+      "id": "http/88-cors-simple",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "http/89-head-list",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "http/90-wrong-method",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "http/91-case-path",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "http/92-double-slash",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 0,
+        "newStatus": 0,
+        "findings": []
+      }
+    },
+    {
+      "id": "http/93-encoded-slash-id",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "http/94-bad-percent",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/auth-01-login-admin/body-empty-object-body-is",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/auth-01-login-admin/body-bad-json-body-is-not-valid-json",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/auth-01-login-admin/body-null-body-is-null",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/auth-01-login-admin/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/auth-01-login-admin/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/auth-01-login-admin/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/auth-01-login-admin/field-missing-email-omitted",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/auth-01-login-admin/field-null-email-is-null",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/auth-01-login-admin/field-wrong-type-email-has-the-wrong-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/auth-01-login-admin/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/register-10-dora/body-empty-object-body-is",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/register-10-dora/body-bad-json-body-is-not-valid-json",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/register-10-dora/body-null-body-is-null",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/register-10-dora/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/register-10-dora/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/register-10-dora/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/register-10-dora/field-missing-name-omitted",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/register-10-dora/field-null-name-is-null",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/register-10-dora/field-wrong-type-name-has-the-wrong-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/register-10-dora/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/tokens-20-refresh-ben/body-empty-object-body-is",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/tokens-20-refresh-ben/body-bad-json-body-is-not-valid-json",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/tokens-20-refresh-ben/body-null-body-is-null",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/tokens-20-refresh-ben/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/tokens-20-refresh-ben/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/tokens-20-refresh-ben/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/tokens-20-refresh-ben/field-null-refreshtoken-is-null",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/tokens-20-refresh-ben/field-wrong-type-refreshtoken-has-the-wrong-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/tokens-20-refresh-ben/field-empty-string-refreshtoken-is",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/tokens-20-refresh-ben/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/tokens-24-logout-dora/body-empty-object-body-is",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/tokens-24-logout-dora/body-bad-json-body-is-not-valid-json",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/tokens-24-logout-dora/body-null-body-is-null",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/tokens-24-logout-dora/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/tokens-24-logout-dora/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/tokens-24-logout-dora/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/tokens-24-logout-dora/field-null-refreshtoken-is-null",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/tokens-24-logout-dora/field-wrong-type-refreshtoken-has-the-wrong-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/tokens-24-logout-dora/field-empty-string-refreshtoken-is",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/tokens-24-logout-dora/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/mail-27-forgot-ben/body-empty-object-body-is",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/mail-27-forgot-ben/body-bad-json-body-is-not-valid-json",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/mail-27-forgot-ben/body-null-body-is-null",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/mail-27-forgot-ben/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/mail-27-forgot-ben/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/mail-27-forgot-ben/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/mail-27-forgot-ben/field-null-email-is-null",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/mail-27-forgot-ben/field-wrong-type-email-has-the-wrong-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/mail-27-forgot-ben/field-empty-string-email-is",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/mail-27-forgot-ben/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/mail-30-reset-bad-token/body-empty-object-body-is",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/mail-30-reset-bad-token/body-bad-json-body-is-not-valid-json",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/mail-30-reset-bad-token/body-null-body-is-null",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/mail-30-reset-bad-token/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/mail-30-reset-bad-token/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/mail-30-reset-bad-token/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/mail-30-reset-bad-token/field-null-password-is-null",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/mail-30-reset-bad-token/field-wrong-type-password-has-the-wrong-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/mail-30-reset-bad-token/field-empty-string-password-is",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/mail-30-reset-bad-token/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/mail-33-send-verification-ben/auth-missing-no-authorization-header",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/mail-33-send-verification-ben/auth-garbage-authorization-is-a-malformed-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/mail-33-send-verification-ben/auth-wrong-scheme-authorization-uses-the-scheme-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/mail-33-send-verification-ben/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/mail-35-verify-bad-token/method-unsupported-delete-on-a-post-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/list-37-admin-default/auth-missing-no-authorization-header",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/list-37-admin-default/auth-garbage-authorization-is-a-malformed-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/list-37-admin-default/auth-wrong-scheme-authorization-uses-the-scheme-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/list-37-admin-default/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/list-37-admin-default/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/list-37-admin-default/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/list-37-admin-default/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/list-37-admin-default/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/list-37-admin-default/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-55-admin-gets-ben/auth-missing-no-authorization-header",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-55-admin-gets-ben/auth-garbage-authorization-is-a-malformed-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-55-admin-gets-ben/auth-wrong-scheme-authorization-uses-the-scheme-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-55-admin-gets-ben/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-55-admin-gets-ben/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-55-admin-gets-ben/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-55-admin-gets-ben/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-55-admin-gets-ben/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-55-admin-gets-ben/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-57-ben-gets-cleo/auth-missing-no-authorization-header",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-57-ben-gets-cleo/auth-garbage-authorization-is-a-malformed-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-57-ben-gets-cleo/auth-wrong-scheme-authorization-uses-the-scheme-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-57-ben-gets-cleo/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-57-ben-gets-cleo/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-57-ben-gets-cleo/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-57-ben-gets-cleo/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-57-ben-gets-cleo/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-57-ben-gets-cleo/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-58-unknown-id/auth-missing-no-authorization-header",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-58-unknown-id/auth-garbage-authorization-is-a-malformed-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-58-unknown-id/auth-wrong-scheme-authorization-uses-the-scheme-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-58-unknown-id/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-58-unknown-id/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-58-unknown-id/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-58-unknown-id/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-58-unknown-id/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-58-unknown-id/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-59-invalid-id/auth-missing-no-authorization-header",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-59-invalid-id/auth-garbage-authorization-is-a-malformed-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-59-invalid-id/auth-wrong-scheme-authorization-uses-the-scheme-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-59-invalid-id/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-59-invalid-id/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-59-invalid-id/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-59-invalid-id/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-59-invalid-id/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-59-invalid-id/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-60-id-with-dot/auth-missing-no-authorization-header",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-60-id-with-dot/auth-garbage-authorization-is-a-malformed-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-60-id-with-dot/auth-wrong-scheme-authorization-uses-the-scheme-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-60-id-with-dot/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-60-id-with-dot/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-60-id-with-dot/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-60-id-with-dot/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-60-id-with-dot/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-60-id-with-dot/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-61-trailing-slash/auth-missing-no-authorization-header",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-61-trailing-slash/auth-garbage-authorization-is-a-malformed-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-61-trailing-slash/auth-wrong-scheme-authorization-uses-the-scheme-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-61-trailing-slash/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-61-trailing-slash/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-61-trailing-slash/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-61-trailing-slash/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-61-trailing-slash/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-61-trailing-slash/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-62-fay-stored-name/auth-missing-no-authorization-header",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-62-fay-stored-name/auth-garbage-authorization-is-a-malformed-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-62-fay-stored-name/auth-wrong-scheme-authorization-uses-the-scheme-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-62-fay-stored-name/unknown-id-resource-id-that-does-not-exist",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/user-62-fay-stored-name/unknown-id-resource-id-is-a-negative-number",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-63-admin-creates/auth-missing-no-authorization-header",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-63-admin-creates/auth-garbage-authorization-is-a-malformed-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-63-admin-creates/auth-wrong-scheme-authorization-uses-the-scheme-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-63-admin-creates/body-empty-object-body-is",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-63-admin-creates/body-bad-json-body-is-not-valid-json",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-63-admin-creates/body-null-body-is-null",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-63-admin-creates/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-63-admin-creates/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-63-admin-creates/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-68-ben-renames-self/auth-missing-no-authorization-header",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-68-ben-renames-self/auth-garbage-authorization-is-a-malformed-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-68-ben-renames-self/auth-wrong-scheme-authorization-uses-the-scheme-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-68-ben-renames-self/body-empty-object-body-is",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-68-ben-renames-self/body-bad-json-body-is-not-valid-json",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-68-ben-renames-self/body-null-body-is-null",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-68-ben-renames-self/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-68-ben-renames-self/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-68-ben-renames-self/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-69-ben-renames-cleo/auth-missing-no-authorization-header",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-69-ben-renames-cleo/auth-garbage-authorization-is-a-malformed-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-69-ben-renames-cleo/auth-wrong-scheme-authorization-uses-the-scheme-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-69-ben-renames-cleo/body-empty-object-body-is",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-69-ben-renames-cleo/body-bad-json-body-is-not-valid-json",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-69-ben-renames-cleo/body-null-body-is-null",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-69-ben-renames-cleo/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-69-ben-renames-cleo/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-69-ben-renames-cleo/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-75-admin-patches-dora/auth-missing-no-authorization-header",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-75-admin-patches-dora/auth-garbage-authorization-is-a-malformed-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-75-admin-patches-dora/auth-wrong-scheme-authorization-uses-the-scheme-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-75-admin-patches-dora/body-empty-object-body-is",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-75-admin-patches-dora/body-bad-json-body-is-not-valid-json",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-75-admin-patches-dora/body-null-body-is-null",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-75-admin-patches-dora/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-75-admin-patches-dora/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-75-admin-patches-dora/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-77-ben-deletes-cleo/auth-garbage-authorization-is-a-malformed-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-77-ben-deletes-cleo/auth-wrong-scheme-authorization-uses-the-scheme-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-77-ben-deletes-cleo/method-unsupported-put-on-a-delete-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-78-admin-deletes-hal/auth-missing-no-authorization-header",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-78-admin-deletes-hal/auth-garbage-authorization-is-a-malformed-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-78-admin-deletes-hal/auth-wrong-scheme-authorization-uses-the-scheme-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-78-admin-deletes-hal/unknown-id-resource-id-that-does-not-exist",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-78-admin-deletes-hal/unknown-id-resource-id-is-a-negative-number",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-81-dora-reads-self/auth-missing-no-authorization-header",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-81-dora-reads-self/auth-garbage-authorization-is-a-malformed-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-81-dora-reads-self/auth-wrong-scheme-authorization-uses-the-scheme-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-81-dora-reads-self/unknown-id-resource-id-that-does-not-exist",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/write-81-dora-reads-self/unknown-id-resource-id-is-a-negative-number",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 403,
+        "newStatus": 403,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-82-unknown-route/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-82-unknown-route/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-82-unknown-route/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-82-unknown-route/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-82-unknown-route/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-82-unknown-route/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-83-root/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-83-root/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-83-root/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-83-root/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-83-root/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-83-root/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-84-docs-in-test-env/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-84-docs-in-test-env/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-84-docs-in-test-env/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-84-docs-in-test-env/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-84-docs-in-test-env/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-84-docs-in-test-env/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-89-head-list/auth-missing-no-authorization-header",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-89-head-list/auth-garbage-authorization-is-a-malformed-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-89-head-list/auth-wrong-scheme-authorization-uses-the-scheme-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-90-wrong-method/auth-missing-no-authorization-header",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-90-wrong-method/auth-garbage-authorization-is-a-malformed-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-90-wrong-method/auth-wrong-scheme-authorization-uses-the-scheme-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-90-wrong-method/body-empty-object-body-is",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-90-wrong-method/body-bad-json-body-is-not-valid-json",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-90-wrong-method/body-null-body-is-null",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-90-wrong-method/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-90-wrong-method/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-90-wrong-method/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-91-case-path/auth-missing-no-authorization-header",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-91-case-path/auth-garbage-authorization-is-a-malformed-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-91-case-path/auth-wrong-scheme-authorization-uses-the-scheme-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-91-case-path/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-91-case-path/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-91-case-path/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-91-case-path/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-91-case-path/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-91-case-path/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-92-double-slash/auth-missing-no-authorization-header",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 0,
+        "newStatus": 0,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-92-double-slash/auth-garbage-authorization-is-a-malformed-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 0,
+        "newStatus": 0,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-92-double-slash/auth-wrong-scheme-authorization-uses-the-scheme-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 0,
+        "newStatus": 0,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-92-double-slash/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 0,
+        "newStatus": 0,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-92-double-slash/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 0,
+        "newStatus": 0,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-92-double-slash/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 0,
+        "newStatus": 0,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-92-double-slash/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 0,
+        "newStatus": 0,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-92-double-slash/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 0,
+        "newStatus": 0,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-92-double-slash/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 0,
+        "newStatus": 0,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-93-encoded-slash-id/auth-missing-no-authorization-header",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-93-encoded-slash-id/auth-garbage-authorization-is-a-malformed-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-93-encoded-slash-id/auth-wrong-scheme-authorization-uses-the-scheme-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-93-encoded-slash-id/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-93-encoded-slash-id/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-93-encoded-slash-id/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-93-encoded-slash-id/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-93-encoded-slash-id/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-93-encoded-slash-id/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-94-bad-percent/auth-missing-no-authorization-header",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-94-bad-percent/auth-garbage-authorization-is-a-malformed-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-94-bad-percent/auth-wrong-scheme-authorization-uses-the-scheme-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-94-bad-percent/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-94-bad-percent/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-94-bad-percent/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-94-bad-percent/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-94-bad-percent/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/http-94-bad-percent/method-unsupported-delete-on-a-get-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/unknown-route",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /v1/users",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 401,
+            "new": 401
+          },
+          "admin": {
+            "old": 200,
+            "new": 200
+          },
+          "user": {
+            "old": 403,
+            "new": 403
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /v1/users/64d71a000000000000000002",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 401,
+            "new": 401
+          },
+          "admin": {
+            "old": 200,
+            "new": 200
+          },
+          "user": {
+            "old": 403,
+            "new": 403
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /v1/users/64d71a000000000000000003",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 401,
+            "new": 401
+          },
+          "admin": {
+            "old": 200,
+            "new": 200
+          },
+          "user": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 403,
+            "new": 403
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /v1/users/64d71a0000000000000000ff",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 401,
+            "new": 401
+          },
+          "admin": {
+            "old": 404,
+            "new": 404
+          },
+          "user": {
+            "old": 403,
+            "new": 403
+          },
+          "as-written": {
+            "old": 404,
+            "new": 404
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /v1/users/not-an-id",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 401,
+            "new": 401
+          },
+          "admin": {
+            "old": 400,
+            "new": 400
+          },
+          "user": {
+            "old": 403,
+            "new": 403
+          },
+          "as-written": {
+            "old": 400,
+            "new": 400
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /v1/users/64d71a000000000000000002.json",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 401,
+            "new": 401
+          },
+          "admin": {
+            "old": 400,
+            "new": 400
+          },
+          "user": {
+            "old": 403,
+            "new": 403
+          },
+          "as-written": {
+            "old": 400,
+            "new": 400
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /v1/users/64d71a000000000000000002/",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 401,
+            "new": 401
+          },
+          "admin": {
+            "old": 200,
+            "new": 200
+          },
+          "user": {
+            "old": 403,
+            "new": 403
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /v1/users/{{id_fay}}",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 401,
+            "new": 401
+          },
+          "admin": {
+            "old": 200,
+            "new": 200
+          },
+          "user": {
+            "old": 403,
+            "new": 403
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /v1/users/{{id_dora}}",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 401,
+            "new": 401
+          },
+          "admin": {
+            "old": 200,
+            "new": 200
+          },
+          "user": {
+            "old": 403,
+            "new": 403
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /v1/nothing-here",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 404,
+            "new": 404
+          },
+          "admin": {
+            "old": 404,
+            "new": 404
+          },
+          "user": {
+            "old": 404,
+            "new": 404
+          },
+          "as-written": {
+            "old": 404,
+            "new": 404
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 404,
+            "new": 404
+          },
+          "admin": {
+            "old": 404,
+            "new": 404
+          },
+          "user": {
+            "old": 404,
+            "new": 404
+          },
+          "as-written": {
+            "old": 404,
+            "new": 404
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /v1/docs",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 404,
+            "new": 404
+          },
+          "admin": {
+            "old": 404,
+            "new": 404
+          },
+          "user": {
+            "old": 404,
+            "new": 404
+          },
+          "as-written": {
+            "old": 404,
+            "new": 404
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /V1/USERS",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 401,
+            "new": 401
+          },
+          "admin": {
+            "old": 200,
+            "new": 200
+          },
+          "user": {
+            "old": 403,
+            "new": 403
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET //v1/users",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 0,
+            "new": 0
+          },
+          "admin": {
+            "old": 0,
+            "new": 0
+          },
+          "user": {
+            "old": 0,
+            "new": 0
+          },
+          "as-written": {
+            "old": 0,
+            "new": 0
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /v1/users/64d71a00%2F0000000000000002",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 401,
+            "new": 401
+          },
+          "admin": {
+            "old": 400,
+            "new": 400
+          },
+          "user": {
+            "old": 403,
+            "new": 403
+          },
+          "as-written": {
+            "old": 400,
+            "new": 400
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /v1/users/%E0%A4%A",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 400,
+            "new": 400
+          },
+          "admin": {
+            "old": 400,
+            "new": 400
+          },
+          "user": {
+            "old": 400,
+            "new": 400
+          },
+          "as-written": {
+            "old": 400,
+            "new": 400
+          }
+        },
+        "findings": []
+      }
+    }
+  ],
+  "summary": {
+    "total": 359,
+    "pass": 359,
+    "candidate": 0,
+    "close": 0,
+    "fail": 0,
+    "verdict": "pass"
+  },
+  "waivers": [],
+  "environment": {
+    "tools": {
+      "node": "v22.24.0",
+      "rewrite-anything": "0.5.1",
+      "old": "express4 (http://127.0.0.1:18381)",
+      "new": "express5 (http://127.0.0.1:18382)"
+    }
+  }
+}

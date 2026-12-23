@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parse as parseYaml } from 'yaml';
 
+import { Unread } from '../../unread.js';
+
 import { type Effort, lookupModule } from './modules.js';
 
 // ---------------------------------------------------------------------------
@@ -97,10 +99,15 @@ const SKIP = new Set([
 const toPosix = (p: string): string => p.split(path.sep).join('/');
 const GENERATED = /\.(g|freezed|gr|config|mocks)\.dart$/;
 
+/** Files and folders this scan could not read; reported as a warning. */
+const unread = new Unread();
+const MAX_DART_FILES = 8000;
+
 function read(file: string): string | undefined {
   try {
     return fs.readFileSync(file, 'utf8');
-  } catch {
+  } catch (e) {
+    unread.note(file, e);
     return undefined;
   }
 }
@@ -108,12 +115,13 @@ function read(file: string): string | undefined {
 function dartFiles(root: string): string[] {
   const out: string[] = [];
   const stack = [path.join(root, 'lib')];
-  while (stack.length && out.length < 8000) {
+  while (stack.length && out.length < MAX_DART_FILES) {
     const dir = stack.pop() as string;
     let entries: fs.Dirent[];
     try {
       entries = fs.readdirSync(dir, { withFileTypes: true });
-    } catch {
+    } catch (e) {
+      unread.note(dir, e);
       continue;
     }
     for (const e of entries) {
@@ -439,10 +447,13 @@ const STATE_PKGS = [
 
 export function scanFlutter(rootDir: string): FlutterInventory {
   const root = path.resolve(rootDir);
+  unread.clear();
   const pub = readPubspec(root);
   const warnings: string[] = [];
   const files = dartFiles(root);
   if (files.length === 0) warnings.push('No Dart files under lib/: is this the folder with pubspec.yaml?');
+  if (files.length >= MAX_DART_FILES)
+    warnings.push(`Stopped after ${MAX_DART_FILES} Dart files under lib/: the rest were not read.`);
   const cache = new Map<string, Src | null>();
   const sources: Src[] = [];
   for (const f of files) {
@@ -600,6 +611,8 @@ export function scanFlutter(rootDir: string): FlutterInventory {
     warnings.push(`${channels.length} platform channel(s): each needs an Expo module or a config plugin.`);
   if (routes.some((r) => r.customPaint))
     warnings.push('CustomPaint screens are drawn, not composed: compare them by pixels, not by layout.');
+  const notRead = unread.warning(root);
+  if (notRead) warnings.push(notRead);
 
   return {
     root,

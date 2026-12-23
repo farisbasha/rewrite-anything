@@ -2,12 +2,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { discoverRoutes, ROUTE_READERS } from '../frameworks/index.js';
+import { Registry } from '../registry.js';
 import { HARNESS_DIR, insideRoot, readJson } from './layout.js';
 import type { Plan } from './plan.js';
 
 /**
- * What the plan does not map yet, shown to the person who approves it (gate G7): every warning of the detector and of
- * the route readers, files a reader could not read, routes or screens a reader found that discovery.json does not list,
+ * What the plan does not map yet, shown to the person who approves it (gate G7): every warning of the detector, of
+ * the route readers and of the screen readers, files a reader could not read, routes or screens a reader found that
+ * discovery.json does not list,
  * the open questions of discovery.json and what the plan puts out of scope. Derived from the files on disk, so the list
  * does not depend on the agent having written down its own gaps. Approving the plan accepts these.
  */
@@ -15,8 +17,33 @@ export interface PlanGap {
   kind: 'detect-note' | 'reader-warning' | 'not-in-discovery' | 'open-question' | 'out-of-scope';
   /** Stack folder the gap belongs to, when there is one. */
   stack?: string;
+  /** The reader behind a `reader-warning` or `not-in-discovery` gap, when it is not `rwa routes`. */
+  reader?: string;
   text: string;
 }
+
+/** What a screen reader found in one app folder. */
+export interface ScreenReading {
+  /** Everything the reader warns about, files and folders it could not read included. */
+  warnings: string[];
+  /** Screens it found: `route` is a URL path (`/habit/[id]`, `/user/:id`) or, without one, the screen name. */
+  screens: { route: string; name?: string }[];
+}
+
+/**
+ * A screen reader for app stacks (React Native, Expo, Flutter). They live in src/modes, which core never imports, so
+ * the app mode registers them here (src/modes/app/screen-readers.ts, loaded by the CLI and the MCP server) and
+ * planGaps runs them again on every matching stack of discovery.json, like the route readers.
+ */
+export interface ScreenReader {
+  /** Detector framework id (`rwa detect`, `frameworkId` in discovery.json) the reader reads. */
+  id: string;
+  /** The command that shows the same reading, used as the gap label (`rwa inventory`). */
+  command: string;
+  read(dir: string): ScreenReading;
+}
+
+export const SCREEN_READERS = new Registry<ScreenReader>('screen reader');
 
 interface DiscoveryFile {
   stacks?: {
@@ -84,7 +111,10 @@ export function unlisted(found: string[], listed: string[]): string[] {
   return shapes.filter((r) => !best.has(r));
 }
 
-/** Every gap of the plan in `root` (see PlanGap). Reads detect.json, discovery.json and runs the route readers. */
+/**
+ * Every gap of the plan in `root` (see PlanGap). Reads detect.json, discovery.json and runs the route readers and the
+ * registered screen readers.
+ */
 export function planGaps(root: string, plan: Plan | undefined): PlanGap[] {
   const out: PlanGap[] = [];
   const h = path.join(root, HARNESS_DIR);
@@ -94,8 +124,13 @@ export function planGaps(root: string, plan: Plan | undefined): PlanGap[] {
   const discovery = readIfThere(path.join(h, 'discovery.json')) as DiscoveryFile | undefined;
   for (const s of discovery?.stacks ?? []) {
     const reader = s.frameworkId ? ROUTE_READERS[s.frameworkId] : undefined;
+    const screens = s.frameworkId ? SCREEN_READERS.find(s.frameworkId) : undefined;
     const dir = s.dir ? insideRoot(root, s.dir) : undefined;
-    if (!reader || !dir || !fs.existsSync(dir)) continue;
+    if (!dir || !fs.existsSync(dir)) continue;
+    if (!reader) {
+      if (screens) out.push(...screenGaps(s, dir, screens));
+      continue;
+    }
     let d: ReturnType<typeof discoverRoutes>;
     try {
       d = discoverRoutes(dir, reader);
@@ -137,6 +172,69 @@ export function planGaps(root: string, plan: Plan | undefined): PlanGap[] {
   return out;
 }
 
+/** A screen name as a comparable word: `HomeScreen`, `home-screen` and `home_screen` give `homescreen`. */
+const nameShape = (n: string): string => n.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+/** An app route as a path: a custom-scheme deep link (`myapp://habit/{id}`) keeps its host as the first segment. */
+const appPath = (r: string): string =>
+  /^[a-z][a-z0-9+.-]*:\/\//i.test(r) && !/^https?:/i.test(r) ? r.replace(/^[a-z][a-z0-9+.-]*:\/\//i, '/') : r;
+
+/**
+ * Gaps of one app stack: the screen reader's warnings and the screens it found that discovery.json lists under no
+ * route or screen. A screen counts as listed when its route has the shape of a listed route (deep links included) or
+ * its name is the name or route of a listed screen (React Navigation screens without a path, Flutter widget routes).
+ */
+function screenGaps(
+  s: NonNullable<DiscoveryFile['stacks']>[number],
+  dir: string,
+  r: ScreenReader,
+): PlanGap[] {
+  const at = { stack: s.dir, reader: r.command };
+  let d: ScreenReading;
+  try {
+    d = r.read(dir);
+  } catch (e) {
+    return [{ kind: 'reader-warning', ...at, text: `${r.command} failed: ${(e as Error).message}` }];
+  }
+  const out: PlanGap[] = d.warnings.map((w) => ({ kind: 'reader-warning', ...at, text: w }));
+  const listedScreens = s.surface?.screens ?? [];
+  const listed = [
+    ...(s.surface?.routes ?? []).map((x) => x.path ?? ''),
+    ...listedScreens.map((x) => x.route ?? ''),
+  ]
+    .filter(Boolean)
+    .map(appPath);
+  const names = new Set(
+    listedScreens
+      .flatMap((x) => [x.name ?? '', x.route ?? ''])
+      .map(nameShape)
+      .filter(Boolean),
+  );
+  const isPath = (x: { route: string }) => x.route.startsWith('/');
+  const byName = (x: { route: string; name?: string }) =>
+    [x.name, isPath(x) ? undefined : x.route].some((n) => n && names.has(nameShape(n)));
+  const rest = d.screens.filter((x) => !byName(x));
+  const missing = new Set(
+    unlisted(
+      rest.filter(isPath).map((x) => x.route),
+      listed,
+    ),
+  );
+  const seen = new Set<string>();
+  for (const x of rest) {
+    const shown = isPath(x) ? pathShape(x.route) : x.route;
+    if ((isPath(x) && !missing.has(shown)) || seen.has(shown)) continue;
+    seen.add(shown);
+    const name = x.name && nameShape(x.name) !== nameShape(shown) ? ` (${x.name})` : '';
+    out.push({
+      kind: 'not-in-discovery',
+      ...at,
+      text: `${shown}${name}: found by ${r.command}, not listed in discovery.json`,
+    });
+  }
+  return out;
+}
+
 const LABEL: Record<PlanGap['kind'], string> = {
   'detect-note': 'rwa detect',
   'reader-warning': 'rwa routes',
@@ -147,4 +245,7 @@ const LABEL: Record<PlanGap['kind'], string> = {
 
 /** One line per gap: `<label> (<stack>): <text>`. */
 export const gapLines = (gaps: PlanGap[]): string[] =>
-  gaps.map((g) => `${LABEL[g.kind]}${g.stack && g.stack !== '.' ? ` (${g.stack})` : ''}: ${g.text}`);
+  gaps.map(
+    (g) =>
+      `${g.kind === 'reader-warning' && g.reader ? g.reader : LABEL[g.kind]}${g.stack && g.stack !== '.' ? ` (${g.stack})` : ''}: ${g.text}`,
+  );

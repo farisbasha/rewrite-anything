@@ -3,8 +3,10 @@
 Twelve realistic porting mistakes (pre-registered in `packs/docusaurus-to-starlight/proof/PREREG.md`), planted one at a time in a copy of `port/`, the port rebuilt and restarted, the proof run
 against the original, and the result recorded (runner: [scripts/api-proof/mutants.mjs](../../scripts/api-proof/mutants.mjs), table:
 [rig/mutants.json](rig/mutants.json), raw result: [results/mutants.json](results/mutants.json)). "Caught" = the proof
-reports at least one finding (not waived, not noise, not a cascade). The table was committed before the first run; no patch, threshold or
-tolerance was changed after a result was seen. The reasons for a miss were written after the run and are in the `missReason` field.
+reports at least one finding (not waived, not noise, not a cascade). The table was committed before the first run. No threshold or tolerance was changed after a result was seen. One patch was:
+the first run ([51408807886](https://github.com/farisbasha/rewrite-anything/actions/runs/51408807886)) could not build the
+`heading-ids-changed` copy (Astro 7 has no `markdown.rehypePlugins` without the `unified` processor). The same defect is now
+planted as a Sätteri plugin, and the other eleven results of that run match this one. The reasons for a miss were written after the run and are in the `missReason` field.
 
 A control run comes first: the untouched port, same arguments. It reported 6 finding(s), NOT clean: each defect below counts as caught only through finding ids the control run does not have; one whose findings are all in the control run too is "already failing in control", not evidence and not caught.
 

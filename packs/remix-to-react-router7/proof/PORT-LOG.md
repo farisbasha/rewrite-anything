@@ -63,6 +63,19 @@ Written while preparing the pre-registration and, later, during the port. The fi
     ids), it reports "React Router flatRoutes() detected. File-based routes were not expanded." and 0 pages. That is the one gap
     of the tools here; the proof does not need it (the flow opens the pages). Rule: `routes.01` (note added).
 
+15. Proof: the first hosted run of the port (web-proof.yml run 51293933615) passed 46 of 46 at the first try; nothing in the
+    port was changed after it. In the planted-defect run (51293939063), `css-without-url` did not build: Vite 5 refuses a default
+    import of a CSS file (`"default" is not exported by "app/tailwind.css"`), reproduced on the build machine. `build.06` said the
+    page would load unstyled; fixed. Rule: `build.06`.
+16. Proof: `resource-route-object` (`/healthcheck` returning the string `"OK"` instead of `new Response("OK")`) passed. With React
+    Router 7.18.8 a resource route's string is sent as a `text/plain` body (`curl -i` on the built mutant: 200,
+    `content-type: text/plain;charset=UTF-8`, `OK`), so the page is the same. `routes.03` said it would be sent as data; fixed.
+    Rule: `routes.03`.
+17. Proof: `active-link-lost` (the notes list's `NavLink` without `bg-white` when active) passed. The built mutant does render the
+    active link without the class (checked with `curl` on the build machine), but the difference is white (#ffffff) against the
+    list's gray-50 (#f9fafb): the structural check's worst colour distance was 1.88 (its tolerance is 3) and the replica check
+    counted 0 differing pixels. A limit of the checks for near-white backgrounds, recorded, not changed here. Not a rule.
+
 ## Turned into rules
 
 - per-unit.08: from entry 1
@@ -79,8 +92,10 @@ Written while preparing the pre-registration and, later, during the port. The fi
 - build.12: from entry 10
 - routes.06: from entry 13
 - routes.01: from entry 14
+- build.06: from entry 15
+- routes.03: from entry 16
 
 ## Not turned into rules
 
 - Entry 4 is about this application's pictures and the proof's network, not about the pair.
-- Entries 11 and 12 change nothing the application does; the `/ping` mock of entry 10 has no source I opened.
+- Entries 11 and 12 change nothing the application does; the `/ping` mock of entry 10 has no source I opened; entry 17 is about the checks, not the pair.

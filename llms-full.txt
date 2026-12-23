@@ -3555,7 +3555,7 @@ matter (`when`, `level`, `check`, `evidence`) and every rule has an id; see `doc
 | [checklists/pre-port.md](checklists/pre-port.md) | plan, scaffold | all | `pre-port.*` (9) |
 | [checklists/per-unit.md](checklists/per-unit.md) | port, fix | all | `per-unit.*` (8) |
 | [checklists/done-when.md](checklists/done-when.md) | prove, signoff | all | `done-when.*` (5) |
-| [mappings/build.md](mappings/build.md) | plan, scaffold, port, fix | compiler, Vite, config, CSS, scripts | `build.*` (11) |
+| [mappings/build.md](mappings/build.md) | plan, scaffold, port, fix | compiler, Vite, config, CSS, scripts | `build.*` (12) |
 | [mappings/flags.md](mappings/flags.md) | plan, port, fix | future flags | `flags.*` (9) |
 | [mappings/imports.md](mappings/imports.md) | port, fix | packages, imports | `imports.*` (6) |
 | [mappings/routes.md](mappings/routes.md) | port, fix | routes.ts, route ids, resource routes, error pages | `routes.*` (6) |

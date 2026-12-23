@@ -6,9 +6,11 @@ The contract of this folder is [docs/web-proofs.md](../../../../docs/web-proofs.
 ([examples/api-docusaurus-to-starlight](../../../../examples/api-docusaurus-to-starlight)), with this folder's `urls.json` and
 `page-facts.mjs`.
 
-Status: hosted run [51400021798](https://github.com/farisbasha/rewrite-anything/actions/runs/51400021798) captured all 38 states. The
-judge was cancelled by its timeout before it wrote a report
-([#1080](https://github.com/farisbasha/rewrite-anything/issues/1080)). The phone figures below come from that run's artifact.
+Status: hosted run [51416809785](https://github.com/farisbasha/rewrite-anything/actions/runs/51416809785), on the final port,
+captured all 38 states. Its judge was cancelled by the timeout before it wrote a report
+([#1080](https://github.com/farisbasha/rewrite-anything/issues/1080)), and so was the earlier run
+[51400021798](https://github.com/farisbasha/rewrite-anything/actions/runs/51400021798). The phone figures below are from the
+judge log of 51416809785.
 
 | Viewport | States | Structure | Replica (budget from the noise floor) |
 |---|---|---|---|

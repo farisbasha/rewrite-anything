@@ -99,6 +99,12 @@ function remarkImageHtml(node, url, { fluid: r, webp }) {
     `.trim();
 }
 
+const RAW = 'gatsby-raw:';
+
+/** Puts back the HTML remarkGatsby wrapped in a comment: for the page (Markdown.astro) and the feed (rss.xml.ts). */
+export const restoreGatsbyHtml = (html) =>
+  html.replace(/<!--gatsby-raw:([A-Za-z0-9+/=]*)-->/g, (_, b64) => Buffer.from(b64, 'base64').toString('utf8'));
+
 const isAbsoluteUrl = (url) => /^[a-z][a-z\d+.-]*:/i.test(url) || url.startsWith('//');
 
 export function remarkGatsby({ images = {}, root = process.cwd() } = {}) {
@@ -112,8 +118,11 @@ export function remarkGatsby({ images = {}, root = process.cwd() } = {}) {
         if (/\.(jpe?g|png|webp|tiff?|avif)$/i.test(url)) throw new Error(`gatsby-assets made no files for ${key} (${file.path})`);
         return;
       }
+      // Astro parses all raw HTML of the markdown again as its last step (rehype-raw in @astrojs/markdown-remark) and writes it
+      // back without gatsby-remark-images' line breaks and indentation, which the feed carries byte for byte; so the HTML
+      // travels in a comment, which that step keeps as written, and restoreGatsbyHtml() puts it back (pack rule images.10).
       node.type = 'html';
-      node.value = remarkImageHtml(node, url, made);
+      node.value = `<!--${RAW}${Buffer.from(remarkImageHtml(node, url, made)).toString('base64')}-->`;
       delete node.url;
       delete node.alt;
       delete node.title;

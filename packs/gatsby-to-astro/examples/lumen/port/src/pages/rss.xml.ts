@@ -5,8 +5,10 @@
 // - the channel: lumen's feed query selects only `siteMetadata.url`, so setup() passes `url`, `title`, `output` and the plugin's
 //   `generator: "GatsbyJS"`; with no `site_url` the library writes its default channel link and the title as the description;
 // - the items: the 1000 newest posts (`template: post`, not drafts), each with the four frontmatter fields the query selects,
-//   link and guid = site url + (frontmatter.slug || fields.slug), and the post's HTML in content:encoded.
+//   link and guid = site url + (frontmatter.slug || fields.slug), and the post's HTML in content:encoded (with
+//   gatsby-remark-images' HTML as written, remark-gatsby.mjs).
 import RSS from 'rss';
+import { restoreGatsbyHtml } from '@/lib/remark-gatsby.mjs';
 import { posts, site } from '@/lib/site';
 
 export async function GET() {
@@ -20,7 +22,7 @@ export async function GET() {
       description,
       url: site.url + n.path,
       guid: site.url + n.path,
-      custom_elements: [{ 'content:encoded': n.entry.rendered?.html ?? '' }],
+      custom_elements: [{ 'content:encoded': restoreGatsbyHtml(n.entry.rendered?.html ?? '') }],
     });
   }
   return new Response(feed.xml());

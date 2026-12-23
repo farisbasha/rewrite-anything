@@ -1,5 +1,9 @@
 ---
 // The markdown body of a post or a page, as gatsby-transformer-remark rendered it. The image markup of gatsby-remark-images,
-// with its link to the full-size file (pack rule images.08), is written by the remark plugin (remark-gatsby.mjs, images.10).
+// with its link to the full-size file (pack rule images.08), is written by the remark plugin and put back here as written
+// (remark-gatsby.mjs, images.10).
+import { restoreGatsbyHtml } from '@/lib/remark-gatsby.mjs';
+
+const html = restoreGatsbyHtml(await Astro.slots.render('default'));
 ---
-<slot />
+<Fragment set:html={html} />

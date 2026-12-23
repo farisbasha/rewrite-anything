@@ -8,7 +8,7 @@ Made with the `laravel-to-express` pack. One row per original file, then the dec
 
 | Laravel | Express | Notes |
 |---|---|---|
-| `routes/api.php` | `src/routes/users.ts`, `src/routes/articles.ts`, `src/app.ts` | `route()` in `routes/registry.ts` records every route, so a known path with the wrong method answers 405 + `Allow` |
+| `routes/api.php` | `src/routes/users.ts`, `src/routes/articles.ts`, `src/app.ts` | `route()` in `routes/registry.ts` records every route, so a known path with the wrong method answers 405 + `Allow`, and an `OPTIONS` that is not a preflight answers Laravel's own 200 + `Allow` (`optionsAnswer`) |
 | `app/Http/Kernel.php` (global middleware) | `src/http/input.ts` | `TrimStrings` + `ConvertEmptyStringsToNull` run on body and query before any rule |
 | `app/Http/Kernel.php` (`throttle:api`) | `src/http/throttle.ts` | 60 per minute per user id or IP; `API_RATE_LIMIT` as in the patched `RouteServiceProvider` |
 | `app/Http/Middleware/Authenticate.php`, `app/Auth/JwtGuard.php` | `src/http/auth.ts` | `Authorization: Token <t>`, then `?token=`, then input `token` |

@@ -3932,7 +3932,7 @@ matter (`when`, `level`, `check`, `evidence`) and every rule has an id; see `doc
 
 ## What the check cannot see
 
-Hover and focus styles, scrolling, timers under the frozen clock, `console.log` output, and any behaviour the flow does not
+Hover and focus styles, anything below the first screen that no state scrolls to (each state is judged one screen high), timers under the frozen clock, `console.log` output, and any behaviour the flow does not
 script. A watcher or a parent call that only runs after user input is invisible unless a flow state performs that input. A missing
 `defineExpose` behind optional chaining (`$refs.x?.y()`) fails silently: only a state that depends on the call's effect shows it.
 

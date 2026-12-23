@@ -47,6 +47,36 @@ application and does not let `next.config` headers override them for pages, so t
 pack is `experimental` until that difference is handled as a framework difference. The committed report stays the web proof's
 (another surface); the API run's report is the ledger entry.
 
+## Old addresses the crawl cannot find
+
+The address list of the API proof is made by [crawl.mjs](../examples/theme-unit-test/crawl.mjs) from the running original: links in pages, media, sitemaps,
+redirect targets, and the old-address variants WordPress redirects (`?p=`, `?cat=` and so on). So it holds only the addresses
+the site still knows. An address that was changed or deleted long ago, and that no page, sitemap or redirect mentions, is not in
+the list, and the proof does not check it.
+
+You can already add such addresses. `crawl.mjs` takes `--variants <file.json>`, a JSON array of paths:
+
+```
+node crawl.mjs <origin> urls.json --variants extra.json    # extra.json: ["/old-post-name/", "/2019/03/gone/", "/?p=123"]
+```
+
+Each path gets one `GET` (redirects not followed), is kept in the list with its status and `Location` even when the site
+answers 404, and a redirect target it finds is listed as an address of its own. Write the list into the proof config with
+`api-config.mjs`. Good sources for the file, which you export and turn into paths yourself (the crawler does not read them):
+
+- a Search Console export (the pages that got impressions or clicks, including those that now answer 404);
+- backlink data from an SEO tool: the addresses other sites link to;
+- old sitemaps, from the web archive or from a backup.
+
+There is no importer for these formats yet, and an optional extra-addresses file read by the tool is not built: it would change
+the proof corpus, so it is tracked as its own change: [issue 1063](https://github.com/farisbasha/rewrite-anything/issues/1063).
+
+## Redirects
+
+The proof sends one `GET` per address and does not follow redirects: each address is compared by itself ([PREREG](../examples/theme-unit-test/PREREG.md)).
+An old redirect chain (A to B to C) is therefore kept exactly as it is, hop by hop, and the port must answer each hop the same
+way. Shortening chains is a separate step after the move, with its own check.
+
 ## Not covered
 
 - One site and one classic theme. Block themes (`theme.json` templates, the Site Editor) and other classic themes are not ported here.

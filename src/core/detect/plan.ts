@@ -74,7 +74,6 @@ const LABELS: Record<string, string> = {
   fastapi: 'FastAPI',
 };
 
-const WEB = new Set(['react', 'react-web', 'vue', 'angular', 'svelte', 'sveltekit', 'nextjs', 'nuxt']);
 const MOBILE = new Set(['swiftui', 'jetpack-compose', 'expo', 'uikit', 'flutter']);
 
 /** Targets offered when no pack covers the pair yet (the proof still runs; the method is yours). */
@@ -113,8 +112,9 @@ export function reachableFrameworks(): Set<string> {
 const norm = (to: string) => (to === 'react-web' ? 'react' : to);
 
 function modeOf(s: Stack, to: string, packMode?: string): PlanMode {
-  // A web original is always captured in the browser (rwa web), whether the port is a web app or an Expo app.
-  if (s.kind === 'web-app' && (WEB.has(to) || to === 'expo')) return 'web';
+  // A web original is always captured in the browser (rwa web), whether the port is a web app or an Expo app, and
+  // whatever the target is called (vite, astro, react-router7, react-hooks...): only a backend pack (mode api) is not.
+  if (s.kind === 'web-app' && packMode !== 'api') return 'web';
   if (packMode === 'api' || (s.kind === 'backend' && !MOBILE.has(to))) return 'api';
   return 'app';
 }

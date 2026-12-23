@@ -85,6 +85,17 @@ describe('plan', () => {
     assert.match(s.next[0], /^rwa init --auto --to /);
   });
 
+  it('a web application is proved in the browser whatever its target is called', () => {
+    const plan = buildPlan(detectStacks(fx('gatsby')));
+    const byPack = Object.fromEntries(
+      plan.stacks[0].targets.filter((t) => t.pack).map((t) => [t.pack?.id, t.mode]),
+    );
+    assert.equal(byPack['gatsby-to-astro'], 'web');
+    assert.equal(byPack['gatsby-to-nextjs'], 'web');
+    const cra = buildPlan(detectStacks(fx('react-cra'))).stacks[0];
+    assert.equal(cra.targets.find((t) => t.pack?.id === 'cra-to-vite')?.mode, 'web');
+  });
+
   it('a bare React Native app is offered Expo first, an Expo app is not', () => {
     const bare = buildPlan(detectStacks(fx('react-native'))).stacks[0];
     assert.equal(bare.targets[0].to, 'expo');

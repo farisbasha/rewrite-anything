@@ -1,0 +1,20 @@
+{
+  "schema": 0,
+  "id": "vue-options-to-composition-homer",
+  "title": "Homer: Vue 3.5 Options API to <script setup>",
+  "pack": "vue-options-to-composition",
+  "from": { "framework": "vue", "version": "3.5" },
+  "to": { "framework": "vue-composition", "version": "3.5" },
+  "flow": "flow.json",
+  "devices": ["galaxy-a22-5g", "desktop-1280"],
+  "portDir": "port",
+  "buildOriginal": "build-original.sh",
+  "buildPort": "build-port.sh",
+  "original": { "repo": "https://github.com/bastienwirtz/homer", "sha": "d63fb61a15cd9b779bb53023138147ee187fc59f" },
+  "pageChecks": { "console": true },
+  "stack": [
+    { "id": "vue", "version": "3.5", "package": "vue" },
+    { "id": "vite", "version": "8", "package": "vite" }
+  ],
+  "failOn": "any"
+}

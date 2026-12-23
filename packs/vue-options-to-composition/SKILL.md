@@ -8,7 +8,8 @@ description: Port a Vue 3 Options API app to the Composition API with <script se
 Same capture and compare loop as `packs/vue-to-react/SKILL.md`; this file keeps what is specific to moving Vue components from the
 Options API to `<script setup>`. The templates and styles stay; only the script block of each component changes.
 
-Status: one application pre-registered, Homer (Apache-2.0), in `proof/PREREG.md`. No port and no proof run yet. The pack's status
+Status: one application, Homer (Apache-2.0), pre-registered in `proof/PREREG.md` and ported (`examples/homer/port/`); hosted
+preview results and planted defects in `proof/README.md`. The pack's status
 comes from the proof ledger (`rwa ledger show vue-options-to-composition`), not from this file.
 
 Requirements: Node 20+, Chrome or Chromium (`CHROME_BIN`), the original's own package manager. Run `npx rewrite-anything doctor`.

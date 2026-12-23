@@ -4,43 +4,42 @@ The ten web defects of the pre-registration (PREREG.md, "Planted defects", with 
 finished port and judged as the proof judges (structure, pixels with the original's noise floor as budget, console, both
 viewports, 17 states).
 
-Hosted run [51279071063](https://github.com/farisbasha/rewrite-anything/actions/runs/51279071063) ("Web seeded defects (hosted)",
-branch `astro-2-constrained`, `302d22e`, the same commit as the web proof run
-[51279064711](https://github.com/farisbasha/rewrite-anything/actions/runs/51279064711)), script `examples/lumen/mutants.sh`.
+Hosted run [51341706847](https://github.com/farisbasha/rewrite-anything/actions/runs/51341706847) ("Web seeded defects (hosted)",
+branch `astro/api-faithful`, `ffa0023`, the same commit as the web proof run
+[51341639844](https://github.com/farisbasha/rewrite-anything/actions/runs/51341639844), 34 of 34), script `examples/lumen/mutants.sh`.
 
 ## How a defect is scored
 
-The unchanged port already fails (README.md, Result), so "the proof fails" says nothing. The first row of the run is the unchanged
-port (`none`): 33 failing results by check, 24 structure (the avatar markup, images.07) and 9 pixels (inside the re-encoded
-photographs, images.09). A defect is **caught** only by the (state, viewport, check) results it adds to that row; the failures it
-shares with the unchanged port do not count.
+The first row of the run is the unchanged port (`none`): it passes structure, pixels and console on all 34 results, so every failing
+(state, viewport, check) result of a defect is its own.
 
 ## Result
 
-| Id | Defect | Expected (PREREG) | Added failures | Result | Why missed |
-|---|---|---|---|---|---|
-| w-per-page | 5 posts per page instead of 4 | home, home-page-2 | pixels: home-page-2 and home-next, both viewports (4) | caught | |
-| w-date-format | "Sep 2016" instead of "September 2016" | home and lists | pixels: home, home-page-2, home-next, tag, tag-by-link, category, theme-dark, both viewports (14) | caught | |
-| w-no-tags | a post's tag list not drawn | post; `post-footer` since amendment 1 | structure and pixels: post-footer, both viewports (4) | caught | |
-| w-prev-enabled | PREV drawn as enabled on the first page | home (colour) | pixels: category, tag, tag-by-link on the desktop (3) | caught | |
-| w-avatar-square | the avatar without its round corners (both `border-radius` lines since amendment 1) | every page with the sidebar | pixels: the 12 states with the sidebar on both viewports except theme-dark, and except page-about and page-contacts on the desktop, which already fail pixels (20) | caught | |
-| w-theme-not-kept | the switch does not write localStorage | theme-dark-kept only | structure: theme-dark-kept, both viewports (2) | caught | |
-| w-default-404 | no own 404 page | not-found | pixels: not-found, both viewports (2) | caught | |
-| w-tags-by-count | tags sorted by count | tags | pixels: tags and categories, both viewports (4) | caught | |
-| w-island-static | the theme switch without a `client:` directive | theme-dark, theme-dark-kept | the capture stops: "2 state(s) not captured: theme-dark, theme-dark-kept" (no button to click) | caught (by the capture) | |
-| w-hydration | island text that differs between server and browser | console | console: all 34 results (34) | caught | |
+| Id | Defect | Expected (PREREG) | Failing results | Result |
+|---|---|---|---|---|
+| w-per-page | 5 posts per page instead of 4 | home, home-page-2 | structure and pixels: home-page-2, home-next, both viewports (8) | caught |
+| w-date-format | "Sep 2016" instead of "September 2016" | home and lists | structure and pixels: home, home-page-2, home-next, tag, tag-by-link, category, theme-dark, both viewports (28) | caught |
+| w-no-tags | a post's tag list not drawn | post; `post-footer` since amendment 1 | structure and pixels: post-footer, both viewports (4) | caught |
+| w-prev-enabled | PREV drawn as enabled on the first page | home (colour) | structure and pixels: category, tag, tag-by-link on the desktop (6) | caught |
+| w-avatar-square | the avatar without its round corners | every page with the sidebar | pixels: 23 results, every state with the sidebar on both viewports except theme-dark on the desktop | caught |
+| w-theme-not-kept | the switch does not write localStorage | theme-dark-kept only | structure and pixels: theme-dark-kept, both viewports (4) | caught |
+| w-default-404 | no own 404 page | not-found | structure and pixels: not-found, both viewports (4) | caught |
+| w-tags-by-count | tags sorted by count | tags | structure and pixels: tags and categories, both viewports (8) | caught |
+| w-island-static | the theme switch without a `client:` directive | theme-dark, theme-dark-kept | the capture stops: "2 state(s) not captured: theme-dark, theme-dark-kept" (no button to click) | caught (by the capture) |
+| w-hydration | island text that differs between server and browser | console | console: all 34 results (34) | caught |
 
 **9 caught by a comparator**, **1 caught by the capture stopping** (w-island-static: the proof stops there too, no comparator
 judges it), **none missed**.
 
 ## Where the result differs from what was expected
 
-- **w-per-page, w-prev-enabled on `home`.** The `home` state fails structure on the unchanged port (avatar markup), so only a pixel
-  change on it can count, and the fifth post and the pagination are below its first viewport: w-per-page is caught on page 2 and
-  w-prev-enabled on the shorter tag and category pages (desktop) instead. w-date-format changes the dates in the first viewport, so
-  `home` catches it by pixels.
-- **w-avatar-square on `theme-dark`.** Not caught there on either viewport: the squared corners are not drawn differently on the
-  dark background (not looked into further). Every other state with the sidebar catches it.
+- **w-per-page, w-prev-enabled on `home`.** The fifth post and the pagination are below the first viewport of `home`: w-per-page is
+  caught on page 2 and w-prev-enabled on the shorter tag and category pages (desktop) instead.
+- **w-avatar-square on `theme-dark` (desktop).** Not caught there: the squared corners are not drawn differently on the dark
+  background at that size (not looked into further). Every other state with the sidebar catches it.
+
+Before (run [51279071063](https://github.com/farisbasha/rewrite-anything/actions/runs/51279071063), `302d22e`, the astro:assets
+port whose control row already failed 33 results): 9 caught by a comparator, 1 by the capture stopping, none missed.
 
 ## Re-run on `main` after the judge changes of 23 December
 
@@ -58,29 +57,31 @@ score); the table keeps it as caught by the capture. The control's 33 are again 
 
 ## API defects (PREREG.md, amendment 2)
 
-Hosted runs of "API seeded defects (hosted)" on the branch `astro-2-api`, script `scripts/api-proof/mutants.mjs`, table
-`examples/api-gatsby-to-astro/rig/mutants.json`: [51317927440](https://github.com/farisbasha/rewrite-anything/actions/runs/51317927440)
-(all nine) and [51320148286](https://github.com/farisbasha/rewrite-anything/actions/runs/51320148286) (a-sitemap-no-tags alone, after its patch text was re-anchored). The unchanged port's run has 146
-findings (the API proof fails, README.md), and a defect counts only by findings beyond those. The API proof reports one body finding
-per request, so a defect that changes only requests the unchanged port already fails is "already failing in control": no evidence
-either way.
+Hosted run [51337637328](https://github.com/farisbasha/rewrite-anything/actions/runs/51337637328) of "API seeded defects (hosted)"
+on the branch `astro/api-faithful` (`5a943f1`, the commit of the API proof run
+[51336009225](https://github.com/farisbasha/rewrite-anything/actions/runs/51336009225), 103 of 103), script
+`scripts/api-proof/mutants.mjs`, table `examples/api-gatsby-to-astro/rig/mutants.json` (the feed and social-image patches
+re-anchored on the rewritten lines, same defects). The unchanged port's row (`baseline-unmodified`) has no finding, so every
+finding of a defect is beyond the control run.
 
-| Id | Defect | Result | Findings beyond the unchanged port |
+| Id | Defect | Result | Findings (the first) |
 |---|---|---|---|
-| a-feed-order | feed items oldest first | already failing in control | none: `/rss.xml` already differs (another feed writer) |
-| a-feed-link-slash | feed item links end in a slash | already failing in control | none: `/rss.xml` already differs |
-| a-sitemap-no-tags | `/tags/` missing from the sitemap | caught | 1: `/sitemap-0.xml` (which the unchanged port now passes) |
-| a-page-path | the second index page at `/page/2` | caught | 3 (the first: `GET /page/1` answers 404) |
-| a-tag-path | tag pages at the raw tag (served URL-encoded) | caught | 25 (the first: `GET /tag/architecture` answers 404) |
-| a-no-description | pages without their meta description | already failing in control | none: every page's facts already differ (the avatar's image addresses) |
-| a-no-target | sidebar contact links without `target="_blank"` | already failing in control | none: same pages |
-| a-image-relative | the social image meta without the site address | already failing in control | none: same pages |
-| a-drafts | drafts not filtered out of the feed | expected miss (already failing in control) | none: the sample has no draft, and the feed already differs |
+| a-feed-order | feed items oldest first | caught | 1: `/rss.xml` |
+| a-feed-link-slash | feed item links end in a slash | caught | 1: `/rss.xml` |
+| a-sitemap-no-tags | `/tags/` missing from the sitemap | caught | 1: `/sitemap-0.xml` |
+| a-page-path | the second index page at `/page/2` | caught | 4: `GET /page/1` answers 404 |
+| a-tag-path | tag pages at the raw tag (served URL-encoded) | caught | 25: `GET /tag/architecture` answers 404 |
+| a-no-description | pages without their meta description | caught | 55: the facts of `/` |
+| a-no-target | sidebar contact links without `target="_blank"` | caught | 45: the facts of `/` |
+| a-image-relative | the social image meta without the site address | caught | 14: the facts of `/pages/about` |
+| a-drafts | drafts not filtered out of the feed | missed, as registered | none: the sample has no draft post |
 
-**3 caught** (a-sitemap-no-tags, a-page-path, a-tag-path: each changes an address or a file the unchanged port gets right),
-**6 already failing in control** (no evidence either way: the feed and every page already differ), of which a-drafts was the
-registered miss. None missed. The page-level defects can only count once the pages' facts match, which needs the image addresses
-(images.03).
+**8 of 8 caught**, a-drafts missed as registered (the sample cannot show it).
+
+Before (runs [51317927440](https://github.com/farisbasha/rewrite-anything/actions/runs/51317927440) and
+[51320148286](https://github.com/farisbasha/rewrite-anything/actions/runs/51320148286), branch `astro-2-api`, the port without
+Gatsby's image addresses, 146 findings in its control run): 3 caught, 6 already failing in control (the feed and every page
+already differed).
 
 ## History
 

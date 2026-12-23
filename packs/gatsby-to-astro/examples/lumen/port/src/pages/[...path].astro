@@ -2,7 +2,7 @@
 // Every page of lumen's createPages (pack rules pages.01, pages.02): one route whose getStaticPaths returns the same table,
 // and a switch on the template, as the templates of src/templates/ rendered them. Pages are written as <path>/index.html.
 import { render } from 'astro:content';
-import { getImage as image } from 'astro:assets';
+import gatsby from 'virtual:gatsby-assets';
 import { Feed } from '@/components/feed';
 import { GroupList } from '@/components/group-list';
 import Markdown from '@/components/markdown/Markdown.astro';
@@ -43,7 +43,13 @@ if (route.template === 'index') {
   pageTitle = `${data.title} - ${title}`;
   // a GraphQL field the file lacks is null, so the template's `description = fallback` default never applied (data.05)
   pageDescription = data.description ?? null;
-  if (data.socialImage) socialImage = url + (await image({ src: data.socialImage })).src;
+  // the social image is the frontmatter file's publicURL, a copy at /static/<md5>/<name> (pack rule images.12)
+  if (data.socialImage) {
+    const key = `${(route.node.entry.filePath ?? '').replace(/[^/]+$/, '')}${data.socialImage.replace(/^\.?\//, '')}`;
+    const publicURL = gatsby.publicURLs[key];
+    if (!publicURL) throw new Error(`gatsby-assets has no publicURL for ${key}`);
+    socialImage = url + publicURL;
+  }
   ({ Content } = await render(route.node.entry));
 }
 ---

@@ -4,14 +4,13 @@ The lumen blog starter (Gatsby 5.14.6, MIT, `alxshelepenok/lumen` at `e112818`, 
 site, checked page by page in the same browser. Pack: [packs/gatsby-to-astro](../..). Pre-registration:
 [proof/PREREG.md](../../proof/PREREG.md). The contract of this folder is [docs/web-proofs.md](../../../../docs/web-proofs.md).
 
-Status: experimental. The port is in [port/](port) (Astro 7.5, the original's React components with the theme switch as the only
-island). Hosted run [51279064711](https://github.com/farisbasha/rewrite-anything/actions/runs/51279064711): **3 of 34** results
-pass all three checks (structure 10 of 34, pixels 25 of 34, console 34 of 34); the two known differences behind it, GatsbyImage's
-markup and the re-encoded photographs, are in [proof/README.md](../../proof/README.md). Planted defects:
-[proof/DEFECTS.md](../../proof/DEFECTS.md) (9 of 10 caught by a comparator, 1 by the capture stopping, none missed). The API proof of every address
-([examples/api-gatsby-to-astro](../../../../examples/api-gatsby-to-astro), pre-registration amendment 2) answers 2 of 103 on the
-branch (the image addresses, the manifest and icons, the pages that name them, the feed). The ledger decides
-(`rwa ledger show gatsby-to-astro`).
+Status: experimental until the ledger runs on `main`. The port is in [port/](port) (Astro 7.5, the original's React components with
+the theme switch as the only island; Gatsby's image files, manifest and icons made at Gatsby's addresses by an integration,
+`port/integrations/gatsby-assets.mjs`). Hosted run [51341639844](https://github.com/farisbasha/rewrite-anything/actions/runs/51341639844):
+**34 of 34** results pass all three checks ([proof/README.md](../../proof/README.md)). The API proof of every address
+([examples/api-gatsby-to-astro](../../../../examples/api-gatsby-to-astro), pre-registration amendment 2) answers **103 of 103** on
+the same commit (run [51341646965](https://github.com/farisbasha/rewrite-anything/actions/runs/51341646965)). Planted defects:
+[proof/DEFECTS.md](../../proof/DEFECTS.md). The ledger decides (`rwa ledger show gatsby-to-astro`).
 
 ## What is compared
 

@@ -6,16 +6,16 @@
       "id": "a-feed-order",
       "defect": "Feed items oldest first.",
       "file": "src/pages/rss.xml.ts",
-      "old": "const items = (await posts()).map((n) => ({",
-      "new": "const items = (await posts()).reverse().map((n) => ({",
+      "old": "for (const n of (await posts()).slice(0, 1000)) {",
+      "new": "for (const n of (await posts()).reverse().slice(0, 1000)) {",
       "expectedCaught": true
     },
     {
       "id": "a-feed-link-slash",
       "defect": "Feed item links end in a slash.",
       "file": "src/pages/rss.xml.ts",
-      "old": "    link: site.url + n.path,",
-      "new": "    link: `${site.url + n.path}/`,",
+      "old": "      url: site.url + n.path,",
+      "new": "      url: `${site.url + n.path}/`,",
       "expectedCaught": true
     },
     {
@@ -62,8 +62,8 @@
       "id": "a-image-relative",
       "defect": "The social image meta without the site address.",
       "file": "src/pages/[...path].astro",
-      "old": "socialImage = url + (await image({ src: data.socialImage })).src;",
-      "new": "socialImage = (await image({ src: data.socialImage })).src;",
+      "old": "    socialImage = url + publicURL;",
+      "new": "    socialImage = publicURL;",
       "expectedCaught": true
     },
     {

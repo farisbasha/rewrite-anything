@@ -1,18 +1,9 @@
 ---
-// The markdown body of a post or a page. gatsby-remark-images (linkImagesToOriginal, its default) put every markdown image in
-// a link to the full-size file that opens in a new tab (pack rule images.08). Astro's image step resolves the image's address
-// after the remark and rehype plugins have run, so the link is written here around the rendered <img>. The image is drawn from
-// a srcset whose widest entry is the file's own width (remark-gatsby.mjs, images.09): the link goes to that entry, else to src.
-const html = await Astro.slots.render('default');
-const widest = (img: string, src: string) => {
-  const srcset = /\bsrcset="([^"]+)"/.exec(img)?.[1];
-  if (!srcset) return src;
-  const entries = srcset.split(',').map((e) => e.trim().split(/\s+/));
-  return entries.reduce((a, b) => (Number.parseInt(b[1] ?? '0', 10) > Number.parseInt(a[1] ?? '0', 10) ? b : a))[0] ?? src;
-};
-const body = html.replace(
-  /<img\b[^>]*\bsrc="([^"]+)"[^>]*>/g,
-  (img, src) => `<a class="image-link" href="${widest(img, src)}" target="_blank" rel="noopener">${img}</a>`,
-);
+// The markdown body of a post or a page, as gatsby-transformer-remark rendered it. The image markup of gatsby-remark-images,
+// with its link to the full-size file (pack rule images.08), is written by the remark plugin and put back here as written
+// (remark-gatsby.mjs, images.10).
+import { restoreGatsbyHtml } from '@/lib/remark-gatsby.mjs';
+
+const html = restoreGatsbyHtml(await Astro.slots.render('default'));
 ---
-<Fragment set:html={body} />
+<Fragment set:html={html} />

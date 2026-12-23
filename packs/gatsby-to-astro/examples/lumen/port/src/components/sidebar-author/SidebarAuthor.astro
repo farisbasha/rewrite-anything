@@ -1,24 +1,51 @@
 ---
 // The original's SidebarAuthor as an Astro component, so that only the theme switch inside it is an island (islands.02):
-// a React parent rendered without a directive cannot hydrate a child. The avatar, a gatsby-plugin-image <GatsbyImage>
-// (constrained, formats AUTO, WEBP, AVIF), is an astro:assets <Picture> of the same file (images.01). GatsbyImage put its
-// className on the wrapper around the image, and the original's style is written for that (`.photo { ... img { ... } }`):
-// the class goes on the <picture>, the image inside it (images.06).
-import { Picture } from 'astro:assets';
+// a React parent rendered without a directive cannot hydrate a child. The avatar is lumen's <Image> (a gatsby-plugin-image
+// <GatsbyImage>, constrained, formats AUTO, WEBP, AVIF) written as gatsby-plugin-image 3.14 renders it on the server
+// (dist/gatsby-image.js): the sizer, the dominant-colour placeholder, a <picture> whose addresses wait in data-srcset and data-src,
+// a <noscript> copy, and the inline script that swaps them in; the files are the ones integrations/gatsby-assets.mjs made at
+// Gatsby's addresses (pack rules images.07, images.11). The wrapper carries the component's class, as GatsbyImage put it there.
+import gatsby from 'virtual:gatsby-assets';
 import { Link } from '@/components/link';
 import { ThemeSwitcher } from '@/components/theme-switcher';
 import * as styles from './sidebar-author.module.scss';
-import photo from '../../../content/logo.png';
 
 interface Props {
   author: { title: string; photo: string; description: string };
   isHome?: boolean;
 }
 const { author, isHome } = Astro.props;
+
+// gatsby-plugin-image's swap script (gatsby-ssr), as the original writes it after every server-rendered image
+const SWAP =
+  'const t="undefined"!=typeof HTMLImageElement&&"loading"in HTMLImageElement.prototype;if(t){const t=document.querySelectorAll("img[data-main-image]");for(let e of t){e.dataset.src&&(e.setAttribute("src",e.dataset.src),e.removeAttribute("data-src")),e.dataset.srcset&&(e.setAttribute("srcset",e.dataset.srcset),e.removeAttribute("data-srcset"));const t=e.parentNode.querySelectorAll("source[data-srcset]");for(let e of t)e.setAttribute("srcset",e.dataset.srcset),e.removeAttribute("data-srcset");e.complete&&(e.style.opacity=1,e.parentNode.parentNode.querySelector("[data-placeholder-image]").style.opacity=0)}}';
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// React writes the attribute value of the sizer with its single quotes as &#x27;
+const attr = (s: string) => esc(s).replace(/'/g, '&#x27;');
+
+let html = '';
+const data = gatsby.avatar;
+if (data) {
+  const { width, height, backgroundColor, images } = data;
+  const sizer = `data:image/svg+xml;charset=utf-8,%3Csvg%20height='${height}'%20width='${width}'%20xmlns='http://www.w3.org/2000/svg'%20version='1.1'%3E%3C/svg%3E`;
+  // getSrcSet joins the candidates with ",\n"; the server render drops the line breaks
+  const flat = (v: string) => v.replace(/\n/g, '');
+  const sources = (name: string) =>
+    images.sources.map((s) => `<source type="${s.type}" ${name}="${esc(flat(s.srcSet))}" sizes="${esc(s.sizes)}"/>`).join('');
+  const img = (src: string, srcset: string) =>
+    `<img data-gatsby-image-ssr="" data-main-image="" style="opacity:0" sizes="${esc(images.fallback.sizes)}" decoding="async" loading="lazy" ${src}="${esc(images.fallback.src)}" ${srcset}="${esc(flat(images.fallback.srcSet))}" alt="${esc(author.title)}"/>`;
+  html =
+    `<div data-gatsby-image-wrapper="" class="gatsby-image-wrapper gatsby-image-wrapper-constrained ${styles.photo}">` +
+    `<div style="max-width:${width}px;display:block"><img alt="" role="presentation" aria-hidden="true" src="${attr(sizer)}" style="max-width:100%;display:block;position:static"/></div>` +
+    `<div aria-hidden="true" data-placeholder-image="" style="opacity:1;transition:opacity 500ms linear;background-color:${backgroundColor};position:absolute;top:0;left:0;bottom:0;right:0"></div>` +
+    `<picture>${sources('data-srcset')}${img('data-src', 'data-srcset')}</picture>` +
+    `<noscript><picture>${sources('srcSet')}${img('src', 'srcSet')}</picture></noscript>` +
+    `<script type="module">${SWAP}</script></div>`;
+}
 ---
 <div class={styles.sidebarAuthor}>
   <Link to="/">
-    <Picture src={photo} formats={['avif', 'webp']} alt={author.title} pictureAttributes={{ class: `${styles.photo} constrained-image` }} />
+    <Fragment set:html={html} />
   </Link>
   <div class={styles.titleContainer}>
     {isHome ? (

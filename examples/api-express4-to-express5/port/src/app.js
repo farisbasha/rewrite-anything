@@ -57,8 +57,10 @@ app.use(compression());
 
 // enable cors
 app.use(cors());
-// Express 5 (path-to-regexp 8): a wildcard needs a name, and `{}` makes it optional so `/` still matches, like '*' did.
-app.options('/{*splat}', cors());
+// Express 5 (path-to-regexp 8): '*' throws at start. Express 4 matched '*' as one capture of the whole path, which it decoded
+// for every request (a bad percent escape answers 400 "Failed to decode param '<path>'"). '/{*splat}' captures the segments
+// one by one and names only the bad segment, so keep one capture of the whole path with a RegExp.
+app.options(/^(\/.*)$/, cors());
 
 // jwt authentication
 app.use(passport.initialize());

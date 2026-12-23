@@ -38,9 +38,9 @@
     },
     {
       "id": "options-wildcard-misses-root",
-      "defect": "the '*' OPTIONS route becomes '/*splat', which no longer matches '/'",
+      "defect": "the '*' OPTIONS route becomes '/*splat' (the migration guide's first form), which no longer matches '/'",
       "file": "src/app.js",
-      "old": "app.options('/{*splat}', cors());",
+      "old": "app.options(/^(\\/.*)$/, cors());",
       "new": "app.options('/*splat', cors());",
       "expectedCaught": false,
       "missReason": "app.use(cors()) answers every OPTIONS request (preflight or not) with 204 before the route is reached, so the route's path never decides an answer."

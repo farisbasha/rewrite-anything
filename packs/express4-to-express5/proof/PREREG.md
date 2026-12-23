@@ -156,3 +156,7 @@ starts, except as a dated amendment below.
 - 23 December 2026, rig: the original's mailer logs in (`auth` from `SMTP_USERNAME`/`SMTP_PASSWORD`); without them
   `mail/send-verification-ben` answered 500 `Missing credentials for "PLAIN"` on both sides and no mail reached the sink. The
   rig now passes a fixed user name and password; the run's SMTP sink accepts any login. No request or criterion changes.
+- 23 December 2026, after the port's first hosted run [51346741137](https://github.com/farisbasha/rewrite-anything/actions/runs/51346741137)
+  (read; its numbers are kept in `PORT-LOG.md`). The port's OPTIONS route is now the RegExp `/^(\/.*)$/` instead of
+  `'/{*splat}'` (PORT-LOG entry 4). The planted defect `options-wildcard-misses-root` therefore replaces that RegExp with
+  `'/*splat'`; its idea (the wildcard written in the form that does not match `/`) and its prediction (missed) are unchanged.

@@ -53,6 +53,33 @@ before.
 person. `--approvals auto` keeps unattended runs possible; the approval is recorded as `auto` and the board and the
 hand-over say "not approved by a person".
 
+### What the plan does not map yet
+
+At the approval step `rwa next` adds a `NOT MAPPED YET` section (`not_mapped` in `rwa next --json`), so the person
+sees the gaps before the port starts. rwa builds the list from the files on disk, not from what the agent wrote down:
+
+- notes of `rwa detect` (`detect.json`): a detector that failed, a search that stopped early;
+- warnings of the route readers, run again on every stack of `discovery.json` that has one (Next.js, React web): for
+  example `React Router flatRoutes() detected. File-based routes were not expanded.`, files and folders the reader
+  could not read, or its 8000-file limit;
+- routes the reader found that `discovery.json` lists as no route or screen (gate G4 only checks the routes
+  `discovery.json` lists);
+- open questions of `discovery.json` (`unknowns`);
+- what the plan puts out of scope, with its reason.
+
+```
+NOT MAPPED YET (approving the plan accepts these; fix them first or accept them)
+  - rwa routes (web): React Router flatRoutes() detected. File-based routes were not expanded.
+  - not mapped (web): /teams/{}: found by rwa routes, not listed in discovery.json
+  - out of scope: CSV export: streams a file the judge cannot compare yet
+```
+
+Approving the plan accepts these gaps. To close one first, add it to `discovery.json` with its evidence and to a unit
+(or to `out_of_scope` with a reason), then validate both files again. `rwa validate` prints the same list after a
+clean `plan.json`, `rwa approve plan` prints it, and the `plan-approved` journal event records it (`not_mapped`).
+Not in the list yet: warnings of the app-mode readers (`rwa inventory` for React Native and Flutter); read their
+output yourself before you approve.
+
 ## Adding a mode runner
 
 `rwa prove` and `rwa judge lock` call one runner per mode (`src/commands/prove-runners.ts`): a function that takes the

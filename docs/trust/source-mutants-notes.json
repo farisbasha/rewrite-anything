@@ -41,33 +41,7 @@
       "text": "The swap exchanges the tag-feed and user-feed entries, but each is shown only under its own condition and the two never show together (tag page versus profile page), so the visible order is unchanged on every page."
     }
   },
-  "express-to-hono": {
-    "dropped-header-2": {
-      "file": "index.js",
-      "class": "corpus-gap",
-      "text": "Both CORS preflight headers are only sent on an OPTIONS answer. The corpus has no OPTIONS request, and the matrix and probes issue none. Probe: an OPTIONS preflight per route."
-    },
-    "status-code-3": {
-      "file": "index.js",
-      "class": "corpus-gap",
-      "text": "The mutant answers a preflight with 200 instead of 204. No request of the corpus, matrix or probes uses OPTIONS. Probe: send OPTIONS to every route."
-    },
-    "sort-order-1": {
-      "file": "controllers/articles.js",
-      "class": "corpus-gap",
-      "text": "Article lists never hold two articles in the corpus: the original answers the plain list with 500 (flow/11 is 500 on both sides) and the flow creates one article. With one row, ascending and descending order are the same answer. Probe: seed two or more articles with distinct creation times before every list request."
-    },
-    "sort-order-2": {
-      "file": "controllers/articles.js",
-      "class": "corpus-gap",
-      "text": "The feed returns a single article in the flow (bob follows ann, who wrote one), so the order cannot show. Probe: seed several followed articles."
-    },
-    "pagination-off-by-one-3": {
-      "file": "controllers/articles.js",
-      "class": "corpus-gap",
-      "text": "The default page size of the feed changes from 3 to 4, but the feed never has more than three articles in the corpus, so both sizes return the same rows. Probe: seed more than the default page size and ask without a limit."
-    }
-  },
+  "express-to-hono": {},
   "express-to-nestjs": {
     "sort-order-1": {
       "file": "src/articles/articles.service.ts",

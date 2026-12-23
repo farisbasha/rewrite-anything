@@ -8,23 +8,23 @@
   "portDigest": "7e16e4299bc67833747d4ac73edefbdb444bae20190ca36fd4727fbe5ea9abac",
   "baseline": {
     "verdict": "pass",
-    "summary": "451/451 items pass, 0 counted finding(s)",
-    "seconds": 24
+    "summary": "579/579 items pass, 0 counted finding(s)",
+    "seconds": 31
   },
   "summary": {
     "planned": 27,
     "stillborn": 0,
     "judged": 27,
-    "caught": 22,
-    "missed": 5,
-    "catchRate": 81.5
+    "caught": 27,
+    "missed": 0,
+    "catchRate": 100
   },
   "operators": [
     {
       "id": "status-code",
       "judged": 3,
-      "caught": 2,
-      "missed": 1
+      "caught": 3,
+      "missed": 0
     },
     {
       "id": "missing-field",
@@ -41,8 +41,8 @@
     {
       "id": "pagination-off-by-one",
       "judged": 3,
-      "caught": 2,
-      "missed": 1
+      "caught": 3,
+      "missed": 0
     },
     {
       "id": "date-format",
@@ -65,8 +65,8 @@
     {
       "id": "dropped-header",
       "judged": 3,
-      "caught": 2,
-      "missed": 1
+      "caught": 3,
+      "missed": 0
     },
     {
       "id": "number-as-string",
@@ -77,8 +77,8 @@
     {
       "id": "sort-order",
       "judged": 2,
-      "caught": 0,
-      "missed": 2
+      "caught": 2,
+      "missed": 0
     }
   ],
   "mutants": [
@@ -94,14 +94,15 @@
       "firedBy": [
         "response:status"
       ],
-      "failing": 4,
+      "failing": 28,
       "firstFailing": [
         "articles/02-create-article-with-tags",
         "tags/02-setup-create-article-with-tags",
         "flow/07-create-article",
-        "probe/articles-02-create-article-with-tags/auth-wrong-scheme-authorization-uses-the-scheme-bearer"
+        "edges/feed-04-article-one",
+        "edges/feed-05-article-two"
       ],
-      "seconds": 25
+      "seconds": 32
     },
     {
       "id": "missing-field-1",
@@ -115,7 +116,7 @@
       "firedBy": [
         "response:field-removed"
       ],
-      "failing": 23,
+      "failing": 56,
       "firstFailing": [
         "articles/02-create-article-with-tags",
         "feed/04-main-follows-celeb",
@@ -123,7 +124,7 @@
         "profiles/03-get-profile-without-auth",
         "profiles/04-get-profile-with-auth"
       ],
-      "seconds": 25
+      "seconds": 32
     },
     {
       "id": "null-vs-missing-1",
@@ -137,7 +138,7 @@
       "firedBy": [
         "response:field-removed"
       ],
-      "failing": 9,
+      "failing": 26,
       "firstFailing": [
         "articles/03-list-all-articles",
         "articles/04-list-by-author",
@@ -157,13 +158,18 @@
       "after": "limit: parseInt(limit) - 1",
       "outcome": "caught",
       "firedBy": [
+        "response:field-removed",
         "response:status"
       ],
-      "failing": 1,
+      "failing": 7,
       "firstFailing": [
-        "probe/articles-03-list-all-articles/pagination-limit-0"
+        "edges/feed-09-list-by-author",
+        "edges/feed-10-list-by-author-page",
+        "lists/list-04-by-author-default-page",
+        "lists/list-05-by-author-offset-1",
+        "lists/list-08-by-tag-default-page"
       ],
-      "seconds": 25
+      "seconds": 32
     },
     {
       "id": "date-format-1",
@@ -177,7 +183,7 @@
       "firedBy": [
         "response:value"
       ],
-      "failing": 26,
+      "failing": 72,
       "firstFailing": [
         "articles/02-create-article-with-tags",
         "articles/03-list-all-articles",
@@ -185,7 +191,7 @@
         "articles/05-list-all-articles-with-auth",
         "articles/06-list-by-author-with-auth"
       ],
-      "seconds": 25
+      "seconds": 32
     },
     {
       "id": "missing-auth-1",
@@ -225,7 +231,7 @@
       "firstFailing": [
         "probe/unknown-route"
       ],
-      "seconds": 26
+      "seconds": 32
     },
     {
       "id": "dropped-header-1",
@@ -239,7 +245,7 @@
       "firedBy": [
         "response:header"
       ],
-      "failing": 412,
+      "failing": 531,
       "firstFailing": [
         "articles/01-setup-register",
         "articles/02-create-article-with-tags",
@@ -247,7 +253,7 @@
         "articles/04-list-by-author",
         "articles/05-list-all-articles-with-auth"
       ],
-      "seconds": 26
+      "seconds": 32
     },
     {
       "id": "number-as-string-1",
@@ -261,7 +267,7 @@
       "firedBy": [
         "response:field-type"
       ],
-      "failing": 23,
+      "failing": 57,
       "firstFailing": [
         "articles/03-list-all-articles",
         "articles/04-list-by-author",
@@ -279,11 +285,22 @@
       "line": 45,
       "before": "\"DESC\"",
       "after": "\"ASC\"",
-      "outcome": "missed",
-      "firedBy": [],
-      "failing": 0,
-      "firstFailing": [],
-      "seconds": 25
+      "outcome": "caught",
+      "firedBy": [
+        "response:field-added",
+        "response:field-removed",
+        "response:status",
+        "response:value"
+      ],
+      "failing": 8,
+      "firstFailing": [
+        "edges/feed-09-list-by-author",
+        "edges/tag-01-filter-prefix-tag",
+        "edges/tag-02-filter-longer-tag",
+        "lists/list-04-by-author-default-page",
+        "lists/list-05-by-author-offset-1"
+      ],
+      "seconds": 32
     },
     {
       "id": "status-code-2",
@@ -301,7 +318,7 @@
       "firstFailing": [
         "probe/unknown-route"
       ],
-      "seconds": 25
+      "seconds": 32
     },
     {
       "id": "missing-field-2",
@@ -315,7 +332,7 @@
       "firedBy": [
         "response:field-removed"
       ],
-      "failing": 14,
+      "failing": 26,
       "firstFailing": [
         "articles/03-list-all-articles",
         "articles/04-list-by-author",
@@ -337,7 +354,7 @@
       "firedBy": [
         "response:field-removed"
       ],
-      "failing": 9,
+      "failing": 19,
       "firstFailing": [
         "articles/03-list-all-articles",
         "articles/04-list-by-author",
@@ -345,7 +362,7 @@
         "articles/08-list-articles-without-auth",
         "articles/09-get-single-article"
       ],
-      "seconds": 25
+      "seconds": 32
     },
     {
       "id": "pagination-off-by-one-2",
@@ -357,13 +374,21 @@
       "after": "offset: offset * limit + 1",
       "outcome": "caught",
       "firedBy": [
-        "response:field-removed"
+        "db:row-extra",
+        "db:row-missing",
+        "response:field-added",
+        "response:field-removed",
+        "response:value"
       ],
-      "failing": 1,
+      "failing": 17,
       "firstFailing": [
-        "flow/18-feed"
+        "flow/18-feed",
+        "edges/feed-07-feed",
+        "edges/feed-08-feed-page-two",
+        "lists/list-10-feed-default-page",
+        "probe/comments-04-list-comments/auth-missing-no-authorization-header"
       ],
-      "seconds": 25
+      "seconds": 32
     },
     {
       "id": "date-format-2",
@@ -377,10 +402,13 @@
       "firedBy": [
         "response:value"
       ],
-      "failing": 2,
+      "failing": 19,
       "firstFailing": [
         "flow/19-comment",
-        "flow/20-comments"
+        "flow/20-comments",
+        "lists/cmt-01-comment",
+        "lists/cmt-02-comment",
+        "lists/cmt-03-comment"
       ],
       "seconds": 25
     },
@@ -404,7 +432,7 @@
         "flow/22-delete-comment",
         "probe/comments-06-delete-comment/unknown-id-resource-id-that-does-not-exist"
       ],
-      "seconds": 25
+      "seconds": 32
     },
     {
       "id": "error-body-2",
@@ -418,7 +446,7 @@
       "firedBy": [
         "response:error-shape"
       ],
-      "failing": 296,
+      "failing": 325,
       "firstFailing": [
         "articles/17-verify-deletion",
         "auth/04-update-user",
@@ -426,7 +454,7 @@
         "auth/08-restore-bio-then-set-to-null",
         "auth/09-update-user-bio-to-null-should-accept-for-nullable-field"
       ],
-      "seconds": 25
+      "seconds": 32
     },
     {
       "id": "dropped-header-2",
@@ -436,10 +464,18 @@
       "line": 31,
       "before": "        \"Access-Control-Allow-Methods\": \"GET,HEAD,PUT,PATCH,POST,DELETE\",\n",
       "after": "",
-      "outcome": "missed",
-      "firedBy": [],
-      "failing": 0,
-      "firstFailing": [],
+      "outcome": "caught",
+      "firedBy": [
+        "response:header"
+      ],
+      "failing": 7,
+      "firstFailing": [
+        "edges/cors-01-preflight-create-article",
+        "edges/cors-02-preflight-login",
+        "edges/cors-03-preflight-update-user",
+        "edges/cors-04-preflight-delete-article",
+        "edges/cors-05-options-without-preflight-headers"
+      ],
       "seconds": 25
     },
     {
@@ -454,7 +490,7 @@
       "firedBy": [
         "response:field-type"
       ],
-      "failing": 14,
+      "failing": 26,
       "firstFailing": [
         "articles/03-list-all-articles",
         "articles/04-list-by-author",
@@ -462,7 +498,7 @@
         "articles/06-list-by-author-with-auth",
         "articles/07-list-by-tag"
       ],
-      "seconds": 25
+      "seconds": 32
     },
     {
       "id": "sort-order-2",
@@ -472,11 +508,22 @@
       "line": 130,
       "before": "\"DESC\"",
       "after": "\"ASC\"",
-      "outcome": "missed",
-      "firedBy": [],
-      "failing": 0,
-      "firstFailing": [],
-      "seconds": 25
+      "outcome": "caught",
+      "firedBy": [
+        "db:row-extra",
+        "db:row-missing",
+        "response:field-removed",
+        "response:value"
+      ],
+      "failing": 16,
+      "firstFailing": [
+        "edges/feed-07-feed",
+        "edges/feed-08-feed-page-two",
+        "lists/list-10-feed-default-page",
+        "probe/comments-04-list-comments/auth-missing-no-authorization-header",
+        "probe/comments-04-list-comments/auth-wrong-scheme-authorization-uses-the-scheme-bearer"
+      ],
+      "seconds": 32
     },
     {
       "id": "status-code-3",
@@ -486,11 +533,19 @@
       "line": 28,
       "before": "status: 204",
       "after": "status: 200",
-      "outcome": "missed",
-      "firedBy": [],
-      "failing": 0,
-      "firstFailing": [],
-      "seconds": 25
+      "outcome": "caught",
+      "firedBy": [
+        "response:status"
+      ],
+      "failing": 7,
+      "firstFailing": [
+        "edges/cors-01-preflight-create-article",
+        "edges/cors-02-preflight-login",
+        "edges/cors-03-preflight-update-user",
+        "edges/cors-04-preflight-delete-article",
+        "edges/cors-05-options-without-preflight-headers"
+      ],
+      "seconds": 26
     },
     {
       "id": "missing-field-3",
@@ -511,7 +566,7 @@
         "response:status",
         "response:value"
       ],
-      "failing": 93,
+      "failing": 173,
       "firstFailing": [
         "articles/01-setup-register",
         "articles/02-create-article-with-tags",
@@ -519,7 +574,7 @@
         "articles/04-list-by-author",
         "articles/05-list-all-articles-with-auth"
       ],
-      "seconds": 25
+      "seconds": 32
     },
     {
       "id": "null-vs-missing-3",
@@ -538,7 +593,7 @@
         "profiles/03-get-profile-without-auth",
         "probe/flow-17-profile-authed/auth-missing-no-authorization-header"
       ],
-      "seconds": 27
+      "seconds": 32
     },
     {
       "id": "pagination-off-by-one-3",
@@ -548,11 +603,15 @@
       "line": 123,
       "before": "limit = 3",
       "after": "limit = 4",
-      "outcome": "missed",
-      "firedBy": [],
-      "failing": 0,
-      "firstFailing": [],
-      "seconds": 27
+      "outcome": "caught",
+      "firedBy": [
+        "response:field-added"
+      ],
+      "failing": 1,
+      "firstFailing": [
+        "lists/list-10-feed-default-page"
+      ],
+      "seconds": 26
     },
     {
       "id": "missing-auth-3",
@@ -573,7 +632,7 @@
         "probe/auth-03-get-current-user/auth-missing-no-authorization-header",
         "permission:GET /api/user"
       ],
-      "seconds": 25
+      "seconds": 32
     },
     {
       "id": "dropped-header-3",
@@ -587,7 +646,7 @@
       "firedBy": [
         "response:header"
       ],
-      "failing": 404,
+      "failing": 513,
       "firstFailing": [
         "articles/01-setup-register",
         "articles/02-create-article-with-tags",
@@ -595,7 +654,7 @@
         "articles/04-list-by-author",
         "articles/05-list-all-articles-with-auth"
       ],
-      "seconds": 25
+      "seconds": 32
     },
     {
       "id": "number-as-string-3",
@@ -609,7 +668,7 @@
       "firedBy": [
         "response:field-type"
       ],
-      "failing": 23,
+      "failing": 56,
       "firstFailing": [
         "articles/02-create-article-with-tags",
         "feed/04-main-follows-celeb",
@@ -622,8 +681,6 @@
   ],
   "environment": {
     "node": "v22.24.0",
-    "platform": "linux x64",
-    "run": "https://github.com/farisbasha/rewrite-anything/actions/runs/51163885484",
-    "runner": "ubuntu26 20261214.36.1"
+    "platform": "darwin arm64"
   }
 }

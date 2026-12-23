@@ -26,7 +26,7 @@ How it is kept honest:
 | Pack | Mode | Judged | Caught | Missed | Catch rate |
 |---|---|---:|---:|---:|---:|
 | django-to-express | api | 24 | 21 | 3 | 87.5% |
-| express-to-hono | api | 27 | 22 | 5 | 81.5% |
+| express-to-hono | api | 27 | 27 | 0 | 100% |
 | express-to-nestjs | api | 25 | 22 | 3 | 88% |
 | vue-to-react | web | 24 | 16 | 8 | 66.7% |
 
@@ -84,49 +84,49 @@ API proof `examples/api-django-express`, port source `examples/api-django-expres
 
 ## express-to-hono
 
-API proof `examples/api-express-to-hono`, port source `examples/api-express-to-hono/port` (digest `7e16e4299bc6`). Clean baseline: **pass** (451/451 items pass, 0 counted finding(s)). The proof ran with its default arguments.
+API proof `examples/api-express-to-hono`, port source `examples/api-express-to-hono/port` (digest `7e16e4299bc6`). Clean baseline: **pass** (579/579 items pass, 0 counted finding(s)). The proof ran with its default arguments.
 
-**22 of 27 mutants caught (81.5%)**, 5 missed.
+**27 of 27 mutants caught (100%)**, 0 missed.
 
 | Class of mistake | Judged | Caught | Missed |
 |---|---:|---:|---:|
-| a handler answers with the wrong HTTP status code | 3 | 2 | 1 |
+| a handler answers with the wrong HTTP status code | 3 | 3 | 0 |
 | a field of the response (or of a stored row) is not written | 3 | 3 | 0 |
 | a value that was null (or false) is left out of the JSON instead | 3 | 3 | 0 |
-| the page size, limit or offset is one too many or too few | 3 | 2 | 1 |
+| the page size, limit or offset is one too many or too few | 3 | 3 | 0 |
 | a timestamp is written in another format or zone | 2 | 2 | 0 |
 | an authentication or ownership check is left out | 3 | 3 | 0 |
 | an error answers with a different JSON shape or message | 2 | 2 | 0 |
-| a response header the original sends is not sent | 3 | 2 | 1 |
+| a response header the original sends is not sent | 3 | 3 | 0 |
 | a number is serialised as a string | 3 | 3 | 0 |
-| a list comes back in another order | 2 | 0 | 2 |
+| a list comes back in another order | 2 | 2 | 0 |
 
 | Mutant | Where | Planted | Result | Fired | Why it was missed |
 |---|---|---|---|---|---|
 | status-code-1 | `controllers/articles.js:113` | `.status(201)` to `.status(200)` | caught | response:status |  |
 | missing-field-1 | `helper/helpers.js:35` | `toAppend.dataValues.following = loggedUser ? following : fa…` to `` | caught | response:field-removed |  |
 | null-vs-missing-1 | `helper/helpers.js:26` | `? following : false;` to `? following : undefined;` | caught | response:field-removed |  |
-| pagination-off-by-one-1 | `controllers/articles.js:43` | `limit: parseInt(limit)` to `limit: parseInt(limit) - 1` | caught | response:status |  |
+| pagination-off-by-one-1 | `controllers/articles.js:43` | `limit: parseInt(limit)` to `limit: parseInt(limit) - 1` | caught | response:field-removed, response:status |  |
 | date-format-1 | `models/Article.js:36` | `toJSON() { return { ...this.get(),` to `toJSON() { return { ...this.get(), createdAt: this.createdA…` | caught | response:value |  |
 | missing-auth-1 | `controllers/articles.js:168` | `if (!loggedUser) throw new UnauthorizedError();` to `` | caught | response:status |  |
 | error-body-1 | `index.js:85` | `{ errors: { body: ["Not found"] } }` to `{ error: "Not found" }` | caught | response:error-shape |  |
 | dropped-header-1 | `index.js:43` | `c.res.headers.set("Access-Control-Allow-Origin", "*");` to `` | caught | response:header |  |
 | number-as-string-1 | `helper/helpers.js:29` | `.dataValues.followersCount = followersCount;` to `.dataValues.followersCount = String(followersCount);` | caught | response:field-type |  |
-| sort-order-1 | `controllers/articles.js:45` | `"DESC"` to `"ASC"` | **missed** |  | corpus-gap: Article lists never hold two articles in the corpus: the original answers the plain list with 500 (flow/11 is 500 on both sides) and the flow creates one article. With one row, ascending and descending order are the same answer. Probe: seed two or more articles with distinct creation times before every list request. |
+| sort-order-1 | `controllers/articles.js:45` | `"DESC"` to `"ASC"` | caught | response:field-added, response:field-removed, response:status +1 |  |
 | status-code-2 | `index.js:85` | `c.json({ errors: { body: ["Not found"] } }, 404)` to `c.json({ errors: { body: ["Not found"] } }, 400)` | caught | response:status |  |
 | missing-field-2 | `controllers/articles.js:68` | `, articlesCount: articles.count` to `` | caught | response:field-removed |  |
 | null-vs-missing-2 | `helper/helpers.js:14` | `? favorited : false;` to `? favorited : undefined;` | caught | response:field-removed |  |
-| pagination-off-by-one-2 | `controllers/articles.js:129` | `offset: offset * limit` to `offset: offset * limit + 1` | caught | response:field-removed |  |
+| pagination-off-by-one-2 | `controllers/articles.js:129` | `offset: offset * limit` to `offset: offset * limit + 1` | caught | db:row-extra, db:row-missing, response:field-added +2 |  |
 | date-format-2 | `models/Comment.js:18` | `toJSON() { return { ...this.get(),` to `toJSON() { return { ...this.get(), createdAt: this.createdA…` | caught | response:value |  |
 | missing-auth-2 | `index.js:73` | `app.delete("/api/articles/:slug/comments/:commentId", verif…` to `app.delete("/api/articles/:slug/comments/:commentId",` | caught | response:status |  |
 | error-body-2 | `middleware/errorHandler.js:16` | `{ errors: { body: [error.message] } }` to `{ error: error.message }` | caught | response:error-shape |  |
-| dropped-header-2 | `index.js:31` | `"Access-Control-Allow-Methods": "GET,HEAD,PUT,PATCH,POST,DE…` to `` | **missed** |  | corpus-gap: Both CORS preflight headers are only sent on an OPTIONS answer. The corpus has no OPTIONS request, and the matrix and probes issue none. Probe: an OPTIONS preflight per route. |
+| dropped-header-2 | `index.js:31` | `"Access-Control-Allow-Methods": "GET,HEAD,PUT,PATCH,POST,DE…` to `` | caught | response:header |  |
 | number-as-string-2 | `controllers/articles.js:68` | `articlesCount: articles.count }` to `articlesCount: String(articles.count) }` | caught | response:field-type |  |
-| sort-order-2 | `controllers/articles.js:130` | `"DESC"` to `"ASC"` | **missed** |  | corpus-gap: The feed returns a single article in the flow (bob follows ann, who wrote one), so the order cannot show. Probe: seed several followed articles. |
-| status-code-3 | `index.js:28` | `status: 204` to `status: 200` | **missed** |  | corpus-gap: The mutant answers a preflight with 200 instead of 204. No request of the corpus, matrix or probes uses OPTIONS. Probe: send OPTIONS to every route. |
+| sort-order-2 | `controllers/articles.js:130` | `"DESC"` to `"ASC"` | caught | db:row-extra, db:row-missing, response:field-removed +1 |  |
+| status-code-3 | `index.js:28` | `status: 204` to `status: 200` | caught | response:status |  |
 | missing-field-3 | `controllers/users.js:27` | `username: username,` to `` | caught | db:invalid-empty, db:row-extra, db:row-missing +5 |  |
 | null-vs-missing-3 | `helper/helpers.js:35` | `? following : false;` to `? following : undefined;` | caught | response:field-removed |  |
-| pagination-off-by-one-3 | `controllers/articles.js:123` | `limit = 3` to `limit = 4` | **missed** |  | corpus-gap: The default page size of the feed changes from 3 to 4, but the feed never has more than three articles in the corpus, so both sizes return the same rows. Probe: seed more than the default page size and ask without a limit. |
+| pagination-off-by-one-3 | `controllers/articles.js:123` | `limit = 3` to `limit = 4` | caught | response:field-added |  |
 | missing-auth-3 | `controllers/user.js:9` | `if (!loggedUser) throw new UnauthorizedError();` to `` | caught | permission:error, response:status |  |
 | dropped-header-3 | `index.js:47` | `c.res.headers.set("Content-Type", "application/json; charse…` to `` | caught | response:header |  |
 | number-as-string-3 | `helper/helpers.js:38` | `.dataValues.followersCount = followersCount;` to `.dataValues.followersCount = String(followersCount);` | caught | response:field-type |  |

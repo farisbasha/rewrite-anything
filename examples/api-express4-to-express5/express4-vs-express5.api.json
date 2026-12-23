@@ -1,0 +1,1036 @@
+{
+  "title": "node-express-boilerplate: Express 4.17 to Express 5",
+  "outDir": "results",
+  "old": {
+    "name": "express4",
+    "baseUrl": "http://127.0.0.1:${RWA_RIG_PORT_OLD:-18381}",
+    "reset": "${PAIR_DIR}/rig/rig.sh reset old >/dev/null",
+    "ready": {
+      "path": "/v1/users",
+      "timeoutMs": 120000
+    }
+  },
+  "new": {
+    "name": "express5",
+    "baseUrl": "http://127.0.0.1:${RWA_RIG_PORT_NEW:-18382}",
+    "reset": "${PAIR_DIR}/rig/rig.sh reset new >/dev/null",
+    "ready": {
+      "path": "/v1/users",
+      "timeoutMs": 120000
+    }
+  },
+  "corpus": [
+    {
+      "kind": "requests",
+      "requests": [
+        {
+          "id": "auth/01-login-admin",
+          "area": "auth",
+          "method": "POST",
+          "path": "/v1/auth/login",
+          "json": {
+            "email": "admin@example.test",
+            "password": "password1"
+          },
+          "expectStatus": 200,
+          "captures": [
+            {
+              "var": "tok_admin",
+              "from": "body.tokens.access.token"
+            }
+          ]
+        },
+        {
+          "id": "auth/02-login-ben",
+          "area": "auth",
+          "method": "POST",
+          "path": "/v1/auth/login",
+          "json": {
+            "email": "ben@example.test",
+            "password": "password1"
+          },
+          "expectStatus": 200,
+          "captures": [
+            {
+              "var": "tok_ben",
+              "from": "body.tokens.access.token"
+            },
+            {
+              "var": "ref_ben",
+              "from": "body.tokens.refresh.token"
+            }
+          ]
+        },
+        {
+          "id": "auth/03-login-wrong-password",
+          "area": "auth",
+          "method": "POST",
+          "path": "/v1/auth/login",
+          "json": {
+            "email": "ben@example.test",
+            "password": "password2"
+          }
+        },
+        {
+          "id": "auth/04-login-unknown-email",
+          "area": "auth",
+          "method": "POST",
+          "path": "/v1/auth/login",
+          "json": {
+            "email": "nobody@example.test",
+            "password": "password1"
+          }
+        },
+        {
+          "id": "auth/05-login-missing-password",
+          "area": "auth",
+          "method": "POST",
+          "path": "/v1/auth/login",
+          "json": {
+            "email": "ben@example.test"
+          }
+        },
+        {
+          "id": "auth/06-login-no-body",
+          "area": "auth",
+          "method": "POST",
+          "path": "/v1/auth/login"
+        },
+        {
+          "id": "auth/07-login-form-encoded",
+          "area": "auth",
+          "method": "POST",
+          "path": "/v1/auth/login",
+          "body": "email=cleo%40example.test&password=password1",
+          "contentType": "application/x-www-form-urlencoded"
+        },
+        {
+          "id": "auth/08-login-form-nested-email",
+          "area": "auth",
+          "method": "POST",
+          "path": "/v1/auth/login",
+          "body": "email[first]=cleo&password=password1",
+          "contentType": "application/x-www-form-urlencoded"
+        },
+        {
+          "id": "auth/09-login-malformed-json",
+          "area": "auth",
+          "method": "POST",
+          "path": "/v1/auth/login",
+          "body": "{\"email\": \"ben@example.test\",",
+          "contentType": "application/json"
+        },
+        {
+          "id": "register/10-dora",
+          "area": "register",
+          "method": "POST",
+          "path": "/v1/auth/register",
+          "json": {
+            "name": "Dora New",
+            "email": "dora@example.test",
+            "password": "password1"
+          },
+          "expectStatus": 201,
+          "captures": [
+            {
+              "var": "tok_dora",
+              "from": "body.tokens.access.token"
+            },
+            {
+              "var": "ref_dora",
+              "from": "body.tokens.refresh.token"
+            },
+            {
+              "var": "id_dora",
+              "from": "body.user.id"
+            }
+          ]
+        },
+        {
+          "id": "register/11-duplicate-email",
+          "area": "register",
+          "method": "POST",
+          "path": "/v1/auth/register",
+          "json": {
+            "name": "Dora Again",
+            "email": "DORA@example.test",
+            "password": "password1"
+          }
+        },
+        {
+          "id": "register/12-weak-password",
+          "area": "register",
+          "method": "POST",
+          "path": "/v1/auth/register",
+          "json": {
+            "name": "Eve",
+            "email": "eve@example.test",
+            "password": "password"
+          }
+        },
+        {
+          "id": "register/13-short-password",
+          "area": "register",
+          "method": "POST",
+          "path": "/v1/auth/register",
+          "json": {
+            "name": "Eve",
+            "email": "eve@example.test",
+            "password": "pass1"
+          }
+        },
+        {
+          "id": "register/14-bad-email",
+          "area": "register",
+          "method": "POST",
+          "path": "/v1/auth/register",
+          "json": {
+            "name": "Eve",
+            "email": "not-an-email",
+            "password": "password1"
+          }
+        },
+        {
+          "id": "register/15-unknown-field",
+          "area": "register",
+          "method": "POST",
+          "path": "/v1/auth/register",
+          "json": {
+            "name": "Eve",
+            "email": "eve@example.test",
+            "password": "password1",
+            "role": "admin"
+          }
+        },
+        {
+          "id": "register/16-no-body",
+          "area": "register",
+          "method": "POST",
+          "path": "/v1/auth/register"
+        },
+        {
+          "id": "register/17-text-plain-body",
+          "area": "register",
+          "method": "POST",
+          "path": "/v1/auth/register",
+          "body": "name=Eve",
+          "contentType": "text/plain"
+        },
+        {
+          "id": "register/18-html-in-name",
+          "area": "register",
+          "method": "POST",
+          "path": "/v1/auth/register",
+          "json": {
+            "name": "<b>Fay</b> <script>x()</script>",
+            "email": "fay@example.test",
+            "password": "password1"
+          },
+          "captures": [
+            {
+              "var": "id_fay",
+              "from": "body.user.id"
+            }
+          ]
+        },
+        {
+          "id": "register/19-operator-in-email",
+          "area": "register",
+          "method": "POST",
+          "path": "/v1/auth/register",
+          "json": {
+            "name": "Gus",
+            "email": {
+              "$gt": ""
+            },
+            "password": "password1"
+          }
+        },
+        {
+          "id": "tokens/20-refresh-ben",
+          "area": "tokens",
+          "method": "POST",
+          "path": "/v1/auth/refresh-tokens",
+          "json": {
+            "refreshToken": "{{ref_ben}}"
+          },
+          "expectStatus": 200,
+          "captures": [
+            {
+              "var": "ref_ben2",
+              "from": "body.refresh.token"
+            }
+          ]
+        },
+        {
+          "id": "tokens/21-refresh-reused",
+          "area": "tokens",
+          "method": "POST",
+          "path": "/v1/auth/refresh-tokens",
+          "json": {
+            "refreshToken": "{{ref_ben}}"
+          }
+        },
+        {
+          "id": "tokens/22-refresh-garbage",
+          "area": "tokens",
+          "method": "POST",
+          "path": "/v1/auth/refresh-tokens",
+          "json": {
+            "refreshToken": "not-a-token"
+          }
+        },
+        {
+          "id": "tokens/23-refresh-missing",
+          "area": "tokens",
+          "method": "POST",
+          "path": "/v1/auth/refresh-tokens",
+          "json": {}
+        },
+        {
+          "id": "tokens/24-logout-dora",
+          "area": "tokens",
+          "method": "POST",
+          "path": "/v1/auth/logout",
+          "json": {
+            "refreshToken": "{{ref_dora}}"
+          },
+          "expectStatus": 204
+        },
+        {
+          "id": "tokens/25-logout-again",
+          "area": "tokens",
+          "method": "POST",
+          "path": "/v1/auth/logout",
+          "json": {
+            "refreshToken": "{{ref_dora}}"
+          }
+        },
+        {
+          "id": "tokens/26-logout-no-body",
+          "area": "tokens",
+          "method": "POST",
+          "path": "/v1/auth/logout"
+        },
+        {
+          "id": "mail/27-forgot-ben",
+          "area": "mail",
+          "method": "POST",
+          "path": "/v1/auth/forgot-password",
+          "json": {
+            "email": "ben@example.test"
+          },
+          "expectStatus": 204
+        },
+        {
+          "id": "mail/28-forgot-unknown",
+          "area": "mail",
+          "method": "POST",
+          "path": "/v1/auth/forgot-password",
+          "json": {
+            "email": "nobody@example.test"
+          }
+        },
+        {
+          "id": "mail/29-forgot-bad-email",
+          "area": "mail",
+          "method": "POST",
+          "path": "/v1/auth/forgot-password",
+          "json": {
+            "email": "ben"
+          }
+        },
+        {
+          "id": "mail/30-reset-bad-token",
+          "area": "mail",
+          "method": "POST",
+          "path": "/v1/auth/reset-password?token=not-a-token",
+          "json": {
+            "password": "password9"
+          }
+        },
+        {
+          "id": "mail/31-reset-no-token",
+          "area": "mail",
+          "method": "POST",
+          "path": "/v1/auth/reset-password",
+          "json": {
+            "password": "password9"
+          }
+        },
+        {
+          "id": "mail/32-reset-token-twice",
+          "area": "mail",
+          "method": "POST",
+          "path": "/v1/auth/reset-password?token=a&token=b",
+          "json": {
+            "password": "password9"
+          }
+        },
+        {
+          "id": "mail/33-send-verification-ben",
+          "area": "mail",
+          "method": "POST",
+          "path": "/v1/auth/send-verification-email",
+          "headers": {
+            "Authorization": "Bearer {{tok_ben}}"
+          },
+          "expectStatus": 204
+        },
+        {
+          "id": "mail/34-send-verification-anonymous",
+          "area": "mail",
+          "method": "POST",
+          "path": "/v1/auth/send-verification-email"
+        },
+        {
+          "id": "mail/35-verify-bad-token",
+          "area": "mail",
+          "method": "POST",
+          "path": "/v1/auth/verify-email?token=not-a-token"
+        },
+        {
+          "id": "mail/36-verify-no-token",
+          "area": "mail",
+          "method": "POST",
+          "path": "/v1/auth/verify-email"
+        },
+        {
+          "id": "list/37-admin-default",
+          "area": "list",
+          "method": "GET",
+          "path": "/v1/users",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          },
+          "expectStatus": 200
+        },
+        {
+          "id": "list/38-role-user",
+          "area": "list",
+          "method": "GET",
+          "path": "/v1/users?role=user",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          }
+        },
+        {
+          "id": "list/39-name-exact",
+          "area": "list",
+          "method": "GET",
+          "path": "/v1/users?name=Cleo%20User",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          }
+        },
+        {
+          "id": "list/40-sort-name-desc",
+          "area": "list",
+          "method": "GET",
+          "path": "/v1/users?sortBy=name:desc",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          }
+        },
+        {
+          "id": "list/41-sort-two-keys",
+          "area": "list",
+          "method": "GET",
+          "path": "/v1/users?sortBy=role:asc,name:desc",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          }
+        },
+        {
+          "id": "list/42-page-2-limit-2",
+          "area": "list",
+          "method": "GET",
+          "path": "/v1/users?limit=2&page=2",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          }
+        },
+        {
+          "id": "list/43-page-past-end",
+          "area": "list",
+          "method": "GET",
+          "path": "/v1/users?limit=2&page=9",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          }
+        },
+        {
+          "id": "list/44-limit-not-number",
+          "area": "list",
+          "method": "GET",
+          "path": "/v1/users?limit=abc",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          }
+        },
+        {
+          "id": "list/45-limit-zero",
+          "area": "list",
+          "method": "GET",
+          "path": "/v1/users?limit=0",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          }
+        },
+        {
+          "id": "list/46-unknown-query-key",
+          "area": "list",
+          "method": "GET",
+          "path": "/v1/users?email=ben@example.test",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          }
+        },
+        {
+          "id": "list/47-operator-in-query",
+          "area": "list",
+          "method": "GET",
+          "path": "/v1/users?role[$ne]=user",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          }
+        },
+        {
+          "id": "list/48-bracket-array",
+          "area": "list",
+          "method": "GET",
+          "path": "/v1/users?role[]=admin",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          }
+        },
+        {
+          "id": "list/49-nested-object",
+          "area": "list",
+          "method": "GET",
+          "path": "/v1/users?name[first]=Ben",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          }
+        },
+        {
+          "id": "list/50-repeated-key",
+          "area": "list",
+          "method": "GET",
+          "path": "/v1/users?role=user&role=admin",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          }
+        },
+        {
+          "id": "list/51-html-in-query",
+          "area": "list",
+          "method": "GET",
+          "path": "/v1/users?name=%3Cb%3EFay%3C%2Fb%3E%20%3Cscript%3Ex()%3C%2Fscript%3E",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          }
+        },
+        {
+          "id": "list/52-as-user",
+          "area": "list",
+          "method": "GET",
+          "path": "/v1/users",
+          "headers": {
+            "Authorization": "Bearer {{tok_ben}}"
+          }
+        },
+        {
+          "id": "list/53-anonymous",
+          "area": "list",
+          "method": "GET",
+          "path": "/v1/users"
+        },
+        {
+          "id": "list/54-garbage-token",
+          "area": "list",
+          "method": "GET",
+          "path": "/v1/users",
+          "headers": {
+            "Authorization": "Bearer abc.def.ghi"
+          }
+        },
+        {
+          "id": "user/55-admin-gets-ben",
+          "area": "user",
+          "method": "GET",
+          "path": "/v1/users/64d71a000000000000000002",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          },
+          "expectStatus": 200
+        },
+        {
+          "id": "user/56-ben-gets-self",
+          "area": "user",
+          "method": "GET",
+          "path": "/v1/users/64d71a000000000000000002",
+          "headers": {
+            "Authorization": "Bearer {{tok_ben}}"
+          },
+          "expectStatus": 200
+        },
+        {
+          "id": "user/57-ben-gets-cleo",
+          "area": "user",
+          "method": "GET",
+          "path": "/v1/users/64d71a000000000000000003",
+          "headers": {
+            "Authorization": "Bearer {{tok_ben}}"
+          }
+        },
+        {
+          "id": "user/58-unknown-id",
+          "area": "user",
+          "method": "GET",
+          "path": "/v1/users/64d71a0000000000000000ff",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          }
+        },
+        {
+          "id": "user/59-invalid-id",
+          "area": "user",
+          "method": "GET",
+          "path": "/v1/users/not-an-id",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          }
+        },
+        {
+          "id": "user/60-id-with-dot",
+          "area": "user",
+          "method": "GET",
+          "path": "/v1/users/64d71a000000000000000002.json",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          }
+        },
+        {
+          "id": "user/61-trailing-slash",
+          "area": "user",
+          "method": "GET",
+          "path": "/v1/users/64d71a000000000000000002/",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          }
+        },
+        {
+          "id": "user/62-fay-stored-name",
+          "area": "user",
+          "method": "GET",
+          "path": "/v1/users/{{id_fay}}",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          }
+        },
+        {
+          "id": "write/63-admin-creates",
+          "area": "write",
+          "method": "POST",
+          "path": "/v1/users",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          },
+          "json": {
+            "name": "Hal Admin",
+            "email": "hal@example.test",
+            "password": "password1",
+            "role": "admin"
+          },
+          "expectStatus": 201,
+          "captures": [
+            {
+              "var": "id_hal",
+              "from": "body.id"
+            }
+          ]
+        },
+        {
+          "id": "write/64-admin-creates-duplicate",
+          "area": "write",
+          "method": "POST",
+          "path": "/v1/users",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          },
+          "json": {
+            "name": "Hal",
+            "email": "hal@example.test",
+            "password": "password1",
+            "role": "user"
+          }
+        },
+        {
+          "id": "write/65-admin-creates-bad-role",
+          "area": "write",
+          "method": "POST",
+          "path": "/v1/users",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          },
+          "json": {
+            "name": "Ivy",
+            "email": "ivy@example.test",
+            "password": "password1",
+            "role": "owner"
+          }
+        },
+        {
+          "id": "write/66-admin-creates-no-body",
+          "area": "write",
+          "method": "POST",
+          "path": "/v1/users",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          }
+        },
+        {
+          "id": "write/67-user-creates",
+          "area": "write",
+          "method": "POST",
+          "path": "/v1/users",
+          "headers": {
+            "Authorization": "Bearer {{tok_ben}}"
+          },
+          "json": {
+            "name": "Ivy",
+            "email": "ivy@example.test",
+            "password": "password1",
+            "role": "user"
+          }
+        },
+        {
+          "id": "write/68-ben-renames-self",
+          "area": "write",
+          "method": "PATCH",
+          "path": "/v1/users/64d71a000000000000000002",
+          "headers": {
+            "Authorization": "Bearer {{tok_ben}}"
+          },
+          "json": {
+            "name": "Ben Renamed"
+          },
+          "expectStatus": 200
+        },
+        {
+          "id": "write/69-ben-renames-cleo",
+          "area": "write",
+          "method": "PATCH",
+          "path": "/v1/users/64d71a000000000000000003",
+          "headers": {
+            "Authorization": "Bearer {{tok_ben}}"
+          },
+          "json": {
+            "name": "Cleo Renamed"
+          }
+        },
+        {
+          "id": "write/70-ben-email-taken",
+          "area": "write",
+          "method": "PATCH",
+          "path": "/v1/users/64d71a000000000000000002",
+          "headers": {
+            "Authorization": "Bearer {{tok_ben}}"
+          },
+          "json": {
+            "email": "cleo@example.test"
+          }
+        },
+        {
+          "id": "write/71-ben-empty-patch",
+          "area": "write",
+          "method": "PATCH",
+          "path": "/v1/users/64d71a000000000000000002",
+          "headers": {
+            "Authorization": "Bearer {{tok_ben}}"
+          },
+          "json": {}
+        },
+        {
+          "id": "write/72-ben-patch-no-body",
+          "area": "write",
+          "method": "PATCH",
+          "path": "/v1/users/64d71a000000000000000002",
+          "headers": {
+            "Authorization": "Bearer {{tok_ben}}"
+          }
+        },
+        {
+          "id": "write/73-ben-patch-role",
+          "area": "write",
+          "method": "PATCH",
+          "path": "/v1/users/64d71a000000000000000002",
+          "headers": {
+            "Authorization": "Bearer {{tok_ben}}"
+          },
+          "json": {
+            "role": "admin"
+          }
+        },
+        {
+          "id": "write/74-ben-html-name",
+          "area": "write",
+          "method": "PATCH",
+          "path": "/v1/users/64d71a000000000000000002",
+          "headers": {
+            "Authorization": "Bearer {{tok_ben}}"
+          },
+          "json": {
+            "name": "Ben <img src=x onerror=alert(1)>"
+          }
+        },
+        {
+          "id": "write/75-admin-patches-dora",
+          "area": "write",
+          "method": "PATCH",
+          "path": "/v1/users/{{id_dora}}",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          },
+          "json": {
+            "name": "Dora Edited",
+            "password": "password7"
+          }
+        },
+        {
+          "id": "write/76-dora-login-new-password",
+          "area": "write",
+          "method": "POST",
+          "path": "/v1/auth/login",
+          "json": {
+            "email": "dora@example.test",
+            "password": "password7"
+          }
+        },
+        {
+          "id": "write/77-ben-deletes-cleo",
+          "area": "write",
+          "method": "DELETE",
+          "path": "/v1/users/64d71a000000000000000003",
+          "headers": {
+            "Authorization": "Bearer {{tok_ben}}"
+          }
+        },
+        {
+          "id": "write/78-admin-deletes-hal",
+          "area": "write",
+          "method": "DELETE",
+          "path": "/v1/users/{{id_hal}}",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          },
+          "expectStatus": 204
+        },
+        {
+          "id": "write/79-admin-deletes-hal-again",
+          "area": "write",
+          "method": "DELETE",
+          "path": "/v1/users/{{id_hal}}",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          }
+        },
+        {
+          "id": "write/80-list-after-writes",
+          "area": "write",
+          "method": "GET",
+          "path": "/v1/users?sortBy=email:asc&limit=20",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          },
+          "expectStatus": 200
+        },
+        {
+          "id": "write/81-dora-reads-self",
+          "area": "write",
+          "method": "GET",
+          "path": "/v1/users/{{id_dora}}",
+          "headers": {
+            "Authorization": "Bearer {{tok_dora}}"
+          }
+        },
+        {
+          "id": "http/82-unknown-route",
+          "area": "http",
+          "method": "GET",
+          "path": "/v1/nothing-here"
+        },
+        {
+          "id": "http/83-root",
+          "area": "http",
+          "method": "GET",
+          "path": "/"
+        },
+        {
+          "id": "http/84-docs-in-test-env",
+          "area": "http",
+          "method": "GET",
+          "path": "/v1/docs"
+        },
+        {
+          "id": "http/85-preflight",
+          "area": "http",
+          "method": "OPTIONS",
+          "path": "/v1/users",
+          "headers": {
+            "Origin": "https://app.example.test",
+            "Access-Control-Request-Method": "PATCH",
+            "Access-Control-Request-Headers": "authorization,content-type"
+          }
+        },
+        {
+          "id": "http/86-options-no-preflight",
+          "area": "http",
+          "method": "OPTIONS",
+          "path": "/v1/auth/login"
+        },
+        {
+          "id": "http/87-options-root",
+          "area": "http",
+          "method": "OPTIONS",
+          "path": "/"
+        },
+        {
+          "id": "http/88-cors-simple",
+          "area": "http",
+          "method": "GET",
+          "path": "/v1/users",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}",
+            "Origin": "https://app.example.test"
+          }
+        },
+        {
+          "id": "http/89-head-list",
+          "area": "http",
+          "method": "HEAD",
+          "path": "/v1/users",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          }
+        },
+        {
+          "id": "http/90-wrong-method",
+          "area": "http",
+          "method": "PUT",
+          "path": "/v1/users",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          },
+          "json": {
+            "name": "x"
+          }
+        },
+        {
+          "id": "http/91-case-path",
+          "area": "http",
+          "method": "GET",
+          "path": "/V1/USERS",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          }
+        },
+        {
+          "id": "http/92-double-slash",
+          "area": "http",
+          "method": "GET",
+          "path": "//v1/users",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          }
+        },
+        {
+          "id": "http/93-encoded-slash-id",
+          "area": "http",
+          "method": "GET",
+          "path": "/v1/users/64d71a00%2F0000000000000002",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          }
+        },
+        {
+          "id": "http/94-bad-percent",
+          "area": "http",
+          "method": "GET",
+          "path": "/v1/users/%E0%A4%A",
+          "headers": {
+            "Authorization": "Bearer {{tok_admin}}"
+          }
+        }
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "name": "admin",
+      "setup": [
+        {
+          "method": "POST",
+          "path": "/v1/auth/login",
+          "json": {
+            "email": "admin@example.test",
+            "password": "password1"
+          },
+          "captures": [
+            {
+              "var": "tok_role_admin",
+              "from": "body.tokens.access.token"
+            }
+          ]
+        }
+      ],
+      "headers": {
+        "Authorization": "Bearer {{tok_role_admin}}"
+      }
+    },
+    {
+      "name": "user",
+      "setup": [
+        {
+          "method": "POST",
+          "path": "/v1/auth/login",
+          "json": {
+            "email": "cleo@example.test",
+            "password": "password1"
+          },
+          "captures": [
+            {
+              "var": "tok_role_user",
+              "from": "body.tokens.access.token"
+            }
+          ]
+        }
+      ],
+      "headers": {
+        "Authorization": "Bearer {{tok_role_user}}"
+      }
+    }
+  ],
+  "matrix": {
+    "enabled": true,
+    "authHeaders": [
+      "authorization"
+    ],
+    "methods": [
+      "GET"
+    ]
+  },
+  "probes": {
+    "maxPerRequest": 8
+  },
+  "sinks": {
+    "smtp": {},
+    "settleMs": 150
+  },
+  "noiseRuns": 1,
+  "timeoutMs": 20000,
+  "determinism": {
+    "runId": "r1"
+  }
+}

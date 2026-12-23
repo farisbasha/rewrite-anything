@@ -1,0 +1,23 @@
+{
+  "schema": 0,
+  "id": "express4-to-express5",
+  "title": "node-express-boilerplate: Express 4.17 to Express 5",
+  "pack": "express4-to-express5",
+  "config": "express4-vs-express5.api.json",
+  "newImage": "rwa-ee-new",
+  "portDir": "port",
+  "outDir": "results",
+  "failOn": "any",
+  "stack": [
+    {
+      "id": "node",
+      "version": "22",
+      "probe": "node -p process.versions.node"
+    },
+    {
+      "id": "express",
+      "version": "5.x",
+      "probe": "node -p \"require('express/package.json').version\""
+    }
+  ]
+}

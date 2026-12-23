@@ -20,6 +20,15 @@ Run 51354823539 (GitHub-hosted ubuntu, node 22.24.0, express 5.3.0, MongoDB 5.0.
 probes, 16 access-matrix items), 0 findings, noise floor 0 of 343, two mails per side in the sink, no waiver, mask or normaliser.
 A run on a branch never writes the ledger.
 
+## Ledger runs from `main`
+
+| Run | Port | Result |
+|---|---|---|
+| [51362231670](https://github.com/farisbasha/rewrite-anything/actions/runs/51362231670) | `2c5f9656`, port tree `5b2a5fce` (the tree of the branch runs) | pass, 359 of 359, noise 0 |
+| [51374254339](https://github.com/farisbasha/rewrite-anything/actions/runs/51374254339) | `3451ef7e`, port tree `d98af013` (the lock with the Dependabot fixes of #1055) | **pass, 359 of 359**, 0 findings, noise floor 0 of 343, no waivers |
+
+Both are in the proof ledger (23 December 2026). The report is the newest one: [proof-report.v0.json](proof-report.v0.json).
+
 Planted defects: [DEFECTS.md](DEFECTS.md), 7 of 8 caught, the one miss (`catch-async-dropped`) predicted in the
 pre-registration, the control clean. Port findings and the rules they became: [PORT-LOG.md](PORT-LOG.md).
 

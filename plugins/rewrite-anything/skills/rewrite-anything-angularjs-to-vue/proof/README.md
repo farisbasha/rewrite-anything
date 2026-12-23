@@ -17,7 +17,7 @@ writes the ledger.
 
 Ledger run from `main`: [web-proof.yml run 50987710126](https://github.com/farisbasha/rewrite-anything/actions/runs/50987710126)
 (the port as merged in #886, 22 December 2026): **pass, 52 of 52**, 0 differing pixels, no waiver, attested; the report is
-[results/ledger-50987710126.proof-report.v0.json](results/ledger-50987710126.proof-report.v0.json).
+[proof-report.v0.json](proof-report.v0.json).
 
 | State | Desktop: elements matched | Phone: elements matched | Both viewports |
 |---|---|---|---|

@@ -39,4 +39,4 @@ commands:
     purpose: Replica check, same browser on both sides, with the budget measured from the original against itself.
 # Status is never typed here: it is computed from the proof ledger (docs/proof-ledger.md).
 proof:
-  report: proof/results/ledger-51308012131.proof-report.v0.json   # the ledger run from main: pass, 26 of 26
+  report: proof/proof-report.v0.json   # the ledger run from main: pass, 26 of 26

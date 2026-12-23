@@ -21,7 +21,7 @@ branch. A preview never writes the ledger. The whole port was written first and 
 Showcase run: [web-proof.yml run 51284942359](https://github.com/farisbasha/rewrite-anything/actions/runs/51284942359), dispatched on
 `main` (judge and port at `885bac9ef2af` (#1004), port tree `40ada54af7`, 23 December 2026): **pass, 32 of 32** (structure, replica
 and console), noise floor measured (original against itself), no waivers, attested. The report is
-[results/ledger-51284942359.proof-report.v0.json](results/ledger-51284942359.proof-report.v0.json), the ledger entry's `report.json`
+[proof-report.v0.json](proof-report.v0.json), the ledger entry's `report.json`
 byte for byte (sha256 89b044cd…). The port tree is the one of the first ledger run, 51217934014 (26 of 26, the flow before PREREG
 amendment 2).
 

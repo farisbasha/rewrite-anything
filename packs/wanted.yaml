@@ -1951,6 +1951,17 @@ entries:
     difficulty_why: "drizzle-kit can introspect the existing database; nested writes are written out."
     why: "Drizzle has no query engine process and runs on edge runtimes."
     note: "Proved through the HTTP API in front of the database: responses and database rows on both sides."
+  - id: prisma7-to-prisma8
+    category: database
+    from: {framework: prisma7, name: Prisma ORM 7, stack: express}
+    to: {framework: prisma, name: Prisma 8, stack: express}
+    proof: api
+    difficulty: M
+    difficulty_why: "Every query moves to the chained Prisma 8 client; the existing database is signed and Prisma 8 takes over its migrations."
+    why: "Prisma 8 (8.0.1, 22 Dec 2026) is a rebuilt ORM: new client API, no `prisma generate`, migrations planned as TypeScript files; Prisma 7 gets fixes for 18 months."
+    source: https://www.prisma.io/docs/guides/upgrade-prisma-orm/postgresql
+    sample: {url: "https://github.com/prisma/prisma-examples/tree/latest/orm/express", licence: Apache-2.0}
+    note: "Proved on PostgreSQL through the HTTP API: responses and database rows on both sides. Prisma 8 is GA on PostgreSQL; MySQL, MariaDB, SQLite and MongoDB are Early Access."
   - id: mongodb-to-postgresql
     category: database
     from: {framework: mongodb, name: MongoDB, stack: express}

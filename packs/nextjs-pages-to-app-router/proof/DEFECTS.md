@@ -74,3 +74,35 @@ row. The control (the port unchanged, over the eight states the defects touch) p
 W1, W4, W5, W6, W7 and W9 are caught as before (W1, W4 to W7, W9 at both viewports); W2, W10, W11 and W12 are missed as before, for the reasons in
 the table.
 
+## Endpoints re-run on `main` after the judge changes of 23 December
+
+The unchanged port's run is not clean here (the `Vary` header of the known difference, `api.12`), which is the case #999 is about: the table
+above counted each defect by hand ("a defect counts only when the run names a finding that the defect itself causes"); the runner now does it
+(`sharedWithControl`, `beyondControlIds`). The 10 endpoint defects were run again with the judge of `main` (`ab4af7be`):
+[hosted run 51402100230](https://github.com/farisbasha/rewrite-anything/actions/runs/51402100230) (`api-mutants.yml`, the workflow's default
+arguments `--no-probes --noise-runs 0`; the registered run above used `--noise-runs 0` with probes on), results in
+[examples/api-nextjs-pages-to-app-router/results/mutants-2026-12-23.json](../../../examples/api-nextjs-pages-to-app-router/results/mutants-2026-12-23.json).
+The unchanged port gave 65 findings in this run (the runner exits 2).
+
+| Id | 18 December (by hand) | 23 December (runner) | Findings beyond the unchanged port's 65 |
+|---|---|---|---|
+| A1 | caught | caught | 2 |
+| A2 | caught | caught | 1 |
+| A3 | missed (not attributable, undecided) | **caught** | 10 |
+| A4 | caught | caught | 1 |
+| A5 | caught | caught | 1 |
+| A6 | caught | caught | 4 |
+| A7 | caught | caught | 1 |
+| A8 | caught | caught | 12 |
+| A9 | caught (`body-bad-json` probes) | **already failing in control** | 0 |
+| A10 | missed (pre-registered) | **caught** | 43 |
+
+**9 of 10 caught, 1 already failing in control, 0 missed** (18 December: 8 of 10 caught, A3 and A10 counted as missed). Read each change for what it is:
+
+- A9: this run used `--no-probes`, and A9's evidence on 18 December was the probes (`body-bad-json`: 500 against 400). Without probes the defect adds no
+  finding to the 65, so the runner calls it already failing in control. That is a property of the arguments, not a new fact about the proof: a run
+  with probes on (hosted run 51426015863, dispatched with `--noise-runs 0`) is the like-for-like one; its result is not in this table yet.
+- A3: now caught, with 10 findings beyond the unchanged port's; the 18 December run could not attribute the findings it had to the defect because of the unclean baseline.
+- A10 (the session lasts one day): pre-registered as a miss because the cookie comparison read only whether `Expires` is present; the
+  comparison has read the lifetime since #467 (see issue 467 and the pages-api API run 50390352004 in `proof/README.md`), so it is caught now, 43 findings beyond.
+

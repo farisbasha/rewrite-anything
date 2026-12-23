@@ -63,6 +63,7 @@ first path's pages and layouts, the original's 42 API routes in `pages/api` unch
 | 50417494496 | web, **ledger** (`main`, after #722) | **46 of 46**, noise floor 0 px: attested pass ([results](../examples/saas-starter-kit-pages-api/results)) | |
 | 50423521024 | web defects (`main`, after #750) | control clean; PW2, PW3, PW4 caught at both viewports; PW5 and PW6 missed; **PW1 again did not build** | PW5 was caught at one state in the first run and not in this one: a flaky catch, not counted. PW1's cause is still unknown (the artifact keeps no build log); open |
 | 50447879289 | web defects (`main`, after #763) | control clean; PW2, PW3, PW4 caught at both viewports; PW5, PW6 missed; PW1 did not build | the build log is now kept: a TypeScript error from the patch itself (port log pages-api 8); patch fixed |
+| 51373048275 | web defects (`main`, `ab4af7be`, the judge of 23 December) | control clean; PW2, PW3, PW4 caught at both viewports; PW5 and PW6 missed; PW1 now builds but is an **error**: `account-name-saved` is not captured (no `input[name=name]` on the page the defect leaves), so nothing is judged | PW1: the build error of entry pages-api 8 is gone; the state cannot be captured, so the defect is neither caught nor missed. Same counts as the last run otherwise: 3 caught, 2 missed, 1 error |
 
 Both surfaces of this application pass on the ledger: no `Vary` difference, because a `pages/api` route never reaches the App
 Router's `setVaryHeader`. As pre-registered, the pack still stays `experimental`: `verified` needs the newest proof of every

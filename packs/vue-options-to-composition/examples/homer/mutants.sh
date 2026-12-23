@@ -43,9 +43,13 @@ PY
   subflow "$dir/flow.json" $states
   node "$RWA" web capture "$dir/dist" --flow "$dir/flow.json" --device "$device" --console --out "$dir/out" >/dev/null 2>&1 || true
   local s p q c
-  s=$(node "$RWA" web compare "$orig/original-a" "$dir/out" --flow "$dir/flow.json" --noise "$orig/original-a,$orig/original-b" --json 2>/dev/null | verdict || true)
-  p=$(node "$RWA" web compare "$orig/original-a" "$dir/out" --flow "$dir/flow.json" --pixel --device "$device" --tolerant --json 2>/dev/null | verdict || true)
-  q=$(node "$RWA" web compare "$orig/original-a" "$dir/out" --flow "$dir/flow.json" --pixel --device "$device" --noise "$orig/original-a,$orig/original-b" --json 2>/dev/null | verdict || true)
+  # each verdict is read from a file: a large report piped from stdout can arrive cut at 64 KiB
+  node "$RWA" web compare "$orig/original-a" "$dir/out" --flow "$dir/flow.json" --noise "$orig/original-a,$orig/original-b" --out "$dir/structural.json" >/dev/null 2>&1 || true
+  node "$RWA" web compare "$orig/original-a" "$dir/out" --flow "$dir/flow.json" --pixel --device "$device" --tolerant --out "$dir/pixel.json" >/dev/null 2>&1 || true
+  node "$RWA" web compare "$orig/original-a" "$dir/out" --flow "$dir/flow.json" --pixel --device "$device" --noise "$orig/original-a,$orig/original-b" --out "$dir/pixel-strict.json" >/dev/null 2>&1 || true
+  s=$(verdict < "$dir/structural.json" 2>/dev/null || echo error)
+  p=$(verdict < "$dir/pixel.json" 2>/dev/null || echo error)
+  q=$(verdict < "$dir/pixel-strict.json" 2>/dev/null || echo error)
   node "$RWA" web console "$orig/original-a" "$dir/out" --flow "$dir/flow.json" --out "$dir/console.json" >/dev/null 2>&1 || true
   c=$(verdict < "$dir/console.json" 2>/dev/null || echo error)
   printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$name" "$states" "$s" "$p" "$q" "$c" | tee -a "$work/mutants/results.tsv"

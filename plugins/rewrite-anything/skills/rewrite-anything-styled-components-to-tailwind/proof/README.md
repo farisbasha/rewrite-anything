@@ -23,6 +23,13 @@ port was written first and compared once, as the pre-registration requires; noth
 
 [results/preview-51235853961.proof-report.v0.json](results/preview-51235853961.proof-report.v0.json) is the report of that run.
 
+## Ledger run from `main`
+
+[web-proof.yml run 51248397939](https://github.com/farisbasha/rewrite-anything/actions/runs/51248397939), dispatched on `main`
+(judge and port at `d9c2d81f`, port tree `434630b9`, the same tree as the preview, 23 December 2026): **pass, 24 of 24** (structure,
+replica and console), noise floor 0 px, 0 differing pixels, no waivers; recorded in the proof ledger by prove-publish run
+51250690105. The report is [results/ledger-51248397939.proof-report.v0.json](results/ledger-51248397939.proof-report.v0.json).
+
 ## Planted defects
 
 [DEFECTS.md](DEFECTS.md): **11 of 14 caught** (hosted run 51242018971), with an unchanged control copy that passes. The 3 misses are explained

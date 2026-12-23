@@ -1,7 +1,7 @@
 {
   "schema": 0,
   "id": "sequelize-to-drizzle",
-  "title": "RealWorld (Conduit): Sequelize to Drizzle",
+  "title": "RealWorld (Conduit): Sequelize 6 to Drizzle ORM 0.45 (Express 5, Postgres 17)",
   "pack": "sequelize-to-drizzle",
   "config": "sequelize-vs-drizzle.api.json",
   "newImage": "rwa-sd-new",
@@ -13,6 +13,21 @@
       "id": "node",
       "version": "22",
       "probe": "node -p process.versions.node"
+    },
+    {
+      "id": "drizzle-orm",
+      "version": "0.45.4",
+      "probe": "node -p \"require('drizzle-orm/package.json').version\""
+    },
+    {
+      "id": "express",
+      "version": "5.x",
+      "probe": "node -p \"require('express/package.json').version\""
+    },
+    {
+      "id": "pg",
+      "version": "8.x",
+      "probe": "node -p \"require('pg/package.json').version\""
     }
   ]
 }

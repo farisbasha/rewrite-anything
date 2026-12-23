@@ -1,6 +1,8 @@
 # The port: the same Express 5 application with Drizzle ORM in place of Sequelize. Built from the port directory; this
-# Dockerfile comes from the judge checkout. With a committed package-lock.json the install is exact (npm ci); the
-# scout run before the port built the original's own folder here, which has no lock file, the way Dockerfile.old does.
+# Dockerfile comes from the judge checkout. Like the original (Dockerfile.old), the port has no lock file: it keeps the
+# original's version ranges for every dependency they share, so a build resolves the same Express, pg, bcrypt,
+# jsonwebtoken, cors and dotenv on both sides; drizzle-orm is pinned exactly in port/package.json. The stack probes in
+# proof.json record what was resolved. A port folder with a package-lock.json is installed with npm ci instead.
 FROM node:22
 WORKDIR /app
 COPY package*.json ./

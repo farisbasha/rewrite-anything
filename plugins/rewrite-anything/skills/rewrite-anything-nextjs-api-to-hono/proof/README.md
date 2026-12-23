@@ -28,3 +28,15 @@ that `Vary` would claim variants that do not exist; this port does not, and the 
 The two real port differences the first run under #502 found are fixed (#676): the NextAuth answers carry no `Cache-Control`
 (`auth.15`), and a NextAuth POST body is read only when its content type is JSON or a form (`auth.14`: the 415 probe of #503
 now gets the original's 302 to `?csrf=true`).
+
+## Planted defects re-run under the judge of 23 December
+
+The judge changed on 23 December 2026 (#999): a defect counts as caught only through findings beyond the unchanged port's run, and the runner
+records the findings the two runs share. All 12 defects were run again with the judge of `main` (`ab4af7be`),
+[hosted run 51414551252](https://github.com/farisbasha/rewrite-anything/actions/runs/51414551252) (`api-mutants.yml`, `rwa prove api --no-probes --noise-runs 0`),
+results in [examples/api-nextjs-api-to-hono/results/mutants-2026-12-23.json](../../../examples/api-nextjs-api-to-hono/results/mutants-2026-12-23.json).
+
+**12 of 12 caught, 0 missed, 0 already failing in control** (before: 12 of 12 caught in `results/mutants.json`). The unchanged port's run is no longer
+clean: it has 50 findings, the `Vary` header of the known difference above (Hono serves none, the original lists the Next.js router headers), so the runner exits 2
+("unexpected: baseline-unmodified") and the workflow job is red; the defects are counted beyond those 50. Each defect adds 2 to 12 findings
+of its own (`password-stored-plain` 12, `update-no-slug-required` 7, the others 2 to 5). The line above ("not run for Hono") is older than the committed `results/mutants.json` of this pair, which has the same 12 defects, 12 of 12 caught; it is left as it was.

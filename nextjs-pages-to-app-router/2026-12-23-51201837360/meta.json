@@ -1,0 +1,57 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "nextjs-pages-to-app-router",
+  "original": {
+    "repo": "https://github.com/boxyhq/saas-starter-kit",
+    "sha": "abc9b686823cbfb4973c79bc36fea37a3244be6c"
+  },
+  "kind": "prove",
+  "mode": "web",
+  "surface": "web",
+  "recorded": "2026-12-23T00:53:22.304Z",
+  "result": "pass",
+  "run": {
+    "id": "51201837360",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/51201837360",
+    "workflow": "Web proof (hosted)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "e67465c8303dd8c0567e8e448b38c3d409c9dc52"
+  },
+  "port": {
+    "sha": "e67465c8303dd8c0567e8e448b38c3d409c9dc52",
+    "tree": "6aea214eef8efba41b5446cde3336f5d7ae4f7db"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "d6750c96adb923c83df1046bcfc2a86e9f1a200e4bebafe1d1e3fde8a9c4e2d6",
+    "verdict": "pass",
+    "generated": "2026-12-23T00:52:25.456Z"
+  },
+  "stack": [
+    {
+      "id": "nextjs",
+      "version": "15.5"
+    },
+    {
+      "id": "chrome",
+      "version": "Google Chrome 159.0.8154.58"
+    },
+    {
+      "id": "node",
+      "version": "v22.24.0"
+    },
+    {
+      "id": "runner",
+      "version": "ubuntu26 20261214.36.1"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:d6750c96adb923c83df1046bcfc2a86e9f1a200e4bebafe1d1e3fde8a9c4e2d6"
+  },
+  "waivers": 0
+}

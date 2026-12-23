@@ -53,6 +53,13 @@ versions of the original's `poetry.lock`), not taken from recorded answers.
     its process and its tables' statistics, and PostgreSQL then chose another plan for the unordered tag query.
     `rig.sh restart` now restarts both sides; the rerun (50978791179) caught 22 of 23 with a clean control run. Rule
     `data.07`.
+12. **Statistics survive a reset.** With the 21-article list corpus (`examples/corpora/realworld-lists.api.json`)
+    the original's noise run differed from its first run on 27 of 1054 requests, all in `tagList` order (issue 937).
+    The rig's reset truncates the tables, and `TRUNCATE` keeps the statistics autoanalyze wrote during the run before;
+    with them PostgreSQL read an article's tags through the `articles_to_tags` primary key (byte order) instead of the
+    fresh-database plan (insertion order), from the first request on. Probe runs 51203053093 (a new schema and process
+    per reset) and 51203058296 (`autovacuum=off`) both gave 0 of 1054 over three runs of the original, with the
+    fresh-database order everywhere. The rig now runs PostgreSQL with `autovacuum=off`. Rule `data.07`.
 
 ## Turned into rules
 
@@ -64,7 +71,7 @@ versions of the original's `poetry.lock`), not taken from recorded answers.
 - `auth.01`, `auth.02`, `auth.03`, `auth.04`: from entry 6
 - `data.01`, `data.02`, `data.06`: from entry 7
 - `data.03`, `data.04`, `data.05`: from entry 8
-- `data.07`: from entry 11
+- `data.07`: from entries 11 and 12
 
 ## Not turned into rules
 

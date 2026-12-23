@@ -175,7 +175,7 @@ amendment below.
 ## Amendments
 
 <!-- Empty until the port starts. Each change after that: date, what changed, why. Never change a criterion to fit a result. -->
-1. 23 December 2026, after the port was written and before any capture of it: the planted defect `default-boundary` is
+1. 23 December 2026, after the port was written and before any capture of it finished (the two hosted runs dispatched on the first port commit, 51291057994 and 51291063610, were cancelled without a result when the lockfile was moved): the planted defect `default-boundary` is
    dropped, as its row foresaw. React Router 7.18.8's built-in error page for an unknown address sends the same markup as Remix
    2.17.5's (`<main>` in `system-ui` with 2rem padding, `<h1>` "404 Not Found" at 24px, the same `<title>`); only the developer hint
    in its inline `console.log` names a different web address. Checked with `curl http://127.0.0.1:<port>/no-such-page` against both

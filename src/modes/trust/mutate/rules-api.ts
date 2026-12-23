@@ -341,6 +341,15 @@ export const API_RULES: Rule[] = [
     replace: (m) => `${m[1]}${m[2]}asc${m[2]}`,
   },
   {
+    // a sort key read ascending (written 'asc' or with no direction): flip it to descending. order-knex covers the
+    // other direction. A key after a server-set timestamp is skipped by both rules (equivalents.ts)
+    id: 'order-knex-ascending',
+    operator: 'sort-order',
+    files: anyCode,
+    pattern: /\.orderBy\(\s*(['"])([^'"\n]+)\1\s*(?:,\s*(['"])asc\3\s*)?\)/g,
+    replace: (m) => `.orderBy(${m[1]}${m[2]}${m[1]}, ${m[1]}desc${m[1]})`,
+  },
+  {
     id: 'order-sorted-list',
     operator: 'sort-order',
     files: anyCode,

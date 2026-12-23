@@ -259,3 +259,42 @@ test('header-set-object: drops an Express res.set({ headers }) but never a model
     ],
   );
 });
+
+// --- knex sort order (issue #1001) ---
+
+const KNEX = [
+  "const a = db('c').where({ x: 1 }).orderBy('created', 'desc').orderBy('id', 'desc');",
+  "const b = db('c').orderBy('a.created_at', 'asc').orderBy('a.id');",
+  "const c = db('c').orderBy('title', 'desc').orderBy('id', 'desc');",
+  "const d = db('t').orderBy('id');",
+  "const e = db('t').orderBy('name', 'asc');",
+].join('\n');
+
+const planted = (rule: string) =>
+  sitesIn('api', { 'src/q.ts': KNEX }, rule).map((s) => `${s.line}: ${s.before} -> ${s.after}`);
+
+test('sort order: the first key is flipped in both directions, a key after a server timestamp is not', () => {
+  assert.deepEqual(planted('order-knex'), [
+    "1: .orderBy('created', 'desc' -> .orderBy('created', 'asc'",
+    "3: .orderBy('title', 'desc' -> .orderBy('title', 'asc'",
+    "3: .orderBy('id', 'desc' -> .orderBy('id', 'asc'",
+  ]);
+  assert.deepEqual(planted('order-knex-ascending'), [
+    "2: .orderBy('a.created_at', 'asc') -> .orderBy('a.created_at', 'desc')",
+    "4: .orderBy('id') -> .orderBy('id', 'desc')",
+    "5: .orderBy('name', 'asc') -> .orderBy('name', 'desc')",
+  ]);
+});
+
+test('sort order: the skipped secondary flips are named as known equivalents', () => {
+  const eq = EQUIVALENTS.find((e) => e.id === 'knex-secondary-sort-after-server-timestamp');
+  assert.ok(eq);
+  assert.deepEqual(eq.rules.sort(), ['order-knex', 'order-knex-ascending']);
+  const rule = API_RULES.find((r) => r.id === 'order-knex');
+  assert.ok(rule);
+  const text = "q.orderBy('updatedAt', 'desc')\n  .orderBy('id', 'desc')";
+  const ms = [...text.matchAll(new RegExp(rule.pattern.source, 'g'))];
+  assert.equal(ms.length, 2);
+  assert.equal(equivalentOf('order-knex', ms[0], 'a.ts'), undefined);
+  assert.equal(equivalentOf('order-knex', ms[1], 'a.ts')?.id, eq.id);
+});

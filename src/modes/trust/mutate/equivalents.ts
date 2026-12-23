@@ -33,6 +33,22 @@ const SHOWN_TO_ALL = new Set(['all', 'always', 'any']);
 const literalOf = (line: string, key: string): string | undefined =>
   new RegExp(`\\b${key}\\s*:\\s*(['"])([^'"\\n]*)\\1`).exec(line)?.[2];
 
+// a knex sort key that names a timestamp the server sets once per row (created, updated, createdAt, updated_at, ...)
+const SERVER_TIMESTAMP_KEY = /^(?:[\w$]+\.)?(?:created|updated)(?:_?at)?$/i;
+// one earlier `.orderBy('key'[, 'dir'])` call right before the match, in a chain
+const ORDER_BY_BEFORE = /\.orderBy\(\s*(['"])([^'"\n]+)\1\s*(?:,\s*(['"])\w+\3\s*)?\)\s*$/;
+
+/** The sort keys written by `.orderBy(...)` calls chained directly before `index`, nearest first. */
+const earlierSortKeys = (input: string, index: number): string[] => {
+  const keys: string[] = [];
+  let before = input.slice(Math.max(0, index - 600), index);
+  for (let m = ORDER_BY_BEFORE.exec(before); m; m = ORDER_BY_BEFORE.exec(before)) {
+    keys.push(m[2]);
+    before = before.slice(0, m.index);
+  }
+  return keys;
+};
+
 export const EQUIVALENTS: Equivalent[] = [
   {
     id: 'express-html-before-send-string',
@@ -54,6 +70,13 @@ export const EQUIVALENTS: Equivalent[] = [
         !/(?<![\w-])content-type(?![\w-])/i.test(chain[0])
       );
     },
+  },
+  {
+    id: 'knex-secondary-sort-after-server-timestamp',
+    rules: ['order-knex', 'order-knex-ascending'],
+    reason:
+      'a sort key after a server-set timestamp only breaks ties, and a timestamp written per row never ties, so flipping the later key never changes the order',
+    matches: (m) => earlierSortKeys(m.input, m.index).some((k) => SERVER_TIMESTAMP_KEY.test(k)),
   },
   {
     id: 'swap-exclusive-audience',

@@ -52,6 +52,7 @@ Sites whose change cannot be seen from outside are listed, each with a one-line 
 |---|---|---|
 | `express-html-before-send-string` | `content-type-call` | Express's `res.send(string)` sets `text/html; charset=utf-8` by itself when no type is set, so dropping that same `.type()` on a `res` chain that sends a string literal or an `as string` value changes nothing
 (the receiver is recognised by its name; Fastify defaults to `text/plain`, so its `reply.type()` is still planted) |
+| `knex-secondary-sort-after-server-timestamp` | `order-knex`, `order-knex-ascending` | a sort key after a server-set timestamp (`created`, `updated`, `createdAt`, `updated_at`, ...) only breaks ties, and a timestamp written per row never ties, so flipping the later key never changes the order. The first key is still flipped, in both directions (`'desc'` to `'asc'`, and `'asc'` or no direction to `'desc'`) |
 | `swap-exclusive-audience` | `swap-adjacent-objects` | two list entries with different `display` audiences (`anonym`, `authorized`; not `all`) are never shown together, so their order is never visible |
 
 Add an entry only with evidence that both programs behave the same, plus a test in

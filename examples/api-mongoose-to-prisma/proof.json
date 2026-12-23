@@ -13,6 +13,11 @@
       "id": "node",
       "version": "22",
       "probe": "node -p process.versions.node"
+    },
+    {
+      "id": "prisma",
+      "version": "6.19.3",
+      "probe": "node -p \"require('/app/node_modules/prisma/package.json').version\""
     }
   ]
 }

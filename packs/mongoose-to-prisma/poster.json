@@ -1,0 +1,7 @@
+{
+  "title": "Mongoose (MongoDB) to Prisma",
+  "subtitle": "Replay one request corpus on the Mongoose original and the Prisma port and diff every response.",
+  "from": { "label": "Mongoose (MongoDB)" },
+  "to": { "label": "Prisma" },
+  "status": "experimental"
+}

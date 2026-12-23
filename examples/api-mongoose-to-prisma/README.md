@@ -2,23 +2,58 @@
 
 A Prisma port of a Mongoose backend, checked with `rwa prove api`. Pack: [packs/mongoose-to-prisma](../../packs/mongoose-to-prisma).
 
-Status: **not run yet.** TODO(proof): replace this paragraph with the numbers of your first run and say where it ran
-(your machine, or the hosted workflow). Never write a number that is not in `results/proof-report.v0.json`.
+The original is [gothinkster/node-express-realworld-example-app](https://github.com/gothinkster/node-express-realworld-example-app)
+at ba04b70c31af81ca7935096740a6e083563b3a4a (31 Jan 2018, the last Mongoose commit): Express 4.13, Mongoose 4.4.10,
+mongoose-unique-validator 1.0.2, Passport and express-jwt, 19 endpoints. The rig clones it at run time; it is not copied
+here. The port in `port/` keeps everything but the data layer and runs on Prisma ORM 6.19.3.
+
+Status: hosted branch run [51352178942](https://github.com/farisbasha/rewrite-anything/actions/runs/51352178942)
+(judge and port commit 9b3c7cd8). The committed report in `results/` comes from the ledger run from `main` named in
+[the pack's proof README](../../packs/mongoose-to-prisma/proof/README.md).
 
 | old | new | items passing | findings (high / medium / low) | noise floor |
 |---|---|---|---|---|
-| TODO(proof): the original and its stack | TODO(proof): the port and its stack | TODO(proof) | TODO(proof) | TODO(proof) |
+| Mongoose 4.4.10 on MongoDB 3.4.24 (standalone), Node 22 | Prisma 6.19.3 on MongoDB 8.0.40 (one-member replica set), Node 22 | 457 of 457 | 0 / 0 / 0 | 0 of 438 requests |
 
 ## What is compared
 
-Keep this section if you kept the RealWorld corpus and probes of the folder this one was generated from
-(examples/api-express-to-fastify): requests of the RealWorld conformance collection, hand-written `flow/` requests, generated edge
-probes, six database tables through one SQL per table per side, and the access matrix. Change it if you changed the config.
+- 167 requests written for this app (`mongoose-vs-prisma.api.json`, generated from the flow the
+  [PREREG](../../packs/mongoose-to-prisma/proof/PREREG.md) lists): users, profiles, articles, lists, feed, favourites,
+  comments, tags, deletes and protocol requests, each with its expected side effects.
+- 271 generated probes: missing, malformed and wrong-scheme tokens, empty, `null` and invalid JSON bodies, wrong
+  content types, unknown ids, paging extremes.
+- 19 access-matrix rows: every GET as an anonymous caller and as a second user.
+- Status, the default header list and the parsed body of every answer. Ids, timestamps and tokens are masked to their
+  shape. No waiver, no `mask`, `ignore` or `sortArrays`.
+
+Not compared: the stored documents. rewrite-anything has no MongoDB database adapter yet, so nothing reads the
+collections after the run. A port that stores different documents but answers alike passes.
 
 ## How the port was made
 
-TODO(proof): what you kept (models, config), what you rewrote (the HTTP layer), and what the first run found and how
-you fixed it. A short list of known differences the corpus cannot see belongs here too.
+Kept unchanged: `config/`, `routes/auth.js`, `routes/index.js`, `routes/api/index.js`, the Express app and its
+middleware, the packages and versions of the original's lockfile (minus Mongoose). Rewritten:
+
+- `prisma/schema.prisma`: the three Mongoose models on the same collections (`@@map`), ObjectIds, optional fields.
+- `models/schema.js` and `models/document.js`: what Mongoose did on its own. Casts with Mongoose 4.4's error texts,
+  `lowercase`, `required` and `match` with their messages, the unique-validator's count and message, defaults,
+  `pre('validate')`, timestamps by Mongoose 4.4's rules, reads through `findRaw` so a missing field stays missing, saves
+  that write only what changed.
+- `models/User.js`, `Article.js`, `Comment.js` and the routes: the same methods and control flow on Prisma, with
+  explicit queries for each `populate`, the old driver's `limit`/`skip` arithmetic and MongoDB 3.4's `distinct` order.
+
+What the runs found and how each was fixed is in the [port log](../../packs/mongoose-to-prisma/proof/PORT-LOG.md):
+`$pushAll` on MongoDB 4.4 (the original moved to 3.4), the `mongosh` replica-set start, and a 12-character comment id
+that the original refuses.
+
+Known differences the corpus does not reach:
+
+- An article body that sends `_id`, `comments` or `__v`: the original stores them through mass assignment, the port
+  ignores them.
+- An object with a query operator as the login email (`{"$gt": ""}`): the original runs it as a MongoDB query, the port
+  answers the cast 500.
+- `tagList` with `null` or `null` elements: Prisma lists cannot hold `null`.
+- `__v` is written as 0 and never incremented.
 
 ## Reproduce it
 
@@ -30,15 +65,13 @@ scripts/api-proof/run.sh examples/api-mongoose-to-prisma out     # report, findi
 ```
 
 Fast loop while fixing: add `--no-probes --noise-runs 0`. Containers, network and images are named `rwa-mp-*`
-and the host ports are 18381 (original) and 18382 (port).
-For the hosted run, ask a maintainer to add the `run-proof` label to your pull request.
-
-When the run is green: copy `out/proof-report.v0.json`, `out/report.html` and `out/findings.json` into `results/`,
-set `proof.report` and `proof.board` in `packs/mongoose-to-prisma/pack.yaml`, and run `rwa report validate` on the report.
+and the host ports are 18381 (original) and 18382 (port). Planted defects: `rig/mutants.json`, run with
+`node scripts/api-proof/mutants.mjs examples/api-mongoose-to-prisma` (results in the pack's
+[DEFECTS.md](../../packs/mongoose-to-prisma/proof/DEFECTS.md)).
 
 ## Limits and licences
 
-The corpus waiver `corpus-cascade-both-sides` in the config is copied from examples/api-express-to-fastify: keep it only if the original
-is the same RealWorld app, and say so here. TODO(proof): list the other waivers and the behaviour the corpus cannot see.
-Licences: the original and the port must be permissive (MIT, Apache-2.0, BSD). `port/LICENSE-original` keeps the
-original's notice.
+One application, one corpus, requests sent one at a time. The original runs on MongoDB 3.4 because Mongoose 4.4 sends
+`$pushAll`, which MongoDB 3.6 removed; the port runs on 8.0 because Prisma's MongoDB connector needs 4.2 or newer and a
+replica set. Licences: the original declares ISC in its `package.json` (no LICENSE file); `port/LICENSE-original` keeps
+that notice. Prisma is Apache-2.0.

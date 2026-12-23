@@ -1,0 +1,38 @@
+# From the wanted catalogue (packs/wanted.yaml, entry mongoose-to-prisma): Prisma generates types from one schema file, so queries are checked at compile time.
+# Proof: api. Difficulty M: Schema-less documents get a schema; populate() and middleware hooks become explicit queries.
+# Note: Responses are compared through the HTTP API. There is no MongoDB database adapter yet, so stored documents are not compared (a db-adapter contribution would add it).
+# Pack manifest, schema v0 (src/core/schema/pack.v0.json). Packs hold knowledge, never engine code.
+# Run `rwa pack ready mongoose-to-prisma` after every change: it lists what is still open. Each unfinished marker is a warning.
+schema_version: 0
+id: mongoose-to-prisma
+title: "Mongoose (MongoDB) to Prisma"
+mode: api
+from:
+  framework: mongoose
+  tested_versions: ["Mongoose 4.4.10 with mongoose-unique-validator 1.0.2 on Express 4.13.4 (gothinkster/node-express-realworld-example-app ba04b70)", "MongoDB 3.4.24", "Node 22"]
+to:
+  framework: prisma
+  tested_versions: ["Prisma ORM 6.19.3 with its MongoDB connector", "MongoDB 8.0.40 (one-member replica set)", "Node 22"]
+profiles: []
+maintainers:
+  - farisbasha
+targets_schema:
+  proof_report: 0
+entry:
+  skill: SKILL.md
+  poster: poster.json
+examples:
+  licence: ISC
+  source: https://github.com/gothinkster/node-express-realworld-example-app
+commands:
+  - run: npx rewrite-anything doctor
+    purpose: Check the machine before the first port.
+  - run: npx rewrite-anything prove api --config rewrite-anything.api.json
+    purpose: Replay the corpus against the Mongoose original and the Prisma port, then diff the responses and the access matrix (stored documents are not compared; there is no MongoDB database adapter yet).
+# Status is never typed here: it is computed from the proof ledger (docs/proof-ledger.md).
+# After your proof run: copy out/proof-report.v0.json and out/report.html into examples/api-mongoose-to-prisma/results/ and
+# uncomment the next three lines, then run `rwa report validate` on the report (docs/api-proofs.md, "Add another pair").
+# proof:
+#   report: ../../examples/api-mongoose-to-prisma/results/proof-report.v0.json
+#   board: ../../examples/api-mongoose-to-prisma/results/report.html
+proof: {}

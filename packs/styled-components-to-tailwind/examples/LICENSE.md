@@ -1,0 +1,9 @@
+# Licences of the proof material
+
+- The styled-components original (fetched at build time, not copied): https://github.com/react-boilerplate/react-boilerplate-cra-template,
+  MIT, (c) 2019 Maximilian Stoiber (`LICENSE` at the pin), pinned at commit 535c85448e4fba15a3099dcd079fabf554050329.
+- `react-boilerplate-cra/mock-api/`: ours. It answers the one GitHub REST API request the original makes
+  (`GET /users/:username/repos`, read in the original's `saga.ts`); its data (`fixtures.json`: invented repository names and star
+  counts) is invented for this proof.
+- `react-boilerplate-cra/offline/inter-v21-latin.woff2`: Inter, SIL Open Font License 1.1, The Inter Project Authors
+  (https://github.com/rsms/inter); `inter.css` is the latin part of the Google Fonts stylesheet the original links.

@@ -1,6 +1,6 @@
 {
   "schema": "rewrite-anything/proof-report@0",
-  "generated": "2026-12-23T00:42:18.515Z",
+  "generated": "2026-12-23T09:46:22.847Z",
   "tool": {
     "name": "rewrite-anything",
     "version": "0.5.1"
@@ -35,7 +35,7 @@
   },
   "corpus": {
     "kind": "states",
-    "count": 42,
+    "count": 50,
     "items": [
       {
         "id": "article@desktop-1280",
@@ -88,9 +88,19 @@
         "note": "the sign-in form"
       },
       {
+        "id": "login-error-to-register@desktop-1280",
+        "locator": "/login",
+        "note": "wrong password submitted, then Need an account?: Login's unload empties the auth slice, errors included"
+      },
+      {
         "id": "login-invalid@desktop-1280",
         "locator": "/login",
         "note": "wrong password submitted: the API's 422, the error line, the typed email kept"
+      },
+      {
+        "id": "login-to-register@desktop-1280",
+        "locator": "/login",
+        "note": "sign-in form typed, then Need an account?: Login's unload empties the auth slice, so the sign-up form is empty"
       },
       {
         "id": "logout@desktop-1280",
@@ -118,6 +128,11 @@
         "note": "a tap on Favorited Articles from the profile: Profile unmounts and ProfileFavorites mounts in one navigation"
       },
       {
+        "id": "profile-to-own@desktop-1280",
+        "locator": "/login",
+        "note": "signed in, /@anna, the header's link to /@jake: the same Profile stays mounted and its componentWillMount does not run again, so anna's profile stays"
+      },
+      {
         "id": "register@desktop-1280",
         "locator": "/register",
         "note": "the sign-up form"
@@ -136,6 +151,11 @@
         "id": "settings-filled@desktop-1280",
         "locator": "/login",
         "note": "signed in, Settings: the form state is seeded from the current user before the first render, then the bio is edited"
+      },
+      {
+        "id": "settings-reopened@desktop-1280",
+        "locator": "/login",
+        "note": "signed in, Settings, a bio typed, the Settings link again: the new location re-renders the form's parent and componentWillReceiveProps copies the user back"
       },
       {
         "id": "unknown-route@desktop-1280",
@@ -193,9 +213,19 @@
         "note": "the sign-in form"
       },
       {
+        "id": "login-error-to-register@galaxy-a22-5g",
+        "locator": "/login",
+        "note": "wrong password submitted, then Need an account?: Login's unload empties the auth slice, errors included"
+      },
+      {
         "id": "login-invalid@galaxy-a22-5g",
         "locator": "/login",
         "note": "wrong password submitted: the API's 422, the error line, the typed email kept"
+      },
+      {
+        "id": "login-to-register@galaxy-a22-5g",
+        "locator": "/login",
+        "note": "sign-in form typed, then Need an account?: Login's unload empties the auth slice, so the sign-up form is empty"
       },
       {
         "id": "logout@galaxy-a22-5g",
@@ -223,6 +253,11 @@
         "note": "a tap on Favorited Articles from the profile: Profile unmounts and ProfileFavorites mounts in one navigation"
       },
       {
+        "id": "profile-to-own@galaxy-a22-5g",
+        "locator": "/login",
+        "note": "signed in, /@anna, the header's link to /@jake: the same Profile stays mounted and its componentWillMount does not run again, so anna's profile stays"
+      },
+      {
         "id": "register@galaxy-a22-5g",
         "locator": "/register",
         "note": "the sign-up form"
@@ -243,6 +278,11 @@
         "note": "signed in, Settings: the form state is seeded from the current user before the first render, then the bio is edited"
       },
       {
+        "id": "settings-reopened@galaxy-a22-5g",
+        "locator": "/login",
+        "note": "signed in, Settings, a bio typed, the Settings link again: the new location re-renders the form's parent and componentWillReceiveProps copies the user back"
+      },
+      {
         "id": "unknown-route@galaxy-a22-5g",
         "locator": "/no-such-page",
         "note": "an address no route matches: App renders the header and an empty Switch"
@@ -254,7 +294,7 @@
     "method": "The original was captured twice in the same browser; the two captures were compared with the replica check and, for the structure, with the noise pairs that set its tolerances.",
     "runs": 2,
     "captures": 2,
-    "pairs": 21,
+    "pairs": 25,
     "mode": "same-browser",
     "worstInkMatch": 100,
     "worstClusterPx": 0,
@@ -310,7 +350,17 @@
         "worstClusterPx": 0
       },
       {
+        "id": "login-error-to-register@desktop-1280",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0
+      },
+      {
         "id": "login-invalid@desktop-1280",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0
+      },
+      {
+        "id": "login-to-register@desktop-1280",
         "worstInkMatch": 100,
         "worstClusterPx": 0
       },
@@ -340,6 +390,11 @@
         "worstClusterPx": 0
       },
       {
+        "id": "profile-to-own@desktop-1280",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0
+      },
+      {
         "id": "register@desktop-1280",
         "worstInkMatch": 100,
         "worstClusterPx": 0
@@ -356,6 +411,11 @@
       },
       {
         "id": "settings-filled@desktop-1280",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0
+      },
+      {
+        "id": "settings-reopened@desktop-1280",
         "worstInkMatch": 100,
         "worstClusterPx": 0
       },
@@ -415,7 +475,17 @@
         "worstClusterPx": 0
       },
       {
+        "id": "login-error-to-register@galaxy-a22-5g",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0
+      },
+      {
         "id": "login-invalid@galaxy-a22-5g",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0
+      },
+      {
+        "id": "login-to-register@galaxy-a22-5g",
         "worstInkMatch": 100,
         "worstClusterPx": 0
       },
@@ -445,6 +515,11 @@
         "worstClusterPx": 0
       },
       {
+        "id": "profile-to-own@galaxy-a22-5g",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0
+      },
+      {
         "id": "register@galaxy-a22-5g",
         "worstInkMatch": 100,
         "worstClusterPx": 0
@@ -465,6 +540,11 @@
         "worstClusterPx": 0
       },
       {
+        "id": "settings-reopened@galaxy-a22-5g",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0
+      },
+      {
         "id": "unknown-route@galaxy-a22-5g",
         "worstInkMatch": 100,
         "worstClusterPx": 0
@@ -472,7 +552,7 @@
     ],
     "thresholds": {
       "pixelBudgetPx": 0,
-      "structureNoiseRuns": 84
+      "structureNoiseRuns": 100
     },
     "note": "The original differs from itself by at most 0 px in any state and viewport, which is the pixel budget of the replica check (strict: any differing pixel in the port is a real signal)."
   },
@@ -781,7 +861,59 @@
       }
     },
     {
+      "id": "login-error-to-register@desktop-1280",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 100,
+        "diffPx": 0,
+        "largestClusterPx": 0,
+        "surfaceClusterPx": 0,
+        "structure": {
+          "verdict": "pass",
+          "coverage": 1,
+          "matched": 11,
+          "missing": 0,
+          "extra": 0,
+          "worst": {
+            "position": 0,
+            "textSize": 0,
+            "boxSize": 0,
+            "color": 0,
+            "typeScale": 0
+          }
+        },
+        "console": "pass"
+      }
+    },
+    {
       "id": "login-invalid@desktop-1280",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 100,
+        "diffPx": 0,
+        "largestClusterPx": 0,
+        "surfaceClusterPx": 0,
+        "structure": {
+          "verdict": "pass",
+          "coverage": 1,
+          "matched": 11,
+          "missing": 0,
+          "extra": 0,
+          "worst": {
+            "position": 0,
+            "textSize": 0,
+            "boxSize": 0,
+            "color": 0,
+            "typeScale": 0
+          }
+        },
+        "console": "pass"
+      }
+    },
+    {
+      "id": "login-to-register@desktop-1280",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -937,6 +1069,32 @@
       }
     },
     {
+      "id": "profile-to-own@desktop-1280",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 100,
+        "diffPx": 0,
+        "largestClusterPx": 0,
+        "surfaceClusterPx": 0,
+        "structure": {
+          "verdict": "pass",
+          "coverage": 1,
+          "matched": 34,
+          "missing": 0,
+          "extra": 0,
+          "worst": {
+            "position": 0,
+            "textSize": 0,
+            "boxSize": 0,
+            "color": 0,
+            "typeScale": 0
+          }
+        },
+        "console": "pass"
+      }
+    },
+    {
       "id": "register@desktop-1280",
       "status": "pass",
       "iterations": 1,
@@ -1016,6 +1174,32 @@
     },
     {
       "id": "settings-filled@desktop-1280",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 100,
+        "diffPx": 0,
+        "largestClusterPx": 0,
+        "surfaceClusterPx": 0,
+        "structure": {
+          "verdict": "pass",
+          "coverage": 1,
+          "matched": 15,
+          "missing": 0,
+          "extra": 0,
+          "worst": {
+            "position": 0,
+            "textSize": 0,
+            "boxSize": 0,
+            "color": 0,
+            "typeScale": 0
+          }
+        },
+        "console": "pass"
+      }
+    },
+    {
+      "id": "settings-reopened@desktop-1280",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -1327,7 +1511,59 @@
       }
     },
     {
+      "id": "login-error-to-register@galaxy-a22-5g",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 100,
+        "diffPx": 0,
+        "largestClusterPx": 0,
+        "surfaceClusterPx": 0,
+        "structure": {
+          "verdict": "pass",
+          "coverage": 1,
+          "matched": 11,
+          "missing": 0,
+          "extra": 0,
+          "worst": {
+            "position": 0,
+            "textSize": 0,
+            "boxSize": 0,
+            "color": 0,
+            "typeScale": 0
+          }
+        },
+        "console": "pass"
+      }
+    },
+    {
       "id": "login-invalid@galaxy-a22-5g",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 100,
+        "diffPx": 0,
+        "largestClusterPx": 0,
+        "surfaceClusterPx": 0,
+        "structure": {
+          "verdict": "pass",
+          "coverage": 1,
+          "matched": 11,
+          "missing": 0,
+          "extra": 0,
+          "worst": {
+            "position": 0,
+            "textSize": 0,
+            "boxSize": 0,
+            "color": 0,
+            "typeScale": 0
+          }
+        },
+        "console": "pass"
+      }
+    },
+    {
+      "id": "login-to-register@galaxy-a22-5g",
       "status": "pass",
       "iterations": 1,
       "metrics": {
@@ -1483,6 +1719,32 @@
       }
     },
     {
+      "id": "profile-to-own@galaxy-a22-5g",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 100,
+        "diffPx": 0,
+        "largestClusterPx": 0,
+        "surfaceClusterPx": 0,
+        "structure": {
+          "verdict": "pass",
+          "coverage": 1,
+          "matched": 27,
+          "missing": 0,
+          "extra": 0,
+          "worst": {
+            "position": 0,
+            "textSize": 0,
+            "boxSize": 0,
+            "color": 0,
+            "typeScale": 0
+          }
+        },
+        "console": "pass"
+      }
+    },
+    {
       "id": "register@galaxy-a22-5g",
       "status": "pass",
       "iterations": 1,
@@ -1587,6 +1849,32 @@
       }
     },
     {
+      "id": "settings-reopened@galaxy-a22-5g",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 100,
+        "diffPx": 0,
+        "largestClusterPx": 0,
+        "surfaceClusterPx": 0,
+        "structure": {
+          "verdict": "pass",
+          "coverage": 1,
+          "matched": 13,
+          "missing": 0,
+          "extra": 0,
+          "worst": {
+            "position": 0,
+            "textSize": 0,
+            "boxSize": 0,
+            "color": 0,
+            "typeScale": 0
+          }
+        },
+        "console": "pass"
+      }
+    },
+    {
       "id": "unknown-route@galaxy-a22-5g",
       "status": "pass",
       "iterations": 1,
@@ -1614,8 +1902,8 @@
     }
   ],
   "summary": {
-    "total": 42,
-    "pass": 42,
+    "total": 50,
+    "pass": 50,
     "candidate": 0,
     "close": 0,
     "fail": 0,

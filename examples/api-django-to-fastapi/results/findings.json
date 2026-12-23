@@ -1,6 +1,6 @@
 {
   "schema": "rewrite-anything/api-findings@0",
-  "generated": "2026-12-21T11:57:26.573Z",
+  "generated": "2026-12-23T00:39:14.439Z",
   "title": "RealWorld (Conduit): Django Ninja to FastAPI",
   "verdict": "pass",
   "old": {
@@ -12,7 +12,7 @@
     "baseUrl": "http://127.0.0.1:18222"
   },
   "totals": {
-    "requests": 477,
+    "requests": 543,
     "findings": {
       "high": 0,
       "medium": 0,
@@ -24,7 +24,7 @@
   },
   "noiseFloor": {
     "runs": 1,
-    "total": 477,
+    "total": 543,
     "differing": 0,
     "steps": [],
     "ids": []
@@ -37,52 +37,52 @@
       {
         "table": "users",
         "old": {
-          "raw": 24,
-          "live": 24,
+          "raw": 26,
+          "live": 26,
           "softDeleted": 0
         },
         "new": {
-          "raw": 24,
-          "live": 24,
+          "raw": 26,
+          "live": 26,
           "softDeleted": 0
         }
       },
       {
         "table": "articles",
         "old": {
-          "raw": 7,
-          "live": 7,
+          "raw": 29,
+          "live": 29,
           "softDeleted": 0
         },
         "new": {
-          "raw": 7,
-          "live": 7,
+          "raw": 29,
+          "live": 29,
           "softDeleted": 0
         }
       },
       {
         "table": "comments",
         "old": {
-          "raw": 6,
-          "live": 5,
+          "raw": 17,
+          "live": 16,
           "softDeleted": 1
         },
         "new": {
-          "raw": 6,
-          "live": 5,
+          "raw": 17,
+          "live": 16,
           "softDeleted": 1
         }
       },
       {
         "table": "follows",
         "old": {
-          "raw": 1,
-          "live": 1,
+          "raw": 2,
+          "live": 2,
           "softDeleted": 0
         },
         "new": {
-          "raw": 1,
-          "live": 1,
+          "raw": 2,
+          "live": 2,
           "softDeleted": 0
         }
       },
@@ -102,13 +102,13 @@
       {
         "table": "tags",
         "old": {
-          "raw": 7,
-          "live": 7,
+          "raw": 8,
+          "live": 8,
           "softDeleted": 0
         },
         "new": {
-          "raw": 7,
-          "live": 7,
+          "raw": 8,
+          "live": 8,
           "softDeleted": 0
         }
       }
@@ -117,8 +117,8 @@
       {
         "name": "sessions",
         "description": "jwt-ninja session rows (one per issued token)",
-        "old": 59,
-        "new": 59
+        "old": 61,
+        "new": 61
       },
       {
         "name": "users_without_session",
@@ -2006,17 +2006,125 @@
             }
           }
         }
+      },
+      {
+        "endpoint": "POST /api/profiles/lena_{{uid}}/follow",
+        "step": "lists/list-03-reader-follows-writer",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 401,
+              "access": "denied"
+            },
+            "new": {
+              "status": 401,
+              "access": "denied"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "POST /api/articles/{{slug_lst21}}/comments",
+        "step": "lists/cmt-01-comment",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 401,
+              "access": "denied"
+            },
+            "new": {
+              "status": 401,
+              "access": "denied"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 201,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 201,
+              "access": "allowed"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 201,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 201,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/articles/{{slug_lst21}}/comments",
+        "step": "lists/cmt-04-list",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
       }
     ]
   },
   "sideEffects": {
     "old": {
-      "email": 11,
-      "http": 20
+      "email": 22,
+      "http": 41
     },
     "new": {
-      "email": 11,
-      "http": 20
+      "email": 22,
+      "http": 41
     }
   },
   "unusedWaivers": [],

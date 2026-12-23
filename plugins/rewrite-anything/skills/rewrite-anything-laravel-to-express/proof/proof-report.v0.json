@@ -1,9 +1,9 @@
 {
   "schema": "rewrite-anything/proof-report@0",
-  "generated": "2026-12-21T12:19:07.807Z",
+  "generated": "2026-12-23T00:22:10.566Z",
   "tool": {
     "name": "rewrite-anything",
-    "version": "0.4.0"
+    "version": "0.5.1"
   },
   "title": "RealWorld (Conduit): Laravel to Express",
   "mode": "api",
@@ -20,10 +20,10 @@
     "covers": [
       "Status code, content type and these headers: content-type, location, refresh, www-authenticate, content-disposition, content-language, allow, accept, accept-patch, accept-post, accept-ranges, retry-after, access-control-allow-origin, access-control-allow-credentials, access-control-allow-methods, access-control-allow-headers, access-control-expose-headers, access-control-max-age, access-control-allow-private-network, cache-control, expires, pragma, vary, strict-transport-security, content-security-policy, content-security-policy-report-only, x-content-type-options, x-frame-options, referrer-policy, permissions-policy, cross-origin-opener-policy, cross-origin-embedder-policy, cross-origin-resource-policy",
       "JSON bodies after normalisation (ids, timestamps, tokens, uuids, values captured per side; 0 mask and 0 ignore rule(s); float tolerance 1e-9; extra fields in NEW reported)",
-      "198 corpus request(s) and 281 generated edge probe(s), replayed on both sides from a clean reset",
+      "241 corpus request(s) and 304 generated edge probe(s), replayed on both sides from a clean reset",
       "Database state after the run, through the logical mapping: tables users, articles, comments, follows, favorites, tags",
-      "Outbound side effects per request: email (SMTP sink), HTTP calls (HTTP sink); 20 captured on laravel, 20 on express",
-      "Access matrix: 52 endpoint(s) x roles anon, other-user, as-written"
+      "Outbound side effects per request: email (SMTP sink), HTTP calls (HTTP sink); 44 captured on laravel, 44 on express",
+      "Access matrix: 55 endpoint(s) x roles anon, other-user, as-written"
     ],
     "excludes": [
       "Anything the corpus does not request: endpoints, roles and states that no request or generated probe reaches",
@@ -38,7 +38,7 @@
   },
   "corpus": {
     "kind": "requests",
-    "count": 537,
+    "count": 606,
     "items": [
       {
         "id": "articles/01-setup-register",
@@ -831,6 +831,178 @@
       {
         "id": "edges/proto-04-login-as-text-plain",
         "locator": "POST /api/users/login"
+      },
+      {
+        "id": "edges/cors-01-preflight-create-article",
+        "locator": "OPTIONS /api/articles"
+      },
+      {
+        "id": "edges/cors-02-preflight-login",
+        "locator": "OPTIONS /api/users/login"
+      },
+      {
+        "id": "edges/cors-03-preflight-update-user",
+        "locator": "OPTIONS /api/user"
+      },
+      {
+        "id": "edges/cors-04-preflight-delete-article",
+        "locator": "OPTIONS /api/articles/{{slug_ord3}}"
+      },
+      {
+        "id": "edges/cors-05-options-without-preflight-headers",
+        "locator": "OPTIONS /api/tags"
+      },
+      {
+        "id": "edges/cors-06-simple-get-with-origin",
+        "locator": "GET /api/tags"
+      },
+      {
+        "id": "lists/list-01-register-writer",
+        "locator": "POST /api/users"
+      },
+      {
+        "id": "lists/list-02-register-reader",
+        "locator": "POST /api/users"
+      },
+      {
+        "id": "lists/list-03-reader-follows-writer",
+        "locator": "POST /api/profiles/lena_{{uid}}/follow"
+      },
+      {
+        "id": "lists/list-a01-article",
+        "locator": "POST /api/articles"
+      },
+      {
+        "id": "lists/list-a02-article",
+        "locator": "POST /api/articles"
+      },
+      {
+        "id": "lists/list-a03-article",
+        "locator": "POST /api/articles"
+      },
+      {
+        "id": "lists/list-a04-article",
+        "locator": "POST /api/articles"
+      },
+      {
+        "id": "lists/list-a05-article",
+        "locator": "POST /api/articles"
+      },
+      {
+        "id": "lists/list-a06-article",
+        "locator": "POST /api/articles"
+      },
+      {
+        "id": "lists/list-a07-article",
+        "locator": "POST /api/articles"
+      },
+      {
+        "id": "lists/list-a08-article",
+        "locator": "POST /api/articles"
+      },
+      {
+        "id": "lists/list-a09-article",
+        "locator": "POST /api/articles"
+      },
+      {
+        "id": "lists/list-a10-article",
+        "locator": "POST /api/articles"
+      },
+      {
+        "id": "lists/list-a11-article",
+        "locator": "POST /api/articles"
+      },
+      {
+        "id": "lists/list-a12-article",
+        "locator": "POST /api/articles"
+      },
+      {
+        "id": "lists/list-a13-article",
+        "locator": "POST /api/articles"
+      },
+      {
+        "id": "lists/list-a14-article",
+        "locator": "POST /api/articles"
+      },
+      {
+        "id": "lists/list-a15-article",
+        "locator": "POST /api/articles"
+      },
+      {
+        "id": "lists/list-a16-article",
+        "locator": "POST /api/articles"
+      },
+      {
+        "id": "lists/list-a17-article",
+        "locator": "POST /api/articles"
+      },
+      {
+        "id": "lists/list-a18-article",
+        "locator": "POST /api/articles"
+      },
+      {
+        "id": "lists/list-a19-article",
+        "locator": "POST /api/articles"
+      },
+      {
+        "id": "lists/list-a20-article",
+        "locator": "POST /api/articles"
+      },
+      {
+        "id": "lists/list-a21-article",
+        "locator": "POST /api/articles"
+      },
+      {
+        "id": "lists/list-04-by-author-default-page",
+        "locator": "GET /api/articles?author=lena_{{uid}}"
+      },
+      {
+        "id": "lists/list-05-by-author-offset-1",
+        "locator": "GET /api/articles?author=lena_{{uid}}&offset=1"
+      },
+      {
+        "id": "lists/list-06-by-author-offset-20",
+        "locator": "GET /api/articles?author=lena_{{uid}}&offset=20"
+      },
+      {
+        "id": "lists/list-07-by-author-limit-30",
+        "locator": "GET /api/articles?author=lena_{{uid}}&limit=30"
+      },
+      {
+        "id": "lists/list-08-by-tag-default-page",
+        "locator": "GET /api/articles?tag=lst{{uid}}"
+      },
+      {
+        "id": "lists/list-09-all-default-page",
+        "locator": "GET /api/articles"
+      },
+      {
+        "id": "lists/list-10-feed-default-page",
+        "locator": "GET /api/articles/feed"
+      },
+      {
+        "id": "lists/list-11-feed-offset-20",
+        "locator": "GET /api/articles/feed?offset=20"
+      },
+      {
+        "id": "lists/cmt-01-comment",
+        "locator": "POST /api/articles/{{slug_lst21}}/comments"
+      },
+      {
+        "id": "lists/cmt-02-comment",
+        "locator": "POST /api/articles/{{slug_lst21}}/comments"
+      },
+      {
+        "id": "lists/cmt-03-comment",
+        "locator": "POST /api/articles/{{slug_lst21}}/comments"
+      },
+      {
+        "id": "lists/cmt-04-list",
+        "locator": "GET /api/articles/{{slug_lst21}}/comments"
+      },
+      {
+        "id": "lists/cmt-05-list-signed-in",
+        "locator": "GET /api/articles/{{slug_lst21}}/comments"
       },
       {
         "id": "probe/articles-01-setup-register/body-empty-object-body-is",
@@ -2233,6 +2405,121 @@
         "note": "probe (field-wrong-type): user.username has the wrong type"
       },
       {
+        "id": "probe/edges-cors-04-preflight-delete-article/unknown-id-resource-id-that-does-not-exist",
+        "locator": "OPTIONS /api/articles/rwa-does-not-exist-0",
+        "note": "probe (unknown-id): resource id that does not exist"
+      },
+      {
+        "id": "probe/edges-cors-04-preflight-delete-article/unknown-id-resource-id-is-a-negative-number",
+        "locator": "OPTIONS /api/articles/-1",
+        "note": "probe (unknown-id): resource id is a negative number"
+      },
+      {
+        "id": "probe/lists-list-03-reader-follows-writer/auth-missing-no-authorization-header",
+        "locator": "POST /api/profiles/lena_{{uid}}/follow",
+        "note": "probe (auth-missing): no Authorization header"
+      },
+      {
+        "id": "probe/lists-list-03-reader-follows-writer/auth-garbage-authorization-is-a-malformed-token",
+        "locator": "POST /api/profiles/lena_{{uid}}/follow",
+        "note": "probe (auth-garbage): Authorization is a malformed token"
+      },
+      {
+        "id": "probe/lists-list-03-reader-follows-writer/auth-wrong-scheme-authorization-uses-the-scheme-bearer",
+        "locator": "POST /api/profiles/lena_{{uid}}/follow",
+        "note": "probe (auth-wrong-scheme): Authorization uses the scheme Bearer"
+      },
+      {
+        "id": "probe/lists-list-03-reader-follows-writer/unknown-id-resource-id-that-does-not-exist",
+        "locator": "POST /api/profiles/lena_rwa-does-not-exist-0/follow",
+        "note": "probe (unknown-id): resource id that does not exist"
+      },
+      {
+        "id": "probe/lists-list-03-reader-follows-writer/unknown-id-resource-id-is-a-negative-number",
+        "locator": "POST /api/profiles/lena_-1/follow",
+        "note": "probe (unknown-id): resource id is a negative number"
+      },
+      {
+        "id": "probe/lists-cmt-01-comment/auth-missing-no-authorization-header",
+        "locator": "POST /api/articles/{{slug_lst21}}/comments",
+        "note": "probe (auth-missing): no Authorization header"
+      },
+      {
+        "id": "probe/lists-cmt-01-comment/auth-garbage-authorization-is-a-malformed-token",
+        "locator": "POST /api/articles/{{slug_lst21}}/comments",
+        "note": "probe (auth-garbage): Authorization is a malformed token"
+      },
+      {
+        "id": "probe/lists-cmt-01-comment/auth-wrong-scheme-authorization-uses-the-scheme-bearer",
+        "locator": "POST /api/articles/{{slug_lst21}}/comments",
+        "note": "probe (auth-wrong-scheme): Authorization uses the scheme Bearer"
+      },
+      {
+        "id": "probe/lists-cmt-01-comment/body-empty-object-body-is",
+        "locator": "POST /api/articles/{{slug_lst21}}/comments",
+        "note": "probe (body-empty-object): body is {}"
+      },
+      {
+        "id": "probe/lists-cmt-01-comment/body-bad-json-body-is-not-valid-json",
+        "locator": "POST /api/articles/{{slug_lst21}}/comments",
+        "note": "probe (body-bad-json): body is not valid JSON"
+      },
+      {
+        "id": "probe/lists-cmt-01-comment/body-null-body-is-null",
+        "locator": "POST /api/articles/{{slug_lst21}}/comments",
+        "note": "probe (body-null): body is null"
+      },
+      {
+        "id": "probe/lists-cmt-01-comment/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+        "locator": "POST /api/articles/{{slug_lst21}}/comments",
+        "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
+        "id": "probe/lists-cmt-01-comment/body-no-content-type-sent-without-content-type",
+        "locator": "POST /api/articles/{{slug_lst21}}/comments",
+        "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
+        "id": "probe/lists-cmt-01-comment/media-type-unsupported-json-body-sent-as-text-plain",
+        "locator": "POST /api/articles/{{slug_lst21}}/comments",
+        "note": "probe (media-type-unsupported): JSON body sent as text/plain"
+      },
+      {
+        "id": "probe/lists-cmt-04-list/unknown-id-resource-id-that-does-not-exist",
+        "locator": "GET /api/articles/rwa-does-not-exist-0/comments",
+        "note": "probe (unknown-id): resource id that does not exist"
+      },
+      {
+        "id": "probe/lists-cmt-04-list/unknown-id-resource-id-is-a-negative-number",
+        "locator": "GET /api/articles/-1/comments",
+        "note": "probe (unknown-id): resource id is a negative number"
+      },
+      {
+        "id": "probe/lists-cmt-04-list/pagination-limit-0",
+        "locator": "GET /api/articles/{{slug_lst21}}/comments?limit=0",
+        "note": "probe (pagination): limit=0"
+      },
+      {
+        "id": "probe/lists-cmt-04-list/pagination-limit-1",
+        "locator": "GET /api/articles/{{slug_lst21}}/comments?limit=-1",
+        "note": "probe (pagination): limit=-1"
+      },
+      {
+        "id": "probe/lists-cmt-04-list/pagination-limit-abc",
+        "locator": "GET /api/articles/{{slug_lst21}}/comments?limit=abc",
+        "note": "probe (pagination): limit=abc"
+      },
+      {
+        "id": "probe/lists-cmt-04-list/pagination-limit-1000000",
+        "locator": "GET /api/articles/{{slug_lst21}}/comments?limit=1000000",
+        "note": "probe (pagination): limit=1000000"
+      },
+      {
+        "id": "probe/lists-cmt-04-list/pagination-offset-1",
+        "locator": "GET /api/articles/{{slug_lst21}}/comments?offset=-1",
+        "note": "probe (pagination): offset=-1"
+      },
+      {
         "id": "probe/unknown-route",
         "locator": "GET /rwa-unknown-route",
         "note": "probe (unknown-route): route that does not exist"
@@ -2520,6 +2807,21 @@
         "id": "permission:PUT /api/users",
         "locator": "PUT /api/users",
         "note": "roles: anon, other-user, as-written"
+      },
+      {
+        "id": "permission:POST /api/profiles/lena_{{uid}}/follow",
+        "locator": "POST /api/profiles/lena_{{uid}}/follow",
+        "note": "roles: anon, other-user, as-written"
+      },
+      {
+        "id": "permission:POST /api/articles/{{slug_lst21}}/comments",
+        "locator": "POST /api/articles/{{slug_lst21}}/comments",
+        "note": "roles: anon, other-user, as-written"
+      },
+      {
+        "id": "permission:GET /api/articles/{{slug_lst21}}/comments",
+        "locator": "GET /api/articles/{{slug_lst21}}/comments",
+        "note": "roles: anon, other-user, as-written"
       }
     ]
   },
@@ -2527,7 +2829,7 @@
     "status": "measured",
     "method": "laravel was run 2 times from a clean reset with the same corpus and run id; the runs were compared with the same comparators",
     "runs": 2,
-    "total": 479,
+    "total": 545,
     "differing": 0,
     "note": "No request differed between runs of the original: the normalisation is sufficient for this corpus."
   },
@@ -4732,6 +5034,436 @@
       "metrics": {
         "oldStatus": 422,
         "newStatus": 422,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/cors-01-preflight-create-article",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 204,
+        "newStatus": 204,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/cors-02-preflight-login",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 204,
+        "newStatus": 204,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/cors-03-preflight-update-user",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 204,
+        "newStatus": 204,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/cors-04-preflight-delete-article",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 204,
+        "newStatus": 204,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/cors-05-options-without-preflight-headers",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "edges/cors-06-simple-get-with-origin",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-01-register-writer",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-02-register-reader",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-03-reader-follows-writer",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-a01-article",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-a02-article",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-a03-article",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-a04-article",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-a05-article",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-a06-article",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-a07-article",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-a08-article",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-a09-article",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-a10-article",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-a11-article",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-a12-article",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-a13-article",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-a14-article",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-a15-article",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-a16-article",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-a17-article",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-a18-article",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-a19-article",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-a20-article",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-a21-article",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-04-by-author-default-page",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-05-by-author-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-06-by-author-offset-20",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-07-by-author-limit-30",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-08-by-tag-default-page",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-09-all-default-page",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-10-feed-default-page",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/list-11-feed-offset-20",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/cmt-01-comment",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/cmt-02-comment",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/cmt-03-comment",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 201,
+        "newStatus": 201,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/cmt-04-list",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "lists/cmt-05-list-signed-in",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
         "findings": []
       }
     },
@@ -7536,6 +8268,236 @@
       }
     },
     {
+      "id": "probe/edges-cors-04-preflight-delete-article/unknown-id-resource-id-that-does-not-exist",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 204,
+        "newStatus": 204,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/edges-cors-04-preflight-delete-article/unknown-id-resource-id-is-a-negative-number",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 204,
+        "newStatus": 204,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/lists-list-03-reader-follows-writer/auth-missing-no-authorization-header",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/lists-list-03-reader-follows-writer/auth-garbage-authorization-is-a-malformed-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/lists-list-03-reader-follows-writer/auth-wrong-scheme-authorization-uses-the-scheme-bearer",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/lists-list-03-reader-follows-writer/unknown-id-resource-id-that-does-not-exist",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/lists-list-03-reader-follows-writer/unknown-id-resource-id-is-a-negative-number",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/lists-cmt-01-comment/auth-missing-no-authorization-header",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/lists-cmt-01-comment/auth-garbage-authorization-is-a-malformed-token",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/lists-cmt-01-comment/auth-wrong-scheme-authorization-uses-the-scheme-bearer",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 401,
+        "newStatus": 401,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/lists-cmt-01-comment/body-empty-object-body-is",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/lists-cmt-01-comment/body-bad-json-body-is-not-valid-json",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/lists-cmt-01-comment/body-null-body-is-null",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/lists-cmt-01-comment/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/lists-cmt-01-comment/body-no-content-type-sent-without-content-type",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/lists-cmt-01-comment/media-type-unsupported-json-body-sent-as-text-plain",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/lists-cmt-04-list/unknown-id-resource-id-that-does-not-exist",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/lists-cmt-04-list/unknown-id-resource-id-is-a-negative-number",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/lists-cmt-04-list/pagination-limit-0",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/lists-cmt-04-list/pagination-limit-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/lists-cmt-04-list/pagination-limit-abc",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/lists-cmt-04-list/pagination-limit-1000000",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "probe/lists-cmt-04-list/pagination-offset-1",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
       "id": "probe/unknown-route",
       "status": "pass",
       "iterations": 1,
@@ -7551,13 +8513,13 @@
       "iterations": 1,
       "metrics": {
         "old": {
-          "raw": 23,
-          "live": 23,
+          "raw": 25,
+          "live": 25,
           "softDeleted": 0
         },
         "new": {
-          "raw": 23,
-          "live": 23,
+          "raw": 25,
+          "live": 25,
           "softDeleted": 0
         },
         "findings": []
@@ -7569,13 +8531,13 @@
       "iterations": 1,
       "metrics": {
         "old": {
-          "raw": 4,
-          "live": 4,
+          "raw": 25,
+          "live": 25,
           "softDeleted": 0
         },
         "new": {
-          "raw": 4,
-          "live": 4,
+          "raw": 25,
+          "live": 25,
           "softDeleted": 0
         },
         "findings": []
@@ -7587,13 +8549,13 @@
       "iterations": 1,
       "metrics": {
         "old": {
-          "raw": 2,
-          "live": 1,
+          "raw": 5,
+          "live": 4,
           "softDeleted": 1
         },
         "new": {
-          "raw": 2,
-          "live": 1,
+          "raw": 5,
+          "live": 4,
           "softDeleted": 1
         },
         "findings": []
@@ -7605,13 +8567,13 @@
       "iterations": 1,
       "metrics": {
         "old": {
-          "raw": 1,
-          "live": 1,
+          "raw": 2,
+          "live": 2,
           "softDeleted": 0
         },
         "new": {
-          "raw": 1,
-          "live": 1,
+          "raw": 2,
+          "live": 2,
           "softDeleted": 0
         },
         "findings": []
@@ -7641,13 +8603,13 @@
       "iterations": 1,
       "metrics": {
         "old": {
-          "raw": 7,
-          "live": 7,
+          "raw": 8,
+          "live": 8,
           "softDeleted": 0
         },
         "new": {
-          "raw": 7,
-          "live": 7,
+          "raw": 8,
+          "live": 8,
           "softDeleted": 0
         },
         "findings": []
@@ -8783,11 +9745,77 @@
         },
         "findings": []
       }
+    },
+    {
+      "id": "permission:POST /api/profiles/lena_{{uid}}/follow",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 401,
+            "new": 401
+          },
+          "other-user": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:POST /api/articles/{{slug_lst21}}/comments",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 401,
+            "new": 401
+          },
+          "other-user": {
+            "old": 201,
+            "new": 201
+          },
+          "as-written": {
+            "old": 201,
+            "new": 201
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "id": "permission:GET /api/articles/{{slug_lst21}}/comments",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "cells": {
+          "anon": {
+            "old": 200,
+            "new": 200
+          },
+          "other-user": {
+            "old": 200,
+            "new": 200
+          },
+          "as-written": {
+            "old": 200,
+            "new": 200
+          }
+        },
+        "findings": []
+      }
     }
   ],
   "summary": {
-    "total": 537,
-    "pass": 537,
+    "total": 606,
+    "pass": 606,
     "candidate": 0,
     "close": 0,
     "fail": 0,
@@ -8810,7 +9838,7 @@
   "environment": {
     "tools": {
       "node": "v22.24.0",
-      "rewrite-anything": "0.4.0",
+      "rewrite-anything": "0.5.1",
       "old": "laravel (http://127.0.0.1:18101)",
       "new": "express (http://127.0.0.1:18102)"
     }

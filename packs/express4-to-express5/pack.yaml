@@ -35,4 +35,6 @@ commands:
 # proof:
 #   report: ../../examples/api-express4-to-express5/results/proof-report.v0.json
 #   board: ../../examples/api-express4-to-express5/results/report.html
-proof: {}
+proof:
+  report: ../../examples/api-express4-to-express5/results/proof-report.v0.json
+  board: ../../examples/api-express4-to-express5/results/report.html

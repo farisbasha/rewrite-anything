@@ -1,0 +1,116 @@
+{
+  "schema": "rewrite-anything/seeded-defects@0",
+  "pair": "express4->express5",
+  "mutants": [
+    {
+      "id": "baseline-unmodified",
+      "defect": "no defect (the run must stay green; a finding here is flakiness)",
+      "expectedCaught": false,
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    },
+    {
+      "id": "query-getter-not-copied",
+      "defect": "req.query keeps Express 5's read-only getter: xss-clean, express-mongo-sanitize and validate() cannot assign it",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET / anonymously: express4 rejected (404), express5 error (500)",
+      "findings": 142,
+      "top": [
+        "GET / anonymously: express4 rejected (404), express5 error (500)",
+        "GET / with the credentials the corpus uses: express4 rejected (404), express5 error (500)",
+        "GET /v1/docs anonymously: express4 rejected (404), express5 error (500)",
+        "GET /v1/docs with the credentials the corpus uses: express4 rejected (404), express5 error (500)"
+      ]
+    },
+    {
+      "id": "query-parser-simple",
+      "defect": "the query parser stays at Express 5's default 'simple' (no qs objects or arrays)",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /v1/users: error body wording differs (status 400)",
+      "findings": 3,
+      "top": [
+        "GET /v1/users: error body wording differs (status 400)",
+        "GET /v1/users: error body wording differs (status 400)",
+        "GET /v1/users: error body wording differs (status 400)"
+      ]
+    },
+    {
+      "id": "body-not-defaulted",
+      "defect": "req.body stays undefined when body-parser 2 parsed nothing (Express 4's parsers set {})",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /v1/auth/login returns 500 on express5; express4 returns 400",
+      "findings": 6,
+      "top": [
+        "POST /v1/auth/login returns 500 on express5; express4 returns 400",
+        "POST /v1/auth/register returns 500 on express5; express4 returns 400",
+        "POST /v1/auth/register returns 500 on express5; express4 returns 400",
+        "POST /v1/auth/logout returns 500 on express5; express4 returns 400"
+      ]
+    },
+    {
+      "id": "urlencoded-extended-dropped",
+      "defect": "express.urlencoded() without { extended: true }: Express 5 defaults to the simple parser",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /v1/auth/login: error body wording differs (status 400)",
+      "findings": 1,
+      "top": [
+        "POST /v1/auth/login: error body wording differs (status 400)"
+      ]
+    },
+    {
+      "id": "options-wildcard-misses-root",
+      "defect": "the '*' OPTIONS route becomes '/*splat' (the migration guide's first form), which no longer matches '/'",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /v1/users/%E0%A4%A: error body wording differs (status 400)",
+      "findings": 1,
+      "top": [
+        "GET /v1/users/%E0%A4%A: error body wording differs (status 400)"
+      ]
+    },
+    {
+      "id": "send-status-signature",
+      "defect": "createUser answers with the Express 4 signature res.send(status, body)",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /v1/users: express5 adds field(s) `results[5]` that express4 does not return",
+      "findings": 7,
+      "top": [
+        "GET /v1/users: express5 adds field(s) `results[5]` that express4 does not return",
+        "GET /v1/users: value of `totalResults` differs",
+        "GET /V1/USERS: express5 adds field(s) `results[5]` that express4 does not return",
+        "GET /V1/USERS: value of `totalResults` differs"
+      ]
+    },
+    {
+      "id": "req-param-kept",
+      "defect": "getUser reads req.param('userId'), removed in Express 5",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /v1/users/{{id_dora}} as admin: express4 allowed (200), express5 error (500)",
+      "findings": 18,
+      "top": [
+        "GET /v1/users/{{id_dora}} as admin: express4 allowed (200), express5 error (500)",
+        "GET /v1/users/{{id_dora}} with the credentials the corpus uses: express4 allowed (200), express5 error (500)",
+        "GET /v1/users/{{id_fay}} as admin: express4 allowed (200), express5 error (500)",
+        "GET /v1/users/{{id_fay}} with the credentials the corpus uses: express4 allowed (200), express5 error (500)"
+      ]
+    },
+    {
+      "id": "catch-async-dropped",
+      "defect": "getUser loses its catchAsync wrapper, so its rejections reach Express directly",
+      "expectedCaught": false,
+      "missReason": "Express 5 passes a rejected promise from a handler to next(err), so the rejection reaches the same errorConverter and errorHandler that catchAsync called: the answers are the same.",
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    }
+  ]
+}

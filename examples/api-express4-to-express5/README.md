@@ -7,8 +7,9 @@ The original is [hagopj13/node-express-boilerplate](https://github.com/hagopj13/
 `179ae84efec61b14206d0305d941daed6c6d07f9` (MIT, Hagop Jamkojian): users and auth over MongoDB with Mongoose, JWT through
 Passport, Joi validation, helmet, xss-clean, express-mongo-sanitize, compression, cors and nodemailer.
 
-Hosted run [51351046897](https://github.com/farisbasha/rewrite-anything/actions/runs/51351046897) on branch `express5-port`
-(port tree `5b2a5fce`), GitHub-hosted ubuntu, node 22.24.0, express 5.3.0, MongoDB 5.0.31. A run on a branch never writes the
+Hosted run [51354823539](https://github.com/farisbasha/rewrite-anything/actions/runs/51354823539) on branch `express5-port`
+(port tree `5b2a5fce`, the same tree as run 51351046897, which also passed 359 of 359 before the rig's readiness check changed),
+GitHub-hosted ubuntu, node 22.24.0, express 5.3.0, MongoDB 5.0.31. A run on a branch never writes the
 ledger.
 
 | old | new | items passing | findings (high / medium / low) | noise floor |

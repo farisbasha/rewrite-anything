@@ -1,0 +1,49 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "mongoose-to-prisma",
+  "original": {
+    "repo": "https://github.com/gothinkster/node-express-realworld-example-app",
+    "sha": "ba04b70c31af81ca7935096740a6e083563b3a4a"
+  },
+  "kind": "prove",
+  "mode": "api",
+  "surface": "api",
+  "recorded": "2026-12-23T15:44:11.497Z",
+  "result": "pass",
+  "run": {
+    "id": "51367784212",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/51367784212",
+    "workflow": "API proof (hosted)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "e06d33cab873e7f28314df08e167952f6732dedd"
+  },
+  "port": {
+    "sha": "e06d33cab873e7f28314df08e167952f6732dedd",
+    "tree": "3207d673b31a31e2d72e0b9ea31f8e04eef57815"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "5e5858e3b271dd1a39b439ce4e81df872be4c52d570aa8b7537ec7b226216357",
+    "verdict": "pass",
+    "generated": "2026-12-23T15:41:08.043Z"
+  },
+  "stack": [
+    {
+      "id": "node",
+      "version": "22.24.0"
+    },
+    {
+      "id": "prisma",
+      "version": "6.19.3"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:5e5858e3b271dd1a39b439ce4e81df872be4c52d570aa8b7537ec7b226216357"
+  },
+  "waivers": 0
+}

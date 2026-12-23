@@ -26,6 +26,7 @@ import {
   image,
   eventTypes,
 } from './primitives';
+import { unionFirstMatch } from './messages';
 
 export const createApiKeySchema = z.object({
   name: name(50),
@@ -49,7 +50,7 @@ export const createTeamSchema = z.object({
   name: teamName,
 });
 
-export const updateAccountSchema = z.union([
+export const updateAccountSchema = unionFirstMatch([
   z.object({
     email,
   }),
@@ -66,7 +67,7 @@ export const updatePasswordSchema = z.object({
   newPassword: password,
 });
 
-export const userJoinSchema = z.union([
+export const userJoinSchema = unionFirstMatch([
   z.object({
     team: teamName,
     slug,
@@ -83,7 +84,7 @@ export const resetPasswordSchema = z.object({
   token,
 });
 
-export const inviteViaEmailSchema = z.union([
+export const inviteViaEmailSchema = unionFirstMatch([
   z.object({
     email,
     role,

@@ -10,7 +10,7 @@ import Modal from '../shared/Modal';
 import { defaultHeaders } from '@/lib/common';
 import { useFormik } from 'formik';
 import { z } from 'zod';
-import { createApiKeySchema } from '@/lib/zod';
+import { createApiKeySchema, fieldErrors } from '@/lib/zod';
 
 const NewAPIKey = ({
   team,
@@ -61,7 +61,7 @@ const CreateAPIKeyForm = ({
       try {
         createApiKeySchema.parse(values);
       } catch (error: any) {
-        return error.formErrors.fieldErrors;
+        return fieldErrors(error);
       }
     },
     onSubmit: async (values) => {

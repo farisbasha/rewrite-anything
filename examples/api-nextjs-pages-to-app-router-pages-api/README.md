@@ -35,6 +35,16 @@ node scripts/api-proof/mutants.mjs examples/api-nextjs-pages-to-app-router-pages
 
 Needs Docker; a first run builds two images of about 3.4 GB each.
 
+## Validation library
+
+The original validates request bodies with zod 3; the port runs zod 4.6.7 (zod 3 has an open advisory with no 3.x fix). The
+schemas in `port/lib/zod` are the original's, and `port/lib/zod/messages.ts` keeps zod 3's behaviour where the answers depend on
+it: zod 3's default wording ("Required", "Expected object, received null", "Invalid input"), zod 3's union rule (the first option
+that got past its type checks names the error), checks skipped after a type error, zod 3's email pattern and a URL check that does
+not trim. A differential run of both libraries over 160,445 inputs to the 26 schemas gave the same `Validation Error` message,
+parsed value and form field errors for every input. `port/lib/zod/zod3-answers.json` keeps 2,047 of those answers from the
+original, and `cd port && npm ci && node lib/zod/check-zod3-answers.mjs` checks the port against them (2,047 of 2,047 on zod 4.6.7).
+
 ## Result
 
 See [packs/nextjs-pages-to-app-router/proof/README.md](../../packs/nextjs-pages-to-app-router/proof/README.md), section "Second path".

@@ -4,3 +4,4 @@ node_modules
 .next
 out
 eslint.config.cjs
+lib/zod/zod3-answers.json

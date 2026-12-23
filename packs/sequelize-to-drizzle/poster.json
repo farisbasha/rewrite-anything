@@ -1,0 +1,7 @@
+{
+  "title": "Sequelize to Drizzle ORM",
+  "subtitle": "Replay one request corpus on the Sequelize original and the Drizzle port, then diff every response and the database rows and schema.",
+  "from": { "label": "Sequelize" },
+  "to": { "label": "Drizzle ORM" },
+  "status": "experimental"
+}

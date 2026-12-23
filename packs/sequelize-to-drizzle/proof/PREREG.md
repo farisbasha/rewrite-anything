@@ -130,3 +130,9 @@ states count: they are where ports differ. -->
 ## Amendments
 
 <!-- Empty until the port starts. Each change after that: date, what changed, why. Never change a criterion to fit a result. -->
+
+1. 23 Dec 2026, after the scored defect run 51390621608: the prediction "tags of an article read with an ORDER BY name
+   ... caught" was wrong. The original's `getTagList()` join already comes back in name order (the `orm/` answers of
+   the original list `alpha`, `mid`, `zeta` after a create that sent `zeta`, `alpha`, `mid`), so the planted ORDER BY
+   changes no answer on this data. The row stays in DEFECTS.md as missed with this reason; the prediction table above
+   is unchanged.

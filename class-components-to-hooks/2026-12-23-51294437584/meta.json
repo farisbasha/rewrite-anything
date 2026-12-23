@@ -1,0 +1,65 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "class-components-to-hooks",
+  "kind": "prove",
+  "mode": "web",
+  "surface": "web",
+  "recorded": "2026-12-23T09:53:27.545Z",
+  "result": "pass",
+  "run": {
+    "id": "51294437584",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/51294437584",
+    "workflow": "Web proof (hosted)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "7ab819ceefcf33d2d5fdf6a3cd6f594d176dacb2"
+  },
+  "port": {
+    "sha": "7ab819ceefcf33d2d5fdf6a3cd6f594d176dacb2",
+    "tree": "ae049ab103b1d33df7adb6d445b4e1308f85884d"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "5f8a694d0d7913b7cf72df23732331771a66ffbff87cf5cd1c93cb831f8551d4",
+    "verdict": "pass",
+    "generated": "2026-12-23T09:46:22.847Z"
+  },
+  "stack": [
+    {
+      "id": "react",
+      "version": "16.14.0"
+    },
+    {
+      "id": "react-redux",
+      "version": "5.1.2"
+    },
+    {
+      "id": "react-router",
+      "version": "4.3.1"
+    },
+    {
+      "id": "react-scripts",
+      "version": "1.1.1"
+    },
+    {
+      "id": "chrome",
+      "version": "Google Chrome 159.0.8154.58"
+    },
+    {
+      "id": "node",
+      "version": "v22.24.0"
+    },
+    {
+      "id": "runner",
+      "version": "ubuntu26 20261214.36.1"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:5f8a694d0d7913b7cf72df23732331771a66ffbff87cf5cd1c93cb831f8551d4"
+  },
+  "waivers": 0
+}

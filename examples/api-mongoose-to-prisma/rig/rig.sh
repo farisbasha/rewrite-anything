@@ -46,11 +46,12 @@ start_db() {
     done
     echo "mongodb (old) not ready" >&2; return 1
   fi
+  # mongosh throws on rs.status() before rs.initiate (NotYetInitialized), hence the try
   docker run -d --name "rwa-mp-db-new" --network $NET --tmpfs /data/db "$MONGO_NEW_IMAGE" \
     mongod --replSet rs0 --bind_ip_all >/dev/null
   for i in $(seq 1 60); do
     if docker exec rwa-mp-db-new mongosh --quiet --eval \
-      "rs.status().ok || rs.initiate({_id: 'rs0', members: [{_id: 0, host: 'rwa-mp-db-new:27017'}]}).ok" \
+      "let r; try { r = rs.status().ok } catch (e) { r = rs.initiate({_id: 'rs0', members: [{_id: 0, host: 'rwa-mp-db-new:27017'}]}).ok } r" \
       2>/dev/null | grep -q '^1$'; then break; fi
     sleep 1
   done

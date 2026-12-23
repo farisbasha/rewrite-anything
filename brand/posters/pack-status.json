@@ -51,6 +51,7 @@
     "react-vite-to-nextjs",
     "redux-to-zustand",
     "remix-to-react-router7",
+    "sequelize-to-drizzle",
     "spring-to-axum",
     "spring-to-fastapi",
     "spring-to-go",

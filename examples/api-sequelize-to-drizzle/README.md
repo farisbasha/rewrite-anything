@@ -8,9 +8,10 @@ machine. Pack: [packs/sequelize-to-drizzle](../../packs/sequelize-to-drizzle).
 |---|---|---|---|---|
 | Express 5 + Sequelize 6.37 + pg + Postgres 17 (Node 22) | the same Express 5 app + Drizzle ORM 0.45.4 + pg + Postgres 17 (Node 22), same schema | 754 of 754 (verdict `pass`) | 0 / 0 / 0 (22 waived, see below) | 0 of 721 requests differ between two runs of the original |
 
-The numbers are from the hosted branch run 51390670055 (port and judge at 61c1e39b); the first port run 51388913103
-(`--noise-runs 0`) gave the same 754 of 754. The scout run 51386609961, the original on both sides, gave 754 of 754
-with a noise floor of 0 of 721 before the port existed. `results/` holds the report of the run that backs the ledger.
+The numbers are from the ledger run 51400929920 from `main` (port and judge at 0e13a477; entry
+`sequelize-to-drizzle/2026-12-23-51400929920`), whose report is in `results/`. The branch runs before the merge gave
+the same: 51390670055 (with the noise run) and 51388913103 (`--noise-runs 0`). The scout run 51386609961, the original
+on both sides, gave 754 of 754 with a noise floor of 0 of 721 before the port existed.
 
 ## What is compared
 

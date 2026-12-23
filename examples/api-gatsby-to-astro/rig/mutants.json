@@ -22,8 +22,8 @@
       "id": "a-sitemap-no-tags",
       "defect": "/tags/ is missing from the sitemap.",
       "file": "astro.config.mjs",
-      "old": "sitemap({ filter: (page) => !/\\/404\\/?$/.test(new URL(page).pathname) })",
-      "new": "sitemap({ filter: (page) => !/\\/404\\/?$/.test(new URL(page).pathname) && new URL(page).pathname !== '/tags/' })",
+      "old": "sitemap({ filter: (page) => !/\\/404\\/?$/.test(new URL(page).pathname), changefreq",
+      "new": "sitemap({ filter: (page) => !/\\/404\\/?$/.test(new URL(page).pathname) && new URL(page).pathname !== '/tags/', changefreq",
       "expectedCaught": true
     },
     {

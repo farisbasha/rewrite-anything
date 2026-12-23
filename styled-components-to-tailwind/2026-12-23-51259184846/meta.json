@@ -1,0 +1,65 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "styled-components-to-tailwind",
+  "original": {
+    "repo": "https://github.com/react-boilerplate/react-boilerplate-cra-template",
+    "sha": "535c85448e4fba15a3099dcd079fabf554050329"
+  },
+  "kind": "prove",
+  "mode": "web",
+  "surface": "web",
+  "recorded": "2026-12-23T06:01:52.730Z",
+  "result": "pass",
+  "run": {
+    "id": "51259184846",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/51259184846",
+    "workflow": "Web proof (hosted)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "f478a1414854fc804eaaba0c1008bd16a624308e"
+  },
+  "port": {
+    "sha": "f478a1414854fc804eaaba0c1008bd16a624308e",
+    "tree": "e323b2581b9ea645d2fa1e01ef34223286dd4ead"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "c1f6db7b3874e7029225fcd15ba6d0480a4cd2e4538254426d7bd002e6d76e03",
+    "verdict": "pass",
+    "generated": "2026-12-23T06:00:50.874Z"
+  },
+  "stack": [
+    {
+      "id": "tailwindcss",
+      "version": "3.4.19"
+    },
+    {
+      "id": "react",
+      "version": "18.2.0"
+    },
+    {
+      "id": "react-scripts",
+      "version": "5.0.1"
+    },
+    {
+      "id": "chrome",
+      "version": "Google Chrome 159.0.8154.58"
+    },
+    {
+      "id": "node",
+      "version": "v22.24.0"
+    },
+    {
+      "id": "runner",
+      "version": "ubuntu26 20261214.36.1"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:c1f6db7b3874e7029225fcd15ba6d0480a4cd2e4538254426d7bd002e6d76e03"
+  },
+  "waivers": 0
+}

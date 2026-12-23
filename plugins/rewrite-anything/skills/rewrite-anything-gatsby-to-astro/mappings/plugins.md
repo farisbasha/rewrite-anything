@@ -2,7 +2,7 @@
 when: phase=port|fix, mode=app
 level: should
 check: review
-evidence: https://docs.astro.build/en/guides/integrations-guide/sitemap/ ("`sitemap-index.xml` links to all the numbered sitemap files"; "needs to know your site's deployed URL"); https://docs.astro.build/en/recipes/rss/ ("Set the `content` key on `rss.items` to provide the full content of a post as HTML"); https://docs.astro.build/en/guides/migrate-to-astro/from-gatsby/ ("You may find it useful to install some of Astro's optional integrations"); packs/gatsby-to-nextjs/mappings/original-behaviour.md (keep.06, keep.07)
+evidence: packs/gatsby-to-astro/proof/PORT-LOG.md (entries 5, 8); https://docs.astro.build/en/guides/integrations-guide/sitemap/ ("`sitemap-index.xml` links to all the numbered sitemap files"; "needs to know your site's deployed URL"); https://docs.astro.build/en/recipes/rss/ ("Set the `content` key on `rss.items` to provide the full content of a post as HTML"); https://docs.astro.build/en/guides/migrate-to-astro/from-gatsby/ ("You may find it useful to install some of Astro's optional integrations"); packs/gatsby-to-nextjs/mappings/original-behaviour.md (keep.06, keep.07)
 ---
 # Gatsby plugins to Astro integrations
 
@@ -14,3 +14,4 @@ evidence: https://docs.astro.build/en/guides/integrations-guide/sitemap/ ("`site
 | plugins.04 | `gatsby-plugin-manifest` (icons resized at build, `?v=<md5>` in the head links) | A static `manifest.webmanifest` and icons in `public/`, or an endpoint that writes them | No official integration; keep the icon addresses the head links name. |
 | plugins.05 | `gatsby-plugin-sass` with CSS modules | Import the same `.module.scss` files with `sass` installed; check how the module exports kebab-case class names before reading them as `styles.fooBar` | Gatsby exported them in camelCase; Next.js kept them as written and every lookup was `undefined` (gatsby-to-nextjs/pages.10). |
 | plugins.06 | `gatsby-plugin-google-gtag`, analytics plugins | The vendor's snippet in the layout's `<head>`, `is:inline` | No plugin layer; the snippet runs as written. |
+| plugins.07 | `gatsby-transformer-remark` with its remark plugins | Add `@astrojs/markdown-remark` to the dependencies before using `markdown.remarkPlugins` | Astro 7 builds markdown with Sätteri by default and stops with an error asking for `@astrojs/markdown-remark` when remark plugins are configured. |

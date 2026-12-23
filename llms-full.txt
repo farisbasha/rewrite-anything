@@ -2088,12 +2088,12 @@ Ids are short; the full id is `gatsby-to-astro/<id>`. Cite them in your mapping 
 |---|---|---|---|
 | [checklists/done-when.md](checklists/done-when.md) | prove, signoff | all | `done-when.*` (5) |
 | [checklists/per-unit.md](checklists/per-unit.md) | port, fix | all | `per-unit.*` (6) |
-| [checklists/pre-port.md](checklists/pre-port.md) | plan, scaffold | all | `pre-port.*` (7) |
+| [checklists/pre-port.md](checklists/pre-port.md) | plan, scaffold | all | `pre-port.*` (8) |
 | [mappings/data-layer.md](mappings/data-layer.md) | port, fix | data | `data.*` (7) |
-| [mappings/pages-and-routing.md](mappings/pages-and-routing.md) | port, fix | routing, head, browser APIs, env | `pages.*` (9) |
-| [mappings/islands.md](mappings/islands.md) | port, fix | components | `islands.*` (6) |
-| [mappings/images.md](mappings/images.md) | port, fix | images | `images.*` (4) |
-| [mappings/plugins.md](mappings/plugins.md) | port, fix | sitemap, feed, mdx, manifest, styles | `plugins.*` (6) |
+| [mappings/pages-and-routing.md](mappings/pages-and-routing.md) | port, fix | routing, head, browser APIs, env | `pages.*` (11) |
+| [mappings/islands.md](mappings/islands.md) | port, fix | components | `islands.*` (7) |
+| [mappings/images.md](mappings/images.md) | port, fix | images | `images.*` (7) |
+| [mappings/plugins.md](mappings/plugins.md) | port, fix | sitemap, feed, mdx, manifest, styles | `plugins.*` (7) |
 
 ---
 

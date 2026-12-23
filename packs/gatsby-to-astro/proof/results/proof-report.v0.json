@@ -1,6 +1,6 @@
 {
   "schema": "rewrite-anything/proof-report@0",
-  "generated": "2026-12-22T21:28:04.293Z",
+  "generated": "2026-12-23T00:29:04.463Z",
   "tool": {
     "name": "rewrite-anything",
     "version": "0.5.1"
@@ -431,14 +431,14 @@
         "surfaceClusterPx": 0,
         "structure": {
           "verdict": "fail",
-          "coverage": 0.86,
-          "matched": 19,
-          "missing": 3,
+          "coverage": 0.91,
+          "matched": 20,
+          "missing": 2,
           "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
-            "boxSize": 0.026666666666666616,
+            "boxSize": 0.00012033694344160129,
             "color": 0,
             "typeScale": 0
           }
@@ -448,7 +448,6 @@
       "reasons": [
         "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
         "structure, missing: image is in the original but not in the port",
-        "structure, missing: box is in the original but not in the port",
         "structure, extra: link \"\" is in the port but not in the original",
         "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
       ]
@@ -464,14 +463,14 @@
         "surfaceClusterPx": 0,
         "structure": {
           "verdict": "fail",
-          "coverage": 0.9,
-          "matched": 27,
-          "missing": 3,
+          "coverage": 0.93,
+          "matched": 28,
+          "missing": 2,
           "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
-            "boxSize": 0.026666666666666616,
+            "boxSize": 0,
             "color": 0,
             "typeScale": 0
           }
@@ -481,9 +480,8 @@
       "reasons": [
         "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
         "structure, missing: image is in the original but not in the port",
-        "structure, missing: box is in the original but not in the port",
         "structure, extra: link \"\" is in the port but not in the original",
-        "structure, state: \"Design Inspiration\" is current: page in the original and not set in the port"
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
       ]
     },
     {
@@ -497,14 +495,14 @@
         "surfaceClusterPx": 0,
         "structure": {
           "verdict": "fail",
-          "coverage": 0.91,
-          "matched": 31,
-          "missing": 3,
+          "coverage": 0.94,
+          "matched": 32,
+          "missing": 2,
           "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
-            "boxSize": 0.026666666666666616,
+            "boxSize": 0,
             "color": 0,
             "typeScale": 0
           }
@@ -514,9 +512,8 @@
       "reasons": [
         "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
         "structure, missing: image is in the original but not in the port",
-        "structure, missing: box is in the original but not in the port",
         "structure, extra: link \"\" is in the port but not in the original",
-        "structure, state: \"John Doe\" is current: page in the original and not set in the port"
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
       ]
     },
     {
@@ -530,14 +527,14 @@
         "surfaceClusterPx": 0,
         "structure": {
           "verdict": "fail",
-          "coverage": 0.88,
-          "matched": 21,
-          "missing": 3,
+          "coverage": 0.92,
+          "matched": 22,
+          "missing": 2,
           "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
-            "boxSize": 0.026666666666666616,
+            "boxSize": 0,
             "color": 0,
             "typeScale": 0
           }
@@ -545,11 +542,10 @@
         "console": "pass"
       },
       "reasons": [
-        "structure, missing: accessibility label \"Navigated to John Doe\" (visually hidden in the original) is not in the port",
         "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
         "structure, missing: image is in the original but not in the port",
-        "structure, missing: box is in the original but not in the port",
-        "structure, extra: link \"\" is in the port but not in the original"
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
       ]
     },
     {
@@ -563,14 +559,14 @@
         "surfaceClusterPx": 0,
         "structure": {
           "verdict": "fail",
-          "coverage": 0.88,
-          "matched": 21,
-          "missing": 3,
+          "coverage": 0.92,
+          "matched": 22,
+          "missing": 2,
           "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
-            "boxSize": 0.026666666666666616,
+            "boxSize": 0,
             "color": 0,
             "typeScale": 0
           }
@@ -580,7 +576,6 @@
       "reasons": [
         "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
         "structure, missing: image is in the original but not in the port",
-        "structure, missing: box is in the original but not in the port",
         "structure, extra: link \"\" is in the port but not in the original",
         "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
       ]
@@ -596,14 +591,14 @@
         "surfaceClusterPx": 0,
         "structure": {
           "verdict": "fail",
-          "coverage": 0.84,
-          "matched": 16,
-          "missing": 3,
+          "coverage": 0.89,
+          "matched": 17,
+          "missing": 2,
           "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
-            "boxSize": 0.026666666666666616,
+            "boxSize": 0,
             "color": 0,
             "typeScale": 0
           }
@@ -613,7 +608,6 @@
       "reasons": [
         "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
         "structure, missing: image is in the original but not in the port",
-        "structure, missing: box is in the original but not in the port",
         "structure, extra: link \"\" is in the port but not in the original",
         "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
       ]
@@ -629,15 +623,15 @@
         "surfaceClusterPx": 0,
         "structure": {
           "verdict": "fail",
-          "coverage": 0.86,
-          "matched": 19,
-          "missing": 3,
-          "extra": 0,
+          "coverage": 0.91,
+          "matched": 20,
+          "missing": 2,
+          "extra": 1,
           "worst": {
-            "position": 389.70032181191806,
+            "position": 0.03125,
             "textSize": 0,
-            "boxSize": 0.9608492263404103,
-            "color": 4.137375918251552,
+            "boxSize": 0.00007196833393308122,
+            "color": 0.49887001786595475,
             "typeScale": 0
           }
         },
@@ -646,9 +640,8 @@
       "reasons": [
         "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
         "structure, missing: image is in the original but not in the port",
-        "structure, missing: box is in the original but not in the port",
-        "structure, order: \"\" appears in a different reading order",
-        "structure, position: \"\" is left by 640.8 dp than in the original",
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)",
         "replica: 1106 px differ, more than the budget of 0 px"
       ]
     },
@@ -663,15 +656,15 @@
         "surfaceClusterPx": 0,
         "structure": {
           "verdict": "fail",
-          "coverage": 0.86,
-          "matched": 19,
-          "missing": 3,
-          "extra": 0,
+          "coverage": 0.91,
+          "matched": 20,
+          "missing": 2,
+          "extra": 1,
           "worst": {
-            "position": 459.70108855680616,
+            "position": 0.828125,
             "textSize": 0,
-            "boxSize": 0.9608492263404103,
-            "color": 83.5812463111178,
+            "boxSize": 0.0019071608492263747,
+            "color": 0,
             "typeScale": 0
           }
         },
@@ -680,9 +673,8 @@
       "reasons": [
         "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
         "structure, missing: image is in the original but not in the port",
-        "structure, missing: box is in the original but not in the port",
-        "structure, order: \"\" appears in a different reading order",
-        "structure, position: \"\" is left by 640.8 dp than in the original",
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)",
         "replica: ink match 96.71% < 98.5%"
       ]
     },
@@ -725,10 +717,10 @@
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
-          "verdict": "fail",
-          "coverage": 0.86,
-          "matched": 6,
-          "missing": 1,
+          "verdict": "pass",
+          "coverage": 1,
+          "matched": 7,
+          "missing": 0,
           "extra": 0,
           "worst": {
             "position": 0,
@@ -741,8 +733,6 @@
         "console": "pass"
       },
       "reasons": [
-        "structure, missing: accessibility label \"Navigated to Perfecting the Art of Pe...\" (visually hidden in the original) is not in the port",
-        "structure, missing: link \"\" is in the original but not in the port",
         "replica: 4101 px differ, more than the budget of 0 px"
       ]
     },
@@ -786,14 +776,14 @@
         "surfaceClusterPx": 0,
         "structure": {
           "verdict": "fail",
-          "coverage": 0.88,
-          "matched": 22,
-          "missing": 3,
+          "coverage": 0.92,
+          "matched": 23,
+          "missing": 2,
           "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
-            "boxSize": 0.026666666666666616,
+            "boxSize": 0,
             "color": 0,
             "typeScale": 0
           }
@@ -803,7 +793,6 @@
       "reasons": [
         "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
         "structure, missing: image is in the original but not in the port",
-        "structure, missing: box is in the original but not in the port",
         "structure, extra: link \"\" is in the port but not in the original",
         "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
       ]
@@ -819,14 +808,14 @@
         "surfaceClusterPx": 0,
         "structure": {
           "verdict": "fail",
-          "coverage": 0.88,
-          "matched": 22,
-          "missing": 3,
+          "coverage": 0.92,
+          "matched": 23,
+          "missing": 2,
           "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
-            "boxSize": 0.026666666666666616,
+            "boxSize": 0,
             "color": 0,
             "typeScale": 0
           }
@@ -834,11 +823,10 @@
         "console": "pass"
       },
       "reasons": [
-        "structure, missing: accessibility label \"Navigated to Linotype\" (visually hidden in the original) is not in the port",
         "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
         "structure, missing: image is in the original but not in the port",
-        "structure, missing: box is in the original but not in the port",
-        "structure, extra: link \"\" is in the port but not in the original"
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
       ]
     },
     {
@@ -852,14 +840,14 @@
         "surfaceClusterPx": 0,
         "structure": {
           "verdict": "fail",
-          "coverage": 0.9,
-          "matched": 27,
-          "missing": 3,
+          "coverage": 0.93,
+          "matched": 28,
+          "missing": 2,
           "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
-            "boxSize": 0.026666666666666616,
+            "boxSize": 0.0001930129318664653,
             "color": 0,
             "typeScale": 0
           }
@@ -869,7 +857,6 @@
       "reasons": [
         "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
         "structure, missing: image is in the original but not in the port",
-        "structure, missing: box is in the original but not in the port",
         "structure, extra: link \"\" is in the port but not in the original",
         "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)",
         "replica: 9 px differ, more than the budget of 0 px"
@@ -886,14 +873,14 @@
         "surfaceClusterPx": 0,
         "structure": {
           "verdict": "fail",
-          "coverage": 0.91,
-          "matched": 31,
-          "missing": 3,
+          "coverage": 0.94,
+          "matched": 32,
+          "missing": 2,
           "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
-            "boxSize": 0.026666666666666616,
+            "boxSize": 0,
             "color": 0,
             "typeScale": 0
           }
@@ -903,9 +890,8 @@
       "reasons": [
         "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
         "structure, missing: image is in the original but not in the port",
-        "structure, missing: box is in the original but not in the port",
         "structure, extra: link \"\" is in the port but not in the original",
-        "structure, state: \"John Doe\" is current: page in the original and not set in the port"
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
       ]
     },
     {
@@ -948,14 +934,14 @@
         "surfaceClusterPx": 0,
         "structure": {
           "verdict": "fail",
-          "coverage": 0.86,
-          "matched": 18,
-          "missing": 3,
+          "coverage": 0.9,
+          "matched": 19,
+          "missing": 2,
           "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
-            "boxSize": 0.026666666666666616,
+            "boxSize": 0.00012033694344160129,
             "color": 0,
             "typeScale": 0
           }
@@ -965,7 +951,6 @@
       "reasons": [
         "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
         "structure, missing: image is in the original but not in the port",
-        "structure, missing: box is in the original but not in the port",
         "structure, extra: link \"\" is in the port but not in the original",
         "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
       ]
@@ -981,14 +966,14 @@
         "surfaceClusterPx": 0,
         "structure": {
           "verdict": "fail",
-          "coverage": 0.84,
-          "matched": 16,
-          "missing": 3,
+          "coverage": 0.89,
+          "matched": 17,
+          "missing": 2,
           "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
-            "boxSize": 0.026666666666666616,
+            "boxSize": 0,
             "color": 0,
             "typeScale": 0
           }
@@ -998,9 +983,8 @@
       "reasons": [
         "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
         "structure, missing: image is in the original but not in the port",
-        "structure, missing: box is in the original but not in the port",
         "structure, extra: link \"\" is in the port but not in the original",
-        "structure, state: \"Design Inspiration\" is current: page in the original and not set in the port"
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
       ]
     },
     {
@@ -1014,14 +998,14 @@
         "surfaceClusterPx": 0,
         "structure": {
           "verdict": "fail",
-          "coverage": 0.85,
-          "matched": 17,
-          "missing": 3,
+          "coverage": 0.9,
+          "matched": 18,
+          "missing": 2,
           "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
-            "boxSize": 0.026666666666666616,
+            "boxSize": 0,
             "color": 0,
             "typeScale": 0
           }
@@ -1031,9 +1015,8 @@
       "reasons": [
         "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
         "structure, missing: image is in the original but not in the port",
-        "structure, missing: box is in the original but not in the port",
         "structure, extra: link \"\" is in the port but not in the original",
-        "structure, state: \"John Doe\" is current: page in the original and not set in the port"
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
       ]
     },
     {
@@ -1047,14 +1030,14 @@
         "surfaceClusterPx": 0,
         "structure": {
           "verdict": "fail",
-          "coverage": 0.85,
-          "matched": 17,
-          "missing": 3,
+          "coverage": 0.9,
+          "matched": 18,
+          "missing": 2,
           "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
-            "boxSize": 0.026666666666666616,
+            "boxSize": 0,
             "color": 0,
             "typeScale": 0
           }
@@ -1062,11 +1045,10 @@
         "console": "pass"
       },
       "reasons": [
-        "structure, missing: accessibility label \"Navigated to John Doe\" (visually hidden in the original) is not in the port",
         "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
         "structure, missing: image is in the original but not in the port",
-        "structure, missing: box is in the original but not in the port",
-        "structure, extra: link \"\" is in the port but not in the original"
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
       ]
     },
     {
@@ -1080,14 +1062,14 @@
         "surfaceClusterPx": 0,
         "structure": {
           "verdict": "fail",
-          "coverage": 0.85,
-          "matched": 17,
-          "missing": 3,
+          "coverage": 0.9,
+          "matched": 18,
+          "missing": 2,
           "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
-            "boxSize": 0.026666666666666616,
+            "boxSize": 0,
             "color": 0,
             "typeScale": 0
           }
@@ -1097,7 +1079,6 @@
       "reasons": [
         "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
         "structure, missing: image is in the original but not in the port",
-        "structure, missing: box is in the original but not in the port",
         "structure, extra: link \"\" is in the port but not in the original",
         "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
       ]
@@ -1113,14 +1094,14 @@
         "surfaceClusterPx": 0,
         "structure": {
           "verdict": "fail",
-          "coverage": 0.83,
-          "matched": 15,
-          "missing": 3,
+          "coverage": 0.89,
+          "matched": 16,
+          "missing": 2,
           "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
-            "boxSize": 0.026666666666666616,
+            "boxSize": 0,
             "color": 0,
             "typeScale": 0
           }
@@ -1130,7 +1111,6 @@
       "reasons": [
         "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
         "structure, missing: image is in the original but not in the port",
-        "structure, missing: box is in the original but not in the port",
         "structure, extra: link \"\" is in the port but not in the original",
         "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
       ]
@@ -1146,14 +1126,14 @@
         "surfaceClusterPx": 0,
         "structure": {
           "verdict": "fail",
-          "coverage": 0.83,
-          "matched": 15,
-          "missing": 3,
+          "coverage": 0.89,
+          "matched": 16,
+          "missing": 2,
           "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
-            "boxSize": 0.026666666666666616,
+            "boxSize": 0,
             "color": 0,
             "typeScale": 0
           }
@@ -1163,7 +1143,6 @@
       "reasons": [
         "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
         "structure, missing: image is in the original but not in the port",
-        "structure, missing: box is in the original but not in the port",
         "structure, extra: link \"\" is in the port but not in the original",
         "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
       ]
@@ -1179,14 +1158,14 @@
         "surfaceClusterPx": 0,
         "structure": {
           "verdict": "fail",
-          "coverage": 0.83,
-          "matched": 15,
-          "missing": 3,
+          "coverage": 0.89,
+          "matched": 16,
+          "missing": 2,
           "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
-            "boxSize": 0.026666666666666616,
+            "boxSize": 0,
             "color": 0,
             "typeScale": 0
           }
@@ -1196,7 +1175,6 @@
       "reasons": [
         "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
         "structure, missing: image is in the original but not in the port",
-        "structure, missing: box is in the original but not in the port",
         "structure, extra: link \"\" is in the port but not in the original",
         "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
       ]
@@ -1240,10 +1218,10 @@
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
-          "verdict": "fail",
-          "coverage": 0.86,
-          "matched": 6,
-          "missing": 1,
+          "verdict": "pass",
+          "coverage": 1,
+          "matched": 7,
+          "missing": 0,
           "extra": 0,
           "worst": {
             "position": 0,
@@ -1256,8 +1234,6 @@
         "console": "pass"
       },
       "reasons": [
-        "structure, missing: accessibility label \"Navigated to Perfecting the Art of Pe...\" (visually hidden in the original) is not in the port",
-        "structure, missing: link \"\" is in the original but not in the port",
         "replica: 1064 px differ, more than the budget of 0 px"
       ]
     },
@@ -1301,14 +1277,14 @@
         "surfaceClusterPx": 0,
         "structure": {
           "verdict": "fail",
-          "coverage": 0.85,
-          "matched": 17,
-          "missing": 3,
+          "coverage": 0.9,
+          "matched": 18,
+          "missing": 2,
           "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
-            "boxSize": 0.026666666666666616,
+            "boxSize": 0,
             "color": 0,
             "typeScale": 0
           }
@@ -1318,7 +1294,6 @@
       "reasons": [
         "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
         "structure, missing: image is in the original but not in the port",
-        "structure, missing: box is in the original but not in the port",
         "structure, extra: link \"\" is in the port but not in the original",
         "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
       ]
@@ -1334,14 +1309,14 @@
         "surfaceClusterPx": 0,
         "structure": {
           "verdict": "fail",
-          "coverage": 0.85,
-          "matched": 17,
-          "missing": 3,
+          "coverage": 0.9,
+          "matched": 18,
+          "missing": 2,
           "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
-            "boxSize": 0.026666666666666616,
+            "boxSize": 0,
             "color": 0,
             "typeScale": 0
           }
@@ -1349,11 +1324,10 @@
         "console": "pass"
       },
       "reasons": [
-        "structure, missing: accessibility label \"Navigated to Linotype\" (visually hidden in the original) is not in the port",
         "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
         "structure, missing: image is in the original but not in the port",
-        "structure, missing: box is in the original but not in the port",
-        "structure, extra: link \"\" is in the port but not in the original"
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
       ]
     },
     {
@@ -1367,14 +1341,14 @@
         "surfaceClusterPx": 0,
         "structure": {
           "verdict": "fail",
-          "coverage": 0.86,
-          "matched": 18,
-          "missing": 3,
+          "coverage": 0.9,
+          "matched": 19,
+          "missing": 2,
           "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
-            "boxSize": 0.026666666666666616,
+            "boxSize": 0.00014438348252965305,
             "color": 0,
             "typeScale": 0
           }
@@ -1384,7 +1358,6 @@
       "reasons": [
         "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
         "structure, missing: image is in the original but not in the port",
-        "structure, missing: box is in the original but not in the port",
         "structure, extra: link \"\" is in the port but not in the original",
         "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
       ]
@@ -1400,14 +1373,14 @@
         "surfaceClusterPx": 0,
         "structure": {
           "verdict": "fail",
-          "coverage": 0.85,
-          "matched": 17,
-          "missing": 3,
+          "coverage": 0.9,
+          "matched": 18,
+          "missing": 2,
           "extra": 1,
           "worst": {
             "position": 0,
             "textSize": 0,
-            "boxSize": 0.026666666666666616,
+            "boxSize": 0,
             "color": 0,
             "typeScale": 0
           }
@@ -1417,9 +1390,8 @@
       "reasons": [
         "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
         "structure, missing: image is in the original but not in the port",
-        "structure, missing: box is in the original but not in the port",
         "structure, extra: link \"\" is in the port but not in the original",
-        "structure, state: \"John Doe\" is current: page in the original and not set in the port"
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
       ]
     },
     {

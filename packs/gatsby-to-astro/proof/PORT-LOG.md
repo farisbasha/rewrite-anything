@@ -61,3 +61,42 @@ The lumen blog (Gatsby 5.14.6, `e112818`) to Astro 7.5 as a static site. Written
     links to the current page, which Gatsby's Link writes on every such link (now added by the layout, run 51176269542).
     The remaining pixel failures are the post images (another encoder and other widths than gatsby-plugin-sharp) and the image link
     gatsby-remark-images adds around each markdown image (`linkImagesToOriginal`), not ported.
+15. Hosted run [51176269542](https://github.com/farisbasha/rewrite-anything/actions/runs/51176269542) (`aria-current`): still
+    0 of 32; the `aria-current` findings are gone. Three more causes found in its findings: (a) on the two pages with an image in
+    the first viewport, the original has a link around the image (gatsby-remark-images' `linkImagesToOriginal`, on by default)
+    and the port has none, so the matcher paired the original's image link with the port's avatar link and reported the whole
+    page out of order (390 and 460 dp); (b) the avatar's border was drawn on the `<img>`, where the original draws it on the
+    wrapper that GatsbyImage gives its `className` (the original's style `.photo { ... img { ... } }` is written for a wrapper);
+    (c) the route announcer (entry 13). Ported: the image link, written around the rendered `<img>` by a small component
+    (`components/markdown/Markdown.astro`) because Astro resolves image addresses after the markdown plugins -> images.08; the
+    avatar class on the `<picture>` (`pictureAttributes`) with the image filling it -> images.07; a live region and an inline
+    script that say "Navigated to <first h1>" when the page was reached by a link of the same site, never on a direct load or a
+    reload, as Gatsby's RouteAnnouncer does after a client-side navigation -> pages.11 (rewritten: it said not to add one).
+16. `mutants.sh` stopped after 8 of the 10 defects in run
+    [51167417588](https://github.com/farisbasha/rewrite-anything/actions/runs/51167417588): `w-island-static` leaves the home page
+    without a theme switch, so the capture's `click: button` found nothing and the script (`set -e`) ended. The script now writes a
+    `capture-error` (or `build-error`) row with the end of the log and goes on, and its first row is the unchanged port (`none`), the
+    baseline every defect is scored against (DEFECTS.md). The ten defects are unchanged.
+17. Hosted run [51205082803](https://github.com/farisbasha/rewrite-anything/actions/runs/51205082803) (`59a3df3`): **0 of 32**
+    (report in `results/`). Structure passes 8 of 32 (it passed 6): the announcer, the image links and the avatar border
+    findings are gone; what fails is the avatar markup on the 12 states with the sidebar, on both viewports (images.07, known
+    difference). Pixels pass 21 of 32 (phone 12, desktop 9): the four post states on both viewports and the two pages on the
+    desktop differ inside the re-encoded markdown photograph (images.09, known difference), and the desktop tag list differs by
+    9 px of text anti-aliasing in the counts, cause not confirmed. Console: 32 of 32. The states that pass structure are the four
+    post states (no sidebar), and each shows the photograph, so no state passes both.
+
+## Turned into rules
+
+- islands.07: from entry 2
+- islands.05: from entry 3
+- pre-port.08: from entry 4
+- plugins.07: from entry 5
+- images.05: from entry 6
+- pages.10: from entry 7
+- plugins.05: from entry 8
+- images.06: from entries 10 and 11
+- images.07: from entries 12 and 15
+- pages.11: from entries 13 and 15
+- pages.04: from entry 14
+- images.08: from entry 15
+- images.09: from entry 17

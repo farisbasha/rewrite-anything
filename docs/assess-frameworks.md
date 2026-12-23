@@ -54,7 +54,7 @@ The effort numbers are counts times constants (see the note printed with them), 
   marked `heuristic` with an unknown route (`?Name`).
 - TypeScript path aliases other than `@/` and `~/` are not resolved, so `componentFile` may be empty.
 - Files over 400 KB, and anything under `node_modules`, `.next`, `dist`, `build`, test and story files, are skipped.
-
+- React Router 7 Framework Mode reads `app/routes.ts`. `flatRoutes()` is reported as a warning and is not expanded.
 ## Use the discovery as an API corpus (importer)
 
 `rwa routes --requests` prints a corpus source you can paste into `rewrite-anything.api.json`

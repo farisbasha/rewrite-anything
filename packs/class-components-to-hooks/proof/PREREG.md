@@ -129,3 +129,14 @@ page load and an empty `localStorage`; signed-in states sign in through the form
   `seeded-in-effect` gets no state: the effect copies the same values right after the first paint, so no settled page differs, and it
   is expected to stay missed. The pass criteria are unchanged; if the original does not show what a row says, the row is reported
   as not covering its target, as `editor-invalid` was.
+- 23 December 2026 (third amendment, after the branch runs, before any further flow change):
+  branch proof run 51274059046 passed 48 of 48, and the screenshots of the original match the rows `settings-reopened` and
+  `profile-to-own`. The row `login-to-register` does not: the original's sign-up form shows the email and password typed on the
+  sign-in form, not an empty form, so the prediction was wrong and the state does not separate `login-unload-dropped` (planted-defect
+  run 51274067307: missed, 0 px). The likely reason, not traced: after `LOGIN_PAGE_UNLOADED` the `auth` slice has no `email` or
+  `password`, the fields get `value={undefined}`, and React leaves an input whose value prop becomes undefined with the text it has.
+  The row stays as it is (it shows what the original does). One state is added, 25 x 2 = 50 results:
+
+  | Id | How it is reached | What the original should show | Targets |
+  |---|---|---|---|
+  | login-error-to-register | load `/login`, sign in with a wrong password (as `login-invalid`), follow "Need an account?" | the sign-up form without the error line, if the unload re-renders Register from the emptied slice (`errors` gone); if Register is not re-rendered the error line stays and the state does not separate the defect | `login-unload-dropped` (the error line would stay) |

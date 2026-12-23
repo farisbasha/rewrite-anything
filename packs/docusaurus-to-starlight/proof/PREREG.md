@@ -208,3 +208,19 @@ below.
 ## Amendments
 
 <!-- Empty until the port starts. Each change after that: date, what changed, why. Never change a criterion to fit a result. -->
+
+1. **23 December 2026, after the port's first web run was started (51394487154) and before any content-proof comparison had
+   run.** (a) The blog feeds (`/blog/rss.xml`, `/blog/atom.xml`, `/blog/feed.json`) embed each post as the theme renders it (for
+   Docusaurus: its hashed class names, Prism's token spans and the heading anchors). For the reason the pages are reduced to facts,
+   the HTML inside `content:encoded`, `<content type="html">` and `content_html` is reduced by the same page facts; every other part
+   of a feed is still compared whole. (b) The address list (`examples/testing-library-docs/urls.json`, 207 addresses, written by
+   `addresses.mjs` from the original's build) also holds `/opensearch.xml` and `/search`, which the original's build answers
+   (Algolia's search page and its OpenSearch description), and two unknown addresses for the 404 page. (c) The page facts also list
+   each embedded frame (`<iframe>`: address and title), which the list above had left out: a post embeds a CodeSandbox. Each is a
+   stricter or equal comparison, the same for both sides.
+2. **23 December 2026, scout run 51389613367 (the original against itself, hosted).** Phone: 19 of 19 states give the same
+   pixels in two captures. Desktop: a 61 x 36 px region at x = 888 differs between the two captures of the original on the three
+   short pages whose footer is on the first screen (blog-post, recipes-sidebar, not-found): the footer's GitHub star button, a live
+   count loaded by `buttons.js`. The workflow's noise floor took it ("noise: desktop-1280/original captures differ"), and the
+   original passed itself 38 of 38 with no waiver. The cause is outside the setup's control (a live count on github.com); kept as
+   is and named here.

@@ -11,7 +11,7 @@ import type { ApiResponse } from 'types';
 
 import { AccessControl } from '../shared/AccessControl';
 import { z } from 'zod';
-import { updateTeamSchema } from '@/lib/zod';
+import { updateTeamSchema, fieldErrors } from '@/lib/zod';
 import useTeams from 'hooks/useTeams';
 
 const TeamSettings = ({ team }: { team: Team }) => {
@@ -31,7 +31,7 @@ const TeamSettings = ({ team }: { team: Team }) => {
       try {
         updateTeamSchema.parse(values);
       } catch (error: any) {
-        return error.formErrors.fieldErrors;
+        return fieldErrors(error);
       }
     },
     onSubmit: async (values) => {

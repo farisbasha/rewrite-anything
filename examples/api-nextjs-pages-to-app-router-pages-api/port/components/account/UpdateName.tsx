@@ -9,7 +9,7 @@ import { defaultHeaders } from '@/lib/common';
 import { User } from '@prisma/client';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
-import { updateAccountSchema } from '@/lib/zod';
+import { updateAccountSchema, fieldErrors } from '@/lib/zod';
 
 const UpdateName = ({ user }: { user: Partial<User> }) => {
   const { t } = useTranslation('common');
@@ -26,7 +26,7 @@ const UpdateName = ({ user }: { user: Partial<User> }) => {
       try {
         updateAccountSchema.parse(values);
       } catch (error: any) {
-        return error.formErrors.fieldErrors;
+        return fieldErrors(error);
       }
     },
     onSubmit: async (values) => {

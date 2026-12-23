@@ -112,6 +112,22 @@ describe('plan', () => {
     }
   });
 
+  it('a Node server with Mongoose is offered the packs that start from mongoose', () => {
+    const app = copy('fastify');
+    const pkgFile = path.join(app, 'package.json');
+    const pkg = readJson(pkgFile);
+    pkg.dependencies = { ...pkg.dependencies, mongoose: '4.4.10' };
+    fs.writeFileSync(pkgFile, JSON.stringify(pkg, null, 2));
+    const [withMongoose] = detectStacks(app).stacks;
+    assert.ok(withMongoose.features.includes('mongoose'));
+    assert.ok(packSources(withMongoose).includes('mongoose'));
+    // the Express fixture already depends on mongoose
+    assert.ok(detectStacks(fx('express')).stacks[0].features.includes('mongoose'));
+    const [plain] = detectStacks(fx('fastify')).stacks;
+    assert.ok(!plain.features.includes('mongoose'));
+    assert.ok(!packSources(plain).includes('mongoose'));
+  });
+
   it('a Next.js app with API routes gets app, web and api targets with packs and exact commands', () => {
     const plan = buildPlan(detectStacks(fx('nextjs')));
     const s = plan.stacks[0];

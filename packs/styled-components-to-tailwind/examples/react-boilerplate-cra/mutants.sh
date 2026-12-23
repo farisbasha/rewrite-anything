@@ -20,6 +20,11 @@ if [ ! -d "$orig/original-a" ] || [ ! -d "$orig/original-b" ]; then
   "$root/scripts/web-proof/capture.sh" "$here" "$work/original-dist" original "$work/original-captures"
 fi
 mkdir -p "$work/mutants"
+# the proof's mock API, on the port web-proof.json names, for every capture below (capture.sh starts it the same way for the proof)
+node "$here/mock-api/server.mjs" "$(node -p 'require(process.argv[1]).mockApi.port' "$here/web-proof.json")" >/dev/null 2>&1 &
+mock_pid=$!
+trap 'kill "$mock_pid" 2>/dev/null || true' EXIT
+sleep 1
 subflow() { node -e 'const f=require(process.argv[1]);const want=process.argv.slice(3);f.states=f.states.filter(s=>want.includes(s.name));require("fs").writeFileSync(process.argv[2],JSON.stringify(f))' "$here/flow.json" "$@"; }
 
 verdict() {
@@ -48,14 +53,14 @@ PY
   node "$RWA" web capture "$dir/dist" --flow "$dir/flow.json" --device "$device" --console --out "$dir/out" >/dev/null 2>&1 || true
   local s p q c
   # each verdict is read from a file: a large report piped from stdout can arrive cut at 64 KiB
-  node "$RWA" web compare "$orig/original-a" "$dir/out" --flow "$dir/flow.json" --noise "$orig/original-a,$orig/original-b" --out "$dir/structural.json" >/dev/null 2>&1 || true
-  node "$RWA" web compare "$orig/original-a" "$dir/out" --flow "$dir/flow.json" --pixel --device "$device" --tolerant --out "$dir/pixel.json" >/dev/null 2>&1 || true
-  node "$RWA" web compare "$orig/original-a" "$dir/out" --flow "$dir/flow.json" --pixel --device "$device" --noise "$orig/original-a,$orig/original-b" --out "$dir/pixel-strict.json" >/dev/null 2>&1 || true
-  s=$(verdict < "$dir/structural.json" 2>/dev/null || echo error)
-  p=$(verdict < "$dir/pixel.json" 2>/dev/null || echo error)
-  q=$(verdict < "$dir/pixel-strict.json" 2>/dev/null || echo error)
-  node "$RWA" web console "$orig/original-a" "$dir/out" --flow "$dir/flow.json" --out "$dir/console.json" >/dev/null 2>&1 || true
-  c=$(verdict < "$dir/console.json" 2>/dev/null || echo error)
+  node "$RWA" web compare "$orig/original-a" "$dir/out" --flow "$dir/flow.json" --noise "$orig/original-a,$orig/original-b" --out "$dir/cmp-structural.json" >/dev/null 2>&1 || true
+  node "$RWA" web compare "$orig/original-a" "$dir/out" --flow "$dir/flow.json" --pixel --device "$device" --tolerant --out "$dir/cmp-pixel.json" >/dev/null 2>&1 || true
+  node "$RWA" web compare "$orig/original-a" "$dir/out" --flow "$dir/flow.json" --pixel --device "$device" --noise "$orig/original-a,$orig/original-b" --out "$dir/cmp-pixel-strict.json" >/dev/null 2>&1 || true
+  s=$(verdict < "$dir/cmp-structural.json" 2>/dev/null || echo error)
+  p=$(verdict < "$dir/cmp-pixel.json" 2>/dev/null || echo error)
+  q=$(verdict < "$dir/cmp-pixel-strict.json" 2>/dev/null || echo error)
+  node "$RWA" web console "$orig/original-a" "$dir/out" --flow "$dir/flow.json" --out "$dir/cmp-console.json" >/dev/null 2>&1 || true
+  c=$(verdict < "$dir/cmp-console.json" 2>/dev/null || echo error)
   printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$name" "$states" "$s" "$p" "$q" "$c" | tee -a "$work/mutants/results.tsv"
 }
 

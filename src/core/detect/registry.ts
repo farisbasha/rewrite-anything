@@ -9,6 +9,7 @@ import { axum } from './detectors/axum.js';
 import { backbone } from './detectors/backbone.js';
 import { codeigniter } from './detectors/codeigniter.js';
 import { django } from './detectors/django.js';
+import { docusaurus } from './detectors/docusaurus.js';
 import { echo } from './detectors/echo.js';
 import { ember } from './detectors/ember.js';
 import { expo } from './detectors/expo.js';
@@ -75,6 +76,7 @@ for (const d of [
   nuxt,
   nuxt2,
   gatsby,
+  docusaurus,
   remix,
   sveltekit,
   angular,

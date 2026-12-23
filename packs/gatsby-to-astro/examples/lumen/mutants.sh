@@ -64,7 +64,7 @@ mutate w-per-page src/lib/site.ts 'const limit = config.feedLimit ?? 1;' 'const 
 mutate w-date-format src/components/feed/feed.tsx $'              year: "numeric",\n              month: "long",\n            })}' $'              year: "numeric",\n              month: "short",\n            })}'
 mutate w-no-tags src/components/post/Post.astro '{tags && tagSlugs && <PostTags tags={tags} tagSlugs={tagSlugs} />}' ''
 mutate w-prev-enabled src/components/pagination/pagination.tsx '[styles.disable]: !hasPrevPage,' '[styles.disable]: false,'
-mutate w-avatar-square src/components/sidebar-author/sidebar-author.module.scss $'    display: inline-block;\n    border-radius: 50%;' $'    display: inline-block;'
+mutate w-avatar-square src/components/sidebar-author/sidebar-author.module.scss $'    display: inline-block;\n    border-radius: 50%;\n    height: $photo-size;\n    width: $photo-size;\n    @include mixins.margin-bottom(0);\n\n    img {\n      border-radius: 50%;\n    }' $'    display: inline-block;\n    height: $photo-size;\n    width: $photo-size;\n    @include mixins.margin-bottom(0);'
 mutate w-theme-not-kept src/hooks/use-theme.ts '      window.localStorage.setItem(themeAtomKey, JSON.stringify(next));' ''
 mutate w-default-404 package.json '"build": "astro build"' '"build": "rm src/pages/404.astro && astro build"'
 mutate w-tags-by-count src/lib/site.ts '.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))' '.sort(([, a], [, b]) => b - a)'

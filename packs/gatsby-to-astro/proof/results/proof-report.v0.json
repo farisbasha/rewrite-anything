@@ -1,6 +1,6 @@
 {
   "schema": "rewrite-anything/proof-report@0",
-  "generated": "2026-12-23T00:29:04.463Z",
+  "generated": "2026-12-23T08:23:09.743Z",
   "tool": {
     "name": "rewrite-anything",
     "version": "0.5.1"
@@ -35,7 +35,7 @@
   },
   "corpus": {
     "kind": "states",
-    "count": 32,
+    "count": 34,
     "items": [
       {
         "id": "categories@desktop-1280",
@@ -86,6 +86,11 @@
         "id": "post-by-link@desktop-1280",
         "locator": "/",
         "note": "client-side navigation from the index to a post by its title"
+      },
+      {
+        "id": "post-footer@desktop-1280",
+        "locator": "/posts/a-brief-history-of-typography",
+        "note": "the post scrolled to its end by four page-down key presses (the last ones stop at the bottom on both devices): the date, the three tags and the author line (PREREG amendment 1)"
       },
       {
         "id": "post-no-tags@desktop-1280",
@@ -168,6 +173,11 @@
         "note": "client-side navigation from the index to a post by its title"
       },
       {
+        "id": "post-footer@galaxy-a22-5g",
+        "locator": "/posts/a-brief-history-of-typography",
+        "note": "the post scrolled to its end by four page-down key presses (the last ones stop at the bottom on both devices): the date, the three tags and the author line (PREREG amendment 1)"
+      },
+      {
         "id": "post-no-tags@galaxy-a22-5g",
         "locator": "/posts/the-origins-of-social-stationery-lettering",
         "note": "a post without tags: the tag list is not drawn"
@@ -204,7 +214,7 @@
     "method": "The original was captured twice in the same browser; the two captures were compared with the replica check and, for the structure, with the noise pairs that set its tolerances.",
     "runs": 2,
     "captures": 2,
-    "pairs": 16,
+    "pairs": 17,
     "mode": "same-browser",
     "worstInkMatch": 100,
     "worstClusterPx": 0,
@@ -260,6 +270,11 @@
         "worstClusterPx": 0
       },
       {
+        "id": "post-footer@desktop-1280",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0
+      },
+      {
         "id": "post-no-tags@desktop-1280",
         "worstInkMatch": 100,
         "worstClusterPx": 0
@@ -340,6 +355,11 @@
         "worstClusterPx": 0
       },
       {
+        "id": "post-footer@galaxy-a22-5g",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0
+      },
+      {
         "id": "post-no-tags@galaxy-a22-5g",
         "worstInkMatch": 100,
         "worstClusterPx": 0
@@ -372,7 +392,7 @@
     ],
     "thresholds": {
       "pixelBudgetPx": 0,
-      "structureNoiseRuns": 64
+      "structureNoiseRuns": 68
     },
     "note": "The original differs from itself by at most 0 px in any state and viewport, which is the pixel budget of the replica check (strict: any differing pixel in the port is a real signal)."
   },
@@ -438,7 +458,7 @@
           "worst": {
             "position": 0,
             "textSize": 0,
-            "boxSize": 0.00012033694344160129,
+            "boxSize": 0,
             "color": 0,
             "typeScale": 0
           }
@@ -617,8 +637,8 @@
       "status": "fail",
       "iterations": 1,
       "metrics": {
-        "inkMatch": 99.66,
-        "diffPx": 1106,
+        "inkMatch": 100,
+        "diffPx": 1,
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
@@ -628,42 +648,9 @@
           "missing": 2,
           "extra": 1,
           "worst": {
-            "position": 0.03125,
+            "position": 0,
             "textSize": 0,
-            "boxSize": 0.00007196833393308122,
-            "color": 0.49887001786595475,
-            "typeScale": 0
-          }
-        },
-        "console": "pass"
-      },
-      "reasons": [
-        "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
-        "structure, missing: image is in the original but not in the port",
-        "structure, extra: link \"\" is in the port but not in the original",
-        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)",
-        "replica: 1106 px differ, more than the budget of 0 px"
-      ]
-    },
-    {
-      "id": "page-contacts@desktop-1280",
-      "status": "fail",
-      "iterations": 1,
-      "metrics": {
-        "inkMatch": 96.71,
-        "diffPx": 10623,
-        "largestClusterPx": 5,
-        "surfaceClusterPx": 0,
-        "structure": {
-          "verdict": "fail",
-          "coverage": 0.91,
-          "matched": 20,
-          "missing": 2,
-          "extra": 1,
-          "worst": {
-            "position": 0.828125,
-            "textSize": 0,
-            "boxSize": 0.0019071608492263747,
+            "boxSize": 0,
             "color": 0,
             "typeScale": 0
           }
@@ -675,7 +662,40 @@
         "structure, missing: image is in the original but not in the port",
         "structure, extra: link \"\" is in the port but not in the original",
         "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)",
-        "replica: ink match 96.71% < 98.5%"
+        "replica: 1 px differ, more than the budget of 0 px"
+      ]
+    },
+    {
+      "id": "page-contacts@desktop-1280",
+      "status": "fail",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 99.99,
+        "diffPx": 29,
+        "largestClusterPx": 0,
+        "surfaceClusterPx": 0,
+        "structure": {
+          "verdict": "fail",
+          "coverage": 0.91,
+          "matched": 20,
+          "missing": 2,
+          "extra": 1,
+          "worst": {
+            "position": 0,
+            "textSize": 0,
+            "boxSize": 0,
+            "color": 0,
+            "typeScale": 0
+          }
+        },
+        "console": "pass"
+      },
+      "reasons": [
+        "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
+        "structure, missing: image is in the original but not in the port",
+        "structure, extra: link \"\" is in the port but not in the original",
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)",
+        "replica: 29 px differ, more than the budget of 0 px"
       ]
     },
     {
@@ -683,8 +703,8 @@
       "status": "fail",
       "iterations": 1,
       "metrics": {
-        "inkMatch": 98.29,
-        "diffPx": 4932,
+        "inkMatch": 99.99,
+        "diffPx": 18,
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
@@ -704,7 +724,7 @@
         "console": "pass"
       },
       "reasons": [
-        "replica: ink match 98.29% < 98.5%"
+        "replica: 18 px differ, more than the budget of 0 px"
       ]
     },
     {
@@ -712,37 +732,8 @@
       "status": "fail",
       "iterations": 1,
       "metrics": {
-        "inkMatch": 98.68,
-        "diffPx": 4101,
-        "largestClusterPx": 0,
-        "surfaceClusterPx": 0,
-        "structure": {
-          "verdict": "pass",
-          "coverage": 1,
-          "matched": 7,
-          "missing": 0,
-          "extra": 0,
-          "worst": {
-            "position": 0,
-            "textSize": 0,
-            "boxSize": 0.0019043433677580213,
-            "color": 0,
-            "typeScale": 0
-          }
-        },
-        "console": "pass"
-      },
-      "reasons": [
-        "replica: 4101 px differ, more than the budget of 0 px"
-      ]
-    },
-    {
-      "id": "post-no-tags@desktop-1280",
-      "status": "fail",
-      "iterations": 1,
-      "metrics": {
-        "inkMatch": 99.88,
-        "diffPx": 274,
+        "inkMatch": 100,
+        "diffPx": 10,
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
@@ -762,8 +753,60 @@
         "console": "pass"
       },
       "reasons": [
-        "replica: 274 px differ, more than the budget of 0 px"
+        "replica: 10 px differ, more than the budget of 0 px"
       ]
+    },
+    {
+      "id": "post-footer@desktop-1280",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 100,
+        "diffPx": 0,
+        "largestClusterPx": 0,
+        "surfaceClusterPx": 0,
+        "structure": {
+          "verdict": "pass",
+          "coverage": 1,
+          "matched": 15,
+          "missing": 0,
+          "extra": 0,
+          "worst": {
+            "position": 0,
+            "textSize": 0,
+            "boxSize": 0,
+            "color": 0,
+            "typeScale": 0
+          }
+        },
+        "console": "pass"
+      }
+    },
+    {
+      "id": "post-no-tags@desktop-1280",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 100,
+        "diffPx": 0,
+        "largestClusterPx": 0,
+        "surfaceClusterPx": 0,
+        "structure": {
+          "verdict": "pass",
+          "coverage": 1,
+          "matched": 7,
+          "missing": 0,
+          "extra": 0,
+          "worst": {
+            "position": 0,
+            "textSize": 0,
+            "boxSize": 0,
+            "color": 0,
+            "typeScale": 0
+          }
+        },
+        "console": "pass"
+      }
     },
     {
       "id": "tag@desktop-1280",
@@ -834,8 +877,8 @@
       "status": "fail",
       "iterations": 1,
       "metrics": {
-        "inkMatch": 99.96,
-        "diffPx": 9,
+        "inkMatch": 100,
+        "diffPx": 0,
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
@@ -847,7 +890,7 @@
           "worst": {
             "position": 0,
             "textSize": 0,
-            "boxSize": 0.0001930129318664653,
+            "boxSize": 0,
             "color": 0,
             "typeScale": 0
           }
@@ -858,8 +901,7 @@
         "structure, missing: link \"<picture><source type=\"image/avif\" sr...\" is in the original but not in the port",
         "structure, missing: image is in the original but not in the port",
         "structure, extra: link \"\" is in the port but not in the original",
-        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)",
-        "replica: 9 px differ, more than the budget of 0 px"
+        "structure, text: image (no name) is named \"John Doe\" in the port (alt or aria-label)"
       ]
     },
     {
@@ -899,8 +941,8 @@
       "status": "fail",
       "iterations": 1,
       "metrics": {
-        "inkMatch": 98.26,
-        "diffPx": 4932,
+        "inkMatch": 99.99,
+        "diffPx": 18,
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
@@ -920,7 +962,7 @@
         "console": "pass"
       },
       "reasons": [
-        "replica: ink match 98.26% < 98.5%"
+        "replica: 18 px differ, more than the budget of 0 px"
       ]
     },
     {
@@ -941,7 +983,7 @@
           "worst": {
             "position": 0,
             "textSize": 0,
-            "boxSize": 0.00012033694344160129,
+            "boxSize": 0,
             "color": 0,
             "typeScale": 0
           }
@@ -1184,9 +1226,9 @@
       "status": "fail",
       "iterations": 1,
       "metrics": {
-        "inkMatch": 99.89,
-        "diffPx": 780,
-        "largestClusterPx": 0,
+        "inkMatch": 99.21,
+        "diffPx": 5825,
+        "largestClusterPx": 2,
         "surfaceClusterPx": 0,
         "structure": {
           "verdict": "pass",
@@ -1205,7 +1247,7 @@
         "console": "pass"
       },
       "reasons": [
-        "replica: 780 px differ, more than the budget of 0 px"
+        "replica: 5825 px differ, more than the budget of 0 px"
       ]
     },
     {
@@ -1213,8 +1255,37 @@
       "status": "fail",
       "iterations": 1,
       "metrics": {
-        "inkMatch": 99.87,
-        "diffPx": 1064,
+        "inkMatch": 99.17,
+        "diffPx": 6796,
+        "largestClusterPx": 2,
+        "surfaceClusterPx": 0,
+        "structure": {
+          "verdict": "pass",
+          "coverage": 1,
+          "matched": 7,
+          "missing": 0,
+          "extra": 0,
+          "worst": {
+            "position": 0,
+            "textSize": 0,
+            "boxSize": 0,
+            "color": 0,
+            "typeScale": 0
+          }
+        },
+        "console": "pass"
+      },
+      "reasons": [
+        "replica: 6796 px differ, more than the budget of 0 px"
+      ]
+    },
+    {
+      "id": "post-footer@galaxy-a22-5g",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 100,
+        "diffPx": 0,
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
@@ -1226,24 +1297,21 @@
           "worst": {
             "position": 0,
             "textSize": 0,
-            "boxSize": 0.0018986513028675933,
+            "boxSize": 0,
             "color": 0,
             "typeScale": 0
           }
         },
         "console": "pass"
-      },
-      "reasons": [
-        "replica: 1064 px differ, more than the budget of 0 px"
-      ]
+      }
     },
     {
       "id": "post-no-tags@galaxy-a22-5g",
       "status": "fail",
       "iterations": 1,
       "metrics": {
-        "inkMatch": 99.92,
-        "diffPx": 360,
+        "inkMatch": 99.79,
+        "diffPx": 970,
         "largestClusterPx": 0,
         "surfaceClusterPx": 0,
         "structure": {
@@ -1263,7 +1331,7 @@
         "console": "pass"
       },
       "reasons": [
-        "replica: 360 px differ, more than the budget of 0 px"
+        "replica: 970 px differ, more than the budget of 0 px"
       ]
     },
     {
@@ -1348,7 +1416,7 @@
           "worst": {
             "position": 0,
             "textSize": 0,
-            "boxSize": 0.00014438348252965305,
+            "boxSize": 0,
             "color": 0,
             "typeScale": 0
           }
@@ -1399,9 +1467,9 @@
       "status": "fail",
       "iterations": 1,
       "metrics": {
-        "inkMatch": 99.89,
-        "diffPx": 780,
-        "largestClusterPx": 0,
+        "inkMatch": 99.2,
+        "diffPx": 5828,
+        "largestClusterPx": 2,
         "surfaceClusterPx": 0,
         "structure": {
           "verdict": "pass",
@@ -1420,16 +1488,16 @@
         "console": "pass"
       },
       "reasons": [
-        "replica: 780 px differ, more than the budget of 0 px"
+        "replica: 5828 px differ, more than the budget of 0 px"
       ]
     }
   ],
   "summary": {
-    "total": 32,
-    "pass": 0,
+    "total": 34,
+    "pass": 3,
     "candidate": 0,
     "close": 0,
-    "fail": 32,
+    "fail": 31,
     "verdict": "fail"
   },
   "waivers": [],

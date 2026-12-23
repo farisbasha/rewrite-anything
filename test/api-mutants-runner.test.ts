@@ -48,10 +48,24 @@ const planted = fs.readFileSync(path.join(built, 'app/a.php'), 'utf8').includes(
 fs.writeFileSync(path.join(out, 'findings.json'), JSON.stringify({ findings: planted ? [{ summary: 'differs' }] : [] }));
 `,
 );
-const runIt = (d: string) =>
+// a port whose untouched run is not clean (#841): every run has the finding `h:vary`; DEFECT adds `d:status`, SAME adds nothing new
+const dirtyStub = path.join(tmp, 'rwa-dirty-stub.mjs');
+fs.writeFileSync(
+  dirtyStub,
+  `import fs from 'node:fs'; import path from 'node:path';
+const out = process.argv[process.argv.indexOf('--out') + 1];
+const pairDir = path.dirname(process.argv[process.argv.indexOf('--config') + 1]);
+const built = fs.readFileSync(path.join(pairDir, 'built'), 'utf8').trim();
+const text = fs.readFileSync(path.join(built, 'app/a.php'), 'utf8');
+const findings = [{ id: 'response:s1:header:vary', summary: 'vary differs' }, { id: 'response:s1:waived', summary: 'w', waiver: 'x' }];
+if (text.includes('DEFECT')) findings.push({ id: 'response:s2:status', summary: 'status differs' });
+fs.writeFileSync(path.join(out, 'findings.json'), JSON.stringify({ findings }));
+`,
+);
+const runIt = (d: string, cli = stub) =>
   spawnSync(process.execPath, [runner, d, '--no-up', '--out', path.join(d, 'out.json')], {
     encoding: 'utf8',
-    env: { ...process.env, RWA: `${process.execPath} ${stub}` },
+    env: { ...process.env, RWA: `${process.execPath} ${cli}` },
   });
 
 describe('api-proof mutants.mjs', () => {
@@ -83,5 +97,37 @@ describe('api-proof mutants.mjs', () => {
         ['a', true],
       ],
     );
+  });
+
+  it('with a dirty baseline a defect is caught only through findings beyond it; one that adds none is already failing in control', () => {
+    const d = pair(
+      'dirty-baseline',
+      {
+        root: '.',
+        defects: [
+          { id: 'adds', defect: 'x', file: 'app/a.php', old: 'ok', new: 'DEFECT' },
+          { id: 'same', defect: 'y', file: 'app/a.php', old: 'ok', new: 'SAME' },
+        ],
+      },
+      { 'app/a.php': 'ok' },
+    );
+    const r = runIt(d, dirtyStub);
+    // the baseline is not clean: still a result that differs from what was expected (exit 2), never a silent pass
+    assert.equal(r.status, 2, r.stderr);
+    const res = JSON.parse(fs.readFileSync(path.join(d, 'out.json'), 'utf8'));
+    assert.equal(res.countedBeyondBaseline, true);
+    const by = Object.fromEntries(res.mutants.map((m: { id: string }) => [m.id, m]));
+    assert.equal(by['baseline-unmodified'].caught, true);
+    assert.equal(by.adds.caught, true);
+    assert.equal(by.adds.findings, 1);
+    assert.equal(by.adds.firstFinding, 'status differs');
+    assert.deepEqual(by.adds.beyondControlIds, ['response:s2:status']);
+    assert.equal(by.adds.rawFindings, 2);
+    assert.equal(by.same.caught, false);
+    assert.equal(by.same.alreadyFailingInControl, true);
+    assert.equal(by.same.rawCaught, true);
+    assert.equal(by.same.sharedWithControl, 1);
+    assert.match(r.stderr, /same: ALREADY FAILING IN CONTROL/);
+    assert.match(r.stderr, /caught 1 of 2 \(1 already failing in control: not evidence\)/);
   });
 });

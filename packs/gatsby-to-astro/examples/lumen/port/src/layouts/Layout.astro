@@ -125,5 +125,35 @@ const autolinkStyle = `
         });
       })();
     </script>
+    <script is:inline>
+      // gatsby-remark-images' gatsby-browser.js (onRouteUpdate, which Gatsby also calls after the first render), with its default
+      // backgroundColor "white": hide each image until it has loaded, then fade the blurred placeholder out (pack rule images.10).
+      void (function () {
+        var imageWrappers = document.querySelectorAll(".gatsby-resp-image-wrapper");
+        for (var i = 0; i < imageWrappers.length; i++) {
+          (function (imageWrapper) {
+            var backgroundElement = imageWrapper.querySelector(".gatsby-resp-image-background-image");
+            var imageElement = imageWrapper.querySelector(".gatsby-resp-image-image");
+            var onImageLoad = function () {
+              backgroundElement.style.transition = "opacity 0.5s 0.5s";
+              imageElement.style.transition = "opacity 0.5s";
+              onImageComplete();
+            };
+            var onImageComplete = function () {
+              backgroundElement.style.opacity = 0;
+              imageElement.style.opacity = 1;
+              imageElement.style.color = "inherit";
+              imageElement.style.boxShadow = "inset 0px 0px 0px 400px white";
+              imageElement.removeEventListener("load", onImageLoad);
+              imageElement.removeEventListener("error", onImageComplete);
+            };
+            imageElement.style.opacity = 0;
+            imageElement.addEventListener("load", onImageLoad);
+            imageElement.addEventListener("error", onImageComplete);
+            if (imageElement.complete) onImageComplete();
+          })(imageWrappers[i]);
+        }
+      })();
+    </script>
   </body>
 </html>

@@ -126,6 +126,30 @@ The lumen blog (Gatsby 5.14.6, `e112818`) to Astro 7.5 as a static site. Written
     Planted API defects: a-tag-path did not build as first written (`encodeURIComponent` in a route parameter) and is planted as the
     raw tag instead, which is served URL-encoded, as registered; a-sitemap-no-tags was re-anchored after the sitemap change.
 
+21. Keeping the original's addresses (API ledger run [51323877167](https://github.com/farisbasha/rewrite-anything/actions/runs/51323877167),
+    2 of 103). Built both sides on Fida's Mac (original with `TZ=UTC`, as the runners build it; without it every date is a day
+    late) and compared every address whole, past the run's 4,000-character limit: besides the 45 missing files, the pages differed
+    only in the manifest's head links, the avatar markup and addresses, and the markdown images and social image; the feed's item
+    HTML differed only in the image markup (Astro's HTML for the rest of each post was the same as gatsby-transformer-remark's).
+    The port now makes Gatsby's files with Gatsby's pipeline: `src/lib/gatsby/images.mjs` (gatsby-to-nextjs's, copied unchanged)
+    on sharp 0.32.6 as the original's lockfile has it, run by an integration (`integrations/gatsby-assets.mjs`) before the build;
+    the remark plugin writes gatsby-remark-images' HTML; the avatar is GatsbyImage's server markup; the social image is the
+    `publicURL` copy; the manifest, the favicon and the icons are gatsby-plugin-manifest's; the feed is built with `rss` 1.2.2 as
+    gatsby-plugin-feed does. astro:assets is no longer used, so Astro's sharp 0.35 is never loaded. -> images.10 to images.13,
+    plugins.02, plugins.04
+22. First hosted run of that port, [51331640414](https://github.com/farisbasha/rewrite-anything/actions/runs/51331640414): 88 of
+    103. Every image file, icon and the manifest passed byte for byte on Linux; the 12 pages with a markdown image and the feed
+    failed: the feed showed `<img src="/image.jpg">` and no heading anchors, so no remark plugin had run. A remark plugin added by
+    the integration with `updateConfig({ markdown: { remarkPlugins } })` in `astro:config:setup` was not applied to the content
+    collections. The plugin is now in `astro.config`'s `markdown.remarkPlugins`, with an options object the integration fills in
+    before the markdown is read. -> images.10
+23. Second run, [51334377539](https://github.com/farisbasha/rewrite-anything/actions/runs/51334377539): 102 of 103, only the feed.
+    The image HTML was there but without gatsby-remark-images' line breaks and indentation: @astrojs/markdown-remark 7.4 runs
+    `rehype-raw` after the user's rehype plugins (`dist/index.js`), so every raw HTML string is parsed and written again. The
+    remark plugin now puts the string in a comment (base64), which that step keeps as written, and the page and the feed put it
+    back (`restoreGatsbyHtml`). Third run, [51336009225](https://github.com/farisbasha/rewrite-anything/actions/runs/51336009225)
+    (`5a943f1`): **103 of 103**, no finding, noise floor 0 of 103, no waiver. -> images.10
+
 ## Turned into rules
 
 - islands.07: from entry 2
@@ -144,3 +168,4 @@ The lumen blog (Gatsby 5.14.6, `e112818`) to Astro 7.5 as a static site. Written
 - images.08: link to the widest entry, from entry 18
 - islands.08: from entry 18
 - plugins.01: changefreq and priority, from entry 20
+- images.10, images.11, images.12, images.13, plugins.02 (the rss library), plugins.04: from entries 21 to 23

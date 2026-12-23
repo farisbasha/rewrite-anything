@@ -46,6 +46,8 @@
     "rails-to-go",
     "react-to-svelte",
     "react-vite-to-nextjs",
+    "redux-to-zustand",
+    "remix-to-react-router7",
     "spring-to-axum",
     "spring-to-fastapi",
     "spring-to-go",

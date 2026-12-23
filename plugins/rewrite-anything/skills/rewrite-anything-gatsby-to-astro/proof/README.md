@@ -40,7 +40,7 @@ What it took (PORT-LOG.md, entries 21 to 23): Gatsby's image files made at Gatsb
 original's sharp 0.32.6 (images.10 to images.12), gatsby-remark-images' HTML and GatsbyImage's server markup written as the plugins
 wrote them, gatsby-plugin-manifest's icons and manifest (images.13), and the feed built with gatsby-plugin-feed's library `rss` 1.2.2
 (plugins.02). The image bytes match when the port is built on Linux, as the proof builds it; built on macOS the same sharp writes
-other bytes.
+other bytes (gatsby-to-nextjs PORT-LOG.md, entry 8; not measured for this port).
 
 Earlier: ledger run from `main` [51323877167](https://github.com/farisbasha/rewrite-anything/actions/runs/51323877167) and branch run
 [51317863087](https://github.com/farisbasha/rewrite-anything/actions/runs/51317863087), 2 of 103 (astro:assets: 45 addresses
@@ -62,4 +62,4 @@ rules stay for a port that takes the astro:assets route.
 - Pages without JavaScript, dark mode from the system setting, scrolling (except the end of one post, `post-footer`), hover, focus, animations.
 - Code highlighting and responsive iframes (configured, no content uses them); tag and category pages beyond one page.
 - Other browsers, performance, the amount of JavaScript shipped, the development server (the integration copies Gatsby's files into
-  the build output only; `astro dev` does not serve them). Image bytes match only when the port is built on Linux.
+  the build output only; `astro dev` does not serve them). Image bytes were matched on Linux only (gatsby-to-nextjs saw other bytes on macOS).

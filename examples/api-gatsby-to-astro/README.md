@@ -3,7 +3,7 @@
 First line until a hosted run on `main` exists: hosted run on the branch
 [51341646965](https://github.com/farisbasha/rewrite-anything/actions/runs/51341646965), **103 of 103, pass** (noise floor 0 of 103,
 no waiver). Planted defects: 8 of 8 caught, the registered miss missed (`packs/gatsby-to-astro/proof/DEFECTS.md`). The port keeps
-the original's image, icon and manifest addresses with the same bytes (built on Linux; macOS writes other image bytes) and writes
+the original's image, icon and manifest addresses with the same bytes (built on Linux; gatsby-to-nextjs found that macOS writes other image bytes) and writes
 the feed with gatsby-plugin-feed's library (`packs/gatsby-to-astro/proof/README.md`, "API proof").
 
 The lumen blog starter (Gatsby 5.14.6, `e112818`) against its Astro 7.5 static build, asked every one of the 103 addresses the

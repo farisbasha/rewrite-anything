@@ -127,15 +127,16 @@ The lumen blog (Gatsby 5.14.6, `e112818`) to Astro 7.5 as a static site. Written
     raw tag instead, which is served URL-encoded, as registered; a-sitemap-no-tags was re-anchored after the sitemap change.
 
 21. Keeping the original's addresses (API ledger run [51323877167](https://github.com/farisbasha/rewrite-anything/actions/runs/51323877167),
-    2 of 103). Built both sides on Fida's Mac (original with `TZ=UTC`, as the runners build it; without it every date is a day
-    late) and compared every address whole, past the run's 4,000-character limit: besides the 45 missing files, the pages differed
+    2 of 103). Built both sides on Fida's Mac and compared every address whole, past the run's 4,000-character limit (that first
+    build of the original was in the Mac's time zone, so every date was a day late; those lines were set aside, and the original
+    was rebuilt with `TZ=UTC`, as the runners build it, for the feed): besides the 45 missing files, the pages differed
     only in the manifest's head links, the avatar markup and addresses, and the markdown images and social image; the feed's item
     HTML differed only in the image markup (Astro's HTML for the rest of each post was the same as gatsby-transformer-remark's).
     The port now makes Gatsby's files with Gatsby's pipeline: `src/lib/gatsby/images.mjs` (gatsby-to-nextjs's, copied unchanged)
     on sharp 0.32.6 as the original's lockfile has it, run by an integration (`integrations/gatsby-assets.mjs`) before the build;
     the remark plugin writes gatsby-remark-images' HTML; the avatar is GatsbyImage's server markup; the social image is the
     `publicURL` copy; the manifest, the favicon and the icons are gatsby-plugin-manifest's; the feed is built with `rss` 1.2.2 as
-    gatsby-plugin-feed does. astro:assets is no longer used, so Astro's sharp 0.35 is never loaded. -> images.10 to images.13,
+    gatsby-plugin-feed does. astro:assets is no longer used. -> images.10 to images.13,
     plugins.02, plugins.04
 22. First hosted run of that port, [51331640414](https://github.com/farisbasha/rewrite-anything/actions/runs/51331640414): 88 of
     103. Every image file, icon and the manifest passed byte for byte on Linux; the 12 pages with a markdown image and the feed

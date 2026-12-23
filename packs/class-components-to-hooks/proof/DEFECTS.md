@@ -46,3 +46,17 @@ How it ran: hosted workflow "Web seeded defects (hosted)" (GitHub ubuntu runner,
 defects it could build (3 caught, 3 missed); `login-unload-dropped` and `override-not-passed` did not build there (react-scripts 1
 under `CI=true` fails on an unknown `eslint-disable` rule name and on unused names, PORT-LOG 16) and were rewritten to keep every
 name used.
+
+## Re-run on `main` after the judge changes of 23 December
+
+The judge changed on 23 December 2026 in four ways that touch a planted-defect table: a defect counts as caught only through
+failures beyond the control run (#999, new label "already failing in control"), link names come from the image's `alt` (#971), a
+form field's current value is compared when one side is empty (#972), and heading levels are compared (#991). All 8 defects were
+run again with the judge of `main` (`c1abf4e4`), the same port, flow (25 states) and defects: hosted run
+[51330494611](https://github.com/farisbasha/rewrite-anything/actions/runs/51330494611) (23 December 2026, UTC).
+
+**Unchanged: 7 of 8 caught, 1 missed (`seeded-in-effect`), 0 already failing in control, 0 errors.** The control passes all three
+checks, so the control-relative rule of #999 changes nothing here, and every row has the verdicts of run 51280570397.
+`comment-not-emptied` is still caught by the two pixel checks only: on `article-comment` the structure check still passes with no
+finding (23 of 23 elements matched), so #972 does not turn it on for this defect. The cause stays unconfirmed; it is left for a
+comparator issue (the judge is not changed in this lane).

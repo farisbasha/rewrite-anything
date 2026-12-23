@@ -53,3 +53,16 @@ Run 51210280324 (ref `vue-comp-port-homer`, before the scrolled states) caught 7
 (missed: Ping is below the first screen) and `mixin-order-swapped` (console check only). An earlier run of the same defects,
 51205391269, gave the same caught and missed rows; three of its structure verdicts read "error" because `rwa web compare --json`
 piped to the verdict script arrived cut at 64 KiB, so `mutants.sh` now reads each report from `--out` files.
+
+## Re-run on `main` after the judge changes of 23 December
+
+The judge changed on 23 December 2026 in four ways that touch a planted-defect table: a defect counts as caught only through
+failures beyond the control run (#999, new label "already failing in control"), link names come from the image's `alt` (#971), a
+form field's current value is compared (#972), and heading levels are compared (#991). All 11 defects were run again with the
+judge of `main` (`c1abf4e4`), the same port and the same defects: hosted run
+[51330518290](https://github.com/farisbasha/rewrite-anything/actions/runs/51330518290) (23 December 2026, UTC).
+
+**Unchanged: 8 of 11 caught (6 of the pre-registration's 8), 3 missed, 0 already failing in control, 0 errors.** The control
+passes all four checks, so the control-relative rule of #999 changes nothing here, and every verdict row equals run 51274193744's
+(the committed [results/mutants.tsv](results/mutants.tsv) has the same rows). The three misses (`expose-missing`,
+`inject-no-default`, `scheduler-new-key`) are still code the flow never runs.

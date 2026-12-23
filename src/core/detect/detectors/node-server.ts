@@ -5,7 +5,8 @@ import { jsDep, jsMatch } from './js-common.js';
 
 /**
  * Shared by the Node HTTP framework detectors (Express, Fastify, Hono, Koa). Internal. Mongoose in package.json adds the
- * feature `mongoose`, which offers the packs that start from `mongoose` (Mongoose to Prisma).
+ * feature `mongoose`, which offers the packs that start from `mongoose` (Mongoose to Prisma); Sequelize adds `sequelize`
+ * (Sequelize to Drizzle).
  */
 export function nodeServer(
   v: DirView,
@@ -24,6 +25,10 @@ export function nodeServer(
     portFiles: entry,
     defaultPort: 3000,
     commands: entry.length ? { run: `node ${entry[0].replace(/\.ts$/, '.js')}` } : {},
-    features: [...(feature ? [feature] : []), ...(jsDep(v, 'mongoose') ? ['mongoose'] : [])],
+    features: [
+      ...(feature ? [feature] : []),
+      ...(jsDep(v, 'mongoose') ? ['mongoose'] : []),
+      ...(jsDep(v, 'sequelize') ? ['sequelize'] : []),
+    ],
   });
 }

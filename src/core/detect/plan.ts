@@ -55,7 +55,8 @@ export const PACK_ALIASES: Record<string, string[]> = {
 /** Extra pack sources unlocked by a feature (a Next.js app with API routes is also a `nextjs-api` backend). */
 // A detector feature that names a source a pack starts from: a Next.js app with API routes, a React app built with react-scripts,
 // a React app with class components, a React or Next.js app styled with styled-components, a React app with Redux, an Express 4
-// app (the in-place upgrade to Express 5), a Node server with Mongoose (its data layer to Prisma).
+// app (the in-place upgrade to Express 5), a Node server with Mongoose (its data layer to Prisma) or with Sequelize (its data
+// layer to Drizzle).
 const FEATURE_ALIASES: Record<string, string> = {
   'api-routes': 'nextjs-api',
   'create-react-app': 'cra',
@@ -64,6 +65,7 @@ const FEATURE_ALIASES: Record<string, string> = {
   redux: 'redux',
   express4: 'express4',
   mongoose: 'mongoose',
+  sequelize: 'sequelize',
 };
 
 const LABELS: Record<string, string> = {

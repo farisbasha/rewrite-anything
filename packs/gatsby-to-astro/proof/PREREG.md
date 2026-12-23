@@ -145,3 +145,48 @@ changed flow or script. No criterion changes: no waiver, no ignore rule, pixel b
   saw its 1 px border squared (DEFECTS.md). Expected: caught on every state with the sidebar, both viewports.
 - The other nine defects and their text are unchanged. The scoring of DEFECTS.md (a defect counts only by the failures it adds
   to the unchanged port's row) is unchanged.
+
+### Amendment 2, 23 December 2026: the API proof of every address
+
+Written after the web proof's run 51279064711 (3 of 34) and before any API run, rig or address list of this pack exists. "Not
+compared" named this proof as the next one to add; it is added now with the same address list and the same comparison as
+`gatsby-to-nextjs`'s API proof, whose original side (same pin, same `build-original.sh`) is already measured.
+
+- **Kind:** web and API (`surfaces: [web, api]`). `verified` needs both proofs to pass; the web proof's criteria are unchanged.
+- **Requests: 103**, the list of `packs/gatsby-to-nextjs/examples/lumen/urls.json` (copied unchanged to `examples/lumen/urls.json`;
+  crawled from the served original: the 26 pages and `/` with their trailing slash, the same 26 without it, two unknown
+  addresses, the feed and the two sitemaps, the manifest with the favicon and 8 icons, and 35 image files). Config
+  `examples/lumen/lumen.api.json`, written by `examples/lumen/api-config.mjs`, replayed by `rwa prove api` on OLD, NEW and OLD
+  again.
+- **Compared per request:** status, `Content-Type`, and the body through `examples/lumen/page-facts.mjs` (copied unchanged from
+  `gatsby-to-nextjs`): HTML reduced to its facts (title, metas, head links, the text block by block, every link, every image and
+  `<source>` with its addresses), the feed and the sitemaps whole except the same three declared differences (`<lastBuildDate>`,
+  `<generator>`, the order of a sitemap's `<url>` entries), the manifest whole, images by the SHA-256 of their bytes.
+- **Rig:** `examples/api-gatsby-to-astro/` (rig.sh, serve.mjs, Dockerfile.new as `gatsby-to-nextjs`'s): both sides are static
+  folders served by the same static host; the port is built in its image by this pack's `build-port.sh`, on Node 22.24 (Astro 7.5
+  needs 22.23.4 or newer).
+- **Pass criterion:** verdict `pass` at `failOn: any` on all 103 requests, the noise floor (the original against itself in the same
+  run) 0, no waiver, no ignore rule, no declared difference beyond the three above, no change to a comparator.
+- **Expected, said now:** the API proof fails on this port. The pack's rule images.03 already says that Astro writes images at
+  `/_astro/<name>.<hash>.<ext>`, so Gatsby's `/static/<md5>/<digest>/<name>.<ext>` addresses (35 requests) answer 404, and every
+  page that names an image (the avatar on every page with the sidebar, the markdown photographs) has other image addresses in its
+  facts. The port has no web manifest and no icons (gatsby-plugin-manifest is not ported), so those 10 requests fail too. The run
+  measures how many; nothing in the address list or the comparison is changed to fit it.
+
+Planted API defects (`examples/api-gatsby-to-astro/rig/mutants.json`, judged by `rwa prove api`; scored against the unchanged
+port's run, a defect counts only by findings the unchanged port does not have). The API proof reports one body finding per
+request, so a defect that changes only a request the unchanged port already fails is scored "already failing in control" (no
+evidence either way), not caught. Since the unchanged port is expected to fail the pages that name an image, the page-level defects
+below may end that way; the table says what each defect changes, and the run says which requests were clean enough to show it:
+
+| Id | Defect | Expected |
+|---|---|---|
+| a-feed-order | feed items oldest first | caught: `/rss.xml` |
+| a-feed-link-slash | feed item links with a trailing slash | caught: `/rss.xml` |
+| a-sitemap-no-tags | `/tags/` missing from the sitemap | caught: `/sitemap-0.xml` |
+| a-page-path | the second index page at `/page/2` instead of `/page/1` | caught: `/page/1`, links, sitemap |
+| a-tag-path | tag pages at the URL-encoded tag instead of kebab-case | caught: tag pages, links, sitemap |
+| a-no-description | pages without their meta description | caught: the facts of every page |
+| a-no-target | sidebar contact links without `target="_blank"` | caught: the facts of every page with the sidebar |
+| a-image-relative | the social image meta without the site address | caught: the facts of the pages with a social image, if any reach it (the image address already differs, images.03) |
+| a-drafts | drafts not filtered out of the feed | **missed expected**: the sample has no draft post |

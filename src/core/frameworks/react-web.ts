@@ -434,12 +434,15 @@ export const reactWeb: FrameworkAdapter = {
     if (unreadNote) d.warnings.push(unreadNote);
     const rendering = 'client' as const;
 
+    // a router whose routes are files this reader does not expand: no "no router found" guess after it
+    let fileRoutes = false;
     // React Router 7 Framework Mode routes
     if (routerLib === 'react-router-framework') {
       const routesFile = srcs.find((s) => s.rel === 'app/routes.ts');
 
       if (routesFile) {
         if (/\bflatRoutes\s*\(/.test(routesFile.text) && /@react-router\/fs-routes/.test(routesFile.raw)) {
+          fileRoutes = true;
           d.warnings.push('React Router flatRoutes() detected. File-based routes were not expanded.');
         } else {
           const defaultExport = /\bexport\s+default\s*\[/.exec(routesFile.text);
@@ -552,7 +555,7 @@ export const reactWeb: FrameworkAdapter = {
     }
 
     // no router found: page-like folders, clearly marked as a guess
-    if (d.pages.length === 0) {
+    if (d.pages.length === 0 && !fileRoutes) {
       const guesses = srcs.filter((s) => /^src\/(pages|screens|views|routes)\/[^/]+\.(tsx|jsx)$/.test(s.rel));
       for (const s of guesses) {
         const name = path.posix.basename(s.rel).replace(/\.(tsx|jsx)$/, '');

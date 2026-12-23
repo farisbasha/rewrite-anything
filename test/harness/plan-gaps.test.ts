@@ -53,7 +53,11 @@ describe('route shapes', () => {
       unlisted(['/', '/about', '/teams/:id'], ['/app', '/app/about', '/app/teams/{teamId}']),
       [],
     );
-    assert.deepEqual(unlisted(['/', '/about', '/settings'], ['/#/about']), ['/', '/settings']);
+    assert.deepEqual(unlisted(['/', '/about', '/settings'], ['/#/', '/#/about']), ['/settings']);
+  });
+  it('a listed route that only ends with a found one does not hide it', () => {
+    assert.deepEqual(unlisted(['/', '/about'], ['/', '/team/about', '/contact']), ['/about']);
+    assert.deepEqual(unlisted(['/projects', '/projects/:id', '/'], ['/projects', '/projects/{id}']), ['/']);
   });
 });
 
@@ -63,7 +67,6 @@ describe('plan gaps', () => {
     try {
       const lines = gapLines(planGaps(p.root, loadContext(p.root).plan));
       assert.deepEqual(lines, [
-        'rwa routes (web): No router found and no pages/screens/views folder: no screens listed.',
         'rwa routes (web): React Router flatRoutes() detected. File-based routes were not expanded.',
       ]);
     } finally {
@@ -142,7 +145,6 @@ describe('plan approval shows the gaps', () => {
       const n = nextStep(loadContext(p.root));
       assert.equal(n.phase, 'plan');
       assert.deepEqual(n.not_mapped, [
-        'rwa routes (web): No router found and no pages/screens/views folder: no screens listed.',
         'rwa routes (web): React Router flatRoutes() detected. File-based routes were not expanded.',
       ]);
       assert.match(
@@ -158,7 +160,7 @@ describe('plan approval shows the gaps', () => {
       const text = renderNext(n);
       assert.match(
         text,
-        /NOT MAPPED YET \(approving the plan accepts these; fix them first or accept them\)\n {2}- rwa routes \(web\): No router found[^\n]*\n {2}- rwa routes \(web\): React Router flatRoutes\(\) detected/,
+        /NOT MAPPED YET \(approving the plan accepts these; fix them first or accept them\)\n {2}- rwa routes \(web\): React Router flatRoutes\(\) detected/,
       );
     } finally {
       p.done();
@@ -199,7 +201,7 @@ describe('plan approval shows the gaps', () => {
     try {
       toApproval(p.root);
       const r = approvePlan(p.root, { by: 'alex', interactive: true });
-      assert.equal(r.not_mapped.length, 2);
+      assert.equal(r.not_mapped.length, 1);
       const ev = readJournal(p.root).events.find((e) => e.type === 'plan-approved');
       assert.deepEqual(ev?.data.not_mapped, r.not_mapped);
     } finally {
@@ -221,17 +223,32 @@ describe('plan approval shows the gaps', () => {
       assert.equal(v.status, 0, v.stdout + v.stderr);
       assert.match(
         v.stdout,
-        /NOT MAPPED YET \(approving the plan accepts these\)\n {2}- rwa routes \(web\): No router found[^\n]*\n {2}- rwa routes \(web\): React Router flatRoutes/,
+        /NOT MAPPED YET \(approving the plan accepts these\)\n {2}- rwa routes \(web\): React Router flatRoutes/,
       );
       const a = run('approve', 'plan');
       assert.equal(a.status, 0, a.stdout + a.stderr);
       assert.match(
         a.stdout,
-        /Not mapped yet \(2\), accepted with this approval:\n {2}- rwa routes \(web\): No router found[^\n]*\n {2}- rwa routes \(web\): React Router flatRoutes/,
+        /Not mapped yet \(1\), accepted with this approval:\n {2}- rwa routes \(web\): React Router flatRoutes/,
       );
       assert.match(a.stdout, /not approved by a person/);
     } finally {
       p.done();
     }
+  });
+});
+
+describe('reader: files it did not read', () => {
+  it('the file limit and unreadable files give one warning each', async () => {
+    const { listFiles, unreadWarning } = await import('../../src/core/frameworks/util.js');
+    const skipped: string[] = [];
+    const rels = listFiles(fx('react-router-7'), ['.tsx', '.ts'], 2, skipped);
+    assert.equal(rels.length, 2);
+    assert.equal(unreadWarning(skipped), 'Stopped after 2 source files: the rest were not read.');
+    assert.equal(
+      unreadWarning(['app/huge.ts']),
+      'Could not read 1 file or folder (unreadable, or larger than 400 KB), so their routes were not read: app/huge.ts.',
+    );
+    assert.equal(unreadWarning([]), undefined);
   });
 });

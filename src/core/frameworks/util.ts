@@ -144,6 +144,9 @@ const TEST_FILE =
   /(\.|\/)(test|spec|stories|story)\.[jt]sx?$|(^|\/)(__tests__|__mocks__|cypress|e2e|\.storybook)\//;
 const EXTRA_SKIP = new Set(['out', 'tmp', '.turbo']);
 
+/** Marks the file limit in a `skipped` list. */
+const STOPPED = '\0stopped-after:';
+
 /**
  * Sorted relative posix paths below `root` with one of `exts`. Bounded, skips dependency/build folders. Folders it
  * cannot list go to `skipped` (with a trailing slash).
@@ -170,6 +173,7 @@ export function listFiles(root: string, exts: string[], limit = 8000, skipped?: 
       }
     }
   }
+  if (out.length > limit || (out.length === limit && stack.length)) skipped?.push(`${STOPPED}${limit}`);
   return out.sort().slice(0, limit);
 }
 
@@ -188,9 +192,18 @@ export function loadSources(root: string, rels: string[], skipped?: string[]): S
 
 /** The reader warning for files and folders it could not read, or undefined when there are none. */
 export function unreadWarning(skipped: string[]): string | undefined {
-  if (!skipped.length) return undefined;
-  const list = skipped.slice(0, 10).join(', ');
-  return `Could not read ${skipped.length} file${skipped.length === 1 ? '' : 's'} or folder${skipped.length === 1 ? '' : 's'} (unreadable, or larger than 400 KB): their routes were not read: ${list}${skipped.length > 10 ? ', ...' : ''}.`;
+  const stop = skipped.find((x) => x.startsWith(STOPPED));
+  const files = skipped.filter((x) => !x.startsWith(STOPPED));
+  const out: string[] = [];
+  if (stop) out.push(`Stopped after ${stop.slice(STOPPED.length)} source files: the rest were not read.`);
+  if (files.length) {
+    const n = files.length === 1 ? '' : 's';
+    const list = `${files.slice(0, 10).join(', ')}${files.length > 10 ? ', ...' : ''}`;
+    out.push(
+      `Could not read ${files.length} file${n} or folder${n} (unreadable, or larger than 400 KB), so their routes were not read: ${list}.`,
+    );
+  }
+  return out.length ? out.join(' ') : undefined;
 }
 
 /** Line (1-based) of the first line of package.json that mentions `"name"`, or 1. */

@@ -58,27 +58,30 @@ export function pathShape(route: string): string {
 }
 
 /**
- * Routes a reader found that discovery.json lists under no route or screen. A route also counts as listed when a
- * listed one ends with it (an app under a basename); the root page counts as listed when the basename itself is.
+ * Routes a reader found that discovery.json lists under no route or screen. An app under a basename (`/app/about` for
+ * the reader's `/about`) counts as listed only when one base starts every listed route of the stack and explains more
+ * found routes than no base does; the base itself is then the root page.
  */
 export function unlisted(found: string[], listed: string[]): string[] {
-  const have = new Set(listed.map(pathShape));
-  const bases = new Set<string>();
-  const missing: string[] = [];
-  const isListed = (r: string): boolean => {
-    if (have.has(r)) return true;
-    if (r === '/') return false;
-    for (const d of have)
-      if (d.endsWith(r)) {
-        bases.add(d.slice(0, d.length - r.length) || '/');
-        return true;
-      }
-    return false;
-  };
   const shapes = [...new Set(found.map(pathShape))];
-  for (const r of shapes) if (r !== '/' && !isListed(r)) missing.push(r);
-  if (shapes.includes('/') && !have.has('/') && ![...bases].some((b) => have.has(b))) missing.unshift('/');
-  return missing;
+  const have = [...new Set(listed.map(pathShape))];
+  const segs = have.map((d) => d.split('/').filter(Boolean));
+  const common: string[] = [];
+  for (let i = 0; segs.length && segs.every((x) => x.length > i && x[i] === segs[0][i]); i++)
+    common.push(segs[0][i]);
+  const sets = [''];
+  for (let i = 1; i <= common.length; i++) sets.push(`/${common.slice(0, i).join('/')}`);
+  let best = new Set(have);
+  let bestHits = shapes.filter((r) => best.has(r)).length;
+  for (const base of sets.slice(1)) {
+    const strip = new Set(have.map((d) => d.slice(base.length) || '/'));
+    const hits = shapes.filter((r) => strip.has(r)).length;
+    if (hits > bestHits) {
+      best = strip;
+      bestHits = hits;
+    }
+  }
+  return shapes.filter((r) => !best.has(r));
 }
 
 /** Every gap of the plan in `root` (see PlanGap). Reads detect.json, discovery.json and runs the route readers. */

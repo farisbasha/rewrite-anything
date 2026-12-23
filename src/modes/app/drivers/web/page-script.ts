@@ -515,6 +515,12 @@ export const EXTRACT_TREE_SCRIPT = String.raw`(() => {
           if (shown) entry.shown = shown;
         }
         entry.kind = tag.toLowerCase();
+        // the level a screen reader announces: aria-level, else the tag (h1-h6), else 2 (the ARIA default for role="heading")
+        if (role === 'heading') {
+          const al = parseInt(el.getAttribute('aria-level') || '', 10);
+          const hn = /^H([1-6])$/.exec(tag);
+          entry.level = al >= 1 ? al : hn ? +hn[1] : 2;
+        }
         if (foldedBy.has(el)) entry.spanOf = foldedBy.get(el);
         if ((entry.role === 'text' || entry.role === 'heading') && entry.text && tag !== 'INPUT' && tag !== 'TEXTAREA') {
           const sp = inlineSpans(el, entry.id);

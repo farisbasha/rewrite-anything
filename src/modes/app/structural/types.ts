@@ -189,8 +189,10 @@ export interface TreeItem {
    * the comparator then drops this item and compares the siblings as before.
    */
   inlineRun?: boolean;
-  /** Native widget class or DOM tag, for fix hints only. */
+  /** Native widget class or DOM tag. Between two web trees the tag of a heading also gives its level (`h2`). */
   kind?: string;
+  /** Heading level (web driver: aria-level, else the h1-h6 tag, else 2 for role="heading"). Compared between two web trees. */
+  level?: number;
   /** Accessibility hint (iOS `accessibilityHint`, web `aria-description`). Only the a11y comparator reads it. */
   hint?: string;
   /** Selected / checked state when the source reports it. Only the a11y comparator reads it. */

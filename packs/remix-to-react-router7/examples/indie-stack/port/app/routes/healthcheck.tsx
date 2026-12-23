@@ -1,9 +1,10 @@
 // learn more: https://fly.io/docs/reference/configuration/#services-http_checks
-import type { LoaderFunctionArgs } from "@remix-run/node";
 
 import { prisma } from "~/db.server";
 
-export const loader = async ({ request }: LoaderFunctionArgs) => {
+import type { Route } from "./+types/healthcheck";
+
+export const loader = async ({ request }: Route.LoaderArgs) => {
   const host =
     request.headers.get("X-Forwarded-Host") ?? request.headers.get("host");
 

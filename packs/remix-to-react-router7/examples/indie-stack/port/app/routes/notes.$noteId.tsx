@@ -1,28 +1,30 @@
-import type { ActionFunctionArgs, LoaderFunctionArgs } from "@remix-run/node";
-import { json, redirect } from "@remix-run/node";
 import {
+  data,
   Form,
   isRouteErrorResponse,
+  redirect,
   useLoaderData,
   useRouteError,
-} from "@remix-run/react";
+} from "react-router";
 import invariant from "tiny-invariant";
 
 import { deleteNote, getNote } from "~/models/note.server";
 import { requireUserId } from "~/session.server";
 
-export const loader = async ({ params, request }: LoaderFunctionArgs) => {
+import type { Route } from "./+types/notes.$noteId";
+
+export const loader = async ({ params, request }: Route.LoaderArgs) => {
   const userId = await requireUserId(request);
   invariant(params.noteId, "noteId not found");
 
   const note = await getNote({ id: params.noteId, userId });
   if (!note) {
-    throw new Response("Not Found", { status: 404 });
+    throw data("Not Found", { status: 404 });
   }
-  return json({ note });
+  return { note };
 };
 
-export const action = async ({ params, request }: ActionFunctionArgs) => {
+export const action = async ({ params, request }: Route.ActionArgs) => {
   const userId = await requireUserId(request);
   invariant(params.noteId, "noteId not found");
 

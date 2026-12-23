@@ -48,6 +48,14 @@
       }
     },
     {
+      "kind": "command",
+      "command": "node ../adapters/config-requests/adapter.mjs",
+      "source": "../corpora/realworld-lists.api.json",
+      "options": {
+        "pathPrefix": "/api"
+      }
+    },
+    {
       "kind": "requests",
       "requests": [
         {

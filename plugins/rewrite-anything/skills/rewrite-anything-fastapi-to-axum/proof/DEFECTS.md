@@ -42,3 +42,11 @@ reported 23 of 23, but 20 of its runs also reported an article's tag order that 
 restarted only the patched port between runs, and the original, kept running, got another plan for its unordered
 tag query once its tables had statistics. The rig now restarts both sides (PREREG.md, Amendments); the table and
 the patches did not change.
+
+With the 21-article list corpus and the rig's PostgreSQL at `autovacuum=off` (issue 937), the same runner and patches
+([51205496734](https://github.com/farisbasha/rewrite-anything/actions/runs/51205496734), 23 Dec 2026) again caught 22
+of 23 with a clean control run (same results; some finding counts grew with the corpus, for example `strict-str` 50,
+`axum-405` 22). `tags-sorted` was also run alone with a noise run (`--no-probes --noise-runs 1`, the condition that
+missed it before the rig change, issue 937): caught, 26 findings, noise floor 0 of 479
+([51204360426](https://github.com/farisbasha/rewrite-anything/actions/runs/51204360426)). It is caught against the
+original's fresh-database order; the original's SQL defines no tag order (PREREG.md, Amendments).

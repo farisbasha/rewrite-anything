@@ -144,3 +144,10 @@ of #645.
   returned an article's tags in another order than in its first run (PostgreSQL chose another plan for the unordered
   tag query once the tables had statistics), while each patched port started fresh: 20 runs reported that order
   for a defect that did not touch it. No criterion, comparison or prediction changed.
+- 23 Dec 2026 (issue 937): the corpus also imports `examples/corpora/realworld-lists.api.json` (21 articles by one
+  author, three comments), and the rig's PostgreSQL runs with `autovacuum=off`. With the list requests the original's
+  noise run returned tags in another order than its first run on 27 requests: the reset truncates the tables, and the
+  statistics autoanalyze wrote in the run before survived it, so PostgreSQL chose another plan for the unordered tag
+  query. Without autovacuum every run plans from empty statistics. The original's tag order is not defined by its
+  SQL (no `ORDER BY`); what the proof compares is the order under that fresh-database plan, which both sides get
+  because the port sends the same SQL text. No criterion, comparison or prediction changed.

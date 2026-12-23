@@ -1,0 +1,65 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "redux-to-zustand",
+  "original": {
+    "repo": "https://github.com/react-boilerplate/react-boilerplate-cra-template",
+    "sha": "535c85448e4fba15a3099dcd079fabf554050329"
+  },
+  "kind": "prove",
+  "mode": "web",
+  "surface": "web",
+  "recorded": "2026-12-23T12:22:53.285Z",
+  "result": "pass",
+  "run": {
+    "id": "51326852485",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/51326852485",
+    "workflow": "Web proof (hosted)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "43a399e11228b54c2b10f582aa7aa4a6cc7c7d36"
+  },
+  "port": {
+    "sha": "43a399e11228b54c2b10f582aa7aa4a6cc7c7d36",
+    "tree": "ed7fa4b02b46a0feb7a1c986c51f088eccc63cc8"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "be931f52cc7a66efdff4b39959775c3dee673b073b72d3dfd1faa1760d735473",
+    "verdict": "pass",
+    "generated": "2026-12-23T12:19:28.507Z"
+  },
+  "stack": [
+    {
+      "id": "zustand",
+      "version": "5.1.1"
+    },
+    {
+      "id": "react",
+      "version": "18.2.0"
+    },
+    {
+      "id": "react-scripts",
+      "version": "5.0.1"
+    },
+    {
+      "id": "chrome",
+      "version": "Google Chrome 159.0.8154.58"
+    },
+    {
+      "id": "node",
+      "version": "v22.24.0"
+    },
+    {
+      "id": "runner",
+      "version": "ubuntu26 20261214.36.1"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:be931f52cc7a66efdff4b39959775c3dee673b073b72d3dfd1faa1760d735473"
+  },
+  "waivers": 0
+}

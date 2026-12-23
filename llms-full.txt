@@ -2610,6 +2610,8 @@ you port. Otherwise follow the method below.
    Write down every status and body.
 3. **Scaffold the Prisma schema** on the same collections (`schema.*`): `@@map` to the Mongoose collection name,
    `@db.ObjectId`, optional fields, `Float` for Number, `@unique` with `prisma db push`, Prisma 6.19 on a replica set.
+   Pin the exact versions (`prisma` and `@prisma/client` 6.19.3): a plain `npm i prisma` installs Prisma 8 since
+   22 Dec 2026, and Prisma 8's MongoDB support is Early Access (`schema.08`).
 4. **Port the documents** (`documents.*`): casts and setters on assignment, validators with the original's messages on
    every save, defaults, `pre('validate')` hooks, timestamps by the original's rules, reads that keep a missing field
    missing, saves that write only what changed.

@@ -61,6 +61,12 @@ export interface Flow {
    * two captures with a running clock: the noise floor shows it.
    */
   clock?: 'frozen' | 'running';
+  /**
+   * `no-wait`: a capture does not wait for the page's own short timeouts (a toast that removes itself after 4 s is captured while
+   * it shows). Default `wait`. Only for a flow whose two sides are both web pages captured by this driver: a native capture cannot
+   * be taken inside such a timer.
+   */
+  timeouts?: 'wait' | 'no-wait';
   states: FlowState[];
 }
 
@@ -84,6 +90,8 @@ export function loadFlow(file: string): Flow {
     throw new Error(`${file}: "now" must be an ISO date, got "${flow.now}"`);
   if (flow.clock !== undefined && flow.clock !== 'frozen' && flow.clock !== 'running')
     throw new Error(`${file}: "clock" must be "frozen" or "running", got ${JSON.stringify(flow.clock)}`);
+  if (flow.timeouts !== undefined && flow.timeouts !== 'wait' && flow.timeouts !== 'no-wait')
+    throw new Error(`${file}: "timeouts" must be "wait" or "no-wait", got ${JSON.stringify(flow.timeouts)}`);
   return flow;
 }
 
@@ -126,11 +134,12 @@ export async function captureFlow(o: CaptureFlowOptions): Promise<Record<string,
   const base = (served?.url ?? o.target).replace(/\/$/, '');
   const trees: Record<string, ElementTree> = {};
   const determinism =
-    o.determinism === undefined && (o.flow.now || o.flow.clock)
+    o.determinism === undefined && (o.flow.now || o.flow.clock || o.flow.timeouts)
       ? {
           ...DEFAULT_DETERMINISM,
           ...(o.flow.now ? { now: new Date(o.flow.now).toISOString() } : {}),
           ...(o.flow.clock ? { clock: o.flow.clock } : {}),
+          ...(o.flow.timeouts ? { timeouts: o.flow.timeouts } : {}),
         }
       : o.determinism;
   const frozen = determinism !== false && determinism?.clock !== 'running';

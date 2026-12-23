@@ -29,7 +29,7 @@
           "method": "POST",
           "path": "/v1/auth/login",
           "json": {
-            "email": "admin@example.test",
+            "email": "admin@example.com",
             "password": "password1"
           },
           "expectStatus": 200,
@@ -46,7 +46,7 @@
           "method": "POST",
           "path": "/v1/auth/login",
           "json": {
-            "email": "ben@example.test",
+            "email": "ben@example.com",
             "password": "password1"
           },
           "expectStatus": 200,
@@ -67,7 +67,7 @@
           "method": "POST",
           "path": "/v1/auth/login",
           "json": {
-            "email": "ben@example.test",
+            "email": "ben@example.com",
             "password": "password2"
           }
         },
@@ -77,7 +77,7 @@
           "method": "POST",
           "path": "/v1/auth/login",
           "json": {
-            "email": "nobody@example.test",
+            "email": "nobody@example.com",
             "password": "password1"
           }
         },
@@ -87,7 +87,7 @@
           "method": "POST",
           "path": "/v1/auth/login",
           "json": {
-            "email": "ben@example.test"
+            "email": "ben@example.com"
           }
         },
         {
@@ -101,7 +101,7 @@
           "area": "auth",
           "method": "POST",
           "path": "/v1/auth/login",
-          "body": "email=cleo%40example.test&password=password1",
+          "body": "email=cleo%40example.com&password=password1",
           "contentType": "application/x-www-form-urlencoded"
         },
         {
@@ -117,7 +117,7 @@
           "area": "auth",
           "method": "POST",
           "path": "/v1/auth/login",
-          "body": "{\"email\": \"ben@example.test\",",
+          "body": "{\"email\": \"ben@example.com\",",
           "contentType": "application/json"
         },
         {
@@ -127,7 +127,7 @@
           "path": "/v1/auth/register",
           "json": {
             "name": "Dora New",
-            "email": "dora@example.test",
+            "email": "dora@example.com",
             "password": "password1"
           },
           "expectStatus": 201,
@@ -153,7 +153,7 @@
           "path": "/v1/auth/register",
           "json": {
             "name": "Dora Again",
-            "email": "DORA@example.test",
+            "email": "DORA@example.com",
             "password": "password1"
           }
         },
@@ -164,7 +164,7 @@
           "path": "/v1/auth/register",
           "json": {
             "name": "Eve",
-            "email": "eve@example.test",
+            "email": "eve@example.com",
             "password": "password"
           }
         },
@@ -175,7 +175,7 @@
           "path": "/v1/auth/register",
           "json": {
             "name": "Eve",
-            "email": "eve@example.test",
+            "email": "eve@example.com",
             "password": "pass1"
           }
         },
@@ -197,7 +197,7 @@
           "path": "/v1/auth/register",
           "json": {
             "name": "Eve",
-            "email": "eve@example.test",
+            "email": "eve@example.com",
             "password": "password1",
             "role": "admin"
           }
@@ -223,7 +223,7 @@
           "path": "/v1/auth/register",
           "json": {
             "name": "<b>Fay</b> <script>x()</script>",
-            "email": "fay@example.test",
+            "email": "fay@example.com",
             "password": "password1"
           },
           "captures": [
@@ -318,7 +318,7 @@
           "method": "POST",
           "path": "/v1/auth/forgot-password",
           "json": {
-            "email": "ben@example.test"
+            "email": "ben@example.com"
           },
           "expectStatus": 204
         },
@@ -328,7 +328,7 @@
           "method": "POST",
           "path": "/v1/auth/forgot-password",
           "json": {
-            "email": "nobody@example.test"
+            "email": "nobody@example.com"
           }
         },
         {
@@ -481,7 +481,7 @@
           "id": "list/46-unknown-query-key",
           "area": "list",
           "method": "GET",
-          "path": "/v1/users?email=ben@example.test",
+          "path": "/v1/users?email=ben@example.com",
           "headers": {
             "Authorization": "Bearer {{tok_admin}}"
           }
@@ -639,7 +639,7 @@
           },
           "json": {
             "name": "Hal Admin",
-            "email": "hal@example.test",
+            "email": "hal@example.com",
             "password": "password1",
             "role": "admin"
           },
@@ -661,7 +661,7 @@
           },
           "json": {
             "name": "Hal",
-            "email": "hal@example.test",
+            "email": "hal@example.com",
             "password": "password1",
             "role": "user"
           }
@@ -676,7 +676,7 @@
           },
           "json": {
             "name": "Ivy",
-            "email": "ivy@example.test",
+            "email": "ivy@example.com",
             "password": "password1",
             "role": "owner"
           }
@@ -700,7 +700,7 @@
           },
           "json": {
             "name": "Ivy",
-            "email": "ivy@example.test",
+            "email": "ivy@example.com",
             "password": "password1",
             "role": "user"
           }
@@ -739,7 +739,7 @@
             "Authorization": "Bearer {{tok_ben}}"
           },
           "json": {
-            "email": "cleo@example.test"
+            "email": "cleo@example.com"
           }
         },
         {
@@ -804,7 +804,7 @@
           "method": "POST",
           "path": "/v1/auth/login",
           "json": {
-            "email": "dora@example.test",
+            "email": "dora@example.com",
             "password": "password7"
           }
         },
@@ -879,7 +879,7 @@
           "method": "OPTIONS",
           "path": "/v1/users",
           "headers": {
-            "Origin": "https://app.example.test",
+            "Origin": "https://app.example.com",
             "Access-Control-Request-Method": "PATCH",
             "Access-Control-Request-Headers": "authorization,content-type"
           }
@@ -903,7 +903,7 @@
           "path": "/v1/users",
           "headers": {
             "Authorization": "Bearer {{tok_admin}}",
-            "Origin": "https://app.example.test"
+            "Origin": "https://app.example.com"
           }
         },
         {
@@ -974,7 +974,7 @@
           "method": "POST",
           "path": "/v1/auth/login",
           "json": {
-            "email": "admin@example.test",
+            "email": "admin@example.com",
             "password": "password1"
           },
           "captures": [
@@ -996,7 +996,7 @@
           "method": "POST",
           "path": "/v1/auth/login",
           "json": {
-            "email": "cleo@example.test",
+            "email": "cleo@example.com",
             "password": "password1"
           },
           "captures": [

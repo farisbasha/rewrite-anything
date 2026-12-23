@@ -142,3 +142,14 @@ starts, except as a dated amendment below.
 ## Amendments
 
 <!-- Empty until the port starts. Each change after that: date, what changed, why. Never change a criterion to fit a result. -->
+- 23 December 2026, after the port was written and its first hosted run dispatched (its result not yet read), the two scouts
+  were read. Bare bump [51345692343](https://github.com/farisbasha/rewrite-anything/actions/runs/51345692343): as predicted, the
+  Express 5 side never starts (`PathError [TypeError]: Missing parameter name at index 1: *` from `app.options('*', cors())`);
+  yarn's resolved `yarn.lock` from that build is the one the port uses. A/A
+  [51345629515](https://github.com/farisbasha/rewrite-anything/actions/runs/51345629515) (the original in the port's place):
+  329 of 359 items pass, 0 findings, noise floor 0 of 343 requests, 30 items not judged (cascade) because the corpus was
+  wrong, not the application: the original's Joi `email()` rejects the `.test` top-level domain, so `register/10-dora`,
+  `register/18-html-in-name`, `write/64-admin-creates` and `mail/27-forgot-ben` answered 400 `"email" must be a valid email` on
+  both sides and their captures never existed. **Change:** every address of the corpus and the seed moves from `example.test`
+  to `example.com` (the account names above read `admin@example.com`, `ben@example.com`, `cleo@example.com`); no request,
+  criterion or planted defect is added, removed or changed otherwise.

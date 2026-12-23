@@ -16,23 +16,33 @@ defect, not the build.
 | Id | Defect | Where | Targets | Result | Failing states / why missed |
 |---|---|---|---|---|---|
 | setstate-replaced | the field setter replaces the form state instead of merging one field into it | port/src/components/Settings.js | state.01 | caught | settings-error (structure and pixel): emptying the username drops the other fields. |
-| reset-deps-narrowed | the effect that stands for `componentWillReceiveProps` depends on `props.currentUser` instead of `props` | port/src/components/Settings.js | lifecycle.05 | missed | No state re-renders the form with a new props object but the same user: typing changes only the form's own state, and on submit `connect` does not re-render Settings (PORT-LOG 3). The only re-render the flow reaches (the user cleared in settings-error) fires both versions, and both copy nothing. |
-| seeded-in-effect | the form seeded from props in an effect after the first render instead of a lazy initial state | port/src/components/Settings.js | state.02 | missed | The effect copies the user right after the first paint, so the settled page is the same; the first, empty render is under "Not compared" (intermediate renders). |
+| reset-deps-narrowed | the effect that stands for `componentWillReceiveProps` depends on `props.currentUser` instead of `props` | port/src/components/Settings.js | lifecycle.05 | caught | settings-reopened (structure and pixel, PREREG amendment 2): the Settings link clicked again re-renders the form's parent with the same user; the original copies the user back over the typed bio, the mutant keeps the typed bio. Missed in the first run (no state re-rendered the form with the same user). |
+| seeded-in-effect | the form seeded from props in an effect after the first render instead of a lazy initial state | port/src/components/Settings.js | state.02 | missed | The effect copies the user right after the first paint, so the settled page is the same; the first, empty render is under "Not compared" (intermediate renders). No state targets it (amendment 2). |
 | comment-not-emptied | the comment field is not emptied after the post | port/src/components/Article/CommentInput.js | state.04 | caught | article-comment, pixel checks only. The structure check passes with no finding (23 of 23 elements matched) although the capture records the field's value; cause not confirmed, left for a comparator issue (the judge is not changed here). |
 | redirect-runs-once | the redirect effect with an empty dependency list (runs once, at mount) | port/src/components/App.js | lifecycle.04 | caught | home-signed-in and logout (structure and pixel): the sign-in and the logout no longer leave the page. |
-| login-unload-dropped | Login's unmount no longer dispatches its unload action | port/src/components/Login.js | lifecycle.03 | missed | The action clears the auth form's fields in Redux. No state comes back to the sign-in or sign-up form in the same page load after leaving it, so the kept fields are never drawn. |
+| login-unload-dropped | Login's unmount no longer dispatches its unload action | port/src/components/Login.js | lifecycle.03 | caught | login-error-to-register (structure and pixel, amendment 3). The original (and the port, 0 px) shows the sign-up form without the 422 error line, the unload having emptied `errors`; the run keeps no mutant screenshot, so the error line that stays is the expected cause, not seen. The state amendment 2 added for it, login-to-register, does not separate it (0 px): the typed email and password show in the sign-up form on the original too (amendment 3). |
 | override-not-passed | ProfileFavorites passes its tabs under a prop name Profile does not read | port/src/components/ProfileFavorites.js | structure.02 | caught | profile-favorites and profile-tab-switch (structure and pixel): Profile's own tabs are shown, "My Articles" active. |
-| profile-deps-added | Profile's load effect depends on the route's username (a "correct" list the class did not have) | port/src/components/Profile.js | lifecycle.07 | missed | The username never changes while one Profile stays mounted in the flow (each profile state opens its own address; the tab switch mounts ProfileFavorites), so the extra dependency never fires. |
+| profile-deps-added | Profile's load effect depends on the route's username (a "correct" list the class did not have) | port/src/components/Profile.js | lifecycle.07 | caught | profile-to-own (structure and pixel, amendment 2): from `/@anna` the header's link to `/@jake` keeps the same Profile mounted; the original keeps anna's page, the mutant loads jake. |
 
-**4 of 8 caught, 4 missed, 0 errors**; the control passes all three checks. One catch (`comment-not-emptied`) is made by the pixel
-checks only. The four misses are all differences the flow never reaches: a re-render, an intermediate render, a return to a page, a
-route change within one mount. Each is a real class-to-hooks mistake that the rules in `mappings/` still cover, but this proof does
-not show them; more flow states (for example sign-in, leave, come back to `/login`; `/@anna` then a link to `/@ben`) would.
+**7 of 8 caught, 1 missed, 0 errors**; the control passes all three checks. One catch (`comment-not-emptied`) is made by the pixel
+checks only. Each new catch fails exactly the state pre-registered for it and no other state.
+
+| | run 51174650281 (21 states) | run 51280570397 (25 states, amendments 2 and 3) |
+|---|---|---|
+| caught | 4 of 8 | **7 of 8** |
+| missed | reset-deps-narrowed, seeded-in-effect, login-unload-dropped, profile-deps-added | seeded-in-effect |
+| control | pass | pass |
+
+The one miss is a difference only in an intermediate render, which the proof does not compare. Between the two runs the flow gained
+four states (`login-to-register`, `login-error-to-register`, `settings-reopened`, `profile-to-own`); the port and the defects are
+unchanged. An intermediate run, 51274067307 (24 states, before amendment 3), caught 6 of 8: `login-unload-dropped` was still missed
+there, which is why amendment 3 added `login-error-to-register`.
 
 Defects were planted and judged on the desktop viewport only.
 
-How it ran: hosted workflow "Web seeded defects (hosted)" (GitHub ubuntu runner, Chrome of the image), run 51174650281,
-22 December 2026, on branch `hooks-pack/port` at 33236f51. An earlier run, 51165134389 on the first port commit, scored the same
-for the seven defects it could build (3 caught, 3 missed); `login-unload-dropped` and `override-not-passed` did not build there
-(react-scripts 1 under `CI=true` fails on an unknown `eslint-disable` rule name and on unused names, PORT-LOG 16) and were
-rewritten to keep every name used.
+How it ran: hosted workflow "Web seeded defects (hosted)" (GitHub ubuntu runner, Chrome of the image), run 51280570397,
+23 December 2026, on branch `more-states/hooks`. The first run, 51174650281 (22 December 2026, branch `hooks-pack/port` at
+33236f51), scored 4 of 8 with the same defects; an earlier one, 51165134389 on the first port commit, scored the same for the seven
+defects it could build (3 caught, 3 missed); `login-unload-dropped` and `override-not-passed` did not build there (react-scripts 1
+under `CI=true` fails on an unknown `eslint-disable` rule name and on unused names, PORT-LOG 16) and were rewritten to keep every
+name used.

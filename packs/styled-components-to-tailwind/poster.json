@@ -1,0 +1,7 @@
+{
+  "title": "styled-components to Tailwind CSS",
+  "subtitle": "Same browser on both sides. Themes, dark mode, nested selectors and global styles included.",
+  "from": { "label": "styled-components" },
+  "to": { "label": "Tailwind CSS" },
+  "example": "React Boilerplate CRA template (MIT)"
+}

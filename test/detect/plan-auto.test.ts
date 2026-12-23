@@ -75,6 +75,22 @@ describe('plan', () => {
     assert.ok(!packSources(plain).includes('styled-components'));
   });
 
+  it('a React app with Redux is offered the packs that start from redux', () => {
+    for (const dep of ['redux', '@reduxjs/toolkit', 'react-redux']) {
+      const app = copy('react-cra');
+      const pkgFile = path.join(app, 'package.json');
+      const pkg = readJson(pkgFile);
+      pkg.dependencies[dep] = '1.0.0';
+      fs.writeFileSync(pkgFile, JSON.stringify(pkg, null, 2));
+      const [withRedux] = detectStacks(app).stacks;
+      assert.ok(withRedux.features.includes('redux'), dep);
+      assert.ok(packSources(withRedux).includes('redux'), dep);
+    }
+    const [plain] = detectStacks(fx('react-cra')).stacks;
+    assert.ok(!plain.features.includes('redux'));
+    assert.ok(!packSources(plain).includes('redux'));
+  });
+
   it('a Next.js app with API routes gets app, web and api targets with packs and exact commands', () => {
     const plan = buildPlan(detectStacks(fx('nextjs')));
     const s = plan.stacks[0];
@@ -83,6 +99,17 @@ describe('plan', () => {
     assert.equal(byPack['nextjs-api-to-express'], 'api');
     assert.equal(byPack['nextjs-api-to-hono'], 'api');
     assert.match(s.next[0], /^rwa init --auto --to /);
+  });
+
+  it('a web application is proved in the browser whatever its target is called', () => {
+    const plan = buildPlan(detectStacks(fx('gatsby')));
+    const byPack = Object.fromEntries(
+      plan.stacks[0].targets.filter((t) => t.pack).map((t) => [t.pack?.id, t.mode]),
+    );
+    assert.equal(byPack['gatsby-to-astro'], 'web');
+    assert.equal(byPack['gatsby-to-nextjs'], 'web');
+    const cra = buildPlan(detectStacks(fx('react-cra'))).stacks[0];
+    assert.equal(cra.targets.find((t) => t.pack?.id === 'cra-to-vite')?.mode, 'web');
   });
 
   it('a bare React Native app is offered Expo first, an Expo app is not', () => {

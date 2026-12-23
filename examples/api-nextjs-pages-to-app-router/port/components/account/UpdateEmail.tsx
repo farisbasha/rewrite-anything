@@ -7,7 +7,7 @@ import type { ApiResponse } from 'types';
 import { Card } from '@/components/shared';
 import { defaultHeaders } from '@/lib/common';
 import type { User } from '@prisma/client';
-import { updateAccountSchema } from '@/lib/zod';
+import { updateAccountSchema, fieldErrors } from '@/lib/zod';
 
 interface UpdateEmailProps {
   user: Partial<User>;
@@ -27,7 +27,7 @@ const UpdateEmail = ({ user, allowEmailChange }: UpdateEmailProps) => {
       try {
         updateAccountSchema.parse(values);
       } catch (error: any) {
-        return error.formErrors.fieldErrors;
+        return fieldErrors(error);
       }
     },
     onSubmit: async (values) => {

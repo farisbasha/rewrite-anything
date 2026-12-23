@@ -1,0 +1,25 @@
+{
+  "schema": 0,
+  "id": "redux-to-zustand-react-boilerplate-cra",
+  "title": "React Boilerplate CRA template: Redux Toolkit 1.8 + redux-saga to Zustand 5",
+  "pack": "redux-to-zustand",
+  "from": { "framework": "redux", "version": "1.8" },
+  "to": { "framework": "zustand", "version": "5.1" },
+  "flow": "flow.json",
+  "devices": ["galaxy-a22-5g", "desktop-1280"],
+  "portDir": "port",
+  "buildOriginal": "build-original.sh",
+  "buildPort": "build-port.sh",
+  "failOn": "any",
+  "original": {
+    "repo": "https://github.com/react-boilerplate/react-boilerplate-cra-template",
+    "sha": "535c85448e4fba15a3099dcd079fabf554050329"
+  },
+  "mockApi": { "script": "mock-api/server.mjs", "port": 18095 },
+  "pageChecks": { "console": true },
+  "stack": [
+    { "id": "zustand", "version": "5.1", "package": "zustand" },
+    { "id": "react", "version": "18.2", "package": "react" },
+    { "id": "react-scripts", "version": "5.0", "package": "react-scripts" }
+  ]
+}

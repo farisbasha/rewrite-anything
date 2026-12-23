@@ -12,9 +12,13 @@ export const validateWithSchema = <ZSchema extends ZodType>(
   if (!result.success) {
     throw new ApiError(
       422,
-      `Validation Error: ${result.error.errors.map((e) => e.message)[0]}`
+      `Validation Error: ${result.error.issues.map((e) => e.message)[0]}`
     );
   }
 
   return result.data as z.infer<ZSchema>;
 };
+
+// zod 3's `error.formErrors.fieldErrors`, which zod 4 no longer has.
+export const fieldErrors = (error: z.ZodError) =>
+  z.flattenError(error).fieldErrors;

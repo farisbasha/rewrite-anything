@@ -3439,6 +3439,132 @@ Ids are short; the full id is `react-web-to-expo/<id>`. Cite them in your mappin
 
 ---
 
+## Pack skill: rewrite-anything-redux-to-zustand
+
+# rewrite-anything pack: Redux to Zustand
+
+Same capture and compare loop as `packs/vue-to-react/SKILL.md`; this file keeps what is specific to the Redux-to-Zustand rewrite.
+
+Status: one application ported, the React Boilerplate CRA template (Redux Toolkit, redux-saga, redux-injectors, MIT), pre-registered
+in `proof/PREREG.md`. Its runs and planted defects are in `proof/README.md`. The pack's status comes from the proof ledger (`rwa ledger show redux-to-zustand`),
+not from this file.
+
+Requirements: Node 20+, Chrome or Chromium (`CHROME_BIN`), the original's own build tools, React 18 or later. Run `npx rewrite-anything doctor`.
+
+## How to work
+
+The rewrite-anything kernel (K1 to K10) applies: the proof decides, a person decides waivers. This pair changes how state is held
+and nothing else: keep React, the components' JSX and styles, the router, the build and every other dependency of the lockfile
+(`pre-port.08`, `per-unit.08`). Port behaviour, bugs included. Don't edit the original, a tolerance or an ignore rule to get a pass
+(K2, K4).
+
+If your `rwa` has the `next` command, run `rwa next`: it names the step and prints the rules of this pack for the unit you port.
+
+## Guardrails
+
+- A reducer is a specification: every field it sets or resets is set by the action that replaces it (`store.02`).
+- `takeLatest` cancels; a plain async function does not. Check that the call is still the newest after every `await` (`async.01`).
+- Zustand 5 loops on a selector that returns a new object or array: `useShallow`, or one call per field (`select.02`).
+- Keep storage formats: `persist` writes JSON with a version, not the raw value the original wrote (`mw.02`).
+- Values the original read when a module loaded are still read then (`store.05`); under server rendering, after hydration (`docs.05`).
+
+## Method
+
+1. **Inventory.** `rwa detect` marks an app with Redux (feature `redux`). List slices and what each reducer resets (`pre-port.05`),
+   sagas and thunks with their cancellation and timing (`pre-port.06`), storage and load-time reads (`pre-port.07`).
+2. **Build the original once** with its own lockfile and toolchain; capture every state twice (noise floor).
+3. **Check the React version** (`pre-port.04`).
+4. **Port one slice at a time** (`per-unit.05`): the store (`mappings/store.md`), its selectors (`mappings/selectors.md`), its async
+   work (`mappings/async.md`), its middleware (`mappings/middleware.md`), then the components that use it. Remove Redux last
+   (`done-when.04`).
+5. **Check loop.** Capture the port, compare with the original's captures at both viewports, fix one cause per iteration. States
+   that start two requests, reload after a change or show an error after a list are where the port differs (`done-when.05`).
+6. **Report.** Keep the report and the captures with the port.
+
+## Rules in this pack
+
+Ids are short; the full id is `redux-to-zustand/<id>`. Cite them in your mapping rows. Every file below starts with front matter
+(`when`, `level`, `check`, `evidence`) and every rule has an id; see `docs/rules/STYLE.md`.
+
+| File | Phases | Areas | Rule ids |
+|---|---|---|---|
+| [checklists/pre-port.md](checklists/pre-port.md) | plan, scaffold | all | `pre-port.*` (9) |
+| [checklists/per-unit.md](checklists/per-unit.md) | port, fix | all | `per-unit.*` (8) |
+| [checklists/done-when.md](checklists/done-when.md) | prove, signoff | all | `done-when.*` (5) |
+| [mappings/store.md](mappings/store.md) | port, fix | store, reducers | `store.*` (7) |
+| [mappings/selectors.md](mappings/selectors.md) | port, fix | selectors, equality | `select.*` (5) |
+| [mappings/async.md](mappings/async.md) | port, fix | sagas, thunks | `async.*` (7) |
+| [mappings/middleware.md](mappings/middleware.md) | port, fix | devtools, persistence, Immer | `mw.*` (5) |
+| [mappings/not-exercised.md](mappings/not-exercised.md) | plan, port | connect, combineReducers, SSR, testing | `docs.*` (7, docs only) |
+
+---
+
+## Pack skill: rewrite-anything-remix-to-react-router7
+
+# rewrite-anything pack: Remix 2 to React Router 7 (framework mode)
+
+Same capture and compare loop as `packs/vue-to-react/SKILL.md`; this file keeps what is specific to the Remix to React Router 7
+upgrade, the path the Remix team documents (https://reactrouter.com/upgrading/remix).
+
+Status: one application pre-registered, the Remix Indie Stack (MIT), in `proof/PREREG.md`; its port and runs come next. The pack's
+status comes from the proof ledger (`rwa ledger show remix-to-react-router7`), not from this file.
+
+Requirements: Node 20+ (React Router 7's minimum), Chrome or Chromium (`CHROME_BIN`), the original's own build tools. Run
+`npx rewrite-anything doctor`.
+
+## How to work
+
+The rewrite-anything kernel (K1 to K10) applies: the proof decides, a person decides waivers. This pair moves the framework and
+nothing else: React, the database layer, the styles and every other dependency of the lockfile stay (`imports.06`). Keep the route
+files, their names and their JSX (`per-unit.06`). Don't edit the original, a tolerance or an ignore rule to get a pass (K2, K4).
+
+If your `rwa` has the `next` command, run `rwa next`: it names the step and prints the rules of this pack for the unit you port.
+
+## Guardrails
+
+- An application on the classic compiler moves to Vite first (`build.01` to `build.09`): the upgrade guide starts from Remix Vite.
+- React Router 7 behaves as if every Remix v3 future flag were on: read `mappings/flags.md` against the code even if you never turn
+  a flag on (`flags.01`).
+- `json(x, { status: 400 })` becomes `data(x, { status: 400 })`, never a bare object (`data.02`); the page looks the same, the
+  status does not.
+- CSS used in `links` needs `?url` under Vite (`build.06`): without it the page is unstyled.
+- Route ids and the root route's `useMatches` data must keep their names (`routes.02`).
+- Compare server rendering too: list the pages that render on the server in `pageChecks.withoutJavaScript` (`done-when.04`).
+
+## Method
+
+1. **Inventory.** `rwa detect` names a Remix application (`remix`, feature `remix-classic` or `remix-vite`). List the route files
+   and what each exports, the `future` flags, the strings that name routes (`pre-port.04` to `pre-port.08`).
+2. **Build the original once** with its own lockfile (commit one if the repository has none, `pre-port.05`), on one database per
+   side that a reset script puts back before each capture run (`pre-port.03`). Capture every state twice (noise floor).
+3. **Scaffold the change in the guide's order** (`per-unit.05`): build and config (`mappings/build.md`), packages and imports
+   (`mappings/imports.md`), `app/routes.ts` (`mappings/routes.md`), entry files (`mappings/entries.md`), then each route module's
+   loaders and actions (`mappings/data.md`).
+4. **Check loop.** Capture the port, compare with the original's captures at both viewports, fix one cause per iteration. States
+   that post a form with errors, redirect after a sign-in or a save, or throw a 404 are where a lost status or redirect shows
+   (`done-when.05`).
+5. **Report.** Keep the report and the captures with the port.
+
+## Rules in this pack
+
+Ids are short; the full id is `remix-to-react-router7/<id>`. Cite them in your mapping rows. Every file below starts with front
+matter (`when`, `level`, `check`, `evidence`) and every rule has an id; see `docs/rules/STYLE.md`.
+
+| File | Phases | Areas | Rule ids |
+|---|---|---|---|
+| [checklists/pre-port.md](checklists/pre-port.md) | plan, scaffold | all | `pre-port.*` (9) |
+| [checklists/per-unit.md](checklists/per-unit.md) | port, fix | all | `per-unit.*` (8) |
+| [checklists/done-when.md](checklists/done-when.md) | prove, signoff | all | `done-when.*` (5) |
+| [mappings/build.md](mappings/build.md) | plan, scaffold, port, fix | compiler, Vite, config, CSS, scripts | `build.*` (12) |
+| [mappings/flags.md](mappings/flags.md) | plan, port, fix | future flags | `flags.*` (9) |
+| [mappings/imports.md](mappings/imports.md) | port, fix | packages, imports | `imports.*` (6) |
+| [mappings/routes.md](mappings/routes.md) | port, fix | routes.ts, route ids, resource routes, error pages | `routes.*` (6) |
+| [mappings/data.md](mappings/data.md) | port, fix | loaders, actions, responses, types | `data.*` (8) |
+| [mappings/entries.md](mappings/entries.md) | port, fix | entry.server, entry.client, root | `entry.*` (5) |
+| [mappings/not-exercised.md](mappings/not-exercised.md) | plan, port | v1 routes, routes option, custom servers, Cloudflare, fetchers, defer, headers | `docs.*` (10, docs only) |
+
+---
+
 ## Pack skill: rewrite-anything-spring-to-axum
 
 # Spring Boot to Axum
@@ -3770,6 +3896,68 @@ deletes. `docs/api-proofs.md` in the rewrite-anything repository describes the h
 
 ---
 
+## Pack skill: rewrite-anything-styled-components-to-tailwind
+
+# rewrite-anything pack: styled-components to Tailwind CSS, checked in the same browser
+
+Same capture and compare loop as `packs/vue-to-react/SKILL.md`; this file keeps what is specific to styled-components and Tailwind.
+
+Status: one application, the React Boilerplate CRA template (MIT), pre-registered in `proof/PREREG.md` and ported to Tailwind CSS
+3.4; its hosted preview passed 24 of 24 (`proof/README.md`). The pack's status comes from the proof ledger
+(`rwa ledger show styled-components-to-tailwind`), not from this file.
+
+Requirements: Node 20+, Chrome or Chromium (`CHROME_BIN`), the original's own build tools. Run `npx rewrite-anything doctor`.
+
+## How to work
+
+The rewrite-anything kernel (K1 to K10) applies: the proof decides, a person decides waivers.
+This is a styling migration: keep the components, their elements and props, the state and the bundler as they are, and change only
+how each element gets its styles. Don't edit the original, a tolerance or an ignore rule to get a pass (K2, K4).
+
+If your `rwa` has the `next` command, run `rwa next`: it names the step and prints the rules of this pack for the unit you port.
+
+## Method
+
+1. List every file that imports styled-components and what it uses (`pre-port.04`), the theme objects and where the chosen theme
+   lives (`pre-port.05`), and the global CSS and its order (`pre-port.06`). Build the original with its own lockfile (`pre-port.01`).
+2. Write a flow file: one state per route, per theme and per prop value that changes a style (`pre-port.07`). Capture the original
+   twice at a phone and a desktop size, with `--console`.
+3. Add Tailwind to the same toolchain (`build.01`, `build.02`), switch Preflight off when the original has its own reset
+   (`cascade.01`), and import the reset before the Tailwind layers (`cascade.02`).
+4. Move the theme to CSS variables, one set per theme, switched by one class on `<html>` (`theme.01` to `theme.05`), the global
+   styles to `@layer base` (`theme.06`) and the keyframes to the config (`theme.07`).
+5. Port one component at a time: same element, every declaration as a class with the original's exact value (`style.*`); nested and
+   component selectors become classes on the element they reach (`style.05`, `style.06`); props pick complete class strings
+   (`style.08`). Watch conflicts that the injection order used to settle (`cascade.03`, `cascade.04`).
+6. Remove styled-components, its macro, types and test helpers once no file imports it (`build.03`, `build.04`, `done-when.04`).
+7. Capture the port with the same flow, compare with `--pixel` first and structure second, with noise floors.
+8. Seed defects of this migration (a rounded value, a lost nested selector, a theme variable missing in one theme, Preflight left
+   on), and confirm each check fails them. Write down what is not covered.
+
+## Rules in this pack
+
+Ids are short; the full id is `styled-components-to-tailwind/<id>`. Cite them in your mapping rows. Every file below starts with front matter
+(`when`, `level`, `check`, `evidence`) and every rule has an id; see `docs/rules/STYLE.md`.
+
+| File | Phases | Areas | Rule ids |
+|---|---|---|---|
+| [checklists/done-when.md](checklists/done-when.md) | prove, signoff | all | `done-when.*` (5) |
+| [checklists/per-unit.md](checklists/per-unit.md) | port, fix | all | `per-unit.*` (8) |
+| [checklists/pre-port.md](checklists/pre-port.md) | plan, scaffold | all | `pre-port.*` (7) |
+| [mappings/styles.md](mappings/styles.md) | port, fix | styles | `style.*` (13) |
+| [mappings/theme.md](mappings/theme.md) | scaffold, port, fix | theme | `theme.*` (8) |
+| [mappings/cascade.md](mappings/cascade.md) | scaffold, port, fix | cascade | `cascade.*` (5) |
+| [mappings/build.md](mappings/build.md) | scaffold, port | build | `build.*` (8) |
+| [mappings/not-exercised.md](mappings/not-exercised.md) | plan, port | all | `docs.*` (5), docs only |
+
+## What the check cannot see
+
+Hover, focus and active styles, CSS animations and transitions (switched off in captures), a change of the system colour scheme
+after the page loaded, server rendering, the pixels below the first screen of a state that does not scroll there (structure only),
+and any behaviour the flow does not script.
+
+---
+
 ## Pack skill: rewrite-anything-symfony-to-laravel
 
 # Symfony to Laravel
@@ -3870,7 +4058,7 @@ matter (`when`, `level`, `check`, `evidence`) and every rule has an id; see `doc
 
 ## What the check cannot see
 
-Hover and focus styles, scrolling, timers under the frozen clock, `console.log` output, and any behaviour the flow does not
+Hover and focus styles, anything below the first screen that no state scrolls to (each state is judged one screen high), timers under the frozen clock, `console.log` output, and any behaviour the flow does not
 script. A watcher or a parent call that only runs after user input is invisible unless a flow state performs that input. A missing
 `defineExpose` behind optional chaining (`$refs.x?.y()`) fails silently: only a state that depends on the call's effect shows it.
 

@@ -1,0 +1,42 @@
+# From the wanted catalogue (packs/wanted.yaml, entry redux-to-zustand): Removes action types, reducers and providers for the same state, with less code to read.
+# Proof: web. Difficulty S: Reducers become store actions; middleware such as thunks becomes async functions.
+# Pack manifest, schema v0 (src/core/schema/pack.v0.json). Packs hold knowledge, never engine code.
+# Run `rwa pack check packs/redux-to-zustand` after every change. Each unfinished marker is a warning until you remove it.
+schema_version: 0
+id: redux-to-zustand
+title: "Redux to Zustand"
+mode: app
+from:
+  framework: redux
+  tested_versions: ["Redux Toolkit 1.8.5 slices injected with redux-injectors 1.3.0, redux-saga 1.2.1, react-redux 7.2.8 hooks, React 18.2.0, built by react-scripts 5.0.1 on node 22", "headless Chrome (desktop 1280 x 900 and phone 384 x 762)"]
+to:
+  framework: zustand
+  platform: web
+  tested_versions: ["Zustand 5.1.1 (create, plain selectors, async actions), every other library and the build at the original's locked version", "headless Chrome (same build as the original)"]
+profiles: []
+driver: web
+comparator: structural
+maintainers:
+  - farisbasha
+targets_schema:
+  proof_report: 0
+entry:
+  skill: SKILL.md
+  poster: poster.json
+examples:
+  licence: MIT
+  source: https://github.com/react-boilerplate/react-boilerplate-cra-template
+commands:
+  - run: npx rewrite-anything doctor
+    purpose: Check the machine before the first port.
+  - run: npx rewrite-anything web capture <url|built-app-dir> --flow flow.json --device desktop-1280 --console --out out/desktop/redux
+    purpose: Capture the Redux original in headless Chrome at desktop size, one screenshot, one element tree and one console log per state.
+  - run: npx rewrite-anything web capture <url|built-app-dir> --flow flow.json --device galaxy-a22-5g --console --out out/phone/redux
+    purpose: Capture the original at phone size (384 x 762 dp, touch emulation).
+  - run: npx rewrite-anything web compare out/desktop/redux out/desktop/zustand --flow flow.json --noise out/desktop/redux,out/desktop/redux-b
+    purpose: Structural check (texts, controls, order, geometry, colours) with the noise floor from a second capture of the original.
+  - run: npx rewrite-anything web compare out/desktop/redux out/desktop/zustand --pixel --device desktop-1280 --flow flow.json --noise out/desktop/redux,out/desktop/redux-b
+    purpose: Replica check, same browser on both sides, with the budget measured from the original against itself.
+# Status is never typed here: it is computed from the proof ledger (docs/proof-ledger.md).
+proof:
+  report: proof/results/ledger-51308012131.proof-report.v0.json   # the ledger run from main: pass, 26 of 26

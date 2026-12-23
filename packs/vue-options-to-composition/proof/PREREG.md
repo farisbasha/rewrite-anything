@@ -99,3 +99,22 @@ application has no store) and filters (Vue 3 has none).
    above was wrong to say "`watch` (with `deep` and `immediate`)"). It is replaced by `provide-copied-value`: the getter `App`
    provides for `isDark` turned into a value copied once at setup (`inject.01`), so the cards stop following the theme. The other
    seven stay as listed. The "mixin hook order swapped" defect goes into PiHole, the one card with its own `created`.
+2. 23 December 2026, after the ledger run (51217934014, 26 of 26) and the first planted-defect run (51210280324), before any flow
+   change: the structure and replica checks compare one screen, so `home` judged 16 of the 68 cards on desktop (page 3480 px high,
+   viewport 900) and 3 on the phone (6907 px, viewport 762). Three scrolled states are added, each `home` with one `scroll`
+   action, so 16 states x 2 viewports = 32 results. One flow serves both viewports and `scroll` fails a state when the page stops
+   short, so the offsets fit the shorter desktop page (largest offset 2580):
+
+   | Id | How it is reached | What it adds |
+   |---|---|---|
+   | home-scroll-1 | start `/`, scroll to 850 | desktop 850-1750: Ping (`serverError`, latency) and the cards below the first screen |
+   | home-scroll-2 | start `/`, scroll to 1700 | desktop 1700-2600: Pi-hole (its own `created` after the mixin's) and the next cards |
+   | home-scroll-3 | start `/`, scroll to 2550 | desktop 2550-3450: the last groups down to the footer |
+
+   With them desktop judges all 68 cards; the phone judges 28 of 68 (its page is 6907 px; the same offsets reach to 3312). The
+   remaining 40 phone cards stay not compared. "Scrolling" leaves the not-compared list only for these three offsets of `home`.
+   Planted defects: `missing-value`, `mixin-order-swapped` and `inject-no-default` also capture the three states, and so does the
+   control. Expected: `missing-value` is caught on `home-scroll-1` (Ping without its latency); `mixin-order-swapped` stays caught
+   (console) and should now also fail structure or replica on `home-scroll-2`; `expose-missing`, `inject-no-default` and
+   `scheduler-new-key` stay missed (paths the flow never runs, not below the fold). Best case 8 of 11, 6 of the pre-registration's 8.
+   The pass criteria are unchanged and apply to all 32 results.

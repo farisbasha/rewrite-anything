@@ -9,6 +9,15 @@
       "note": "client-side navigation by the pagination link from page 1 to page 2"
     },
     { "name": "post", "start": "/posts/a-brief-history-of-typography", "note": "a post: markdown body with a processed image (blur-up wrapper), a figure, the date, three tags, the author line" },
+    {
+      "name": "post-footer",
+      "start": "/posts/a-brief-history-of-typography",
+      "actions": [
+        { "press": "Space" }, { "wait": 300 }, { "press": "Space" }, { "wait": 300 },
+        { "press": "Space" }, { "wait": 300 }, { "press": "Space" }, { "wait": 500 }
+      ],
+      "note": "the post scrolled to its end by four page-down key presses (the last ones stop at the bottom on both devices): the date, the three tags and the author line (PREREG amendment 1)"
+    },
     { "name": "post-no-tags", "start": "/posts/the-origins-of-social-stationery-lettering", "note": "a post without tags: the tag list is not drawn" },
     {
       "name": "post-by-link",

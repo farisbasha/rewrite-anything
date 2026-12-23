@@ -27,7 +27,14 @@ export type Rendering = 'server' | 'client' | 'ssr' | 'ssg' | 'static' | 'unknow
 export interface PageRoute extends Evidence {
   /** Route in the framework's own syntax (`/article/[slug]`, `/product/:id`), route groups removed. */
   route: string;
-  router: 'app' | 'pages' | 'react-router' | 'wouter' | 'tanstack-file' | 'heuristic';
+  router:
+    | 'app'
+    | 'pages'
+    | 'react-router'
+    | 'react-router-framework'
+    | 'wouter'
+    | 'tanstack-file'
+    | 'heuristic';
   params: Param[];
   rendering: Rendering;
   runtime: Runtime;

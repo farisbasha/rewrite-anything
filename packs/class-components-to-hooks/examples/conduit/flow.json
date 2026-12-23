@@ -68,6 +68,34 @@
       "note": "a user without a picture or bio"
     },
     {
+      "name": "profile-to-own",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[type=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[type=password]",
+            "text": "jakejake"
+          }
+        },
+        {
+          "click": "form button[type=submit]"
+        },
+        {
+          "goto": "/@anna"
+        },
+        {
+          "click": "a.nav-link[href=\"/@jake\"]"
+        }
+      ],
+      "note": "signed in, /@anna, the header's link to /@jake: the same Profile stays mounted and its componentWillMount does not run again, so anna's profile stays"
+    },
+    {
       "name": "login",
       "start": "/login",
       "note": "the sign-in form"
@@ -114,6 +142,53 @@
         }
       ],
       "note": "only the email typed and submitted: one error line per blank field, in the API's order"
+    },
+    {
+      "name": "login-to-register",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[type=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[type=password]",
+            "text": "jakejake"
+          }
+        },
+        {
+          "tap": "Need an account?"
+        }
+      ],
+      "note": "sign-in form typed, then Need an account?: Login's unload empties the auth slice, so the sign-up form is empty"
+    },
+    {
+      "name": "login-error-to-register",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[type=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[type=password]",
+            "text": "wrong-password"
+          }
+        },
+        {
+          "click": "form button[type=submit]"
+        },
+        {
+          "tap": "Need an account?"
+        }
+      ],
+      "note": "wrong password submitted, then Need an account?: Login's unload empties the auth slice, errors included"
     },
     {
       "name": "home-signed-in",
@@ -201,6 +276,40 @@
         }
       ],
       "note": "signed in, Settings, the username emptied and submitted: the API's 422 error line; the user is cleared (header signed out) and the form keeps what was typed"
+    },
+    {
+      "name": "settings-reopened",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[type=email]",
+            "text": "jake@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "input[type=password]",
+            "text": "jakejake"
+          }
+        },
+        {
+          "click": "form button[type=submit]"
+        },
+        {
+          "click": "a.nav-link[href=\"/settings\"]"
+        },
+        {
+          "type": {
+            "selector": "textarea",
+            "text": "Bread, mostly."
+          }
+        },
+        {
+          "click": "a.nav-link[href=\"/settings\"]"
+        }
+      ],
+      "note": "signed in, Settings, a bio typed, the Settings link again: the new location re-renders the form's parent and componentWillReceiveProps copies the user back"
     },
     {
       "name": "editor-filled",

@@ -12,16 +12,16 @@
   "portDigest": "ad27ab162bc83145fdeb3b40b46adea1cada2b68a952a832da2bc0dad78cb733",
   "baseline": {
     "verdict": "pass",
-    "summary": "219/219 items pass, 0 counted finding(s)",
-    "seconds": 706
+    "summary": "259/259 items pass, 0 counted finding(s)",
+    "seconds": 690
   },
   "summary": {
     "planned": 27,
     "stillborn": 3,
     "judged": 24,
-    "caught": 21,
-    "missed": 3,
-    "catchRate": 87.5
+    "caught": 22,
+    "missed": 2,
+    "catchRate": 91.7
   },
   "operators": [
     {
@@ -45,8 +45,8 @@
     {
       "id": "pagination-off-by-one",
       "judged": 3,
-      "caught": 2,
-      "missed": 1
+      "caught": 3,
+      "missed": 0
     },
     {
       "id": "date-format",
@@ -106,7 +106,7 @@
         "errors-articles/05-get-feed-no-auth",
         "errors-articles/06-favorite-no-auth"
       ],
-      "seconds": 709
+      "seconds": 655
     },
     {
       "id": "missing-field-1",
@@ -120,7 +120,7 @@
       "firedBy": [
         "response:field-removed"
       ],
-      "failing": 10,
+      "failing": 16,
       "firstFailing": [
         "articles/03-list-all-articles",
         "articles/04-list-by-author",
@@ -128,7 +128,7 @@
         "articles/06-list-by-author-with-auth",
         "articles/07-list-by-tag"
       ],
-      "seconds": 701
+      "seconds": 655
     },
     {
       "id": "null-vs-missing-1",
@@ -142,7 +142,7 @@
       "firedBy": [
         "response:field-removed"
       ],
-      "failing": 26,
+      "failing": 28,
       "firstFailing": [
         "articles/01-setup-register",
         "auth/01-register",
@@ -150,7 +150,7 @@
         "auth/03-get-current-user",
         "auth/06-update-user-bio-to-empty-string-should-normalize-to-null"
       ],
-      "seconds": 709
+      "seconds": 698
     },
     {
       "id": "pagination-off-by-one-1",
@@ -165,13 +165,15 @@
         "response:field-removed",
         "response:value"
       ],
-      "failing": 3,
+      "failing": 5,
       "firstFailing": [
         "feed/07-main-checks-feed",
         "feed/08-feed-with-limit-1",
-        "feed/09-feed-with-limit-1-offset-1"
+        "feed/09-feed-with-limit-1-offset-1",
+        "lists/list-10-feed-default-page",
+        "lists/list-11-feed-offset-20"
       ],
-      "seconds": 701
+      "seconds": 655
     },
     {
       "id": "date-format-1",
@@ -185,7 +187,7 @@
       "firedBy": [
         "response:value"
       ],
-      "failing": 11,
+      "failing": 16,
       "firstFailing": [
         "comments/03-create-comment",
         "comments/04-list-comments",
@@ -193,7 +195,7 @@
         "comments/08-selective-deletion-create-two-comments-delete-one-verify-the-other-remains",
         "comments/09-post-comments"
       ],
-      "seconds": 705
+      "seconds": 655
     },
     {
       "id": "missing-auth-1",
@@ -205,6 +207,7 @@
       "after": "auth: 'none'",
       "outcome": "caught",
       "firedBy": [
+        "db:row-missing",
         "permission:access-class",
         "permission:error",
         "permission:now-rejected",
@@ -214,7 +217,7 @@
         "response:value",
         "sink:effect-missing"
       ],
-      "failing": 16,
+      "failing": 22,
       "firstFailing": [
         "errors-profiles/02-follow-no-auth",
         "feed/04-main-follows-celeb",
@@ -222,7 +225,7 @@
         "feed/08-feed-with-limit-1",
         "feed/09-feed-with-limit-1-offset-1"
       ],
-      "seconds": 690
+      "seconds": 698
     },
     {
       "id": "error-body-1",
@@ -244,7 +247,7 @@
         "errors-articles/03-update-no-auth",
         "errors-articles/04-delete-no-auth"
       ],
-      "seconds": 705
+      "seconds": 643
     },
     {
       "id": "dropped-header-1",
@@ -258,7 +261,7 @@
       "firedBy": [
         "response:content-type"
       ],
-      "failing": 151,
+      "failing": 188,
       "firstFailing": [
         "articles/01-setup-register",
         "articles/02-create-article-with-tags",
@@ -266,7 +269,7 @@
         "articles/04-list-by-author",
         "articles/05-list-all-articles-with-auth"
       ],
-      "seconds": 690
+      "seconds": 655
     },
     {
       "id": "number-as-string-1",
@@ -280,7 +283,7 @@
       "firedBy": [
         "response:field-type"
       ],
-      "failing": 10,
+      "failing": 16,
       "firstFailing": [
         "articles/03-list-all-articles",
         "articles/04-list-by-author",
@@ -288,7 +291,7 @@
         "articles/06-list-by-author-with-auth",
         "articles/07-list-by-tag"
       ],
-      "seconds": 710
+      "seconds": 696
     },
     {
       "id": "sort-order-1",
@@ -302,10 +305,10 @@
       "firedBy": [],
       "failing": 0,
       "firstFailing": [],
-      "seconds": 696,
+      "seconds": 643,
       "why": {
-        "class": "corpus-gap",
-        "text": "An article never has two comments at the time of the list in the corpus (the flow posts one), so descending and ascending order give the same answer. Probe: post several comments with distinct creation times before listing."
+        "class": "equivalent",
+        "text": "The change flips only the second sort key (id) after created, descending. The original orders comments by -created alone (apps/comments/api.py, order_by(\"-created\")), and created is set by the server per comment to the microsecond, so no two comments of a run share it and the id key never decides the order. The list corpus (three comments listed in order) catches a change of the created order; this one shows only on equal timestamps, which no request can make."
       }
     },
     {
@@ -324,7 +327,7 @@
       "firstFailing": [
         "favorites/03-favorite-article"
       ],
-      "seconds": 710
+      "seconds": 655
     },
     {
       "id": "missing-field-2",
@@ -338,7 +341,7 @@
       "firedBy": [
         "response:field-removed"
       ],
-      "failing": 36,
+      "failing": 65,
       "firstFailing": [
         "articles/02-create-article-with-tags",
         "articles/03-list-all-articles",
@@ -361,7 +364,7 @@
       "failing": 0,
       "firstFailing": [],
       "note": "the port does not build:   10 |     RUN for p in $(echo \"$PLANT\" | tr ',' ' '); do echo \"planting $p\"; patch -p1 < \"/app/.planted/$p.patch\"; done   11 | >>> RUN npm run build && npm prune --omit=dev   12 |        13 |     FROM mirror.gcr.io/library/node:22-slim -------------------- ERROR: failed to build: failed to solve: process \"/bin/sh -c npm run build && npm prune --omit=dev\" did not complete successfully: exit code: 2",
-      "seconds": 355
+      "seconds": 323
     },
     {
       "id": "pagination-off-by-one-2",
@@ -371,15 +374,18 @@
       "line": 57,
       "before": "intParam(c, 'limit', last(req.query.limit), 20)",
       "after": "intParam(c, 'limit', last(req.query.limit), 21)",
-      "outcome": "missed",
-      "firedBy": [],
-      "failing": 0,
-      "firstFailing": [],
-      "seconds": 685,
-      "why": {
-        "class": "corpus-gap",
-        "text": "The default page size changes from 20 to 21, but no list in the corpus has more than 20 rows, so both sizes return every row. Probe: seed more than the default page size and ask without a limit."
-      }
+      "outcome": "caught",
+      "firedBy": [
+        "response:field-added"
+      ],
+      "failing": 4,
+      "firstFailing": [
+        "lists/list-04-by-author-default-page",
+        "lists/list-08-by-tag-default-page",
+        "lists/list-09-all-default-page",
+        "lists/list-10-feed-default-page"
+      ],
+      "seconds": 658
     },
     {
       "id": "date-format-2",
@@ -393,7 +399,7 @@
       "firedBy": [
         "response:value"
       ],
-      "failing": 36,
+      "failing": 65,
       "firstFailing": [
         "articles/02-create-article-with-tags",
         "articles/03-list-all-articles",
@@ -401,7 +407,7 @@
         "articles/05-list-all-articles-with-auth",
         "articles/06-list-by-author-with-auth"
       ],
-      "seconds": 355
+      "seconds": 694
     },
     {
       "id": "missing-auth-2",
@@ -427,7 +433,7 @@
         "articles/13-update-article-remove-all-tags-with-empty-array",
         "articles/14-verify-tags-were-actually-removed"
       ],
-      "seconds": 685
+      "seconds": 323
     },
     {
       "id": "error-body-2",
@@ -449,7 +455,7 @@
         "errors-articles/15-favorite-unknown-slug",
         "errors-articles/16-unfavorite-unknown-slug"
       ],
-      "seconds": 705
+      "seconds": 658
     },
     {
       "id": "number-as-string-2",
@@ -463,7 +469,7 @@
       "firedBy": [
         "response:field-type"
       ],
-      "failing": 36,
+      "failing": 65,
       "firstFailing": [
         "articles/02-create-article-with-tags",
         "articles/03-list-all-articles",
@@ -471,7 +477,7 @@
         "articles/05-list-all-articles-with-auth",
         "articles/06-list-by-author-with-auth"
       ],
-      "seconds": 685
+      "seconds": 694
     },
     {
       "id": "sort-order-2",
@@ -490,7 +496,7 @@
         "tags/02-setup-create-article-with-tags",
         "fx-carol-publishes"
       ],
-      "seconds": 705
+      "seconds": 323
     },
     {
       "id": "status-code-3",
@@ -512,7 +518,7 @@
         "errors-articles/15-favorite-unknown-slug",
         "errors-articles/16-unfavorite-unknown-slug"
       ],
-      "seconds": 685
+      "seconds": 652
     },
     {
       "id": "missing-field-3",
@@ -535,7 +541,7 @@
         "response:value",
         "sink:effect-missing"
       ],
-      "failing": 151,
+      "failing": 189,
       "firstFailing": [
         "articles/01-setup-register",
         "articles/02-create-article-with-tags",
@@ -543,7 +549,7 @@
         "articles/04-list-by-author",
         "articles/05-list-all-articles-with-auth"
       ],
-      "seconds": 655
+      "seconds": 305
     },
     {
       "id": "null-vs-missing-3",
@@ -558,7 +564,7 @@
       "failing": 0,
       "firstFailing": [],
       "note": "the port does not build:   10 |     RUN for p in $(echo \"$PLANT\" | tr ',' ' '); do echo \"planting $p\"; patch -p1 < \"/app/.planted/$p.patch\"; done   11 | >>> RUN npm run build && npm prune --omit=dev   12 |        13 |     FROM mirror.gcr.io/library/node:22-slim -------------------- ERROR: failed to build: failed to solve: process \"/bin/sh -c npm run build && npm prune --omit=dev\" did not complete successfully: exit code: 2",
-      "seconds": 3
+      "seconds": 323
     },
     {
       "id": "pagination-off-by-one-3",
@@ -573,7 +579,7 @@
         "response:field-removed",
         "response:value"
       ],
-      "failing": 10,
+      "failing": 16,
       "firstFailing": [
         "articles/03-list-all-articles",
         "articles/04-list-by-author",
@@ -581,7 +587,7 @@
         "articles/06-list-by-author-with-auth",
         "articles/07-list-by-tag"
       ],
-      "seconds": 655
+      "seconds": 652
     },
     {
       "id": "date-format-3",
@@ -596,7 +602,7 @@
       "failing": 0,
       "firstFailing": [],
       "note": "the port does not build:   10 |     RUN for p in $(echo \"$PLANT\" | tr ',' ' '); do echo \"planting $p\"; patch -p1 < \"/app/.planted/$p.patch\"; done   11 | >>> RUN npm run build && npm prune --omit=dev   12 |        13 |     FROM mirror.gcr.io/library/node:22-slim -------------------- ERROR: failed to build: failed to solve: process \"/bin/sh -c npm run build && npm prune --omit=dev\" did not complete successfully: exit code: 2",
-      "seconds": 3
+      "seconds": 305
     },
     {
       "id": "missing-auth-3",
@@ -617,7 +623,7 @@
         "response:status",
         "sink:effect-missing"
       ],
-      "failing": 21,
+      "failing": 27,
       "firstFailing": [
         "comments/03-create-comment",
         "comments/04-list-comments",
@@ -625,7 +631,7 @@
         "comments/06-delete-comment",
         "comments/08-selective-deletion-create-two-comments-delete-one-verify-the-other-remains"
       ],
-      "seconds": 703
+      "seconds": 646
     },
     {
       "id": "number-as-string-3",
@@ -639,14 +645,15 @@
       "firedBy": [
         "response:field-type"
       ],
-      "failing": 4,
+      "failing": 6,
       "firstFailing": [
         "feed/03-feed-for-new-user-returns-empty",
         "feed/07-main-checks-feed",
         "feed/08-feed-with-limit-1",
-        "feed/09-feed-with-limit-1-offset-1"
+        "feed/09-feed-with-limit-1-offset-1",
+        "lists/list-10-feed-default-page"
       ],
-      "seconds": 692
+      "seconds": 650
     },
     {
       "id": "sort-order-3",
@@ -660,17 +667,15 @@
       "firedBy": [],
       "failing": 0,
       "firstFailing": [],
-      "seconds": 703,
+      "seconds": 697,
       "why": {
-        "class": "corpus-gap",
-        "text": "The article list holds at most one article in the corpus, so descending and ascending id order return the same rows. Probe: seed two or more articles before every list request."
+        "class": "equivalent",
+        "text": "The change flips only the second sort key (a.id) after a.created, descending. The original orders the list by -created alone (apps/articles/api.py, order_by(\"-created\")), and created is set by the server per article to the microsecond, so no two articles of a run share it and the id key never decides the order. The list corpus (21 articles by one author) catches a change of the created order and of the page size; this one shows only on equal timestamps, which no request can make."
       }
     }
   ],
   "environment": {
     "node": "v22.24.0",
-    "platform": "linux x64",
-    "run": "https://github.com/farisbasha/rewrite-anything/actions/runs/51157182826",
-    "runner": "ubuntu26 20261214.36.1"
+    "platform": "darwin arm64"
   }
 }

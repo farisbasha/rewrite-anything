@@ -1,0 +1,14 @@
+control-unchanged	home unknown-route healthcheck login join notes-signed-out login-password-short login-wrong-password join-existing join-password-missing notes note note-not-found notes-empty new-note new-note-title-required new-note-body-required home-signed-in logout login-redirect-to note-created note-deleted join-success	pass	-
+css-without-url	home login notes note	error	
+status-dropped	login-password-short	pass	-
+redirect-to-ignored	login-redirect-to notes	fail	login-redirect-to@desktop-1280,notes@desktop-1280,login-redirect-to@galaxy-a22-5g,notes@galaxy-a22-5g
+not-found-returned	note-not-found	fail	note-not-found@desktop-1280,note-not-found@galaxy-a22-5g
+boundary-dropped	note-not-found	fail	note-not-found@desktop-1280,note-not-found@galaxy-a22-5g
+root-id-renamed	home-signed-in notes	fail	home-signed-in@desktop-1280,notes@desktop-1280,home-signed-in@galaxy-a22-5g,notes@galaxy-a22-5g
+logout-get	logout	fail	logout@desktop-1280,logout@galaxy-a22-5g
+active-link-lost	note	pass	-
+list-order-flipped	notes	fail	notes@desktop-1280,notes@galaxy-a22-5g
+empty-text-changed	notes-empty	fail	notes-empty@desktop-1280,notes-empty@galaxy-a22-5g
+save-moved	new-note	fail	new-note@desktop-1280,new-note@galaxy-a22-5g
+resource-route-object	healthcheck	pass	-
+hydrate-dropped	home login notes note new-note note-created	pass	-

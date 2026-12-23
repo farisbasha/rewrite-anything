@@ -84,6 +84,33 @@ The lumen blog (Gatsby 5.14.6, `e112818`) to Astro 7.5 as a static site. Written
     desktop differ inside the re-encoded markdown photograph (images.09, known difference), and the desktop tag list differs by
     9 px of text anti-aliasing in the counts, cause not confirmed. Console: 32 of 32. The states that pass structure are the four
     post states (no sidebar), and each shows the photograph, so no state passes both.
+18. After run 51205082803, two causes looked into. (a) The markdown photograph: lumen's `gatsby-config.ts` gives gatsby-remark-images
+    `maxWidth: 960`; gatsby-plugin-sharp 5.14's `fluid()` (read at its tag) writes widths 240, 480, 960, 1440, 1920 and the file's
+    own width, `sizes="(max-width: 960px) 100vw, 960px"`, quality 50 (its default), and takes the wrapper's ratio from the smallest
+    file (240 x 160 for the 5753 x 3828 photograph: 66.67 %, where the file's own ratio is 66.54 %; this is the 426.7 against 425.9 dp
+    of entry 17). Astro 7.5.3's `getImage` takes `layout`, `width`, `widths`, `sizes` and `quality` from a markdown image's
+    properties (`rehype-images.js` passes them through, `widths ||=` and `sizes ||=` keep given values), so the remark plugin now
+    gives each markdown image those values, read from the file with sharp, and the box ratio as an inline `aspect-ratio`. Built on
+    Fida's Mac (Node 22.24.0): the same widths in the `srcset`, the 960 file 960 x 639 as Gatsby's. The image link (images.08) now
+    goes to the widest `srcset` entry, the full-size file, since `src` is the 960 one. -> images.09 (rewritten), images.08.
+    (b) The desktop tag list (9 px): in the two captures of that run every tag link of the original is 1/64 px wider than the
+    port's (109.391 against 109.375 for "Architecture (1)"). The original's JSX `{tag.fieldValue} ({tag.totalCount})` is four
+    text nodes (React writes `<!-- -->` between them), the port's Astro template wrote one; Chrome measures each text node on its
+    own. The list is now the original's JSX in a React component rendered on the server (no directive), for the tags and the
+    categories. -> islands.08
+19. Pre-registration amendment 1 (committed before the run): a state `post-footer` at the end of the post, and w-avatar-square
+    planted on both of the avatar's `border-radius` lines. Hosted run
+    [51279064711](https://github.com/farisbasha/rewrite-anything/actions/runs/51279064711) (`302d22e`, 17 states): **3 of 34**
+    (report in `results/`). Pixels pass 25 of 34 (phone 13, desktop 12): the tag list passes; what fails is inside the photograph
+    only (desktop 1 to 29 px, phone 970 to 6,796 px; the photo boxes match the original's to 1/64 px). Structure 10 of 34 (the
+    avatar markup on the 12 states with the sidebar, both viewports, images.07), console 34 of 34. Passing all three:
+    `post-footer` on both viewports and `post-no-tags` on the desktop (its photograph is below the first viewport there).
+    The same port judged by the judge of PR #971 (link names from `alt`, never from `<noscript>`): run
+    [51276172993](https://github.com/farisbasha/rewrite-anything/actions/runs/51276172993), structure still fails the same 24
+    results; the link findings are gone, GatsbyImage's sizer image (`aria-hidden`, `role="presentation"`) still counts as an image.
+    Planted defects, run [51279071063](https://github.com/farisbasha/rewrite-anything/actions/runs/51279071063) (same commit):
+    9 caught by a comparator (w-no-tags now on `post-footer`, w-avatar-square on both viewports), 1 by the capture stopping,
+    none missed (DEFECTS.md).
 
 ## Turned into rules
 
@@ -99,4 +126,6 @@ The lumen blog (Gatsby 5.14.6, `e112818`) to Astro 7.5 as a static site. Written
 - pages.11: from entries 13 and 15
 - pages.04: from entry 14
 - images.08: from entry 15
-- images.09: from entry 17
+- images.09: from entries 17 and 18
+- images.08: link to the widest entry, from entry 18
+- islands.08: from entry 18

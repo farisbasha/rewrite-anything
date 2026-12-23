@@ -1,0 +1,39 @@
+import * as React from 'react';
+import { FormLabel } from 'app/components/FormLabel';
+import { Radio } from 'app/components/Radio';
+import { useTranslation } from 'react-i18next';
+import { messages } from './messages';
+
+export function LanguageSwitch() {
+  const { t, i18n } = useTranslation();
+  const handleLanguageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const language = event.target.value;
+    i18n.changeLanguage(language);
+  };
+
+  return (
+    <div className="flex flex-col">
+      <FormLabel className="mt-0 mx-0 mb-[0.625rem]">{t(...messages.selectLanguage())}</FormLabel>
+      <div className="flex">
+        <Radio
+          id="en"
+          label="English"
+          className="mr-[1.5rem]"
+          name="language"
+          onChange={handleLanguageChange}
+          value="en"
+          isSelected={i18n.language === 'en'}
+        />
+        <Radio
+          id="tr"
+          label="Deutsch"
+          className="mr-[1.5rem]"
+          name="language"
+          onChange={handleLanguageChange}
+          value="de"
+          isSelected={i18n.language === 'de'}
+        />
+      </div>
+    </div>
+  );
+}

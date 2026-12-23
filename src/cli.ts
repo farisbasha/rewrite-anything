@@ -41,10 +41,22 @@ async function main(argv: string[]): Promise<number> {
   return handler(values, rest);
 }
 
-main(process.argv.slice(2)).then(
-  (code) => process.exit(code),
-  (e: unknown) => {
-    console.error(c.red(`error: ${e instanceof Error ? e.message : String(e)}`));
-    process.exit(1);
-  },
-);
+/**
+ * Exit once stdout and stderr have handed everything to the OS. `process.exit()` right after a large write to a pipe drops
+ * whatever is still buffered (output piped from `rwa web compare --json` was cut at 64 KiB). An empty write's callback runs
+ * only after the earlier writes on that stream are done.
+ */
+function exitAfterFlush(code: number): void {
+  process.exitCode = code;
+  let pending = 2;
+  const done = () => {
+    if (--pending === 0) process.exit(code);
+  };
+  process.stdout.write('', done);
+  process.stderr.write('', done);
+}
+
+main(process.argv.slice(2)).then(exitAfterFlush, (e: unknown) => {
+  console.error(c.red(`error: ${e instanceof Error ? e.message : String(e)}`));
+  exitAfterFlush(1);
+});

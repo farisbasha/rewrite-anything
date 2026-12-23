@@ -33,6 +33,144 @@ interface RNode {
   src: Src;
 }
 
+function parseFrameworkRouteCall(
+  s: string,
+  start: number,
+): { name: string; args: [number, number][]; end: number } | undefined {
+  const match = /^(route|index|layout|prefix)\s*\(/.exec(s.slice(start));
+
+  if (!match) return;
+
+  const name = match[1];
+  const open = start + match[0].lastIndexOf('(');
+  const close = matchBracket(s, open);
+
+  if (close < 0) return;
+
+  return {
+    name,
+    args: splitTop(s, open + 1, close - 1),
+    end: close + 1,
+  };
+}
+function frameworkArg(s: string, arg: [number, number] | undefined): string | undefined {
+  if (!arg) return undefined;
+  return s.slice(arg[0], arg[1]).trim();
+}
+function parseFrameworkRoutes(
+  s: Src,
+  root: string,
+  start: number,
+  end: number,
+  parentPath = '',
+  layouts: string[] = [],
+): PageRoute[] {
+  const pages: PageRoute[] = [];
+  let i = start;
+
+  const resolveFile = (file: string) =>
+    path.posix.normalize(path.posix.join(path.posix.dirname(s.rel), file));
+
+  const readString = (value: string | undefined) => (value ? unquote(value) : undefined);
+
+  while (i < end) {
+    if (/\s|,/.test(s.text[i])) {
+      i++;
+      continue;
+    }
+
+    const spread = s.text.startsWith('...', i);
+    if (spread) i += 3;
+
+    const call = parseFrameworkRouteCall(s.text, i);
+
+    if (!call || call.end > end) {
+      i++;
+      continue;
+    }
+
+    const first = frameworkArg(s.text, call.args[0]);
+    const second = frameworkArg(s.text, call.args[1]);
+
+    const firstValue = readString(first);
+
+    if (call.name === 'route' && firstValue && second) {
+      const component = readString(second);
+
+      if (component) {
+        const route = join(parentPath, firstValue);
+
+        pages.push({
+          ...s.ev(i),
+          route,
+          router: 'react-router-framework',
+          params: paramsOfPath(route),
+          rendering: 'unknown',
+          runtime: 'unknown',
+          layouts,
+          componentFile: resolveFile(component),
+          tags: [],
+        });
+      }
+    }
+
+    if (call.name === 'index' && firstValue) {
+      pages.push({
+        ...s.ev(i),
+        route: parentPath || '/',
+        router: 'react-router-framework',
+        params: paramsOfPath(parentPath || '/'),
+        rendering: 'unknown',
+        runtime: 'unknown',
+        layouts,
+        componentFile: resolveFile(firstValue),
+        tags: ['index'],
+      });
+    }
+
+    if ((call.name === 'layout' || call.name === 'prefix') && firstValue && second) {
+      const arrayStart = call.args[1][0];
+      const arrayEnd = call.args[1][1];
+
+      const open = s.text.indexOf('[', arrayStart);
+      const close = matchBracket(s.text, open);
+
+      if (open >= 0 && close > open && close <= arrayEnd) {
+        const nextPath = call.name === 'prefix' ? join(parentPath, firstValue) : parentPath;
+
+        const nextLayouts = call.name === 'layout' ? [...layouts, resolveFile(firstValue)] : layouts;
+
+        pages.push(...parseFrameworkRoutes(s, root, open + 1, close, nextPath, nextLayouts));
+      }
+    }
+    if (call.name === 'route' && firstValue && second) {
+      const childrenArg = call.args[2];
+
+      if (childrenArg) {
+        const [arrayStart, arrayEnd] = childrenArg;
+        const open = s.text.indexOf('[', arrayStart);
+        const close = matchBracket(s.text, open);
+
+        if (open >= 0 && close > open && close <= arrayEnd) {
+          const route = join(parentPath, firstValue);
+          const componentFile = readString(second);
+
+          if (componentFile) {
+            pages.push(
+              ...parseFrameworkRoutes(s, root, open + 1, close, route, [
+                ...layouts,
+                resolveFile(componentFile),
+              ]),
+            );
+          }
+        }
+      }
+    }
+    i = call.end;
+  }
+
+  return pages;
+}
 // -------------------------------------------------------------------------------------------
 // react-router object routes: createBrowserRouter([...]), useRoutes([...]), RouteObject[]
 // -------------------------------------------------------------------------------------------
@@ -262,8 +400,9 @@ export const reactWeb: FrameworkAdapter = {
           : deps.webpack
             ? 'webpack'
             : undefined;
-    const routerLib: RouterKind | undefined =
-      deps['react-router-dom'] || deps['react-router']
+    const routerLib: RouterKind | undefined = deps['@react-router/dev']
+      ? 'react-router-framework'
+      : deps['react-router-dom'] || deps['react-router']
         ? 'react-router'
         : deps.wouter
           ? 'wouter'
@@ -280,9 +419,33 @@ export const reactWeb: FrameworkAdapter = {
       },
     );
     const rels = listFiles(root, [...CODE_EXTS]);
+
     const srcs = loadSources(root, rels);
     const rendering = 'client' as const;
 
+    // React Router 7 Framework Mode routes
+    if (routerLib === 'react-router-framework') {
+      const routesFile = srcs.find((s) => s.rel === 'app/routes.ts');
+
+      if (routesFile) {
+        if (/\bflatRoutes\s*\(/.test(routesFile.text) && /@react-router\/fs-routes/.test(routesFile.raw)) {
+          d.warnings.push('React Router flatRoutes() detected. File-based routes were not expanded.');
+        } else {
+          const defaultExport = /\bexport\s+default\s*\[/.exec(routesFile.text);
+
+          if (defaultExport) {
+            const open = routesFile.text.indexOf('[', defaultExport.index);
+            const close = matchBracket(routesFile.text, open);
+
+            if (close > open) {
+              const parsed = parseFrameworkRoutes(routesFile, root, open + 1, close);
+
+              d.pages.push(...parsed);
+            }
+          }
+        }
+      }
+    }
     const pushNodes = (nodes: RNode[], parent: string, router: RouterKind, layoutOnly: boolean) => {
       for (const n of nodes) {
         const full = n.index ? join(parent, undefined) : join(parent, n.path);

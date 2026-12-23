@@ -94,6 +94,13 @@ from `expectedCaught` exits 2. `--only id,id` runs some, `--rwa-args "--noise-ru
 `rwa prove api` (say which you used next to the result), `--list` prints the table. Add a defect for another target by
 translating the same idea into its code; `test/api-mutants-table.test.ts` checks every table applies to its port.
 
+A defect counts as caught only through findings the baseline run does not have (the same finding id, which names the request).
+When the baseline is not clean, a defect whose findings are all in the baseline too is reported as **already failing in
+control**: not evidence, never counted as caught, still counted in the number of defects. The run still exits 2 for the dirty
+baseline. The same rule scores web planted defects: `scripts/web-proof/score-defects.mjs <mutants-dir>` counts a defect only
+through the (check, viewport, state) results it fails that the control row passes, and `defects-md.py` takes its
+`scores.json` when the control is not clean.
+
 ## Reproduce it yourself
 
 ```bash

@@ -1,0 +1,54 @@
+# Don't check auto-generated stuff into git
+coverage
+build
+node_modules
+stats.json
+.pnp
+.pnp.js
+
+# misc
+.DS_Store
+npm-debug.log*
+
+# yarn
+yarn-debug.log*
+yarn-error.log*
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+
+# env
+.env.development.local
+.env.test.local
+.env.production.local
+
+# boilerplate internals
+generated-cra-app
+.cra-template-rb
+template
+.eslintcache
+
+# the original's images and icons, fetched at its pin by ../fetch-assets.sh (../port-assets.sha256)
+/public/favicon.ico
+/public/logo192.png
+/public/logo512.png
+/src/app/components/NavBar/assets/documentation-icon.svg
+/src/app/components/NavBar/assets/github-icon.svg
+/src/app/pages/HomePage/assets/cra-logo.svg
+/src/app/pages/HomePage/assets/plus-sign.svg
+/src/app/pages/HomePage/assets/rp-logo.svg
+/src/app/pages/HomePage/Features/assets/code-analysis.svg
+/src/app/pages/HomePage/Features/assets/css.svg
+/src/app/pages/HomePage/Features/assets/instant-feedback.svg
+/src/app/pages/HomePage/Features/assets/intl.svg
+/src/app/pages/HomePage/Features/assets/route.svg
+/src/app/pages/HomePage/Features/assets/scaffolding.svg
+/src/app/pages/HomePage/Features/assets/seo.svg
+/src/app/pages/HomePage/Features/assets/state.svg
+/src/app/pages/HomePage/Features/assets/ts.svg
+/src/app/pages/HomePage/Features/GithubRepoForm/assets/new-window.svg
+/src/app/pages/HomePage/Features/GithubRepoForm/assets/star.svg

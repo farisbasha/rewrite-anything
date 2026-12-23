@@ -1,0 +1,195 @@
+{
+  "start": "/",
+  "states": [
+    {
+      "name": "home",
+      "actions": [
+        {
+          "wait": 1500
+        }
+      ],
+      "note": "page load, system theme (light in the capture browser): nav bar, masthead, features; the repository form loads the six repositories of react-boilerplate from the mock (500 ms saga delay, then the fetch)"
+    },
+    {
+      "name": "home-dark",
+      "actions": [
+        {
+          "wait": 1500
+        },
+        {
+          "click": "label[for=\"dark\"]"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "note": "ThemeSwitch: the dark theme object goes through ThemeProvider to every styled component and to createGlobalStyle (body background); the Dark radio is checked (::before and ::after of its label)"
+    },
+    {
+      "name": "home-light",
+      "actions": [
+        {
+          "wait": 1500
+        },
+        {
+          "click": "label[for=\"light\"]"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "note": "the light theme chosen by hand: same colours as the system theme, the Light radio checked instead of none"
+    },
+    {
+      "name": "home-de",
+      "actions": [
+        {
+          "wait": 1500
+        },
+        {
+          "click": "label[for=\"tr\"]"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "note": "LanguageSwitch: German texts of four features, the Deutsch radio checked, html lang"
+    },
+    {
+      "name": "repos-not-found",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[type=\"text\"]",
+            "text": "nobody-here"
+          }
+        },
+        {
+          "blur": true
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "note": "404 from the mock: 'There is no such user' in the error text style"
+    },
+    {
+      "name": "repos-empty",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[type=\"text\"]",
+            "text": "no-repos-user"
+          }
+        },
+        {
+          "blur": true
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "note": "200 with an empty list: 'User has no repository'"
+    },
+    {
+      "name": "repos-server-error",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[type=\"text\"]",
+            "text": "server-down"
+          }
+        },
+        {
+          "blur": true
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "note": "500: 'An error has occurred!'"
+    },
+    {
+      "name": "repos-network-error",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[type=\"text\"]",
+            "text": "no-cors-user"
+          }
+        },
+        {
+          "blur": true
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "note": "the answer has no CORS header, fetch rejects with 'Failed to fetch': the rate-limit text, and Chrome's CORS console error on both sides"
+    },
+    {
+      "name": "repos-username-empty",
+      "actions": [
+        {
+          "type": {
+            "selector": "input[type=\"text\"]",
+            "text": ""
+          }
+        },
+        {
+          "blur": true
+        },
+        {
+          "wait": 1500
+        }
+      ],
+      "note": "the field emptied: 'Type any Github username'"
+    },
+    {
+      "name": "not-found",
+      "start": "/no-such-page",
+      "actions": [
+        {
+          "wait": 300
+        }
+      ],
+      "note": "deep link to an unknown address: the catch-all route, nav bar, 4😢4, 'Page not found.', the link home"
+    },
+    {
+      "name": "not-found-link",
+      "actions": [
+        {
+          "wait": 1500
+        },
+        {
+          "tap": "/NotFound"
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "note": "the /NotFound link in the routing feature (client-side navigation to the catch-all route)"
+    },
+    {
+      "name": "not-found-dark",
+      "actions": [
+        {
+          "wait": 1500
+        },
+        {
+          "click": "label[for=\"dark\"]"
+        },
+        {
+          "wait": 300
+        },
+        {
+          "goto": "/no-such-page"
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "note": "dark theme chosen, then a page load of /no-such-page: the theme comes back from localStorage"
+    }
+  ]
+}

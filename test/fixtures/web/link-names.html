@@ -1,0 +1,16 @@
+<!doctype html>
+<html><head><meta name="viewport" content="width=device-width"><title>link names</title>
+<style>a, button { display: block; width: 240px; min-height: 20px; margin: 4px; } img { width: 32px; height: 32px; }</style>
+</head>
+<body>
+<h1>Links</h1>
+<!-- #961: the original (Gatsby) avatar link, an image with a noscript copy of the picture; the port's link, one image with alt -->
+<a id="l1" href="#a"><span><img aria-hidden="true" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="><picture><img alt="John Doe" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></picture><noscript><picture><source type="image/avif" srcset="a.avif"><img alt="John Doe" src="a.jpg"></picture></noscript></span></a>
+<a id="l2" href="#b"><img alt="John Doe" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></a>
+<a id="l3" href="#c">Read <img alt="the post" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="> now</a>
+<a id="l4" href="#d"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="> Home</a>
+<a id="l5" href="#e"><img role="presentation" alt="Logo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="> About</a>
+<a id="l6" href="#f"><img aria-label="Profile" alt="avatar" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></a>
+<button id="b1"><img alt="Close" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="><noscript>Close (no script)</noscript></button>
+<a id="l7" href="#g">Plain<noscript> fallback</noscript></a>
+</body></html>

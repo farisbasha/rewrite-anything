@@ -24,6 +24,17 @@ export const CASES: DetectCase[] = [
   { fixture: 'nuxt', about: 'Nuxt 3', expect: ['. nuxt web-app'] },
   { fixture: 'nuxt2', about: 'Nuxt 2 + Vuex store + serverMiddleware', expect: ['. nuxt2 web-app'] },
   { fixture: 'gatsby', about: 'Gatsby 5 blog', expect: ['. gatsby web-app'] },
+  {
+    fixture: 'remix',
+    about: 'Remix 2, classic compiler (remix.config.js), Prisma',
+    expect: ['. remix web-app'],
+  },
+  { fixture: 'remix-vite', about: 'Remix 2 with the Vite plugin', expect: ['. remix web-app'] },
+  {
+    fixture: 'react-router7',
+    about: 'React Router 7 framework mode (the upgrade of Remix 2): React (web), not Remix',
+    expect: ['. react-web web-app'],
+  },
   { fixture: 'vue', about: 'Vue 3 + Vite + vue-router', expect: ['. vue web-app'] },
   { fixture: 'vue2', about: 'Vue 2 + Vue CLI + vue-router + Vuex', expect: ['. vue2 web-app'] },
   { fixture: 'angular', about: 'Angular standalone routes', expect: ['. angular web-app'] },

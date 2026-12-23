@@ -8,16 +8,16 @@
   "portDigest": "6a6d0d428bbfdbbfb0b12f7c074a6418a38203d1d48e057f0aeff7916354282a",
   "baseline": {
     "verdict": "pass",
-    "summary": "451/451 items pass, 0 counted finding(s)",
-    "seconds": 27
+    "summary": "510/510 items pass, 0 counted finding(s)",
+    "seconds": 29
   },
   "summary": {
     "planned": 25,
     "stillborn": 0,
     "judged": 25,
-    "caught": 22,
-    "missed": 3,
-    "catchRate": 88
+    "caught": 25,
+    "missed": 0,
+    "catchRate": 100
   },
   "operators": [
     {
@@ -41,8 +41,8 @@
     {
       "id": "pagination-off-by-one",
       "judged": 3,
-      "caught": 2,
-      "missed": 1
+      "caught": 3,
+      "missed": 0
     },
     {
       "id": "date-format",
@@ -77,8 +77,8 @@
     {
       "id": "sort-order",
       "judged": 2,
-      "caught": 0,
-      "missed": 2
+      "caught": 2,
+      "missed": 0
     }
   ],
   "mutants": [
@@ -102,7 +102,7 @@
         "probe/auth-03-get-current-user/method-unsupported-delete-on-a-get-route",
         "probe/errors-articles-07-unfavorite-no-auth/method-unsupported-put-on-a-delete-route"
       ],
-      "seconds": 26
+      "seconds": 28
     },
     {
       "id": "missing-field-1",
@@ -116,7 +116,7 @@
       "firedBy": [
         "response:field-removed"
       ],
-      "failing": 23,
+      "failing": 43,
       "firstFailing": [
         "articles/03-list-all-articles",
         "articles/04-list-by-author",
@@ -124,7 +124,7 @@
         "articles/06-list-by-author-with-auth",
         "articles/07-list-by-tag"
       ],
-      "seconds": 31
+      "seconds": 26
     },
     {
       "id": "null-vs-missing-1",
@@ -143,7 +143,7 @@
         "profiles/03-get-profile-without-auth",
         "probe/flow-17-profile-authed/auth-missing-no-authorization-header"
       ],
-      "seconds": 26
+      "seconds": 31
     },
     {
       "id": "pagination-off-by-one-1",
@@ -155,13 +155,18 @@
       "after": "limit: parseInt(limit) - 1",
       "outcome": "caught",
       "firedBy": [
+        "response:field-removed",
         "response:status"
       ],
-      "failing": 1,
+      "failing": 5,
       "firstFailing": [
+        "lists/list-04-by-author-default-page",
+        "lists/list-05-by-author-offset-1",
+        "lists/list-08-by-tag-default-page",
+        "lists/list-09-all-default-page",
         "probe/articles-03-list-all-articles/pagination-limit-0"
       ],
-      "seconds": 31
+      "seconds": 28
     },
     {
       "id": "date-format-1",
@@ -175,10 +180,13 @@
       "firedBy": [
         "response:value"
       ],
-      "failing": 2,
+      "failing": 19,
       "firstFailing": [
         "flow/19-comment",
-        "flow/20-comments"
+        "flow/20-comments",
+        "lists/cmt-01-comment",
+        "lists/cmt-02-comment",
+        "lists/cmt-03-comment"
       ],
       "seconds": 26
     },
@@ -194,7 +202,7 @@
       "firedBy": [
         "response:status"
       ],
-      "failing": 12,
+      "failing": 13,
       "firstFailing": [
         "errors-profiles/02-follow-no-auth",
         "errors-profiles/03-unfollow-no-auth",
@@ -220,7 +228,7 @@
       "firstFailing": [
         "probe/unknown-route"
       ],
-      "seconds": 26
+      "seconds": 29
     },
     {
       "id": "dropped-header-1",
@@ -242,7 +250,7 @@
         "probe/auth-03-get-current-user/method-unsupported-delete-on-a-get-route",
         "probe/errors-articles-07-unfavorite-no-auth/method-unsupported-put-on-a-delete-route"
       ],
-      "seconds": 31
+      "seconds": 26
     },
     {
       "id": "number-as-string-1",
@@ -256,7 +264,7 @@
       "firedBy": [
         "response:field-type"
       ],
-      "failing": 23,
+      "failing": 43,
       "firstFailing": [
         "articles/03-list-all-articles",
         "articles/04-list-by-author",
@@ -264,7 +272,7 @@
         "articles/06-list-by-author-with-auth",
         "articles/07-list-by-tag"
       ],
-      "seconds": 27
+      "seconds": 31
     },
     {
       "id": "sort-order-1",
@@ -274,15 +282,20 @@
       "line": 48,
       "before": "\"DESC\"",
       "after": "\"ASC\"",
-      "outcome": "missed",
-      "firedBy": [],
-      "failing": 0,
-      "firstFailing": [],
-      "seconds": 31,
-      "why": {
-        "class": "corpus-gap",
-        "text": "Article lists hold at most one article in the corpus (the original answers the plain list with 500 on both sides and the flow creates a single article), so ascending and descending order return the same rows. Probe: seed two or more articles with distinct creation times before every list request."
-      }
+      "outcome": "caught",
+      "firedBy": [
+        "response:status",
+        "response:value"
+      ],
+      "failing": 5,
+      "firstFailing": [
+        "lists/list-04-by-author-default-page",
+        "lists/list-05-by-author-offset-1",
+        "lists/list-07-by-author-limit-30",
+        "lists/list-08-by-tag-default-page",
+        "lists/list-09-all-default-page"
+      ],
+      "seconds": 29
     },
     {
       "id": "status-code-2",
@@ -301,7 +314,7 @@
         "auth/02-login",
         "flow/03-login-ann"
       ],
-      "seconds": 27
+      "seconds": 26
     },
     {
       "id": "missing-field-2",
@@ -315,7 +328,7 @@
       "firedBy": [
         "response:field-removed"
       ],
-      "failing": 5,
+      "failing": 7,
       "firstFailing": [
         "feed/03-feed-for-new-user-returns-empty",
         "feed/07-main-checks-feed",
@@ -337,7 +350,7 @@
       "firedBy": [
         "response:field-removed"
       ],
-      "failing": 9,
+      "failing": 14,
       "firstFailing": [
         "articles/03-list-all-articles",
         "articles/04-list-by-author",
@@ -345,7 +358,7 @@
         "articles/08-list-articles-without-auth",
         "articles/09-get-single-article"
       ],
-      "seconds": 26
+      "seconds": 29
     },
     {
       "id": "pagination-off-by-one-2",
@@ -357,9 +370,10 @@
       "after": "offset: offset * limit + 1",
       "outcome": "caught",
       "firedBy": [
-        "response:field-removed"
+        "response:field-removed",
+        "response:value"
       ],
-      "failing": 9,
+      "failing": 14,
       "firstFailing": [
         "articles/03-list-all-articles",
         "articles/04-list-by-author",
@@ -367,7 +381,7 @@
         "articles/06-list-by-author-with-auth",
         "articles/07-list-by-tag"
       ],
-      "seconds": 31
+      "seconds": 26
     },
     {
       "id": "date-format-2",
@@ -381,7 +395,7 @@
       "firedBy": [
         "response:value"
       ],
-      "failing": 26,
+      "failing": 55,
       "firstFailing": [
         "articles/02-create-article-with-tags",
         "articles/03-list-all-articles",
@@ -389,7 +403,7 @@
         "articles/05-list-all-articles-with-auth",
         "articles/06-list-by-author-with-auth"
       ],
-      "seconds": 26
+      "seconds": 30
     },
     {
       "id": "missing-auth-2",
@@ -401,11 +415,12 @@
       "after": "",
       "outcome": "caught",
       "firedBy": [
+        "db:row-missing",
         "response:field-removed",
         "response:status",
         "response:value"
       ],
-      "failing": 39,
+      "failing": 88,
       "firstFailing": [
         "errors-profiles/05-follow-unknown-user-authed",
         "errors-profiles/06-unfollow-unknown-user-authed",
@@ -413,7 +428,7 @@
         "feed/12-cleanup-unfollow",
         "profiles/05-follow-profile"
       ],
-      "seconds": 31
+      "seconds": 29
     },
     {
       "id": "error-body-2",
@@ -427,7 +442,7 @@
       "firedBy": [
         "response:error-shape"
       ],
-      "failing": 296,
+      "failing": 302,
       "firstFailing": [
         "articles/17-verify-deletion",
         "auth/04-update-user",
@@ -449,7 +464,7 @@
       "firedBy": [
         "response:field-type"
       ],
-      "failing": 14,
+      "failing": 20,
       "firstFailing": [
         "articles/03-list-all-articles",
         "articles/04-list-by-author",
@@ -457,7 +472,7 @@
         "articles/06-list-by-author-with-auth",
         "articles/07-list-by-tag"
       ],
-      "seconds": 32
+      "seconds": 30
     },
     {
       "id": "sort-order-2",
@@ -467,15 +482,22 @@
       "line": 128,
       "before": "\"DESC\"",
       "after": "\"ASC\"",
-      "outcome": "missed",
-      "firedBy": [],
-      "failing": 0,
-      "firstFailing": [],
-      "seconds": 26,
-      "why": {
-        "class": "corpus-gap",
-        "text": "The feed returns a single article in the flow, so the order cannot show. Probe: seed several followed articles."
-      }
+      "outcome": "caught",
+      "firedBy": [
+        "db:row-extra",
+        "db:row-missing",
+        "response:field-removed",
+        "response:value"
+      ],
+      "failing": 14,
+      "firstFailing": [
+        "lists/list-10-feed-default-page",
+        "probe/comments-04-list-comments/auth-missing-no-authorization-header",
+        "probe/comments-04-list-comments/auth-wrong-scheme-authorization-uses-the-scheme-bearer",
+        "probe/comments-04-list-comments/pagination-limit-0",
+        "probe/comments-04-list-comments/pagination-limit-1"
+      ],
+      "seconds": 29
     },
     {
       "id": "status-code-3",
@@ -493,7 +515,7 @@
       "firstFailing": [
         "probe/unknown-route"
       ],
-      "seconds": 32
+      "seconds": 26
     },
     {
       "id": "missing-field-3",
@@ -507,7 +529,7 @@
       "firedBy": [
         "response:field-added"
       ],
-      "failing": 85,
+      "failing": 133,
       "firstFailing": [
         "articles/01-setup-register",
         "articles/02-create-article-with-tags",
@@ -515,7 +537,7 @@
         "articles/04-list-by-author",
         "articles/05-list-all-articles-with-auth"
       ],
-      "seconds": 26
+      "seconds": 31
     },
     {
       "id": "null-vs-missing-3",
@@ -529,7 +551,7 @@
       "firedBy": [
         "response:field-removed"
       ],
-      "failing": 9,
+      "failing": 21,
       "firstFailing": [
         "articles/03-list-all-articles",
         "articles/04-list-by-author",
@@ -537,7 +559,7 @@
         "articles/08-list-articles-without-auth",
         "articles/09-get-single-article"
       ],
-      "seconds": 31
+      "seconds": 29
     },
     {
       "id": "pagination-off-by-one-3",
@@ -547,15 +569,15 @@
       "line": 121,
       "before": "limit = 3",
       "after": "limit = 4",
-      "outcome": "missed",
-      "firedBy": [],
-      "failing": 0,
-      "firstFailing": [],
-      "seconds": 26,
-      "why": {
-        "class": "corpus-gap",
-        "text": "The default page size of the feed changes from 3 to 4, but the feed never has more than three articles in the corpus. Probe: seed more than the default page size and ask without a limit."
-      }
+      "outcome": "caught",
+      "firedBy": [
+        "response:field-added"
+      ],
+      "failing": 1,
+      "firstFailing": [
+        "lists/list-10-feed-default-page"
+      ],
+      "seconds": 26
     },
     {
       "id": "missing-auth-3",
@@ -592,7 +614,7 @@
       "firedBy": [
         "response:field-type"
       ],
-      "failing": 23,
+      "failing": 51,
       "firstFailing": [
         "articles/02-create-article-with-tags",
         "feed/04-main-follows-celeb",
@@ -600,13 +622,11 @@
         "profiles/03-get-profile-without-auth",
         "profiles/04-get-profile-with-auth"
       ],
-      "seconds": 26
+      "seconds": 28
     }
   ],
   "environment": {
     "node": "v22.24.0",
-    "platform": "linux x64",
-    "run": "https://github.com/farisbasha/rewrite-anything/actions/runs/51157166343",
-    "runner": "ubuntu26 20261214.36.1"
+    "platform": "darwin arm64"
   }
 }

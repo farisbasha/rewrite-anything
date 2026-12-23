@@ -74,6 +74,15 @@ found a difference, add one entry. Then turn the entries that will happen again 
   exceptions; moving the port to Nuxt 4 is a new target, not a patch. The original stays pinned.
 - 17. Ledger runs from `main` at `15811e08` (the merge of #724): web 50412098524, 42 of 42, noise 0 px; API 50412103013,
   40 of 40, noise 0 of 40; both attested. The pre-registered pass criteria are met by the runs that count.
+- 18. Dependabot alerts #657 to #667 (23 December 2026): the eight advisories of entry 16, raised on `nuxt` 3.21.11,
+  `@nuxt/nitro-server` 3.21.11, `@nuxt/vite-builder` 3.21.11 and the nested `@nuxt/schema` 3.21.11 under `nuxt`. Checked again:
+  3.21.11 is still the newest 3.x on npm (dist-tag `3x`), and every advisory lists no patched 3.x version (patched: 4.6.0 to 4.6.4).
+  Correction to entry 16: GHSA-jjm6-p2m9-9w4x is a `javascript:` URL in `<NuxtLink>` when `pages` is disabled; the port has
+  `pages/` (pages enabled) and its links go to fixed paths. The port has no `routeRules`, no server components or islands, no
+  catch-all page route (`[feed]/[[page]].vue` is an optional parameter), the proofs run `nuxt build` and never `nuxt dev`, and
+  the server routes throw only the Hacker News errors of `server/utils/hn.js` on the mock data. The port is a proof fixture: it
+  runs only inside the proof job's containers, offline, without secrets, and is never deployed. Nuxt 3 is the pack's target, so
+  the port stays on Nuxt 3.21.11; the 11 alerts are dismissed as tolerable risk with this entry as the reason.
 
 ## Turned into rules
 

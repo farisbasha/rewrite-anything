@@ -1,0 +1,10 @@
+{
+  "repos": [
+    { "id": 101, "name": "lantern-notes", "stargazers_count": 2843, "html_url": "https://example.invalid/react-boilerplate/lantern-notes" },
+    { "id": 102, "name": "quiet-harbor", "stargazers_count": 917, "html_url": "https://example.invalid/react-boilerplate/quiet-harbor" },
+    { "id": 103, "name": "paper-compass", "stargazers_count": 305, "html_url": "https://example.invalid/react-boilerplate/paper-compass" },
+    { "id": 104, "name": "tidepool-cli", "stargazers_count": 58, "html_url": "https://example.invalid/react-boilerplate/tidepool-cli" },
+    { "id": 105, "name": "orchard-docs", "stargazers_count": 7, "html_url": "https://example.invalid/react-boilerplate/orchard-docs" },
+    { "id": 106, "name": "first-light", "stargazers_count": 0, "html_url": "https://example.invalid/react-boilerplate/first-light" }
+  ]
+}

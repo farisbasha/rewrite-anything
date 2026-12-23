@@ -9,7 +9,7 @@ planted defects and limits: [proof/README.md](../../proof/README.md).
 | `web-proof.json` | the workflow | id, pack, viewports, flow, port folder, build scripts, console check |
 | `build-original.sh` | judge job | builds Homer at its pinned commit with its own lockfile, then puts its offline demo data in place |
 | `build-port.sh` | unprivileged job (no token) | checks out the same pin, replaces every component and both mixins with `port/`, builds the same way |
-| `flow.json` | both capture steps | the 13 states, frozen clock |
+| `flow.json` | both capture steps | the 16 states (3 of them `home` scrolled), frozen clock |
 | `gate.sh` | you | all of the above in order, then the summary |
 | `mutants.sh` | you, or the hosted web-mutants run | plants defects into a copy of the port and checks each is reported |
 | `port/` | built, never run on the judge | the port's own files only: `src/App.vue`, every `src/components/**/*.vue`, `src/composables/` |

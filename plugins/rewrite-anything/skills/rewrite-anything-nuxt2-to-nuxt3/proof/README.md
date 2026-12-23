@@ -52,7 +52,8 @@ No waiver, no ignore rule, no hand-typed tolerance. Reports: [results/ledger-504
 The port's lockfile overrides `tar`, `minimatch`, `glob`, `readdir-glob` and `css-what` to patched versions (port log, entry 14).
 The advisories on Nuxt 3.21.11 itself (`nuxt`, `@nuxt/nitro-server`, `@nuxt/schema`, `@nuxt/vite-builder`; Dependabot #732 and
 #734, closed) are fixed only in Nuxt 4, the next target rather than a patch. Each one, with why the port is not exposed or only
-as far as stated, is in the port log, entry 16.
+as far as stated, is in the port log, entry 16. The same advisories came back as Dependabot #657 to #667; they are dismissed as
+tolerable risk (port log, entry 18): the port stays on Nuxt 3, the pack's target, and runs only inside the proof job.
 
 ## Planted defects
 

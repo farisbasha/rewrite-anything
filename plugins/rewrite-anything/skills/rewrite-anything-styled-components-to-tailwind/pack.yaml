@@ -1,0 +1,42 @@
+# From the wanted catalogue (packs/wanted.yaml, entry styled-components-to-tailwind): Runtime CSS-in-JS needs client components under React Server Components; Tailwind needs no runtime.
+# Proof: web. Difficulty M: Every style changes form; theme props and dynamic styles need care to look the same.
+# Pack manifest, schema v0 (src/core/schema/pack.v0.json). Packs hold knowledge, never engine code.
+# Run `rwa pack check packs/styled-components-to-tailwind` after every change.
+schema_version: 0
+id: styled-components-to-tailwind
+title: "styled-components to Tailwind CSS"
+mode: app
+from:
+  framework: styled-components
+  tested_versions: ["styled-components 5.3.5 (with styled-components/macro) in Create React App 5.0.1, webpack 5, TypeScript 4.6, React 18.2, installed from its yarn.lock with Yarn 1.22 on node 22", "headless Chrome (desktop 1280 x 900 and phone 384 x 762)"]
+to:
+  framework: tailwind
+  platform: web
+  tested_versions: ["Tailwind CSS 3.4.19 in the same Create React App 5.0.1 build (react-scripts' own PostCSS, Preflight off, sanitize.css kept), React 18.2, every runtime dependency at the original's locked version, Yarn 1.22 on node 22", "headless Chrome 159 on GitHub-hosted ubuntu (same build as the original)"]
+profiles: []
+driver: web
+comparator: structural
+maintainers:
+  - farisbasha
+targets_schema:
+  proof_report: 0
+entry:
+  skill: SKILL.md
+  poster: poster.json
+examples:
+  licence: MIT
+  source: https://github.com/react-boilerplate/react-boilerplate-cra-template
+commands:
+  - run: npx rewrite-anything doctor
+    purpose: Check the machine before the first port.
+  - run: npx rewrite-anything web capture <url|built-app-dir> --flow flow.json --device desktop-1280 --console --out out/desktop/sc
+    purpose: Capture the styled-components original in headless Chrome at desktop size, one screenshot, one element tree and one console log per state.
+  - run: npx rewrite-anything web capture <url|built-app-dir> --flow flow.json --device galaxy-a22-5g --console --out out/phone/sc
+    purpose: Capture the original at phone size (384 x 762 dp, touch emulation).
+  - run: npx rewrite-anything web compare out/desktop/sc out/desktop/tw --pixel --device desktop-1280 --flow flow.json --noise out/desktop/sc,out/desktop/sc-b --diff-dir out/desktop/diff
+    purpose: Replica check, same browser on both sides, with the budget measured from the original against itself (0 px when clean).
+  - run: npx rewrite-anything web compare out/desktop/sc out/desktop/tw --flow flow.json --noise out/desktop/sc,out/desktop/sc-b
+    purpose: Structural check (texts, controls, order, geometry, colours) with the noise floor from a second capture of the original.
+# Status is never typed here: it is computed from the proof ledger (docs/proof-ledger.md).
+proof:
+  report: proof/results/ledger-51248397939.proof-report.v0.json   # the ledger run from main: pass, 24 of 24

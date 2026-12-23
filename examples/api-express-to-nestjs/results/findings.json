@@ -1,6 +1,6 @@
 {
   "schema": "rewrite-anything/api-findings@0",
-  "generated": "2026-12-21T12:01:00.241Z",
+  "generated": "2026-12-23T04:51:48.962Z",
   "title": "RealWorld (Conduit): express to nestjs",
   "verdict": "pass",
   "old": {
@@ -12,7 +12,7 @@
     "baseUrl": "http://127.0.0.1:18212"
   },
   "totals": {
-    "requests": 434,
+    "requests": 492,
     "findings": {
       "high": 0,
       "medium": 0,
@@ -24,7 +24,7 @@
   },
   "noiseFloor": {
     "runs": 1,
-    "total": 434,
+    "total": 492,
     "differing": 0,
     "steps": [],
     "ids": []
@@ -598,52 +598,52 @@
       {
         "table": "users",
         "old": {
-          "raw": 21,
-          "live": 21,
+          "raw": 23,
+          "live": 23,
           "softDeleted": 0
         },
         "new": {
-          "raw": 21,
-          "live": 21,
+          "raw": 23,
+          "live": 23,
           "softDeleted": 0
         }
       },
       {
         "table": "articles",
         "old": {
-          "raw": 1,
-          "live": 1,
+          "raw": 22,
+          "live": 22,
           "softDeleted": 0
         },
         "new": {
-          "raw": 1,
-          "live": 1,
+          "raw": 22,
+          "live": 22,
           "softDeleted": 0
         }
       },
       {
         "table": "comments",
         "old": {
-          "raw": 0,
-          "live": 0,
+          "raw": 5,
+          "live": 5,
           "softDeleted": 0
         },
         "new": {
-          "raw": 0,
-          "live": 0,
+          "raw": 5,
+          "live": 5,
           "softDeleted": 0
         }
       },
       {
         "table": "follows",
         "old": {
-          "raw": 0,
-          "live": 0,
+          "raw": 1,
+          "live": 1,
           "softDeleted": 0
         },
         "new": {
-          "raw": 0,
-          "live": 0,
+          "raw": 1,
+          "live": 1,
           "softDeleted": 0
         }
       },
@@ -663,13 +663,13 @@
       {
         "table": "tags",
         "old": {
-          "raw": 5,
-          "live": 5,
+          "raw": 6,
+          "live": 6,
           "softDeleted": 0
         },
         "new": {
-          "raw": 5,
-          "live": 5,
+          "raw": 6,
+          "live": 6,
           "softDeleted": 0
         }
       }
@@ -1046,6 +1046,42 @@
       {
         "endpoint": "GET /api/profiles/ann_{{uid}}",
         "step": "flow/17-profile-authed",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/articles/{{slug_lst21}}/comments",
+        "step": "lists/cmt-04-list",
         "cells": {
           "anon": {
             "old": {

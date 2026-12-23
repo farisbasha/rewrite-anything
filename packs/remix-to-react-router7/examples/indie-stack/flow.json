@@ -1,0 +1,461 @@
+{
+  "start": "/",
+  "now": "2026-03-02T12:00:00Z",
+  "states": [
+    {
+      "name": "home",
+      "start": "/",
+      "note": "the index route signed out: the hero (placeholder photograph), Sign up and Log In links, the logo row (placeholders); root loader user null"
+    },
+    {
+      "name": "unknown-route",
+      "start": "/no-such-page",
+      "note": "an address no route matches: Remix's built-in root error boundary (404 Not Found), the root has no ErrorBoundary of its own"
+    },
+    {
+      "name": "healthcheck",
+      "start": "/healthcheck",
+      "note": "the resource route /healthcheck: a loader-only route answering a plain text Response (a database count and a HEAD request to itself)"
+    },
+    {
+      "name": "login",
+      "start": "/login",
+      "note": "the login route: the form, redirectTo defaulting to /notes, the Sign up link carrying the search params"
+    },
+    {
+      "name": "join",
+      "start": "/join",
+      "note": "the join route: the sign-up form"
+    },
+    {
+      "name": "notes-signed-out",
+      "start": "/notes",
+      "note": "/notes without a session: requireUserId throws a redirect to /login?redirectTo=%2Fnotes"
+    },
+    {
+      "name": "login-password-short",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "#email",
+            "text": "reader@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "#password",
+            "text": "short"
+          }
+        },
+        {
+          "click": "form button[type=submit]"
+        }
+      ],
+      "note": "action data with status 400: Password is too short, shown under the field (useActionData)"
+    },
+    {
+      "name": "login-wrong-password",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "#email",
+            "text": "reader@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "#password",
+            "text": "wrong-password-1"
+          }
+        },
+        {
+          "click": "form button[type=submit]"
+        }
+      ],
+      "note": "the action's 400 for unknown credentials: Invalid email or password under the email field"
+    },
+    {
+      "name": "join-existing",
+      "start": "/join",
+      "actions": [
+        {
+          "type": {
+            "selector": "#email",
+            "text": "reader@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "#password",
+            "text": "rewrite-notes"
+          }
+        },
+        {
+          "click": "form button[type=submit]"
+        }
+      ],
+      "note": "the join action's 400: A user already exists with this email"
+    },
+    {
+      "name": "join-password-missing",
+      "start": "/join",
+      "actions": [
+        {
+          "type": {
+            "selector": "#email",
+            "text": "someone@example.com"
+          }
+        },
+        {
+          "click": "form button[type=submit]"
+        }
+      ],
+      "note": "the join action's 400 for an empty password: Password is required"
+    },
+    {
+      "name": "notes",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "#email",
+            "text": "reader@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "#password",
+            "text": "rewrite-notes"
+          }
+        },
+        {
+          "click": "form button[type=submit]"
+        }
+      ],
+      "note": "signed in from /login: the action's redirect through the session cookie to /notes, the layout route (header with the user's email from the root loader, the list by updatedAt) and its index route"
+    },
+    {
+      "name": "note",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "#email",
+            "text": "reader@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "#password",
+            "text": "rewrite-notes"
+          }
+        },
+        {
+          "click": "form button[type=submit]"
+        },
+        {
+          "tap": "📝 Book club"
+        }
+      ],
+      "note": "a note opened from the list: the nested $noteId route's loader, the active NavLink"
+    },
+    {
+      "name": "note-not-found",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "#email",
+            "text": "reader@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "#password",
+            "text": "rewrite-notes"
+          }
+        },
+        {
+          "click": "form button[type=submit]"
+        },
+        {
+          "goto": "/notes/no-such-note"
+        }
+      ],
+      "note": "/notes/no-such-note signed in: the loader throws a 404 Response, the route's own ErrorBoundary inside the notes layout"
+    },
+    {
+      "name": "notes-empty",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "#email",
+            "text": "empty@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "#password",
+            "text": "rewrite-notes"
+          }
+        },
+        {
+          "click": "form button[type=submit]"
+        }
+      ],
+      "note": "a user with no notes: No notes yet"
+    },
+    {
+      "name": "new-note",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "#email",
+            "text": "reader@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "#password",
+            "text": "rewrite-notes"
+          }
+        },
+        {
+          "click": "form button[type=submit]"
+        },
+        {
+          "tap": "+ New Note"
+        }
+      ],
+      "note": "+ New Note: the notes.new route inside the layout"
+    },
+    {
+      "name": "new-note-title-required",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "#email",
+            "text": "reader@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "#password",
+            "text": "rewrite-notes"
+          }
+        },
+        {
+          "click": "form button[type=submit]"
+        },
+        {
+          "tap": "+ New Note"
+        },
+        {
+          "click": "main form button[type=submit]"
+        }
+      ],
+      "note": "the new note form sent empty: the action's 400, Title is required"
+    },
+    {
+      "name": "new-note-body-required",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "#email",
+            "text": "reader@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "#password",
+            "text": "rewrite-notes"
+          }
+        },
+        {
+          "click": "form button[type=submit]"
+        },
+        {
+          "tap": "+ New Note"
+        },
+        {
+          "type": {
+            "selector": "input[name=title]",
+            "text": "Half a note"
+          }
+        },
+        {
+          "click": "main form button[type=submit]"
+        }
+      ],
+      "note": "the new note form sent with a title only: Body is required"
+    },
+    {
+      "name": "home-signed-in",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "#email",
+            "text": "reader@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "#password",
+            "text": "rewrite-notes"
+          }
+        },
+        {
+          "click": "form button[type=submit]"
+        },
+        {
+          "goto": "/"
+        }
+      ],
+      "note": "signed in, then the index route: View Notes for reader@example.com (useOptionalUser reads the root loader's data through useMatches)"
+    },
+    {
+      "name": "logout",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "#email",
+            "text": "reader@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "#password",
+            "text": "rewrite-notes"
+          }
+        },
+        {
+          "click": "form button[type=submit]"
+        },
+        {
+          "tap": "Logout"
+        }
+      ],
+      "note": "signed in, then Logout: the logout action destroys the session and redirects to /"
+    },
+    {
+      "name": "login-redirect-to",
+      "start": "/notes/note-groceries",
+      "actions": [
+        {
+          "type": {
+            "selector": "#email",
+            "text": "reader@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "#password",
+            "text": "rewrite-notes"
+          }
+        },
+        {
+          "click": "form button[type=submit]"
+        }
+      ],
+      "note": "a note's address signed out, then the login form: redirectTo carries the note's path through the form and the action redirects back to it"
+    },
+    {
+      "name": "note-created",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "#email",
+            "text": "reader@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "#password",
+            "text": "rewrite-notes"
+          }
+        },
+        {
+          "click": "form button[type=submit]"
+        },
+        {
+          "tap": "+ New Note"
+        },
+        {
+          "type": {
+            "selector": "input[name=title]",
+            "text": "Plumber"
+          }
+        },
+        {
+          "type": {
+            "selector": "textarea[name=body]",
+            "text": "Call on Monday about the kitchen tap."
+          }
+        },
+        {
+          "click": "main form button[type=submit]"
+        }
+      ],
+      "note": "writes: a new note saved, the action's redirect to /notes/<new id>, the list revalidated with the new note first"
+    },
+    {
+      "name": "note-deleted",
+      "start": "/login",
+      "actions": [
+        {
+          "type": {
+            "selector": "#email",
+            "text": "reader@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "#password",
+            "text": "rewrite-notes"
+          }
+        },
+        {
+          "click": "form button[type=submit]"
+        },
+        {
+          "tap": "📝 Bike repair"
+        },
+        {
+          "click": "main form button[type=submit]"
+        }
+      ],
+      "note": "writes: a note opened and deleted, the action's redirect to /notes, the list revalidated without it"
+    },
+    {
+      "name": "join-success",
+      "start": "/join",
+      "actions": [
+        {
+          "type": {
+            "selector": "#email",
+            "text": "new-reader@example.com"
+          }
+        },
+        {
+          "type": {
+            "selector": "#password",
+            "text": "rewrite-notes"
+          }
+        },
+        {
+          "click": "form button[type=submit]"
+        }
+      ],
+      "note": "writes: a new account, the join action creates the user and the session and redirects to /"
+    }
+  ]
+}

@@ -162,6 +162,7 @@ export const KINDS = [
       { from: 'react', fromLabel: 'React classes', to: ['react'], toLabels: ['React hooks'], packs: ['class-components-to-hooks'] },
       { from: 'vue', fromLabel: 'Vue Options API', to: ['vue'], toLabels: ['Composition API'], packs: ['vue-options-to-composition'] },
       { from: 'styled-components', fromLabel: 'styled-components', to: ['tailwind'], toLabels: ['Tailwind CSS'], packs: ['styled-components-to-tailwind'] },
+      { from: 'redux', fromLabel: 'Redux', to: ['zustand'], toLabels: ['Zustand'], packs: ['redux-to-zustand'] },
       { from: 'react', fromLabel: 'Create React App', to: ['vite'], toLabels: ['Vite'], packs: ['cra-to-vite'] },
       { from: 'react', fromLabel: 'React (Vite)', to: ['nextjs'], packs: ['react-vite-to-nextjs'] },
       { from: 'gatsby', to: ['nextjs'], packs: ['gatsby-to-nextjs'] },
@@ -334,7 +335,7 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
       [['Backend, to Rust and Go', ['express-to-axum', 'spring-to-axum', 'django-to-axum', 'flask-to-axum', 'laravel-to-axum', 'rails-to-axum', 'fastapi-to-axum', 'express-to-go', 'spring-to-go', 'laravel-to-go', 'django-to-go', 'rails-to-go']]],
     ],
     [
-      [['Web frontend, upgrades', ['vue2-to-vue3', 'vue-options-to-composition', 'class-components-to-hooks', 'styled-components-to-tailwind', 'cra-to-vite', 'react-vite-to-nextjs', 'gatsby-to-nextjs', 'nuxt2-to-nuxt3']]],
+      [['Web frontend, upgrades', ['vue2-to-vue3', 'vue-options-to-composition', 'class-components-to-hooks', 'styled-components-to-tailwind', 'redux-to-zustand', 'cra-to-vite', 'react-vite-to-nextjs', 'gatsby-to-nextjs', 'nuxt2-to-nuxt3']]],
       [
         ['Backend, other languages', ['django-to-express', 'django-to-fastapi', 'flask-to-fastapi', 'laravel-to-express', 'spring-to-nestjs', 'rails-to-express']],
         ['Full-stack and CMS', ['nextjs-to-laravel', 'symfony-to-laravel', 'wordpress-to-nextjs', 'wordpress-to-laravel', 'codeigniter-to-laravel']],

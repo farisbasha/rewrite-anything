@@ -1851,7 +1851,7 @@ The rewrite-anything kernel (K1 to K10) applies: the proof decides, a person dec
 3. **Bump Express** (`yarn add express@^5` or `npm install express@^5`) and start the service. If it exits at start, the stack
    names the route string: `routing.01` to `routing.03`, `routing.05`.
 4. **Global behaviour first**, in `app.js`, before any route: `request.01` (a writable `req.query` before the first middleware
-   that writes it), `request.02` (the `extended` query parser), `request.03` (`req.body = {}` after the parsers), `request.04`.
+   that writes it), `request.02` (the `extended` query parser), `request.03` (`req.body = {}` after the parsers), `request.04`, and `request.08` if error texts reach clients.
 5. **Then the handlers**: `response.*`, `request.05` to `request.07`, `errors.*`.
 6. **Compare.** `npx rewrite-anything prove api --config <config>`, with requests that reach each rule: no body, a nested query
    key, a repeated key, a form post (`done-when.05`). Fix one cause per run.
@@ -1867,7 +1867,7 @@ Ids are short; the full id is `express4-to-express5/<id>`. Cite them in your map
 | [checklists/per-unit.md](checklists/per-unit.md) | port, fix | all | `per-unit.*` (6) |
 | [checklists/done-when.md](checklists/done-when.md) | prove, signoff | all | `done-when.*` (6) |
 | [mappings/routing.md](mappings/routing.md) | port, fix | routing | `routing.*` (6) |
-| [mappings/request.md](mappings/request.md) | port, fix | query, body, params | `request.*` (7) |
+| [mappings/request.md](mappings/request.md) | port, fix | query, body, params | `request.*` (8) |
 | [mappings/response.md](mappings/response.md) | port, fix | responses | `response.*` (8) |
 | [mappings/errors.md](mappings/errors.md) | port, fix | errors | `errors.*` (3) |
 | [mappings/dependencies.md](mappings/dependencies.md) | plan, port | dependencies | `deps.*` (3) |

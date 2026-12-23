@@ -153,3 +153,6 @@ starts, except as a dated amendment below.
   both sides and their captures never existed. **Change:** every address of the corpus and the seed moves from `example.test`
   to `example.com` (the account names above read `admin@example.com`, `ben@example.com`, `cleo@example.com`); no request,
   criterion or planted defect is added, removed or changed otherwise.
+- 23 December 2026, rig: the original's mailer logs in (`auth` from `SMTP_USERNAME`/`SMTP_PASSWORD`); without them
+  `mail/send-verification-ben` answered 500 `Missing credentials for "PLAIN"` on both sides and no mail reached the sink. The
+  rig now passes a fixed user name and password; the run's SMTP sink accepts any login. No request or criterion changes.

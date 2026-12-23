@@ -51,7 +51,7 @@ start_app() {
   # NODE_ENV=test: how the original's own test suite runs it (no rate limiter, no generic 500 text, no stack in bodies).
   docker run -d --name "$P-$side" --network host -e NODE_ENV=test -e TZ=UTC -e "PORT=$(port_of "$side")" \
     -e "MONGODB_URL=mongodb://127.0.0.1:$(mongo_port_of "$side")/node-boilerplate" -e JWT_SECRET=rwa-jwt-secret \
-    -e "SMTP_HOST=${RWA_SMTP_HOST:-127.0.0.1}" -e "SMTP_PORT=${RWA_SMTP_PORT:-2525}" -e "EMAIL_FROM=support@yourapp.com" \
+    -e "SMTP_HOST=${RWA_SMTP_HOST:-127.0.0.1}" -e "SMTP_PORT=${RWA_SMTP_PORT:-2525}" -e SMTP_USERNAME=rwa -e SMTP_PASSWORD=rwa-smtp -e "EMAIL_FROM=support@yourapp.com" \
     "$image" >/dev/null
 }
 wait_ready() {

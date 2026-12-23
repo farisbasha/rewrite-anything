@@ -317,8 +317,8 @@ const OVERVIEW_LABELS = {
   // both sides are React: the names say which kind of component
   'class-components-to-hooks': { from: 'React classes', to: 'React hooks' },
   'vue-options-to-composition': { from: 'Vue options', to: 'Composition' },
-  // a styling change inside one React application: the names are the styling systems
-  'styled-components-to-tailwind': { from: 'styled-components', to: 'Tailwind' },
+  // "styled-components" next to "Tailwind CSS" and the result spills out of the upgrades column; the kind poster names both
+  'styled-components-to-tailwind': { from: 'CSS-in-JS', to: 'Tailwind' },
 };
 
 /** The overview: every verified migration by kind, in one poster. */

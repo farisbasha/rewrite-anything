@@ -1,6 +1,6 @@
 {
   "schema": "rewrite-anything/api-findings@0",
-  "generated": "2026-12-23T14:55:14.559Z",
+  "generated": "2026-12-23T15:41:08.043Z",
   "title": "RealWorld (Conduit): Mongoose to Prisma (MongoDB)",
   "verdict": "pass",
   "old": {

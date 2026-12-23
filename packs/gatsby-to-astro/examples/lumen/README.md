@@ -5,17 +5,18 @@ site, checked page by page in the same browser. Pack: [packs/gatsby-to-astro](..
 [proof/PREREG.md](../../proof/PREREG.md). The contract of this folder is [docs/web-proofs.md](../../../../docs/web-proofs.md).
 
 Status: experimental. The port is in [port/](port) (Astro 7.5, the original's React components with the theme switch as the only
-island). Hosted run [51205082803](https://github.com/farisbasha/rewrite-anything/actions/runs/51205082803): **0 of 32** results
-pass all three checks (structure 8 of 32, pixels 21 of 32, console 32 of 32); the two known differences behind it, GatsbyImage's
+island). Hosted run [51279064711](https://github.com/farisbasha/rewrite-anything/actions/runs/51279064711): **3 of 34** results
+pass all three checks (structure 10 of 34, pixels 25 of 34, console 34 of 34); the two known differences behind it, GatsbyImage's
 markup and the re-encoded photographs, are in [proof/README.md](../../proof/README.md). Planted defects:
 [proof/DEFECTS.md](../../proof/DEFECTS.md). The ledger decides (`rwa ledger show gatsby-to-astro`).
 
 ## What is compared
 
-The 16 states of `flow.json` (the same file as `gatsby-to-nextjs`) on a phone (Galaxy A22 5G profile) and a desktop (1280 x 900),
+The 17 states of `flow.json` (the 16 of `gatsby-to-nextjs`'s file and, since the pre-registration's amendment 1, the post
+scrolled to its end) on a phone (Galaxy A22 5G profile) and a desktop (1280 x 900),
 each by structure, pixels (budget = the original's noise floor) and console: the index and its second page, navigation by the
 pagination, a title and a tag, posts with and without tags, the two pages with remark images, the tag and category lists and pages,
-the 404 page, and the theme switch with its choice kept across a full page load.
+the 404 page, the theme switch with its choice kept across a full page load, and the end of a post (date, tags, author).
 
 ## Reproduce it
 

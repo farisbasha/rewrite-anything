@@ -5,44 +5,52 @@ One application, the lumen blog starter (Gatsby 5.14.6) at `e112818`, moved to A
 
 Status: experimental until the ledger runs on `main` (`rwa ledger show gatsby-to-astro`).
 
-## Result (hosted run [51205082803](https://github.com/farisbasha/rewrite-anything/actions/runs/51205082803), 23 Dec 2026: 0 of 32, fail)
+## Result (hosted run [51279064711](https://github.com/farisbasha/rewrite-anything/actions/runs/51279064711), 23 Dec 2026: 3 of 34, fail)
 
-Web proof on hosted runners from the branch `astro/gatsby-port` (`59a3df3`, before the branch was rebased on main; the example folder is unchanged since), Astro 7.5.3, Chrome 159, `failOn: none` for the
-report; the criteria of PREREG.md are unchanged (no waiver, no ignore rule, pixel budget = the original's noise floor, 0 px).
-Report: [results/proof-report.v0.json](results/proof-report.v0.json), how it got there: [PORT-LOG.md](PORT-LOG.md).
+Web proof on hosted runners from the branch `astro-2-constrained` (`302d22e`), Astro 7.5.3, Chrome 159, Node 22.24.0, `failOn: none`
+for the report; the criteria of PREREG.md with its amendment 1 (17 states, a state at the end of the post), no waiver, no ignore
+rule, pixel budget = the original's noise floor, 0 px. Report: [results/proof-report.v0.json](results/proof-report.v0.json), how it
+got there: [PORT-LOG.md](PORT-LOG.md).
 
 | Check | Phone | Desktop | All |
 |---|---|---|---|
-| Structure | 4 of 16 | 4 of 16 | 8 of 32 |
-| Pixels (budget 0 px) | 12 of 16 | 9 of 16 | 21 of 32 |
-| Console | 16 of 16 | 16 of 16 | 32 of 32 |
-| **All three** | 0 of 16 | 0 of 16 | **0 of 32** |
+| Structure | 5 of 17 | 5 of 17 | 10 of 34 |
+| Pixels (budget 0 px) | 13 of 17 | 12 of 17 | 25 of 34 |
+| Console | 17 of 17 | 17 of 17 | 34 of 34 |
+| **All three** | 1 of 17 | 2 of 17 | **3 of 34** |
 
-The avatar markup (structure, 24 results) and the markdown photograph (pixels, 10 results) are the two known differences below.
-One failure has no confirmed cause: the desktop tag list differs by 9 px of text anti-aliasing in its counts (one result). The states that pass structure are the four post states, which have no sidebar and show the
-photograph, so none passes all three. Planted defects: [DEFECTS.md](DEFECTS.md). The pack stays experimental.
+Passing all three: `post-footer` on both viewports and `post-no-tags` on the desktop. Every other result fails for one of the two
+known differences below: the avatar markup (structure, the 12 states with the sidebar on both viewports, 24 results) and the
+markdown photograph (pixels, inside the photograph only: 1 to 29 px on 5 desktop results, 970 to 6,796 px on 4 phone results).
+The earlier 9 px of the desktop tag list are gone (PORT-LOG.md, entry 18). Planted defects: [DEFECTS.md](DEFECTS.md). The pack
+stays experimental.
+
+Earlier: run [51205082803](https://github.com/farisbasha/rewrite-anything/actions/runs/51205082803) (16 states), 0 of 32: structure
+8, pixels 21, console 32.
 
 ## Known difference: GatsbyImage's markup (rule images.07)
 
 `<GatsbyImage>` writes a sizer image, a placeholder box, the image and a `<noscript>` copy of the `<picture>` with Gatsby's
 image addresses. The structure check reads that copy as the text of the avatar's link and counts the sizer as a second image, so
-every page with the sidebar fails (24 of 32 results). astro:assets writes one `<picture>`. Matching the original means writing
+every page with the sidebar fails (24 results: 12 states, both viewports). astro:assets writes one `<picture>`. Matching the original means writing
 gatsby-plugin-image's markup and addresses by hand, which is not a port to astro:assets; the port keeps the component's class on
-the wrapper, so the avatar draws the same: the pixel check passes 21 of those 24 results, and the other three differ elsewhere
-(the photograph of the two pages, the tag list's counts).
+the wrapper, so the avatar draws the same: the pixel check passes 22 of those 24 results; the other two differ inside the
+photograph of the two pages on the desktop. With the judge change of PR #971 (link names from `alt`, never from `<noscript>`;
+run [51276172993](https://github.com/farisbasha/rewrite-anything/actions/runs/51276172993)) the link findings go, but the sizer
+image still counts and the same 24 results fail.
 
 ## Known difference: re-encoded photographs (rule images.09)
 
-gatsby-plugin-sharp resizes the markdown images into a `srcset` with its own encoder settings; Astro writes one full-size WebP
-with its own sharp, its height from the file's own ratio where Gatsby's wrapper takes it from the resized file. The pixels inside
-the photograph differ, and the box is a fraction of a pixel shorter (425.9 against 426.7 dp at 640 wide), so the text under it
-moves by less than 1 px: 274 to 10,623 px on the 10 results that show it (the four post states on both viewports, the two pages
-on the desktop). Not tried: Astro's `image.layout: 'constrained'` with `image.breakpoints` (a `srcset` for markdown images).
+The port gives each markdown image gatsby-remark-images' widths, `sizes`, quality and box ratio (taken from lumen's `maxWidth: 960`
+and gatsby-plugin-sharp's source), so both sides draw a file of the same width in a box of the same size (equal to 1/64 px in the
+element trees). The WebP inside is encoded by another sharp and libvips than gatsby-plugin-sharp 5.14's (sharp 0.32.6), so pixels
+inside the photograph still differ: 1 to 29 px on the desktop, 970 to 6,796 px on the phone (which draws the 1440 file at 2.8x).
+Matching them would mean shipping Gatsby's image files or its sharp version, which is not a port to astro:assets.
 
 ## Not covered
 
 - Every address that is not a page (feed, sitemaps, manifest, icons, image files): no API proof in this first application.
 - MDX, `GATSBY_` environment variables and client-only routes: the sample has none.
-- Pages without JavaScript, dark mode from the system setting, scrolling, hover, focus, animations.
+- Pages without JavaScript, dark mode from the system setting, scrolling (except the end of one post, `post-footer`), hover, focus, animations.
 - Code highlighting and responsive iframes (configured, no content uses them); tag and category pages beyond one page.
 - Other browsers, performance, the amount of JavaScript shipped, the development server.

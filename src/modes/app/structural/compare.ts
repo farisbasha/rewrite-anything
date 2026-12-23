@@ -729,6 +729,43 @@ const SIDES = [
 ] as const;
 
 /**
+ * The current value of a form field, as the page holds it when the state is captured (the `value` property, not the attribute:
+ * what was typed, or what the app set or emptied). The web driver records it as the field's text and, for a text-like field or a
+ * select, in `look.value`; a select's value is only there. `secret`: a field whose value the driver records but does not show
+ * (a password), so a finding does not quote it.
+ */
+function fieldValue(item: TreeItem): { text: string; secret: boolean } {
+  if (item.look?.value !== undefined) return { text: item.look.value, secret: false };
+  return { text: item.text ?? '', secret: !!item.look && item.kind === 'input' };
+}
+
+/**
+ * A field matched by its accessible name shows the same value on both sides, an empty one included: a comment box that the
+ * original empties after the post and the port leaves filled is a difference a person sees (class-components-to-hooks,
+ * planted defect `comment-not-emptied`, run 51174650281, was caught by the pixel checks only). Buttons and links are compared
+ * on their text only when both sides have one (their name may come from aria-label on one side); a field's value has no such
+ * second source, so an empty value on one side is compared too.
+ */
+function fieldValueFindings(r: Norm, c: Norm, both: Pick<Finding, 'ref' | 'cand'>): Finding[] {
+  const a = fieldValue(r.item);
+  const b = fieldValue(c.item);
+  if (compact(normText(a.text)) === compact(normText(b.text))) return [];
+  const says = (v: { text: string; secret: boolean }) =>
+    !normText(v.text) ? 'nothing' : v.secret ? 'a value' : q(normText(v.text));
+  return [
+    {
+      kind: 'text',
+      severity: 'error',
+      message: `field ${q(r.label)} holds ${says(b)} in the port, ${says(a)} in the original`,
+      hint: a.text
+        ? 'The field holds another value than the original at this point: check what the port puts into it.'
+        : 'The original has emptied this field (or never filled it) at this point: reset the field state the same way.',
+      ...both,
+    },
+  ];
+}
+
+/**
  * What two web trees from the same browser can say beyond geometry and the text key (compare.ts `sameBrowser`): the visible
  * text of a control whose accessible name differs from it, the colour of a control's text, borders, underline, opacity and
  * the state a page declares (checked, selected, aria-current, expanded, pressed, disabled). Each is something a person sees
@@ -750,7 +787,9 @@ function sameBrowserFindings(
   if (r.kind === 'control' && c.kind === 'control') {
     const rt = compact(normText((detail ? r.item.shown : undefined) ?? r.item.text));
     const ct = compact(normText((detail ? c.item.shown : undefined) ?? c.item.text));
-    if (how === 'exact' && rt && ct && rt !== ct)
+    const fields = r.item.role === 'textbox' && c.item.role === 'textbox';
+    if (fields) out.push(...fieldValueFindings(r, c, both));
+    else if (how === 'exact' && rt && ct && rt !== ct)
       out.push({
         kind: 'text',
         severity: 'error',

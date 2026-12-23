@@ -61,9 +61,9 @@ and utils files pass; its cards file passes for all 68 cards once it reads `serv
 - The phone menu button, the theme chooser's menu, copying to the clipboard, opening a service with Enter.
 - Smart cards refreshing on their timers (frozen clock), the service worker and offline cache of the progressive web app.
 - The system dark setting, hover and focus styles, other browsers, the real services behind the smart cards.
-- Scrolling, except `home` at the three offsets above: 40 of the 68 cards on the phone, and every other page below its first screen.
 - TypeScript types, Vuex or Pinia, Vue Router and filters: the application has none of them.
-- Everything below the first screen of a state, except console errors (see above).
+- Everything below the first screen of a state, except console errors (see above) and `home` at the three scrolled offsets: 40
+  of the 68 cards stay unjudged on the phone.
 - The error path of `buildDashboard`: the capture's static server answers `assets/nope.yml` with the application's `index.html`
   (its fallback for a missing file), so `unknown-page` shows the default page on both sides and `checkOffline()` is never called
   through the template ref.

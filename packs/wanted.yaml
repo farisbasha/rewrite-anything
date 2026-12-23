@@ -1754,6 +1754,17 @@ entries:
     difficulty: M
     difficulty_why: "Material widgets become React Native views; Material 3 looks have to be rebuilt to match."
     why: "Moves a Dart application to TypeScript and the React Native ecosystem."
+  - id: react-native-to-kmp
+    category: mobile
+    from: {framework: react-native, name: React Native, stack: expo}
+    to: {framework: kotlin-multiplatform, name: Kotlin Multiplatform}
+    needs_stack: [to]
+    proof: app
+    difficulty: L
+    difficulty_why: "A change of language (TypeScript to Kotlin) and of UI toolkit; native modules need Kotlin replacements, and no converter does the screens."
+    why: "Shares Kotlin business logic across Android and iOS, with native or Compose Multiplatform screens on top."
+    source: https://kotlinlang.org/docs/multiplatform.html
+    note: "Requested by the author of rn2kmp (discussion 1054: https://github.com/farisbasha/rewrite-anything/discussions/1054). The incremental path: move shared logic to a Kotlin module first, then port screens one by one, ship releases with both stacks side by side, and remove the React Native shell last. The hosted iOS proof builds only Expo originals today, so prove it on Android first. Proof for the shared-logic step, before any screen exists: run the same unit-test rules against both the React Native and the Kotlin implementation, then compare the running app before and after to catch what the tests miss (https://github.com/farisbasha/rewrite-anything/discussions/1054#discussioncomment-20665997)."
   # ---------------- desktop ----------------
   - id: electron-to-tauri
     category: desktop

@@ -24,4 +24,4 @@ It is also built for the docs site.
 - **stable**: verified, two or more maintainers, and a report from the last 180 days.
 
 Want a pack that is not here? Ask in [Discussions](https://github.com/farisbasha/rewrite-anything/discussions) (category
-"Migration requests") or [write the pack](docs/packs/WRITING-A-PACK.md).
+"Ideas") or [write the pack](docs/packs/WRITING-A-PACK.md).

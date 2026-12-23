@@ -58,6 +58,31 @@ DOM built by a script after load is drawn a sub-pixel off at a phone's scale. ma
 a list not emptied, a missing message, a sign-up as admin), with an unchanged control copy that passes. The 4 misses are explained
 there: each changes nothing the flow's states show.
 
+## Hardest patterns
+
+Asked often: which jQuery pattern is hardest to port, plugins or modals? This is what the two ports' own logs record. They are two
+applications, so read it as two data points, not a ranking.
+
+- **Modals.** In EmpAdmin ([port log](../examples/empadmin/PORT-LOG.md)) the visible work was in what Bootstrap 3 leaves behind, not in
+  the dialog: after it closes `<body>` keeps `class=""` instead of no attribute, and the backdrop is the last child of `<body>`
+  (entry 6, rule `modal.01`). The port writes the body class itself and renders the backdrop last. The planted defects
+  `modal-no-backdrop` and `modal-stays-open` were caught ([DEFECTS](../examples/empadmin/DEFECTS.md)).
+- **Plugins.** pagination.js writes `href=""` on every link but the current page's, and with an empty data set still draws a
+  disabled `«` and an enabled `»` to page 2 (entry 7, rule `pagination.01`). The search combines `.toggle()` with the plugin's
+  callback, so a hidden table stays in the page; that is specific to this page and not turned into a rule (entry 5).
+- **Markup that runs before the browser has parsed it.** The job board's pre-rendered sign-in and sign-up pages cost the most runs
+  ([port log](PORT-LOG.md) entries 20 to 23, rules `dom.20` and `dom.24`): the port's pixels differed by one to 44 px on
+  some machines until React stopped re-writing `type`, `name` and `value` on inputs while hydrating. The 36 of 36 runs before the
+  fix passed partly by luck (entry 22).
+- **State kept in the DOM.** The update form "selects" the stored job type by renaming the selected option (entry 8), and
+  the forms send the option's text, not its value (entry 9). In EmpAdmin the edit button fills fields by setting values
+  directly and nothing clears them (entry 10); the port keeps that with uncontrolled fields.
+- **Fades.** `fadeIn` on a shown element does nothing (entry 14) and under a frozen clock the dashboard's fades never end
+  (entry 5, the `"clock": "running"` option).
+
+The planted-defect misses show the other side: a pattern the flow never reaches is not checked, for example a cancelled
+`confirm()` or a non-admin sign-in ([DEFECTS](DEFECTS.md)).
+
 ## Not covered
 
 From the pre-registration: the content of the three carousel photographs (replaced by placeholders on both sides), messages shown

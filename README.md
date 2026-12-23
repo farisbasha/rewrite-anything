@@ -301,6 +301,20 @@ Every number is read from the proof ledger (`brand/posters/facts.json`, checked 
 
 Web to Expo has [its own proof page](docs/web-to-expo.md). Every pack and its status: `rwa pack catalog`, or the [pack gallery](https://farisbasha.github.io/rewrite-anything/packs/) on the docs site.
 
+## When not to migrate
+
+If your current stack works for you, stay on it. Migrate for a concrete reason: support is ending, you cannot hire for it,
+you measured a performance problem, or you need a platform it does not reach. The proof shows that the port behaves the same
+as the original. It does not say the move is worth it; that decision is yours.
+
+## What ported code looks like
+
+Ordinary, idiomatic code in the target framework, written the way a maintainer of that framework would write it. It is not
+generated glue and it has no runtime dependency on this project. It still needs a normal code review: the proof covers the
+screens, states and requests it compares, not the parts of the code nobody ran. To read a real one, see
+[the Homer port](packs/vue-options-to-composition/examples/homer/port) (Vue Options API to Composition API) and its
+[port log](packs/vue-options-to-composition/proof/PORT-LOG.md). More in [docs/ported-code.md](docs/ported-code.md).
+
 ## What it is not
 
 - Not an agent and not a transpiler. Your agent (or you) writes the port; `rwa` never calls a model outside
@@ -429,6 +443,7 @@ Claude Code can also install the plugin (the rwa-loop skill, one skill per pack 
 - [Docs site](https://farisbasha.github.io/rewrite-anything/): getting started, the harness, app and API mode, packs, CLI and schema reference, the real proof boards
 - [The migration harness](docs/harness.md): phases, gates, rule layers, tiers; [the loop](docs/loop.md): every command
 - [Use it with your agent](docs/agents.md): `rwa init`, MCP tools, per-agent setup, the checks
+- [What ported code looks like](docs/ported-code.md)
 - [How the judge is tested](docs/trust.md), [threat model](docs/threat-model.md), [proof ledger](docs/proof-ledger.md)
 - [Write a pack](docs/packs/WRITING-A-PACK.md), [contributing](CONTRIBUTING.md), [good first issues](docs/good-first-issues.md),
   [security](SECURITY.md), [changelog](CHANGELOG.md)

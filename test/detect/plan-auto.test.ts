@@ -128,6 +128,20 @@ describe('plan', () => {
     assert.ok(!packSources(plain).includes('mongoose'));
   });
 
+  it('a Node server with Sequelize is offered the packs that start from sequelize', () => {
+    const app = copy('express');
+    const pkgFile = path.join(app, 'package.json');
+    const pkg = readJson(pkgFile);
+    pkg.dependencies = { ...pkg.dependencies, sequelize: '^6.37.8', pg: '^8.20.0' };
+    fs.writeFileSync(pkgFile, JSON.stringify(pkg, null, 2));
+    const [withSequelize] = detectStacks(app).stacks;
+    assert.ok(withSequelize.features.includes('sequelize'));
+    assert.ok(packSources(withSequelize).includes('sequelize'));
+    const [plain] = detectStacks(fx('express')).stacks;
+    assert.ok(!plain.features.includes('sequelize'));
+    assert.ok(!packSources(plain).includes('sequelize'));
+  });
+
   it('a Next.js app with API routes gets app, web and api targets with packs and exact commands', () => {
     const plan = buildPlan(detectStacks(fx('nextjs')));
     const s = plan.stacks[0];

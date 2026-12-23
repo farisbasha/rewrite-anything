@@ -1,6 +1,6 @@
 {
   "schema": "rewrite-anything/proof-report@0",
-  "generated": "2026-12-23T01:40:32.026Z",
+  "generated": "2026-12-23T08:49:23.665Z",
   "tool": {
     "name": "rewrite-anything",
     "version": "0.5.1"
@@ -35,7 +35,7 @@
   },
   "corpus": {
     "kind": "states",
-    "count": 26,
+    "count": 32,
     "items": [
       {
         "id": "features@desktop-1280",
@@ -71,6 +71,21 @@
         "id": "home-list@desktop-1280",
         "locator": "/",
         "note": "SettingToggle emits the new value, the groups switch to the vertical layout"
+      },
+      {
+        "id": "home-scroll-1@desktop-1280",
+        "locator": "/",
+        "note": "the default page scrolled to 850: Ping and the cards below the first screen (desktop; the phone page is longer and stays partly not compared)"
+      },
+      {
+        "id": "home-scroll-2@desktop-1280",
+        "locator": "/",
+        "note": "the default page scrolled to 1700: Pi-hole and the next cards (desktop; the phone page is longer and stays partly not compared)"
+      },
+      {
+        "id": "home-scroll-3@desktop-1280",
+        "locator": "/",
+        "note": "the default page scrolled to 2550: the last groups down to the footer (desktop; the phone page is longer and stays partly not compared)"
       },
       {
         "id": "minimal@desktop-1280",
@@ -138,6 +153,21 @@
         "note": "SettingToggle emits the new value, the groups switch to the vertical layout"
       },
       {
+        "id": "home-scroll-1@galaxy-a22-5g",
+        "locator": "/",
+        "note": "the default page scrolled to 850: Ping and the cards below the first screen (desktop; the phone page is longer and stays partly not compared)"
+      },
+      {
+        "id": "home-scroll-2@galaxy-a22-5g",
+        "locator": "/",
+        "note": "the default page scrolled to 1700: Pi-hole and the next cards (desktop; the phone page is longer and stays partly not compared)"
+      },
+      {
+        "id": "home-scroll-3@galaxy-a22-5g",
+        "locator": "/",
+        "note": "the default page scrolled to 2550: the last groups down to the footer (desktop; the phone page is longer and stays partly not compared)"
+      },
+      {
         "id": "minimal@galaxy-a22-5g",
         "locator": "/#minimal",
         "note": "no header, no navbar, no footer, the neon theme with custom colours"
@@ -174,7 +204,7 @@
     "method": "The original was captured twice in the same browser; the two captures were compared with the replica check and, for the structure, with the noise pairs that set its tolerances.",
     "runs": 2,
     "captures": 2,
-    "pairs": 13,
+    "pairs": 16,
     "mode": "same-browser",
     "worstInkMatch": 100,
     "worstClusterPx": 0,
@@ -215,6 +245,21 @@
         "worstClusterPx": 0
       },
       {
+        "id": "home-scroll-1@desktop-1280",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0
+      },
+      {
+        "id": "home-scroll-2@desktop-1280",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0
+      },
+      {
+        "id": "home-scroll-3@desktop-1280",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0
+      },
+      {
         "id": "minimal@desktop-1280",
         "worstInkMatch": 100,
         "worstClusterPx": 0
@@ -280,6 +325,21 @@
         "worstClusterPx": 0
       },
       {
+        "id": "home-scroll-1@galaxy-a22-5g",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0
+      },
+      {
+        "id": "home-scroll-2@galaxy-a22-5g",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0
+      },
+      {
+        "id": "home-scroll-3@galaxy-a22-5g",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0
+      },
+      {
         "id": "minimal@galaxy-a22-5g",
         "worstInkMatch": 100,
         "worstClusterPx": 0
@@ -312,7 +372,7 @@
     ],
     "thresholds": {
       "pixelBudgetPx": 0,
-      "structureNoiseRuns": 52
+      "structureNoiseRuns": 64
     },
     "note": "The original differs from itself by at most 0 px in any state and viewport, which is the pixel budget of the replica check (strict: any differing pixel in the port is a real signal)."
   },
@@ -529,6 +589,84 @@
           "verdict": "pass",
           "coverage": 1,
           "matched": 77,
+          "missing": 0,
+          "extra": 0,
+          "worst": {
+            "position": 0,
+            "textSize": 0,
+            "boxSize": 0,
+            "color": 0,
+            "typeScale": 0
+          }
+        },
+        "console": "pass"
+      }
+    },
+    {
+      "id": "home-scroll-1@desktop-1280",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 100,
+        "diffPx": 0,
+        "largestClusterPx": 0,
+        "surfaceClusterPx": 0,
+        "structure": {
+          "verdict": "pass",
+          "coverage": 1,
+          "matched": 106,
+          "missing": 0,
+          "extra": 0,
+          "worst": {
+            "position": 0,
+            "textSize": 0,
+            "boxSize": 0,
+            "color": 0,
+            "typeScale": 0
+          }
+        },
+        "console": "pass"
+      }
+    },
+    {
+      "id": "home-scroll-2@desktop-1280",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 100,
+        "diffPx": 0,
+        "largestClusterPx": 0,
+        "surfaceClusterPx": 0,
+        "structure": {
+          "verdict": "pass",
+          "coverage": 1,
+          "matched": 131,
+          "missing": 0,
+          "extra": 0,
+          "worst": {
+            "position": 0,
+            "textSize": 0,
+            "boxSize": 0,
+            "color": 0,
+            "typeScale": 0
+          }
+        },
+        "console": "pass"
+      }
+    },
+    {
+      "id": "home-scroll-3@desktop-1280",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 100,
+        "diffPx": 0,
+        "largestClusterPx": 0,
+        "surfaceClusterPx": 0,
+        "structure": {
+          "verdict": "pass",
+          "coverage": 1,
+          "matched": 50,
           "missing": 0,
           "extra": 0,
           "worst": {
@@ -881,6 +1019,84 @@
       }
     },
     {
+      "id": "home-scroll-1@galaxy-a22-5g",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 100,
+        "diffPx": 0,
+        "largestClusterPx": 0,
+        "surfaceClusterPx": 0,
+        "structure": {
+          "verdict": "pass",
+          "coverage": 1,
+          "matched": 52,
+          "missing": 0,
+          "extra": 0,
+          "worst": {
+            "position": 0,
+            "textSize": 0,
+            "boxSize": 0,
+            "color": 0,
+            "typeScale": 0
+          }
+        },
+        "console": "pass"
+      }
+    },
+    {
+      "id": "home-scroll-2@galaxy-a22-5g",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 100,
+        "diffPx": 0,
+        "largestClusterPx": 0,
+        "surfaceClusterPx": 0,
+        "structure": {
+          "verdict": "pass",
+          "coverage": 1,
+          "matched": 40,
+          "missing": 0,
+          "extra": 0,
+          "worst": {
+            "position": 0,
+            "textSize": 0,
+            "boxSize": 0,
+            "color": 0,
+            "typeScale": 0
+          }
+        },
+        "console": "pass"
+      }
+    },
+    {
+      "id": "home-scroll-3@galaxy-a22-5g",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 100,
+        "diffPx": 0,
+        "largestClusterPx": 0,
+        "surfaceClusterPx": 0,
+        "structure": {
+          "verdict": "pass",
+          "coverage": 1,
+          "matched": 44,
+          "missing": 0,
+          "extra": 0,
+          "worst": {
+            "position": 0,
+            "textSize": 0,
+            "boxSize": 0,
+            "color": 0,
+            "typeScale": 0
+          }
+        },
+        "console": "pass"
+      }
+    },
+    {
       "id": "minimal@galaxy-a22-5g",
       "status": "pass",
       "iterations": 1,
@@ -1038,8 +1254,8 @@
     }
   ],
   "summary": {
-    "total": 26,
-    "pass": 26,
+    "total": 32,
+    "pass": 32,
     "candidate": 0,
     "close": 0,
     "fail": 0,

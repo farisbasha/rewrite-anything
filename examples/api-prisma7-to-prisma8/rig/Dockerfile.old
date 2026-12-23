@@ -1,0 +1,12 @@
+# The original: prisma/prisma-examples orm/express at its pin (pins.env), Prisma ORM 7.0.0, Express 5.1.0. Context:
+# src/old/orm/express. Nothing in the checkout changes. The example has no lockfile; its package.json pins every direct
+# dependency exactly. `prisma generate` writes the Prisma 7 client to prisma/generated, as the example's README says;
+# Prisma 7's config reads DATABASE_URL, so the build gets a placeholder (no database is reached at build time).
+FROM mirror.gcr.io/library/node:22
+WORKDIR /app
+COPY package.json ./
+RUN npm install --no-audit --no-fund && npm cache clean --force
+COPY . ./
+RUN DATABASE_URL=postgresql://build:build@127.0.0.1:5432/build npx prisma generate
+# The example's only script is `dev` (tsx src/index.ts); it listens on 3000.
+CMD ["npx", "tsx", "src/index.ts"]

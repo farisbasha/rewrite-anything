@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { Unread } from '../../unread.js';
+
 import { type Effort, lookupModule } from './modules.js';
 
 // ---------------------------------------------------------------------------
@@ -108,10 +110,14 @@ const CODE_EXTS = ['.tsx', '.ts', '.jsx', '.js'];
 
 const toPosix = (p: string): string => p.split(path.sep).join('/');
 
+/** Files and folders this scan could not read; reported as a warning. */
+const unread = new Unread();
+
 function readText(file: string): string | undefined {
   try {
     return fs.readFileSync(file, 'utf8');
-  } catch {
+  } catch (e) {
+    unread.note(file, e);
     return undefined;
   }
 }
@@ -159,7 +165,8 @@ function walk(dir: string, out: string[] = []): string[] {
   let entries: fs.Dirent[];
   try {
     entries = fs.readdirSync(dir, { withFileTypes: true });
-  } catch {
+  } catch (e) {
+    unread.note(dir, e);
     return out;
   }
   for (const ent of entries) {
@@ -1107,6 +1114,7 @@ function hasCustomFonts(
 export function scanProject(root: string): Inventory {
   root = path.resolve(root);
   fileCache.clear();
+  unread.clear();
   const pkg = readJson(path.join(root, 'package.json')) ?? {};
   const deps = Object.fromEntries(
     Object.entries(asRecord(pkg.dependencies)).filter((e): e is [string, string] => typeof e[1] === 'string'),
@@ -1279,6 +1287,8 @@ export function scanProject(root: string): Inventory {
     );
   for (const m of modules)
     if (m.status === 'unmapped-native') warnings.push(`unmapped native module ${m.package}: check by hand`);
+  const notRead = unread.warning(root);
+  if (notRead) warnings.push(notRead);
 
   return {
     root,

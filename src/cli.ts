@@ -8,6 +8,7 @@ import { COMMANDS, HIDDEN_ALIASES } from './commands/index.js';
 import { c, setQuiet } from './core/util/log.js';
 import { suggest } from './core/util/suggest.js';
 import { mcpCommand } from './mcp/index.js';
+import './modes/app/screen-readers.js';
 import { webCommand } from './modes/app/web-cli.js';
 
 async function main(argv: string[]): Promise<number> {

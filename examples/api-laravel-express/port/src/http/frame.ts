@@ -41,10 +41,14 @@ export function laravelFrame(req: Request, res: Response, next: NextFunction): v
     if (allowedOrigin(req, res)) {
       varyHeader(res, 'Access-Control-Request-Method');
       res.setHeader('Access-Control-Allow-Methods', String(req.headers['access-control-request-method']).toUpperCase());
-      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Requested-With, Authorization');
+      // php-cors lower-cases `allowed_headers` (`CorsService::normalizeOptions`)
+      res.setHeader('Access-Control-Allow-Headers', 'content-type, x-requested-with, authorization');
       res.setHeader('Access-Control-Max-Age', '864000');
     }
     varyHeader(res, 'Access-Control-Request-Method');
+    // Laravel returns this answer from global middleware, so `Response::prepare` never runs on it and PHP adds its
+    // default content type (php.ini `default_mimetype` text/html, `default_charset` UTF-8) to the 204
+    res.setHeader('Content-Type', 'text/html; charset=UTF-8');
     res.status(204).end();
     return;
   }

@@ -106,3 +106,43 @@ test('required_without_all / required_with (article update rules)', async () => 
   assert.equal(r.errors.title?.[0], 'The title field is required when none of description / body are present.');
   assert.deepEqual((await validate(noDb, { body: 'x' }, rules)).errors, {});
 });
+
+test('OPTIONS answers as Laravel routing and HandleCors do', async () => {
+  const { createApp } = await import('../src/app.js');
+  const http = await import('node:http');
+  const app = createApp({ db: {} as Knex, events: {} as never, secret: 'x' });
+  const srv = app.listen(0);
+  await new Promise((ok) => srv.once('listening', ok));
+  const port = (srv.address() as { port: number }).port;
+  const send = (path: string, headers: Record<string, string>) =>
+    new Promise<{ status: number; headers: Record<string, unknown>; body: string }>((ok) =>
+      http
+        .request({ port, path, method: 'OPTIONS', headers }, (r) => {
+          let body = '';
+          r.on('data', (d) => (body += d));
+          r.on('end', () => ok({ status: r.statusCode ?? 0, headers: r.headers, body }));
+        })
+        .end(),
+    );
+  try {
+    // getRouteForMethods: 200, Allow in Router::$verbs order without spaces, every pattern the path matches
+    const feed = await send('/api/articles/feed', { Origin: 'https://client.example.com' });
+    assert.equal(feed.status, 200);
+    assert.equal(feed.headers.allow, 'GET,HEAD,PUT,DELETE');
+    assert.equal(feed.headers['content-type'], 'text/html; charset=UTF-8');
+    assert.equal(feed.headers['x-content-type-options'], undefined);
+    assert.equal(feed.headers['x-ratelimit-limit'], undefined);
+    assert.equal(feed.body, '');
+    // a preflight: php-cors' 204 with PHP's default content type and lower-cased allowed headers
+    const pre = await send('/api/articles', {
+      Origin: 'https://client.example.com',
+      'Access-Control-Request-Method': 'POST',
+      'Access-Control-Request-Headers': 'authorization',
+    });
+    assert.equal(pre.status, 204);
+    assert.equal(pre.headers['content-type'], 'text/html; charset=UTF-8');
+    assert.equal(pre.headers['access-control-allow-headers'], 'content-type, x-requested-with, authorization');
+  } finally {
+    srv.close();
+  }
+});

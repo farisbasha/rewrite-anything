@@ -6,7 +6,7 @@ import { requireUser } from './http/auth.js';
 import { HttpError, ValidationError } from './http/errors.js';
 import { laravelFrame, laravelJson } from './http/frame.js';
 import { parseInput } from './http/input.js';
-import { methodNotAllowed } from './routes/registry.js';
+import { methodNotAllowed, optionsAnswer } from './routes/registry.js';
 import { throttle } from './http/throttle.js';
 import { articlesRouter } from './routes/articles.js';
 import { type Deps, usersRouter } from './routes/users.js';
@@ -42,6 +42,8 @@ export function createApp(opts: AppOptions) {
   api.use(usersRouter(deps, auth));
   api.use(articlesRouter(deps, auth));
   methodNotAllowed(api);
+  // an OPTIONS that is not a preflight: Laravel's own route, outside the `api` group (no throttle)
+  app.use('/api', optionsAnswer);
   app.use('/api', api);
 
   // unknown route (Laravel NotFoundHttpException in production renders an empty message)

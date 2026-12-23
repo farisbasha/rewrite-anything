@@ -1,0 +1,18 @@
+{
+  "schema": 0,
+  "id": "mongoose-to-prisma",
+  "title": "RealWorld (Conduit): Mongoose to Prisma",
+  "pack": "mongoose-to-prisma",
+  "config": "mongoose-vs-prisma.api.json",
+  "newImage": "rwa-mp-new",
+  "portDir": "port",
+  "outDir": "results",
+  "failOn": "any",
+  "stack": [
+    {
+      "id": "node",
+      "version": "22",
+      "probe": "node -p process.versions.node"
+    }
+  ]
+}

@@ -1,0 +1,3040 @@
+{
+  "schema": "rewrite-anything/proof-report@0",
+  "generated": "2026-12-23T20:00:21.218Z",
+  "tool": {
+    "name": "rewrite-anything",
+    "version": "0.5.1"
+  },
+  "title": "Testing Library docs: Docusaurus 2 to Astro Starlight, every address",
+  "mode": "api",
+  "direction": {
+    "from": {
+      "framework": "docusaurus"
+    },
+    "to": {
+      "framework": "starlight"
+    }
+  },
+  "boundary": {
+    "unit": "request (one HTTP exchange), plus logical DB table, side effect and endpoint-by-role cell",
+    "covers": [
+      "Status code, content type and these headers: content-type, location, refresh, www-authenticate, content-disposition, content-language, allow, accept, accept-patch, accept-post, accept-ranges, retry-after, access-control-allow-origin, access-control-allow-credentials, access-control-allow-methods, access-control-allow-headers, access-control-expose-headers, access-control-max-age, access-control-allow-private-network, cache-control, expires, pragma, vary, strict-transport-security, content-security-policy, content-security-policy-report-only, x-content-type-options, x-frame-options, referrer-policy, permissions-policy, cross-origin-opener-policy, cross-origin-embedder-policy, cross-origin-resource-policy",
+      "JSON bodies after normalisation (; 0 mask and 0 ignore rule(s); float tolerance 1e-9; extra fields in NEW reported)",
+      "207 corpus request(s) and 0 generated edge probe(s), replayed on both sides from a clean reset"
+    ],
+    "excludes": [
+      "Anything the corpus does not request: endpoints, roles and states that no request or generated probe reaches",
+      "Live traffic capture and replay (use Diffy, Keploy or GoReplay for that; this tool replays a corpus)",
+      "Performance, load and latency",
+      "Streaming, websockets, file uploads and background jobs",
+      "Authentication beyond headers a request carries (no OAuth dance, no browser sessions)",
+      "Password-hash and token portability between the two backends",
+      "Database tables that have no logical mapping in the config; only mapped tables and named checks are compared",
+      "gRPC, GraphQL subscriptions and message queues"
+    ]
+  },
+  "corpus": {
+    "kind": "requests",
+    "count": 207,
+    "items": [
+      {
+        "id": "a001",
+        "locator": "GET /"
+      },
+      {
+        "id": "a002",
+        "locator": "GET /blog"
+      },
+      {
+        "id": "a003",
+        "locator": "GET /blog/2018/12/29/new-site"
+      },
+      {
+        "id": "a004",
+        "locator": "GET /blog/2019/03/17/code-blocks"
+      },
+      {
+        "id": "a005",
+        "locator": "GET /blog/2019/04/25/new-org"
+      },
+      {
+        "id": "a006",
+        "locator": "GET /blog/archive"
+      },
+      {
+        "id": "a007",
+        "locator": "GET /blog/atom.xml"
+      },
+      {
+        "id": "a008",
+        "locator": "GET /blog/feed.json"
+      },
+      {
+        "id": "a009",
+        "locator": "GET /blog/rss.xml"
+      },
+      {
+        "id": "a010",
+        "locator": "GET /docs"
+      },
+      {
+        "id": "a011",
+        "locator": "GET /docs/angular-testing-library/api"
+      },
+      {
+        "id": "a012",
+        "locator": "GET /docs/angular-testing-library/examples"
+      },
+      {
+        "id": "a013",
+        "locator": "GET /docs/angular-testing-library/faq"
+      },
+      {
+        "id": "a014",
+        "locator": "GET /docs/angular-testing-library/intro"
+      },
+      {
+        "id": "a015",
+        "locator": "GET /docs/angular-testing-library/version-compatibility"
+      },
+      {
+        "id": "a016",
+        "locator": "GET /docs/bs-react-testing-library/examples"
+      },
+      {
+        "id": "a017",
+        "locator": "GET /docs/bs-react-testing-library/intro"
+      },
+      {
+        "id": "a018",
+        "locator": "GET /docs/contributing"
+      },
+      {
+        "id": "a019",
+        "locator": "GET /docs/cypress-testing-library/intro"
+      },
+      {
+        "id": "a020",
+        "locator": "GET /docs/dom-testing-library/api"
+      },
+      {
+        "id": "a021",
+        "locator": "GET /docs/dom-testing-library/api-accessibility"
+      },
+      {
+        "id": "a022",
+        "locator": "GET /docs/dom-testing-library/api-async"
+      },
+      {
+        "id": "a023",
+        "locator": "GET /docs/dom-testing-library/api-configuration"
+      },
+      {
+        "id": "a024",
+        "locator": "GET /docs/dom-testing-library/api-custom-queries"
+      },
+      {
+        "id": "a025",
+        "locator": "GET /docs/dom-testing-library/api-debugging"
+      },
+      {
+        "id": "a026",
+        "locator": "GET /docs/dom-testing-library/api-events"
+      },
+      {
+        "id": "a027",
+        "locator": "GET /docs/dom-testing-library/api-within"
+      },
+      {
+        "id": "a028",
+        "locator": "GET /docs/dom-testing-library/cheatsheet"
+      },
+      {
+        "id": "a029",
+        "locator": "GET /docs/dom-testing-library/example-intro"
+      },
+      {
+        "id": "a030",
+        "locator": "GET /docs/dom-testing-library/faq"
+      },
+      {
+        "id": "a031",
+        "locator": "GET /docs/dom-testing-library/install"
+      },
+      {
+        "id": "a032",
+        "locator": "GET /docs/dom-testing-library/intro"
+      },
+      {
+        "id": "a033",
+        "locator": "GET /docs/dom-testing-library/setup"
+      },
+      {
+        "id": "a034",
+        "locator": "GET /docs/ecosystem-bs-jest-dom"
+      },
+      {
+        "id": "a035",
+        "locator": "GET /docs/ecosystem-cli-testing-library"
+      },
+      {
+        "id": "a036",
+        "locator": "GET /docs/ecosystem-eslint-plugin-jest-dom"
+      },
+      {
+        "id": "a037",
+        "locator": "GET /docs/ecosystem-eslint-plugin-testing-library"
+      },
+      {
+        "id": "a038",
+        "locator": "GET /docs/ecosystem-jasmine-dom"
+      },
+      {
+        "id": "a039",
+        "locator": "GET /docs/ecosystem-jest-dom"
+      },
+      {
+        "id": "a040",
+        "locator": "GET /docs/ecosystem-query-extensions"
+      },
+      {
+        "id": "a041",
+        "locator": "GET /docs/ecosystem-react-select-event"
+      },
+      {
+        "id": "a042",
+        "locator": "GET /docs/ecosystem-riot-testing-library"
+      },
+      {
+        "id": "a043",
+        "locator": "GET /docs/ecosystem-rtl-simple-queries"
+      },
+      {
+        "id": "a044",
+        "locator": "GET /docs/ecosystem-testing-library-selector"
+      },
+      {
+        "id": "a045",
+        "locator": "GET /docs/example-codesandbox"
+      },
+      {
+        "id": "a046",
+        "locator": "GET /docs/example-drag"
+      },
+      {
+        "id": "a047",
+        "locator": "GET /docs/example-external"
+      },
+      {
+        "id": "a048",
+        "locator": "GET /docs/example-findByText"
+      },
+      {
+        "id": "a049",
+        "locator": "GET /docs/example-input-event"
+      },
+      {
+        "id": "a050",
+        "locator": "GET /docs/example-reach-router"
+      },
+      {
+        "id": "a051",
+        "locator": "GET /docs/example-react-context"
+      },
+      {
+        "id": "a052",
+        "locator": "GET /docs/example-react-formik"
+      },
+      {
+        "id": "a053",
+        "locator": "GET /docs/example-react-hooks-useReducer"
+      },
+      {
+        "id": "a054",
+        "locator": "GET /docs/example-react-intl"
+      },
+      {
+        "id": "a055",
+        "locator": "GET /docs/example-react-modal"
+      },
+      {
+        "id": "a056",
+        "locator": "GET /docs/example-react-redux"
+      },
+      {
+        "id": "a057",
+        "locator": "GET /docs/example-react-router"
+      },
+      {
+        "id": "a058",
+        "locator": "GET /docs/example-react-transition-group"
+      },
+      {
+        "id": "a059",
+        "locator": "GET /docs/example-update-props"
+      },
+      {
+        "id": "a060",
+        "locator": "GET /docs/guide-disappearance"
+      },
+      {
+        "id": "a061",
+        "locator": "GET /docs/guide-events"
+      },
+      {
+        "id": "a062",
+        "locator": "GET /docs/guiding-principles"
+      },
+      {
+        "id": "a063",
+        "locator": "GET /docs/learning"
+      },
+      {
+        "id": "a064",
+        "locator": "GET /docs/marko-testing-library/api"
+      },
+      {
+        "id": "a065",
+        "locator": "GET /docs/marko-testing-library/intro"
+      },
+      {
+        "id": "a066",
+        "locator": "GET /docs/marko-testing-library/setup"
+      },
+      {
+        "id": "a067",
+        "locator": "GET /docs/nightwatch-testing-library/intro"
+      },
+      {
+        "id": "a068",
+        "locator": "GET /docs/no-such-page"
+      },
+      {
+        "id": "a069",
+        "locator": "GET /docs/pptr-testing-library/intro"
+      },
+      {
+        "id": "a070",
+        "locator": "GET /docs/preact-testing-library/api"
+      },
+      {
+        "id": "a071",
+        "locator": "GET /docs/preact-testing-library/example"
+      },
+      {
+        "id": "a072",
+        "locator": "GET /docs/preact-testing-library/intro"
+      },
+      {
+        "id": "a073",
+        "locator": "GET /docs/preact-testing-library/learn"
+      },
+      {
+        "id": "a074",
+        "locator": "GET /docs/queries/about"
+      },
+      {
+        "id": "a075",
+        "locator": "GET /docs/queries/byalttext"
+      },
+      {
+        "id": "a076",
+        "locator": "GET /docs/queries/bydisplayvalue"
+      },
+      {
+        "id": "a077",
+        "locator": "GET /docs/queries/bylabeltext"
+      },
+      {
+        "id": "a078",
+        "locator": "GET /docs/queries/byplaceholdertext"
+      },
+      {
+        "id": "a079",
+        "locator": "GET /docs/queries/byrole"
+      },
+      {
+        "id": "a080",
+        "locator": "GET /docs/queries/bytestid"
+      },
+      {
+        "id": "a081",
+        "locator": "GET /docs/queries/bytext"
+      },
+      {
+        "id": "a082",
+        "locator": "GET /docs/queries/bytitle"
+      },
+      {
+        "id": "a083",
+        "locator": "GET /docs/qwik-testing-library/api"
+      },
+      {
+        "id": "a084",
+        "locator": "GET /docs/qwik-testing-library/example"
+      },
+      {
+        "id": "a085",
+        "locator": "GET /docs/qwik-testing-library/faq"
+      },
+      {
+        "id": "a086",
+        "locator": "GET /docs/qwik-testing-library/intro"
+      },
+      {
+        "id": "a087",
+        "locator": "GET /docs/qwik-testing-library/setup"
+      },
+      {
+        "id": "a088",
+        "locator": "GET /docs/react-native-testing-library/example-intro"
+      },
+      {
+        "id": "a089",
+        "locator": "GET /docs/react-native-testing-library/intro"
+      },
+      {
+        "id": "a090",
+        "locator": "GET /docs/react-native-testing-library/setup"
+      },
+      {
+        "id": "a091",
+        "locator": "GET /docs/react-testing-library/api"
+      },
+      {
+        "id": "a092",
+        "locator": "GET /docs/react-testing-library/cheatsheet"
+      },
+      {
+        "id": "a093",
+        "locator": "GET /docs/react-testing-library/example-intro"
+      },
+      {
+        "id": "a094",
+        "locator": "GET /docs/react-testing-library/faq"
+      },
+      {
+        "id": "a095",
+        "locator": "GET /docs/react-testing-library/intro"
+      },
+      {
+        "id": "a096",
+        "locator": "GET /docs/react-testing-library/migrate-from-enzyme"
+      },
+      {
+        "id": "a097",
+        "locator": "GET /docs/react-testing-library/setup"
+      },
+      {
+        "id": "a098",
+        "locator": "GET /docs/recipes"
+      },
+      {
+        "id": "a099",
+        "locator": "GET /docs/solid-testing-library/api"
+      },
+      {
+        "id": "a100",
+        "locator": "GET /docs/solid-testing-library/intro"
+      },
+      {
+        "id": "a101",
+        "locator": "GET /docs/svelte-testing-library/api"
+      },
+      {
+        "id": "a102",
+        "locator": "GET /docs/svelte-testing-library/example"
+      },
+      {
+        "id": "a103",
+        "locator": "GET /docs/svelte-testing-library/faq"
+      },
+      {
+        "id": "a104",
+        "locator": "GET /docs/svelte-testing-library/intro"
+      },
+      {
+        "id": "a105",
+        "locator": "GET /docs/svelte-testing-library/setup"
+      },
+      {
+        "id": "a106",
+        "locator": "GET /docs/testcafe-testing-library/intro"
+      },
+      {
+        "id": "a107",
+        "locator": "GET /docs/user-event/clipboard"
+      },
+      {
+        "id": "a108",
+        "locator": "GET /docs/user-event/convenience"
+      },
+      {
+        "id": "a109",
+        "locator": "GET /docs/user-event/install"
+      },
+      {
+        "id": "a110",
+        "locator": "GET /docs/user-event/intro"
+      },
+      {
+        "id": "a111",
+        "locator": "GET /docs/user-event/keyboard"
+      },
+      {
+        "id": "a112",
+        "locator": "GET /docs/user-event/options"
+      },
+      {
+        "id": "a113",
+        "locator": "GET /docs/user-event/pointer"
+      },
+      {
+        "id": "a114",
+        "locator": "GET /docs/user-event/setup"
+      },
+      {
+        "id": "a115",
+        "locator": "GET /docs/user-event/utility"
+      },
+      {
+        "id": "a116",
+        "locator": "GET /docs/user-event/v13"
+      },
+      {
+        "id": "a117",
+        "locator": "GET /docs/using-fake-timers"
+      },
+      {
+        "id": "a118",
+        "locator": "GET /docs/vue-testing-library/api"
+      },
+      {
+        "id": "a119",
+        "locator": "GET /docs/vue-testing-library/cheatsheet"
+      },
+      {
+        "id": "a120",
+        "locator": "GET /docs/vue-testing-library/examples"
+      },
+      {
+        "id": "a121",
+        "locator": "GET /docs/vue-testing-library/faq"
+      },
+      {
+        "id": "a122",
+        "locator": "GET /docs/vue-testing-library/intro"
+      },
+      {
+        "id": "a123",
+        "locator": "GET /docs/vue-testing-library/setup"
+      },
+      {
+        "id": "a124",
+        "locator": "GET /docs/webdriverio-testing-library/intro"
+      },
+      {
+        "id": "a125",
+        "locator": "GET /help"
+      },
+      {
+        "id": "a126",
+        "locator": "GET /img/100-128x128.png"
+      },
+      {
+        "id": "a127",
+        "locator": "GET /img/angular-128x128.png"
+      },
+      {
+        "id": "a128",
+        "locator": "GET /img/atom-128x128.png"
+      },
+      {
+        "id": "a129",
+        "locator": "GET /img/blog/award.jpg"
+      },
+      {
+        "id": "a130",
+        "locator": "GET /img/bricks-128x128.png"
+      },
+      {
+        "id": "a131",
+        "locator": "GET /img/check-128x128.png"
+      },
+      {
+        "id": "a132",
+        "locator": "GET /img/construction-128x128.png"
+      },
+      {
+        "id": "a133",
+        "locator": "GET /img/cypress-128x128.png"
+      },
+      {
+        "id": "a134",
+        "locator": "GET /img/cypress-403x135.png"
+      },
+      {
+        "id": "a135",
+        "locator": "GET /img/eslint-plugin-screenshot.png"
+      },
+      {
+        "id": "a136",
+        "locator": "GET /img/favicon/favicon.png"
+      },
+      {
+        "id": "a137",
+        "locator": "GET /img/goat-128x128.png"
+      },
+      {
+        "id": "a138",
+        "locator": "GET /img/goat-32x32.png"
+      },
+      {
+        "id": "a139",
+        "locator": "GET /img/goat-64x64.png"
+      },
+      {
+        "id": "a140",
+        "locator": "GET /img/hammer-wrench-128x128.png"
+      },
+      {
+        "id": "a141",
+        "locator": "GET /img/highest-satisfaction-638x574.png"
+      },
+      {
+        "id": "a142",
+        "locator": "GET /img/impactful-contribution-award-399x544.png"
+      },
+      {
+        "id": "a143",
+        "locator": "GET /img/interrobang-128x128.png"
+      },
+      {
+        "id": "a144",
+        "locator": "GET /img/logo-large.png"
+      },
+      {
+        "id": "a145",
+        "locator": "GET /img/nightwatch-128x128.png"
+      },
+      {
+        "id": "a146",
+        "locator": "GET /img/octopus-128x128.png"
+      },
+      {
+        "id": "a147",
+        "locator": "GET /img/octopus-32x32.png"
+      },
+      {
+        "id": "a148",
+        "locator": "GET /img/octopus-64x64.png"
+      },
+      {
+        "id": "a149",
+        "locator": "GET /img/preact-128x128.png"
+      },
+      {
+        "id": "a150",
+        "locator": "GET /img/puppeteer-275x275.png"
+      },
+      {
+        "id": "a151",
+        "locator": "GET /img/react-128x128.png"
+      },
+      {
+        "id": "a152",
+        "locator": "GET /img/react-native-128x128.png"
+      },
+      {
+        "id": "a153",
+        "locator": "GET /img/reason-200x200.png"
+      },
+      {
+        "id": "a154",
+        "locator": "GET /img/star-128x128.png"
+      },
+      {
+        "id": "a155",
+        "locator": "GET /img/stickers/angular-testing-library.pdf"
+      },
+      {
+        "id": "a156",
+        "locator": "GET /img/stickers/cypress-testing-library.pdf"
+      },
+      {
+        "id": "a157",
+        "locator": "GET /img/stickers/jest-dom.pdf"
+      },
+      {
+        "id": "a158",
+        "locator": "GET /img/stickers/jest-native.pdf"
+      },
+      {
+        "id": "a159",
+        "locator": "GET /img/stickers/native-testing-library.pdf"
+      },
+      {
+        "id": "a160",
+        "locator": "GET /img/stickers/react-hooks-testing-library.pdf"
+      },
+      {
+        "id": "a161",
+        "locator": "GET /img/stickers/react-testing-library.pdf"
+      },
+      {
+        "id": "a162",
+        "locator": "GET /img/stickers/svelte-testing-library.pdf"
+      },
+      {
+        "id": "a163",
+        "locator": "GET /img/stickers/testcafe-testing-library.pdf"
+      },
+      {
+        "id": "a164",
+        "locator": "GET /img/stickers/testing-library.pdf"
+      },
+      {
+        "id": "a165",
+        "locator": "GET /img/stickers/vue-testing-library.pdf"
+      },
+      {
+        "id": "a166",
+        "locator": "GET /img/svelte-logo.png"
+      },
+      {
+        "id": "a167",
+        "locator": "GET /img/tada-128x128.png"
+      },
+      {
+        "id": "a168",
+        "locator": "GET /img/testcafe-128x128.jpg"
+      },
+      {
+        "id": "a169",
+        "locator": "GET /img/testingjavascript.jpg"
+      },
+      {
+        "id": "a170",
+        "locator": "GET /img/trophy-128x128.png"
+      },
+      {
+        "id": "a171",
+        "locator": "GET /img/users/autodesk.svg"
+      },
+      {
+        "id": "a172",
+        "locator": "GET /img/users/coches.svg"
+      },
+      {
+        "id": "a173",
+        "locator": "GET /img/users/codecademy.svg"
+      },
+      {
+        "id": "a174",
+        "locator": "GET /img/users/expediagroup.svg"
+      },
+      {
+        "id": "a175",
+        "locator": "GET /img/users/facebook-open-source.png"
+      },
+      {
+        "id": "a176",
+        "locator": "GET /img/users/fotocasa.svg"
+      },
+      {
+        "id": "a177",
+        "locator": "GET /img/users/global-cto-forum.svg"
+      },
+      {
+        "id": "a178",
+        "locator": "GET /img/users/gusto.svg"
+      },
+      {
+        "id": "a179",
+        "locator": "GET /img/users/habitaclia.svg"
+      },
+      {
+        "id": "a180",
+        "locator": "GET /img/users/ifood.png"
+      },
+      {
+        "id": "a181",
+        "locator": "GET /img/users/infojobs.svg"
+      },
+      {
+        "id": "a182",
+        "locator": "GET /img/users/intellihr.svg"
+      },
+      {
+        "id": "a183",
+        "locator": "GET /img/users/milanuncios.svg"
+      },
+      {
+        "id": "a184",
+        "locator": "GET /img/users/parsleyhealth.svg"
+      },
+      {
+        "id": "a185",
+        "locator": "GET /img/users/paypal.svg"
+      },
+      {
+        "id": "a186",
+        "locator": "GET /img/users/quizlet.svg"
+      },
+      {
+        "id": "a187",
+        "locator": "GET /img/users/radity.svg"
+      },
+      {
+        "id": "a188",
+        "locator": "GET /img/users/sui.svg"
+      },
+      {
+        "id": "a189",
+        "locator": "GET /img/users/sunhat.svg"
+      },
+      {
+        "id": "a190",
+        "locator": "GET /img/users/sweepbright.svg"
+      },
+      {
+        "id": "a191",
+        "locator": "GET /img/users/testsigma.svg"
+      },
+      {
+        "id": "a192",
+        "locator": "GET /img/users/tiller.svg"
+      },
+      {
+        "id": "a193",
+        "locator": "GET /img/users/travelperk.svg"
+      },
+      {
+        "id": "a194",
+        "locator": "GET /img/users/velopayments.svg"
+      },
+      {
+        "id": "a195",
+        "locator": "GET /img/users/walmart.png"
+      },
+      {
+        "id": "a196",
+        "locator": "GET /img/users/wix.svg"
+      },
+      {
+        "id": "a197",
+        "locator": "GET /img/users/zup.png"
+      },
+      {
+        "id": "a198",
+        "locator": "GET /img/vs-128x128.png"
+      },
+      {
+        "id": "a199",
+        "locator": "GET /img/vue-400x400.png"
+      },
+      {
+        "id": "a200",
+        "locator": "GET /img/warning-128x128.png"
+      },
+      {
+        "id": "a201",
+        "locator": "GET /img/wrench-128x128.png"
+      },
+      {
+        "id": "a202",
+        "locator": "GET /img/x-128x128.png"
+      },
+      {
+        "id": "a203",
+        "locator": "GET /no-such-page"
+      },
+      {
+        "id": "a204",
+        "locator": "GET /opensearch.xml"
+      },
+      {
+        "id": "a205",
+        "locator": "GET /search"
+      },
+      {
+        "id": "a206",
+        "locator": "GET /sitemap.xml"
+      },
+      {
+        "id": "a207",
+        "locator": "GET /users"
+      }
+    ]
+  },
+  "noiseFloor": {
+    "status": "measured",
+    "method": "docusaurus was run 2 times from a clean reset with the same corpus and run id; the runs were compared with the same comparators",
+    "runs": 2,
+    "total": 207,
+    "differing": 0,
+    "note": "No request differed between runs of the original: the normalisation is sufficient for this corpus."
+  },
+  "comparator": {
+    "id": "api-differential",
+    "description": "Black-box replay of one corpus against OLD and NEW; normalised status/header/body diff, DB state diff through a logical mapping, side-effect diff, access matrix. The script decides, no model is involved. OLD is the reference.",
+    "thresholds": {
+      "floatTolerance": 1e-9,
+      "allowExtraFields": false,
+      "nullEqualsMissing": false,
+      "probesPerRequest": 0,
+      "noiseRuns": 1
+    }
+  },
+  "results": [
+    {
+      "id": "a001",
+      "status": "fail",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": [
+          {
+            "id": "response:a001:value",
+            "severity": "medium",
+            "category": "value",
+            "summary": "GET /: body text differs (\"document title: Testing Library | Testing Library\ntitle: Tes...\" vs \"document title: Testing Library | Testing Library\ntitle: \nh2...\")"
+          }
+        ]
+      },
+      "reasons": [
+        "Return the body docusaurus returns: \"document title: Testing Library | Testing Library\\ntitle: \\nh2 #: Testing Library\\ntext: Simple and complete testing ut...."
+      ]
+    },
+    {
+      "id": "a002",
+      "status": "fail",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": [
+          {
+            "id": "response:a002:value",
+            "severity": "medium",
+            "category": "value",
+            "summary": "GET /blog: body text differs (\"document title: Blog | Testing Library\ntitle: Blog\nh2 #: Tes...\" vs \"document title: Blog | Testing Library\ntitle: \nh2 #: Testing...\")"
+          }
+        ]
+      },
+      "reasons": [
+        "Return the body docusaurus returns: \"document title: Blog | Testing Library\\ntitle: \\nh2 #: Testing Library Updates: new release, github org, open collectiv...."
+      ]
+    },
+    {
+      "id": "a003",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a004",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a005",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a006",
+      "status": "fail",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": [
+          {
+            "id": "response:a006:value",
+            "severity": "medium",
+            "category": "value",
+            "summary": "GET /blog/archive: body text differs (\"document title: Archive | Testing Library\ntitle: Archive\nh3 ...\" vs \"document title: Archive | Testing Library\ntitle: \nh3 #: 2018...\")"
+          }
+        ]
+      },
+      "reasons": [
+        "Return the body docusaurus returns: \"document title: Archive | Testing Library\\ntitle: \\nh3 #: 2018\\nlink: December 29, 2018 - New Site -> /blog/2018/12/29/...."
+      ]
+    },
+    {
+      "id": "a007",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a008",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a009",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a010",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a011",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a012",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a013",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a014",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a015",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a016",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a017",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a018",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a019",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a020",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a021",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a022",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a023",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a024",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a025",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a026",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a027",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a028",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a029",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a030",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a031",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a032",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a033",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a034",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a035",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a036",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a037",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a038",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a039",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a040",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a041",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a042",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a043",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a044",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a045",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a046",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a047",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a048",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a049",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a050",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a051",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a052",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a053",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a054",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a055",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a056",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a057",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a058",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a059",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a060",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a061",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a062",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a063",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a064",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a065",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a066",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a067",
+      "status": "fail",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": [
+          {
+            "id": "response:a067:value",
+            "severity": "medium",
+            "category": "value",
+            "summary": "GET /docs/nightwatch-testing-library/intro: body text differs (\"document title: Nightwatch Testing Library | Testing Library...\" vs \"document title: Nightwatch Testing Library | Testing Library...\")"
+          }
+        ]
+      },
+      "reasons": [
+        "Return the body docusaurus returns: \"document title: Nightwatch Testing Library | Testing Library\\ntitle: Nightwatch Testing Library\\nlink: nightwatch-testi...."
+      ]
+    },
+    {
+      "id": "a068",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "a069",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a070",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a071",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a072",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a073",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a074",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a075",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a076",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a077",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a078",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a079",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a080",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a081",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a082",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a083",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a084",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a085",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a086",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a087",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a088",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a089",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a090",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a091",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a092",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a093",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a094",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a095",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a096",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a097",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a098",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a099",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a100",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a101",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a102",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a103",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a104",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a105",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a106",
+      "status": "fail",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": [
+          {
+            "id": "response:a106:value",
+            "severity": "medium",
+            "category": "value",
+            "summary": "GET /docs/testcafe-testing-library/intro: body text differs (\"document title: Testcafe Testing Library | Testing Library\nt...\" vs \"document title: Testcafe Testing Library | Testing Library\nt...\")"
+          }
+        ]
+      },
+      "reasons": [
+        "Return the body docusaurus returns: \"document title: Testcafe Testing Library | Testing Library\\ntitle: Testcafe Testing Library\\nh2 #introduction: Introduc...."
+      ]
+    },
+    {
+      "id": "a107",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a108",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a109",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a110",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a111",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a112",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a113",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a114",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a115",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a116",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a117",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a118",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a119",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a120",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a121",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a122",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a123",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a124",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a125",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a126",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a127",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a128",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a129",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a130",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a131",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a132",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a133",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a134",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a135",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a136",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a137",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a138",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a139",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a140",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a141",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a142",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a143",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a144",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a145",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a146",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a147",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a148",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a149",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a150",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a151",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a152",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a153",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a154",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a155",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a156",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a157",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a158",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a159",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a160",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a161",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a162",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a163",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a164",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a165",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a166",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a167",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a168",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a169",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a170",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a171",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a172",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a173",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a174",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a175",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a176",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a177",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a178",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a179",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a180",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a181",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a182",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a183",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a184",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a185",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a186",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a187",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a188",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a189",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a190",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a191",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a192",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a193",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a194",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a195",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a196",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a197",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a198",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a199",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a200",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a201",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a202",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a203",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 404,
+        "newStatus": 404,
+        "findings": []
+      }
+    },
+    {
+      "id": "a204",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a205",
+      "status": "fail",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": [
+          {
+            "id": "response:a205:value",
+            "severity": "medium",
+            "category": "value",
+            "summary": "GET /search: body text differs (\"document title: Search the documentation | Testing Library\nt...\" vs \"document title: Search the documentation | Testing Library\nt...\")"
+          }
+        ]
+      },
+      "reasons": [
+        "Return the body docusaurus returns: \"document title: Search the documentation | Testing Library\\ntitle: Search the documentation\\nlink:  -> https://www.algo...."
+      ]
+    },
+    {
+      "id": "a206",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "a207",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": []
+      }
+    }
+  ],
+  "summary": {
+    "total": 207,
+    "pass": 201,
+    "candidate": 0,
+    "close": 0,
+    "fail": 6,
+    "verdict": "fail"
+  },
+  "waivers": [],
+  "environment": {
+    "tools": {
+      "node": "v22.24.0",
+      "rewrite-anything": "0.5.1",
+      "old": "docusaurus (http://127.0.0.1:18131)",
+      "new": "starlight (http://127.0.0.1:18132)",
+      "normaliser page-facts": "docusaurus-starlight-page-facts 0.1.0 (`node ./page-facts.mjs`), 621 bodies"
+    },
+    "note": "Normalisers written outside rewrite-anything rewrote response bodies before comparing (page-facts): they can hide real differences, so review them before relying on this report."
+  }
+}

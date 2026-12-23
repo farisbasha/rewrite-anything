@@ -1,8 +1,7 @@
 # API proof: Gatsby to Astro, every address of the lumen blog
 
-First line until a hosted run on `main` exists: hosted run on the branch
-[51341646965](https://github.com/farisbasha/rewrite-anything/actions/runs/51341646965), **103 of 103, pass** (noise floor 0 of 103,
-no waiver). Planted defects: 8 of 8 caught, the registered miss missed (`packs/gatsby-to-astro/proof/DEFECTS.md`). The port keeps
+Ledger run from `main` [51370397901](https://github.com/farisbasha/rewrite-anything/actions/runs/51370397901) (`35167f4`):
+**103 of 103, pass** (noise floor 0 of 103, no waiver). Planted defects: 8 of 8 caught, the registered miss missed (`packs/gatsby-to-astro/proof/DEFECTS.md`). The port keeps
 the original's image, icon and manifest addresses with the same bytes (built on Linux; gatsby-to-nextjs found that macOS writes other image bytes) and writes
 the feed with gatsby-plugin-feed's library (`packs/gatsby-to-astro/proof/README.md`, "API proof").
 

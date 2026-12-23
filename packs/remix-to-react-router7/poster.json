@@ -1,0 +1,7 @@
+{
+  "title": "Remix 2 to React Router 7 (framework mode)",
+  "subtitle": "Classic compiler to Vite, @remix-run imports to react-router, json() to data(), routes.ts. Same pages, same server rendering.",
+  "from": { "label": "Remix 2" },
+  "to": { "label": "React Router 7" },
+  "example": "Remix Indie Stack (notes)"
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "express4-to-express5",
+  "original": {
+    "repo": "https://github.com/hagopj13/node-express-boilerplate",
+    "sha": "179ae84efec61b14206d0305d941daed6c6d07f9"
+  },
+  "kind": "prove",
+  "mode": "api",
+  "surface": "api",
+  "recorded": "2026-12-23T15:08:05.174Z",
+  "result": "pass",
+  "run": {
+    "id": "51362231670",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/51362231670",
+    "workflow": "API proof (hosted)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "2c5f965650c3d7b4ee209c4ad4ef7501c1c3d548"
+  },
+  "port": {
+    "sha": "2c5f965650c3d7b4ee209c4ad4ef7501c1c3d548",
+    "tree": "5b2a5fce286bde894c26e447decee08426855122"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "516dc3e3690e8f35e4cc4c5632fce948d4bce09d4174496e5007a810ac202665",
+    "verdict": "pass",
+    "generated": "2026-12-23T15:06:33.251Z"
+  },
+  "stack": [
+    {
+      "id": "node",
+      "version": "22.24.0"
+    },
+    {
+      "id": "express",
+      "version": "5.3.0"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:516dc3e3690e8f35e4cc4c5632fce948d4bce09d4174496e5007a810ac202665"
+  },
+  "waivers": 0
+}

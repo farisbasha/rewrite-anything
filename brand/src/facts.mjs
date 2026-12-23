@@ -40,6 +40,7 @@ export const TECH = {
   cra: 'react',
   swiftui: 'swiftui',
   vue: 'vue',
+  'vue-composition': 'vue',
   rails: 'rails',
   flutter: 'flutter',
   axum: 'rust',

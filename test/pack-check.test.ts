@@ -147,6 +147,16 @@ describe('pack check: structure', () => {
     fs.writeFileSync(path.join(dir, 'proof/vendor-logo.svg'), '<svg/>');
     assert.ok(has(checkPack(dir), 'logo', 'warn'));
   });
+
+  it('does not take a component named Logo for a logo file', () => {
+    const dir = mk();
+    fs.mkdirSync(path.join(dir, 'examples/app/port/src'), { recursive: true });
+    fs.writeFileSync(
+      path.join(dir, 'examples/app/port/src/Logo.vue'),
+      '<template><img :src="src" /></template>\n',
+    );
+    assert.ok(!has(checkPack(dir), 'logo', 'warn'));
+  });
 });
 
 describe('pack check: links and style', () => {

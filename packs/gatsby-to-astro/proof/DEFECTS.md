@@ -22,15 +22,16 @@ the (state, viewport, check) results it adds to that row; the failures it shares
 | w-date-format | "Sep 2016" instead of "September 2016" | home and lists | pixels: home, home-page-2, home-next, tag, tag-by-link, category, theme-dark, both viewports (14) | caught | |
 | w-no-tags | a post's tag list not drawn | post | none | **missed** | The tag list is in the post's footer, below the first viewport on both devices; the judge reads the first viewport only. |
 | w-prev-enabled | PREV drawn as enabled on the first page | home (colour) | pixels: category, tag, tag-by-link on the desktop (3) | caught | |
-| w-avatar-square | the avatar without its round corners | every page with the sidebar | pixels: the 11 phone states with the sidebar except theme-dark (11) | caught | |
+| w-avatar-square | the avatar without its round corners | every page with the sidebar | pixels: the 11 phone states with the sidebar except theme-dark (11); weaker than registered, see below | caught | |
 | w-theme-not-kept | the switch does not write localStorage | theme-dark-kept only | structure: theme-dark-kept, both viewports (2) | caught | |
 | w-default-404 | no own 404 page | not-found | pixels: not-found, both viewports (2) | caught | |
 | w-tags-by-count | tags sorted by count | tags | pixels: categories both viewports, tags on the phone (3) | caught | |
 | w-island-static | the theme switch without a `client:` directive | theme-dark, theme-dark-kept | the capture stops: "2 state(s) not captured: theme-dark, theme-dark-kept" (no button to click) | caught (by the capture) | |
 | w-hydration | island text that differs between server and browser | console | console: all 32 results (32) | caught | |
 
-**9 of 10 caught**, one of them by the capture stopping rather than by a comparator (the proof would stop there too). One miss,
-not expected in the pre-registration.
+**8 caught by a comparator** (w-avatar-square weaker than registered: phone only, see below), **1 caught by the capture
+stopping** (w-island-static: the proof stops there too, no comparator judges it) and **1 missed** (w-no-tags, not expected in the
+pre-registration).
 
 ## Where the result differs from what was expected
 
@@ -54,6 +55,7 @@ announcer and the avatar wrapper) ran 8 of the 10 and stopped at `w-island-stati
 scored against the web run of the same commit
 ([51167249325](https://github.com/farisbasha/rewrite-anything/actions/runs/51167249325)), gave the same caught and missed defects
 for those eight. The script now records `capture-error` and `build-error` rows and goes on, and writes the unchanged port first
-(PORT-LOG.md, entry 16). The defects themselves are unchanged.
+(PORT-LOG.md, entry 16). The text of every defect is unchanged; the effect of w-avatar-square is smaller since the avatar change of
+entry 15 (above).
 
 How it ran: hosted ubuntu-26.04 runner, Chrome, Node 22 (newest), 23 Dec 2026.

@@ -18,9 +18,8 @@ Report: [results/proof-report.v0.json](results/proof-report.v0.json), how it got
 | Console | 16 of 16 | 16 of 16 | 32 of 32 |
 | **All three** | 0 of 16 | 0 of 16 | **0 of 32** |
 
-Every failure has a named cause: the avatar markup (structure, 24 results) and the re-encoded markdown photograph (pixels,
-10 results) are the two known differences below; the desktop tag list differs by 9 px of text anti-aliasing in its counts
-(cause not confirmed, one result). The states that pass structure are the four post states, which have no sidebar and show the
+The avatar markup (structure, 24 results) and the markdown photograph (pixels, 10 results) are the two known differences below.
+One failure has no confirmed cause: the desktop tag list differs by 9 px of text anti-aliasing in its counts (one result). The states that pass structure are the four post states, which have no sidebar and show the
 photograph, so none passes all three. Planted defects: [DEFECTS.md](DEFECTS.md). The pack stays experimental.
 
 ## Known difference: GatsbyImage's markup (rule images.07)
@@ -35,8 +34,10 @@ the wrapper, so the avatar draws the same: the pixel check passes 21 of those 24
 ## Known difference: re-encoded photographs (rule images.09)
 
 gatsby-plugin-sharp resizes the markdown images into a `srcset` with its own encoder settings; Astro writes one full-size WebP
-with its own sharp. The image's place, size and the text around it match; the pixels inside the photograph differ by 274 to
-10,623 px on the 10 results that show it (the four post states on both viewports, the two pages on the desktop).
+with its own sharp, its height from the file's own ratio where Gatsby's wrapper takes it from the resized file. The pixels inside
+the photograph differ, and the box is a fraction of a pixel shorter (425.9 against 426.7 dp at 640 wide), so the text under it
+moves by less than 1 px: 274 to 10,623 px on the 10 results that show it (the four post states on both viewports, the two pages
+on the desktop). Not tried: Astro's `image.layout: 'constrained'` with `image.breakpoints` (a `srcset` for markdown images).
 
 ## Not covered
 

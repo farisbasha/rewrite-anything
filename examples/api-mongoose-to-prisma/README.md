@@ -8,8 +8,8 @@ mongoose-unique-validator 1.0.2, Passport and express-jwt, 19 endpoints. The rig
 here. The port in `port/` keeps everything but the data layer and runs on Prisma ORM 6.19.3.
 
 Status: hosted branch run [51352178942](https://github.com/farisbasha/rewrite-anything/actions/runs/51352178942)
-(judge and port commit 9b3c7cd8). The committed report in `results/` comes from the ledger run from `main` named in
-[the pack's proof README](../../packs/mongoose-to-prisma/proof/README.md).
+(judge and port commit 9b3c7cd8). The committed report in `results/` comes from that branch run; the ledger run from `main` is named in
+[the pack's proof README](../../packs/mongoose-to-prisma/proof/README.md) once it has run.
 
 | old | new | items passing | findings (high / medium / low) | noise floor |
 |---|---|---|---|---|

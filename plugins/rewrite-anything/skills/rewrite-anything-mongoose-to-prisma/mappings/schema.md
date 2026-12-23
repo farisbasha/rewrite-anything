@@ -18,7 +18,7 @@ while both read the same data. Sample: the RealWorld backend (`examples/api-mong
 | schema.05 | `unique: true` (+ `index: true`) | `@unique`, created with `prisma db push` before the server listens | Mongoose built its indexes at start (`autoIndex`); without the index, a race inserts duplicates. |
 | schema.06 | `{timestamps: true}` | `createdAt DateTime?` and `updatedAt DateTime?`, set by the application (documents.08), no `@default(now())`/`@updatedAt` | The hook's rules differ from Prisma's: a client `createdAt` is kept, `updatedAt` equals `createdAt` on insert. |
 | schema.07 | the `__v` version key | `v Int? @map("__v")`, written as 0 on insert | Other readers of the collection keep working; nothing in the API reads it. |
-| schema.08 | Prisma 7 | stay on Prisma 6.19 for MongoDB (7 has no MongoDB connector, 8's is early access) | Prisma's own docs: "please use Prisma ORM v6.19". |
+| schema.08 | Prisma 7 | stay on Prisma 6.19 for MongoDB (7 has no MongoDB connector, 8's is early access) | Prisma's MongoDB connector page says MongoDB is not yet supported in Prisma ORM 7 and points to 6.19. |
 | schema.09 | a standalone `mongod` | a replica set (one member is enough: `--replSet rs0` and `rs.initiate`); MongoDB 4.2 or newer | The Prisma MongoDB connector refuses a standalone server. |
 | schema.10 | Mongoose 4.x on MongoDB 3.4 or older | test the original on its old server and the port on the new one; read every answer the server writes (error texts, `distinct` order) as the original's | Mongoose 4 sends `$pushAll`, removed in MongoDB 3.6: on 4.4 every push answers 500. |
 

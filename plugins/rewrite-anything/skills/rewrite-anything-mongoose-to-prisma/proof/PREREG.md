@@ -121,3 +121,8 @@ states count: they are where ports differ. -->
 ## Amendments
 
 <!-- Empty until the port starts. Each change after that: date, what changed, why. Never change a criterion to fit a result. -->
+
+1. 23 Dec 2026, after the scored defect run 51354520606: the prediction "negative `limit` passed to Prisma `take`" assumed
+   the port reads lists with the typed client's `take`. The port reads them with `findRaw`, and the planted patch passed
+   the negative limit to `findRaw`, which MongoDB answers like the original's driver. The row stays in DEFECTS.md as
+   missed with this reason; the prediction table above is unchanged.

@@ -138,3 +138,20 @@ as a dated amendment below.
 ## Amendments
 
 <!-- Empty until the port starts. Each change after that: date, what changed, why. Never change a criterion to fit a result. -->
+- 23 December 2026, the order said plainly (no state, criterion or defect changed by this entry). The scout run
+  [51275530993](https://github.com/farisbasha/rewrite-anything/actions/runs/51275530993) (branch `zustand-pack/scout`, the original
+  built in the port's place, with the flow and mock of this pull request) was dispatched before this file was written. This file was
+  committed locally, in its own commit, before the first port file; the port was then written whole and its first hosted run and the
+  planted-defect run were dispatched; the commits of this file and of the port were first pushed together, on the port's branch.
+  The scout finished after that. This entry was written after reading the scout's results and the planted-defect run's table, whose
+  control row (the unchanged port against the original, all 13 desktop states) passed; the port's own proof run had not been read.
+  Scout result: 26 of 26, 0 differing pixels, noise floor 0 px. Opened: the element trees of the 13 desktop states of the original
+  (each shows the text, list, input value and page background its row names; `repos-loading` has the 20 x 20 indicator right of the
+  input and no list), the desktop screenshots of `home-light` (Light radio checked) and `home-dark` (Dark radio checked, dark page),
+  and the phone screenshots of `repos-latest-wins` (anna, kettle-timer, moss-garden) and `repos-loading` (list cleared).
+  Not shown by any capture: the element tree has no checked state for the theme radios, so a radio is compared only where it is on
+  the captured screen (`home-light`, `home-dark`); in `home` and `theme-after-reload` the radios are below it, so "the System radio
+  checked" and "the Dark radio checked" of those two rows are not compared (`theme-after-reload` still shows the dark page). On the
+  desktop the form is below the first screen in `home` and `theme-after-reload` (input at y 1038 of 900), so there the six
+  repositories are compared on the phone only; `home-dark` and `home-light`, scrolled to the radios, include them on both sizes. At the phone size the input is wider than the viewport, so the loading indicator
+  of `repos-loading` is outside the captured area there; on the phone that state shows the cleared list only.

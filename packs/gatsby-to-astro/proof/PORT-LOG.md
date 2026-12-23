@@ -150,6 +150,13 @@ The lumen blog (Gatsby 5.14.6, `e112818`) to Astro 7.5 as a static site. Written
     back (`restoreGatsbyHtml`). Third run, [51336009225](https://github.com/farisbasha/rewrite-anything/actions/runs/51336009225)
     (`5a943f1`): **103 of 103**, no finding, noise floor 0 of 103, no waiver. -> images.10
 
+24. Web proof of the same port, run [51334400418](https://github.com/farisbasha/rewrite-anything/actions/runs/51334400418)
+    (`8bc9b25`): 30 of 34 (was 3 of 34): pixels 34 of 34 at 0 px and the avatar's structure pass now that both sides have the same
+    markup and files. Four results had one extra box, the size of the markdown photograph: gatsby-remark-images' `gatsby-browser.js`
+    (`onRouteUpdate`, also called after the first render) sets the blurred placeholder to `opacity: 0` once the image has loaded,
+    and the port had no such script. Ported as an inline script at the end of `<body>`. Run
+    [51341639844](https://github.com/farisbasha/rewrite-anything/actions/runs/51341639844) (`ffa0023`): **34 of 34**. -> images.10
+
 ## Turned into rules
 
 - islands.07: from entry 2
@@ -168,4 +175,4 @@ The lumen blog (Gatsby 5.14.6, `e112818`) to Astro 7.5 as a static site. Written
 - images.08: link to the widest entry, from entry 18
 - islands.08: from entry 18
 - plugins.01: changefreq and priority, from entry 20
-- images.10, images.11, images.12, images.13, plugins.02 (the rss library), plugins.04: from entries 21 to 23
+- images.10, images.11, images.12, images.13, plugins.02 (the rss library), plugins.04: from entries 21 to 24

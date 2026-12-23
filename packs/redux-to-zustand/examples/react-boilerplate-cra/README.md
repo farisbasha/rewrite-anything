@@ -4,7 +4,8 @@ The React Boilerplate CRA template (React 18.2, Redux Toolkit 1.8 slices injecte
 react-redux 7.2 hooks, Create React App 5, MIT), its Redux state ported to Zustand 5.1 and checked with `rwa web compare` in the
 same browser. Pack: [packs/redux-to-zustand](../..). The contract of this folder is [docs/web-proofs.md](../../../../docs/web-proofs.md).
 
-Status: computed from the ledger. The hosted run on the port branch (51277683970) passes 26 of 26 results (structure, replica at
+Status: computed from the ledger. The ledger run from `main` (51308012131) and the hosted run on the port branch (51277683970)
+both pass 26 of 26 results (structure, replica at
 0 px, console; noise floor 0 px): [proof/README.md](../../proof/README.md). Planted defects: 5 of 7 judged caught, the 2 misses predicted, 1 not judged
 ([proof/DEFECTS.md](../../proof/DEFECTS.md)).
 

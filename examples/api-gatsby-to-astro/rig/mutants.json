@@ -36,10 +36,10 @@
     },
     {
       "id": "a-tag-path",
-      "defect": "Tag pages at the URL-encoded tag instead of kebab-case.",
+      "defect": "Tag pages at the tag itself (spaces and capitals; served URL-encoded) instead of kebab-case.",
       "file": "src/lib/site.ts",
       "old": "    for (const p of paginate(`/tag/${toKebabCase(fieldValue)}`, list, limit))",
-      "new": "    for (const p of paginate(`/tag/${encodeURIComponent(fieldValue)}`, list, limit))",
+      "new": "    for (const p of paginate(`/tag/${fieldValue}`, list, limit))",
       "expectedCaught": true
     },
     {

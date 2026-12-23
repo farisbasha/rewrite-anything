@@ -50,7 +50,6 @@ Matching them would mean shipping Gatsby's image files or its sharp version, whi
 
 ## Not covered
 
-- Every address that is not a page (feed, sitemaps, manifest, icons, image files): no API proof in this first application.
 - MDX, `GATSBY_` environment variables and client-only routes: the sample has none.
 - Pages without JavaScript, dark mode from the system setting, scrolling (except the end of one post, `post-footer`), hover, focus, animations.
 - Code highlighting and responsive iframes (configured, no content uses them); tag and category pages beyond one page.

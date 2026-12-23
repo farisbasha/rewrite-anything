@@ -1,0 +1,29 @@
+---
+// nav.01: the Docusaurus navbar items (docusaurus.config.js themeConfig.navbar.items): Docs, Examples left; Help, Blog right.
+// Starlight's header has no item list; they take the place of the social icons, which this site does not have.
+const items = [
+  { label: 'Docs', href: '/docs' },
+  { label: 'Examples', href: '/docs/recipes' },
+  { label: 'Help', href: '/help' },
+  { label: 'Blog', href: '/blog' },
+];
+const path = Astro.url.pathname.replace(/\/$/, '');
+---
+
+{items.map((i) => (
+  <a href={i.href} class="tl-nav" aria-current={path === i.href ? 'page' : undefined}>{i.label}</a>
+))}
+
+<style>
+  .tl-nav {
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: var(--sl-text-sm);
+    padding: 0.25rem 0.5rem;
+  }
+  .tl-nav:hover,
+  .tl-nav[aria-current='page'] {
+    color: var(--sl-color-text-accent);
+  }
+</style>

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+original/
+public/
+src/assets/
+src/generated/
+src/content/docs/docs/
+src/content/blog/

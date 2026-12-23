@@ -1,0 +1,53 @@
+---
+// pages.01 and pages.05 (the page's own <h1> becomes Starlight's page title): the original's help page (src/pages/help.js), same markup and class names.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import GridBlock from '../components/GridBlock.astro';
+import '../styles/site.css';
+
+const ext = { target: '_blank', rel: 'noreferrer noopener' };
+const support = [
+  { title: 'Stack Overflow', content: '<p>Ask a question on <a href="https://stackoverflow.com/questions/tagged/react-testing-library">Stack Overflow</a></p>' },
+  { title: 'Spectrum', content: '<p>Discuss issues with community members on <a href="https://spectrum.chat/testing-library">Spectrum</a></p>' },
+  { title: 'Discord', content: '<p>Chat on <a href="https://discord.gg/testing-library">Discord</a></p>' },
+  { title: 'Blog', content: '<p>Stay up to date by following the <a href="/blog">blog</a></p>' },
+  { title: 'Resources', content: '<p>Browse <a href="/docs/learning">Learning Material</a></p>' },
+  { title: 'GitHub', content: '<p>Get support on <a href="https://github.com/testing-library/dom-testing-library">GitHub</a></p>' },
+];
+---
+
+<StarlightPage frontmatter={{ title: 'Need help?', template: 'splash', pagefind: false }}>
+  <div class="tl-page not-content">
+    <div class="wrapper">
+      <div class="mainContainer documentContainer postContainer helpContainer">
+        <div>
+          <GridBlock className="textBlockWithLinks" contents={support.slice(0, 3)} layout="threeColumn" align="left" />
+          <GridBlock className="textBlockWithLinks" contents={support.slice(3)} layout="threeColumn" align="left" />
+          <section>
+            <h2 class="help-heading-2">Buy a course</h2>
+            <p class="textBlockWithLinks">
+              Learn how to test JavaScript with <a href="https://kentcdodds.com" {...ext}>Kent C. Dodds</a>, the creator of
+              Testing Library, on <a href="https://testingjavascript.com" {...ext}>TestingJavaScript.com</a>
+            </p>
+            <div>
+              <a href="https://testingjavascript.com" {...ext}>
+                <img width="500" alt="TestingJavaScript.com Learn the smart, efficient way to test any JavaScript application." src="/img/testingjavascript.jpg" />
+              </a>
+            </div>
+          </section>
+          <header class="postHeader"><h2 class="help-heading-2">Want to help?</h2></header>
+          <p>
+            Thanks! The Testing Library maintainers are happy to maintain this library along with you, the community. We aren't
+            looking for funding, but we need everyone to pitch in to make this project and community successful and improve
+            tests for everyone in the long run.
+          </p>
+          <p class="textBlockWithLinks">
+            Please consider helping us answer community questions and update documentation content via the help links above.
+            You can also help support <a href="https://kentcdodds.com" {...ext}>Kent C. Dodds</a> financially by purchasing his
+            <a href="https://kentcdodds.com/courses" {...ext}>courses</a> or
+            <a href="https://kentcdodds.com/workshops/" {...ext}>remote workshops</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</StarlightPage>

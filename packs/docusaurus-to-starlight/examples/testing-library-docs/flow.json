@@ -1,0 +1,64 @@
+{
+  "start": "/",
+  "states": [
+    { "name": "home", "note": "the React home page with the site's header" },
+    { "name": "docs-intro", "start": "/docs", "note": "slug: / ; the docs sidebar: Getting Started open, Core API collapsed" },
+    {
+      "name": "sidebar-expanded",
+      "start": "/docs",
+      "actions": [{ "click": ".navbar__toggle, starlight-menu-button button, main h1" }, { "wait": 500 }, { "tap": "Core API" }, { "wait": 500 }],
+      "note": "phone: the menu first (desktop: a click on the h1 that does nothing); the collapsed Core API group opened"
+    },
+    { "name": "admonition", "start": "/docs/user-event/v13", "note": ":::caution End of life near the top" },
+    {
+      "name": "link-followed",
+      "start": "/docs/user-event/v13",
+      "actions": [{ "tap": "user-event@14" }, { "wait": 800 }],
+      "note": "a .mdx link written from the docs root inside docs/user-event/ reaches /docs/user-event/intro"
+    },
+    { "name": "code-tabs", "start": "/docs/vue-testing-library/examples", "note": "Tabs with defaultValue js, groupId" },
+    {
+      "name": "tab-switched",
+      "start": "/docs/vue-testing-library/examples",
+      "actions": [{ "tap": "TypeScript" }, { "wait": 500 }],
+      "note": "the TypeScript tab chosen"
+    },
+    { "name": "npm2yarn", "start": "/docs/react-testing-library/intro", "note": "npm2yarn tabs around a bash block" },
+    { "name": "code-language", "start": "/docs/dom-testing-library/example-intro", "note": "highlighted js blocks" },
+    { "name": "fragment", "start": "/docs/queries/byrole#hidden", "note": "the page opens at the heading with id hidden" },
+    { "name": "case-address", "start": "/docs/example-findByText", "note": "an address with capitals" },
+    { "name": "id-address", "start": "/docs/using-fake-timers", "note": "the file is guides-using-fake-timers.mdx (id front matter)" },
+    { "name": "recipes-sidebar", "start": "/docs/recipes", "note": "the second sidebar (Examples, Help)" },
+    {
+      "name": "dark-theme",
+      "start": "/docs",
+      "actions": [
+        { "click": ".navbar__toggle, starlight-menu-button button, main h1" }, { "wait": 500 },
+        { "click": "button[title^=\"Switch between dark and light mode\"]" }, { "wait": 500 }
+      ],
+      "note": "the colour-mode toggle turns the page dark"
+    },
+    {
+      "name": "dark-kept",
+      "start": "/docs",
+      "actions": [
+        { "click": ".navbar__toggle, starlight-menu-button button, main h1" }, { "wait": 500 },
+        { "click": "button[title^=\"Switch between dark and light mode\"]" }, { "wait": 500 },
+        { "goto": "/docs/queries/about" }, { "wait": 500 }
+      ],
+      "note": "the stored choice is read by the next page load"
+    },
+    {
+      "name": "search-closed",
+      "start": "/docs",
+      "actions": [
+        { "click": ".DocSearch-Button, site-search button[data-open-modal]" }, { "wait": 800 },
+        { "press": "Escape" }, { "wait": 500 }
+      ],
+      "note": "the search dialog opened and closed again"
+    },
+    { "name": "blog-post", "start": "/blog/2019/03/17/code-blocks", "note": "a blog post at its date address" },
+    { "name": "help", "start": "/help", "note": "a React page inside the site layout" },
+    { "name": "not-found", "start": "/docs/no-such-page", "note": "the site's 404 page" }
+  ]
+}

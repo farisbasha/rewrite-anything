@@ -1,0 +1,26 @@
+---
+// pages.01: the original's Container (src/components/Container).
+interface Props {
+  background?: 'dark' | 'highlight' | 'light' | null;
+  padding?: string[];
+  id?: string;
+  className?: string;
+}
+const { background = null, padding = [], id, className } = Astro.props;
+const classes = [
+  'block-container',
+  className,
+  background === 'dark' && 'darkBackground',
+  background === 'highlight' && 'highlightBackground',
+  background === 'light' && 'lightBackground',
+  padding.includes('all') && 'paddingAll',
+  padding.includes('bottom') && 'paddingBottom',
+  padding.includes('left') && 'paddingLeft',
+  padding.includes('right') && 'paddingRight',
+  padding.includes('top') && 'paddingTop',
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+<div class={classes} id={id}><div class="wrapper"><slot /></div></div>

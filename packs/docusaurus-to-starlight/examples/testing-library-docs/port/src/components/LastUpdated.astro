@@ -1,0 +1,16 @@
+---
+// pages.04: "Last updated on <date> by <author>", the date as @docusaurus/theme-classic 2.0 formats it (Intl, en, numeric),
+// the author from git log of the original file (scripts/convert.mjs writes both into the front matter).
+const { lastUpdated, entry } = Astro.locals.starlightRoute;
+const author = (entry.data as { lastUpdatedAuthor?: string }).lastUpdatedAuthor;
+---
+
+{lastUpdated && (
+  <p>
+    Last updated on{' '}
+    <time datetime={lastUpdated.toISOString()}>
+      {new Intl.DateTimeFormat('en', { timeZone: 'UTC' }).format(lastUpdated)}
+    </time>
+    {author && <> by <b>{author}</b></>}
+  </p>
+)}

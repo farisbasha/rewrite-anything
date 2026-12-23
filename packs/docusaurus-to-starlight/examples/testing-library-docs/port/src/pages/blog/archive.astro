@@ -1,0 +1,21 @@
+---
+// blog.05: the archive page Docusaurus 2 adds at /blog/archive, posts grouped by year.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { longDate, posts } from './_posts';
+
+const all = await posts();
+const years = [...new Set(all.map((p) => p.data.date.getUTCFullYear()))];
+---
+
+<StarlightPage frontmatter={{ title: 'Archive', description: 'Archive', tableOfContents: false }}>
+  {years.map((y) => (
+    <section>
+      <h3>{y}</h3>
+      <ul>
+        {all.filter((p) => p.data.date.getUTCFullYear() === y).map((p) => (
+          <li><a href={p.data.url}>{longDate(p.data.date)} - {p.data.title}</a></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</StarlightPage>

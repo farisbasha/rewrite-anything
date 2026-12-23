@@ -1,0 +1,62 @@
+---
+// pages.01: the original's GridBlock (src/components/GridBlock), same markup and class names, its Markdown written as HTML.
+interface Block {
+  title?: string;
+  content?: string;
+  image?: string;
+  imageAlign?: 'left' | 'right' | 'top' | 'bottom';
+  imageAlt?: string;
+  imageLink?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+}
+interface Props {
+  contents: Block[];
+  align?: 'left' | 'center' | 'right';
+  layout?: 'twoColumn' | 'threeColumn' | 'fourColumn';
+  className?: string;
+}
+const { contents, align = 'left', layout = 'twoColumn', className } = Astro.props;
+const classes = (b: Block) =>
+  [
+    'blockElement',
+    className,
+    align === 'center' && 'alignCenter',
+    align === 'right' && 'alignRight',
+    layout === 'fourColumn' && 'fourByGridBlock',
+    b.image && (b.imageAlign === 'left' || b.imageAlign === 'right') && 'imageAlignSide',
+    b.image && b.imageAlign === 'top' && 'imageAlignTop',
+    b.image && b.imageAlign === 'right' && 'imageAlignRight',
+    b.image && b.imageAlign === 'bottom' && 'imageAlignBottom',
+    b.image && b.imageAlign === 'left' && 'imageAlignLeft',
+    layout === 'threeColumn' && 'threeByGridBlock',
+    layout === 'twoColumn' && 'twoByGridBlock',
+  ]
+    .filter(Boolean)
+    .join(' ');
+const blocks = contents.map((b) => ({ imageAlign: 'left' as const, ...b }));
+---
+
+<div class="gridBlock">
+  {blocks.map((b) => {
+    const img = b.image && (
+      <div class="blockImage">
+        {b.imageLink ? (
+          <a href={b.imageLink}><img src={b.image} alt={b.imageAlt} width={b.imageWidth} height={b.imageHeight} /></a>
+        ) : (
+          <img src={b.image} alt={b.imageAlt} width={b.imageWidth} height={b.imageHeight} />
+        )}
+      </div>
+    );
+    return (
+      <div class={classes(b)}>
+        {(b.imageAlign === 'top' || b.imageAlign === 'left') && img}
+        <div class="blockContent">
+          {b.title && <h2><span set:html={b.title} /></h2>}
+          {b.content && <span set:html={b.content} />}
+        </div>
+        {(b.imageAlign === 'bottom' || b.imageAlign === 'right') && img}
+      </div>
+    );
+  })}
+</div>

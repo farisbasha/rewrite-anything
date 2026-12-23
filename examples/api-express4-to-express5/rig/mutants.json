@@ -42,8 +42,7 @@
       "file": "src/app.js",
       "old": "app.options(/^(\\/.*)$/, cors());",
       "new": "app.options('/*splat', cors());",
-      "expectedCaught": false,
-      "missReason": "app.use(cors()) answers every OPTIONS request (preflight or not) with 204 before the route is reached, so the route's path never decides an answer."
+      "expectedCaught": true
     },
     {
       "id": "send-status-signature",

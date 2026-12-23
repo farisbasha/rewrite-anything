@@ -13,15 +13,15 @@
   "baseline": {
     "verdict": "pass",
     "summary": "259/259 items pass, 0 counted finding(s)",
-    "seconds": 690
+    "seconds": 790
   },
   "summary": {
     "planned": 27,
     "stillborn": 3,
     "judged": 24,
-    "caught": 22,
-    "missed": 2,
-    "catchRate": 91.7
+    "caught": 24,
+    "missed": 0,
+    "catchRate": 100
   },
   "operators": [
     {
@@ -81,8 +81,8 @@
     {
       "id": "sort-order",
       "judged": 3,
-      "caught": 1,
-      "missed": 2
+      "caught": 3,
+      "missed": 0
     }
   ],
   "mutants": [
@@ -106,7 +106,7 @@
         "errors-articles/05-get-feed-no-auth",
         "errors-articles/06-favorite-no-auth"
       ],
-      "seconds": 655
+      "seconds": 794
     },
     {
       "id": "missing-field-1",
@@ -128,7 +128,7 @@
         "articles/06-list-by-author-with-auth",
         "articles/07-list-by-tag"
       ],
-      "seconds": 655
+      "seconds": 620
     },
     {
       "id": "null-vs-missing-1",
@@ -150,7 +150,7 @@
         "auth/03-get-current-user",
         "auth/06-update-user-bio-to-empty-string-should-normalize-to-null"
       ],
-      "seconds": 698
+      "seconds": 784
     },
     {
       "id": "pagination-off-by-one-1",
@@ -173,7 +173,7 @@
         "lists/list-10-feed-default-page",
         "lists/list-11-feed-offset-20"
       ],
-      "seconds": 655
+      "seconds": 794
     },
     {
       "id": "date-format-1",
@@ -195,7 +195,7 @@
         "comments/08-selective-deletion-create-two-comments-delete-one-verify-the-other-remains",
         "comments/09-post-comments"
       ],
-      "seconds": 655
+      "seconds": 620
     },
     {
       "id": "missing-auth-1",
@@ -225,7 +225,7 @@
         "feed/08-feed-with-limit-1",
         "feed/09-feed-with-limit-1-offset-1"
       ],
-      "seconds": 698
+      "seconds": 784
     },
     {
       "id": "error-body-1",
@@ -247,7 +247,7 @@
         "errors-articles/03-update-no-auth",
         "errors-articles/04-delete-no-auth"
       ],
-      "seconds": 643
+      "seconds": 793
     },
     {
       "id": "dropped-header-1",
@@ -269,7 +269,7 @@
         "articles/04-list-by-author",
         "articles/05-list-all-articles-with-auth"
       ],
-      "seconds": 655
+      "seconds": 621
     },
     {
       "id": "number-as-string-1",
@@ -291,25 +291,27 @@
         "articles/06-list-by-author-with-auth",
         "articles/07-list-by-tag"
       ],
-      "seconds": 696
+      "seconds": 782
     },
     {
       "id": "sort-order-1",
       "operator": "sort-order",
       "rule": "order-knex",
       "file": "src/routes/comments.ts",
-      "line": 26,
-      "before": ".orderBy('id', 'desc'",
-      "after": ".orderBy('id', 'asc'",
-      "outcome": "missed",
-      "firedBy": [],
-      "failing": 0,
-      "firstFailing": [],
-      "seconds": 643,
-      "why": {
-        "class": "equivalent",
-        "text": "The change flips only the second sort key (id) after created, descending. The original orders comments by -created alone (apps/comments/api.py, order_by(\"-created\")), and created is set by the server per comment to the microsecond, so no two comments of a run share it and the id key never decides the order. The list corpus (three comments listed in order) catches a change of the created order; this one shows only on equal timestamps, which no request can make."
-      }
+      "line": 25,
+      "before": ".orderBy('created', 'desc'",
+      "after": ".orderBy('created', 'asc'",
+      "outcome": "caught",
+      "firedBy": [
+        "response:value"
+      ],
+      "failing": 3,
+      "firstFailing": [
+        "comments/10-verify-two-comments-exist",
+        "lists/cmt-04-list",
+        "lists/cmt-05-list-signed-in"
+      ],
+      "seconds": 793
     },
     {
       "id": "status-code-2",
@@ -327,7 +329,7 @@
       "firstFailing": [
         "favorites/03-favorite-article"
       ],
-      "seconds": 655
+      "seconds": 621
     },
     {
       "id": "missing-field-2",
@@ -349,7 +351,7 @@
         "articles/05-list-all-articles-with-auth",
         "articles/06-list-by-author-with-auth"
       ],
-      "seconds": 696
+      "seconds": 782
     },
     {
       "id": "null-vs-missing-2",
@@ -364,7 +366,7 @@
       "failing": 0,
       "firstFailing": [],
       "note": "the port does not build:   10 |     RUN for p in $(echo \"$PLANT\" | tr ',' ' '); do echo \"planting $p\"; patch -p1 < \"/app/.planted/$p.patch\"; done   11 | >>> RUN npm run build && npm prune --omit=dev   12 |        13 |     FROM mirror.gcr.io/library/node:22-slim -------------------- ERROR: failed to build: failed to solve: process \"/bin/sh -c npm run build && npm prune --omit=dev\" did not complete successfully: exit code: 2",
-      "seconds": 323
+      "seconds": 398
     },
     {
       "id": "pagination-off-by-one-2",
@@ -385,7 +387,7 @@
         "lists/list-09-all-default-page",
         "lists/list-10-feed-default-page"
       ],
-      "seconds": 658
+      "seconds": 623
     },
     {
       "id": "date-format-2",
@@ -407,7 +409,7 @@
         "articles/05-list-all-articles-with-auth",
         "articles/06-list-by-author-with-auth"
       ],
-      "seconds": 694
+      "seconds": 782
     },
     {
       "id": "missing-auth-2",
@@ -433,7 +435,7 @@
         "articles/13-update-article-remove-all-tags-with-empty-array",
         "articles/14-verify-tags-were-actually-removed"
       ],
-      "seconds": 323
+      "seconds": 398
     },
     {
       "id": "error-body-2",
@@ -455,7 +457,7 @@
         "errors-articles/15-favorite-unknown-slug",
         "errors-articles/16-unfavorite-unknown-slug"
       ],
-      "seconds": 658
+      "seconds": 623
     },
     {
       "id": "number-as-string-2",
@@ -477,26 +479,25 @@
         "articles/05-list-all-articles-with-auth",
         "articles/06-list-by-author-with-auth"
       ],
-      "seconds": 694
+      "seconds": 782
     },
     {
       "id": "sort-order-2",
       "operator": "sort-order",
-      "rule": "order-sorted-list",
-      "file": "src/resources.ts",
-      "line": 80,
-      "before": ".slice().sort(byCodePoint)",
-      "after": ".slice()",
+      "rule": "order-knex-ascending",
+      "file": "src/routes/articles.ts",
+      "line": 239,
+      "before": ".orderBy('id')",
+      "after": ".orderBy('id', 'desc')",
       "outcome": "caught",
       "firedBy": [
         "response:value"
       ],
-      "failing": 2,
+      "failing": 1,
       "firstFailing": [
-        "tags/02-setup-create-article-with-tags",
-        "fx-carol-publishes"
+        "tags/03-get-tags"
       ],
-      "seconds": 323
+      "seconds": 398
     },
     {
       "id": "status-code-3",
@@ -518,7 +519,7 @@
         "errors-articles/15-favorite-unknown-slug",
         "errors-articles/16-unfavorite-unknown-slug"
       ],
-      "seconds": 652
+      "seconds": 625
     },
     {
       "id": "missing-field-3",
@@ -549,7 +550,7 @@
         "articles/04-list-by-author",
         "articles/05-list-all-articles-with-auth"
       ],
-      "seconds": 305
+      "seconds": 342
     },
     {
       "id": "null-vs-missing-3",
@@ -564,7 +565,7 @@
       "failing": 0,
       "firstFailing": [],
       "note": "the port does not build:   10 |     RUN for p in $(echo \"$PLANT\" | tr ',' ' '); do echo \"planting $p\"; patch -p1 < \"/app/.planted/$p.patch\"; done   11 | >>> RUN npm run build && npm prune --omit=dev   12 |        13 |     FROM mirror.gcr.io/library/node:22-slim -------------------- ERROR: failed to build: failed to solve: process \"/bin/sh -c npm run build && npm prune --omit=dev\" did not complete successfully: exit code: 2",
-      "seconds": 323
+      "seconds": 398
     },
     {
       "id": "pagination-off-by-one-3",
@@ -587,7 +588,7 @@
         "articles/06-list-by-author-with-auth",
         "articles/07-list-by-tag"
       ],
-      "seconds": 652
+      "seconds": 625
     },
     {
       "id": "date-format-3",
@@ -602,7 +603,7 @@
       "failing": 0,
       "firstFailing": [],
       "note": "the port does not build:   10 |     RUN for p in $(echo \"$PLANT\" | tr ',' ' '); do echo \"planting $p\"; patch -p1 < \"/app/.planted/$p.patch\"; done   11 | >>> RUN npm run build && npm prune --omit=dev   12 |        13 |     FROM mirror.gcr.io/library/node:22-slim -------------------- ERROR: failed to build: failed to solve: process \"/bin/sh -c npm run build && npm prune --omit=dev\" did not complete successfully: exit code: 2",
-      "seconds": 305
+      "seconds": 342
     },
     {
       "id": "missing-auth-3",
@@ -631,7 +632,7 @@
         "comments/06-delete-comment",
         "comments/08-selective-deletion-create-two-comments-delete-one-verify-the-other-remains"
       ],
-      "seconds": 646
+      "seconds": 796
     },
     {
       "id": "number-as-string-3",
@@ -653,25 +654,26 @@
         "feed/09-feed-with-limit-1-offset-1",
         "lists/list-10-feed-default-page"
       ],
-      "seconds": 650
+      "seconds": 619
     },
     {
       "id": "sort-order-3",
       "operator": "sort-order",
-      "rule": "order-knex",
-      "file": "src/routes/articles.ts",
-      "line": 105,
-      "before": ".orderBy('a.id', 'desc'",
-      "after": ".orderBy('a.id', 'asc'",
-      "outcome": "missed",
-      "firedBy": [],
-      "failing": 0,
-      "firstFailing": [],
-      "seconds": 697,
-      "why": {
-        "class": "equivalent",
-        "text": "The change flips only the second sort key (a.id) after a.created, descending. The original orders the list by -created alone (apps/articles/api.py, order_by(\"-created\")), and created is set by the server per article to the microsecond, so no two articles of a run share it and the id key never decides the order. The list corpus (21 articles by one author) catches a change of the created order and of the page size; this one shows only on equal timestamps, which no request can make."
-      }
+      "rule": "order-sorted-list",
+      "file": "src/resources.ts",
+      "line": 80,
+      "before": ".slice().sort(byCodePoint)",
+      "after": ".slice()",
+      "outcome": "caught",
+      "firedBy": [
+        "response:value"
+      ],
+      "failing": 2,
+      "firstFailing": [
+        "tags/02-setup-create-article-with-tags",
+        "fx-carol-publishes"
+      ],
+      "seconds": 781
     }
   ],
   "environment": {

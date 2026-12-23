@@ -50,6 +50,14 @@ export const EXTRACT_TREE_SCRIPT = String.raw`(() => {
     for (const k of own) if (k.nodeType === 1 && k.tagName === 'SLOT') out.push(...nodesOf(k)); else out.push(k);
     return out;
   };
+  // <noscript> with scripting on: its content is one raw text node (the HTML source of the fallback), never rendered and never in the
+  // accessibility tree, so no text, name or run is taken from it (#961: a Gatsby avatar link was named by the source of its
+  // <noscript> picture). With scripting off (captureWithoutJs) the browser parses it into elements and renders them: walked as any
+  // element. The flag is the document's, read the way the HTML parser uses it (fragment parsing inside a <noscript>).
+  const SCRIPTING = (() => {
+    try { const ns = document.createElement('noscript'); ns.innerHTML = '<i></i>'; return !ns.firstElementChild; } catch (e) { return true; }
+  })();
+  const unrendered = (e) => SCRIPTING && e.nodeType === 1 && e.tagName.toUpperCase() === 'NOSCRIPT';
   // the element a text node is drawn in: its slot when slotted (it inherits the look through the slot)
   const holder = (n) => n.assignedSlot || n.parentElement;
   const within = (a, b) => { for (let e = b; e; e = up(e)) if (e === a) return true; return false; };
@@ -89,15 +97,28 @@ export const EXTRACT_TREE_SCRIPT = String.raw`(() => {
     banner: 'landmark', contentinfo: 'landmark', region: 'landmark', tab: 'button', menuitem: 'button', option: 'button' };
   // Accessible name from content: text of the subtree, skipping aria-hidden parts and hidden boxes.
   // Inline boxes (spans, ruby columns) join without a space; block-level boundaries add one.
+  // An <img> in the subtree adds its own text alternative (HTML-AAM: aria-label, else alt, else title), not its (empty) content: a
+  // link that holds only <img alt="John Doe"> is named "John Doe" (#961). role=presentation/none or an empty alt adds nothing.
+  const imgName = (e) => {
+    const r = (e.getAttribute('role') || '').trim().toLowerCase();
+    if (r === 'presentation' || r === 'none') return '';
+    return e.getAttribute('aria-label') || e.getAttribute('alt') || (e.hasAttribute('alt') ? '' : e.getAttribute('title') || '');
+  };
   const accName = (root) => {
     const parts = [];
     const rec = (e) => {
       if (e.nodeType === 3) { parts.push(e.textContent); return; }
       if (e.nodeType !== 1) return;
+      if (unrendered(e)) return;
       if (e.getAttribute('aria-hidden') === 'true') return;
       const c = getComputedStyle(e);
       if (c.display === 'none' || c.visibility === 'hidden') return;
       const block = e !== root && /^(block|flex|grid|list-item|table|flow-root)/.test(c.display);
+      if (e !== root && e.tagName.toUpperCase() === 'IMG') {
+        const t = imgName(e);
+        if (t) parts.push(block ? ' ' + t + ' ' : t);
+        return;
+      }
       if (block) parts.push(' ');
       parts.push(generated(e, '::before'));
       for (const k of nodesOf(e)) rec(k);
@@ -136,7 +157,7 @@ export const EXTRACT_TREE_SCRIPT = String.raw`(() => {
       const rec = (e) => {
         for (const k of nodesOf(e)) {
           if (k.nodeType === 3) t += k.textContent;
-          else if (k.nodeType === 1 && !/^(SELECT|TEXTAREA|DATALIST)$/i.test(k.tagName)) rec(k);
+          else if (k.nodeType === 1 && !unrendered(k) && !/^(SELECT|TEXTAREA|DATALIST)$/i.test(k.tagName)) rec(k);
         }
       };
       rec(l);
@@ -219,6 +240,7 @@ export const EXTRACT_TREE_SCRIPT = String.raw`(() => {
     const rec = (e) => {
       if (e.nodeType === 3) { parts.push(e.textContent); return; }
       if (e.nodeType !== 1) return;
+      if (unrendered(e)) return;
       if (e.getAttribute('aria-hidden') === 'true') return;
       const c = getComputedStyle(e);
       if (c.display === 'none' || c.visibility === 'hidden') return;
@@ -251,6 +273,7 @@ export const EXTRACT_TREE_SCRIPT = String.raw`(() => {
         } else if (k.nodeType === 1) {
           const tag = k.tagName.toUpperCase();
           if (tag === 'BR') { spans.push(Object.assign({ text: ' ' }, style)); continue; }
+          if (unrendered(k)) continue;
           const kc = getComputedStyle(k);
           if (kc.display !== 'inline' || kc.visibility === 'hidden' || k.getAttribute('aria-hidden') === 'true') continue;
           if (tag === 'IMG' || tag === 'SVG' || tag === 'CANVAS' || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') continue;
@@ -276,7 +299,7 @@ export const EXTRACT_TREE_SCRIPT = String.raw`(() => {
         if (k.nodeType === 3) { if (k.textContent.trim()) out.push(k); }
         else if (k.nodeType === 1) {
           const tag = k.tagName.toUpperCase();
-          if (TEXT_SKIP[tag] || k.getAttribute('aria-hidden') === 'true') continue;
+          if (TEXT_SKIP[tag] || unrendered(k) || k.getAttribute('aria-hidden') === 'true') continue;
           const kc = getComputedStyle(k);
           if (kc.display !== 'inline' || kc.visibility === 'hidden') continue;
           rec(k);
@@ -454,7 +477,7 @@ export const EXTRACT_TREE_SCRIPT = String.raw`(() => {
     // content-visibility: hidden subtree. checkVisibility() says so; display: contents has no box of its own and is walked through.
     if (cs.display !== 'contents' && el.checkVisibility && !el.checkVisibility()) return;
     const tag = el.tagName.toUpperCase();
-    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'HEAD') return;
+    if (tag === 'SCRIPT' || tag === 'STYLE' || unrendered(el) || tag === 'HEAD') return;
     const shown = visible(el, cs);
     const hidden = hiddenAbove || el.getAttribute('aria-hidden') === 'true';
     const role = roleOf(el);

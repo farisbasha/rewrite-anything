@@ -75,6 +75,22 @@ describe('plan', () => {
     assert.ok(!packSources(plain).includes('styled-components'));
   });
 
+  it('a React app with Redux is offered the packs that start from redux', () => {
+    for (const dep of ['redux', '@reduxjs/toolkit', 'react-redux']) {
+      const app = copy('react-cra');
+      const pkgFile = path.join(app, 'package.json');
+      const pkg = readJson(pkgFile);
+      pkg.dependencies[dep] = '1.0.0';
+      fs.writeFileSync(pkgFile, JSON.stringify(pkg, null, 2));
+      const [withRedux] = detectStacks(app).stacks;
+      assert.ok(withRedux.features.includes('redux'), dep);
+      assert.ok(packSources(withRedux).includes('redux'), dep);
+    }
+    const [plain] = detectStacks(fx('react-cra')).stacks;
+    assert.ok(!plain.features.includes('redux'));
+    assert.ok(!packSources(plain).includes('redux'));
+  });
+
   it('a Next.js app with API routes gets app, web and api targets with packs and exact commands', () => {
     const plan = buildPlan(detectStacks(fx('nextjs')));
     const s = plan.stacks[0];

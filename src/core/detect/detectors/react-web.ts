@@ -8,7 +8,9 @@ const CLASS_COMPONENT = /\bclass\s+\w+\s+extends\s+(?:React\.)?(?:Pure)?Componen
 /**
  * React on the web (Vite, Create React App, webpack, Parcel). Source files with class components add the feature
  * `class-components`, which offers the packs that start from `react-class` (class components to hooks). The
- * `styled-components` package adds the feature `styled-components`, which offers the packs that start from it.
+ * `styled-components` package adds the feature `styled-components`, which offers the packs that start from it. Redux
+ * (`redux`, `@reduxjs/toolkit` or `react-redux` in package.json) adds the feature `redux`, which offers the packs that start
+ * from `redux` (Redux to Zustand).
  */
 export const reactWeb: Detector = {
   id: 'react-web',
@@ -47,6 +49,7 @@ export const reactWeb: Detector = {
         ...(router ? [router] : []),
         ...(classes.length ? ['class-components'] : []),
         ...(jsDep(v, 'styled-components') ? ['styled-components'] : []),
+        ...(jsDep(v, 'redux', '@reduxjs/toolkit', 'react-redux') ? ['redux'] : []),
       ],
       extra: found(v, 'bundler config', 'vite.config.ts', 'vite.config.js', 'vite.config.mjs'),
     });

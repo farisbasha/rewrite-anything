@@ -1,6 +1,6 @@
 {
   "schema": "rewrite-anything/proof-report@0",
-  "generated": "2026-12-24 09:33",
+  "generated": "2026-12-24 19:15",
   "tool": {
     "name": "rewrite-anything",
     "version": "0.6.1"
@@ -51,8 +51,45 @@
     ]
   },
   "noiseFloor": {
-    "status": "not-measured",
-    "note": "The original was not captured repeatedly to measure its own run-to-run difference (run `rwa prove --noise-floor`)."
+    "status": "measured",
+    "method": "Each original state captured 3 times; all 3 pair(s) per screen compared with the same pixel and frame comparators as the judge.",
+    "mode": "light",
+    "runs": 3,
+    "captures": 3,
+    "pairs": 3,
+    "worstInkMatch": 100,
+    "worstClusterPx": 0,
+    "worstFrameDeltaPt": 0,
+    "unstable": [],
+    "items": [
+      {
+        "id": "today",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0,
+        "worstFrameDeltaPt": 0
+      },
+      {
+        "id": "habit",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0,
+        "worstFrameDeltaPt": 0
+      },
+      {
+        "id": "new",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0,
+        "worstFrameDeltaPt": 0
+      }
+    ],
+    "thresholds": {
+      "inkMatch": 98.5,
+      "framePt": 2,
+      "maxClusterPx": 150,
+      "closeInkMatch": 96.5,
+      "closeFrameShare": 0.8,
+      "textColourDelta": 64
+    },
+    "note": "The defaults already clear the floor; thresholds unchanged."
   },
   "comparator": {
     "id": "replica",
@@ -93,7 +130,7 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-24T09:29:43.280Z"
+      "at": "2026-12-24T19:11:37.884Z"
     },
     {
       "id": "habit",
@@ -118,7 +155,7 @@
       "waivers": [
         "text-box-rule"
       ],
-      "at": "2026-12-24T09:31:59.158Z"
+      "at": "2026-12-24T19:13:29.651Z"
     },
     {
       "id": "new",
@@ -140,7 +177,7 @@
           "worstDeltaPt": 0
         }
       },
-      "at": "2026-12-24T09:33:44.100Z"
+      "at": "2026-12-24T19:15:26.566Z"
     }
   ],
   "summary": {

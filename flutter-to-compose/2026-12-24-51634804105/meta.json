@@ -1,0 +1,57 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "flutter-to-compose",
+  "kind": "prove",
+  "mode": "app",
+  "surface": "android",
+  "recorded": "2026-12-24T17:59:51.883Z",
+  "result": "pass",
+  "run": {
+    "id": "51634804105",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/51634804105",
+    "workflow": "Android proof (hosted emulator)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "9a6b72359205f8fe12e1312fe038fc2233f26d7f"
+  },
+  "port": {
+    "sha": "9a6b72359205f8fe12e1312fe038fc2233f26d7f",
+    "tree": "d43bb873b1b5410746cb84f7d3a7889bcc27d607"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "1d3b5b3954c9c6ece5e0f5fb3ad3ae449dc32e200ec0fd95d5cfa96fbb32d143",
+    "verdict": "pass",
+    "generated": "2026-12-24 17:47"
+  },
+  "stack": [
+    {
+      "id": "flutter",
+      "version": "3.50.3"
+    },
+    {
+      "id": "compose-bom",
+      "version": "2024.12.01"
+    },
+    {
+      "id": "kotlin",
+      "version": "2.1.20"
+    },
+    {
+      "id": "android",
+      "version": "API 34 google_apis x86_64 (emulator, pixel_6)"
+    },
+    {
+      "id": "runner",
+      "version": "ubuntu26 20261214.36.1"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:1d3b5b3954c9c6ece5e0f5fb3ad3ae449dc32e200ec0fd95d5cfa96fbb32d143"
+  },
+  "waivers": 1
+}

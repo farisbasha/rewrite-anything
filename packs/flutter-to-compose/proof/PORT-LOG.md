@@ -31,7 +31,21 @@ with hosted branch runs of `android-proof.yml` (pixel_6, API 34, 2.625 px/dp).
   labelMedium 2 px higher, the rest within 1 px. The Expo port of this original had measured the same 2 px on the ring label
   (titleMedium). A calibrated shift per role fixed it (run 51532175591: today 98.85 %, pass).
 - Chips: Compose rounds each part of a chip, which made them 1 to 2 px narrower; the width now comes from the label's measured line
-  width plus Flutter's paddings. With subpixel text the measured width is 1.2 dp short of Flutter's chip on every chip (run 51532175591).
+  width plus Flutter's paddings. With subpixel text the painted chip is 1.2 dp short of Flutter's on every chip (run 51532175591).
+- Run 51535359337 (with the noise floor, 100 on every screen): new at 97.26 %, the rest passing. The chip outlines made most of the
+  difference, then the goal segments and the name field.
+- Runs 51538379798 to 51543988532: chip width. Widening the layout slot by 1.2 dp instead of the painted chip changed nothing at first
+  (51538379798, same 97.26 %), then widened every gap. The original's element frames are the slots, so the slot was calibrated on
+  them: with 4.2 dp added every chip frame came out exactly 3.8 dp wider (51543988532), so 0.4 dp. The painted chip is the slot plus
+  1.2 dp, overflowing it evenly (drawn 2.2 dp narrower than the slot, every outline was 9 px off, 51546281726). Run 51548089742: 97.68 %.
+- Run 51542038515 and later: Flutter places each chip at a fractional x (20 dp is 52.5 px), Compose on whole pixels. Each chip is
+  placed at the floored x and drawn shifted by the remainder (`FlutterWrap`, a `graphicsLayer` translation); the goal segments the same
+  way (run 51550319155: 97.75 %).
+- Run 51550319155: the goal block sat 1 px low (each text line above rounds its height up) and the segment labels 3 px left of
+  Flutter's, in every segment. Spacer 1 px shorter, labels shifted 1.14 dp (**calibrated**; run 51552627640: 98.32 %).
+- Run 51552627640: the name field's hint (bodyLarge) 2 px lower than Flutter's: one more calibrated role shift (run 51554647879: 98.45 %).
+- Run 51554647879: every chip outline 1 px low. Flutter centres the 37.7 dp chip in its 48 dp slot at 13.52 px, Compose rounds to 14;
+  drawn back by the remainder (run 51557511847: new 98.98 %, all four screens pass, noise floor 100).
 - The sheet came out 2 px taller (626 dp in Flutter, every spacer rounded up in Compose) and so 2 px higher: capped at 626 dp, the form
   scrolls (run 51530238660: the sheet's top edge on the same pixel row as the original's).
 
@@ -40,12 +54,14 @@ with hosted branch runs of `android-proof.yml` (pixel_6, API 34, 2.625 px/dp).
 - `layout.01`: from entries 2 and 3 (fractional layout and rounded paddings).
 - `layout.02`: from entry 2 (pinned row heights).
 - `text.01`: from entry 5 (subpixel text).
-- `text.02`: from entry 6 (glyph shift per role, calibrated).
+- `text.02`: from entry 6 and the bodyLarge entry (glyph shift per role, calibrated).
+- `layout.03`: from the fractional x and y entries (chips, goal segments).
 - `a11y.01`: from entry 2 (a card's label spans the card).
 - `input.01`: from entry 4 (no IME in the proof build).
-- `widgets.01`: from entry 7 (chip width).
+- `widgets.01`: from the chip entries (slot width from the element frames, painted chip 1.2 dp wider).
 
 ## Not turned into rules
 
 - The detail page keeping plain padding (entry 4): one page of this application, measured, no general cause found.
 - The 626 dp sheet cap (entry 8): the height is this sheet's own content.
+- The goal segment label shift and the 1 px shorter spacer above the goal: measured on one sheet, no general cause beyond `layout.01`.

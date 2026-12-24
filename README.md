@@ -455,6 +455,7 @@ Claude Code can also install the plugin (the rwa-loop skill, one skill per pack 
 - [The migration harness](docs/harness.md): phases, gates, rule layers, tiers; [the loop](docs/loop.md): every command
 - [Use it with your agent](docs/agents.md): `rwa init`, MCP tools, per-agent setup, the checks
 - [What ported code looks like](docs/ported-code.md)
+- [Glossary](docs/glossary.md): the words the docs use (noise floor, waiver, pack, comparator, ledger, verified...)
 - [How the judge is tested](docs/trust.md), [threat model](docs/threat-model.md), [proof ledger](docs/proof-ledger.md)
 - [Write a pack](docs/packs/WRITING-A-PACK.md), [contributing](CONTRIBUTING.md), [good first issues](docs/good-first-issues.md),
   [security](SECURITY.md), [changelog](CHANGELOG.md)

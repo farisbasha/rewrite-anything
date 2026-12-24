@@ -51,6 +51,7 @@ const PAGES = {
   'docs/trust.md': { route: 'trust', order: 1 },
   'docs/proof-rules.md': { route: 'proof-rules', order: 3 },
   'docs/honesty.md': { route: 'honesty', order: 4 },
+  'docs/glossary.md': { route: 'glossary', order: 5 },
   'docs/ci.md': { route: 'guides/ci', order: 1 },
   'docs/packs/WRITING-A-PACK.md': { route: 'packs/writing-a-pack', order: 2 },
   'docs/packs/STYLE.md': { route: 'packs/style-guide', order: 3 },

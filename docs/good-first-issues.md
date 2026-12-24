@@ -7,7 +7,7 @@ The list lives on GitHub, so it is never out of date:
 - [Help wanted](https://github.com/farisbasha/rewrite-anything/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22): needs more design or more time; talk to us first.
 - Narrow by area: add `label:area:docs`, `label:area:cli`, `label:area:api`, `label:area:packs` and so on to the search.
 
-[CONTRIBUTING.md](../CONTRIBUTING.md#your-first-pull-request) has the five-minute path from clone to pull request.
+[CONTRIBUTING.md](../CONTRIBUTING.md#your-first-pull-request) has the five-minute path from clone to pull request. Unsure what a word means? See the [glossary](glossary.md).
 
 ## How an issue is written
 

@@ -33,6 +33,7 @@
     "fastapi-to-axum",
     "flask-to-axum",
     "flask-to-fastapi",
+    "flutter-to-compose",
     "flutter-to-expo",
     "gatsby-to-astro",
     "gatsby-to-nextjs",

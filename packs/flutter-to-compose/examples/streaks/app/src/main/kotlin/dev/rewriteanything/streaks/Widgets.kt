@@ -96,14 +96,17 @@ fun flutterSpacedBy(space: Dp): Arrangement.Vertical = object : Arrangement.Vert
 }
 
 /**
- * Flutter's Wrap for children of known fractional widths: each child starts at the rounded sum of the widths and gaps before it in its
- * run, as Flutter places them, instead of at a sum of widths each rounded to whole pixels (chips drifted up to 4 px along a row).
+ * Flutter's Wrap for children of known fractional widths. Flutter paints each child at its fractional x (the sum of the widths and gaps
+ * before it, plus the wrap's own [originX], 20 dp = 52.5 px in the sheet): its outlines fall across pixels there. Each child is placed
+ * on the whole pixel below that x and drawn shifted by the remainder, so its edges are anti-aliased where Flutter's are.
  */
 @Composable
-fun FlutterWrap(widths: List<Dp>, spacing: Dp, runSpacing: Dp, runHeight: Dp, content: @Composable () -> Unit) {
+fun FlutterWrap(widths: List<Dp>, spacing: Dp, runSpacing: Dp, runHeight: Dp, originX: Dp = 0.dp, content: @Composable () -> Unit) {
     Layout(content) { measurables, c ->
         val placeables = measurables.map { it.measure(Constraints()) }
         val max = c.maxWidth.toFloat()
+        val o = originX.toPx()
+        val o0 = floor(o)
         var x = 0f
         var y = 0f
         val pos = placeables.indices.map { i ->
@@ -112,11 +115,14 @@ fun FlutterWrap(widths: List<Dp>, spacing: Dp, runSpacing: Dp, runHeight: Dp, co
                 x = 0f
                 y += runHeight.toPx() + runSpacing.toPx()
             }
-            val p = Math.round(x) to Math.round(y)
+            val abs = o + x
+            val p = Triple((floor(abs) - o0).toInt(), Math.round(y), abs - floor(abs))
             x += w + spacing.toPx()
             p
         }
-        layout(c.maxWidth, Math.round(y + runHeight.toPx())) { placeables.forEachIndexed { i, p -> p.place(pos[i].first, pos[i].second) } }
+        layout(c.maxWidth, Math.round(y + runHeight.toPx())) {
+            placeables.forEachIndexed { i, p -> p.placeWithLayer(pos[i].first, pos[i].second) { translationX = pos[i].third } }
+        }
     }
 }
 

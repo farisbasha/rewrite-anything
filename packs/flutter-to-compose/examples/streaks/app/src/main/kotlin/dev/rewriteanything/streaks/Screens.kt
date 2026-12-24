@@ -333,7 +333,7 @@ fun NewHabitSheet(store: HabitStore, top: Dp, onClose: () -> Unit) {
                 Txt("Icon", Role.TitleSmall, C.onSurface)
                 Spacer(Modifier.height(8.dp))
                 val widths = chipWidths(HabitIcon.entries.map { it.label })
-                FlutterWrap(widths, spacing = 8.dp, runSpacing = 8.dp, runHeight = 48.dp) {
+                FlutterWrap(widths, spacing = 8.dp, runSpacing = 8.dp, runHeight = 48.dp, originX = 20.dp) {
                     HabitIcon.entries.forEachIndexed { i, h -> Chip(h.label, h.icon, h == icon, widths[i]) { icon = h } }
                 }
                 Spacer(Modifier.height(18.dp))

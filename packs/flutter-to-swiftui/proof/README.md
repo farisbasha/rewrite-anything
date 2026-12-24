@@ -38,7 +38,11 @@ gh workflow run ios-proof.yml -f config=packs/flutter-to-swiftui/examples/streak
 ## Not covered
 
 - The stats screen (a debug build of the original paints an overflow stripe a release build does not; the Compose pack covers it).
-- Behaviour after the first paint: taps, toggling a habit, adding one, navigation between routes.
-- Dark mode, Dynamic Type sizes, other devices; a physical iPhone.
+- Behaviour after the first paint: taps, toggling a habit, adding one, navigation between routes, the delete dialog and the
+  animations (ring, check pop, 7-day bars, sheet and dialog transitions). The port has them (`examples/streaks/MAPPING.md`); no
+  registered state shows them.
+- Dark mode and the navigation rail at 840 pt and wider: ported, not compared (no dark capture is registered, and the app is
+  portrait iPhone only). The dark colour roles come from the same tonal-spot tables as the light ones and are not checked against pixels.
+- Dynamic Type sizes, other devices; a physical iPhone.
 - Scrolled content below the first viewport.
 - Other Flutter, iOS or Xcode versions than the ones named above.

@@ -68,11 +68,14 @@ struct CheckCircle: View {
     var width: CGFloat = 34
     let onTap: () -> Void
     var body: some View {
+        // the original's pop: AnimatedContainer (fill, border) and AnimatedScale (the check, 0 to 1), 220 ms, Curves.easeOutBack;
+        // a change animates, the first build does not
         ZStack {
             Circle().fill(checked ? color : .clear)
             Circle().strokeBorder(checked ? color : C.outlineVariant, lineWidth: 2)
-            if checked { Icon("check_rounded", .white, size: 20) }
+            Icon("check_rounded", .white, size: 20).scaleEffect(checked ? 1 : 0.0001)
         }
+        .animation(FlutterCurve.easeOutBack.animation(0.22), value: checked)
         .frame(width: width, height: 34)
         .padding(6)
         .contentShape(Rectangle())
@@ -188,27 +191,77 @@ struct NavigationBar: View {
 }
 
 /// ProgressRing: a track circle and a round-capped arc from 12 o'clock, stroke 12.
+/// NavigationRail (Material 3 defaults, labelType all; navigation_rail.dart of Flutter 3.50.3): 80 pt wide on surface, inside the safe
+/// area, an 8 pt spacer, then each destination 8 pt in from the sides: a 56 x 32 stadium indicator in secondaryContainer behind the
+/// 24 pt icon (onSecondaryContainer selected, onSurfaceVariant not), 4 pt, the labelMedium label in onSurface, 12 pt below.
+struct NavigationRail: View {
+    let items: [Destination]
+    let index: Int
+    let top: CGFloat
+    let onSelect: (Int) -> Void
+    var body: some View {
+        VStack(spacing: 0) {
+            ForEach(items.indices, id: \.self) { i in
+                let sel = i == index
+                VStack(spacing: 0) {
+                    Icon(sel ? items[i].selected : items[i].icon, sel ? C.onSecondaryContainer : C.onSurfaceVariant)
+                        .frame(width: 56, height: 32)
+                        .background(sel ? C.secondaryContainer : .clear, in: Capsule())
+                    Spacer().frame(height: 4)
+                    Txt(items[i].label, .labelMedium, C.onSurface)
+                    Spacer().frame(height: 12)
+                }
+                .frame(width: 80)
+                .contentShape(Rectangle())
+                .onTapGesture { onSelect(i) }
+                .label("\(items[i].label)\nTab \(i + 1) of \(items.count)", button: true)
+                .accessibilityAddTraits(sel ? .isSelected : [])
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.top, top + 8)
+        .frame(width: 80)
+        .frame(maxHeight: .infinity)
+        .background(C.surface)
+    }
+}
+
+/// The original's TweenAnimationBuilder (600 ms, Curves.easeOutCubic, no begin value): the first value at once, a change animated.
 struct ProgressRing<Child: View>: View {
     let progress: Double, color: Color, size: CGFloat
     var stroke: CGFloat = 12
     @ViewBuilder let child: Child
     var body: some View {
         ZStack {
-            Canvas { ctx, sz in
-                let r = (min(sz.width, sz.height) - stroke) / 2
-                let c = CGPoint(x: sz.width / 2, y: sz.height / 2)
-                var track = Path()
-                track.addArc(center: c, radius: r, startAngle: .zero, endAngle: .degrees(360), clockwise: false)
-                ctx.stroke(track, with: .color(C.surfaceContainerHighest), lineWidth: stroke)
-                if progress > 0 {
-                    var arc = Path()
-                    arc.addArc(center: c, radius: r, startAngle: .degrees(-90), endAngle: .degrees(-90 + 360 * min(1, max(0, progress))), clockwise: false)
-                    ctx.stroke(arc, with: .color(color), style: StrokeStyle(lineWidth: stroke, lineCap: .round))
-                }
-            }
+            RingArc(progress: 1, stroke: stroke, track: true).stroke(C.surfaceContainerHighest, lineWidth: stroke)
+            RingArc(progress: progress, stroke: stroke)
+                .stroke(color, style: StrokeStyle(lineWidth: stroke, lineCap: .round))
+                .animation(FlutterCurve.easeOutCubic.animation(0.6), value: progress)
             child
         }
         .frame(width: size, height: size)
+    }
+}
+
+/// The ring's path: the full track circle, or the arc from 12 o'clock (empty at 0).
+struct RingArc: Shape {
+    var progress: Double
+    let stroke: CGFloat
+    var track = false
+    var animatableData: Double {
+        get { progress }
+        set { progress = newValue }
+    }
+    func path(in rect: CGRect) -> Path {
+        let r = (min(rect.width, rect.height) - stroke) / 2
+        let c = CGPoint(x: rect.midX, y: rect.midY)
+        var p = Path()
+        if track {
+            p.addArc(center: c, radius: r, startAngle: .zero, endAngle: .degrees(360), clockwise: false)
+        } else if progress > 0 {
+            p.addArc(center: c, radius: r, startAngle: .degrees(-90), endAngle: .degrees(-90 + 360 * min(1, progress)), clockwise: false)
+        }
+        return p
     }
 }
 

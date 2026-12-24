@@ -88,6 +88,26 @@ describe('normalise', () => {
       other: '<ts:9999-99-99T99:99:99.999999Z>',
     });
   });
+  it('masks a timestamp with a space before its offset (Sequelize on SQLite) and keeps that space in the shape', () => {
+    const shape = (v: unknown) =>
+      (normaliseJson({ created: v }, { opts, captured: none }) as { created: unknown }).created;
+    assert.equal(shape('2026-12-24 18:24:32.776 +00:00'), '<ts:9999-99-99 99:99:99.999 +99:99>');
+    assert.equal(shape('2026-12-24 18:24:32 -0530'), '<ts:9999-99-99 99:99:99 -9999>');
+    assert.equal(shape('2026-12-24T18:24:32.776 +00:00'), '<ts:9999-99-99T99:99:99.999 +99:99>');
+    // the space is part of the shape: with and without it are different tokens
+    assert.notEqual(shape('2026-12-24 18:24:32.776 +00:00'), shape('2026-12-24 18:24:32.776+00:00'));
+    // near misses stay values
+    for (const v of [
+      '2026-12-24 18:24:32.776  +00:00',
+      '2026-12-24 18:24:32.776 Z',
+      '2026-12-24 18:24:32.776 ',
+      '2026-12-24 18:24:32.776 +00:00 UTC',
+      '2026-12-24 18:24:32.776 +0',
+      '2026-12-24 18:24:32.776 00:00',
+      'on 2026-12-24 18:24:32.776 +00:00',
+    ])
+      assert.equal(shape(v), v, v);
+  });
   it('keeps the shape of a timestamp: precision, Z against an offset, T against a space, epoch seconds against milliseconds, string against number', () => {
     const shape = (v: unknown) =>
       (normaliseJson({ created_at: v }, { opts, captured: none }) as { created_at: unknown }).created_at;

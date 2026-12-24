@@ -892,8 +892,11 @@ describe('Nuxt', () => {
         '/about',
         '/admin/dashboard',
         '/blog/[...slug]',
+        '/build/status',
         '/dynamic',
         '/old/:id',
+        '/posts/[id]',
+        '/posts/[slug]',
         '/pricing',
         '/settings',
         '/settings/profile',
@@ -906,7 +909,13 @@ describe('Nuxt', () => {
     assert.ok(!d.pages.some((p) => p.file.includes('-draft')));
     assert.equal(page('/users')?.file, 'pages/users/index.vue');
     assert.equal(page('/settings')?.file, 'pages/settings.vue');
-    assert.deepEqual(page('/blog/[...slug]')?.params, [{ name: 'slug', kind: 'catch-all' }]);
+    // Vue Router's /:slug(.*)* also matches zero segments
+    assert.deepEqual(page('/blog/[...slug]')?.params, [{ name: 'slug', kind: 'optional-catch-all' }]);
+    assert.ok(
+      d.warnings.includes(
+        '2 page files give the same route shape: pages/posts/[id].vue, pages/posts/[slug].vue. Vue Router uses the first match.',
+      ),
+    );
     assert.deepEqual(page('/[[lang]]/contact')?.params, [{ name: 'lang', kind: 'optional' }]);
     assert.equal(page('/[[lang]]/contact')?.locale, true);
     assert.deepEqual(
@@ -956,6 +965,7 @@ describe('Nuxt', () => {
       'ANY /api/me',
       'ANY /sitemap.xml',
       'DELETE /api/items/[id]',
+      'GET /.well-known/security.txt',
       'GET /api/files/[...]',
       'GET /api/items',
       'GET /api/items/[id]',

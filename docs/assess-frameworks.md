@@ -55,18 +55,20 @@ routes give the same path and verb (the first is kept; `--requests` skips the se
 
 Detected from `nuxt` (major 3 or later) or `nuxt3` in `package.json`; Nuxt 2 stays with the `nuxt2` detector and is
 not read. Folders: `pages/` (or `app/pages/` in the Nuxt 4 layout, or a plain-string `srcDir`), `server/` (or
-`<srcDir>/server`).
+`<srcDir>/server`). Both folders are read in full (`.well-known`, `build`, `e2e` are URLs there), minus what Nuxt
+ignores by default: `*.test.*`, `*.spec.*`, `*.stories.*`, `*.d.ts` and folders such as `.output` and `.vercel`.
 
 | | What is read |
 | --- | --- |
-| Pages | `pages/**/*.vue` (`.tsx`, `.jsx` too); `index` is the folder route; `[id]`, `[...slug]`, `[[opt]]` (`optional`), mixed segments (`user-[id]`); `(group)` folders dropped; files and folders starting with `-` ignored; `x.client.vue` gives `client` and tag `client-only`, `x.server.vue` tag `server-component` |
+| Pages | `pages/**/*.vue` (`.tsx`, `.jsx` too); `index` is the folder route; `[id]`, `[...slug]` (`optional-catch-all`: Vue Router's `/:slug(.*)*` also matches zero segments), `[[opt]]` (`optional`; the exports give the path with and without it), mixed segments (`user-[id]`); `(group)` folders dropped; files and folders starting with `-` ignored; `x.client.vue` gives `client` and tag `client-only`, `x.server.vue` tag `server-component` |
 | Nesting | `users.vue` next to `users/` wraps its children (listed in their `layouts`); with a `users/index.vue` the index is the `/users` page, without one `users.vue` is |
 | Layouts | `app.vue`, then `layouts/default.vue` or the literal `definePageMeta({ layout: 'x' })` (`layout: false` gives tag `no-layout`), then parent pages |
 | definePageMeta | literal `path` replaces the file route (vue-router syntax, `:id`, `:lang?`, `:rest(.*)*`; tag `custom-path`). A `path` or `layout` that is not a literal is a **warning** with `file:line`; the file route is kept and no layout is listed (tag `layout-unknown`): never a guess |
 | Rendering | `ssr` by default; literal `routeRules` in `nuxt.config` (`prerender: true` gives `ssg`, `ssr: false` gives `client`; exact paths and `/x/**`, the longest match wins); top-level `ssr: false` makes every page `client` |
 | Data | `dataFns`: `useFetch`, `useAsyncData`, `useLazyFetch`, `useLazyAsyncData`, `$fetch` called in the page's `<script>` |
-| API | `server/api/**` (under `/api`) and `server/routes/**` (no prefix); the verb comes from the file suffix (`users.get.ts`, `[id].delete.ts`); a file with no suffix reads `assertMethod`/`isMethod`/`event.method` checks and is `ANY` (`methodsDetected: false`) when there are none. A bare `[...]` is a catch-all param named `_`. One entry per file, so `users.get.ts` and `users.post.ts` are two entries for one route; the OpenAPI export merges them |
+| API | `server/api/**` (under `/api`) and `server/routes/**` (no prefix); the verb comes from the file suffix (`users.get.ts`, `[id].delete.ts`); a file with no suffix reads `assertMethod`/`isMethod`/`event.method` checks and is `ANY` (`methodsDetected: false`) when there are none. A bare `[...]` is a catch-all param named `_` (server catch-alls stay `catch-all`). One entry per file, so `users.get.ts` and `users.post.ts` are two entries for one route; the OpenAPI export merges them |
 | Cross-cutting | the shared scanners plus `requireUserSession`/`getUserSession` and `authorization` headers as auth hints, `readMultipartFormData` as upload, `defineCachedEventHandler` (tag `cached`), `useFetch('/x')` client calls, `NUXT_PUBLIC_*` as public env, `@nuxtjs/i18n` |
+| Warnings | two page files with the same route shape (`posts/[id].vue` and `posts/[slug].vue`); the same verb and route from two server files; non-literal `definePageMeta` values; a `pages:extend` hook |
 
 Not read (out of scope): modules, route and server middleware, Nitro plugins, routes added in a `pages:extend` hook (a
 warning says the hook is there), `server/routes` with `.d.ts`, and `nitro.prerender.routes`. `rwa assess` has no Nuxt

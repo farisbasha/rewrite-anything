@@ -33,6 +33,7 @@ import {
   byEvidence,
   CODE_EXTS,
   listFiles,
+  listTree,
   loadSources,
   manifestLine,
   matchBracket,
@@ -53,6 +54,26 @@ const PAGE_EXTS = ['.vue', '.tsx', '.jsx'];
 const SERVER_EXTS = ['.ts', '.js', '.mjs', '.mts', '.cjs'];
 const VERBS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS', 'CONNECT', 'TRACE'];
 const SUFFIX = new RegExp(`\\.(${VERBS.join('|')})$`, 'i');
+
+/** Nuxt's default `ignore`: tests, specs, stories, type declarations, tool folders. */
+const NUXT_IGNORE =
+  /\.(?:test|spec|stories)\.[cm]?[jt]sx?$|\.d\.[cm]?ts$|(^|\/)\.(?:pnpm-store|vercel|netlify|output|git|cache|data)\//;
+
+/**
+ * Params of a Nuxt page: `[...slug]` becomes `/:slug(.*)*` in Vue Router, which also matches zero segments, so it is
+ * an optional catch-all. (Nitro server routes keep `catch-all`.)
+ */
+export function pageParams(route: string): Param[] {
+  return bracketParams(route).map((p) => (p.kind === 'catch-all' ? { ...p, kind: 'optional-catch-all' } : p));
+}
+
+/** Route with param names removed, so `/[id]` and `/[slug]` compare equal. */
+const routeShape = (route: string): string =>
+  route
+    .replace(/\[\[\.\.\.[^\]]*\]\]|\[\.\.\.[^\]]*\]/g, '[...]')
+    .replace(/\[\[[^\]]*\]\]/g, '[[]]')
+    .replace(/\[[^\].]*\]/g, '[]')
+    .replace(/:\w+(\([^)]*\))?([?*+])?/g, ':$2');
 
 const isDir = (p: string): boolean => {
   try {
@@ -262,11 +283,16 @@ export const nuxt: FrameworkAdapter = {
     if (!routers.length) d.warnings.push(`No ${pagesDir}/ or ${serverDir}/ folder found.`);
 
     const unread: string[] = [];
-    const srcs = loadSources(
-      root,
-      listFiles(root, [...CODE_EXTS, '.mts', '.vue'], undefined, unread),
-      unread,
-    ).map((s) => (s.rel.endsWith('.vue') ? new Src(s.rel, blankHtmlComments(s.raw)) : s));
+    const exts = [...CODE_EXTS, '.mts', '.vue'];
+    // pages/ and server/ are listed in full (`.well-known`, `build`, `e2e` are URLs there), minus what Nuxt itself
+    // ignores by default: test, spec and story files, type declarations and a few tool folders
+    const routeRels = [pagesDir, serverDir]
+      .flatMap((dir) => listTree(root, dir, exts, undefined, unread))
+      .filter((r) => !NUXT_IGNORE.test(r));
+    const rels = [...new Set([...listFiles(root, exts, undefined, unread), ...routeRels])].sort();
+    const srcs = loadSources(root, rels, unread).map((s) =>
+      s.rel.endsWith('.vue') ? new Src(s.rel, blankHtmlComments(s.raw)) : s,
+    );
     const unreadNote = unreadWarning(unread);
     if (unreadNote) d.warnings.push(unreadNote);
     const byRel = new Map(srcs.map((s) => [s.rel, s]));
@@ -297,7 +323,7 @@ export const nuxt: FrameworkAdapter = {
         .map((_, i) => keys.get(dirParts.slice(0, i + 1).join('/'))?.rel)
         .filter((x): x is string => !!x);
       let route = `/${segs.join('/')}`;
-      let params = bracketParams(route);
+      let params = pageParams(route);
       const tags: string[] = [];
       const ranges = scriptRanges(s);
       let layoutName: string | false | undefined = 'default'; // undefined: not readable
@@ -416,6 +442,14 @@ export const nuxt: FrameworkAdapter = {
         });
       }
     }
+    const byShape = new Map<string, string[]>();
+    for (const p of d.pages.filter((x) => !x.special))
+      byShape.set(routeShape(p.route), [...(byShape.get(routeShape(p.route)) ?? []), p.file]);
+    for (const files of byShape.values())
+      if (files.length > 1)
+        d.warnings.push(
+          `${files.length} page files give the same route shape: ${files.join(', ')}. Vue Router uses the first match.`,
+        );
     const seen = new Map<string, string>();
     for (const r of d.apiRoutes)
       for (const m of r.methods) {

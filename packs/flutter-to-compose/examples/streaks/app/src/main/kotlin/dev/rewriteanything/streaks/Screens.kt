@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -406,25 +407,26 @@ private fun NameField(value: String, onChange: (String) -> Unit, error: String?,
 }
 
 /**
- * Each chip's width from the label's fractional width, as Flutter sizes it (rounding each part made chips 1 to 2 px narrower); the
- * 1.2 dp is calibrated: every chip was 3 px narrower than Flutter's with the measured line width alone (run 51532175591).
+ * Each chip's layout width from the label's fractional width, as Flutter sizes it (rounding each part made chips 1 to 2 px narrower).
+ * The painted chip is 1.2 dp wider than that slot (**calibrated**: with the slot alone every chip was 3 px narrower than Flutter's,
+ * run 51532175591; with the slot widened instead the gaps grew 2 to 3 px, run 51538379798), so it overflows the slot evenly.
  */
 @Composable
 private fun chipWidths(labels: List<String>): List<Dp> {
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
     return remember(labels) {
-        with(density) { labels.map { (8.7f + 20.2f + 8f + 16.7f + 1.2f).dp + measurer.measure(it, textStyle(Role.LabelLarge, C.onSurface)).multiParagraph.getLineRight(0).toDp() } }
+        with(density) { labels.map { (8.7f + 20.2f + 8f + 16.7f).dp + measurer.measure(it, textStyle(Role.LabelLarge, C.onSurface)).multiParagraph.getLineRight(0).toDp() } }
     }
 }
 
 /** ChoiceChip with an avatar, as measured on the emulator: 37.7 dp inside a 48 dp tap target, radius 8. */
 @Composable
 private fun Chip(label: String, icon: String, selected: Boolean, width: Dp, onTap: () -> Unit) {
-    Box(Modifier.height(48.dp).label(label).clickable(onClick = onTap), contentAlignment = Alignment.Center) {
+    Box(Modifier.size(width, 48.dp).label(label).clickable(onClick = onTap), contentAlignment = Alignment.Center) {
         Row(
             Modifier
-                .size(width, 37.7.dp)
+                .requiredSize(width + 1.2.dp, 37.7.dp)
                 .clip(RoundedCornerShape(8.dp))
                 .background(if (selected) C.secondaryContainer else C.surface)
                 .then(if (selected) Modifier else Modifier.border(1.dp, C.outlineVariant, RoundedCornerShape(8.dp)))

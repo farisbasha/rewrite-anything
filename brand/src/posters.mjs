@@ -190,6 +190,7 @@ export const KINDS = [
       { from: 'mongoose', fromLabel: 'Mongoose', to: ['prisma'], toLabels: ['Prisma'], packs: ['mongoose-to-prisma'] },
       { from: 'prisma', fromLabel: 'Prisma 7', to: ['prisma'], toLabels: ['Prisma 8'], packs: ['prisma7-to-prisma8'] },
       { from: 'sequelize', fromLabel: 'Sequelize', to: ['drizzle'], toLabels: ['Drizzle'], packs: ['sequelize-to-drizzle'] },
+      { from: 'typeorm', fromLabel: 'TypeORM', to: ['prisma'], toLabels: ['Prisma 8'], packs: ['typeorm-to-prisma'] },
     ],
   },
   {
@@ -336,6 +337,7 @@ const OVERVIEW_LABELS = {
   // the catalogue's framework ids are lower case; the overview shows the library names
   'mongoose-to-prisma': { from: 'Mongoose', to: 'Prisma' },
   'sequelize-to-drizzle': { from: 'Sequelize', to: 'Drizzle' },
+  'typeorm-to-prisma': { from: 'TypeORM', to: 'Prisma 8' },
   // both sides are Prisma: the names say which major
   'prisma7-to-prisma8': { from: 'Prisma 7', to: 'Prisma 8' },
 };
@@ -353,7 +355,12 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
       [['Backend, to Rust and Go', ['express-to-axum', 'spring-to-axum', 'django-to-axum', 'flask-to-axum', 'laravel-to-axum', 'rails-to-axum', 'fastapi-to-axum', 'express-to-go', 'spring-to-go', 'laravel-to-go', 'django-to-go', 'rails-to-go']]],
     ],
     [
-      [['Web frontend, upgrades', ['vue2-to-vue3', 'vue-options-to-composition', 'class-components-to-hooks', 'styled-components-to-tailwind', 'redux-to-zustand', 'cra-to-vite', 'react-vite-to-nextjs', 'gatsby-to-nextjs', 'gatsby-to-astro', 'nuxt2-to-nuxt3', 'remix-to-react-router7']]],
+      // every column of both grid rows is full (a fourteenth row would not fit): typeorm-to-prisma takes a list of its own under the
+      // eleven web upgrades, which makes that column thirteen rows, as tall as the Mobile one
+      [
+        ['Web frontend, upgrades', ['vue2-to-vue3', 'vue-options-to-composition', 'class-components-to-hooks', 'styled-components-to-tailwind', 'redux-to-zustand', 'cra-to-vite', 'react-vite-to-nextjs', 'gatsby-to-nextjs', 'gatsby-to-astro', 'nuxt2-to-nuxt3', 'remix-to-react-router7']],
+        ['Backend, data layer', ['typeorm-to-prisma']],
+      ],
       [
         ['Backend, other languages', ['django-to-express', 'django-to-fastapi', 'flask-to-fastapi', 'laravel-to-express', 'spring-to-nestjs', 'rails-to-express']],
         ['Full-stack and CMS', ['nextjs-to-laravel', 'symfony-to-laravel', 'wordpress-to-nextjs', 'wordpress-to-laravel', 'codeigniter-to-laravel']],

@@ -6,7 +6,7 @@ ledger run [51642681488](https://github.com/farisbasha/rewrite-anything/actions/
 
 ## Result
 
-Ledger run [51642681488](https://github.com/farisbasha/rewrite-anything/actions/runs/51642681488) of `ios-proof.yml` from `main`, 24 Dec 2026 (the same numbers as branch run 51551690251):
+Ledger run [51642681488](https://github.com/farisbasha/rewrite-anything/actions/runs/51642681488) of `ios-proof.yml` from `main`, 24 Dec 2026 (the same scores as branch run 51551690251; this run also measured its own noise floor):
 hosted simulator (iPhone 16, iOS 26.5, scale 3, light mode, first viewport). Original: Streaks (lenivalestevao/flutter-habit-tracker
 at `1a7bcfa0`, Flutter 3.50.3), built by `examples/streaks-expo/original/build-original-ios.sh`. Port:
 [`examples/streaks`](../examples/streaks), built with `swiftc` (`build.sh`, no Xcode project). Default thresholds (ink match ≥ 98.5 %,
@@ -21,7 +21,7 @@ largest cluster ≤ 150 px², frames within 2 pt).
 Report (schema v0, the ledger entry's report): [`proof-report.v0.json`](proof-report.v0.json).
 
 3 of 3 registered screens pass (stats is not registered on iOS, see PREREG). Noise floor of the original: 100 % ink match between
-three captures of every screen (run 51542643597, the same port but for the switch fix), so the default thresholds stand. The first run
+three captures of every screen, measured in this run, so the default thresholds stand. The first run
 scored 98.03 / 95.15 / 99.05 % (run 51522748697); what changed in between is in [PORT-LOG.md](PORT-LOG.md). Planted defects:
 [DEFECTS.md](DEFECTS.md).
 

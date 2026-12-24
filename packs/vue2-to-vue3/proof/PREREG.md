@@ -162,3 +162,13 @@ it is an effect of the capture's clock, not of the port.
 Change: the flow gets `"clock": "running"`, the option the driver has for applications whose behaviour depends on time passing
 (docs/web-proofs.md). The clock still starts at the same moment (2 March 2026 09:00 UTC). No state, action, wait, threshold,
 comparator or mock changed. The noise floor is measured again on the next run. Every result before this amendment is kept.
+
+24 December 2026, before the next proof and defect runs: the flow file gets `"timeouts": "no-wait"` (added to the capture in #1101).
+Why: since #683 (18 December) a capture waits for the page's own timeouts of up to 5 s after each action, on both sides, so a toast
+that removes itself after its duration is gone from every capture and never compared. That is why planted defect
+`toast-route-watch-dropped` (the toast list no longer empties itself on a route change) went from caught in the local run to missed on
+the hosted runner (DEFECTS.md). #683 waits because a native capture cannot be taken inside such a timer; both sides of this proof are
+web pages captured by the same driver, so the reason does not apply. With the option both sides are captured two frames and 120 ms
+after each action, as before #683. Affects what `home-toast-navigate` and any other state with a toast show, on both sides. No state,
+action, wait, threshold, comparator, mock or defect changed. If the noise floor of either side is no longer zero with it, the option
+is taken out again and this amendment says so. Every result before this amendment is kept.

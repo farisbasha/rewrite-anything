@@ -30,6 +30,9 @@ hosted branch runs of `ios-proof.yml` (iPhone 16, iOS 26.5, scale 3) and a launc
 - Run 51542643597: switches still at the tile's frame. The tile's `onTapGesture` sat on the row, which made the row one element that
   took the switch's value. The tap now sits on a background behind the row (run 51551690251: today 98.7 %, habit 99.42 %,
   new 99.05 %, all pass).
+- Defect run 51556933410: 7 of 10 caught; d9 and d10 missed against the prediction. d9: the heatmap card's label was a fixed
+  string next to its title, so a changed title changed only glyphs. d10: the keyboard covers the goal segments on iOS. Neither defect
+  was changed after the run (`DEFECTS.md`).
 - Stats is not registered on iOS (PREREG): the original builds for the simulator only in debug mode, where `MiniBars` paints an
   overflow stripe on its tallest bars that a release build does not.
 
@@ -44,3 +47,4 @@ hosted branch runs of `ios-proof.yml` (iPhone 16, iOS 26.5, scale 3) and a launc
 ## Not turned into rules
 
 - Stats on iOS: a debug-build artefact of this original, not of SwiftUI.
+- The fixed heatmap label (d9): kept as it was when the defects were registered; a label that follows the title would be the better port.

@@ -319,7 +319,7 @@
             },
             {
               "var": "rec_last",
-              "from": "body.data[3].id"
+              "from": "body.data[2].id"
             }
           ]
         },
@@ -342,19 +342,25 @@
           "path": "/api/records?size=2;page=2"
         },
         {
-          "id": "records/29-size-abc",
+          "id": "records/29-path-semicolon",
+          "area": "records",
+          "method": "GET",
+          "path": "/api/records;size=2&page=2"
+        },
+        {
+          "id": "records/30-size-abc",
           "area": "records",
           "method": "GET",
           "path": "/api/records?size=abc"
         },
         {
-          "id": "records/30-page-0",
+          "id": "records/31-page-0",
           "area": "records",
           "method": "GET",
           "path": "/api/records?size=2&page=0"
         },
         {
-          "id": "records/31-edit",
+          "id": "records/32-edit",
           "area": "records",
           "method": "POST",
           "path": "/api/records",
@@ -372,7 +378,7 @@
           }
         },
         {
-          "id": "records/32-delete-one",
+          "id": "records/33-delete-one",
           "area": "records",
           "method": "DELETE",
           "path": "/api/records",
@@ -381,7 +387,7 @@
           }
         },
         {
-          "id": "records/33-delete-empty-json",
+          "id": "records/34-delete-empty-json",
           "area": "records",
           "method": "DELETE",
           "path": "/api/records",
@@ -389,7 +395,7 @@
           "contentType": "application/json"
         },
         {
-          "id": "records/34-delete-unknown",
+          "id": "records/35-delete-unknown",
           "area": "records",
           "method": "DELETE",
           "path": "/api/records",
@@ -398,13 +404,13 @@
           }
         },
         {
-          "id": "records/35-list-after",
+          "id": "records/36-list-after",
           "area": "records",
           "method": "GET",
           "path": "/api/records"
         },
         {
-          "id": "insights/36-create",
+          "id": "insights/37-create",
           "area": "insights",
           "method": "POST",
           "path": "/api/insights",
@@ -421,7 +427,7 @@
           ]
         },
         {
-          "id": "insights/37-create-xml",
+          "id": "insights/38-create-xml",
           "area": "insights",
           "method": "POST",
           "path": "/api/insights",
@@ -429,7 +435,7 @@
           "contentType": "application/xml"
         },
         {
-          "id": "insights/38-create-no-title",
+          "id": "insights/39-create-no-title",
           "area": "insights",
           "method": "POST",
           "path": "/api/insights",
@@ -438,37 +444,37 @@
           }
         },
         {
-          "id": "insights/39-list",
+          "id": "insights/40-list",
           "area": "insights",
           "method": "GET",
           "path": "/api/insights"
         },
         {
-          "id": "insights/40-range",
+          "id": "insights/41-range",
           "area": "insights",
           "method": "GET",
           "path": "/api/insights?startDate=2000-01-01&endDate=2100-01-01&size=1"
         },
         {
-          "id": "insights/41-range-semicolon",
+          "id": "insights/42-range-semicolon",
           "area": "insights",
           "method": "GET",
           "path": "/api/insights?startDate=2000-01-01;endDate=2001-01-01"
         },
         {
-          "id": "insights/42-calendar-no-dates",
+          "id": "insights/43-calendar-no-dates",
           "area": "insights",
           "method": "GET",
           "path": "/api/insights/calendar"
         },
         {
-          "id": "insights/43-calendar-range",
+          "id": "insights/44-calendar-range",
           "area": "insights",
           "method": "GET",
           "path": "/api/insights/calendar?startDate=2000-01-01&endDate=2100-12-31"
         },
         {
-          "id": "insights/44-update",
+          "id": "insights/45-update",
           "area": "insights",
           "method": "PUT",
           "path": "/api/insights",
@@ -480,7 +486,7 @@
           }
         },
         {
-          "id": "insights/45-delete",
+          "id": "insights/46-delete",
           "area": "insights",
           "method": "DELETE",
           "path": "/api/insights",
@@ -489,7 +495,7 @@
           }
         },
         {
-          "id": "insights/46-delete-empty-json",
+          "id": "insights/47-delete-empty-json",
           "area": "insights",
           "method": "DELETE",
           "path": "/api/insights",
@@ -497,13 +503,13 @@
           "contentType": "application/json"
         },
         {
-          "id": "insights/47-list-after",
+          "id": "insights/48-list-after",
           "area": "insights",
           "method": "GET",
           "path": "/api/insights"
         },
         {
-          "id": "goals/48-create",
+          "id": "goals/49-create",
           "area": "goals",
           "method": "POST",
           "path": "/api/goals",
@@ -521,7 +527,7 @@
           ]
         },
         {
-          "id": "goals/49-create-second",
+          "id": "goals/50-create-second",
           "area": "goals",
           "method": "POST",
           "path": "/api/goals",
@@ -538,7 +544,7 @@
           ]
         },
         {
-          "id": "goals/50-create-no-name",
+          "id": "goals/51-create-no-name",
           "area": "goals",
           "method": "POST",
           "path": "/api/goals",
@@ -547,7 +553,7 @@
           }
         },
         {
-          "id": "goals/51-create-negative",
+          "id": "goals/52-create-negative",
           "area": "goals",
           "method": "POST",
           "path": "/api/goals",
@@ -557,7 +563,7 @@
           }
         },
         {
-          "id": "goals/52-create-bad-deadline",
+          "id": "goals/53-create-bad-deadline",
           "area": "goals",
           "method": "POST",
           "path": "/api/goals",
@@ -568,13 +574,13 @@
           }
         },
         {
-          "id": "goals/53-list",
+          "id": "goals/54-list",
           "area": "goals",
           "method": "GET",
           "path": "/api/goals"
         },
         {
-          "id": "goals/54-update-amount",
+          "id": "goals/55-update-amount",
           "area": "goals",
           "method": "PUT",
           "path": "/api/goals",
@@ -585,7 +591,7 @@
           }
         },
         {
-          "id": "goals/55-update-bad-deadline",
+          "id": "goals/56-update-bad-deadline",
           "area": "goals",
           "method": "PUT",
           "path": "/api/goals",
@@ -595,7 +601,7 @@
           }
         },
         {
-          "id": "goals/56-delete",
+          "id": "goals/57-delete",
           "area": "goals",
           "method": "DELETE",
           "path": "/api/goals",
@@ -604,7 +610,7 @@
           }
         },
         {
-          "id": "goals/57-delete-empty-json",
+          "id": "goals/58-delete-empty-json",
           "area": "goals",
           "method": "DELETE",
           "path": "/api/goals",
@@ -612,19 +618,19 @@
           "contentType": "application/json"
         },
         {
-          "id": "goals/58-list-after",
+          "id": "goals/59-list-after",
           "area": "goals",
           "method": "GET",
           "path": "/api/goals"
         },
         {
-          "id": "currencies/59-list-active-empty",
+          "id": "currencies/60-list-active-empty",
           "area": "currencies",
           "method": "GET",
           "path": "/api/currencies"
         },
         {
-          "id": "currencies/60-create",
+          "id": "currencies/61-create",
           "area": "currencies",
           "method": "POST",
           "path": "/api/currencies",
@@ -642,7 +648,7 @@
           ]
         },
         {
-          "id": "currencies/61-create-inactive",
+          "id": "currencies/62-create-inactive",
           "area": "currencies",
           "method": "POST",
           "path": "/api/currencies",
@@ -659,7 +665,7 @@
           ]
         },
         {
-          "id": "currencies/62-create-duplicate",
+          "id": "currencies/63-create-duplicate",
           "area": "currencies",
           "method": "POST",
           "path": "/api/currencies",
@@ -669,7 +675,7 @@
           }
         },
         {
-          "id": "currencies/63-create-system-code",
+          "id": "currencies/64-create-system-code",
           "area": "currencies",
           "method": "POST",
           "path": "/api/currencies",
@@ -679,7 +685,7 @@
           }
         },
         {
-          "id": "currencies/64-create-no-symbol",
+          "id": "currencies/65-create-no-symbol",
           "area": "currencies",
           "method": "POST",
           "path": "/api/currencies",
@@ -688,19 +694,19 @@
           }
         },
         {
-          "id": "currencies/65-list-active",
+          "id": "currencies/66-list-active",
           "area": "currencies",
           "method": "GET",
           "path": "/api/currencies"
         },
         {
-          "id": "currencies/66-list-all",
+          "id": "currencies/67-list-all",
           "area": "currencies",
           "method": "GET",
           "path": "/api/currencies/all"
         },
         {
-          "id": "currencies/67-update",
+          "id": "currencies/68-update",
           "area": "currencies",
           "method": "PUT",
           "path": "/api/currencies/{{cur_id}}",
@@ -710,7 +716,7 @@
           }
         },
         {
-          "id": "currencies/68-update-unknown",
+          "id": "currencies/69-update-unknown",
           "area": "currencies",
           "method": "PUT",
           "path": "/api/currencies/99999",
@@ -719,7 +725,7 @@
           }
         },
         {
-          "id": "currencies/69-update-to-system-code",
+          "id": "currencies/70-update-to-system-code",
           "area": "currencies",
           "method": "PUT",
           "path": "/api/currencies/{{cur_id}}",
@@ -728,31 +734,31 @@
           }
         },
         {
-          "id": "currencies/70-delete",
+          "id": "currencies/71-delete",
           "area": "currencies",
           "method": "DELETE",
           "path": "/api/currencies/{{cur2_id}}"
         },
         {
-          "id": "currencies/71-delete-unknown",
+          "id": "currencies/72-delete-unknown",
           "area": "currencies",
           "method": "DELETE",
           "path": "/api/currencies/99999"
         },
         {
-          "id": "currencies/72-list-all-after",
+          "id": "currencies/73-list-all-after",
           "area": "currencies",
           "method": "GET",
           "path": "/api/currencies/all"
         },
         {
-          "id": "settings/73-read",
+          "id": "settings/74-read",
           "area": "settings",
           "method": "GET",
           "path": "/api/settings"
         },
         {
-          "id": "settings/74-change",
+          "id": "settings/75-change",
           "area": "settings",
           "method": "PUT",
           "path": "/api/settings",
@@ -763,13 +769,13 @@
           }
         },
         {
-          "id": "settings/75-read-after",
+          "id": "settings/76-read-after",
           "area": "settings",
           "method": "GET",
           "path": "/api/settings"
         },
         {
-          "id": "settings/76-not-json",
+          "id": "settings/77-not-json",
           "area": "settings",
           "method": "PUT",
           "path": "/api/settings",
@@ -777,7 +783,7 @@
           "contentType": "application/json"
         },
         {
-          "id": "settings/77-temperature-text",
+          "id": "settings/78-temperature-text",
           "area": "settings",
           "method": "PUT",
           "path": "/api/settings",
@@ -786,13 +792,13 @@
           }
         },
         {
-          "id": "backup/78-export",
+          "id": "backup/79-export",
           "area": "backup",
           "method": "GET",
           "path": "/api/backup/export"
         },
         {
-          "id": "backup/79-import-not-a-backup",
+          "id": "backup/80-import-not-a-backup",
           "area": "backup",
           "method": "POST",
           "path": "/api/backup/import",
@@ -801,7 +807,7 @@
           }
         },
         {
-          "id": "backup/80-import",
+          "id": "backup/81-import",
           "area": "backup",
           "method": "POST",
           "path": "/api/backup/import",
@@ -856,7 +862,7 @@
           }
         },
         {
-          "id": "backup/81-import-again",
+          "id": "backup/82-import-again",
           "area": "backup",
           "method": "POST",
           "path": "/api/backup/import",
@@ -911,7 +917,7 @@
           }
         },
         {
-          "id": "backup/82-import-multipart",
+          "id": "backup/83-import-multipart",
           "area": "backup",
           "method": "POST",
           "path": "/api/backup/import",
@@ -927,13 +933,13 @@
           }
         },
         {
-          "id": "backup/83-export-after",
+          "id": "backup/84-export-after",
           "area": "backup",
           "method": "GET",
           "path": "/api/backup/export"
         },
         {
-          "id": "advice/84-no-settings",
+          "id": "advice/85-no-settings",
           "area": "advice",
           "method": "POST",
           "path": "/api/generate-advice",
@@ -942,7 +948,7 @@
           }
         },
         {
-          "id": "advice/85-no-key",
+          "id": "advice/86-no-key",
           "area": "advice",
           "method": "POST",
           "path": "/api/generate-advice",
@@ -954,7 +960,7 @@
           }
         },
         {
-          "id": "advice/86-no-prompt",
+          "id": "advice/87-no-prompt",
           "area": "advice",
           "method": "POST",
           "path": "/api/generate-advice",
@@ -966,7 +972,7 @@
           }
         },
         {
-          "id": "access/87-assets-without-cookie",
+          "id": "access/88-assets-without-cookie",
           "area": "access",
           "method": "GET",
           "path": "/api/assets",
@@ -975,7 +981,7 @@
           }
         },
         {
-          "id": "access/88-records-without-cookie",
+          "id": "access/89-records-without-cookie",
           "area": "access",
           "method": "GET",
           "path": "/api/records?size=1",
@@ -984,7 +990,7 @@
           }
         },
         {
-          "id": "access/89-settings-without-cookie",
+          "id": "access/90-settings-without-cookie",
           "area": "access",
           "method": "GET",
           "path": "/api/settings",
@@ -993,7 +999,7 @@
           }
         },
         {
-          "id": "access/90-check-without-cookie",
+          "id": "access/91-check-without-cookie",
           "area": "access",
           "method": "GET",
           "path": "/api/password/check",
@@ -1002,7 +1008,7 @@
           }
         },
         {
-          "id": "access/91-heart-without-cookie",
+          "id": "access/92-heart-without-cookie",
           "area": "access",
           "method": "GET",
           "path": "/api/heart",
@@ -1011,7 +1017,7 @@
           }
         },
         {
-          "id": "access/92-garbage-cookie",
+          "id": "access/93-garbage-cookie",
           "area": "access",
           "method": "GET",
           "path": "/api/goals",
@@ -1020,73 +1026,73 @@
           }
         },
         {
-          "id": "http/93-heart",
+          "id": "http/94-heart",
           "area": "http",
           "method": "GET",
           "path": "/api/heart"
         },
         {
-          "id": "http/94-unknown-api-path",
+          "id": "http/95-unknown-api-path",
           "area": "http",
           "method": "GET",
           "path": "/api/nothing-here"
         },
         {
-          "id": "http/95-root",
+          "id": "http/96-root",
           "area": "http",
           "method": "GET",
           "path": "/"
         },
         {
-          "id": "http/96-robots",
+          "id": "http/97-robots",
           "area": "http",
           "method": "GET",
           "path": "/robots.txt"
         },
         {
-          "id": "http/97-script",
+          "id": "http/98-script",
           "area": "http",
           "method": "GET",
           "path": "/assets/app.js"
         },
         {
-          "id": "http/98-dotfile",
+          "id": "http/99-dotfile",
           "area": "http",
           "method": "GET",
           "path": "/.well-known/security.txt"
         },
         {
-          "id": "http/99-unknown-page",
+          "id": "http/100-unknown-page",
           "area": "http",
           "method": "GET",
           "path": "/goals/2027"
         },
         {
-          "id": "http/100-head-heart",
+          "id": "http/101-head-heart",
           "area": "http",
           "method": "HEAD",
           "path": "/api/heart"
         },
         {
-          "id": "http/101-options-heart",
+          "id": "http/102-options-heart",
           "area": "http",
           "method": "OPTIONS",
           "path": "/api/heart"
         },
         {
-          "id": "http/102-propfind-root",
+          "id": "http/103-propfind-root",
           "area": "http",
           "method": "PROPFIND",
           "path": "/"
         },
         {
-          "id": "http/103-mkcol-api",
+          "id": "http/104-mkcol-api",
           "area": "http",
           "method": "MKCOL",
           "path": "/api/heart"
         },
         {
-          "id": "http/104-text-plain-post",
+          "id": "http/105-text-plain-post",
           "area": "http",
           "method": "POST",
           "path": "/api/goals",
@@ -1094,7 +1100,7 @@
           "contentType": "text/plain"
         },
         {
-          "id": "http/105-malformed-json",
+          "id": "http/106-malformed-json",
           "area": "http",
           "method": "POST",
           "path": "/api/goals",
@@ -1102,40 +1108,69 @@
           "contentType": "application/json"
         },
         {
-          "id": "http/106-upper-case-path",
+          "id": "http/107-upper-case-path",
           "area": "http",
           "method": "GET",
           "path": "/API/HEART"
         },
         {
-          "id": "http/107-double-slash",
+          "id": "http/108-double-slash",
           "area": "http",
           "method": "GET",
           "path": "//api/heart"
         },
         {
-          "id": "http/108-query-semicolon-heart",
+          "id": "http/109-query-semicolon-heart",
           "area": "http",
           "method": "GET",
           "path": "/api/heart?a=1;b=2"
         },
         {
-          "id": "reset/109-reset",
+          "id": "http/110-path-semicolon-heart",
+          "area": "http",
+          "method": "GET",
+          "path": "/api/heart;a=1"
+        },
+        {
+          "id": "reset/111-reset",
           "area": "reset",
           "method": "POST",
           "path": "/api/reset"
         },
         {
-          "id": "reset/110-assets-after-reset",
+          "id": "reset/112-assets-after-reset",
           "area": "reset",
           "method": "GET",
           "path": "/api/assets"
         },
         {
-          "id": "reset/111-records-after-reset",
+          "id": "reset/113-records-after-reset",
           "area": "reset",
           "method": "GET",
           "path": "/api/records"
+        },
+        {
+          "id": "reset/114-create-after-reset",
+          "area": "reset",
+          "method": "POST",
+          "path": "/api/assets",
+          "json": {
+            "type": "cash",
+            "alias": "Cash",
+            "amount": 1200.5,
+            "currency": "USD",
+            "note": "wallet",
+            "datetime": "2026-12-01",
+            "risk": "LOW",
+            "liquidity": "GOOD",
+            "tags": "daily"
+          }
+        },
+        {
+          "id": "reset/115-assets-after-create",
+          "area": "reset",
+          "method": "GET",
+          "path": "/api/assets"
         }
       ]
     }
@@ -1156,6 +1191,21 @@
   "timeoutMs": 20000,
   "determinism": {
     "runId": "r1"
+  },
+  "normalise": {
+    "body": {
+      "mask": [
+        "data.assets[].created",
+        "data.assets[].updated",
+        "data.records[].created",
+        "data.insights[].created",
+        "data.insights[].updated",
+        "data.goals[].created",
+        "data.goals[].updated",
+        "data.customCurrencies[].createdAt",
+        "data.customCurrencies[].updatedAt"
+      ]
+    }
   },
   "db": {
     "logical": {

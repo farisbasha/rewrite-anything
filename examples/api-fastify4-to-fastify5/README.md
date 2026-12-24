@@ -12,11 +12,12 @@ No run of the port yet: the pre-registration ([PREREG.md](../../packs/fastify4-t
 
 ## What is compared
 
-[fastify4-vs-fastify5.api.json](fastify4-vs-fastify5.api.json): 111 requests in twelve groups (password, assets, records,
+[fastify4-vs-fastify5.api.json](fastify4-vs-fastify5.api.json): 115 requests in twelve groups (password, assets, records,
 insights, goals, currencies, settings, backup, advice, access, http, reset). The first request sets the access password and
 captures the session cookie; the config sends it with every later request unless a request sets its own `Cookie`. Up to 6
 generated probes per endpoint, the access matrix of the GET routes (anonymous), and eight tables read from each side's SQLite
-file after the run. No mask, normaliser, ignore or waiver.
+file after the run. No waiver, ignore or extra normaliser; one `mask`, for the nine timestamp values of the backup export
+(Sequelize's SQLite shape, which the timestamp normaliser does not read; PREREG amendment 2).
 
 Each side runs in its own container with the database on tmpfs, so a reset is a fresh container. `rig/public/` stands in for
 the client build, which is not in the repository; both sides serve the same files from it.

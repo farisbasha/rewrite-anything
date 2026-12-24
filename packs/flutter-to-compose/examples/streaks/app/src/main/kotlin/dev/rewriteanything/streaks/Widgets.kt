@@ -5,6 +5,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -35,6 +36,8 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role as SemRole
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -44,7 +47,13 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.constrainHeight
+import androidx.compose.ui.unit.constrainWidth
+import androidx.compose.ui.unit.offset
+import kotlin.math.ceil
+import kotlin.math.floor
 import androidx.compose.ui.unit.dp
 
 // lib/core/widgets.dart and lib/core/charts.dart, plus the Material 3 pieces the screens use, sized as Flutter 3.50.3 sizes them.
@@ -52,6 +61,39 @@ import androidx.compose.ui.unit.dp
 
 /** A node with one merged label, as Flutter's semantics tree reports it (children's text joined with "\n"). */
 fun Modifier.label(text: String): Modifier = clearAndSetSemantics { contentDescription = text }
+
+/**
+ * Padding placed where Flutter's fractional layout lands. Flutter keeps 20 dp (52.5 px at 2.625) fractional and the content it
+ * paints falls on the lower pixel; Compose rounds each padding half up (53 px), so everything after it sat 1 px right or below.
+ * Start and top are floored, end and bottom ceiled, so a box between two 52.5 px paddings keeps Flutter's width.
+ */
+fun Modifier.flutterPadding(start: Dp = 0.dp, top: Dp = 0.dp, end: Dp = 0.dp, bottom: Dp = 0.dp): Modifier = layout { m, c ->
+    val l = floor(start.toPx()).toInt()
+    val t = floor(top.toPx()).toInt()
+    val h = l + ceil(end.toPx()).toInt()
+    val v = t + ceil(bottom.toPx()).toInt()
+    val p = m.measure(c.offset(-h, -v))
+    layout(c.constrainWidth(p.width + h), c.constrainHeight(p.height + v)) { p.place(l, t) }
+}
+
+/** A Flutter height in whole pixels, floored: 132 dp is 346.5 px, which Flutter's next sibling starts after, and Compose rounds up. */
+@Composable
+fun Dp.floored(): Dp = with(LocalDensity.current) { floor(toPx()).toDp() }
+
+/**
+ * Column spacing as Flutter accumulates it: each child starts at the rounded sum of the sizes and fractional gaps before it
+ * (10 dp is 26.25 px), not at a sum of gaps each rounded to 26 px.
+ */
+fun flutterSpacedBy(space: Dp): Arrangement.Vertical = object : Arrangement.Vertical {
+    override val spacing = space
+    override fun Density.arrange(totalSize: Int, sizes: IntArray, outPositions: IntArray) {
+        var y = 0f
+        sizes.forEachIndexed { i, s ->
+            outPositions[i] = Math.round(y)
+            y += s + space.toPx()
+        }
+    }
+}
 
 /** Card: elevation 0, radius 20, margin 0, surfaceContainerLow (the original's CardTheme). */
 @Composable

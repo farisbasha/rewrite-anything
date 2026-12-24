@@ -97,14 +97,14 @@ fun TodayScreen(store: HabitStore, nav: Nav, top: Dp) {
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
             LargeAppBar(top, if (isToday) "Today" else dateLong(day))
-            Box(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp)) { Summary(store, day) }
-            Box(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 16.dp)) { WeekStrip(store, day) { selected = it } }
+            Box(Modifier.flutterPadding(start = 20.dp, end = 20.dp, bottom = 12.dp)) { Summary(store, day) }
+            Box(Modifier.flutterPadding(start = 20.dp, end = 20.dp, bottom = 16.dp)) { WeekStrip(store, day) { selected = it } }
             if (habits.isEmpty()) {
                 Box(Modifier.fillMaxWidth().padding(top = 80.dp), contentAlignment = Alignment.Center) {
                     Txt("No habits yet. Tap \"New habit\".", Role.BodyMedium, C.onSurface)
                 }
             } else {
-                Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(Modifier.flutterPadding(start = 20.dp, end = 20.dp), verticalArrangement = flutterSpacedBy(10.dp)) {
                     for (h in habits) HabitTile(store, h, day) { nav.habit = h.id }
                 }
             }
@@ -129,7 +129,7 @@ private fun Summary(store: HabitStore, day: LocalDate) {
     }
     Card(Modifier.fillMaxWidth().label("$percent%\n$done of $total done\n$message"), color = C.primaryContainer) {
         // 20 + 92 + 20, fixed for the same pixel rounding as the habit tile
-        Row(Modifier.height(132.dp).padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.height(132.dp.floored()).padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
             ProgressRing(progress, C.primary, 92.dp) {
                 Txt("$percent%", Role.TitleMedium, C.onPrimaryContainer, weight = 800)
             }
@@ -248,7 +248,7 @@ fun HabitScreen(store: HabitStore, id: String, top: Dp, onBack: () -> Unit) {
         }
         val goal = "Goal: ${if (habit.goalDays == 7) "every day" else "${habit.goalDays} days a week"}"
         val start = store.weekStart
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, bottom = 32.dp)) {
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).flutterPadding(start = 20.dp, end = 20.dp, bottom = 32.dp)) {
             Row(Modifier.fillMaxWidth().label("${habit.name}\n$goal"), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(56.dp).clip(RoundedCornerShape(18.dp)).background(habit.color.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {
                     Icon(habit.icon.icon, habit.color, size = 30.dp)
@@ -406,10 +406,11 @@ private fun NameField(value: String, onChange: (String) -> Unit, error: String?,
 /** ChoiceChip with an avatar, as measured on the emulator: 37.7 dp inside a 48 dp tap target, radius 8. */
 @Composable
 private fun Chip(label: String, icon: String, selected: Boolean, onTap: () -> Unit) {
-    // the chip's width from the label's fractional width, as Flutter sizes it: rounding each part to whole pixels made chips 1 to 2 px narrower
+    // the chip's width from the label's fractional width, as Flutter sizes it (rounding each part made chips 1 to 2 px narrower); the
+    // 1.2 dp is calibrated: Run and Code were both 1.2 dp narrower than Flutter's with the measured line width alone (run 51524942501)
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
-    val width = remember(label) { with(density) { (8.7f + 20.2f + 8f + 16.7f).dp + measurer.measure(label, textStyle(Role.LabelLarge, C.onSurface)).multiParagraph.getLineRight(0).toDp() } }
+    val width = remember(label) { with(density) { (8.7f + 20.2f + 8f + 16.7f + 1.2f).dp + measurer.measure(label, textStyle(Role.LabelLarge, C.onSurface)).multiParagraph.getLineRight(0).toDp() } }
     Box(Modifier.height(48.dp).label(label).clickable(onClick = onTap), contentAlignment = Alignment.Center) {
         Row(
             Modifier

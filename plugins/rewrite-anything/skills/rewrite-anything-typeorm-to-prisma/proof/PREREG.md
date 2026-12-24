@@ -186,3 +186,10 @@ Amendment 4 is made after the first defect run and before the scored one.
    than first written, before any scored run: `eager-relations-lost` in the row mapper (dropping `.include()` does not
    compile, because the read's result type then lacks `role` and `status`) and `updated-at-not-set` as an update
    without the `updatedAt` column (the callback form does not compile without it).
+5. 24 Dec 2026, port dependencies. Dependabot's in-range security updates for the port are folded into one change:
+   handlebars 4.7.9 to 4.7.10, @nestjs/config 4.0.3 to 4.0.4, @nestjs/swagger 11.2.6 to 11.4.8 and lodash 4.17.23 to
+   4.18.1 (with the lock file changes those bring). The port then no longer has the original's exact pins for these
+   four; nothing in the data layer changes. Kept out: majors (nodemailer 8 to 10, release-it 19 to 21 with the undici
+   and basic-ftp fixes it carries) and mongoose 9.4.1 to 9.13.6, which the original pins and still loads on PostgreSQL
+   (the document persistence of the boilerplate stays in the port, as it is in the original). The criteria and
+   predictions are unchanged; the change is kept only if a branch proof gives the same numbers.

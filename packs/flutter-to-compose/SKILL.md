@@ -39,3 +39,4 @@ Ids are short; the full id is `flutter-to-compose/<id>`. Cite them in your mappi
 | [checklists/per-unit.md](checklists/per-unit.md) | port, fix | all | `per-unit.*` (4) |
 | [checklists/pre-port.md](checklists/pre-port.md) | plan, scaffold | all | `pre-port.*` (3) |
 | [mappings/concepts.md](mappings/concepts.md) | port, fix | all | `routing.*` (1) |
+| [mappings/measured.md](mappings/measured.md) | port, fix | all | `layout.*` (3), `text.*` (2), `a11y.*` (1), `input.*` (1), `widgets.*` (1) |

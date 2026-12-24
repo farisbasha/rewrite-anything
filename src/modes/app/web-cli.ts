@@ -17,8 +17,7 @@ import { inkRects, sampleStyles, type TextBoxMode, textBoxMode } from './structu
 import type { ElementTree } from './structural/types.js';
 import {
   loadBudgetOverride,
-  measurePixelNoise,
-  measurePixelNoiseLocal,
+  measurePixelNoiseAll,
   type PixelBudget,
   resolvePixelBudget,
 } from './web-budget.js';
@@ -388,8 +387,10 @@ function pixelCommand(refDir: string, candDir: string, flags: CompareFlags): num
     const noiseDiffPx: number[] = [];
     const noiseLocalInkMatch: number[] = [];
     for (const [a, b] of pairs) {
-      noiseDiffPx.push(...measurePixelNoise(a, b, device));
-      noiseLocalInkMatch.push(...measurePixelNoiseLocal(a, b, device));
+      // one comparison per state gives both numbers (it used to run twice)
+      const noise = measurePixelNoiseAll(a, b, device);
+      noiseDiffPx.push(...noise.diffPx);
+      noiseLocalInkMatch.push(...noise.localInkMatch);
     }
     const override =
       flags['max-diff-px'] !== undefined

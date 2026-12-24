@@ -96,26 +96,42 @@ export function resolvePixelBudget(i: BudgetInput): PixelBudget {
   return { source: 'default-thresholds' };
 }
 
-/** Differing pixels of every state present in both folders (original against itself). */
-export function measurePixelNoise(a: string, b: string, device: string): number[] {
-  const names = fs
+/**
+ * Both noise measurements of one pair (original against itself) from a single comparison per state: the differing pixels
+ * (`measurePixelNoise`) and the worst local ink match (`measurePixelNoiseLocal`), the same numbers in the same order.
+ */
+export function measurePixelNoiseAll(
+  a: string,
+  b: string,
+  device: string,
+): { diffPx: number[]; localInkMatch: number[] } {
+  const names = noiseNames(a, b);
+  if (names.length === 0) throw new Error(`noise pair ${a},${b}: no state has a .png in both folders`);
+  const diffPx: number[] = [];
+  const localInkMatch: number[] = [];
+  for (const f of names) {
+    const s = comparePixelState(path.join(a, f), path.join(b, f), { device });
+    diffPx.push(s.pixel.diffPx < 0 ? Number.POSITIVE_INFINITY : s.pixel.diffPx);
+    localInkMatch.push(s.local?.inkMatch ?? 100);
+  }
+  return { diffPx, localInkMatch };
+}
+
+function noiseNames(a: string, b: string): string[] {
+  return fs
     .readdirSync(a)
     .filter((f) => f.endsWith('.png'))
     .filter((f) => fs.existsSync(path.join(b, f)));
-  if (names.length === 0) throw new Error(`noise pair ${a},${b}: no state has a .png in both folders`);
-  return names.map((f) => {
-    const px = comparePixelState(path.join(a, f), path.join(b, f), { device }).pixel.diffPx;
-    return px < 0 ? Number.POSITIVE_INFINITY : px;
-  });
+}
+
+/** Differing pixels of every state present in both folders (original against itself). */
+export function measurePixelNoise(a: string, b: string, device: string): number[] {
+  return measurePixelNoiseAll(a, b, device).diffPx;
 }
 
 /** Worst local ink match of every state present in both folders (original against itself): 100 when no region of 8 px or more differs. */
 export function measurePixelNoiseLocal(a: string, b: string, device: string): number[] {
-  const names = fs
-    .readdirSync(a)
-    .filter((f) => f.endsWith('.png'))
-    .filter((f) => fs.existsSync(path.join(b, f)));
-  return names.map(
+  return noiseNames(a, b).map(
     (f) => comparePixelState(path.join(a, f), path.join(b, f), { device }).local?.inkMatch ?? 100,
   );
 }

@@ -78,13 +78,26 @@ export function buildIgnoreMask(width: number, height: number, opts: PixelOption
 export function dominantColors(img: PNG, ignore: Uint8Array, minShare: number, max = 8): string[] {
   const counts = new Map<number, number>();
   let total = 0;
+  // one Map update per run of equal colours (screenshots are mostly long runs); a colour still enters the Map at its
+  // first pixel, so the order of equal counts is unchanged
+  let runKey = -1;
+  let run = 0;
+  const d = img.data;
   for (let p = 0; p < ignore.length; p++) {
     if (ignore[p]) continue;
     const i = p * 4;
-    const key = (img.data[i] << 16) | (img.data[i + 1] << 8) | img.data[i + 2];
-    counts.set(key, (counts.get(key) ?? 0) + 1);
+    const key = (d[i] << 16) | (d[i + 1] << 8) | d[i + 2];
     total++;
+    if (key === runKey) {
+      run++;
+      continue;
+    }
+    if (run > 0) counts.set(runKey, (counts.get(runKey) ?? 0) + run);
+    if (!counts.has(key)) counts.set(key, 0);
+    runKey = key;
+    run = 1;
   }
+  if (run > 0) counts.set(runKey, (counts.get(runKey) ?? 0) + run);
   return [...counts.entries()]
     .filter(([, n]) => n / Math.max(1, total) >= minShare)
     .sort((a, b) => b[1] - a[1])
@@ -133,9 +146,11 @@ export function comparePngs(a: PNG, b: PNG, opts: PixelOptions): { result: Pixel
   const ignore = buildIgnoreMask(w, h, o);
   const unmasked = ignore.length - ignore.reduce((s, v) => s + v, 0);
 
-  const raw = pixelmatch(a.data, b.data, null, w, h, { threshold: o.threshold });
   const diff = new PNG({ width: w, height: h });
   let masked = pixelmatch(a.data, b.data, diff.data, w, h, { threshold: o.threshold, ignoreMask: ignore });
+  // with no pixel masked the unmasked count is the masked one (pixelmatch skips only pixels whose mask byte is set)
+  const raw =
+    unmasked === ignore.length ? masked : pixelmatch(a.data, b.data, null, w, h, { threshold: o.threshold });
   if ((o.edgeBandPx ?? 0) > 0)
     masked -= excuseEdgePixels(
       a,
@@ -161,17 +176,21 @@ export function comparePngs(a: PNG, b: PNG, opts: PixelOptions): { result: Pixel
 
   let content = 0;
   let ink = 0;
-  const isInkAt = (d: Buffer, i: number) =>
-    !flats.some(
-      ([r, g, bb]) =>
-        Math.abs(d[i] - r) <= tol && Math.abs(d[i + 1] - g) <= tol && Math.abs(d[i + 2] - bb) <= tol,
-    );
-  const isContentAt = (d: Buffer, i: number) => d[i] < 245 || d[i + 1] < 245 || d[i + 2] < 245;
+  const ad = a.data;
+  const bd = b.data;
   for (let p = 0; p < ignore.length; p++) {
     if (ignore[p]) continue;
     const i = p * 4;
-    if (isContentAt(a.data, i) || isContentAt(b.data, i)) content++;
-    if (isInkAt(a.data, i) || isInkAt(b.data, i)) ink++;
+    if (
+      ad[i] < 245 ||
+      ad[i + 1] < 245 ||
+      ad[i + 2] < 245 ||
+      bd[i] < 245 ||
+      bd[i + 1] < 245 ||
+      bd[i + 2] < 245
+    )
+      content++;
+    if (flatIndex(ad, i, flats, tol) < 0 || flatIndex(bd, i, flats, tol) < 0) ink++;
   }
 
   const guard = flatsMismatch(a, b, ignore, o.flats, tol, o.autoFlatMinShare);
@@ -382,28 +401,34 @@ export function solidDiff(diff: PNG, ignore: Uint8Array): Uint8Array {
 export function findClusters(diff: PNG, ignore: Uint8Array, gap: number): Cluster[] {
   const { width: w, height: h } = diff;
   const solid = solidDiff(diff, ignore);
-  const parent = new Map<number, number>();
+  // node of each solid pixel (-1 = not solid), numbered in scan order
+  const node = new Int32Array(w * h).fill(-1);
+  let n = 0;
+  for (let p = 0; p < solid.length; p++) if (solid[p]) node[p] = n++;
+  if (n === 0) return [];
+  const parent = new Int32Array(n);
   const find = (x: number): number => {
     let r = x;
-    while (parent.get(r) !== r) r = parent.get(r)!;
+    while (parent[r] !== r) r = parent[r];
     let c = x;
     while (c !== r) {
-      const n = parent.get(c)!;
-      parent.set(c, r);
-      c = n;
+      const next = parent[c];
+      parent[c] = r;
+      c = next;
     }
     return r;
   };
   const union = (a: number, b: number) => {
     const ra = find(a);
     const rb = find(b);
-    if (ra !== rb) parent.set(ra, rb);
+    if (ra !== rb) parent[ra] = rb;
   };
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       const p = y * w + x;
-      if (!solid[p]) continue;
-      parent.set(p, p);
+      const k = node[p];
+      if (k < 0) continue;
+      parent[k] = k;
       // look back at already-visited neighbours within `gap`
       for (let dy = -gap; dy <= 0; dy++) {
         const yy = y + dy;
@@ -412,21 +437,26 @@ export function findClusters(diff: PNG, ignore: Uint8Array, gap: number): Cluste
           if (dy === 0 && dx >= 0) break;
           const xx = x + dx;
           if (xx < 0 || xx >= w) continue;
-          const q = yy * w + xx;
-          if (parent.has(q)) union(p, q);
+          const q = node[yy * w + xx];
+          if (q >= 0) union(k, q);
         }
       }
     }
   }
-  const boxes = new Map<number, Cluster>();
-  for (const p of parent.keys()) {
-    const r = find(p);
+  // boxes in the order each cluster's first pixel comes in scan order (the sort below keeps that order for equal sizes)
+  const clusterOf = new Int32Array(n).fill(-1);
+  const out: Cluster[] = [];
+  for (let p = 0; p < solid.length; p++) {
+    const k = node[p];
+    if (k < 0) continue;
+    const r = find(k);
     const x = p % w;
-    const y = Math.floor(p / w);
-    const c = boxes.get(r);
-    if (!c) {
-      boxes.set(r, { x, y, w: 1, h: 1, pixels: 1 });
+    const y = (p - x) / w;
+    if (clusterOf[r] < 0) {
+      clusterOf[r] = out.length;
+      out.push({ x, y, w: 1, h: 1, pixels: 1 });
     } else {
+      const c = out[clusterOf[r]];
       const x1 = Math.max(c.x + c.w, x + 1);
       const y1 = Math.max(c.y + c.h, y + 1);
       c.x = Math.min(c.x, x);
@@ -436,7 +466,7 @@ export function findClusters(diff: PNG, ignore: Uint8Array, gap: number): Cluste
       c.pixels++;
     }
   }
-  return [...boxes.values()].sort((a, b) => b.pixels - a.pixels);
+  return out.sort((a, b) => b.pixels - a.pixels);
 }
 
 /**

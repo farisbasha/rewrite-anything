@@ -17,6 +17,8 @@ Port: [`examples/streaks`](../examples/streaks). Default thresholds (ink match �
 | habit | 98.97% | 0 px² | 8 of 8 | PASS |
 | new | 98.98% | 33 px² | 23 of 23 | PASS |
 
+Report (schema v0, from that run): [`proof-report.v0.json`](proof-report.v0.json).
+
 4 of 4 registered screens pass. Noise floor of the original: 100 % ink match between three captures of every screen, so the default
 thresholds stand. The first full run scored 88.3 / 98.7 / 98.5 / 96.1 % (run 51521734652); what changed in between is in
 [PORT-LOG.md](PORT-LOG.md). Planted defects: [DEFECTS.md](DEFECTS.md).

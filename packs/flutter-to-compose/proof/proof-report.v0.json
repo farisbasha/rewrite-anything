@@ -1,0 +1,239 @@
+{
+  "schema": "rewrite-anything/proof-report@0",
+  "generated": "2026-12-24 09:50",
+  "tool": {
+    "name": "rewrite-anything",
+    "version": "0.6.1"
+  },
+  "title": "Streaks: Flutter to Jetpack Compose",
+  "mode": "app",
+  "direction": {
+    "from": {
+      "framework": "flutter"
+    },
+    "to": {
+      "framework": "jetpack-compose"
+    }
+  },
+  "boundary": {
+    "unit": "screen, first viewport, still frame",
+    "covers": [
+      "Pixel \"ink\" match: pixels that are not a flat surface colour, status bar and navigation bar masked",
+      "Solid diff clusters (missing or moved elements)",
+      "Labelled element frames (x, y, height) from the accessibility tree"
+    ],
+    "excludes": [
+      "Anything below the first viewport (scrolling content)",
+      "Dark mode, Dynamic Type, RTL, other locales and other device sizes",
+      "Animations, gestures and any behaviour (still frames only)",
+      "Network, storage and side effects"
+    ]
+  },
+  "corpus": {
+    "kind": "routes",
+    "count": 4,
+    "items": [
+      {
+        "id": "today",
+        "locator": "/",
+        "note": "Today: summary ring, week strip, five seeded habits (live date)"
+      },
+      {
+        "id": "stats",
+        "locator": "/stats",
+        "note": "Stats tab: 7-day bars, 12-week heatmap, top streaks"
+      },
+      {
+        "id": "habit",
+        "locator": "/habit/h1",
+        "note": "Habit detail (Drink water): tiles, week row, 12-week heatmap"
+      },
+      {
+        "id": "new",
+        "locator": "/new",
+        "note": "New habit bottom sheet over Today (the name field is focused, no soft keyboard)"
+      }
+    ]
+  },
+  "noiseFloor": {
+    "status": "measured",
+    "method": "Each original state captured 3 times; all 3 pair(s) per screen compared with the same pixel and frame comparators as the judge.",
+    "mode": "light",
+    "runs": 3,
+    "captures": 3,
+    "pairs": 3,
+    "worstInkMatch": 100,
+    "worstClusterPx": 0,
+    "worstFrameDeltaPt": 0,
+    "unstable": [],
+    "items": [
+      {
+        "id": "today",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0,
+        "worstFrameDeltaPt": 0
+      },
+      {
+        "id": "stats",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0,
+        "worstFrameDeltaPt": 0
+      },
+      {
+        "id": "habit",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0,
+        "worstFrameDeltaPt": 0
+      },
+      {
+        "id": "new",
+        "worstInkMatch": 100,
+        "worstClusterPx": 0,
+        "worstFrameDeltaPt": 0
+      }
+    ],
+    "thresholds": {
+      "inkMatch": 98.5,
+      "framePt": 2,
+      "maxClusterPx": 150,
+      "closeInkMatch": 96.5,
+      "closeFrameShare": 0.8,
+      "textColourDelta": 64
+    },
+    "note": "The defaults already clear the floor; thresholds unchanged."
+  },
+  "comparator": {
+    "id": "replica",
+    "description": "Pixel ink match + solid diff clusters + element frames; the script decides PASS, no model is involved.",
+    "thresholds": {
+      "inkMatch": 98.5,
+      "framePt": 2,
+      "maxClusterPx": 150,
+      "closeInkMatch": 96.5,
+      "closeFrameShare": 0.8,
+      "textColourDelta": 64
+    },
+    "flats": [
+      "#FFF8F4",
+      "#FFF1E5",
+      "#FFDDB8",
+      "#F9ECE0"
+    ]
+  },
+  "results": [
+    {
+      "id": "today",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 98.85,
+        "firstInkMatch": 98.85,
+        "contentMatch": 99.87,
+        "rawMatch": 99.88,
+        "largestClusterPx": 0,
+        "frames": {
+          "rnElements": 17,
+          "nativeElements": 17,
+          "matched": 17,
+          "missing": 0,
+          "withinPt": 17,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-24T09:49:34.756Z"
+    },
+    {
+      "id": "stats",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 99.25,
+        "firstInkMatch": 99.25,
+        "contentMatch": 99.84,
+        "rawMatch": 99.84,
+        "largestClusterPx": 0,
+        "frames": {
+          "rnElements": 8,
+          "nativeElements": 25,
+          "matched": 8,
+          "missing": 0,
+          "withinPt": 8,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-24T09:50:02.058Z"
+    },
+    {
+      "id": "habit",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 98.97,
+        "firstInkMatch": 98.97,
+        "contentMatch": 99.81,
+        "rawMatch": 99.82,
+        "largestClusterPx": 0,
+        "frames": {
+          "rnElements": 8,
+          "nativeElements": 17,
+          "matched": 8,
+          "missing": 0,
+          "withinPt": 8,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-24T09:50:21.484Z"
+    },
+    {
+      "id": "new",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "inkMatch": 98.98,
+        "firstInkMatch": 98.98,
+        "contentMatch": 99.61,
+        "rawMatch": 99.63,
+        "largestClusterPx": 33,
+        "frames": {
+          "rnElements": 23,
+          "nativeElements": 26,
+          "matched": 23,
+          "missing": 0,
+          "withinPt": 23,
+          "textBox": 0,
+          "worstDeltaPt": 0
+        }
+      },
+      "at": "2026-12-24T09:50:41.147Z"
+    }
+  ],
+  "summary": {
+    "total": 4,
+    "pass": 4,
+    "candidate": 0,
+    "close": 0,
+    "fail": 0,
+    "verdict": "pass"
+  },
+  "waivers": [
+    {
+      "id": "text-box-rule",
+      "scope": "all",
+      "rule": "An element passes when its origin (or centre or trailing edge) and height match.",
+      "reason": "React Native reports a stretched text box, SwiftUI, Compose and Flutter the glyph box, so widths differ by design; counted separately as textBox. Off (`textBoxRule: false`) when both sides are React Native."
+    }
+  ],
+  "environment": {
+    "device": "emulator-5554",
+    "appearance": "light",
+    "tools": {
+      "runner": "ubuntu-latest",
+      "emulator": "api34-google_apis-x86_64",
+      "profile": "pixel_6",
+      "appearance": "light"
+    }
+  }
+}

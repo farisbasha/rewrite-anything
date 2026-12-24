@@ -4,9 +4,18 @@ import { after, before, describe, it } from 'node:test';
 import { parseApiConfig } from '../../src/modes/api/config.js';
 import { loadCorpus } from '../../src/modes/api/corpus/load.js';
 import { counts } from '../../src/modes/api/findings.js';
-import { accessOf, compareMatrix, matrixHooks, matrixOf } from '../../src/modes/api/matrix/matrix.js';
+import {
+  ANON,
+  accessOf,
+  compareMatrix,
+  matrixHooks,
+  matrixOf,
+  roleHeaders,
+  roleRequest,
+} from '../../src/modes/api/matrix/matrix.js';
+import { initialVars, resolve } from '../../src/modes/api/replay/engine.js';
 import { replayAll } from '../../src/modes/api/replay/run.js';
-import type { ApiConfig } from '../../src/modes/api/types.js';
+import type { ApiConfig, CorpusRequest } from '../../src/modes/api/types.js';
 import { type FixtureApp, startFixtureApp } from './fixture-app.js';
 
 /** The raw config a parsed config came from (only what the tests change). */
@@ -186,5 +195,55 @@ describe('permission matrix against two live fixture apps', () => {
     );
     assert.equal(m?.rows[0].cells.bob, undefined);
     assert.ok(m?.rows[0].cells.anon);
+  });
+});
+
+describe('access matrix with credentials in the config-level headers (issue 1172)', () => {
+  const cfg = parseApiConfig(
+    {
+      old: { name: 'o', baseUrl: 'http://a:1' },
+      new: { name: 'n', baseUrl: 'http://b:2' },
+      corpus: [{ kind: 'requests', requests: [] }],
+      headers: { Cookie: 'sessionId={{sid}}', Accept: 'application/json' },
+      roles: [
+        { name: 'bob', headers: { Cookie: 'sessionId={{sid_bob}}' } },
+        { name: 'api', headers: { Authorization: 'Bearer {{key}}' } },
+      ],
+    },
+    os.tmpdir(),
+  );
+  const req: CorpusRequest = {
+    id: 'me/get',
+    area: 'me',
+    name: 'me',
+    source: 'config',
+    method: 'GET',
+    path: '/api/me',
+    headers: {},
+    captures: [],
+  };
+  const vars = initialVars(cfg, 'old', {});
+  vars.set('sid', 'S-OWNER');
+  vars.set('sid_bob', 'S-BOB');
+  vars.set('key', 'K');
+  const sent = (role: string) =>
+    resolve(roleRequest(cfg, req, role, roleHeaders(cfg, req, role)), vars, cfg).headers;
+  const cookie = (h: Record<string, string>) =>
+    Object.entries(h).find(([k]) => k.toLowerCase() === 'cookie')?.[1];
+
+  it('the corpus request itself still gets the global Cookie', () => {
+    assert.equal(cookie(resolve(req, vars, cfg).headers), 'sessionId=S-OWNER');
+  });
+  it('the anonymous cell sends no Cookie (not an empty one) and keeps the other global headers', () => {
+    const h = sent(ANON);
+    assert.equal(cookie(h), undefined);
+    assert.ok(!Object.keys(h).some((k) => k.toLowerCase() === 'cookie'));
+    assert.equal(h.Accept, 'application/json');
+  });
+  it("a role cell sends the role's own credentials, never the global ones", () => {
+    assert.equal(cookie(sent('bob')), 'sessionId=S-BOB');
+    const api = sent('api');
+    assert.equal(api.Authorization, 'Bearer K');
+    assert.equal(cookie(api), undefined);
   });
 });

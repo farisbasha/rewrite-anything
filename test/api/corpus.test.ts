@@ -228,6 +228,30 @@ describe('probes', () => {
     assert.equal(probes.filter((p) => p.id === 'probe/unknown-route').length, 1);
   });
   it('keeps the whitespace-only and unicode kinds out of the default set', () => {
+    // the default set is exactly the kinds before the opt-in ones existed: committed reports keep their probes
+    assert.deepEqual(
+      [...DEFAULT_PROBE_KINDS],
+      [
+        'auth-missing',
+        'auth-garbage',
+        'auth-wrong-scheme',
+        'body-empty-object',
+        'body-null',
+        'body-bad-json',
+        'body-wrong-content-type',
+        'body-no-content-type',
+        'field-missing',
+        'field-null',
+        'field-wrong-type',
+        'field-empty-string',
+        'field-too-long',
+        'unknown-id',
+        'pagination',
+        'method-unsupported',
+        'media-type-unsupported',
+        'unknown-route',
+      ],
+    );
     for (const k of OPT_IN_PROBE_KINDS) {
       assert.ok(!DEFAULT_PROBE_KINDS.includes(k), k);
       assert.ok(!probes.some((p) => p.probe?.kind === k), k);

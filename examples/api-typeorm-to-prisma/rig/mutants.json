@@ -1,0 +1,137 @@
+{
+  "schema": "rewrite-anything/seeded-defect-patches@0",
+  "pair": "typeorm->prisma",
+  "root": ".",
+  "note": "One planted defect per entry: in port/<file> the text `old` (exactly once) becomes `new`. Run with scripts/api-proof/mutants.mjs. `expectedCaught: false` needs a `missReason`. Each defect is a mistake a Prisma ORM 8 port of a TypeORM data layer makes: an eager relation, a soft-delete filter or the @AfterLoad marker lost, a save() answer or write TypeORM did differently, timestamps from the application, a schema that differs from the one TypeORM's migration made. The schema defects are planted in the planned migration (migration.ts), which the port's build recompiles into ops.json (npm run migration:emit). 14 of the 15 predictions of packs/typeorm-to-prisma/proof/PREREG.md, fixed before the port, and two added with the port. The prediction `timestamptz(3)` date columns is not here: Prisma ORM 8 checks the migrated schema against the migration's destination contract and refuses to start when they differ (MIGRATION.SCHEMA_VERIFY_FAILED, run 51514650549), so a single edit cannot plant it (see DEFECTS.md).",
+  "defects": [
+    {
+      "id": "eager-relations-lost",
+      "defect": "users come back without their role and status (the eager relations TypeORM loaded on every find are not loaded)",
+      "file": "src/users/infrastructure/persistence/relational/entities/user-row.ts",
+      "old": "  entity.role = row.role\n    ? loaded(Object.assign(new RoleEntity(), row.role))\n    : null;\n  entity.status = (\n    row.status ? loaded(Object.assign(new StatusEntity(), row.status)) : null\n  ) as StatusEntity;",
+      "new": "  entity.role = null;\n  entity.status = null as unknown as StatusEntity;",
+      "expectedCaught": true
+    },
+    {
+      "id": "entity-marker-lost",
+      "defect": "rows read from the database do not get `__entity` (TypeORM's @AfterLoad hook not carried over)",
+      "file": "src/users/infrastructure/persistence/relational/entities/user-row.ts",
+      "old": "function loaded<T extends { setEntityName(): void }>(entity: T): T {\n  entity.setEntityName();\n  return entity;",
+      "new": "function loaded<T extends { setEntityName(): void }>(entity: T): T {\n  return entity;",
+      "expectedCaught": true
+    },
+    {
+      "id": "find-by-email-reads-deleted",
+      "defect": "findByEmail does not leave soft-deleted users out",
+      "file": "src/users/infrastructure/persistence/relational/repositories/user.repository.ts",
+      "old": "    const row = await this.live().where({ email }).first();",
+      "new": "    const row = await this.users\n      .where({ email })\n      .include('photo')\n      .include('role')\n      .include('status')\n      .first();",
+      "expectedCaught": true
+    },
+    {
+      "id": "hard-delete",
+      "defect": "removing a user deletes the row instead of setting deletedAt (softDelete turned into delete)",
+      "file": "src/users/infrastructure/persistence/relational/repositories/user.repository.ts",
+      "old": "    await this.users.where({ id: Number(id) }).updateAll((_u, { fns }) => ({\n      deletedAt: fns.raw`CURRENT_TIMESTAMP`.returns('pg/timestamp-date@1'),\n      updatedAt: fns.raw`CURRENT_TIMESTAMP`.returns('pg/timestamp-date@1'),\n    }));",
+      "new": "    await this.users.where({ id: Number(id) }).deleteAll();",
+      "expectedCaught": true
+    },
+    {
+      "id": "created-at-from-application",
+      "defect": "createdAt and updatedAt of a new user written by the application (new Date()) instead of the database default now()",
+      "file": "src/users/infrastructure/persistence/relational/repositories/user.repository.ts",
+      "old": "    const row = await this.users.create(values as never);",
+      "new": "    values.createdAt = new Date();\n    values.updatedAt = new Date();\n    const row = await this.users.create(values as never);",
+      "expectedCaught": true
+    },
+    {
+      "id": "updated-at-not-set",
+      "defect": "an update of a user does not set updatedAt",
+      "file": "src/users/infrastructure/persistence/relational/repositories/user.repository.ts",
+      "old": "        .updateFirst((_u, { fns }) => ({\n          ...changes,\n          updatedAt: fns.raw`CURRENT_TIMESTAMP`.returns('pg/timestamp-date@1'),\n        }));",
+      "new": "        .updateFirst(changes as never);",
+      "expectedCaught": true
+    },
+    {
+      "id": "no-op-update-writes",
+      "defect": "an update that changes nothing still writes the row (TypeORM's save() sent no UPDATE then)",
+      "file": "src/users/infrastructure/persistence/relational/repositories/user.repository.ts",
+      "old": "    if (Object.keys(changes).length > 0) {\n      const row = await this.users",
+      "new": "    if (Object.keys(changes).length >= 0) {\n      const row = await this.users",
+      "expectedCaught": true
+    },
+    {
+      "id": "create-answer-re-read",
+      "defect": "the answer of an admin create is the user read back from the database instead of the saved object",
+      "file": "src/users/infrastructure/persistence/relational/repositories/user.repository.ts",
+      "old": "    entity.deletedAt = row.deletedAt as Date;\n    return UserMapper.toDomain(nullUndefinedColumns(entity));",
+      "new": "    entity.deletedAt = row.deletedAt as Date;\n    return (await this.findById(row.id))!;",
+      "expectedCaught": true
+    },
+    {
+      "id": "session-fk-cascade",
+      "defect": "the foreign key session.userId is ON DELETE CASCADE where TypeORM made NO ACTION",
+      "file": "migrations/app/20261223T2159_init/migration.ts",
+      "old": "          name: 'FK_3d2f174ef04fb312fdebd0ddc53',\n          columns: ['userId'],\n          references: { schema: 'public', table: 'user', columns: ['id'] },",
+      "new": "          name: 'FK_3d2f174ef04fb312fdebd0ddc53',\n          columns: ['userId'],\n          references: { schema: 'public', table: 'user', columns: ['id'] },\n          onDelete: 'cascade',",
+      "expectedCaught": true
+    },
+    {
+      "id": "prisma-default-names",
+      "defect": "the unique constraint on user.email gets Prisma's default name (user_email_key) instead of TypeORM's (UQ_...)",
+      "file": "migrations/app/20261223T2159_init/migration.ts",
+      "old": "        constraint: 'UQ_e12875dfb3b1d92d7d7c5377e22',",
+      "new": "        constraint: 'user_email_key',",
+      "expectedCaught": true
+    },
+    {
+      "id": "uuid-default-gen-random",
+      "defect": "file.id defaults to gen_random_uuid() (what `prisma contract infer` wrote for this database) instead of uuid_generate_v4()",
+      "file": "migrations/app/20261223T2159_init/migration.ts",
+      "old": "default: fn(sql`uuid_generate_v4()`),",
+      "new": "default: fn(sql`gen_random_uuid()`),",
+      "expectedCaught": true
+    },
+    {
+      "id": "list-sorted-by-id",
+      "defect": "the rows of a users page are ordered by id, an ORDER BY the original's page read does not have",
+      "file": "src/users/infrastructure/persistence/relational/repositories/user.repository.ts",
+      "old": "    if (sorts.length) rows = rows.orderBy(sortBy);",
+      "new": "    rows = rows.orderBy(sorts.length ? sortBy : [(u) => u.id.asc()]);",
+      "expectedCaught": true
+    },
+    {
+      "id": "role-filter-ignored",
+      "defect": "the role filter of the users list is ignored",
+      "file": "src/users/infrastructure/persistence/relational/repositories/user.repository.ts",
+      "old": "    let ids = this.users.where({ deletedAt: null });\n    if (roleIds) ids = ids.where((u) => u.roleId.in(roleIds));",
+      "new": "    const ids = this.users.where({ deletedAt: null });",
+      "expectedCaught": true
+    },
+    {
+      "id": "refresh-skips-deleted-session",
+      "defect": "the refresh UPDATE leaves soft-deleted sessions alone (TypeORM's update() rotated their hash too)",
+      "file": "src/session/infrastructure/persistence/relational/repositories/session.repository.ts",
+      "old": "      .where({ id: Number(conditions.id), hash: conditions.hash })\n      .updateAndCount(",
+      "new": "      .where({ id: Number(conditions.id), hash: conditions.hash })\n      .where({ deletedAt: null })\n      .updateAndCount(",
+      "expectedCaught": false,
+      "missReason": "Pre-registered miss: a logged-out session answers 401 either way, and its hash is random, so neither an answer nor a compared column shows whether the hash changed."
+    },
+    {
+      "id": "session-user-without-deleted-filter",
+      "defect": "the user of a session is read without the user's soft-delete condition (TypeORM put it in the join)",
+      "file": "src/session/infrastructure/persistence/relational/repositories/session.repository.ts",
+      "old": "        : await this.prisma.db.orm.public.User.where({ id: row.userId })\n            .where({ deletedAt: null })\n            .include('photo')",
+      "new": "        : await this.prisma.db.orm.public.User.where({ id: row.userId })\n            .include('photo')",
+      "expectedCaught": true
+    },
+    {
+      "id": "limit-zero-lists-none",
+      "defect": "`limit=0` lists no users (TypeORM applied take only when it was truthy, so it listed them all)",
+      "file": "src/users/infrastructure/persistence/relational/repositories/user.repository.ts",
+      "old": "    const take = paginationOptions.limit;\n    if (!skip && !take) {",
+      "new": "    const take = paginationOptions.limit;\n    if (take === 0) return [];\n    if (!skip && !take) {",
+      "expectedCaught": true
+    }
+  ]
+}

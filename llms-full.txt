@@ -2117,6 +2117,47 @@ In containers on a CI runner or a throw-away host, never against production: the
 
 ---
 
+## Pack skill: rewrite-anything-flutter-to-compose
+
+# Flutter to Jetpack Compose
+
+Port a Flutter application to Jetpack Compose screen by screen, rebuilding what Flutter paints with Jetpack Compose primitives at Flutter's
+own sizes. `rwa prove <screen>` captures the original and the port on the same Android emulator and compares pixels and the
+accessibility tree; a screen is done when it prints PASS at the default thresholds. The sibling pack `flutter-to-swiftui` ports the
+same Flutter original to the other platform.
+
+## Guardrails
+
+- Do not change the original app. It is the reference.
+- A screen is done only when `rwa prove <screen>` prints PASS. Never edit thresholds to make it pass.
+- Keep a `MAPPING.md` next to the new app: every original file, the new file, every rule used.
+- Flutter draws every pixel itself: rebuild Material widgets from Compose foundation with Flutter's sizes; the Compose Material 3 components have other defaults (navigation bar 80 dp, chips, FAB) and fail the screen.
+- A Flutter activity on Android 14 and older is not edge-to-edge at the bottom: keep the navigation strip black and outside the app (`flutter-to-expo/mappings/measured-on-emulator.md`, rule 1).
+- Keep the original's routes reachable with the `RwaRoute` intent extra, and put labels where Flutter's semantics tree has them.
+
+## Method
+
+1. **Inventory.** `rwa inventory <flutter-app> --init` lists routes, plugins and platform channels; read `lib/` for the widget tree of each screen.
+2. **Build the original once.** `bash examples/streaks-expo/original/build-original.sh <out>` builds a Flutter original as an x86_64 Release APK with the route hook (`packs/flutter-to-expo`).
+3. **Scaffold the Jetpack Compose app.** A Gradle project with one `MainActivity` and Compose foundation only (`build.sh` of the example port), with the `RwaRoute` extra opening each route.
+4. **Port one screen.** Read the screen's Dart and every widget it builds (theme, text styles, Material defaults at the pinned Flutter version), then apply `mappings/`.
+5. **Check loop.** Run `rwa prove <screen>`, fix one cause per iteration, rerun.
+6. **Report.** Run `rwa report` and `rwa report convert` to keep the proof with the port.
+
+## Rules in this pack
+
+Ids are short; the full id is `flutter-to-compose/<id>`. Cite them in your mapping rows. Every file below starts with front matter
+(`when`, `level`, `check`, `evidence`) and every rule has an id; see `docs/rules/STYLE.md`.
+
+| File | Phases | Areas | Rule ids |
+|---|---|---|---|
+| [checklists/done-when.md](checklists/done-when.md) | prove, signoff | all | `done-when.*` (3) |
+| [checklists/per-unit.md](checklists/per-unit.md) | port, fix | all | `per-unit.*` (4) |
+| [checklists/pre-port.md](checklists/pre-port.md) | plan, scaffold | all | `pre-port.*` (3) |
+| [mappings/concepts.md](mappings/concepts.md) | port, fix | all | `routing.*` (1) |
+
+---
+
 ## Pack skill: rewrite-anything-flutter-to-expo
 
 # rewrite-anything pack: Flutter to Expo, one checked screen at a time
@@ -2174,6 +2215,47 @@ the layout is right, report it as `close` instead of tuning against the diff.
   `mappings/native-modules.md`, `mappings/theming-and-assets.md`, `mappings/measured-on-emulator.md`.
 - `checklists/`: pre-port, per-screen, fixtures, thresholds, done-when.
 - `snippets/`: original-side changes and the build workflow.
+
+---
+
+## Pack skill: rewrite-anything-flutter-to-swiftui
+
+# Flutter to SwiftUI
+
+Port a Flutter application to SwiftUI screen by screen, rebuilding what Flutter paints with SwiftUI primitives at Flutter's
+own sizes. `rwa prove <screen>` captures the original and the port on the same iOS simulator and compares pixels and the
+accessibility tree; a screen is done when it prints PASS at the default thresholds. The sibling pack `flutter-to-compose` ports the
+same Flutter original to the other platform.
+
+## Guardrails
+
+- Do not change the original app. It is the reference.
+- A screen is done only when `rwa prove <screen>` prints PASS. Never edit thresholds to make it pass.
+- Keep a `MAPPING.md` next to the new app: every original file, the new file, every rule used.
+- Flutter draws every pixel itself: rebuild Material widgets with SwiftUI primitives and Flutter's sizes; SwiftUI's own controls (`TabView`, `.sheet`, `Picker`) look different and fail the screen.
+- Use Flutter's iOS fonts: the SF face, optical size and spacing Flutter's Skia draws, not SwiftUI's `Font.system` defaults (`flutter-to-expo/mappings/ios-rules.md`, rule 1).
+- Keep the original's routes reachable with the `-RwaRoute` launch argument, and put labels where Flutter's semantics tree has them.
+
+## Method
+
+1. **Inventory.** `rwa inventory <flutter-app> --init` lists routes, plugins and platform channels; read `lib/` for the widget tree of each screen.
+2. **Build the original once.** `bash examples/streaks-expo/original/build-original-ios.sh <out>` builds a Flutter original for the simulator (debug only: Flutter has no simulator release build); the route hook and capture mode are listed in `packs/flutter-to-expo/mappings/ios-original.md`.
+3. **Scaffold the SwiftUI app.** A folder of Swift files compiled with `swiftc` into a simulator `.app` (`build.sh` of the example port), with the `-RwaRoute` launch argument opening each route.
+4. **Port one screen.** Read the screen's Dart and every widget it builds (theme, text styles, Material defaults at the pinned Flutter version), then apply `mappings/`.
+5. **Check loop.** Run `rwa prove <screen>`, fix one cause per iteration, rerun.
+6. **Report.** Run `rwa report` and `rwa report convert` to keep the proof with the port.
+
+## Rules in this pack
+
+Ids are short; the full id is `flutter-to-swiftui/<id>`. Cite them in your mapping rows. Every file below starts with front matter
+(`when`, `level`, `check`, `evidence`) and every rule has an id; see `docs/rules/STYLE.md`.
+
+| File | Phases | Areas | Rule ids |
+|---|---|---|---|
+| [checklists/done-when.md](checklists/done-when.md) | prove, signoff | all | `done-when.*` (3) |
+| [checklists/per-unit.md](checklists/per-unit.md) | port, fix | all | `per-unit.*` (4) |
+| [checklists/pre-port.md](checklists/pre-port.md) | plan, scaffold | all | `pre-port.*` (3) |
+| [mappings/concepts.md](mappings/concepts.md) | port, fix | all | `routing.*` (1) |
 
 ---
 
@@ -4318,6 +4400,76 @@ Ids are short; the full id is `symfony-to-laravel/<id>`. Cite them in your mappi
 | [mappings/forms-and-validation.md](mappings/forms-and-validation.md) | port, fix | forms | `forms.*` (11) |
 | [mappings/doctrine-to-eloquent.md](mappings/doctrine-to-eloquent.md) | port, fix | data | `orm.*` (8) |
 | [mappings/i18n-events-console.md](mappings/i18n-events-console.md) | port, fix | i18n | `i18n.*`, `events.*`, `console.*` (8) |
+
+---
+
+## Pack skill: rewrite-anything-typeorm-to-prisma
+
+# TypeORM to Prisma ORM 8
+
+You replace TypeORM with Prisma ORM 8 in a running Node backend and keep the database: same engine, same tables,
+columns in the same order, the same constraint and index names, defaults and foreign-key actions. Controllers,
+services, DTOs and auth stay as they are; the entities become a Prisma contract and plain classes, and everything
+TypeORM did on its own (eager relations, soft-delete filters, `@AfterLoad` hooks, `save()` answers and skipped
+updates, database timestamps, paging in two queries) becomes explicit code in the repositories. The original keeps
+running as the reference; `rwa prove api` replays one request corpus against both and compares status, headers, body,
+the permission matrix and the database after the run (rows, schema, timestamps). A repository is done when the same
+requests return the same responses and leave the same rows.
+
+The status comes from the proof ledger (see `proof/README.md`). One application so far: the relational variant of
+brocoders/nestjs-boilerplate (NestJS 11, TypeORM 0.3.28, PostgreSQL; auth, users, sessions, files).
+
+## How to work
+
+The rewrite-anything kernel (K1 to K10) applies: the proof decides, a person decides waivers.
+Don't: edit the original, a tolerance or a waiver to get a pass (K2, K4).
+
+If your `rwa` has the `next` command, run `rwa next`: it names the step and prints the rules of this pack for the unit
+you port. Otherwise follow the method below.
+
+1. **Inventory** (`pre-port.*`). Every entity: table, columns, generated and date columns, `@DeleteDateColumn`,
+   relations with `eager`, `onDelete` and join columns, listeners (`@AfterLoad`, `@BeforeInsert`). Every repository
+   call: `find`/`findOne` options (`where`, `order`, `skip`, `take`, `relations`), `save`, `update`, `softDelete`,
+   `delete`, query builders, raw queries, transactions.
+2. **Run the original once** with TypeORM's query log on and serve every route, then the failing ones. The log is the
+   specification: the two paging queries, the `RETURNING` lists, which statements carry `"deletedAt" IS NULL` (also
+   inside a JOIN's ON clause) and which do not. Run the proof with the original on both sides before the port.
+3. **Write the contract and the migration** (`schema.*`, `setup.*`). Start from `prisma contract infer` on the
+   original's database, correct what it got wrong (uuid default), keep every TypeORM name through `map:`, keep
+   `timestamp(6)` with `now()`. Plan the migration, put the columns back in TypeORM's order, recompile it and run
+   `prisma migration check`. Keep a CommonJS app CommonJS (`nodenext`).
+4. **Port the reads** (`reads.*`): `include()` every eager relation and set a missing one to `null`, add the
+   soft-delete filter to every read, call the `@AfterLoad` hook on rows read from the database, keep TypeORM's query
+   shapes for paging so PostgreSQL returns rows in the same order.
+5. **Port the writes** (`writes.*`): answer with the saved object as TypeORM did, fill nullable columns with `null`
+   only after a write, skip updates that change nothing, set `updatedAt` from `CURRENT_TIMESTAMP` in the same UPDATE,
+   write `softDelete()` and `update()` without a soft-delete condition.
+6. **Compare.** `npx rewrite-anything prove api --config <config>` with the database tables on (rows, schema,
+   timestamps; the sample config has them). Use `--no-probes --noise-runs 0` for a fast loop and the full run for the
+   proof; the probes found `limit=0` here. Fix NEW, never OLD, one cause per run.
+7. **Report.** Keep the report, the board and the logs with the port. Say what the corpus does not reach.
+
+## Rules in this pack
+
+Ids are short; the full id is `typeorm-to-prisma/<id>`. Cite them in your mapping rows. Every file below starts with
+front matter (`when`, `level`, `check`, `evidence`) and every rule has an id; see `docs/rules/STYLE.md`.
+
+| File | Phases | Areas | Rule ids |
+|---|---|---|---|
+| [checklists/done-when.md](checklists/done-when.md) | prove, signoff | all | `done-when.*` (5) |
+| [checklists/per-unit.md](checklists/per-unit.md) | port, fix | all | `per-unit.*` (6) |
+| [checklists/pre-port.md](checklists/pre-port.md) | plan, scaffold | all | `pre-port.*` (6) |
+| [mappings/reads.md](mappings/reads.md) | port, fix | data | `reads.*` (9) |
+| [mappings/schema.md](mappings/schema.md) | scaffold, port, fix | data | `schema.*` (8) |
+| [mappings/setup.md](mappings/setup.md) | scaffold, port | data | `setup.*` (7) |
+| [mappings/writes.md](mappings/writes.md) | port, fix | data | `writes.*` (8) |
+
+## Not covered by this pack yet
+
+Transactions (`manager.transaction`, `@Transactional`), cascades on relations, lazy relations, listeners other than
+`@AfterLoad`, query builders and `Repository.query`, naming strategies, native enums, many-to-many join tables, MySQL
+and SQLite, and Prisma ORM 8's own features beyond what the port needed: the sample application uses none of them, so
+no rule here is backed by a run. Add them with a second sample that has them.
 
 ---
 

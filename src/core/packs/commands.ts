@@ -1,9 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { loadLedgerFor } from '../ledger/ledger.js';
+import { ledgerCopyInfo, loadLedgerFor } from '../ledger/ledger.js';
 import { c } from '../util/log.js';
-import { buildCatalog, renderCatalog, renderIndex } from './catalog.js';
+import { buildCatalog, ledgerField, renderCatalog, renderIndex } from './catalog.js';
 import { type CheckOptions, checkPack, type PackCheckResult } from './check.js';
 import { packDoneCommand } from './done.js';
 import { boundaryRoot, findPacksRoot, listPackDirs, type PackMode } from './manifest.js';
@@ -78,7 +78,11 @@ export function packCheck(arg: string | undefined, flags: PackFlags, opts: Check
       ...r,
       dir: path.relative(process.cwd(), r.dir) || '.',
     }));
-    console.log(JSON.stringify({ ok: !failed, packs: slim }, null, 2));
+    const copy = opts.ledger ? undefined : ledgerCopyInfo(boundaryRoot(targets[0]), flags.ledger);
+    if (copy?.stale && copy.notice && ledger.root) console.error(c.yellow(`note: ${copy.notice}`));
+    console.log(
+      JSON.stringify({ ok: !failed, ...(copy ? { ledger: ledgerField(copy) } : {}), packs: slim }, null, 2),
+    );
   } else {
     console.log(results.map((r) => formatResult(r)).join('\n\n'));
     if (!ledger.root)
@@ -87,6 +91,10 @@ export function packCheck(arg: string | undefined, flags: PackFlags, opts: Check
           '\nno proof ledger was read, so every pack counts as experimental: run `rwa ledger pull` or pass --ledger <dir>',
         ),
       );
+    else if (!opts.ledger) {
+      const copy = ledgerCopyInfo(boundaryRoot(targets[0]), flags.ledger);
+      if (copy.stale && copy.notice) console.error(c.yellow(`\nnote: ${copy.notice}`));
+    }
     const stale = staleGenerated(boundaryRoot(targets[0]));
     if (stale?.length)
       console.log(
@@ -336,8 +344,11 @@ export function packCatalog(flags: PackFlags, cwd = process.cwd()): number {
   const root = findPacksRoot(cwd);
   if (!root) throw new Error('no packs/ folder found: run from the repository root');
   const entries = buildCatalog(root, { ledger: loadLedgerFor(root, flags.ledger) });
+  // the statuses come from the local ledger copy: say so when it is missing or behind, on stderr so stdout stays the catalog
+  const copy = ledgerCopyInfo(root, flags.ledger);
+  if (copy.notice) console.error(c.yellow(`note: ${copy.notice}`));
   if (flags.json) {
-    process.stdout.write(renderIndex(entries));
+    process.stdout.write(renderIndex(entries, copy));
     return 0;
   }
   const text = renderCatalog(entries);

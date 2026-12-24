@@ -2,6 +2,250 @@
 
 ## Unreleased
 
+## 0.6.1 (2026-12-24)
+
+### Added
+
+- `rwa detect`: a NestJS app or an Express, Fastify, Hono or Koa server with `typeorm` in package.json gets the feature `typeorm` and is offered the packs that start from it.
+
+### Fixed
+
+- `rwa detect`: a move picked by something the app clearly has (Prisma 7 to 8, Express 4 to 5, Mongoose to Prisma, Sequelize to Drizzle, Redux, styled-components, class components) is listed before the targets that only share its framework, so an Express app on Prisma 7 sees the Prisma 8 upgrade in the plain-text plan (it was the 7th target, after the 6 shown). When the text cuts the list it now says so (`+N more: rwa detect --json lists every target`), two such moves to the same target are both kept, and Prisma, Drizzle, Zustand and Tailwind CSS targets get readable names.
+
+## 0.6.0 (2026-12-24)
+
+### Added
+
+- `angularjs-to-vue`: the Vue 3 port of the AngularJS RealWorld application, its web proof manifest and the planted-defect runner. A
+  hosted run on the port's branch passes 52 of 52 (26 states, two viewports, 0 px); 23 of 27 planted defects are caught (three misses
+  pre-registered, one more found and kept as a miss).
+- Web proofs: a flow file may set `"timeouts": "no-wait"` so a capture is taken inside the page's own short timeouts (a toast that removes itself is compared). Default `"wait"`, as since #683; for flows whose two sides are both web pages.
+- `class-components-to-hooks`: the hooks port of the GoThinkster React + Redux RealWorld application (13 class components to function
+  components, React 16.14), its web proof manifest and the planted-defect runner. A hosted run on the port's branch passes 42 of 42
+  (21 states, two viewports, 0 px); the two `editor-invalid` results compare the original's own crash on the error response, not
+  the error list. 4 of 8 planted defects are caught; the 4 misses are differences the flow never reaches.
+- New pack `class-components-to-hooks` (experimental): React class components to function components with hooks. This release has its pre-registration, the proof rig for the RealWorld Conduit app in React + Redux (13 class components) and the rules written so far; the port and its proof come next.
+- `rwa detect`: a React web app whose source has class components (`extends Component`, `React.Component`, `PureComponent`) gets the feature `class-components`, with the files as evidence, and is offered the packs that start from `react-class`.
+- `rwa detect`: an Express app with `express` at major version 4 in package.json gets the feature `express4` and is offered the packs that start from it (the in-place upgrade to Express 5), next to the packs from Express to another framework.
+- `rwa detect`: an Express, Fastify, Hono or Koa server with `mongoose` in package.json gets the feature `mongoose` and is offered the packs that start from it.
+- `rwa detect`: a Node server with `@prisma/client` (or `prisma`) at major version 7 in package.json gets the feature `prisma7` and is offered the packs that start from it (the upgrade to Prisma 8).
+- `rwa detect`: a React web app with `redux`, `@reduxjs/toolkit` or `react-redux` in package.json gets the feature `redux` and is offered the packs that start from it.
+- `rwa detect`: an Express, Fastify, Hono or Koa server with `sequelize` in package.json gets the feature `sequelize` and is offered the packs that start from it.
+- `rwa detect`: a React web or Next.js app with `styled-components` in package.json gets the feature `styled-components` and is offered the packs that start from it.
+- `rwa detect` recognises Docusaurus 2 and 3 sites (`@docusaurus/core`; pages from `docs/`, `blog/` and `src/pages/`; features
+  `versioned-docs`, `i18n`, `blog`, `algolia-search`), so packs that start from Docusaurus are offered.
+- `express4-to-express5`: the port of node-express-boilerplate to Express 5.3.0 (five commented changes in `src/app.js`, the lock resolved by yarn), its hosted API proof (359 of 359 items on the branch, noise 0, no waiver) and the planted-defect table (7 of 8 caught, the one miss predicted).
+- New pack `express4-to-express5` (experimental): pre-registration of node-express-boilerplate (Express 4.17.1, MongoDB) with its hosted API proof rig and a corpus of 94 requests, and rules for route strings, `req.query`, `req.body`, removed response signatures, rejected promises and dependencies, from the Express migration guide, checks on Express 5.3.0 and the scout and port runs.
+- `gatsby-to-astro`: the API proof of every address of lumen (pre-registration amendment 2; rig `examples/api-gatsby-to-astro/`, the
+  address list and normaliser of `gatsby-to-nextjs` for the same original). The sitemap entries now carry gatsby-plugin-sitemap's
+  `changefreq` and `priority`. Hosted run on the branch: 2 of 103 (Gatsby's image addresses, the manifest and icons, the pages that
+  name them and the feed differ); 3 planted API defects caught, 6 already failing in control.
+- jquery-to-vue: the Vue 3 port of the jQuery job board and its proof rig; hosted previews pass 36 of 36 states, 11 of 16 planted defects caught.
+- jquery-to-vue: a new experimental pack for porting jQuery pages to Vue 3 (state, AJAX, fades, plugins, Pinia), pre-registered on the jQuery job board that jquery-to-react proves.
+- `rwa pack catalog`, `rwa pack check` and `rwa wanted` say on stderr when the local ledger copy (`./proofs`) is missing,
+  more than a day old or older than a pack in the checkout ("ledger copy is 3 days old (pulled 2026-12-21): run
+  `rwa ledger pull`"), instead of silently counting from an old copy. `rwa pack catalog --json` and `rwa pack check --json`
+  add a `ledger` field (`source`, `pulledAt`, `ageDays`, `commit`, `stale`, `notice`).
+- New pack `mongoose-to-prisma` (experimental): move a Node backend's data layer from Mongoose to Prisma ORM on the same
+  MongoDB. Sample: the RealWorld backend at its last Mongoose commit, with an API proof that compares every response
+  (457 of 457 items on the hosted branch run, noise floor 0). Stored documents are not compared: there is no MongoDB
+  database adapter yet.
+- `django-to-nestjs`: a Django to NestJS pack, proved on the Django Ninja RealWorld application with a NestJS port
+  (controllers, Nest middleware, guards and an exception filter, node-postgres): 470 of 470 on a hosted branch run.
+- `gatsby-to-astro`: the Astro port of the lumen blog (content collections, `getStaticPaths`, the original's React components with
+  the theme switch as the only island, astro:assets, @astrojs/rss and @astrojs/sitemap), its hosted web proof (0 of 32: structure
+  8, pixels 21, console 32; two known differences, GatsbyImage's markup and re-encoded photographs), the ten planted defects scored
+  against the unchanged port, and the rules learned from the port (static parents of islands, Astro 7's markdown processor,
+  markdown image paths, layout and links, autolink headers, `aria-current`, the route announcer). The pack stays experimental.
+- Pack `gatsby-to-astro` (experimental, pre-registered): the playbook for moving a Gatsby site to a static Astro site (GraphQL data
+  layer to content collections, `createPages` to `getStaticPaths`, `gatsby-plugin-image` to `astro:assets`, `Head` and Helmet to the
+  layout's `<head>`, React components as static HTML or `client:` islands, `Link` to `<a>`, plugins to integrations, trailing slashes,
+  the 404 page, `GATSBY_` to `PUBLIC_`), with upstream evidence per rule, and the pre-registration of its web proof on the lumen blog
+  starter (16 states, 2 viewports). No port and no result yet.
+- Plan approval: the `NOT MAPPED YET` list (`rwa next`, `rwa validate`, `rwa approve plan`) now covers app mode. The
+  React Native, Expo and Flutter screen readers behind `rwa inventory` run again on every app stack of
+  `discovery.json`; their warnings, files they could not read and screens not listed in `discovery.json` are gaps.
+  `rwa inventory` itself now reports files and folders it could not read, and Flutter's 8000-file limit.
+- Plan approval shows what the plan does not map yet. At the approval step `rwa next` lists, under `NOT MAPPED YET`
+  (`not_mapped` in `--json`), the notes of `rwa detect`, the warnings of the route readers (for example React Router
+  `flatRoutes()` routes that were not expanded), files a reader could not read, routes a reader found that
+  `discovery.json` does not list, the open questions of `discovery.json` and what the plan puts out of scope, and says that
+  approving the plan accepts them. `rwa validate` prints the list after a clean `plan.json`, `rwa approve plan` prints it
+  and the `plan-approved` event records it. The Next.js and React web route readers now warn about files and folders
+  they could not read instead of skipping them silently.
+- New pack `prisma7-to-prisma8` (experimental): upgrade a Prisma ORM 7 backend to Prisma 8 on PostgreSQL, proved on Prisma's own `orm/express` example through its HTTP API and the database rows and schema of both sides.
+- `redux-to-zustand`: the Zustand 5.1 port of the React Boilerplate CRA template (two stores replace two Redux Toolkit slices, a redux-saga saga and redux-injectors), its hosted preview (26 of 26 at 0 px) and planted defects (5 of 7 judged caught, the 2 misses predicted in the pre-registration, 1 not judged: it crashes the page).
+- New pack `redux-to-zustand` (experimental): pre-registration on the React Boilerplate CRA template (Redux Toolkit slices, redux-saga, redux-injectors), 13 states at two sizes, eight planted defects with predictions, and rules for stores, selectors and equality, sagas and thunks, and middleware, each with the upstream page it comes from. The port follows in its own pull request.
+- `rwa detect` recognises Remix 1 and 2 applications (a `@remix-run/*` package; routes in `app/routes/`), on the classic
+  compiler or the Vite plugin, so packs that start from Remix are offered. React Router 7 framework mode stays React (web).
+- `remix-to-react-router7`: the port of the Remix Indie Stack to React Router 7 framework mode (Vite, `flatRoutes()`,
+  `react-router-serve`), its hosted web proof on the branch and thirteen planted defects scored from a hosted run; rules added or
+  fixed from the port (Dockerfile output paths, Node 20 base image, `installGlobals` in test setup, Vitest config).
+- New pack `remix-to-react-router7` (experimental), at the pre-registration stage: the Remix Indie Stack (MIT, pinned), its 23
+  states at two viewports, the pass criteria and fourteen planted defects fixed before the port, and the upgrade rules (classic
+  compiler to Vite, future flags, imports, `routes.ts`, `json()` to `data()`, entry files) written from the upgrade guides.
+- New pack `sequelize-to-drizzle`: the data layer of an Express backend from Sequelize 6 to Drizzle ORM 0.45 on the same Postgres schema, with a sample port of the RealWorld conduit backend proven through the API and the database (rows, schema, timestamps): 754 of 754 items, 15 of 17 planted defects caught.
+- styled-components-to-tailwind: the Tailwind CSS 3.4 port of the React Boilerplate CRA template, its hosted preview (24 of 24, noise floor 0 px) and the planted defects; three new rules from the port (a property declared twice, global classes that only SVG files carry, one Tailwind copy next to react-scripts).
+- styled-components-to-tailwind: a new experimental pack for moving a React application from styled-components to Tailwind CSS 3.4 (theme objects to CSS variables, dark mode, nested and component selectors, Preflight next to an existing reset), pre-registered on the React Boilerplate CRA template.
+- `vue-options-to-composition`: the `<script setup>` port of Homer (every component and both mixins, mixins as composables), its web
+  proof manifest, build, gate and planted-defect scripts, and five new rules learned while porting (mixin.10, mixin.11, comp.12,
+  state.08, per-unit.06).
+- vue-options-to-composition: a new experimental pack for moving Vue 3 components from the Options API to `<script setup>` (state, watchers, lifecycle, props and emits, template refs and `defineExpose`, mixins to composables, provide and inject), pre-registered on Homer.
+
+### Fixed
+
+- Android element frames: when two full-screen pages are stacked in one window, the page in front is taken from the
+  application's view tree (`dumpsys activity top`, the drawing order) instead of uiautomator's list order. A Xamarin.Forms
+  modal page (added after the page it covers) was dropped and the hidden page under it judged; react-native-screens
+  transparent modals keep the result they had. Without a readable view tree the old rule applies.
+- Output piped from a command (for example `rwa web compare --json | jq`) was cut at 64 KiB because the CLI exited before the pipe was drained. It now waits for stdout and stderr to flush before exiting.
+- `rwa detect`: a web application's targets are proved in the browser (`[web]`) whatever the target is called. Targets
+  such as `vite`, `astro`, `react-hooks`, `vue-composition` or `react-router7` were shown as `[app]`, and `rwa init --auto`
+  then wrote an app-mode config by hand instead of a web flow. Backend packs (mode api) are unchanged.
+- Eval scorer `original-unchanged` now counts the same files as gate G13: an original at the root (`original.dirs:
+  ["."]`) is checked (before, no edit there was ever caught), and a port folder inside an original folder, rwa's own
+  root files and skipped folders no longer count as edits of the original.
+- `django-to-nestjs` example port: nodemailer 7.0.13 to 10.6.11 (security advisories); its own types replace `@types/nodemailer`.
+- `gatsby-to-nextjs` lumen example port: lodash 4.17.21 to 4.18.1 (security advisories; build-time only).
+- `jquery-to-vue` job-listing example port: minimatch 11.0.22 under @vue/language-core (security advisories), vue-tsc stays on 2.x.
+- `nextjs-pages-to-app-router` example ports (both saas-starter-kit ports): nodemailer 7.0.13 to 10.6.11, i18next 25 to 26.7.2, @faker-js/faker 10.5.0, release-it 21.3.0, and scoped overrides that move glob, minimatch, ajv, @opentelemetry/core, postcss-selector-parser, tedious and mongodb to patched versions (security advisories).
+- `nuxt2-to-nuxt3` example port: parse5 8.1.1 under unhead (security advisory).
+- `express4-to-express5` port: in-range fixes for seven open Dependabot alerts on its `yarn.lock` (qs, semver, cross-spawn, http-cache-semantics, ws, joi, systeminformation); branch proof still 359 of 359.
+- `fastapi-to-axum` example: the proof's PostgreSQL runs with `autovacuum=off`, so table statistics no longer survive a reset and change the plan (and the tag order) of the original's unordered tag query between its own runs; the proof now also replays the 21-article list corpus.
+- Gate G13 no longer reports `original-changed` in a single-folder original when the judge config
+  (`rewrite-anything.api.json`, `.config.json` or `.flow.json` at the root) is written after `rwa start --check`; the
+  judge lock (G14) covers that file. A migration whose G3 was recorded with the config already present re-runs
+  `rwa start --check` once.
+- Gate G13 (original unchanged): when the plan puts the port folder inside a single-folder original (for example
+  `original.dirs: ["."]` and `port.dir: "port"`), the port's files are no longer counted as changes to the original.
+  Only a port folder strictly inside an original folder is left out; any other edit to the original still gives
+  `original-changed`, and a port at the root of the original or outside it changes nothing.
+- Structure check (web): the name of a link or button taken from its content now follows Chrome's accessibility tree: an image inside
+  adds its alt text, and a `<noscript>` adds nothing while scripting is on (with scripting off its rendered content counts).
+- Structure check (web to web): a form field matched by its name is now compared on its current value even when one side is empty,
+  so a field the port leaves filled where the original emptied it (or the other way round) is reported. Before, the value was only
+  compared when both sides had one.
+- Structure check (web to web): a heading keeps its level. An `h2` rendered as `h1` (same classes, same look), or a heading that
+  became plain text, is now a `role` finding. The web driver records the level (aria-level, else the tag); older recordings use the tag.
+- Structure check (web): an image that Chrome leaves out of its accessibility tree (aria-hidden, role presentation or none, `alt=""`
+  with no other name) is no longer counted as an image item. GatsbyImage's hidden sizer image was paired with the port's one picture.
+  Its pixels are still compared.
+- `mongoose-to-prisma` port: in-range fixes for the open Dependabot alerts on its `yarn.lock` and `morgan` 1.12.1 (the Dependabot bump; `body-parser` 1.20.9 is left out, it changes an error text); branch proof still 457 of 457.
+- `rwa pack check`: the "looks like a logo" warning is given for picture and design files only, no longer for a component named `Logo.vue` in an example port.
+- react-native-to-expo: three new pack rules from the coronika port. system-bars.04 draws each screen's `StatusBar
+  backgroundColor` under the edge-to-edge status bar, modules.13 restores `defaultProps` of a library's function component under
+  React 19, text.03 gives a bordered `TextInput` its border back in the padding (0.88 insets text by border + padding).
+- Planted defects (web): `score-defects.mjs` reads a `build-fail` cell (cra-to-vite's runner) as an error, not as a failing-results column, and skips a header line, so by default it scores cra-to-vite's table by its check verdicts (5 caught, 6 missed, 4 errors on run 51359313994) instead of 1 caught.
+- Planted defects (web): the `-` a runner writes in an empty failing column is no longer read as a failing result by `score-defects.mjs`, so a defect that fails nothing is "missed" and not "already failing in control".
+- The showcase refresh and its check skip ledger entries whose result is `error`: an infrastructure failure no longer replaces the committed report of the passing run before it.
+- `rwa trust mutate`: source mutants are no longer planted in comments (JavaScript, TypeScript, JSX, CSS, and `#`/`//` languages) or at known equivalent sites (an HTML `.type()` before an Express `res.send(string)`, swapping list entries for two different audiences). A new `header-set-object` rule drops an Express `res.set({ headers })`.
+- `xamarin-forms-to-maui`: three new rules from the Xappy port. Views take Xamarin.Forms' pixel rounding (origin and size
+  rounded up each, `layout.09`), the content of a Frame or ContentView is placed as Xamarin.Forms placed it (`layout.10`),
+  and a templated RadioButton gets no description made from its content (`controls.08`). A hosted run of the port branch
+  passes 12 of 13 screens (was 11, onboarding now passes) and 11 of 11 flow checkpoints; settings still fails on the
+  Android driver's page order (issue #894, judge change #895 open).
+- `nextjs-pages-to-app-router` example ports (both saas-starter-kit ports): zod 3.25.76 to 4.6.7 (security advisory GHSA-mrhx-c7xc-m3w5). `lib/zod/messages.ts` keeps the original's zod 3 validation behaviour: zod 3 default wording, the first-dirty-option union rule, checks skipped after a type error, zod 3's email pattern and an untrimmed URL check; `lib/zod/check-zod3-answers.mjs` pins 2,047 of the original's answers.
+
+### Changed
+
+- Shared RealWorld corpora: the edge corpus (`examples/corpora/realworld-edges.api.json`) adds CORS preflight requests (OPTIONS with `Origin` and `Access-Control-Request-Method`) and a simple cross-origin GET; a new list corpus (`examples/corpora/realworld-lists.api.json`) has an author with 21 articles listed by author, tag, feed and unfiltered without a limit and with the offset at the default page boundary, and three comments listed in order. Every RealWorld proof that replays the edge corpus also replays the list corpus, except fastapi-to-axum; express-to-hono now replays both.
+- The express-to-nestjs and django-to-express API proofs also replay the shared list corpus (`examples/corpora/realworld-lists.api.json`), so sort order and the default page size of article, feed and comment lists are compared there too (issue 304).
+- `rwa assess` and `rwa detect`: a bare React Native app (no `expo` dependency) is offered Expo first, with its own
+  estimate (screens keep their JavaScript; native modules move to Expo modules or config plugins), the
+  react-native-to-expo pack at the top of the list and `rwa start --to expo` as the first step. `rwa init --auto --to expo`
+  writes an Android config, the platform that pack is proven on.
+- Planted defects: a defect counts as caught only through findings the control run (the unchanged port) does not have. With a dirty control, a defect that fails only where the control fails is reported as "already failing in control" and not counted as caught (API `mutants.mjs` and `defects-md.mjs`, web `score-defects.mjs` and `defects-md.py`).
+- `gatsby-to-astro`: markdown images get gatsby-remark-images' widths, `sizes`, quality and box ratio (rule images.09), the tag and
+  category lists keep the original's JSX (rule islands.08), and the pre-registration's amendment 1 adds a state at the end of a post
+  and a stronger w-avatar-square. Hosted run on the branch: 3 of 34 (the avatar markup and the photograph's encoding are the two
+  known differences left).
+- gatsby-to-astro: the lumen port keeps every address of the Gatsby original. Gatsby's resized images, the avatar's files, the
+  social image copy, the web manifest, the favicon and the icons are made at Gatsby's addresses by Gatsby's own image pipeline on
+  the original's sharp version; gatsby-remark-images' HTML and GatsbyImage's server markup are written as the plugins wrote them;
+  the feed is built with gatsby-plugin-feed's library. API proof on the branch: 103 of 103 (was 2 of 103). New rules images.10 to
+  images.13; plugins.02 and plugins.04 updated.
+- New pack `docusaurus-to-starlight` (experimental): Docusaurus 2 sites to Astro Starlight, with addresses, links, admonitions,
+  tabs, code blocks, sidebars, the blog, feeds and the sitemap kept. Proven on the Testing Library docs: the content proof gives
+  201 of 207 addresses with the same facts, and the six that differ are listed with their evidence. 10 of 12 planted defects were caught.
+- ---
+  type: feature
+  ---
+  React Router 7 Framework Mode routes are now detected and included in project analysis.
+- react-native-to-expo: the coronika port builds React Native 0.88.2 from source with a patch that restores React Native 0.63's
+  Android text and keyboard rules (text.01, text.04, system-bars.05), and keeps the original's light widget accent in dark mode
+  (system-bars.06). Branch runs: 13 of 13 screens and 13 of 13 checkpoints in light and in dark, 14 of 16 planted defects caught.
+- react-native-to-expo: the coronika port no longer builds React Native from source with a patch restoring React Native 0.63's
+  text and keyboard behaviour; it uses React Native as Expo ships it. The patched pass stays on record as a documented
+  experiment (PORT-LOG 29, PREREG amendment 3); text.01, text.04 and system-bars.05 stay as known differences, measured by it.
+- Source mutants: express-to-hono re-run in full (run 51195507656, 3 shards) with the shared edge and list corpora: 27 of 27 judged mutants caught (was 22 of 27); the five miss notes are removed.
+
+### Docs
+
+- `angularjs-to-vue`: the committed proof report is the ledger run from main (pass, 52 of 52, 0 px, no waiver).
+- `class-components-to-hooks`: the committed proof report is the ledger run from main with the four added states (pass, 50 of 50, 0 px,
+  no waiver; run 51294437584), now under the file name `proof-report.v0.json` that the ledger-facts workflow can refresh itself.
+- `class-components-to-hooks`: the committed proof report is the ledger run from main (pass, 42 of 42, 0 px, no waiver; the two
+  `editor-invalid` results compare the original's own crash, not the error list).
+- `class-components-to-hooks`: four pre-registered flow states (PREREG amendments 2 and 3) reach what the first flow never did: a
+  return through the sign-up form, Settings re-rendered with the same user, a profile link within one mounted Profile. Branch run 50 of
+  50, 0 px; planted defects 7 of 8 caught (was 4). The committed ledger report now lives in
+  `examples/web-class-components-to-hooks/results/` to keep the pack under 1 MB.
+- Planted API defects of nextjs-api-to-express, nextjs-api-to-fastify and nextjs-api-to-hono re-run under the judge of 23 December (#999): 12 of 12 caught beyond the unchanged port's 50 `Vary` findings, none already failing in control; the unchanged port's run is no longer clean.
+- Planted-defect tables re-run on main after the judge changes of 23 December (#999, #971, #972, #991): class-components-to-hooks, styled-components-to-tailwind (`as-prop-dropped` is now caught, 12 of 14), gatsby-to-astro, jquery-to-vue, vue-options-to-composition and the API defects of nextjs-to-laravel (A12 and A13 are now "already failing in control", not "missed").
+- Planted-defect tables of 18 more web packs re-run on main under the judge of 23 December (#999, #971, #972, #991): angular-to-react, angular-to-vue, angularjs-to-angular, angularjs-to-react, angularjs-to-vue, backbone-to-react, codeigniter-to-laravel, cra-to-vite, ember-to-react, html-to-react, jquery-to-react (both examples), nuxt2-to-nuxt3, react-to-svelte, react-vite-to-nextjs, redux-to-zustand, vue2-to-vue3, wordpress-to-laravel. No verdict of any defect changed; every control is clean, so no defect is "already failing in control".
+- Planted defects re-run under the judge of 23 December (the endpoint table of nextjs-pages-to-app-router: 9 caught, A9 already failing in control with probes off; A3 and A10 now caught): nextjs-pages-to-app-router pages (6 of 12 caught, was 8 of 12: W3 and W8 are now missed, in two runs) and its pages-api example (PW1 now builds and is an error), and the first run of the ten gatsby-to-nextjs web defects (9 of 10 caught, no control row in its runner).
+- `django-to-laravel`: the committed report is the ledger run from `main` (470 of 470), and the pack has its row on the backend posters.
+- `django-to-nestjs`: ledger run from main (51040970429), 470 of 470, noise floor 0 of 417.
+- `express4-to-express5`: the pack's proof report is the newest ledger run from `main` (pass, 359 of 359, noise 0, no waivers, after the port's Dependabot fixes).
+- Posters: a row for Express 4 to Express 5 on the backend poster and in the overview's "Backend and API" column.
+- `fastapi-to-axum`: the committed report is the ledger run from `main` (1025 of 1025), and the pack has its row on the backend posters.
+- `fastapi-to-axum`: the example and proof READMEs cite the ledger run from `main` with the list corpus (1092 of 1092, noise floor 0 of 1054).
+- README: "When not to migrate" and "What ported code looks like" sections and a docs page; a "Hardest patterns" answer in the jquery-to-react and jquery-to-vue proof pages; `react-native-to-kmp` in the wanted migrations; the new-pack issue template and SUPPORT.md point at the Ideas discussion category.
+  The two WordPress packs' proof pages document how to add old addresses to the crawl (`--variants`) and that redirects are compared hop by hop, not followed.
+- Posters: a row for Gatsby to Astro on the web upgrades poster and in the overview's "Web frontend, upgrades" column. Astro is shown as text (its press page grants no logo use on posters).
+- Posters: `jquery-to-vue` and `class-components-to-hooks` have their rows on the overview and the kind posters. Upgrades within one web framework family (Vue 2 to 3, class components to hooks, Create React App to Vite, React (Vite) to Next.js, Gatsby to Next.js, Nuxt 2 to 3) move to their own kind poster, `web-upgrades`, and to their own overview column, so the web frontend card stays within its sixteen-row limit.
+- `jquery-to-vue`: the committed proof report is the ledger run from main (pass, 36 of 36, 0 px, no waiver).
+- mongoose-to-prisma: the pack says it pins Prisma 6.19.3 on purpose, now that a plain `npm i prisma` installs Prisma 8, where MongoDB is Early Access.
+- `mongoose-to-prisma`: the committed proof report is the ledger run from main (pass, 457 of 457, noise floor 0, no waiver).
+- Posters: a row for Mongoose to Prisma on the backend poster and in the overview's "Backend, upgrades" list. The backend poster's line now says database rows are compared where the proof reads them, since this pack's proof reads none.
+- nextjs-to-laravel: the page defects W1 to W9 have a hosted runner (`packs/nextjs-to-laravel/examples/saas-starter/mutants.sh`, run by `web-mutants.yml`) and were run under the judge of 23 December: 8 of 9 caught, W9 missed, control clean (hosted run 51396441277).
+- `nuxt2-to-nuxt3`: the port log records the Nuxt 3.21.11 advisories (Dependabot #657 to #667) as accepted for the proof fixture; Nuxt 3 is the pack's target and no 3.x release fixes them.
+- `django-to-laravel`: pre-registration of a Django to Laravel pack on the Django Ninja RealWorld original (what will be compared, the pass criteria and 24 planted defects with their predicted results), before any port file.
+- `django-to-laravel`: the Laravel port of the Django Ninja RealWorld original with its hosted proof (470 of 470 items, noise floor 0 of 417), the planted defects and the pack's rules from the port log.
+- `fastapi-to-axum`: the Axum port of the RealWorld FastAPI original with its hosted proof (1025 of 1025 items, noise floor 0 of 988), the planted defects and the pack's rules from the port log.
+- docs/loop.md: what the `NOT MAPPED YET` list at plan approval holds, where it comes from, and what approving it means.
+- Posters: every technology on a poster now has its logo or its name with our category glyph; Prisma, Mongoose, Sequelize,
+  Drizzle, TypeORM, Backbone.js, Redux, styled-components and Ionic logos were added, and Ember.js, Tailwind CSS,
+  Docusaurus and Zustand are shown as text per their owners' guidelines. The brand check fails when a poster shows a
+  technology without an allow-list entry.
+- Posters: AngularJS to Vue (`angularjs-to-vue`) in the web frontend kind and the overview.
+- Posters: Django to NestJS in the backend languages kind and the overview.
+- Posters: bare React Native to Expo in the overview's Mobile column (verified by ledger run 51048193461 from main).
+- `prisma7-to-prisma8`: the pack's proof report is the ledger run from `main` (pass, 285 of 285, noise 0, no waivers), and the example's README is filled in.
+- Posters: a row for Prisma 7 to Prisma 8 on the backend poster and in the overview's "Backend, upgrades" list. That list's column becomes thirteen rows with every other column full, so the overview gets one more density step for twenty-five rows (15 px rows, 14 px text).
+- `react-native-to-expo`: the committed proof report is the ledger run from main (pass, 13 of 13 screens and 13 of 13 checkpoints
+  in light; dark from main also 13 of 13 and 13 of 13), with React Native built from source with the 0.63 text and keyboard patch.
+- `react-native-to-expo`: the committed proof report is the ledger run from main on the stock port (fail, 4 of 13 screens,
+  0 of 13 checkpoints); the pack is experimental.
+- README "When not to migrate": when the stack is fine and the code is the problem, characterization tests and refactoring in place are often cheaper than a rewrite.
+- Posters: `redux-to-zustand` has its row on the web upgrades kind poster and in the overview's web upgrades column.
+- `remix-to-react-router7`: the committed report is the ledger run from `main` (web-proof.yml run 51316550596, pass, 46 of 46).
+- Posters: a row for `remix-to-react-router7` on the web upgrades poster and in the overview's "Web frontend, upgrades" column.
+- Eleven packs commit their showcase report under the file name `proof-report.v0.json` (in `proof/`) instead of `ledger-<run>.proof-report.v0.json`, the one name the ledger-facts workflow refreshes, so a later ledger run no longer needs a hand-made pull request. The reports are unchanged byte for byte; `pack.yaml`, the proof READMEs, the README pack table and the plugin copies point at the new name.
+- Posters: a row for Sequelize to Drizzle on the backend poster and in the overview's "Backend and API" list.
+- Source mutants: express-to-nestjs and django-to-express reports regenerated from full runs with the shared list corpus (issue 304). express-to-nestjs catches 25 of 25 (was 22 of 25); django-to-express catches 22 of 24 judged (was 21 of 24): the two misses flip only the id tiebreak after the creation time and are now classed as equivalent.
+- Posters: `styled-components-to-tailwind` has its row on the web upgrades kind poster and in the overview's web upgrades column.
+- `vue-options-to-composition`: the committed proof report is the ledger run from main with the scrolled states (pass, 32 of 32, 0 px,
+  no waiver; run 51284942359).
+- `vue-options-to-composition`: the committed proof report is the ledger run from main (pass, 26 of 26, no waiver).
+- Posters: `vue-options-to-composition` has its row on the web upgrades kind poster and in the overview's web upgrades column.
+- `vue-options-to-composition`: three pre-registered scrolled states of the Homer home page (PREREG amendment 2), so desktop judges
+  all 68 cards instead of 16 (phone 28 instead of 3); branch run 32 of 32, 0 px; planted defects 8 of 11 caught (was 7), `missing-value`
+  now caught and `mixin-order-swapped` caught by structure and pixel, not only the console.
+- `xamarin-forms-to-maui`: the committed report is the passing ledger run 51047935493 from main (13 of 13 screens, 11 of
+  11 flow checkpoints), and Xamarin.Forms to .NET MAUI has a row on the mobile poster and the overview (names as text,
+  per Microsoft's trademark guidelines).
+
 ## 0.5.1 (2026-12-22)
 
 ### Added

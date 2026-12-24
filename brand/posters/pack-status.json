@@ -44,6 +44,7 @@
     "laravel-to-go",
     "mongoose-to-prisma",
     "nuxt2-to-nuxt3",
+    "prisma7-to-prisma8",
     "rails-to-axum",
     "rails-to-express",
     "rails-to-go",

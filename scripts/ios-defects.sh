@@ -2,7 +2,8 @@
 # Runs on the hosted macOS runner after the proof (ios-proof.yml, input `defects`): for each planted defect of <config dir>/defects.json,
 # rebuilds the port with RWA_DEFECT=<id>, proves only the screen it touches and keeps the result, then scores them
 # (scripts/android-defects.mjs, which needs no device; scale 3 px/pt for the iPhone 16 simulator).
-# A defect build whose JS bundle equals the faithful one did not take the defect: it is left without a run, so it scores as an error.
+# A defect build whose JS bundle (or, for a native port, main executable) equals the faithful one did not take the defect: it is left
+# without a run, so it scores as an error.
 # Env: CI_CONFIG CI_DIR REWRITE_ANYTHING_OUT_DIR, plus the original app variable the proof step used.
 set -uo pipefail
 cd "$CI_DIR"
@@ -12,7 +13,18 @@ LIST="$CI_DIR/defects.json"
 [ -f "$LIST" ] || { echo "no defects.json next to the config"; exit 1; }
 BUILD=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.env.CI_CONFIG)).native.build||"")')
 APP=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.env.CI_CONFIG)).native.app||"")')
-bundle_hash() { find "$APP" -maxdepth 1 -name '*.jsbundle' -exec shasum {} \; 2>/dev/null | awk '{print $1}' | sort | tr -d '\n'; }
+# What a defect changes: the JS bundle of a React Native port, else (a native port: SwiftUI, UIKit) the app's main executable.
+bundle_hash() {
+  local h exe
+  h=$(find "$APP" -maxdepth 1 -name '*.jsbundle' -exec shasum {} \; 2>/dev/null | awk '{print $1}' | sort | tr -d '\n')
+  if [ -z "$h" ] && [ -f "$APP/Info.plist" ]; then
+    # an XML Info.plist (swiftc builds), else plutil for a binary one (Xcode builds)
+    exe=$(node -e 'const m=/<key>CFBundleExecutable<\/key>\s*<string>([^<]+)<\/string>/.exec(require("fs").readFileSync(process.argv[1],"utf8"));if(m)console.log(m[1])' "$APP/Info.plist" 2>/dev/null || true)
+    [ -n "$exe" ] || exe=$(plutil -extract CFBundleExecutable raw -o - "$APP/Info.plist" 2>/dev/null || true)
+    [ -n "$exe" ] && [ -f "$APP/$exe" ] && h=$(shasum "$APP/$exe" | awk '{print $1}')
+  fi
+  printf %s "$h"
+}
 FAITHFUL=$(bundle_hash)
 echo "faithful bundle: ${FAITHFUL:-none}"
 D="$OUT/defects"; mkdir -p "$D"

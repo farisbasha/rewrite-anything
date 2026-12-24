@@ -290,6 +290,84 @@ export function resolveLedgerDir(root: string, flag?: string): string | undefine
   return fs.existsSync(c) && fs.statSync(c).isDirectory() ? path.resolve(c) : undefined;
 }
 
+/** A local ledger copy older than this many days, or older than a pack in the checkout, is called stale. */
+export const LEDGER_STALE_DAYS = 1;
+
+/** Where the ledger a command read came from, and whether that copy is behind (`rwa ledger pull` refreshes it). */
+export interface LedgerCopyInfo {
+  /** `flag` (--ledger), `env` (RWA_LEDGER), `local` (./proofs) or `none` (no ledger: every pack is experimental). */
+  source: 'flag' | 'env' | 'local' | 'none';
+  dir: string | null;
+  /** When `rwa ledger pull` wrote the copy (its `.commit` file), else the folder's modification time. Null without a copy. */
+  pulledAt: string | null;
+  ageDays: number | null;
+  /** The `proofs` commit the copy was exported from, when `rwa ledger pull` wrote it. */
+  commit: string | null;
+  /** A pack in the checkout changed after the copy was pulled (its id), if any. */
+  newerPack: string | null;
+  stale: boolean;
+  /** One line for stderr when the copy is missing or stale, else null. */
+  notice: string | null;
+}
+
+/**
+ * Describes the ledger copy `loadLedgerFor(root, flag)` reads. A copy is stale when it is more than `LEDGER_STALE_DAYS` old
+ * or (for ./proofs) a pack.yaml under `<root>/packs` is newer than it (a pack was added or changed after the pull). A folder passed with
+ * --ledger or RWA_LEDGER is only judged when `rwa ledger pull` made it (it has `.commit`); any other folder is the caller's.
+ */
+export function ledgerCopyInfo(root: string, flag?: string, now: number = Date.now()): LedgerCopyInfo {
+  const source = flag !== undefined ? 'flag' : process.env.RWA_LEDGER !== undefined ? 'env' : 'local';
+  const dir = resolveLedgerDir(root, flag) ?? null;
+  if (!dir)
+    return {
+      source: 'none',
+      dir: null,
+      pulledAt: null,
+      ageDays: null,
+      commit: null,
+      newerPack: null,
+      stale: true,
+      notice: 'no proof ledger copy, so every pack counts as experimental: run `rwa ledger pull`',
+    };
+  const marker = path.join(dir, '.commit');
+  const pulled = fs.existsSync(marker);
+  const at = fs.statSync(pulled ? marker : dir).mtimeMs;
+  const commit = pulled ? fs.readFileSync(marker, 'utf8').trim() || null : null;
+  const ageDays = Math.max(0, (now - at) / 86_400_000);
+  // the newest pack.yaml changed after the pull (./proofs only: it lives in this checkout, so the times compare)
+  let newerPack: string | null = null;
+  let newest = at;
+  const packs = path.join(root, 'packs');
+  if (source === 'local' && fs.existsSync(packs))
+    for (const d of fs.readdirSync(packs, { withFileTypes: true })) {
+      const y = path.join(packs, d.name, 'pack.yaml');
+      const t = d.isDirectory() && fs.existsSync(y) ? fs.statSync(y).mtimeMs : 0;
+      if (t > newest) {
+        newest = t;
+        newerPack = d.name;
+      }
+    }
+  const judged = source === 'local' || pulled;
+  const old = ageDays > LEDGER_STALE_DAYS;
+  const stale = judged && (old || newerPack !== null);
+  const days = Math.floor(ageDays);
+  const notice = !stale
+    ? null
+    : old
+      ? `ledger copy is ${days} day${days === 1 ? '' : 's'} old (pulled ${new Date(at).toISOString().slice(0, 10)}): run \`rwa ledger pull\``
+      : `ledger copy is older than packs/${newerPack} (pulled ${new Date(at).toISOString().slice(0, 10)}): run \`rwa ledger pull\``;
+  return {
+    source,
+    dir,
+    pulledAt: new Date(at).toISOString(),
+    ageDays: Math.round(ageDays * 10) / 10,
+    commit,
+    newerPack,
+    stale,
+    notice,
+  };
+}
+
 export const loadLedgerFor = (root: string, flag?: string): Ledger => {
   const d = resolveLedgerDir(root, flag);
   return d ? loadLedger(d) : emptyLedger();

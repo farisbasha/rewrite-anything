@@ -33,6 +33,17 @@ describe('web flow: actions are checked when the file is read', () => {
       fs.rmSync(dir, { recursive: true, force: true });
     }
   });
+  it('refuses an unknown timeouts value and reads no-wait', () => {
+    const bad = writeFlow({ timeouts: 'skip', states: [{ name: 'a' }] });
+    const ok = writeFlow({ timeouts: 'no-wait', states: [{ name: 'a' }] });
+    try {
+      assert.throws(() => loadFlow(bad.file), /"timeouts" must be "wait" or "no-wait"/);
+      assert.equal(loadFlow(ok.file).timeouts, 'no-wait');
+    } finally {
+      fs.rmSync(bad.dir, { recursive: true, force: true });
+      fs.rmSync(ok.dir, { recursive: true, force: true });
+    }
+  });
   it('refuses an action with two verbs and accepts every known one', () => {
     const two = writeFlow({ states: [{ name: 'a', actions: [{ tap: 'Go', click: 'button' }] }] });
     const ok = writeFlow({

@@ -9,7 +9,7 @@ import { after, describe, it } from 'node:test';
 import { initAuto } from '../../src/agents/auto.js';
 import { loadConfig, parseConfig } from '../../src/core/config.js';
 import { detectStacks } from '../../src/core/detect/engine.js';
-import { buildPlan, packSources, reachableFrameworks } from '../../src/core/detect/plan.js';
+import { buildPlan, packSources, reachableFrameworks, renderPlan } from '../../src/core/detect/plan.js';
 import { schemaFacts } from '../../src/core/detect/tables.js';
 import type { Stack } from '../../src/core/detect/types.js';
 import { LEGACY_NAME_RE } from '../../src/core/legacy-names.js';
@@ -163,6 +163,44 @@ describe('plan', () => {
       assert.equal(s.features.includes('prisma7'), seven, what);
       assert.equal(packSources(s).includes('prisma7'), seven, what);
     }
+  });
+
+  it('a NestJS app or a Node server with TypeORM is offered the packs that start from typeorm', () => {
+    const withDeps = (name: string, typeorm: boolean) => {
+      const app = copy(name);
+      const pkgFile = path.join(app, 'package.json');
+      const pkg = readJson(pkgFile);
+      const { typeorm: _drop, ...rest } = pkg.dependencies ?? {};
+      pkg.dependencies = typeorm ? { ...rest, typeorm: '0.3.28', pg: '^8.20.0' } : rest;
+      fs.writeFileSync(pkgFile, JSON.stringify(pkg, null, 2));
+      return detectStacks(app).stacks[0];
+    };
+    for (const name of ['nestjs', 'express']) {
+      const yes = withDeps(name, true);
+      assert.ok(yes.features.includes('typeorm'), name);
+      assert.ok(packSources(yes).includes('typeorm'), name);
+      const no = withDeps(name, false);
+      assert.ok(!no.features.includes('typeorm'), name);
+      assert.ok(!packSources(no).includes('typeorm'), name);
+    }
+  });
+
+  it('the text plan of an Express app on Prisma 7 shows the Prisma 8 upgrade first and says when targets are cut', () => {
+    const app = copy('express');
+    const pkgFile = path.join(app, 'package.json');
+    const pkg = readJson(pkgFile);
+    pkg.dependencies['@prisma/client'] = '7.0.0';
+    pkg.dependencies.express = '5.1.0';
+    delete pkg.dependencies.mongoose;
+    fs.writeFileSync(pkgFile, JSON.stringify(pkg, null, 2));
+    const plan = buildPlan(detectStacks(app));
+    const s = plan.stacks[0];
+    assert.equal(s.targets[0].pack?.id, 'prisma7-to-prisma8');
+    const text = renderPlan(plan);
+    assert.match(text, /pack prisma7-to-prisma8/);
+    if (s.targets.length > 6)
+      assert.match(text, new RegExp(`\\+${s.targets.length - 6} more: rwa detect --json`));
+    else assert.doesNotMatch(text, / more: rwa detect --json/);
   });
 
   it('a Next.js app with API routes gets app, web and api targets with packs and exact commands', () => {

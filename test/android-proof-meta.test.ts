@@ -74,6 +74,22 @@ describe('android proof ledger metadata: the stack that was really measured', as
     ]);
   });
 
+  it('a Flutter original ported to Compose names Flutter and the port Compose BOM and Kotlin, never Expo', () => {
+    const s = ledgerStack({
+      pack: 'flutter-to-compose',
+      dep: { expo: '58.0.0', 'react-native': '0.81.5' },
+      portAppGradle: portApp,
+      portRootGradle: portRoot,
+      env,
+    });
+    assert.ok(!ids(s).some((i) => ['expo', 'react-native'].includes(i)), JSON.stringify(s));
+    assert.deepEqual(s.slice(0, 3), [
+      { id: 'flutter', version: '3.50.3' },
+      { id: 'compose-bom', version: '2024.12.01' },
+      { id: 'kotlin', version: '2.1.20' },
+    ]);
+  });
+
   it('a Kotlin AndroidX original is told apart from a Java Support Library one', () => {
     const g = `apply plugin: 'kotlin-android'\nandroid { defaultConfig { targetSdkVersion 29 } }\ndependencies { implementation 'androidx.appcompat:appcompat:1.1.0' }`;
     assert.deepEqual(viewsOriginalStack(g), [

@@ -3,8 +3,13 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, it } from 'node:test';
-import { createImage, writePng } from '../src/core/util/png.js';
-import { A11Y_BLOCK_SCHEMA, buildA11yBlock, formatA11y, readIosScreens } from '../src/modes/app/a11y/report.js';
+import { createImage, fillRect, writePng } from '../src/core/util/png.js';
+import {
+  A11Y_BLOCK_SCHEMA,
+  buildA11yBlock,
+  formatA11y,
+  readIosScreens,
+} from '../src/modes/app/a11y/report.js';
 import { type ElementTree, TREE_SCHEMA, type TreeItem } from '../src/modes/app/structural/types.js';
 
 const item = (id: string, name: string, over: Partial<TreeItem> = {}): TreeItem => ({
@@ -27,6 +32,7 @@ const tree = (items: TreeItem[]): ElementTree => ({
 });
 const original = () => tree([item('n0', 'Save'), item('n1', 'Cancel')]);
 const clean = { ref: original(), cand: original() };
+const NO_PIXELS = 'no colours in the trees and no screenshots to measure them from';
 /** The port lost the Save label: one regression. */
 const lostLabel = () => {
   const cand = original();
@@ -44,7 +50,7 @@ const smallBoth = () => {
 };
 
 describe('buildA11yBlock', () => {
-  it('a clean pair passes with zero findings and no skipped key', () => {
+  it('a clean pair passes with zero findings; without colours or screenshots only contrast is skipped', () => {
     const b = buildA11yBlock([{ id: 'today', input: clean }]);
     assert.equal(b.schema, A11Y_BLOCK_SCHEMA);
     assert.equal(b.comparator.id, 'a11y');
@@ -59,7 +65,19 @@ describe('buildA11yBlock', () => {
     assert.equal(b.results[0].id, 'today');
     assert.equal(b.results[0].verdict, 'pass');
     assert.deepEqual(b.results[0].findings, []);
+    assert.deepEqual(b.results[0].skipped, [{ rule: 'contrast', reason: NO_PIXELS }]);
+  });
+  it('with screenshots the contrast check runs and nothing is skipped', () => {
+    // dark ink on the left half of both items (the tree is at scale 2), white page around it
+    const page = () => {
+      const img = createImage(720, 1600);
+      fillRect(img, 20, 200, 100, 300, [20, 20, 20]);
+      return img;
+    };
+    const shots = { ...clean, refPng: page(), candPng: page() };
+    const b = buildA11yBlock([{ id: 'today', input: shots }]);
     assert.equal('skipped' in b.results[0], false);
+    assert.equal(b.results[0].verdict, 'pass');
   });
   it('one regression fails that screen and the whole block, other screens still pass', () => {
     const b = buildA11yBlock([
@@ -96,21 +114,31 @@ describe('buildA11yBlock', () => {
   });
   it('no screens: an empty block that passes', () => {
     const b = buildA11yBlock([]);
-    assert.deepEqual(b.summary, { screens: 0, pass: 0, fail: 0, regressions: 0, inherited: 0, verdict: 'pass' });
+    assert.deepEqual(b.summary, {
+      screens: 0,
+      pass: 0,
+      fail: 0,
+      regressions: 0,
+      inherited: 0,
+      verdict: 'pass',
+    });
     assert.deepEqual(b.results, []);
   });
 });
 
 describe('formatA11y', () => {
-  it('a clean screen is one PASS line and the totals', () => {
+  it('a clean screen is one PASS line, its skipped check, and the totals', () => {
     const text = formatA11y(buildA11yBlock([{ id: 'today', input: clean }]));
     assert.equal(
       text,
-      'PASS today: 0 regression(s), 0 inherited\n\naccessibility: 1/1 screens pass, 0 regression(s), 0 inherited',
+      `PASS today: 0 regression(s), 0 inherited\n  - skipped contrast: ${NO_PIXELS}\n\naccessibility: 1/1 screens pass, 0 regression(s), 0 inherited`,
     );
   });
   it('zero screens print only the totals line', () => {
-    assert.equal(formatA11y(buildA11yBlock([])), '\naccessibility: 0/0 screens pass, 0 regression(s), 0 inherited');
+    assert.equal(
+      formatA11y(buildA11yBlock([])),
+      '\naccessibility: 0/0 screens pass, 0 regression(s), 0 inherited',
+    );
   });
   it('a regression prints FAIL, the finding, and a fix line after an error', () => {
     const b = buildA11yBlock([{ id: 'habit', input: lostLabel() }]);
@@ -136,7 +164,8 @@ describe('formatA11y', () => {
     t.capabilities = { roles: false, interactivity: false, hints: false };
     const b = buildA11yBlock([{ id: 'today', input: { ref: t, cand: JSON.parse(JSON.stringify(t)) } }]);
     const text = formatA11y(b);
-    for (const s of b.results[0].skipped ?? []) assert.ok(text.includes(`  - skipped ${s.rule}: ${s.reason}`));
+    for (const s of b.results[0].skipped ?? [])
+      assert.ok(text.includes(`  - skipped ${s.rule}: ${s.reason}`));
   });
 });
 

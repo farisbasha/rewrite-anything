@@ -57,10 +57,11 @@ object C {
     val surfaceContainerHighest get() = pick(0xFFEEE0D4, 0xFF3B332B)
     // the error palette of the tonal-spot scheme: tone 40 light, tone 80 dark
     val error get() = pick(0xFFBA1A1A, 0xFFFFB4AB)
-    // A selected ChoiceChip's avatar circle and glyph: measured on the emulator in light (about a 34 % black scrim over the chip);
-    // dark applies the same scrim to the dark roles (derived, not measured: no dark capture of the original exists).
-    val chipAvatar get() = pick(0xFFA7937F, 0xFF392C1C)
-    val chipAvatarIcon get() = pick(0xFF403324, 0xFFA6927D)
+    // A selected ChoiceChip's avatar circle and glyph: chip.dart's selection scrim 0x60191919 alpha-blended over secondaryContainer
+    // (circle) and over onSecondaryContainer (glyph). Light matches what was measured on the emulator; dark is the same blend over the
+    // dark roles, which swaps the two values.
+    val chipAvatar get() = pick(0xFFA7937F, 0xFF403324)
+    val chipAvatarIcon get() = pick(0xFF403324, 0xFFA7937F)
 }
 
 /** AppTheme.palette of the original. */

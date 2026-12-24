@@ -433,6 +433,9 @@ private fun Chip(label: String, icon: String, selected: Boolean, width: Dp, onTa
         Row(
             Modifier
                 .requiredSize(width + 1.2.dp, 37.7.dp)
+                // Flutter centres the 37.7 dp chip at a fractional y (13.52 px into the slot); Compose rounds it to 14 px, which put
+                // every outline 1 px low (run 51554647879). The remainder is drawn back, as for x.
+                .graphicsLayer { translationY = (48.dp.toPx() - 37.7.dp.toPx()) / 2f - Math.round((48.dp.toPx() - 37.7.dp.toPx()) / 2f) }
                 .clip(RoundedCornerShape(8.dp))
                 .background(if (selected) C.secondaryContainer else C.surface)
                 .then(if (selected) Modifier else Modifier.border(1.dp, C.outlineVariant, RoundedCornerShape(8.dp)))

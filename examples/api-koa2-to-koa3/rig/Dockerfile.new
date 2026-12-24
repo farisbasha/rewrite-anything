@@ -1,0 +1,10 @@
+# The port: the same API on Koa 3. Built from the port directory; this Dockerfile comes from the judge checkout.
+# RWA_FRESH=1 (build arg FRESH=1): the monthly fresh run resolves the newest versions the ranges allow.
+FROM mirror.gcr.io/library/node:22-slim
+ARG FRESH=0
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN if [ "$FRESH" = 1 ]; then rm package-lock.json && npm install --omit=dev --no-audit --no-fund; \
+    else npm ci --omit=dev --no-audit --no-fund; fi
+COPY . ./
+CMD ["node", "server.js"]

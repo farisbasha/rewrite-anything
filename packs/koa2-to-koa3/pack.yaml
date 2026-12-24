@@ -1,0 +1,23 @@
+# Smoke branch only, never merged: the minimum the hosted proof needs to run the original on both sides.
+schema_version: 0
+id: koa2-to-koa3
+title: "Koa 2 to Koa 3"
+mode: api
+from:
+  framework: koa2
+  tested_versions: ["Koa 2.13.4 on node 22, SpaceX-API 9f56af14 with MongoDB 5"]
+to:
+  framework: koa
+  tested_versions: ["Koa 3 on node 22"]
+profiles: []
+maintainers:
+  - farisbasha
+targets_schema:
+  proof_report: 0
+entry:
+  skill: SKILL.md
+examples:
+  licence: Apache-2.0
+  source: https://github.com/r-spacex/SpaceX-API
+commands: []
+proof: {}

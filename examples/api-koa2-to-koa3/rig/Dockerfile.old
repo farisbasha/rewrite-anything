@@ -1,0 +1,10 @@
+# The original: r-spacex/SpaceX-API at its pin (pins.env), Koa 2.13.4 from its own package-lock.json. Nothing in the
+# checkout changes. `npm ci --omit=dev` from the lock (upstream's image runs `npm install --production`), install scripts
+# on (blake3 tries its native build and falls back to WebAssembly). Started as `node server.js`, what upstream's start.sh
+# runs. Node 22: Koa 3 needs Node 18 or newer, and both sides share one runtime.
+FROM mirror.gcr.io/library/node:22-slim
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev --no-audit --no-fund
+COPY . ./
+CMD ["node", "server.js"]

@@ -28,13 +28,26 @@ Written while preparing the pre-registration and during the port. The first entr
 4. Before the port, the release notes: @fastify/static 11.0.0 ignores dotfiles by default (PREREG amendment 1), 10.0.0 lets
    `setHeaders` override `send`'s headers; @fastify/multipart 8.0.0 removed `addToBody`. Rules `plugins.04` to `plugins.06`.
 5. Corpus: the replay client is `fetch`, which refuses `TRACE`; the http group sends `MKCOL` (PREREG amendment 1).
+6. The scouts (PREREG amendment 2), read before any port file. The bump-plugins scout showed `?size=2;page=2` the same on both
+   sides, against my `request.01`. In fastify 4.29.1 `useSemicolonDelimiter` (default true, `lib/configValidator.js`) only
+   reaches find-my-way, and find-my-way 8.2.2 (`lib/url-sanitizer.js`) uses it to end the path at `;`; fastify 5.0.0 makes
+   the default false. So the change is about `/path;key=value`, never about pairs inside a query. `request.01`,
+   `pre-port.06` and `done-when.05` rewritten from those files.
+7. The A/A scout: the backup export returns Sequelize's SQLite timestamps (`2026-12-24 18:24:32.776 +00:00`), which the
+   timestamp normaliser does not read, so they are noise; masked for those nine paths only (PREREG amendment 2). Not a
+   Fastify rule.
+8. Two differences of the bump-plugins scout that no rule predicted: the malformed-JSON 400 body (new `code`
+   `FST_ERR_CTP_INVALID_JSON_BODY` and message) and the 415 wording. Learned from a scout, not a document: they become rules
+   only after I open the Fastify source for each, and any port change for them says so.
 
 ## Turned into rules
 
 - `plugins.01`, `plugins.02`, `deps.02`: from entry 2
 - `plugins.03`: from entry 3
 - `plugins.04`, `plugins.05`, `plugins.06`: from entry 4
+- `request.01`, `pre-port.06`, `done-when.05` (rewritten): from entry 6
 
 ## Not turned into rules
 
-- Entries 1 and 5 are about choosing the application and writing the corpus; they are in PREREG.
+- Entries 1, 5 and 7 are about choosing the application, the corpus and the rig; they are in PREREG.
+- Entry 8 waits for the Fastify source (C9).

@@ -166,6 +166,7 @@ corpus, the rig or this list after the port starts, except as a dated amendment 
   15 minutes, the desktop build, Bun (the upstream image runs the compiled server with Bun; the proof runs the `start` script on
   Node 22), other Node versions.
 - `x-ratelimit-*` headers: not behaviour headers in the comparator's list.
+- The nine timestamp values of the backup export masked by amendment 2 (Sequelize's SQLite shape).
 - Fastify 5 changes this application does not reach (table above): covered by the planted defects or by the documentation only.
 
 ## Amendments
@@ -183,3 +184,43 @@ corpus, the rig or this list after the port starts, except as a dated amendment 
   have password 10 (the set with the cookie added), assets 14, records 11, insights 12 (one list request fewer), goals 11 (a
   second goal, deleted later), currencies 14 (an inactive currency, so the active and full lists differ), settings 5, backup
   6, advice 3, access 6, http 16, reset 3 (records after the reset); the table above is the plan they were written from.
+- 25 December 2026, after the three scouts and before any port file. **Order broken:** the section above says the scouts'
+  results are read only after the port's first hosted run is dispatched; I read them before writing any port file, because
+  the A/A run failed and the rig had to be fixed first. So the port is written knowing the bump scouts' differences. Every
+  port change that answers one of the two differences no rule predicted (below) is marked in `PORT-LOG.md` as learned from
+  a scout, not from a document.
+  Results against the predictions:
+  - `fastify5/scout-aa` ([run 51641921308](https://github.com/farisbasha/rewrite-anything/actions/runs/51641921308)):
+    386 of 397 items pass, 0 findings, 11 candidates; verdict fail. Predicted all pass with noise 0: **missed**. 7 are noise:
+    `GET /api/backup/export` (and its probes) returns the rows' `created`/`updated` as Sequelize writes them to SQLite
+    (`2026-12-24 18:24:32.776 +00:00`), a shape the timestamp normaliser does not read (the space before the offset), so two
+    runs of the same server differ. 4 are cascades from my corpus: `rec_last` was captured from `body.data[3].id` of a list
+    of three records.
+  - `fastify5/scout-bump` ([run 51641926718](https://github.com/farisbasha/rewrite-anything/actions/runs/51641926718)):
+    the Fastify 5 side never starts, `FST_ERR_PLUGIN_VERSION_MISMATCH` (`@fastify/helmet - expected '4.x' fastify version,
+    '5.12.10' is installed`). As predicted.
+  - `fastify5/scout-bump-plugins` ([run 51641932029](https://github.com/farisbasha/rewrite-anything/actions/runs/51641932029)):
+    3 high, 745 medium, 28 low. As predicted: `cross-origin-embedder-policy` and `strict-transport-security` differ on every
+    response (718 findings), the empty-body JSON deletes answer 400 instead of 500 (assets, goals, insights; records shows
+    it as an error-shape finding because its handler already answered 400), and the dotfile is no longer served (404 page in
+    place of the text file, amendment 1). **Missed:** the semicolon requests return the same rows on both sides. Fastify
+    4.29.1 passes `useSemicolonDelimiter` (default true, `lib/configValidator.js`) to find-my-way 8, which uses it to end
+    the *path* at `;` (`lib/url-sanitizer.js`: `/foo;jsessionid=1` routes as `/foo` with the query `jsessionid=1`); it never
+    split pairs inside a query string, so `?size=2;page=2` was one key on Fastify 4 too. My rule `request.01` said
+    otherwise; it is rewritten from those two files. **Not predicted:** a malformed JSON body answers 400 on both, with a
+    new `code` (`FST_ERR_CTP_INVALID_JSON_BODY`) and message on Fastify 5 (error-shape), and the 415 answers' wording
+    changed (error-text, low).
+  Changes, all before any port file: (1) the corpus sends `GET /api/records;size=2&page=2` (records) and
+  `GET /api/heart;a=1` (http); predicted: Fastify 4 answers them as `/api/records?size=2&page=2` and `/api/heart`, Fastify
+  5 with the not-found handler; the planted defect `semicolon-delimiter-dropped` is expected caught by these two requests
+  in place of records/size-2-semicolon and insights/range-semicolon, which stay in the corpus and are predicted to pass.
+  (2) `rec_last` is captured from `body.data[2].id`. (3) The reset group ends with one asset created after the reset and
+  listed, so the `assets` and `records` tables are compared with a row in them (the A/A run compared them empty).
+  (4) Pass criterion "no `mask`" is changed for nine paths only, the timestamp columns of the export:
+  `data.{assets,insights,goals}[].{created,updated}`, `data.records[].created`, `data.customCurrencies[].{createdAt,updatedAt}`.
+  Not a threshold: the noise comes from a shape the normaliser misses, the judge is not mine to change here (reported to
+  the maintainer with the run), and freezing the clock in both containers would make every list ordered by `created` a tie.
+  Those nine values are not compared (added to "Not compared"); the export's other fields are. If the normaliser learns
+  the shape, the mask goes. The corpus has 115 requests: records 12, http 17, reset 5, the other groups as in amendment 1.
+  New predictions for the re-run scouts: A/A every item passes, noise 0; bump-plugins as above, plus the two path-semicolon
+  requests differ in status (200 on Fastify 4, 404 on Fastify 5).

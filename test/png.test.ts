@@ -49,7 +49,8 @@ describe('createImage and files', () => {
     const img = createImage(3, 2, [10, 20, 30]);
     assert.equal(img.width, 3);
     assert.equal(img.height, 2);
-    for (let y = 0; y < 2; y++) for (let x = 0; x < 3; x++) assert.deepEqual(px(img, x, y), [10, 20, 30, 255]);
+    for (let y = 0; y < 2; y++)
+      for (let x = 0; x < 3; x++) assert.deepEqual(px(img, x, y), [10, 20, 30, 255]);
   });
   it('writePng then readPng gives back the same pixels', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rwa-png-'));

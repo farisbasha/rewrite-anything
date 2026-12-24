@@ -121,7 +121,9 @@ warns when an opt-in kind you listed produced no probe, and when a listed name i
   high), `field-removed`, `field-type`, `value`, `error-shape` (different envelope) vs `error-text` (different
   wording, low). When the status already differs, the status finding carries the bodies.
 - **Normalisation**: ids, timestamps (the value is masked, the shape is kept: `<ts:9999-99-99T99:99:99.999Z>` is a
-  different token from `<ts:9999-99-99T99:99:99Z>`, and epoch seconds, milliseconds and fractions are told apart),
+  different token from `<ts:9999-99-99T99:99:99Z>`, and epoch seconds, milliseconds and fractions are told apart; one
+  space before a numeric offset after the seconds, as Sequelize writes SQLite timestamps, is read as a timestamp and
+  kept in the shape),
   JWTs/opaque tokens, UUIDs, and every value captured from that side's
   responses (replaced by `<name>`), plus your `mask`, `ignore` and `sortArrays` paths (`articles[].slug`,
   `*`, `**`), float tolerance, `nullEqualsMissing`, `allowExtraFields`.

@@ -187,4 +187,60 @@ describe('web planted defects scored against the control (score-defects.mjs)', (
     assert.deepEqual(s.rows['on-pixel'].beyond, ['check2|fail']);
     assert.equal(s.rows.blanked.result, 'caught');
   });
+
+  it('a build-fail row is an error, not a failing column (cra-to-vite)', () => {
+    const s = scoreDir([
+      ['mutant', 'states', 'structural', 'pixel-default', 'pixel-strict', 'console'],
+      ['control-unchanged', 'home login', 'pass', 'pass', 'pass', 'pass'],
+      ['on-pixel', 'home', 'pass', 'fail', 'fail', 'pass'],
+      ['nothing', 'home', 'pass', 'pass', 'pass', 'pass'],
+      ['type-error', 'home', 'build-fail', 'build-fail', 'build-fail', 'build-fail'],
+      ['older-runner', 'home', 'build-failed', 'build-failed', 'build-failed', ''],
+    ]);
+    assert.equal(s.keys, 'checks');
+    assert.equal(s.rows['on-pixel'].result, 'caught');
+    assert.equal(s.rows.nothing.result, 'missed');
+    assert.equal(s.rows['type-error'].result, 'error');
+    assert.equal(s.rows['older-runner'].result, 'error');
+  });
+
+  it('cra-to-vite run 51359313994 (no header line) scores 5 caught, 6 missed, 4 errors, as its DEFECTS.md', () => {
+    const v = (x: string) => [x, x, x];
+    const rows = [
+      ['control-unchanged', 'home login', ...v('pass'), 'pass'],
+      ...['api-env-not-in-build', 'api-env-old-prefix', 'process-env-shim'].map((n) => [
+        n,
+        'login-ok',
+        ...v('error'),
+        'fail',
+      ]),
+      ...[
+        'reset-url-old-prefix',
+        'public-url-left',
+        'tilde-imports-dropped',
+        'alias-missing',
+        'template-title',
+        'strict-mode-added',
+      ].map((n) => [n, 'home', ...v('pass'), 'pass']),
+      ['relative-base', 'home', ...v('blank'), 'pass'],
+      ...[
+        'camelcase-locals-missing',
+        'viewport-meta-dropped',
+        'global-css-after-modules',
+        'public-fonts-missing',
+      ].map((n) => [n, 'home', ...v('fail'), 'pass']),
+      ['type-error', 'home', ...v('build-fail'), 'build-fail'],
+    ];
+    for (const tsv of [
+      rows,
+      [['mutant', 'states', 'structural', 'pixel-default', 'pixel-strict', 'console'], ...rows],
+    ]) {
+      const s = scoreDir(tsv);
+      assert.equal(s.keys, 'checks');
+      const n = (k: string) =>
+        Object.values(s.rows as Record<string, { result: string }>).filter((x) => x.result === k).length;
+      assert.deepEqual([n('caught'), n('missed'), n('error'), n('already-failing-in-control')], [5, 6, 4, 0]);
+      assert.equal(s.rows['type-error'].result, 'error');
+    }
+  });
 });

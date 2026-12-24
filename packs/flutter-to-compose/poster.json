@@ -1,7 +1,11 @@
 {
   "title": "Flutter to Jetpack Compose",
-  "subtitle": "TODO(pack): one line, what this pack proves",
-  "from": { "label": "Flutter" },
-  "to": { "label": "Jetpack Compose" },
-  "example": "TODO(pack): name of the sample the proof ran on"
+  "subtitle": "One Flutter app, two native versions: the Jetpack Compose side, proved on the Android emulator.",
+  "from": {
+    "label": "Flutter"
+  },
+  "to": {
+    "label": "Jetpack Compose"
+  },
+  "example": "Streaks"
 }

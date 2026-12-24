@@ -1,4 +1,3 @@
 # Snippets
 
-TODO(pack): code the agent copies into the new app (router, layout helpers, a build script). Keep
-each file small and say in `SKILL.md` when to use it. Scripts may live here and in `examples/` only.
+Code the agent copies into the new app. The example port `examples/streaks` holds the build script and the helpers until they are split out here.

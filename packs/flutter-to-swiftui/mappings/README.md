@@ -7,4 +7,4 @@ evidence. `rwa pack check` warns about a file with no evidence link, and the pac
 
 | Mapping | What it covers | Evidence |
 |---|---|---|
-| [concepts.md](concepts.md) | TODO(pack): what the file covers | TODO(pack): link a proof run, a sample port or an upstream doc |
+| [concepts.md](concepts.md) | Routes of the original and how the port opens them | the Streaks port, `examples/streaks`, and the original's route hook ([`examples/streaks-expo/original/original.patch`](../../../examples/streaks-expo/original/original.patch)) |

@@ -23,9 +23,9 @@ Original: lenivalestevao/flutter-habit-tracker at 1a7bcfa0 (MIT, `LICENSE-origin
 | Today, Stats, habit detail, New habit sheet | ported; the four registered states pass (`../../proof/README.md`) |
 | Light and dark theme following the system | ported (`C.dark` from `isSystemInDarkTheme()`); dark not compared |
 | NavigationRail at 840 dp and wider | ported (`NavigationRail`); not compared |
-| Delete confirmation dialog | ported (`DeleteDialog`: barrier, Cancel, Delete) |
-| Implicit animations: ring 600 ms easeOutCubic, check pop 220 ms easeOutBack, bars 500 ms easeOutCubic | ported; each starts at its end value like the original, so only a change animates |
-| Sheet (250 / 200 ms, legacyDecelerate) and dialog (150 ms fade) transitions | ported |
+| Delete confirmation dialog | ported (`DeleteDialog`: barrier, Cancel, Delete); not compared |
+| Implicit animations: ring 600 ms easeOutCubic, check pop 220 ms easeOutBack, bars 500 ms easeOutCubic | ported; each starts at its end value like the original, so only a change animates; not compared |
+| Sheet (250 / 200 ms, legacyDecelerate) and dialog (150 ms fade) transitions | ported; not compared |
 | Page transition of the habit page (PredictiveBackPageTransitionsBuilder) | not ported: the page appears at once |
 | Ink ripples | not ported |
 

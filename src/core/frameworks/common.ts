@@ -494,3 +494,27 @@ export function finish(d: Discovery): Discovery {
   d.warnings = [...new Set(d.warnings)].sort();
   return d;
 }
+
+/**
+ * Adds env uses an adapter found with its own syntax (SvelteKit `$env/static/private`, Nuxt runtime config) to the
+ * `scanEnv` list. Returns a new sorted list.
+ */
+export function mergeEnv(env: EnvVar[], extra: { name: string; public: boolean; ev: Evidence }[]): EnvVar[] {
+  const by = new Map(env.map((e) => [e.name, { ...e, uses: [...e.uses] }]));
+  const all = new Map<string, Evidence[]>();
+  for (const x of extra) {
+    if (ENV_IGNORE.has(x.name)) continue;
+    const cur = by.get(x.name) ?? { name: x.name, public: x.public, uses: [], useCount: 0 };
+    cur.public = cur.public || x.public;
+    by.set(x.name, cur);
+    all.set(x.name, [...(all.get(x.name) ?? []), x.ev]);
+  }
+  for (const [name, evs] of all) {
+    const cur = by.get(name) as EnvVar;
+    const known = new Set(cur.uses.map((e) => `${e.file}:${e.line}`));
+    const added = dedupeEvidence(evs).filter((e) => !known.has(`${e.file}:${e.line}`));
+    cur.useCount += added.length;
+    cur.uses = dedupeEvidence([...cur.uses, ...added]).slice(0, 5);
+  }
+  return [...by.values()].sort((a, b) => a.name.localeCompare(b.name));
+}

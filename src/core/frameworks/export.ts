@@ -1,12 +1,10 @@
 import type { ApiRoute, Discovery } from './types.js';
-import { slugify } from './util.js';
-
-const PARAM = /\[\[\.\.\.([^\]]+)\]\]|\[\.\.\.([^\]]+)\]|\[([^\]]+)\]/g;
+import { BRACKET_PARAM, bracketParams, slugify } from './util.js';
 
 /** `/api/articles/[slug]` -> `/api/articles/{slug}` (OpenAPI) or `{{slug}}` (corpus variable). */
 export function templateRoute(route: string, style: 'openapi' | 'corpus'): string {
-  return route.replace(PARAM, (_m, a, b, c) => {
-    const n = a ?? b ?? c;
+  return route.replace(BRACKET_PARAM, (m) => {
+    const n = bracketParams(m)[0]?.name ?? '_';
     return style === 'openapi' ? `{${n}}` : `{{${n}}}`;
   });
 }
@@ -55,7 +53,9 @@ export function discoveryToOpenApi(d: Discovery, title = 'Discovered API'): Reco
           in: 'path',
           required: true,
           schema: { type: 'string' },
-          ...(x.kind === 'dynamic' ? {} : { 'x-rwa-catch-all': true }),
+          ...(x.kind === 'catch-all' || x.kind === 'optional-catch-all' ? { 'x-rwa-catch-all': true } : {}),
+          ...(x.kind === 'optional' || x.kind === 'optional-catch-all' ? { 'x-rwa-optional': true } : {}),
+          ...(x.matcher ? { 'x-rwa-matcher': x.matcher } : {}),
         }));
       if (BODY_METHODS.has(op.method))
         entry.requestBody = {

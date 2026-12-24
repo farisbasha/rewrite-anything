@@ -30,7 +30,15 @@ import type {
   Runtime,
   ServerAction,
 } from './types.js';
-import { CODE_EXTS, listFiles, loadSources, manifestLine, type Src, unreadWarning } from './util.js';
+import {
+  bracketParams,
+  CODE_EXTS,
+  listFiles,
+  loadSources,
+  manifestLine,
+  type Src,
+  unreadWarning,
+} from './util.js';
 
 const VERBS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'];
 const VERB_RE = VERBS.join('|');
@@ -39,16 +47,7 @@ const stripExt = (f: string): string => f.replace(/\.(tsx|ts|jsx|js|mjs|cjs|mdx)
 
 /** `[slug]`, `[...rest]`, `[[...rest]]` -> params. */
 export function paramsOf(route: string): Param[] {
-  const out: Param[] = [];
-  for (const m of route.matchAll(/\[\[\.\.\.([^\]]+)\]\]|\[\.\.\.([^\]]+)\]|\[([^\]]+)\]/g))
-    out.push(
-      m[1]
-        ? { name: m[1], kind: 'optional-catch-all' }
-        : m[2]
-          ? { name: m[2], kind: 'catch-all' }
-          : { name: m[3], kind: 'dynamic' },
-    );
-  return out;
+  return bracketParams(route);
 }
 
 const firstDir = (root: string, cands: string[]): string | undefined =>
@@ -126,7 +125,7 @@ const API_STYLE_TAGS: [string, RegExp][] = [
   ['cron', /\bCRON_SECRET\b/],
 ];
 
-function apiTags(s: Src): string[] {
+export function apiTags(s: Src): string[] {
   return API_STYLE_TAGS.filter(([, re]) => re.test(s.text)).map(([t]) => t);
 }
 

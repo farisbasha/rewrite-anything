@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { readText, SKIP_DIRS } from '../assess/detect.js';
-import type { Evidence } from './types.js';
+import type { Evidence, Param } from './types.js';
 
 /** Blanks `//` and block comments, keeping every offset and newline (so line numbers stay right). */
 export function maskComments(s: string): string {
@@ -235,3 +235,28 @@ export const slugify = (s: string): string =>
     .replace(/[^A-Za-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .toLowerCase() || 'root';
+
+/**
+ * Bracket params of a file-based route, in every syntax the adapters read: `[x]`, `[...x]`, `[[...x]]`, `[[x]]`
+ * (one optional segment), `[x=matcher]` (SvelteKit) and a bare `[...]` (Nitro, param `_`).
+ */
+export const BRACKET_PARAM = /\[\[\.\.\.([^\]]+)\]\]|\[\[([^\]]+)\]\]|\[\.\.\.([^\]]*)\]|\[([^\]]+)\]/g;
+
+export function bracketParams(route: string): Param[] {
+  const out: Param[] = [];
+  for (const m of route.matchAll(BRACKET_PARAM)) {
+    const raw = m[1] ?? m[2] ?? m[3] ?? m[4] ?? '';
+    const kind: Param['kind'] =
+      m[1] !== undefined ? 'optional-catch-all' : m[2] !== undefined ? 'optional' : m[3] !== undefined ? 'catch-all' : 'dynamic';
+    const eq = raw.indexOf('=');
+    const p: Param = { name: (eq < 0 ? raw : raw.slice(0, eq)) || '_', kind };
+    if (eq >= 0) p.matcher = raw.slice(eq + 1);
+    out.push(p);
+  }
+  return out;
+}
+
+/** Blanks `<!-- -->` comments in a component file (Svelte, Vue), keeping every offset and newline. */
+export function blankHtmlComments(s: string): string {
+  return s.replace(/<!--[\s\S]*?-->/g, (m) => m.replace(/[^\n]/g, ' '));
+}

@@ -132,8 +132,9 @@ private struct HabitTile: View {
             .padding(.leading, 14)
             .padding(.vertical, 12)
             .padding(.trailing, 8)
-            .contentShape(Rectangle())
-            .onTapGesture(perform: onOpen)
+            // the tile's tap sits behind the row: on the row itself it made the row one element that took the switch's value,
+            // so the check circle's node reported the whole tile's frame (run 51542643597)
+            .background { Color.clear.contentShape(Rectangle()).onTapGesture(perform: onOpen).accessibilityHidden(true) }
         }
         // InkWell holds the CheckCircle: on iOS a container (its label first, then the switch; ios-widgets.md rule 3)
         .container("\(habit.name)\n\(streakText)", button: true)

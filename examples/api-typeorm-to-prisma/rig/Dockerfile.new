@@ -1,16 +1,14 @@
-# The port, TypeScript. Built from the port directory (port/): `tsc` runs here, in the image, so port/ keeps source only
-# (no dist/, no node_modules). This Dockerfile always comes from the judge checkout.
-# Entry point: dist/index.js. Change the last line if your build writes another file (Nest: dist/main.js).
-FROM node:22 AS build
-WORKDIR /app
-COPY package.json ./
-RUN npm install --no-audit --no-fund
+# The port (port/): the original application with its relational persistence on Prisma ORM 8. Built and started the way
+# rig/Dockerfile.old builds and starts the original, so the two images differ only by the port: same Node.js line, same
+# empty .env (the settings come from rig/app.env), and at start the schema, then the seeds, then the server.
+# This Dockerfile always comes from the judge checkout.
+FROM node:24.14.1
+WORKDIR /usr/src/app
+COPY package.json package-lock.json ./
+# The port's lock file is in sync, so `npm ci` (the original needs `npm install`, see Dockerfile.old).
+RUN npm ci --no-audit --no-fund && npm cache clean --force
 COPY . ./
-RUN npx tsc -p tsconfig.json && npm prune --omit=dev --no-audit --no-fund
-
-FROM node:22
-WORKDIR /app
-COPY --from=build /app/package.json ./
-COPY --from=build /app/node_modules ./node_modules
-COPY --from=build /app/dist ./dist
-CMD ["node","dist/index.js"]
+RUN echo "" > .env && npm run build
+# `migration:run` is `prisma db migrate --yes` (migrations/app), `seed:run:relational` the original's seed runner on
+# Prisma ORM.
+CMD ["sh","-c","npm run migration:run && npm run seed:run:relational && exec node dist/main"]

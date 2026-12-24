@@ -1,7 +1,7 @@
 ---
 when: phase=port|fix, mode=app
 level: should
-check: proof
+check: rwa prove
 evidence: packs/flutter-to-compose/proof/PORT-LOG.md
 ---
 # Flutter to Compose: measured on the emulator

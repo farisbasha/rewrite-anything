@@ -3,7 +3,7 @@
 const bcrypt = require('bcrypt');
 const { Client } = require('pg');
 (async () => {
-  const c = new Client({ host: '127.0.0.1', port: Number(process.env.PG_PORT), user: 'kails', password: 'kails', database: 'kails' });
+  const c = new Client({ host: process.env.PG_HOST, port: 5432, user: 'kails', password: 'kails', database: 'kails' });
   await c.connect();
   const at = '2026-12-01T10:00:00Z';
   for (const [id, name, email] of [[1, 'Ada Writer', 'ada@example.com'], [2, 'Ben Reader', 'ben@example.com']])

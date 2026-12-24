@@ -216,6 +216,10 @@ export const BEHAVIOUR_BY_NAME = new Map(BEHAVIOUR_HEADERS.map((h) => [h.name, h
 /**
  * Not compared, and why. Listed so a reader (and a test) can see every common header was decided, not forgotten.
  * A config may still add any of them to `normalise.headers`.
+ *
+ * Rule for the server-identity and echo entries: a header that identifies the server software (its name, framework
+ * or version) or echoes the request back, and that no client acts on. A header that changes what a browser, a cache
+ * or an HTTP client does never goes here, whatever stack sends it.
  */
 export const NOT_BEHAVIOUR: Record<string, string> = {
   date: 'the time of the response: changes on every run',
@@ -237,6 +241,11 @@ export const NOT_BEHAVIOUR: Record<string, string> = {
   'x-response-time': 'timings: different on every request',
   'x-runtime': 'timings: different on every request',
   'x-xss-protection': 'current browsers ignore it',
+  // server identity and request echoes (the rule above)
+  host: 'a request header (RFC 9110 7.2); echoed on responses by the PHP built-in server, no client reads it there',
+  'x-aspnet-version': 'names the ASP.NET version (httpRuntime enableVersionHeader), no client acts on it',
+  'x-aspnetmvc-version': 'names the ASP.NET MVC version (MvcHandler.DisableMvcResponseHeader), no client acts on it',
+  'x-generator': 'names the software that generated the page (Drupal and other CMSs), no client acts on it',
 };
 
 /**

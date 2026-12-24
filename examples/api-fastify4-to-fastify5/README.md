@@ -15,7 +15,7 @@ from a scout.
 
 ## What is compared
 
-[fastify4-vs-fastify5.api.json](fastify4-vs-fastify5.api.json): 115 requests in twelve groups (password, assets, records,
+[fastify4-vs-fastify5.api.json](fastify4-vs-fastify5.api.json): 116 requests in twelve groups (password, assets, records,
 insights, goals, currencies, settings, backup, advice, access, http, reset). The first request sets the access password and
 captures the session cookie; every later request carries it in its own `Cookie` header. It is on each request rather than in
 the config's global `headers` as a workaround for #1172: the access matrix removes a request's own credentials, but global

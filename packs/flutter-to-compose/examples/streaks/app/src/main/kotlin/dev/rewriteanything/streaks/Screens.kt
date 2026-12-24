@@ -325,7 +325,7 @@ fun NewHabitSheet(store: HabitStore, top: Dp, onClose: () -> Unit) {
                     Box(Modifier.size(32.dp, 4.dp).clip(RoundedCornerShape(2.dp)).background(C.onSurfaceVariant))
                 }
             }
-            Column(Modifier.verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, bottom = 20.dp)) {
+            Column(Modifier.verticalScroll(rememberScrollState()).flutterPadding(start = 20.dp, end = 20.dp, bottom = 20.dp)) {
                 Txt("New habit", Role.HeadlineSmall, C.onSurface)
                 Spacer(Modifier.height(16.dp))
                 NameField(name, { error = null; name = it }, error, save)
@@ -408,10 +408,11 @@ private fun NameField(value: String, onChange: (String) -> Unit, error: String?,
 /** ChoiceChip with an avatar, as measured on the emulator: 37.7 dp inside a 48 dp tap target, radius 8. */
 @Composable
 private fun Chip(label: String, icon: String, selected: Boolean, onTap: () -> Unit) {
-    // the chip's width from the label's fractional width, as Flutter sizes it (rounding each part made chips 1 to 2 px narrower)
+    // the chip's width from the label's fractional width, as Flutter sizes it (rounding each part made chips 1 to 2 px narrower);
+    // the 1.2 dp is calibrated: every chip was 3 px narrower than Flutter's with the measured line width alone (run 51532175591)
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
-    val width = remember(label) { with(density) { (8.7f + 20.2f + 8f + 16.7f).dp + measurer.measure(label, textStyle(Role.LabelLarge, C.onSurface)).multiParagraph.getLineRight(0).toDp() } }
+    val width = remember(label) { with(density) { (8.7f + 20.2f + 8f + 16.7f + 1.2f).dp + measurer.measure(label, textStyle(Role.LabelLarge, C.onSurface)).multiParagraph.getLineRight(0).toDp() } }
     Box(Modifier.height(48.dp).label(label).clickable(onClick = onTap), contentAlignment = Alignment.Center) {
         Row(
             Modifier

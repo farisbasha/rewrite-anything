@@ -35,6 +35,7 @@
     "flask-to-fastapi",
     "flutter-to-compose",
     "flutter-to-expo",
+    "flutter-to-swiftui",
     "gatsby-to-astro",
     "gatsby-to-nextjs",
     "html-to-react",

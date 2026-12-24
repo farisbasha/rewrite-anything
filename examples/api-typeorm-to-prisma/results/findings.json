@@ -1,0 +1,626 @@
+{
+  "schema": "rewrite-anything/api-findings@0",
+  "generated": "2026-12-24T05:31:53.906Z",
+  "title": "nestjs-boilerplate: TypeORM 0.3 to Prisma ORM 8 (NestJS 11, PostgreSQL 17)",
+  "verdict": "pass",
+  "old": {
+    "name": "typeorm",
+    "baseUrl": "http://127.0.0.1:18411"
+  },
+  "new": {
+    "name": "prisma",
+    "baseUrl": "http://127.0.0.1:18412"
+  },
+  "totals": {
+    "requests": 342,
+    "findings": {
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "noise": 0,
+    "cascade": 0,
+    "waived": 0
+  },
+  "noiseFloor": {
+    "runs": 1,
+    "total": 342,
+    "differing": 0,
+    "steps": [],
+    "ids": []
+  },
+  "howToLoop": "Fix the findings in order (they are sorted by severity), start the NEW backend again, run the same command, and compare. A finding keeps the same id until it is fixed. Cascades go away when the request they depend on is fixed. Do not edit OLD.",
+  "nextActions": [],
+  "findings": [],
+  "db": {
+    "tables": [
+      {
+        "table": "users",
+        "old": {
+          "raw": 9,
+          "live": 7,
+          "softDeleted": 2
+        },
+        "new": {
+          "raw": 9,
+          "live": 7,
+          "softDeleted": 2
+        }
+      },
+      {
+        "table": "user_ids",
+        "old": {
+          "raw": 9,
+          "live": 9,
+          "softDeleted": 0
+        },
+        "new": {
+          "raw": 9,
+          "live": 9,
+          "softDeleted": 0
+        }
+      },
+      {
+        "table": "sessions",
+        "old": {
+          "raw": 7,
+          "live": 7,
+          "softDeleted": 0
+        },
+        "new": {
+          "raw": 7,
+          "live": 7,
+          "softDeleted": 0
+        }
+      },
+      {
+        "table": "files",
+        "old": {
+          "raw": 1,
+          "live": 1,
+          "softDeleted": 0
+        },
+        "new": {
+          "raw": 1,
+          "live": 1,
+          "softDeleted": 0
+        }
+      },
+      {
+        "table": "roles",
+        "old": {
+          "raw": 2,
+          "live": 2,
+          "softDeleted": 0
+        },
+        "new": {
+          "raw": 2,
+          "live": 2,
+          "softDeleted": 0
+        }
+      },
+      {
+        "table": "statuses",
+        "old": {
+          "raw": 2,
+          "live": 2,
+          "softDeleted": 0
+        },
+        "new": {
+          "raw": 2,
+          "live": 2,
+          "softDeleted": 0
+        }
+      },
+      {
+        "table": "schema_columns",
+        "old": {
+          "raw": 25,
+          "live": 25,
+          "softDeleted": 0
+        },
+        "new": {
+          "raw": 25,
+          "live": 25,
+          "softDeleted": 0
+        }
+      },
+      {
+        "table": "schema_indexes",
+        "old": {
+          "raw": 11,
+          "live": 11,
+          "softDeleted": 0
+        },
+        "new": {
+          "raw": 11,
+          "live": 11,
+          "softDeleted": 0
+        }
+      },
+      {
+        "table": "schema_constraints",
+        "old": {
+          "raw": 11,
+          "live": 11,
+          "softDeleted": 0
+        },
+        "new": {
+          "raw": 11,
+          "live": 11,
+          "softDeleted": 0
+        }
+      },
+      {
+        "table": "schema_extensions",
+        "old": {
+          "raw": 2,
+          "live": 2,
+          "softDeleted": 0
+        },
+        "new": {
+          "raw": 2,
+          "live": 2,
+          "softDeleted": 0
+        }
+      },
+      {
+        "table": "timestamps",
+        "old": {
+          "raw": 2,
+          "live": 2,
+          "softDeleted": 0
+        },
+        "new": {
+          "raw": 2,
+          "live": 2,
+          "softDeleted": 0
+        }
+      }
+    ],
+    "checks": []
+  },
+  "permissionMatrix": {
+    "roles": [
+      "anon",
+      "user",
+      "as-written"
+    ],
+    "rows": [
+      {
+        "endpoint": "GET /api/v1/auth/me",
+        "step": "auth/me-01-ann",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 401,
+              "access": "denied"
+            },
+            "new": {
+              "status": 401,
+              "access": "denied"
+            }
+          },
+          "user": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/v1/files/{{file_name}}",
+        "step": "files/read-01-uploaded",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "user": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/v1/files/nothing.png",
+        "step": "files/read-02-unknown",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "user": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/v1/users",
+        "step": "admin/list-01-first",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 401,
+              "access": "denied"
+            },
+            "new": {
+              "status": 401,
+              "access": "denied"
+            }
+          },
+          "user": {
+            "old": {
+              "status": 403,
+              "access": "denied"
+            },
+            "new": {
+              "status": 403,
+              "access": "denied"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/v1/users/2",
+        "step": "admin/get-01-john",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 401,
+              "access": "denied"
+            },
+            "new": {
+              "status": 401,
+              "access": "denied"
+            }
+          },
+          "user": {
+            "old": {
+              "status": 403,
+              "access": "denied"
+            },
+            "new": {
+              "status": 403,
+              "access": "denied"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/v1/users/9",
+        "step": "admin/get-02-hal-with-photo",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 401,
+              "access": "denied"
+            },
+            "new": {
+              "status": 401,
+              "access": "denied"
+            }
+          },
+          "user": {
+            "old": {
+              "status": 403,
+              "access": "denied"
+            },
+            "new": {
+              "status": 403,
+              "access": "denied"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/v1/users/999",
+        "step": "admin/get-03-unknown",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 401,
+              "access": "denied"
+            },
+            "new": {
+              "status": 401,
+              "access": "denied"
+            }
+          },
+          "user": {
+            "old": {
+              "status": 403,
+              "access": "denied"
+            },
+            "new": {
+              "status": 403,
+              "access": "denied"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/v1/users/abc",
+        "step": "admin/get-04-not-a-number",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 401,
+              "access": "denied"
+            },
+            "new": {
+              "status": 401,
+              "access": "denied"
+            }
+          },
+          "user": {
+            "old": {
+              "status": 403,
+              "access": "denied"
+            },
+            "new": {
+              "status": 403,
+              "access": "denied"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 500,
+              "access": "error"
+            },
+            "new": {
+              "status": 500,
+              "access": "error"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/v1/users/4",
+        "step": "admin/get-05-bob-deleted",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 401,
+              "access": "denied"
+            },
+            "new": {
+              "status": 401,
+              "access": "denied"
+            }
+          },
+          "user": {
+            "old": {
+              "status": 403,
+              "access": "denied"
+            },
+            "new": {
+              "status": 403,
+              "access": "denied"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /",
+        "step": "protocol/01-home",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "user": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/v1/nothing",
+        "step": "protocol/02-unknown-route",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "user": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/users",
+        "step": "protocol/03-no-version",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "user": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 404,
+              "access": "rejected"
+            },
+            "new": {
+              "status": 404,
+              "access": "rejected"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "unusedWaivers": [],
+  "warnings": []
+}

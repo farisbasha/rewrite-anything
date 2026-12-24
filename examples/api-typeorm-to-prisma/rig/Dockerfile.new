@@ -1,0 +1,14 @@
+# The port (port/): the original application with its relational persistence on Prisma ORM 8. Built and started the way
+# rig/Dockerfile.old builds and starts the original, so the two images differ only by the port: same Node.js line, same
+# empty .env (the settings come from rig/app.env), and at start the schema, then the seeds, then the server.
+# This Dockerfile always comes from the judge checkout.
+FROM node:24.14.1
+WORKDIR /usr/src/app
+COPY package.json package-lock.json ./
+# The port's lock file is in sync, so `npm ci` (the original needs `npm install`, see Dockerfile.old).
+RUN npm ci --no-audit --no-fund && npm cache clean --force
+COPY . ./
+RUN echo "" > .env && npm run build
+# `migration:run` is `prisma db migrate --yes` (migrations/app), `seed:run:relational` the original's seed runner on
+# Prisma ORM.
+CMD ["sh","-c","npm run migration:run && npm run seed:run:relational && exec node dist/main"]

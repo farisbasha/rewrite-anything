@@ -1,0 +1,122 @@
+{
+  "about": "Planted defects of the Streaks SwiftUI port, written and committed before any defect run (defect-patches.json holds the edits; build.sh RWA_DEFECT=<id>). Regions are pt from the top-left of the iPhone 16 screen (393 x 852, status bar included), the same as the Expo port of this original on iOS (examples/streaks-expo/defects.json: the original's layout, not captures); stats is not compared on iOS, so d6 and d7 are left out. d8 is predicted missed: on this seed the current and best streak of Drink water are equal.",
+  "defects": [
+    {
+      "id": "d1-summary-percent",
+      "screen": "today",
+      "what": "summary ring percentage 20 points too high",
+      "element": "of 5 done",
+      "region": [
+        20,
+        211,
+        353,
+        132
+      ]
+    },
+    {
+      "id": "d2-habit-name",
+      "screen": "today",
+      "what": "first habit named Drink tea instead of Drink water",
+      "element": "Drink water|Drink tea",
+      "region": [
+        20,
+        443,
+        353,
+        72
+      ]
+    },
+    {
+      "id": "d3-tile-gap",
+      "screen": "today",
+      "what": "habit tiles 6 pt apart instead of 10",
+      "region": [
+        20,
+        443,
+        353,
+        409
+      ]
+    },
+    {
+      "id": "d4-week-selection",
+      "screen": "today",
+      "what": "no day selected in the week strip",
+      "region": [
+        20,
+        355,
+        353,
+        72
+      ]
+    },
+    {
+      "id": "d5-fab-icon",
+      "screen": "today",
+      "what": "New habit button without its plus icon",
+      "element": "New habit",
+      "region": [
+        200,
+        660,
+        193,
+        90
+      ]
+    },
+    {
+      "id": "d8-best-streak",
+      "screen": "habit",
+      "what": "Best streak tile shows the current streak",
+      "element": "Best streak",
+      "region": [
+        0,
+        100,
+        393,
+        300
+      ]
+    },
+    {
+      "id": "d9-heatmap-title",
+      "screen": "habit",
+      "what": "heatmap card titled Last 10 weeks",
+      "element": "Last 12 weeks|Last 10 weeks",
+      "region": [
+        0,
+        300,
+        393,
+        552
+      ]
+    },
+    {
+      "id": "d10-goal-default",
+      "screen": "new",
+      "what": "Goal starts at 5 days instead of Every day",
+      "element": "5 days|Every day",
+      "region": [
+        0,
+        200,
+        393,
+        652
+      ]
+    },
+    {
+      "id": "d11-colour-order",
+      "screen": "new",
+      "what": "first two habit colours swapped (red is first and checked)",
+      "region": [
+        0,
+        200,
+        393,
+        652
+      ]
+    },
+    {
+      "id": "d12-best-streak-off-by-one",
+      "screen": "habit",
+      "what": "Best streak tile counts one day less than the longest run (added 19 Dec: d8 is invisible on this seed, where the current and best streaks are both 3)",
+      "element": "Best streak",
+      "region": [
+        0,
+        100,
+        393,
+        300
+      ]
+    }
+  ]
+}

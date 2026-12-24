@@ -224,3 +224,10 @@ corpus, the rig or this list after the port starts, except as a dated amendment 
   the shape, the mask goes. The corpus has 115 requests: records 12, http 17, reset 5, the other groups as in amendment 1.
   New predictions for the re-run scouts: A/A every item passes, noise 0; bump-plugins as above, plus the two path-semicolon
   requests differ in status (200 on Fastify 4, 404 on Fastify 5).
+- 25 December 2026, with the port written and before its first run. (1) Correction of the defect table: `fastify-xml-body-parser`
+  3.0.0 depends on `@nodable/flexible-xml-parser` 1, not on fast-xml-parser 5 (its published `package.json`). The defect
+  `xml-parser-bumped` is unchanged in intent (the plugin raised with the rest) and still predicted caught by
+  insights/create-xml. A planted defect edits one file, so it replaces the plugin's block in `yarn.lock` with the 3.0.0
+  resolution and its dependency tree from the registry. (2) The port answers the two differences that only the scout showed
+  (malformed JSON, 415 wording) with rules `request.07` and `request.08`, written from the Fastify source and marked in
+  `PORT-LOG.md` as learned from a scout. No new planted defect for them. Every criterion is as written.

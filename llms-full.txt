@@ -2032,8 +2032,8 @@ The rewrite-anything kernel (K1 to K10) applies: the proof decides, a person dec
    its log before you change a line.
 3. **Bump** `fastify` and the plugins of `plugins.01` in one step and start the service. If it does not start, the error names
    the plugin (`plugins.01`, `plugins.02`) or the route (`request.05`, `server.*`).
-4. **Server options and plugin options first**: `request.01`, `request.02`, `plugins.03`, `plugins.04`, then the cookies
-   (`plugins.07`).
+4. **Server options and plugin options first**: `request.01`, `request.02`, `request.07`, `request.08`, `plugins.03`,
+   `plugins.04`, then the cookies (`plugins.07`).
 5. **Then the handlers**: `request.03`, `request.04`, `response.*`, `server.*`.
 6. **Compare.** `npx rewrite-anything prove api --config <config>`, with requests that reach each rule (`done-when.05`). Fix
    one cause per run.
@@ -2049,7 +2049,7 @@ Ids are short; the full id is `fastify4-to-fastify5/<id>`. Cite them in your map
 | [checklists/per-unit.md](checklists/per-unit.md) | port, fix | all | `per-unit.*` (6) |
 | [checklists/done-when.md](checklists/done-when.md) | prove, signoff | all | `done-when.*` (6) |
 | [mappings/plugins.md](mappings/plugins.md) | plan, port, fix | plugins, headers, cookies, static files | `plugins.*` (7) |
-| [mappings/request.md](mappings/request.md) | port, fix | query, body, params, schemas | `request.*` (6) |
+| [mappings/request.md](mappings/request.md) | port, fix | query, body, params, schemas | `request.*` (8) |
 | [mappings/response.md](mappings/response.md) | port, fix | replies | `response.*` (4) |
 | [mappings/server.md](mappings/server.md) | port, fix | server options, routes, plugins | `server.*` (11) |
 | [mappings/dependencies.md](mappings/dependencies.md) | plan, port | dependencies | `deps.*` (3) |

@@ -17,7 +17,9 @@ import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextMotion
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextOverflow
@@ -68,6 +70,7 @@ enum class Role(val size: Float, val weight: Int, val spacing: Float, val height
     val line: Float get() = size * height
 }
 
+@OptIn(ExperimentalTextApi::class)
 fun textStyle(role: Role, color: Color, weight: Int? = null): TextStyle = TextStyle(
     color = color,
     fontSize = role.size.sp,
@@ -76,6 +79,9 @@ fun textStyle(role: Role, color: Color, weight: Int? = null): TextStyle = TextSt
     lineHeight = role.line.sp,
     lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
     platformStyle = PlatformTextStyle(includeFontPadding = false),
+    // Flutter's Skia places glyphs at fractional advances without hinting; Compose's default (TextMotion.Static) rounds each
+    // advance to whole pixels, so a long line drifted 2 to 3 px. Animated is linear, subpixel-positioned text.
+    textMotion = TextMotion.Animated,
 )
 
 /**

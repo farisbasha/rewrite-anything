@@ -47,6 +47,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
 import java.time.LocalDate
 
 // lib/features of the original: today/today_screen.dart, stats/stats_screen.dart, habit/habit_detail_screen.dart, habit/add_habit_sheet.dart.
@@ -248,7 +249,7 @@ fun HabitScreen(store: HabitStore, id: String, top: Dp, onBack: () -> Unit) {
         }
         val goal = "Goal: ${if (habit.goalDays == 7) "every day" else "${habit.goalDays} days a week"}"
         val start = store.weekStart
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).flutterPadding(start = 20.dp, end = 20.dp, bottom = 32.dp)) {
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, bottom = 32.dp)) {
             Row(Modifier.fillMaxWidth().label("${habit.name}\n$goal"), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(56.dp).clip(RoundedCornerShape(18.dp)).background(habit.color.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {
                     Icon(habit.icon.icon, habit.color, size = 30.dp)
@@ -474,5 +475,12 @@ private fun Segmented(options: List<Pair<Int, String>>, value: Int, onChange: (I
 @Composable
 private fun HideKeyboard(focused: Boolean) {
     val keyboard = LocalSoftwareKeyboardController.current
-    LaunchedEffect(focused) { if (focused) keyboard?.hide() }
+    // focus asks for the IME on its own schedule: hiding it once could come first (run 51528022118 showed the IME bar), so the proof
+    // build keeps hiding it for the first two seconds
+    LaunchedEffect(focused) {
+        if (focused) repeat(20) {
+            keyboard?.hide()
+            delay(100)
+        }
+    }
 }

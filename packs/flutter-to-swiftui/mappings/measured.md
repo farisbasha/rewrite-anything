@@ -1,7 +1,7 @@
 ---
 when: phase=port|fix, mode=app
 level: should
-check: proof
+check: rwa prove
 evidence: packs/flutter-to-swiftui/proof/PORT-LOG.md
 ---
 # Flutter to SwiftUI: measured on the simulator

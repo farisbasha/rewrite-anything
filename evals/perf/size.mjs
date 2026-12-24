@@ -33,7 +33,7 @@ function apkParts(apk) {
   const parts = { nativeLibs: {}, dex: 0, assets: 0, res: 0, other: 0, entries: 0 };
   // zipinfo -l: compressed sizes per entry (what the APK file is made of)
   for (const line of run("zipinfo", ["-l", apk]).split("\n")) {
-    const m = line.match(/^\S{10}\s+\S+\s+\S+\s+(\d+)\s+\S+\s+(\d+)\s+\S+\s+\S+\s+\S+\s+(.+)$/);
+    const m = line.match(/^[-dl][-rwxsStT]+\s+\S+\s+\S+\s+(\d+)\s+\S+\s+(\d+)\s+\S+\s+\S+\s+\S+\s+(.+)$/);
     if (!m) continue;
     const csize = Number(m[2]);
     const name = m[3];

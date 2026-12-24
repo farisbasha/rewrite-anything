@@ -4,7 +4,7 @@
 # R8 on + resource shrinking off is what `expo prebuild` writes for Expo SDK 58 (gradle.properties:
 # android.enableMinifyInReleaseBuilds=true, no android.enableShrinkResourcesInReleaseBuilds). The Compose port is
 # built from a copy whose release block is rewritten to the same settings; the example in examples/ is not changed.
-# Both get the application id suffix ".perf", so they install next to (never over) a copy of either app already on
+# Both get the application id suffix ".perf" (".perf.tuned" with SHRINK_RES=true), so they install next to (never over) a copy of either app already on
 # the device and can be removed afterwards without touching anything else.
 # Outputs (in $OUT): original.apk, original.aab, port.apk, port.aab, build-env.txt
 #
@@ -19,16 +19,18 @@ set -eu
 EXPO=$(cd "$1" && pwd); PORT_SRC=$(cd "$2" && pwd); mkdir -p "$3"; OUT=$(cd "$3" && pwd)
 ABI=arm64-v8a
 SHRINK_RES=${SHRINK_RES:-false}
+# the tuned build gets its own id, so straight and tuned builds can be installed and measured side by side
+if [ "$SHRINK_RES" = true ]; then SUFFIX=.perf.tuned; else SUFFIX=.perf; fi
 GRADLE_FLAGS="--no-daemon --max-workers=2 -q"
 
 # 1. The original: the prebuild's own Release type; only the ABI list is narrowed and debuggable forced off.
 INIT="$OUT/not-debuggable.gradle"
-cat > "$INIT" <<'G'
+cat > "$INIT" <<G
 allprojects {
     afterEvaluate { p ->
         if (p.plugins.hasPlugin("com.android.application")) {
             p.android.buildTypes.release.debuggable = false
-            p.android.buildTypes.release.applicationIdSuffix = ".perf"
+            p.android.buildTypes.release.applicationIdSuffix = "$SUFFIX"
         }
     }
 }
@@ -53,7 +55,7 @@ s = s.replace(block, `release {
             isMinifyEnabled = true
             isShrinkResources = '$SHRINK_RES'
             isDebuggable = false
-            applicationIdSuffix = ".perf"
+            applicationIdSuffix = "'$SUFFIX'"
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
             signingConfig = signingConfigs.getByName("debug")
             ndk { abiFilters += listOf("'$ABI'") }

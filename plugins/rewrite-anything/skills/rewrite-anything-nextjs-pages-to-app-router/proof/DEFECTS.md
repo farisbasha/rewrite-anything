@@ -101,8 +101,10 @@ own `mutants.sh` at one commit, and printing every finding of the judge files to
   `main` put W3 over all seven states of the auth layout and the shell (`login`, `join`, `forgot-password`, `invitation-unknown`,
   `team-members`, `account`, `not-found`; [51456337649](https://github.com/farisbasha/rewrite-anything/actions/runs/51456337649)): no
   state differs from the control at either viewport (the only failing state, `not-found` on the desktop, fails the same way in the control
-  of that run: a subset of the flow against the original's full run). Dropping `h-full` from `<html>` and `<body>` changes nothing these
-  states draw at 412 and 1280 px wide; the flow has no state where it would, and none is added for it.
+  of that run: a subset of the flow against the original's full run). No finding of the judge differs with `h-full` dropped from `<html>` and
+  `<body>` in these states at 412 and 1280 px wide. Why nothing moves is not known: the port's `styles/globals.css` gives only `#__next`
+  `h-full`, so the height chain does break, and the auth layout centres with `min-h-full`. The 18 December run's findings were not kept,
+  so what tripped its one catch is not known either. No state is added for it.
 
 ## Endpoints re-run on `main` after the judge changes of 23 December
 

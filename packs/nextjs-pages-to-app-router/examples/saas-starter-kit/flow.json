@@ -1,5 +1,6 @@
 {
   "start": "/",
+  "timeouts": "no-wait",
   "states": [
     {
       "start": "/",

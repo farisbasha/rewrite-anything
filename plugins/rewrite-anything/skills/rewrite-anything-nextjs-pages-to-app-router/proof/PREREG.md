@@ -211,4 +211,12 @@ other browsers, viewports between 384 and 1280 px, load and concurrency, the `/5
   defect A2 (201 instead of 200) could not be seen. The switch is the original's own (`lib/svix.ts`: Svix is off when webhooks are);
   the setup now matches what "no Svix keys" above meant. The Webhooks tab and page are off on both sides; no state, request,
   threshold or defect changed.
-
+- 24 December 2026, before the next proof and defect runs: the flow file gets `"timeouts": "no-wait"` (added to the capture in #1101).
+  Why: since #683 (18 December) a capture waits for the page's own timeouts of up to 5 s after each action, on both sides, so the
+  react-hot-toast toasts (`duration: 4000`) were gone from every capture and never compared. Diagnostic runs showed this is what turned
+  planted defect W8 (`<Toaster />` dropped) from caught to missed (DEFECTS.md, "Why W3 and W8 changed"). #683 waits because a native
+  capture cannot be taken inside such a timer; both sides of this proof are web pages captured by the same driver, so the reason does not
+  apply. With the option both sides are captured two frames and 120 ms after each action, as before #683, with the toast on screen.
+  Affects what `account-name-saved`, `team-invite-sent`, `join-existing-email` and any other state with a toast show, on both sides. No state, action, threshold, comparator or defect changed.
+  If the noise floor of either side is no longer zero with it, the option is taken out again and this amendment says so. Every result
+  before this amendment is kept.

@@ -1,0 +1,13 @@
+# The port: the same application on Koa 3, built from the port directory; this Dockerfile comes from the judge checkout.
+# Node 22 on both sides (Koa 3 needs Node 18 or newer; upstream's image is Node 14). Dev dependencies stay: the server is
+# compiled with Babel (`yarn build`) and the client assets with webpack (`yarn assets_compile`), as upstream's Dockerfile does.
+# One process with `node build/index.js` in place of upstream's pm2 cluster of two.
+FROM mirror.gcr.io/library/node:22-slim
+RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ ca-certificates && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY package.json yarn.lock ./
+RUN npx --yes yarn@1.22.22 install --frozen-lockfile --non-interactive --network-timeout 600000
+COPY . ./
+RUN npx --yes yarn@1.22.22 build && npx --yes yarn@1.22.22 assets_compile
+ENV NODE_ENV=production
+CMD ["sh", "-c", "npx sequelize db:migrate && node build/index.js"]

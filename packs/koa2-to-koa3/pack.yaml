@@ -1,0 +1,23 @@
+# Smoke branch only, never merged: the minimum the hosted proof needs to run the original on both sides.
+schema_version: 0
+id: koa2-to-koa3
+title: "Koa 2 to Koa 3"
+mode: api
+from:
+  framework: koa2
+  tested_versions: ["Koa 2.14.1 on node 22, kails 4c2eb575 with PostgreSQL 16"]
+to:
+  framework: koa
+  tested_versions: ["Koa 3 on node 22"]
+profiles: []
+maintainers:
+  - farisbasha
+targets_schema:
+  proof_report: 0
+entry:
+  skill: SKILL.md
+examples:
+  licence: MIT
+  source: https://github.com/embbnux/kails
+commands: []
+proof: {}

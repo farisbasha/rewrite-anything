@@ -1,0 +1,23 @@
+{
+  "schema": 0,
+  "id": "koa2-to-koa3",
+  "title": "kails: Koa 2.14 to Koa 3",
+  "pack": "koa2-to-koa3",
+  "config": "koa2-vs-koa3.api.json",
+  "newImage": "rwa-kk-new",
+  "portDir": "port",
+  "outDir": "results",
+  "failOn": "any",
+  "stack": [
+    {
+      "id": "node",
+      "version": "22",
+      "probe": "node -p process.versions.node"
+    },
+    {
+      "id": "koa",
+      "version": "3.x",
+      "probe": "node -p \"require('koa/package.json').version\""
+    }
+  ]
+}

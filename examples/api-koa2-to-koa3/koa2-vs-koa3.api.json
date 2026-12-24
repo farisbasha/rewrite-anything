@@ -1,0 +1,167 @@
+{
+  "title": "kails: Koa 2.14 to Koa 3 (runnability smoke, original on both sides)",
+  "outDir": "results",
+  "old": {
+    "name": "koa2",
+    "baseUrl": "http://127.0.0.1:${RWA_RIG_PORT_OLD:-18451}",
+    "reset": "${PAIR_DIR}/rig/rig.sh reset old >/dev/null",
+    "ready": {
+      "path": "/about",
+      "timeoutMs": 180000
+    }
+  },
+  "new": {
+    "name": "koa3",
+    "baseUrl": "http://127.0.0.1:${RWA_RIG_PORT_NEW:-18452}",
+    "reset": "${PAIR_DIR}/rig/rig.sh reset new >/dev/null",
+    "ready": {
+      "path": "/about",
+      "timeoutMs": 180000
+    }
+  },
+  "corpus": [
+    {
+      "kind": "requests",
+      "requests": [
+        {
+          "id": "smoke/01-home",
+          "area": "smoke",
+          "method": "GET",
+          "path": "/",
+          "headers": {
+            "Accept": "text/html"
+          },
+          "expectStatus": 200
+        },
+        {
+          "id": "smoke/02-about",
+          "area": "smoke",
+          "method": "GET",
+          "path": "/about",
+          "headers": {
+            "Accept": "text/html"
+          },
+          "expectStatus": 200
+        },
+        {
+          "id": "smoke/03-article",
+          "area": "smoke",
+          "method": "GET",
+          "path": "/articles/1",
+          "headers": {
+            "Accept": "text/html"
+          },
+          "expectStatus": 200
+        },
+        {
+          "id": "smoke/04-sign-in-form",
+          "area": "smoke",
+          "method": "GET",
+          "path": "/users/sign_in",
+          "headers": {
+            "Accept": "text/html"
+          },
+          "expectStatus": 200,
+          "captures": [
+            {
+              "var": "sid",
+              "from": "cookie.kails.sid"
+            },
+            {
+              "var": "sig",
+              "from": "cookie.kails.sid.sig"
+            },
+            {
+              "var": "csrf",
+              "from": "match:name=\"_csrf\" value=\"([^\"]+)\""
+            }
+          ]
+        },
+        {
+          "id": "smoke/05-sign-in",
+          "area": "smoke",
+          "method": "POST",
+          "path": "/users/sign_in",
+          "headers": {
+            "Accept": "text/html",
+            "Cookie": "kails.sid={{sid}}; kails.sid.sig={{sig}}"
+          },
+          "body": "_csrf={{csrf}}&email=ada%40example.com&password=password1",
+          "contentType": "application/x-www-form-urlencoded",
+          "expectStatus": 302,
+          "captures": [
+            {
+              "var": "sid2",
+              "from": "cookie.kails.sid"
+            },
+            {
+              "var": "sig2",
+              "from": "cookie.kails.sid.sig"
+            }
+          ]
+        },
+        {
+          "id": "smoke/06-new-article-signed-in",
+          "area": "smoke",
+          "method": "GET",
+          "path": "/articles/new",
+          "headers": {
+            "Accept": "text/html",
+            "Cookie": "kails.sid={{sid2}}; kails.sid.sig={{sig2}}"
+          },
+          "expectStatus": 200
+        },
+        {
+          "id": "smoke/07-new-article-anonymous",
+          "area": "smoke",
+          "method": "GET",
+          "path": "/articles/new",
+          "headers": {
+            "Accept": "text/html"
+          }
+        },
+        {
+          "id": "smoke/08-redirect-text",
+          "area": "smoke",
+          "method": "GET",
+          "path": "/articles/new",
+          "headers": {
+            "Accept": "text/plain"
+          }
+        },
+        {
+          "id": "smoke/09-home-page-2",
+          "area": "smoke",
+          "method": "GET",
+          "path": "/?page=2",
+          "headers": {
+            "Accept": "text/html"
+          }
+        },
+        {
+          "id": "smoke/10-favicon",
+          "area": "smoke",
+          "method": "GET",
+          "path": "/favicon.png"
+        },
+        {
+          "id": "smoke/11-unknown",
+          "area": "smoke",
+          "method": "GET",
+          "path": "/nothing-here",
+          "headers": {
+            "Accept": "text/html"
+          }
+        }
+      ]
+    }
+  ],
+  "probes": {
+    "enabled": false
+  },
+  "noiseRuns": 1,
+  "timeoutMs": 20000,
+  "determinism": {
+    "runId": "r1"
+  }
+}

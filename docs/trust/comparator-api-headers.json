@@ -170,7 +170,7 @@
     ]
   },
   "benign": {
-    "total": 14,
+    "total": 15,
     "falseAlarms": 0,
     "cases": [
       {
@@ -254,6 +254,12 @@
       {
         "id": "always-sent-not-behaviour",
         "what": "the original sends a request id, X-Runtime and Keep-Alive on every response, the port none",
+        "falseAlarm": false,
+        "finding": ""
+      },
+      {
+        "id": "always-sent-server-identity",
+        "what": "the original sends a response Host (PHP built-in server) and X-AspNet-Version on every response, the port neither",
         "falseAlarm": false,
         "finding": ""
       }
@@ -440,6 +446,10 @@
     "server-timing": "timings: different on every request",
     "x-response-time": "timings: different on every request",
     "x-runtime": "timings: different on every request",
-    "x-xss-protection": "current browsers ignore it"
+    "x-xss-protection": "current browsers ignore it",
+    "host": "a request header (RFC 9110 7.2); echoed on responses by the PHP built-in server, no client reads it there",
+    "x-aspnet-version": "names the ASP.NET version (httpRuntime enableVersionHeader), no client acts on it",
+    "x-aspnetmvc-version": "names the ASP.NET MVC version (MvcHandler.DisableMvcResponseHeader), no client acts on it",
+    "x-generator": "names the software that generated the page (Drupal and other CMSs), no client acts on it"
   }
 }

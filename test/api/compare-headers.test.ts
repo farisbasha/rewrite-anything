@@ -191,7 +191,10 @@ describe('headers the original sends on every response (presence, issue 302)', (
     assert.deepEqual(judgeCase(quiet), []);
     const withCors = { ...ident, 'access-control-allow-origin': '*' };
     const loud: HeaderCase = { id: 'c', what: 'c', old: withCors, new: base, otherOld: [withCors] };
-    assert.deepEqual(judgeCase(loud).map((f) => f.id.split(':').pop()), ['access-control-allow-origin']);
+    assert.deepEqual(
+      judgeCase(loud).map((f) => f.id.split(':').pop()),
+      ['access-control-allow-origin'],
+    );
   });
   it('does not run without the other responses of the run (a single exchange on its own)', () => {
     const c = PLANTED.find((p) => p.id === 'always-sent-custom-dropped') as HeaderCase;

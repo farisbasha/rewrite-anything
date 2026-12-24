@@ -244,7 +244,8 @@ export const NOT_BEHAVIOUR: Record<string, string> = {
   // server identity and request echoes (the rule above)
   host: 'a request header (RFC 9110 7.2); echoed on responses by the PHP built-in server, no client reads it there',
   'x-aspnet-version': 'names the ASP.NET version (httpRuntime enableVersionHeader), no client acts on it',
-  'x-aspnetmvc-version': 'names the ASP.NET MVC version (MvcHandler.DisableMvcResponseHeader), no client acts on it',
+  'x-aspnetmvc-version':
+    'names the ASP.NET MVC version (MvcHandler.DisableMvcResponseHeader), no client acts on it',
   'x-generator': 'names the software that generated the page (Drupal and other CMSs), no client acts on it',
 };
 

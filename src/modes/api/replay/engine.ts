@@ -89,6 +89,8 @@ export function resolve(shared: CorpusRequest, vars: Vars, cfg: ApiConfig, side?
     if (!has && req.contentType !== null) headers['Content-Type'] = req.contentType ?? 'application/json';
   }
   for (const [k, v] of Object.entries(cfg.headers)) {
+    // a credential the access matrix removed stays removed (issue 1172): not re-added, not sent empty
+    if (req.withoutHeaders?.includes(k.toLowerCase())) continue;
     if (!Object.keys(headers).some((h) => h.toLowerCase() === k.toLowerCase()))
       headers[k] = take(substitute(v, vars, 'raw')).text;
   }

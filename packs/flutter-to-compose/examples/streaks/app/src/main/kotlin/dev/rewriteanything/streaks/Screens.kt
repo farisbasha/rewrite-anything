@@ -348,7 +348,9 @@ fun NewHabitSheet(store: HabitStore, top: Dp, onClose: () -> Unit) {
                         }
                     }
                 }
-                Spacer(Modifier.height(18.dp))
+                // 18 dp less one pixel: each text line above rounds its height up (titleSmall's 20.02 dp is 52.55 px, drawn as 53), and by
+                // here the form had drifted 1 px below Flutter's (run 51550319155)
+                Spacer(Modifier.height(18.dp - 1.dp / 2.625f))
                 Txt("Goal", Role.TitleSmall, C.onSurface)
                 Spacer(Modifier.height(8.dp))
                 Segmented(listOf(3 to "3 days", 5 to "5 days", 7 to "Every day"), goal) { goal = it }
@@ -481,7 +483,8 @@ private fun Segmented(options: List<Pair<Int, String>>, value: Int, onChange: (I
                         .padding(end = if (last) 0.dp else 1.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Txt(label, Role.LabelLarge, if (v == value) C.onSecondaryContainer else C.onSurface)
+                    // **calibrated**: Flutter's segment labels sit 3 px (1.14 dp) right of a centred label in every segment (run 51550319155)
+                    Txt(label, Role.LabelLarge, if (v == value) C.onSecondaryContainer else C.onSurface, Modifier.offset(x = 1.14.dp))
                 }
             }
         }

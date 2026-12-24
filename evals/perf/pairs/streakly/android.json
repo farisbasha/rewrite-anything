@@ -1,0 +1,4 @@
+[
+  { "label": "expo", "package": "com.matteo.streakly.perf", "activity": "com.matteo.streakly.MainActivity", "apk": "original.apk" },
+  { "label": "compose", "package": "dev.rewriteanything.streakly.compose.perf", "activity": "dev.rewriteanything.streakly.MainActivity", "apk": "port.apk" }
+]

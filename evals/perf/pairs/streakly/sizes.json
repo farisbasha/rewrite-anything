@@ -1,0 +1,6 @@
+[
+  { "label": "expo", "platform": "android", "apk": "original.apk", "aab": "original.aab" },
+  { "label": "compose", "platform": "android", "apk": "port.apk", "aab": "port.aab" },
+  { "label": "expo", "platform": "ios", "app": "original/Streakly.app", "arch": "arm64 simulator, Release" },
+  { "label": "swiftui", "platform": "ios", "app": "port/StreaklyNative.app", "arch": "arm64 simulator, swiftc -O" }
+]

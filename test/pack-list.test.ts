@@ -96,14 +96,11 @@ describe('pack list', () => {
     const lines = out.trim().split('\n');
     assert.ok(lines.length > 5);
     assert.ok(
-      lines.some((l) => /^expo-to-swiftui\s+app\s+\S+\s+expo -> swiftui$/.test(l)),
+      lines.some((l) => /^expo-to-swiftui\s+app\s+\S+\s+react-native-expo -> swiftui$/.test(l)),
       out,
     );
-    const sorted = [...lines].sort((a, b) => a.split(/\s/)[0].localeCompare(b.split(/\s/)[0]));
-    assert.deepEqual(
-      lines.map((l) => l.split(/\s/)[0]),
-      sorted.map((l) => l.split(/\s/)[0]),
-    );
+    const idsOf = lines.map((l) => l.split(/\s/)[0]);
+    assert.deepEqual(idsOf, [...idsOf].sort());
   });
 
   it('renderRows pads columns', () => {

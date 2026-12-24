@@ -1,0 +1,468 @@
+package dev.rewriteanything.streaks
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import java.time.LocalDate
+
+// lib/features of the original: today/today_screen.dart, stats/stats_screen.dart, habit/habit_detail_screen.dart, habit/add_habit_sheet.dart.
+
+private val tabs = listOf(
+    Destination("Today", "check_circle_outline_rounded", "check_circle_rounded"),
+    Destination("Stats", "insights_outlined", "insights_rounded"),
+)
+
+/** lib/features/shell.dart: the bottom NavigationBar, with the habit page and the sheet above it like the root Navigator's routes. */
+@Composable
+fun App(store: HabitStore, nav: Nav, top: Dp) {
+    store.version
+    Box(Modifier.fillMaxSize().background(C.surface)) {
+        Column(Modifier.fillMaxSize()) {
+            Box(Modifier.weight(1f)) {
+                if (nav.tab == 0) TodayScreen(store, nav, top) else StatsScreen(store, top)
+            }
+            NavigationBar(tabs, nav.tab) { nav.tab = it }
+        }
+        nav.habit?.let { HabitScreen(store, it, top, onBack = { nav.habit = null }) }
+        if (nav.sheet) NewHabitSheet(store, top, onClose = { nav.sheet = false })
+    }
+}
+
+class Nav {
+    var tab by mutableIntStateOf(0)
+    var habit by mutableStateOf<String?>(null)
+    var sheet by mutableStateOf(false)
+
+    /** The proof's routes: `/`, `/stats`, `/habit/<id>`, `/new` (the original's route hook). */
+    fun open(route: String) {
+        val segs = route.replace(Regex("^[a-z][a-z0-9+.-]*://"), "").split('/').filter { it.isNotEmpty() }
+        when (segs.firstOrNull()) {
+            "stats" -> tab = 1
+            "habit" -> habit = segs.getOrNull(1)
+            "new" -> sheet = true
+        }
+    }
+}
+
+@Composable
+fun TodayScreen(store: HabitStore, nav: Nav, top: Dp) {
+    var selected by remember { mutableStateOf<LocalDate?>(null) }
+    val day = selected ?: store.today
+    val isToday = day == store.today
+    val habits = store.habits
+    Box(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+            LargeAppBar(top, if (isToday) "Today" else dateLong(day))
+            Box(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp)) { Summary(store, day) }
+            Box(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 16.dp)) { WeekStrip(store, day) { selected = it } }
+            if (habits.isEmpty()) {
+                Box(Modifier.fillMaxWidth().padding(top = 80.dp), contentAlignment = Alignment.Center) {
+                    Txt("No habits yet. Tap \"New habit\".", Role.BodyMedium, C.onSurface)
+                }
+            } else {
+                Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    for (h in habits) HabitTile(store, h, day) { nav.habit = h.id }
+                }
+            }
+            Spacer(Modifier.height(96.dp))
+        }
+        ExtendedFab("add_rounded", "New habit", { nav.sheet = true }, Modifier.align(Alignment.BottomEnd).padding(16.dp))
+    }
+}
+
+@Composable
+private fun Summary(store: HabitStore, day: LocalDate) {
+    val done = store.countOn(day)
+    val total = store.habits.size
+    val progress = store.progressOn(day)
+    val percent = Math.round(progress * 100)
+    val message = when {
+        total == 0 -> "Add your first habit to get started."
+        progress == 1.0 -> "All done. Great work!"
+        progress >= 0.5 -> "More than halfway there."
+        progress > 0 -> "Good start. Keep going."
+        else -> "A small step counts. Start with one."
+    }
+    Card(Modifier.fillMaxWidth().label("$percent%\n$done of $total done\n$message"), color = C.primaryContainer) {
+        Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
+            ProgressRing(progress, C.primary, 92.dp) {
+                Txt("$percent%", Role.TitleMedium, C.onPrimaryContainer, weight = 800)
+            }
+            Spacer(Modifier.width(20.dp))
+            Column(Modifier.weight(1f)) {
+                Txt("$done of $total done", Role.TitleLarge, C.onPrimaryContainer, weight = 800)
+                Spacer(Modifier.height(4.dp))
+                Txt(message, Role.BodyMedium, C.onPrimaryContainer)
+            }
+        }
+    }
+}
+
+@Composable
+private fun WeekStrip(store: HabitStore, selected: LocalDate, onSelect: (LocalDate) -> Unit) {
+    val start = store.weekStart
+    Row(Modifier.fillMaxWidth()) {
+        for (i in 0 until 7) {
+            val d = start.plusDays(i.toLong())
+            val future = store.isFuture(d)
+            val isSelected = d == selected
+            Box(Modifier.weight(1f).padding(horizontal = 3.dp)) {
+                Column(
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(if (isSelected) C.primary else C.surfaceContainerLow)
+                        .label("${weekdayLetter(d)}\n${d.dayOfMonth}")
+                        .clickable(enabled = !future) { onSelect(d) }
+                        .padding(vertical = 10.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Txt(weekdayLetter(d), Role.LabelMedium, if (isSelected) C.onPrimary else C.onSurfaceVariant)
+                    Spacer(Modifier.height(4.dp))
+                    Txt("${d.dayOfMonth}", Role.TitleSmall, if (isSelected) C.onPrimary else if (future) C.outline else C.onSurface, weight = 800)
+                    Spacer(Modifier.height(6.dp))
+                    val dot = if (!future && store.progressOn(d) >= 1) (if (isSelected) C.onPrimary else C.primary) else Color.Transparent
+                    Box(Modifier.size(6.dp).clip(CircleShape).background(dot))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HabitTile(store: HabitStore, habit: Habit, day: LocalDate, onOpen: () -> Unit) {
+    val done = store.isDone(habit, day)
+    val streak = store.streak(habit)
+    val streakText = if (streak > 0) "${days(streak)} streak" else "No streak yet"
+    Card(Modifier.fillMaxWidth()) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                Modifier
+                    .weight(1f)
+                    .label("${habit.name}\n$streakText")
+                    .clickable(onClick = onOpen)
+                    .padding(start = 14.dp, top = 12.dp, bottom = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(Modifier.size(48.dp).clip(RoundedCornerShape(16.dp)).background(habit.color.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {
+                    Icon(habit.icon.icon, habit.color)
+                }
+                Spacer(Modifier.width(14.dp))
+                Column(Modifier.weight(1f)) {
+                    Txt(habit.name, Role.TitleMedium, if (done) C.onSurfaceVariant else C.onSurface, strike = if (done) C.onSurface else null, maxLines = 1)
+                    Spacer(Modifier.height(2.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon("local_fire_department_rounded", if (streak > 0) C.primary else C.outline, size = 16.dp)
+                        Spacer(Modifier.width(4.dp))
+                        Txt(streakText, Role.BodySmall, C.onSurfaceVariant)
+                    }
+                }
+            }
+            CheckCircle(done, habit.color, !store.isFuture(day)) { store.toggle(habit, day) }
+            Spacer(Modifier.width(8.dp))
+        }
+    }
+}
+
+@Composable
+fun StatsScreen(store: HabitStore, top: Dp) {
+    val counts = store.countsPerDay()
+    val labels = (6 downTo 0).map { weekdayShort(store.daysAgo(it)) }
+    val ranked = store.habits.sortedByDescending { store.streak(it) }
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+        LargeAppBar(top, "Stats")
+        Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            SectionCard("Habits done, last 7 days", Modifier.semantics { contentDescription = "Habits done, last 7 days\n" + counts.indices.joinToString("\n") { "${counts[it]}\n${labels[it]}" } }) {
+                MiniBars(counts, labels, C.primary, store.habits.size)
+            }
+            SectionCard("Consistency, last 12 weeks") { Heatmap(store.heatmap(), C.primary) }
+            SectionCard("Top streaks") {
+                for (h in ranked) {
+                    // ListTile(contentPadding: zero): 56 dp, a 24 dp leading slot, the title 16 dp after it, bodyLarge
+                    Row(Modifier.fillMaxWidth().height(56.dp).label("${h.name}\n${days(store.streak(h))}"), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(h.icon.icon, h.color)
+                        Spacer(Modifier.width(16.dp))
+                        Txt(h.name, Role.BodyLarge, C.onSurface, Modifier.weight(1f))
+                        Txt(days(store.streak(h)), Role.TitleSmall, C.onSurface, weight = 800)
+                    }
+                }
+                if (ranked.isEmpty()) Txt("Nothing to show yet.", Role.BodyMedium, C.onSurface)
+            }
+        }
+    }
+}
+
+@Composable
+fun HabitScreen(store: HabitStore, id: String, top: Dp, onBack: () -> Unit) {
+    val habit = store.habits.firstOrNull { it.id == id }
+    Column(Modifier.fillMaxSize().background(C.surface)) {
+        if (habit == null) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Txt("Habit not found", Role.BodyMedium, C.onSurface) }
+            return@Column
+        }
+        TopBar(top, onBack) {
+            IconButton("Delete habit", { store.removeHabit(habit); onBack() }) { Icon("delete_outline_rounded", C.onSurfaceVariant) }
+        }
+        val goal = "Goal: ${if (habit.goalDays == 7) "every day" else "${habit.goalDays} days a week"}"
+        val start = store.weekStart
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, bottom = 32.dp)) {
+            Row(Modifier.fillMaxWidth().label("${habit.name}\n$goal"), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(56.dp).clip(RoundedCornerShape(18.dp)).background(habit.color.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {
+                    Icon(habit.icon.icon, habit.color, size = 30.dp)
+                }
+                Spacer(Modifier.width(16.dp))
+                Column(Modifier.weight(1f)) {
+                    Txt(habit.name, Role.HeadlineSmall, C.onSurface)
+                    Txt(goal, Role.BodyMedium, C.onSurfaceVariant)
+                }
+            }
+            Spacer(Modifier.height(20.dp))
+            // Flutter's Row keeps crossAxisAlignment.center: a shorter tile is centred, not stretched
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                StatTile("${store.streak(habit)}", "Current streak", "local_fire_department_rounded", habit.color, Modifier.weight(1f))
+                StatTile("${store.bestStreak(habit)}", "Best streak", "emoji_events_rounded", habit.color, Modifier.weight(1f))
+                StatTile("${Math.round(store.rate(habit) * 100)}%", "Last 30 days", "percent_rounded", habit.color, Modifier.weight(1f))
+            }
+            Spacer(Modifier.height(14.dp))
+            val title = "This week: ${store.doneThisWeek(habit)} of ${habit.goalDays}"
+            SectionCard(title) {
+                Row(Modifier.fillMaxWidth()) {
+                    for (i in 0 until 7) {
+                        val d = start.plusDays(i.toLong())
+                        Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Txt(weekdayLetter(d), Role.LabelMedium, C.onSurfaceVariant)
+                            CheckCircle(store.isDone(habit, d), habit.color, !store.isFuture(d)) { store.toggle(habit, d) }
+                        }
+                    }
+                }
+            }
+            Spacer(Modifier.height(14.dp))
+            SectionCard("Last 12 weeks") { Heatmap(store.heatmap(habit = habit), habit.color) }
+        }
+    }
+}
+
+/** showModalBottomSheet(isScrollControlled, useSafeArea, showDragHandle): scrim, radius 28, surfaceContainerLow, 48 dp handle area. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun NewHabitSheet(store: HabitStore, top: Dp, onClose: () -> Unit) {
+    var name by remember { mutableStateOf("") }
+    var icon by remember { mutableStateOf(HabitIcon.Water) }
+    val colours = palette
+    var color by remember { mutableStateOf(colours[0]) }
+    var goal by remember { mutableIntStateOf(7) }
+    var error by remember { mutableStateOf<String?>(null) }
+    val save = {
+        val v = name.trim()
+        when {
+            v.isEmpty() -> error = "Give your habit a name"
+            v.length > 30 -> error = "Keep it under 30 characters"
+            else -> {
+                store.addHabit(v, icon, color, goal)
+                onClose()
+            }
+        }
+    }
+    Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.54f)).clickable(indication = null, interactionSource = null, onClick = onClose).padding(top = top)) {
+        Column(
+            Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
+                .background(C.surfaceContainerLow)
+                .clickable(indication = null, interactionSource = null) {},
+        ) {
+            Box(Modifier.fillMaxWidth().height(48.dp), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(48.dp).label("Dismiss").clickable(onClick = onClose), contentAlignment = Alignment.Center) {
+                    Box(Modifier.size(32.dp, 4.dp).clip(RoundedCornerShape(2.dp)).background(C.onSurfaceVariant))
+                }
+            }
+            Column(Modifier.verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, bottom = 20.dp)) {
+                Txt("New habit", Role.HeadlineSmall, C.onSurface)
+                Spacer(Modifier.height(16.dp))
+                NameField(name, { error = null; name = it }, error, save)
+                Spacer(Modifier.height(18.dp))
+                Txt("Icon", Role.TitleSmall, C.onSurface)
+                Spacer(Modifier.height(8.dp))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    for (h in HabitIcon.entries) Chip(h.label, h.icon, h == icon) { icon = h }
+                }
+                Spacer(Modifier.height(18.dp))
+                Txt("Color", Role.TitleSmall, C.onSurface)
+                Spacer(Modifier.height(8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    for (p in colours) {
+                        Box(Modifier.size(32.dp).clip(CircleShape).background(p).label("Color").clickable { color = p }, contentAlignment = Alignment.Center) {
+                            if (p == color) Icon("check_rounded", Color.White, size = 18.dp)
+                        }
+                    }
+                }
+                Spacer(Modifier.height(18.dp))
+                Txt("Goal", Role.TitleSmall, C.onSurface)
+                Spacer(Modifier.height(8.dp))
+                Segmented(listOf(3 to "3 days", 5 to "5 days", 7 to "Every day"), goal) { goal = it }
+                Spacer(Modifier.height(24.dp))
+                Box(
+                    Modifier.fillMaxWidth().height(52.dp).clip(RoundedCornerShape(16.dp)).background(C.primary).label("Add habit").clickable(onClick = save),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Txt("Add habit", Role.LabelLarge, C.onPrimary)
+                }
+            }
+        }
+    }
+}
+
+/**
+ * TextFormField with OutlineInputBorder, autofocused and empty: 56 dp, radius 4, a 2 dp primary outline, the label floated into the
+ * outline (bodySmall, primary) and the hint in bodyLarge. Geometry of the Android Expo port proven on the same emulator.
+ * The proof build opens no soft keyboard: the Flutter original starts no IME on the emulator (measured-on-emulator.md rule 10).
+ */
+@Composable
+private fun NameField(value: String, onChange: (String) -> Unit, error: String?, onSubmit: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    val focus = remember { FocusRequester() }
+    val border = if (error != null) C.error else if (focused) C.primary else C.outline
+    Column {
+        Box(Modifier.fillMaxWidth().height(56.dp)) {
+            Box(Modifier.fillMaxSize().border(if (focused) 2.dp else 1.dp, border, RoundedCornerShape(4.dp)))
+            BasicTextField(
+                value,
+                onChange,
+                Modifier
+                    .fillMaxWidth()
+                    .padding(start = 16.dp, end = 16.dp, top = 16.dp)
+                    .height(24.dp)
+                    .semantics { contentDescription = "Name" }
+                    .focusRequester(focus)
+                    .onFocusChanged { focused = it.isFocused },
+                textStyle = textStyle(Role.BodyLarge, C.onSurface),
+                singleLine = true,
+                cursorBrush = SolidColor(C.primary),
+                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+                decorationBox = { inner ->
+                    Box {
+                        if (value.isEmpty() && focused) Txt("e.g. Stretch for 10 minutes", Role.BodyLarge, C.onSurfaceVariant)
+                        inner()
+                    }
+                },
+            )
+            Box(Modifier.padding(start = 12.5.dp).offset(y = (-7).dp).background(C.surfaceContainerLow).padding(horizontal = 4.dp)) {
+                Txt("Name", Role.BodySmall, if (error != null) C.error else if (focused) C.primary else C.onSurfaceVariant)
+            }
+        }
+        if (error != null) Box(Modifier.padding(start = 16.dp, top = 4.dp)) { Txt(error, Role.BodySmall, C.error) }
+    }
+    LaunchedEffect(Unit) { focus.requestFocus() }
+    if (RWA_PROOF) HideKeyboard(focused)
+}
+
+/** ChoiceChip with an avatar, as measured on the emulator: 37.7 dp inside a 48 dp tap target, radius 8. */
+@Composable
+private fun Chip(label: String, icon: String, selected: Boolean, onTap: () -> Unit) {
+    Box(Modifier.height(48.dp).label(label).clickable(onClick = onTap), contentAlignment = Alignment.Center) {
+        Row(
+            Modifier
+                .height(37.7.dp)
+                .clip(RoundedCornerShape(8.dp))
+                .background(if (selected) C.secondaryContainer else C.surface)
+                .then(if (selected) Modifier else Modifier.border(1.dp, C.outlineVariant, RoundedCornerShape(8.dp)))
+                .padding(start = 8.7.dp, end = 16.7.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(Modifier.size(20.2.dp).clip(CircleShape).background(if (selected) Color(0xFFA7937F) else Color.Transparent), contentAlignment = Alignment.Center) {
+                Icon(icon, if (selected) Color(0xFF403324) else C.primary, size = 18.dp)
+                if (selected) Icon("check_rounded", Color(0xFF403324), size = 18.dp)
+            }
+            Spacer(Modifier.width(8.dp))
+            Txt(label, Role.LabelLarge, if (selected) C.onSecondaryContainer else C.onSurfaceVariant)
+        }
+    }
+}
+
+/**
+ * SegmentedButton: 40 dp inside a 48 dp tap target, 1 dp outline, stadium ends, one 1 dp line between segments; segment widths as
+ * measured on the emulator (84, 84.6 and 85.1 dp, each with its left line). Each segment draws its whole outline and overlaps the next by
+ * 1 dp, so a shared line is drawn once in the same place.
+ */
+@Composable
+private fun Segmented(options: List<Pair<Int, String>>, value: Int, onChange: (Int) -> Unit) {
+    val widths = listOf(84f, 84.6f, 85.1f)
+    Row {
+        options.forEachIndexed { i, (v, label) ->
+            val first = i == 0
+            val last = i == options.size - 1
+            val shape = RoundedCornerShape(
+                topStart = if (first) 20.dp else 0.dp,
+                bottomStart = if (first) 20.dp else 0.dp,
+                topEnd = if (last) 20.dp else 0.dp,
+                bottomEnd = if (last) 20.dp else 0.dp,
+            )
+            Box(
+                Modifier.offset(x = (-i).dp).width((widths[i] + if (last) 0f else 1f).dp).height(48.dp).label(label).clickable { onChange(v) },
+                contentAlignment = Alignment.Center,
+            ) {
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .height(40.dp)
+                        .clip(shape)
+                        .background(if (v == value) C.secondaryContainer else Color.Transparent)
+                        .border(1.dp, C.outline, shape)
+                        .padding(end = if (last) 0.dp else 1.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Txt(label, Role.LabelLarge, if (v == value) C.onSecondaryContainer else C.onSurface)
+                }
+            }
+        }
+    }
+}
+
+/** Proof build only: no soft keyboard for the focused field (the original starts no IME on the emulator). */
+@Composable
+private fun HideKeyboard(focused: Boolean) {
+    val keyboard = LocalSoftwareKeyboardController.current
+    LaunchedEffect(focused) { if (focused) keyboard?.hide() }
+}

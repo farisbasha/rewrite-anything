@@ -40,20 +40,23 @@ The effort numbers are counts times constants (see the note printed with them), 
 
 ## Backend stacks `rwa assess` names
 
-Besides Next.js and React web, `rwa assess` reads the manifest of a backend and reports its framework, version and the packs that
-start from it. The detection is by manifest only (`package.json`, `pom.xml`, `build.gradle`, `build.gradle.kts`); nothing is run.
+Besides Next.js and React web, `rwa assess` names a backend from its manifest and reports its framework, version and the packs
+that start from it. The detection is gated by the manifest (`package.json`, `pom.xml`, `build.gradle`, `build.gradle.kts`); a
+few source files are read for evidence, and nothing is installed, built or run.
 
-| Stack | Manifest evidence | Reported as | Pack offered from it |
+| Stack | Manifest evidence | Reported as | Packs that start from it |
 | --- | --- | --- | --- |
-| Fastify | `fastify` in `package.json` | `Fastify 5.1.0` | packs that start from `fastify` |
-| Hono | `hono` in `package.json` | `Hono 4.6.0` | packs that start from `hono` |
-| Koa | `koa` in `package.json` | `Koa 2.15.0` | packs that start from `koa` |
-| Spring Boot (Maven) | `spring-boot-starter-parent` in `pom.xml` | `Spring Boot 3.4.0` | `spring-to-nestjs` and the other `spring-to-*` packs |
-| Spring Boot (Gradle, Groovy or Kotlin) | `org.springframework.boot` plugin | `Spring Boot 3.3.5` | `spring-to-nestjs` and the other `spring-to-*` packs |
+| Fastify | `fastify` in `package.json` | `Fastify 5.1.0` | none yet |
+| Hono | `hono` in `package.json` | `Hono 4.6.0` | none yet |
+| Koa | `koa` in `package.json` | `Koa 2.15.0` | none yet |
+| Spring Boot (Maven) | `spring-boot-starter-parent` in `pom.xml` | `Spring Boot 3.4.0` | `spring-to-nestjs`, `spring-to-axum`, `spring-to-fastapi`, `spring-to-go`, `spring-to-ktor` |
+| Spring Boot (Gradle, Groovy or Kotlin) | `org.springframework.boot` plugin | `Spring Boot 3.3.5` | the same Spring packs |
 
-When one `package.json` lists several Node frameworks, the stack the detector registry lists first wins when their
-confidence is equal (NestJS, Express, Fastify, Hono, Koa, in that order); the others are kept in the stack's `also` list. A
-framework with a source entry file or route calls found in the code gets a higher confidence and wins instead.
+For a stack with no pack the card says "No estimate for this stack yet (detection and counts only)" and the next step is to request one.
+
+When one `package.json` lists several Node frameworks, the same manifests give the same confidence, so the detector registry's
+order decides: NestJS, Express, Fastify, Hono, Koa. The first is reported; the others are kept in the stack's `also` list
+(sorted by name). Source entry files do not change the order between Node frameworks.
 
 ## Limits (read before trusting a count)
 

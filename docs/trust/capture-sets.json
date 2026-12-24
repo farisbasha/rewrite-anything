@@ -154,7 +154,7 @@
     },
     {
       "id": "streaks-compose-emulator",
-      "what": "Streaks (Flutter) ported to Jetpack Compose, hosted Android emulator (API 34, Pixel 6 profile), light, android-proof ledger run 51634804105 (main). All four screens pass.",
+      "what": "Streaks (Flutter) ported to Jetpack Compose, hosted Android emulator (API 34, Pixel 6 profile), light, android-proof ledger run 51662331383 (main, after the port changes of #1169). All four screens pass.",
       "report": "packs/flutter-to-compose/proof/proof-report.v0.json",
       "judgeVersion": "0.6.1",
       "captures": {

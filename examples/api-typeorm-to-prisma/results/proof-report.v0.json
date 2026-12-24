@@ -1,9 +1,9 @@
 {
   "schema": "rewrite-anything/proof-report@0",
-  "generated": "2026-12-24T05:03:45.032Z",
+  "generated": "2026-12-24T05:31:53.906Z",
   "tool": {
     "name": "rewrite-anything",
-    "version": "0.5.1"
+    "version": "0.6.0"
   },
   "title": "nestjs-boilerplate: TypeORM 0.3 to Prisma ORM 8 (NestJS 11, PostgreSQL 17)",
   "mode": "api",
@@ -5654,7 +5654,7 @@
   "environment": {
     "tools": {
       "node": "v22.24.0",
-      "rewrite-anything": "0.5.1",
+      "rewrite-anything": "0.6.0",
       "old": "typeorm (http://127.0.0.1:18411)",
       "new": "prisma (http://127.0.0.1:18412)"
     }

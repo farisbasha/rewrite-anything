@@ -22,4 +22,4 @@ evidence: examples/api-typeorm-to-prisma/port/src/users/infrastructure/persisten
 | writes.08 | a unique violation (re-registering a soft-deleted email) | let it throw | The original answers 500 and the serial id is consumed; the port must attempt the INSERT too. |
 
 Calibrated: TypeORM 0.3.28 (`persistence/SubjectExecutor.js`, `query-builder/transformer/PlainObjectToNewEntityTransformer.js`)
-and Prisma ORM 8.0.1 on PostgreSQL 17; the timestamps and row tables matched in run 51513435511.
+and Prisma ORM 8.0.1 on PostgreSQL 17; the timestamps and row tables matched in run 51517652456.

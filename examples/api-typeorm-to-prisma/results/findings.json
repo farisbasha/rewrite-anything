@@ -1,6 +1,6 @@
 {
   "schema": "rewrite-anything/api-findings@0",
-  "generated": "2026-12-24T05:03:45.032Z",
+  "generated": "2026-12-24T05:31:53.906Z",
   "title": "nestjs-boilerplate: TypeORM 0.3 to Prisma ORM 8 (NestJS 11, PostgreSQL 17)",
   "verdict": "pass",
   "old": {

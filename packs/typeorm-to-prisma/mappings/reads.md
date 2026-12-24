@@ -22,4 +22,4 @@ repositories and `entities/user-row.ts` under `examples/api-typeorm-to-prisma/po
 | reads.09 | `order: { [field]: 'ASC' \| 'DESC' }` from the query string | a fixed set of sortable columns, `u[field].asc()` / `.desc()` | Prisma's `orderBy` takes a callback per column; an unknown field must fail (500), as in TypeORM. |
 
 Calibrated: TypeORM 0.3.28, Prisma ORM 8.0.1, PostgreSQL 17. Prisma ORM's `include()` reads to-one relations with
-correlated subqueries and adds no ORDER BY (statement log on Fida's Mac), so reads.06 keeps the table order.
+correlated subqueries and adds no ORDER BY (PostgreSQL statement log on a local machine), so reads.06 keeps the table order.

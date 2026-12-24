@@ -11,7 +11,7 @@ found a difference, add one entry. Then turn the entries that will happen again 
   `src/database/migrations/1715028537217-CreateUser.ts`, `src/database/seeds/relational/**`,
   `src/database/typeorm-config.service.ts`, `src/app.module.ts`, `src/utils/relational-entity-helper.ts`,
   `env-example-relational`, `relational.e2e.Dockerfile`, `package.json`.
-- The original's SQL, from TypeORM's query log while it served the corpus on Fida's Mac: the statement of every
+- The original's SQL, from TypeORM's query log while it served the corpus on a local macOS machine: the statement of every
   repository call (two-query paging, the `RETURNING` lists of INSERT and UPDATE, `softDelete` and `update` without a
   soft-delete condition, the session read that joins the user with `"deletedAt" IS NULL` in the ON clause).
 - TypeORM 0.3.28 source in the original's `node_modules`: `persistence/SubjectExecutor.js`
@@ -57,7 +57,7 @@ found a difference, add one entry. Then turn the entries that will happen again 
     code builds. `setEntityName()` is now called on each row the repositories read. Rule `reads.05`.
 11. Eager relations: every user read includes photo, role and status; a missing one is `null` because
     `transformJoins` sets `null` for a to-one join that found nothing. Rules `reads.01`, `reads.02`.
-12. First local judge run on Fida's Mac (the same config against two local servers): 341/363, 13 high findings, all
+12. First local judge run on a macOS machine (the same config against two local servers): 341/363, 13 high findings, all
     `field-added` on PATCH `/users/:id` answers that changed nothing (`admin/update-08-fay-same-values` and the `{}`
     probes). TypeORM sets undefined nullable columns to `null` only after an INSERT or UPDATE, and `save()` sent no
     UPDATE. The port does both the same way. Rules `writes.01` to `writes.03`.
@@ -71,14 +71,16 @@ found a difference, add one entry. Then turn the entries that will happen again 
     while the port's `id IN (7 ids)` read came back in id order. The port now has the same two shapes. Third local
     run: 355/363, only 8 low findings from the local checkouts' different paths in the `ENOENT` message of
     `/files/<missing>` (the same path in both images). Rules `reads.06`, `reads.07`.
-15. Hosted branch run 51513435511: 365/365 items, 0 findings, noise 0/342, the schema tables included.
+15. Hosted branch run 51513435511: 365/365 items, 0 findings, noise 0/342, the schema tables included. The build then
+    gained `migration:emit` for the planted schema defects (`migrations/package.json`, unchanged ops); branch run
+    51517652456 on the final port gave the same numbers.
 
 ## Turned into rules
 
 <!-- The rule ids (as in mappings/ or checklists/) that these entries became, one per line: `routing.03: from entry 2`. -->
 
 - `schema.01`, `schema.02`: from entry 6
-- `schema.03`, `schema.04`, `schema.05`, `schema.07`, `schema.08`: from entry 6 (the inferred contract) and the schema tables of run 51513435511
+- `schema.03`, `schema.04`, `schema.05`, `schema.07`, `schema.08`: from entry 6 (the inferred contract) and the schema tables of run 51517652456
 - `schema.06`: from entry 7
 - `setup.01`: from entry 8
 - `setup.02`, `setup.06`: from entry 9

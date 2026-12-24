@@ -161,7 +161,8 @@ probes and the access matrix. The RealWorld corpora of the other backend proofs 
 
 <!-- Each change: date, what changed, why. Never change a criterion to fit a result. -->
 
-All three are made after the scout and before the first port commit; none changes a pass criterion or a prediction.
+Amendments 1 to 3 are made after the scout and before the first port commit; none changes a pass criterion or a prediction.
+Amendment 4 is made after the first defect run and before the scored one.
 
 1. 24 Dec 2026, rig. The first scout (original on both sides, run 51447705164) never started a server: the fixed clock
    replaced `Date` with a subclass, and Mongoose, which the application loads even on PostgreSQL, refuses a schema type
@@ -176,3 +177,12 @@ All three are made after the scout and before the first port commit; none change
 3. 24 Dec 2026, wording. "Not compared" says each `save()` is its own statement. It is not: TypeORM wraps every
    `save()` in `START TRANSACTION` ... `COMMIT` (its select of the stored row and the write). Nothing in the application
    asks for a transaction, and a single-statement write leaves the same rows, so nothing compared changes.
+4. 24 Dec 2026, planted defects. The prediction "date columns as `timestamptz(3)` instead of `timestamp` with 6 digits"
+   is not planted. The runner plants one edit per defect; the edit in the planned `migration.ts` made the port refuse to
+   start in defect run 51514650549 (Prisma ORM's `MIGRATION.SCHEMA_VERIFY_FAILED`: the migrated schema differs from the
+   migration's destination contract). A port that wrote `temporal.*` types in its contract would plan a consistent
+   migration and start, so this mistake stays untested here: DEFECTS.md lists it outside the scored table and
+   `proof/README.md` under "Not covered". The other 14 predictions are unchanged. Two defects are planted differently
+   than first written, before any scored run: `eager-relations-lost` in the row mapper (dropping `.include()` does not
+   compile, because the read's result type then lacks `role` and `status`) and `updated-at-not-set` as an update
+   without the `updatedAt` column (the callback form does not compile without it).

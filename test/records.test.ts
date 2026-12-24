@@ -21,7 +21,7 @@ const record = (name: string, iteration: number): RunRecord => ({
   route: `/${name}`,
   iteration,
   at: '2026-12-24T00:00:00.000Z',
-  status: 'verified',
+  status: 'pass',
   reasons: [],
   pixel: {} as RunRecord['pixel'],
   frames: null,
@@ -84,7 +84,7 @@ describe('loadRuns', () => {
   });
   it('returns what was written, field for field', () => {
     const cfg = config(['today']);
-    const rec = { ...record('today', 1), status: 'drifted', reasons: ['pixel'], note: 'n' } as RunRecord;
+    const rec = { ...record('today', 1), status: 'close', reasons: ['pixel'], note: 'n' } satisfies RunRecord;
     write(cfg, 'today', 1, rec);
     assert.deepEqual(loadRuns(cfg).get('today'), [rec]);
   });

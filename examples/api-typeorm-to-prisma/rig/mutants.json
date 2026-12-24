@@ -1,128 +1,145 @@
 {
   "schema": "rewrite-anything/seeded-defect-patches@0",
-  "pair": "express->fastify",
+  "pair": "typeorm->prisma",
   "root": ".",
-  "note": "One planted defect per entry: in port/<file> the text `old` (exactly once) becomes `new`. Run with scripts/api-proof/mutants.mjs. `expectedCaught: false` needs a `missReason`.",
+  "note": "One planted defect per entry: in port/<file> the text `old` (exactly once) becomes `new`. Run with scripts/api-proof/mutants.mjs. `expectedCaught: false` needs a `missReason`. Each defect is a mistake a Prisma ORM 8 port of a TypeORM data layer makes: an eager relation, a soft-delete filter or the @AfterLoad marker lost, a save() answer or write TypeORM did differently, timestamps from the application, a schema that differs from the one TypeORM's migration made. The schema defects are planted in the planned migration (migration.ts), which the port's build recompiles into ops.json (npm run migration:emit). The first 15 are the predictions of packs/typeorm-to-prisma/proof/PREREG.md, fixed before the port; the last two were added with the port.",
   "defects": [
     {
-      "id": "article-create-status-200",
-      "defect": "creating an article answers 200 instead of 201",
-      "file": "controllers/articles.js",
-      "old": "  reply.code(201);\n  return { article };",
-      "new": "  return { article };",
+      "id": "eager-relations-lost",
+      "defect": "users are read without their role and status (the eager relations TypeORM loaded on every find)",
+      "file": "src/users/infrastructure/persistence/relational/repositories/user.repository.ts",
+      "old": "      .include('photo')\n      .include('role')\n      .include('status');\n  }",
+      "new": "      .include('photo');\n  }",
       "expectedCaught": true
     },
     {
-      "id": "profile-followers-count-missing",
-      "defect": "profile response has no followersCount",
-      "file": "helper/helpers.js",
-      "old": "    toAppend.dataValues.followersCount = followersCount;\n",
-      "new": "",
+      "id": "entity-marker-lost",
+      "defect": "rows read from the database do not get `__entity` (TypeORM's @AfterLoad hook not carried over)",
+      "file": "src/users/infrastructure/persistence/relational/entities/user-row.ts",
+      "old": "function loaded<T extends { setEntityName(): void }>(entity: T): T {\n  entity.setEntityName();\n  return entity;",
+      "new": "function loaded<T extends { setEntityName(): void }>(entity: T): T {\n  return entity;",
       "expectedCaught": true
     },
     {
-      "id": "feed-order-oldest-first",
-      "defect": "the feed lists oldest articles first",
-      "file": "controllers/articles.js",
-      "old": "    order: [[\"createdAt\", \"DESC\"]],\n    where: { userId",
-      "new": "    order: [[\"createdAt\", \"ASC\"]],\n    where: { userId",
-      "expectedCaught": true,
-      "predictionNote": "18 Dec 2026, before the second run: predicted caught, the shared edge corpus builds a feed of three articles (edges/feed-07, feed-08).",
-      "firstRunMissReason": "corpus-gap: the feed never holds two articles. The RealWorld collection's article creation sends no tagList, the original answers 500 and the run waives it (cascade on both sides), so feed/05 and feed/06 create nothing; the flow's feed request sees only the one article ann wrote. One item has no order to compare."
-    },
-    {
-      "id": "list-offset-off-by-one",
-      "defect": "article list skips one extra article per page",
-      "file": "controllers/articles.js",
-      "old": "    offset: offset * limit,\n    order: [[\"createdAt\", \"DESC\"]],\n  };",
-      "new": "    offset: offset * limit + 1,\n    order: [[\"createdAt\", \"DESC\"]],\n  };",
+      "id": "find-by-email-reads-deleted",
+      "defect": "findByEmail does not leave soft-deleted users out",
+      "file": "src/users/infrastructure/persistence/relational/repositories/user.repository.ts",
+      "old": "    const row = await this.live().where({ email }).first();",
+      "new": "    const row = await this.users\n      .where({ email })\n      .include('photo')\n      .include('role')\n      .include('status')\n      .first();",
       "expectedCaught": true
     },
     {
-      "id": "forbidden-message-text",
-      "defect": "different wording of the not-the-author error",
-      "file": "helper/customErrors.js",
-      "old": "You are not the author of this ${message}",
-      "new": "You are not allowed to change this ${message}",
+      "id": "hard-delete",
+      "defect": "removing a user deletes the row instead of setting deletedAt (softDelete turned into delete)",
+      "file": "src/users/infrastructure/persistence/relational/repositories/user.repository.ts",
+      "old": "    await this.users.where({ id: Number(id) }).updateAll((_u, { fns }) => ({\n      deletedAt: fns.raw`CURRENT_TIMESTAMP`.returns('pg/timestamp-date@1'),\n      updatedAt: fns.raw`CURRENT_TIMESTAMP`.returns('pg/timestamp-date@1'),\n    }));",
+      "new": "    await this.users.where({ id: Number(id) }).deleteAll();",
       "expectedCaught": true
     },
     {
-      "id": "favorites-count-as-string",
-      "defect": "favoritesCount is sent as a string",
-      "file": "helper/helpers.js",
-      "old": "article.dataValues.favoritesCount = favoritesCount;",
-      "new": "article.dataValues.favoritesCount = String(favoritesCount);",
+      "id": "created-at-from-application",
+      "defect": "createdAt and updatedAt of a new user written by the application (new Date()) instead of the database default now()",
+      "file": "src/users/infrastructure/persistence/relational/repositories/user.repository.ts",
+      "old": "    const row = await this.users.create(values as never);",
+      "new": "    values.createdAt = new Date();\n    values.updatedAt = new Date();\n    const row = await this.users.create(values as never);",
       "expectedCaught": true
     },
     {
-      "id": "comment-timestamp-no-millis",
-      "defect": "comment createdAt loses the milliseconds",
-      "file": "models/Comment.js",
-      "old": "        articleId: undefined,\n        userId: undefined,",
-      "new": "        articleId: undefined,\n        userId: undefined,\n        createdAt: this.createdAt && this.createdAt.toISOString().replace(/\\.\\d+Z$/, \"Z\"),",
+      "id": "updated-at-not-set",
+      "defect": "an update of a user does not set updatedAt",
+      "file": "src/users/infrastructure/persistence/relational/repositories/user.repository.ts",
+      "old": "          ...changes,\n          updatedAt: fns.raw`CURRENT_TIMESTAMP`.returns('pg/timestamp-date@1'),\n        }));\n      entity.updatedAt = row!.updatedAt;",
+      "new": "          ...changes,\n        }));\n      entity.updatedAt = row!.updatedAt;",
       "expectedCaught": true
     },
     {
-      "id": "article-update-no-owner-check",
-      "defect": "any logged-in user can edit any article",
-      "file": "controllers/articles.js",
-      "old": "  if (loggedUser.id !== article.author.id) {\n    throw new ForbiddenError(\"article\");\n  }\n\n  const { title",
-      "new": "  const { title",
+      "id": "no-op-update-writes",
+      "defect": "an update that changes nothing still writes the row (TypeORM's save() sent no UPDATE then)",
+      "file": "src/users/infrastructure/persistence/relational/repositories/user.repository.ts",
+      "old": "    if (Object.keys(changes).length > 0) {\n      const row = await this.users",
+      "new": "    if (Object.keys(changes).length >= 0) {\n      const row = await this.users",
       "expectedCaught": true
     },
     {
-      "id": "cors-header-missing",
-      "defect": "Access-Control-Allow-Origin header is no longer sent",
-      "file": "index.js",
-      "old": "  reply.header(\"Access-Control-Allow-Origin\", \"*\");\n",
-      "new": "",
-      "expectedCaught": true,
-      "predictionNote": "18 Dec 2026, before the second run: predicted caught, access-control-allow-origin is a behaviour header now (issue 467).",
-      "firstRunMissReason": "comparator-gap: only content-type, www-authenticate, allow and location are compared by default (docs/api-mode.md normalise.headers); Access-Control-Allow-Origin is not on that list and this proof's config does not add it, so the missing header is not looked at."
-    },
-    {
-      "id": "unfavorite-does-nothing",
-      "defect": "DELETE favorite leaves the article favorited",
-      "file": "controllers/favorites.js",
-      "old": "  if (req.method === \"DELETE\") await article.removeUser(loggedUser);\n",
-      "new": "",
+      "id": "create-answer-re-read",
+      "defect": "the answer of an admin create is the user read back from the database instead of the saved object",
+      "file": "src/users/infrastructure/persistence/relational/repositories/user.repository.ts",
+      "old": "    entity.deletedAt = row.deletedAt as Date;\n    return UserMapper.toDomain(nullUndefinedColumns(entity));",
+      "new": "    entity.deletedAt = row.deletedAt as Date;\n    return (await this.findById(row.id))!;",
       "expectedCaught": true
     },
     {
-      "id": "list-tag-filter-ignored",
-      "defect": "the tag filter of the article list is ignored",
-      "file": "controllers/articles.js",
-      "old": "        ...(tag && { where: { name: tag } }),\n",
-      "new": "",
+      "id": "session-fk-cascade",
+      "defect": "the foreign key session.userId is ON DELETE CASCADE where TypeORM made NO ACTION",
+      "file": "migrations/app/20261223T2159_init/migration.ts",
+      "old": "          name: 'FK_3d2f174ef04fb312fdebd0ddc53',\n          columns: ['userId'],\n          references: { schema: 'public', table: 'user', columns: ['id'] },",
+      "new": "          name: 'FK_3d2f174ef04fb312fdebd0ddc53',\n          columns: ['userId'],\n          references: { schema: 'public', table: 'user', columns: ['id'] },\n          onDelete: 'cascade',",
       "expectedCaught": true
     },
     {
-      "id": "tags-list-reversed",
-      "defect": "the tag list comes back in reverse order",
-      "file": "index.js",
-      "old": "appendTagList(tagList)",
-      "new": "appendTagList(tagList.reverse())",
+      "id": "prisma-default-names",
+      "defect": "the unique constraint on user.email gets Prisma's default name (user_email_key) instead of TypeORM's (UQ_...)",
+      "file": "migrations/app/20261223T2159_init/migration.ts",
+      "old": "        constraint: 'UQ_e12875dfb3b1d92d7d7c5377e22',",
+      "new": "        constraint: 'user_email_key',",
       "expectedCaught": true
     },
     {
-      "id": "login-password-lowercased",
-      "defect": "login compares the lower-cased password",
-      "file": "controllers/users.js",
-      "old": "bcryptCompare(user.password, existentUser.password)",
-      "new": "bcryptCompare(String(user.password).toLowerCase(), existentUser.password)",
-      "expectedCaught": true,
-      "predictionNote": "18 Dec 2026, before the second run: predicted caught, edges/case-02 logs in with PassWord_123: the lower-cased compare fails on the port.",
-      "firstRunMissReason": "corpus-gap: every password the corpus sends is already lower case (password123, nope), so lower-casing it before the compare changes no answer."
+      "id": "uuid-default-gen-random",
+      "defect": "file.id defaults to gen_random_uuid() (what `prisma contract infer` wrote for this database) instead of uuid_generate_v4()",
+      "file": "migrations/app/20261223T2159_init/migration.ts",
+      "old": "default: fn(sql`uuid_generate_v4()`),",
+      "new": "default: fn(sql`gen_random_uuid()`),",
+      "expectedCaught": true
     },
     {
-      "id": "login-email-lowercased",
-      "defect": "login looks the email up in lower case",
-      "file": "controllers/users.js",
-      "old": "existentUser = await User.findOne({ where: { email: user.email } });",
-      "new": "existentUser = await User.findOne({ where: { email: String(user.email).toLowerCase() } });",
-      "expectedCaught": true,
-      "predictionNote": "18 Dec 2026, before the second run: predicted caught, edges/case-02 logs in as Casey_r1@Mixed.Test: a lower-cased lookup finds no user on the port.",
-      "firstRunMissReason": "corpus-gap: every email the corpus sends is already lower case (ann_r1@flow.test, auth_r1@test.com; the run id is \"r1\"), so lower-casing it before the lookup changes no answer."
+      "id": "timestamptz-3",
+      "defect": "user.createdAt is timestamptz(3) (what temporal.CreatedAt makes) instead of TypeORM's timestamp with 6 digits",
+      "file": "migrations/app/20261223T2159_init/migration.ts",
+      "old": "          col('lastName', 'character varying', { codecRef: { codecId: 'sql/varchar@1' } }),\n          col('createdAt', 'timestamp(6)', {\n            notNull: true,\n            default: fn(sql`now()`),\n            codecRef: { codecId: 'pg/timestamp-date@1', typeParams: { precision: 6 } },",
+      "new": "          col('lastName', 'character varying', { codecRef: { codecId: 'sql/varchar@1' } }),\n          col('createdAt', 'timestamptz(3)', {\n            notNull: true,\n            default: fn(sql`now()`),\n            codecRef: { codecId: 'pg/timestamptz-date@1', typeParams: { precision: 3 } },",
+      "expectedCaught": true
+    },
+    {
+      "id": "list-sorted-by-id",
+      "defect": "the rows of a users page are ordered by id, an ORDER BY the original's page read does not have",
+      "file": "src/users/infrastructure/persistence/relational/repositories/user.repository.ts",
+      "old": "    if (sorts.length) rows = rows.orderBy(sortBy);",
+      "new": "    rows = rows.orderBy(sorts.length ? sortBy : [(u) => u.id.asc()]);",
+      "expectedCaught": true
+    },
+    {
+      "id": "role-filter-ignored",
+      "defect": "the role filter of the users list is ignored",
+      "file": "src/users/infrastructure/persistence/relational/repositories/user.repository.ts",
+      "old": "    let ids = this.users.where({ deletedAt: null });\n    if (roleIds) ids = ids.where((u) => u.roleId.in(roleIds));",
+      "new": "    const ids = this.users.where({ deletedAt: null });",
+      "expectedCaught": true
+    },
+    {
+      "id": "refresh-skips-deleted-session",
+      "defect": "the refresh UPDATE leaves soft-deleted sessions alone (TypeORM's update() rotated their hash too)",
+      "file": "src/session/infrastructure/persistence/relational/repositories/session.repository.ts",
+      "old": "      .where({ id: Number(conditions.id), hash: conditions.hash })\n      .updateAndCount(",
+      "new": "      .where({ id: Number(conditions.id), hash: conditions.hash })\n      .where({ deletedAt: null })\n      .updateAndCount(",
+      "expectedCaught": false,
+      "missReason": "Pre-registered miss: a logged-out session answers 401 either way, and its hash is random, so neither an answer nor a compared column shows whether the hash changed."
+    },
+    {
+      "id": "session-user-without-deleted-filter",
+      "defect": "the user of a session is read without the user's soft-delete condition (TypeORM put it in the join)",
+      "file": "src/session/infrastructure/persistence/relational/repositories/session.repository.ts",
+      "old": "        : await this.prisma.db.orm.public.User.where({ id: row.userId })\n            .where({ deletedAt: null })\n            .include('photo')",
+      "new": "        : await this.prisma.db.orm.public.User.where({ id: row.userId })\n            .include('photo')",
+      "expectedCaught": true
+    },
+    {
+      "id": "limit-zero-lists-none",
+      "defect": "`limit=0` lists no users (TypeORM applied take only when it was truthy, so it listed them all)",
+      "file": "src/users/infrastructure/persistence/relational/repositories/user.repository.ts",
+      "old": "    if (!skip && !take) {",
+      "new": "    if (!skip && take) {",
+      "expectedCaught": true
     }
   ]
 }

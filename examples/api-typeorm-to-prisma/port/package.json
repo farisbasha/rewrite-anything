@@ -8,6 +8,7 @@
   "scripts": {
     "contract:emit": "prisma contract emit",
     "migration:plan": "prisma migration plan",
+    "migration:emit": "for m in migrations/app/*/migration.ts; do node \"$m\" || exit 1; done",
     "migration:run": "prisma db migrate --yes",
     "seed:create:relational": "hygen seeds create-relational",
     "postseed:create:relational": "npm run lint -- --fix",
@@ -28,7 +29,7 @@
     "app:config": "ts-node -r tsconfig-paths/register ./.install-scripts/index.ts && npm install && npm run lint -- --fix",
     "seed:run:relational": "ts-node -r tsconfig-paths/register ./src/database/seeds/relational/run-seed.ts",
     "seed:run:document": "ts-node -r tsconfig-paths/register ./src/database/seeds/document/run-seed.ts",
-    "prebuild": "rimraf dist",
+    "prebuild": "rimraf dist && npm run -s migration:emit",
     "build": "nest build",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "nest start",

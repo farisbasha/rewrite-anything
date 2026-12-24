@@ -184,6 +184,15 @@ describe('headers the original sends on every response (presence, issue 302)', (
     assert.ok(f[0].id.endsWith(':header:x-api-version'), f[0].id);
     assert.match(f[0].summary, /old sends it on every response \(3\)/);
   });
+  it('a response Host or X-AspNet-Version missing on the port is not a finding; a behaviour header still is', () => {
+    const base = { 'content-type': 'application/json' };
+    const ident = { ...base, host: 'localhost:8000', 'x-aspnet-version': '4.0.30319' };
+    const quiet: HeaderCase = { id: 'i', what: 'i', old: ident, new: base, otherOld: [ident] };
+    assert.deepEqual(judgeCase(quiet), []);
+    const withCors = { ...ident, 'access-control-allow-origin': '*' };
+    const loud: HeaderCase = { id: 'c', what: 'c', old: withCors, new: base, otherOld: [withCors] };
+    assert.deepEqual(judgeCase(loud).map((f) => f.id.split(':').pop()), ['access-control-allow-origin']);
+  });
   it('does not run without the other responses of the run (a single exchange on its own)', () => {
     const c = PLANTED.find((p) => p.id === 'always-sent-custom-dropped') as HeaderCase;
     assert.equal(judgeCase({ ...c, otherOld: undefined }).length, 0);

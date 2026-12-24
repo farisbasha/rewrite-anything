@@ -20,7 +20,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -158,9 +164,23 @@ fun StatTile(value: String, label: String, icon: String, color: Color, modifier:
     }
 }
 
-/** Round check button: 34 dp circle with a 2 dp border inside 6 dp of padding. */
+/** Curves.easeOutBack and Curves.easeOutCubic of Flutter (packages/flutter/lib/src/animation/curves.dart). */
+val EaseOutBack = CubicBezierEasing(0.175f, 0.885f, 0.32f, 1.275f)
+val EaseOutCubic = CubicBezierEasing(0.215f, 0.61f, 0.355f, 1f)
+val EaseOutCurve = CubicBezierEasing(0f, 0f, 0.58f, 1f) // Curves.easeOut
+val EaseCurve = CubicBezierEasing(0.25f, 0.1f, 0.25f, 1f) // Curves.ease
+val LegacyDecelerate = CubicBezierEasing(0f, 0f, 0.2f, 1f) // Easing.legacyDecelerate
+
+/**
+ * Round check button: 34 dp circle with a 2 dp border inside 6 dp of padding. The original's pop: AnimatedContainer (fill and border)
+ * and AnimatedScale (the check, 0 to 1), 220 ms, Curves.easeOutBack. Both start at their end value, so only a change animates.
+ */
 @Composable
 fun CheckCircle(checked: Boolean, color: Color, enabled: Boolean, onTap: () -> Unit) {
+    val spec = tween<Color>(220, easing = EaseOutBack)
+    val fill by animateColorAsState(if (checked) color else Color.Transparent, spec, label = "fill")
+    val border by animateColorAsState(if (checked) color else C.outlineVariant, spec, label = "border")
+    val scale by animateFloatAsState(if (checked) 1f else 0f, tween(220, easing = EaseOutBack), label = "check")
     Box(
         Modifier
             .semantics {
@@ -171,11 +191,11 @@ fun CheckCircle(checked: Boolean, color: Color, enabled: Boolean, onTap: () -> U
             .padding(6.dp)
             .size(34.dp)
             .clip(CircleShape)
-            .background(if (checked) color else Color.Transparent)
-            .border(2.dp, if (checked) color else C.outlineVariant, CircleShape),
+            .background(fill)
+            .border(2.dp, border, CircleShape),
         contentAlignment = Alignment.Center,
     ) {
-        if (checked) Icon("check_rounded", Color.White, size = 20.dp)
+        if (scale > 0f) Icon("check_rounded", Color.White, Modifier.graphicsLayer { scaleX = scale; scaleY = scale }, size = 20.dp)
     }
 }
 
@@ -276,9 +296,46 @@ fun NavigationBar(items: List<Destination>, index: Int, onSelect: (Int) -> Unit)
     }
 }
 
-/** ProgressRing: a track circle and a round-capped arc from 12 o'clock, stroke 12. */
+/**
+ * NavigationRail (Material 3 defaults, labelType all; navigation_rail.dart of Flutter 3.50.3): 80 dp wide on surface, inside the safe
+ * area, an 8 dp spacer, then each destination 8 dp in from the sides: a 56 x 32 stadium indicator in secondaryContainer behind the
+ * 24 dp icon (onSecondaryContainer selected, onSurfaceVariant not), 4 dp, the labelMedium label in onSurface, 12 dp below.
+ */
 @Composable
-fun ProgressRing(progress: Double, color: Color, size: Dp, stroke: Dp = 12.dp, child: @Composable () -> Unit) {
+fun NavigationRail(items: List<Destination>, index: Int, top: Dp, onSelect: (Int) -> Unit) {
+    Column(Modifier.width(80.dp).fillMaxHeight().background(C.surface).padding(top = top + 8.dp)) {
+        items.forEachIndexed { i, item ->
+            val sel = i == index
+            Column(
+                Modifier
+                    .width(80.dp)
+                    .semantics { selected = sel }
+                    .label("${item.label}\nTab ${i + 1} of ${items.size}")
+                    .clickable { onSelect(i) }
+                    .padding(horizontal = 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Box(
+                    Modifier.size(56.dp, 32.dp).clip(RoundedCornerShape(16.dp)).background(if (sel) C.secondaryContainer else Color.Transparent),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(if (sel) item.selected else item.icon, if (sel) C.onSecondaryContainer else C.onSurfaceVariant)
+                }
+                Spacer(Modifier.height(4.dp))
+                Txt(item.label, Role.LabelMedium, C.onSurface)
+                Spacer(Modifier.height(12.dp))
+            }
+        }
+    }
+}
+
+/**
+ * ProgressRing: a track circle and a round-capped arc from 12 o'clock, stroke 12. The original's TweenAnimationBuilder (600 ms,
+ * Curves.easeOutCubic, no begin value) shows the first value at once and animates only a change.
+ */
+@Composable
+fun ProgressRing(target: Double, color: Color, size: Dp, stroke: Dp = 12.dp, child: @Composable () -> Unit) {
+    val progress by animateFloatAsState(target.toFloat(), tween(600, easing = EaseOutCubic), label = "ring")
     Box(Modifier.size(size), contentAlignment = Alignment.Center) {
         Canvas(Modifier.size(size)) {
             val s = stroke.toPx()
@@ -286,7 +343,7 @@ fun ProgressRing(progress: Double, color: Color, size: Dp, stroke: Dp = 12.dp, c
             val tl = Offset(center.x - r, center.y - r)
             drawCircle(C.surfaceContainerHighest, r, center, style = Stroke(s))
             if (progress > 0) {
-                drawArc(color, -90f, (360.0 * progress.coerceIn(0.0, 1.0)).toFloat(), false, tl, Size(2 * r, 2 * r), style = Stroke(s, cap = StrokeCap.Round))
+                drawArc(color, -90f, 360f * progress.coerceIn(0f, 1f), false, tl, Size(2 * r, 2 * r), style = Stroke(s, cap = StrokeCap.Round))
             }
         }
         child()
@@ -320,13 +377,15 @@ fun MiniBars(values: List<Int>, labels: List<String>, color: Color, maxValue: In
         values.forEachIndexed { i, v ->
             BottomOrTop(Modifier.weight(1f).fillMaxHeight()) {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                // AnimatedContainer(500 ms, Curves.easeOutCubic): a new count grows or shrinks the bar
+                val barHeight by animateFloatAsState(6 + (height - 6) * v / top, tween(500, easing = EaseOutCubic), label = "bar")
                 Txt("$v", Role.LabelSmall, C.onSurface)
                 Spacer(Modifier.height(4.dp))
                 Box(
                     Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 6.dp)
-                        .height((6 + (height - 6) * v / top).dp)
+                        .height(barHeight.dp)
                         .clip(RoundedCornerShape(8.dp))
                         .background(if (i == values.size - 1) color else color.copy(alpha = 0.35f)),
                 )

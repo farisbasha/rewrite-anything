@@ -36,8 +36,12 @@ gh workflow run android-proof.yml -f config=packs/flutter-to-compose/examples/st
 
 ## Not covered
 
-- Behaviour after the first paint: taps, toggling a habit, adding one, navigation between routes.
-- Dark mode, other font scales, other screen sizes and densities; a physical device.
+- Behaviour after the first paint: taps, toggling a habit, adding one, navigation between routes, the delete dialog and the
+  animations (ring, check pop, 7-day bars, sheet and dialog transitions). The port has them (`examples/streaks/MAPPING.md`); no
+  registered state shows them.
+- Dark mode and the navigation rail at 840 dp and wider: ported, not compared (no dark or tablet capture is registered). The dark
+  colour roles come from the same tonal-spot tables as the light ones and are not checked against pixels.
+- Other font scales, other screen sizes and densities; a physical device.
 - Scrolled content below the first viewport.
 - Other Flutter or Compose versions than the ones named above.
 - Several measured values are calibrated on this emulator at 2.625 px/dp (marked **calibrated** in `mappings/measured.md`).

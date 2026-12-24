@@ -1,0 +1,1 @@
+- iOS planted-defect runs (`scripts/ios-defects.sh`) now work for native ports: without a JS bundle the app's main executable tells whether a defect build took.

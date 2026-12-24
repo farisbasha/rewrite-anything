@@ -1,6 +1,16 @@
 package dev.rewriteanything.streaks
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -60,18 +70,41 @@ private val tabs = listOf(
     Destination("Stats", "insights_outlined", "insights_rounded"),
 )
 
-/** lib/features/shell.dart: the bottom NavigationBar, with the habit page and the sheet above it like the root Navigator's routes. */
+/**
+ * lib/features/shell.dart: below 840 dp the bottom NavigationBar, from 840 dp the NavigationRail with a 1 dp VerticalDivider
+ * (LayoutBuilder on maxWidth). The habit page, the delete dialog and the sheet sit above it like the root Navigator's routes.
+ */
 @Composable
 fun App(store: HabitStore, nav: Nav, top: Dp) {
     store.version
-    Box(Modifier.fillMaxSize().background(C.surface)) {
-        Column(Modifier.fillMaxSize()) {
-            Box(Modifier.weight(1f)) {
-                if (nav.tab == 0) TodayScreen(store, nav, top) else StatsScreen(store, top)
+    BoxWithConstraints(Modifier.fillMaxSize().background(C.surface)) {
+        val body: @Composable () -> Unit = { if (nav.tab == 0) TodayScreen(store, nav, top) else StatsScreen(store, top) }
+        if (maxWidth < 840.dp) {
+            Column(Modifier.fillMaxSize()) {
+                Box(Modifier.weight(1f)) { body() }
+                NavigationBar(tabs, nav.tab) { nav.tab = it }
             }
-            NavigationBar(tabs, nav.tab) { nav.tab = it }
+        } else {
+            Row(Modifier.fillMaxSize()) {
+                NavigationRail(tabs, nav.tab, top) { nav.tab = it }
+                // VerticalDivider(width: 1): Material 3 divider colour outlineVariant, thickness 1
+                Box(Modifier.width(1.dp).fillMaxHeight().background(C.outlineVariant))
+                Box(Modifier.weight(1f)) { body() }
+            }
         }
-        nav.habit?.let { HabitScreen(store, it, top, onBack = { nav.habit = null }) }
+        nav.habit?.let { id ->
+            HabitScreen(store, id, top, onBack = { nav.habit = null }, onDelete = { nav.confirmDelete = true })
+            val habit = store.habits.firstOrNull { it.id == id }
+            if (nav.confirmDelete && habit != null) {
+                DeleteDialog(habit, onDone = { ok ->
+                    nav.confirmDelete = false
+                    if (ok) {
+                        store.removeHabit(habit)
+                        nav.habit = null
+                    }
+                })
+            }
+        }
         if (nav.sheet) NewHabitSheet(store, top, onClose = { nav.sheet = false })
     }
 }
@@ -80,6 +113,7 @@ class Nav {
     var tab by mutableIntStateOf(0)
     var habit by mutableStateOf<String?>(null)
     var sheet by mutableStateOf(false)
+    var confirmDelete by mutableStateOf(false)
 
     /** The proof's routes: `/`, `/stats`, `/habit/<id>`, `/new` (the original's route hook). */
     fun open(route: String) {
@@ -240,7 +274,7 @@ fun StatsScreen(store: HabitStore, top: Dp) {
 }
 
 @Composable
-fun HabitScreen(store: HabitStore, id: String, top: Dp, onBack: () -> Unit) {
+fun HabitScreen(store: HabitStore, id: String, top: Dp, onBack: () -> Unit, onDelete: () -> Unit) {
     val habit = store.habits.firstOrNull { it.id == id }
     Column(Modifier.fillMaxSize().background(C.surface)) {
         if (habit == null) {
@@ -248,7 +282,8 @@ fun HabitScreen(store: HabitStore, id: String, top: Dp, onBack: () -> Unit) {
             return@Column
         }
         TopBar(top, onBack) {
-            IconButton("Delete habit", { store.removeHabit(habit); onBack() }) { Icon("delete_outline_rounded", C.onSurfaceVariant) }
+            // _confirmDelete: the habit goes only after "Delete" in the dialog
+            IconButton("Delete habit", onDelete) { Icon("delete_outline_rounded", C.onSurfaceVariant) }
         }
         val goal = "Goal: ${if (habit.goalDays == 7) "every day" else "${habit.goalDays} days a week"}"
         val start = store.weekStart
@@ -299,6 +334,18 @@ fun NewHabitSheet(store: HabitStore, top: Dp, onClose: () -> Unit) {
     var color by remember { mutableStateOf(colours[0]) }
     var goal by remember { mutableIntStateOf(7) }
     var error by remember { mutableStateOf<String?>(null) }
+    // The route animation: 250 ms in, 200 ms out, linear time t; the sheet slides by Easing.legacyDecelerate(t), the black54 barrier
+    // fades by Curves.ease(t) (bottom_sheet.dart and ModalRoute.barrierCurve, Flutter 3.50.3).
+    val t = remember { Animatable(0f) }
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(Unit) { t.animateTo(1f, tween(250, easing = LinearEasing)) }
+    val close: () -> Unit = {
+        scope.launch {
+            t.animateTo(0f, tween(200, easing = LinearEasing))
+            onClose()
+        }
+    }
+    BackHandler(onBack = close)
     val save = {
         val v = name.trim()
         when {
@@ -306,14 +353,21 @@ fun NewHabitSheet(store: HabitStore, top: Dp, onClose: () -> Unit) {
             v.length > 30 -> error = "Keep it under 30 characters"
             else -> {
                 store.addHabit(v, icon, color, goal)
-                onClose()
+                close()
             }
         }
     }
-    Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.54f)).clickable(indication = null, interactionSource = null, onClick = onClose).padding(top = top)) {
+    Box(
+        Modifier
+            .fillMaxSize()
+            .background(Color.Black.copy(alpha = 0.54f * EaseCurve.transform(t.value)))
+            .clickable(indication = null, interactionSource = null, onClick = close)
+            .padding(top = top),
+    ) {
         Column(
             Modifier
                 .align(Alignment.BottomCenter)
+                .graphicsLayer { translationY = (1f - LegacyDecelerate.transform(t.value)) * size.height }
                 .fillMaxWidth()
                 // Flutter lays the sheet out in fractional pixels (626 dp tall here); Compose rounds every spacer and padding to whole
                 // pixels, which made the sheet 2 px taller and its top 2 px higher. Capped at Flutter's height, the form scrolls.
@@ -323,7 +377,7 @@ fun NewHabitSheet(store: HabitStore, top: Dp, onClose: () -> Unit) {
                 .clickable(indication = null, interactionSource = null) {},
         ) {
             Box(Modifier.fillMaxWidth().height(48.dp), contentAlignment = Alignment.Center) {
-                Box(Modifier.size(48.dp).label("Dismiss").clickable(onClick = onClose), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(48.dp).label("Dismiss").clickable(onClick = close), contentAlignment = Alignment.Center) {
                     Box(Modifier.size(32.dp, 4.dp).clip(RoundedCornerShape(2.dp)).background(C.onSurfaceVariant))
                 }
             }
@@ -442,9 +496,9 @@ private fun Chip(label: String, icon: String, selected: Boolean, width: Dp, onTa
                 .padding(start = 8.7.dp, end = 16.7.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(Modifier.size(20.2.dp).clip(CircleShape).background(if (selected) Color(0xFFA7937F) else Color.Transparent), contentAlignment = Alignment.Center) {
-                Icon(icon, if (selected) Color(0xFF403324) else C.primary, size = 18.dp)
-                if (selected) Icon("check_rounded", Color(0xFF403324), size = 18.dp)
+            Box(Modifier.size(20.2.dp).clip(CircleShape).background(if (selected) C.chipAvatar else Color.Transparent), contentAlignment = Alignment.Center) {
+                Icon(icon, if (selected) C.chipAvatarIcon else C.primary, size = 18.dp)
+                if (selected) Icon("check_rounded", C.chipAvatarIcon, size = 18.dp)
             }
             Spacer(Modifier.width(8.dp))
             Txt(label, Role.LabelLarge, if (selected) C.onSecondaryContainer else C.onSurfaceVariant)
@@ -504,6 +558,64 @@ private fun HideKeyboard(focused: Boolean) {
         if (focused) repeat(20) {
             keyboard?.hide()
             delay(100)
+        }
+    }
+}
+
+/**
+ * showDialog + AlertDialog (Material 3) of _confirmDelete in habit_detail_screen.dart: a black54 barrier, the dialog fading in over
+ * 150 ms (Curves.easeOut, the barrier by Curves.ease) and out the same way; a surfaceContainerHigh card, radius 28, centred with 40 / 24 dp
+ * insets, at least 280 dp wide and as wide as its widest line (IntrinsicWidth); title headlineSmall 24 dp in, content bodyMedium 16 dp
+ * below it and 24 dp above the actions; actions 24 dp in, 8 dp apart, end-aligned: TextButton "Cancel" and FilledButton "Delete"
+ * (the original's theme: 52 dp high, radius 16). Tapping the barrier is Cancel. [onDone] gets true for Delete.
+ */
+@Composable
+fun DeleteDialog(habit: Habit, onDone: (Boolean) -> Unit) {
+    val t = remember { Animatable(0f) }
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(Unit) { t.animateTo(1f, tween(150, easing = LinearEasing)) }
+    val finish: (Boolean) -> Unit = { ok ->
+        scope.launch {
+            t.animateTo(0f, tween(150, easing = LinearEasing))
+            onDone(ok)
+        }
+    }
+    BackHandler { finish(false) }
+    Box(
+        Modifier
+            .fillMaxSize()
+            .background(Color.Black.copy(alpha = 0.54f * EaseCurve.transform(t.value)))
+            .clickable(indication = null, interactionSource = null) { finish(false) }
+            .padding(horizontal = 40.dp, vertical = 24.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            Modifier
+                .graphicsLayer { alpha = EaseOutCurve.transform(t.value) }
+                .widthIn(min = 280.dp)
+                .width(IntrinsicSize.Max)
+                .clip(RoundedCornerShape(28.dp))
+                .background(C.surfaceContainerHigh)
+                .clickable(indication = null, interactionSource = null) {},
+        ) {
+            Txt("Delete habit?", Role.HeadlineSmall, C.onSurface, Modifier.padding(start = 24.dp, end = 24.dp, top = 24.dp))
+            Txt("\"${habit.name}\" and its history will be removed.", Role.BodyMedium, C.onSurface, Modifier.padding(start = 24.dp, end = 24.dp, top = 16.dp, bottom = 24.dp))
+            Row(
+                Modifier.align(Alignment.End).padding(start = 24.dp, end = 24.dp, bottom = 24.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                // TextButton: at least 64 x 40, 12 dp side padding, labelLarge in primary
+                Box(
+                    Modifier.heightIn(min = 40.dp).widthIn(min = 64.dp).clip(RoundedCornerShape(20.dp)).label("Cancel").clickable { finish(false) }.padding(horizontal = 12.dp),
+                    contentAlignment = Alignment.Center,
+                ) { Txt("Cancel", Role.LabelLarge, C.primary) }
+                // FilledButton with the original's filledButtonTheme: at least 64 x 52, radius 16, 24 dp side padding
+                Box(
+                    Modifier.heightIn(min = 52.dp).widthIn(min = 64.dp).clip(RoundedCornerShape(16.dp)).background(C.primary).label("Delete").clickable { finish(true) }.padding(horizontal = 24.dp),
+                    contentAlignment = Alignment.Center,
+                ) { Txt("Delete", Role.LabelLarge, C.onPrimary) }
+            }
         }
     }
 }

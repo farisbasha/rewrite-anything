@@ -776,6 +776,29 @@ entries:
     source: https://expressjs.com/en/guide/migrating-5.html
     sample: {url: "https://github.com/farisbasha/rewrite-anything/tree/main/examples/upgrade-express", licence: MIT}
     note: "An in-place upgrade: `rwa upgrade` replays the same requests before and after."
+  - id: fastify4-to-fastify5
+    category: backend
+    from: {framework: fastify4, name: Fastify 4, stack: fastify}
+    to: {framework: fastify, name: Fastify 5}
+    proof: api
+    difficulty: S
+    difficulty_why: "Core changes are few (full JSON schemas, semicolon query delimiter, DELETE with an empty JSON body), but every @fastify plugin moves a major with it and brings its own defaults."
+    why: "Fastify 4 reached end of life on 30 June 2025; plugins built for Fastify 4 typically refuse to load on Fastify 5, so the upgrade is rarely a one-line bump."
+    source: https://fastify.dev/docs/latest/Guides/Migration-Guide-V5/
+    sample: {url: "https://github.com/nicejade/wealth-tracker", licence: MIT}
+    note: "An in-place upgrade: the Fastify 4 build stays the reference and `rwa prove api` replays the same requests against both. In the sample only `server/` is the application under test; the client is out of scope."
+  - id: koa2-to-koa3
+    category: backend
+    from: {framework: koa2, name: Koa 2}
+    to: {framework: koa, name: Koa 3}
+    needs_stack: [from, to]
+    proof: api
+    difficulty: S
+    difficulty_why: "Few breaking changes (http-errors 2, URLSearchParams for ctx.query, ctx.origin, no redirect('back'), no ENOENT 404: koajs/koa#1861); most change answers, not start-up."
+    why: "Koa 3 needs Node 18 and changes query parsing and error mapping quietly; Koa 2 is on its last line (2.16.4)."
+    source: https://github.com/koajs/koa/blob/87a110705c2e108d30cc87bb8e4468eb34904e45/docs/migration-v2-to-v3.md
+    sample: {url: "https://github.com/embbnux/kails", licence: MIT}
+    note: "An in-place upgrade: the Koa 2 build stays the reference and `rwa prove api` replays the same requests against both. The sample locks koa 2.14.1 and redirects (13 ctx.redirect calls, whose HTML body Koa 3 words differently), reads ctx.query.page and serves files with koa-static, on PostgreSQL with sequelize-cli migrations and pug views. The original at 4c2eb575 started twice from a seeded database on a hosted runner and answered alike (API proof run 51659088101, 24 December 2026: 19/19, noise 0). /news calls Hacker News and stays out. Screened first: r-spacex/SpaceX-API (archived; Koa 3 changes barely reach it), Rain120/qq-music-api (needs an outside API), RuiSiang/PoW-Shield (a proxy that needs a backend)."
   - id: koa-to-hono
     category: backend
     from: {framework: koa, name: Koa}

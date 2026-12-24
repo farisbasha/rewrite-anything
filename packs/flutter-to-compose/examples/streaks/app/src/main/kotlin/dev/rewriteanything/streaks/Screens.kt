@@ -47,6 +47,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.IntOffset
 import kotlinx.coroutines.delay
 import java.time.LocalDate
 
@@ -407,11 +408,10 @@ private fun NameField(value: String, onChange: (String) -> Unit, error: String?,
 /** ChoiceChip with an avatar, as measured on the emulator: 37.7 dp inside a 48 dp tap target, radius 8. */
 @Composable
 private fun Chip(label: String, icon: String, selected: Boolean, onTap: () -> Unit) {
-    // the chip's width from the label's fractional width, as Flutter sizes it (rounding each part made chips 1 to 2 px narrower); the
-    // 1.2 dp is calibrated: Run and Code were both 1.2 dp narrower than Flutter's with the measured line width alone (run 51524942501)
+    // the chip's width from the label's fractional width, as Flutter sizes it (rounding each part made chips 1 to 2 px narrower)
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
-    val width = remember(label) { with(density) { (8.7f + 20.2f + 8f + 16.7f + 1.2f).dp + measurer.measure(label, textStyle(Role.LabelLarge, C.onSurface)).multiParagraph.getLineRight(0).toDp() } }
+    val width = remember(label) { with(density) { (8.7f + 20.2f + 8f + 16.7f).dp + measurer.measure(label, textStyle(Role.LabelLarge, C.onSurface)).multiParagraph.getLineRight(0).toDp() } }
     Box(Modifier.height(48.dp).label(label).clickable(onClick = onTap), contentAlignment = Alignment.Center) {
         Row(
             Modifier

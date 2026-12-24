@@ -19,6 +19,9 @@ import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
+import kotlin.math.roundToInt
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.foundation.layout.offset
 import androidx.compose.ui.text.style.TextMotion
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
@@ -68,6 +71,18 @@ enum class Role(val size: Float, val weight: Int, val spacing: Float, val height
 
     /** Flutter's line: size x height, the extra leading split evenly above and below (leadingDistribution: even). */
     val line: Float get() = size * height
+
+    /**
+     * Where Compose's centred line box puts the glyphs against Flutter's, in dp, **calibrated** on the pixel_6 emulator (API 34,
+     * 2.625 px/dp) from the glyph tops of the same text on both sides (branch run 51530238660): Compose rounds the line height
+     * and the leading split to whole pixels, Flutter keeps them fractional. 0 where no difference was measured.
+     */
+    val glyphShift: Float get() = when (this) {
+        HeadlineMedium -> 3f / 2.625f
+        TitleMedium -> -2f / 2.625f
+        LabelMedium -> 2f / 2.625f
+        else -> 0f
+    }
 }
 
 @OptIn(ExperimentalTextApi::class)
@@ -107,9 +122,10 @@ fun Txt(
         val t = 0.0488f * em
         drawRect(strike, Offset(0f, y - t / 2), Size(l.getLineRight(0) - l.getLineLeft(0), t))
     }
+    val shift = role.glyphShift
     BasicText(
         text,
-        m,
+        if (shift == 0f) m else m.offset { IntOffset(0, (shift * density).roundToInt()) },
         style = textStyle(role, color, weight),
         maxLines = maxLines,
         overflow = if (maxLines == Int.MAX_VALUE) TextOverflow.Clip else TextOverflow.Ellipsis,

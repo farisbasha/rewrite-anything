@@ -1,0 +1,115 @@
+name: Native perf (sizes, iOS simulator timings)
+
+# Builds an Expo original and its two native ports with the scripts in evals/perf/ and measures them:
+#   android: arm64-v8a Release APKs and AABs of the original and the Compose port (same R8 / shrink settings), their
+#            sizes (APK, bundletool download size for an arm64 device). The APKs are uploaded so a phone run
+#            (evals/perf/measure-android.mjs) can install them; timings on a phone are not taken here.
+#   ios:     Release simulator builds of the original and the SwiftUI port, sizes, and launch-to-settled-screen and
+#            memory on a simulator of this runner (labelled simulator; ranks builds, not iPhone timings).
+# Nothing here reads a secret or writes to the repository.
+
+on:
+  workflow_dispatch:
+    inputs:
+      shrink_resources:
+        description: Resource shrinking on both Android apps (the "after tuning" build)
+        type: boolean
+        default: false
+      runs:
+        description: iOS launches per app
+        default: '20'
+  pull_request:
+    paths:
+      - evals/perf/**
+      - .github/workflows/native-perf.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-perf-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SOURCE_REPO: https://github.com/TanturliMatteo/streakly
+  SOURCE_SHA: 06649b9d8825689981075a2c4b6c1f1d6608a83a
+  SHRINK_RES: ${{ inputs.shrink_resources && 'true' || 'false' }}
+  BUNDLETOOL_URL: https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Original (pinned commit, expo prebuild)
+        run: |
+          git clone -q "$SOURCE_REPO" "$RUNNER_TEMP/original" && cd "$RUNNER_TEMP/original" && git checkout -q "$SOURCE_SHA"
+          npm ci --no-audit --no-fund && CI=1 npx expo prebuild -p android --no-install
+      - name: Build both (arm64-v8a, Release, not debuggable, R8 on)
+        run: sh evals/perf/build-android.sh "$RUNNER_TEMP/original" examples/streakly-compose "$RUNNER_TEMP/out"
+      - name: Sizes
+        run: |
+          OUT="$RUNNER_TEMP/out"
+          curl -sSL -o "$RUNNER_TEMP/bundletool.jar" "$BUNDLETOOL_URL"
+          cp evals/perf/pairs/streakly/device-spec-arm64.json "$OUT/"
+          node -e 'const a=require("./evals/perf/pairs/streakly/sizes.json").filter(x=>x.platform==="android");require("fs").writeFileSync(process.argv[1],JSON.stringify(a))' "$OUT/sizes-android.json"
+          node evals/perf/size.mjs --artifacts "$OUT/sizes-android.json" --out "$OUT/size-android.json" \
+            --bundletool "$RUNNER_TEMP/bundletool.jar" --device-spec "$OUT/device-spec-arm64.json"
+          rm -rf "$OUT/port-src"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: android-streakly-shrink-${{ env.SHRINK_RES }}
+          path: ${{ runner.temp }}/out
+          retention-days: 14
+
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+      - name: Toolchain
+        run: uname -m; sw_vers; xcodebuild -version; xcrun simctl list runtimes | grep -i ios
+      - name: Original (pinned commit, expo prebuild)
+        run: |
+          git clone -q "$SOURCE_REPO" "$RUNNER_TEMP/original" && cd "$RUNNER_TEMP/original" && git checkout -q "$SOURCE_SHA"
+          node -e 'const f="app.json";const j=JSON.parse(require("fs").readFileSync(f));j.expo.ios={...j.expo.ios,bundleIdentifier:"dev.rewriteanything.gate.streakly"};require("fs").writeFileSync(f,JSON.stringify(j,null,2))'
+          npm ci --no-audit --no-fund && CI=1 npx expo prebuild -p ios --no-install
+      - name: Build both (Release simulator, arm64)
+        run: sh evals/perf/build-ios.sh "$RUNNER_TEMP/original" examples/streakly-swiftui "$RUNNER_TEMP/out" 26.0
+      - name: Sizes
+        run: |
+          OUT="$RUNNER_TEMP/out"
+          node -e 'const a=require("./evals/perf/pairs/streakly/sizes.json").filter(x=>x.platform==="ios");require("fs").writeFileSync(process.argv[1],JSON.stringify(a))' "$OUT/sizes-ios.json"
+          node evals/perf/size.mjs --artifacts "$OUT/sizes-ios.json" --out "$OUT/size-ios.json"
+      - name: Simulator (iPhone 16, newest iOS runtime)
+        id: sim
+        run: |
+          RT=$(xcrun simctl list runtimes -j | node -e 'const r=JSON.parse(require("fs").readFileSync(0,"utf8")).runtimes.filter(x=>x.isAvailable&&x.platform==="iOS").sort((a,b)=>a.version.localeCompare(b.version,undefined,{numeric:true}));console.log(r.at(-1).identifier)')
+          UDID=$(xcrun simctl create "RWA Perf iPhone 16" com.apple.CoreSimulator.SimDeviceType.iPhone-16 "$RT")
+          xcrun simctl boot "$UDID" && xcrun simctl bootstatus "$UDID" -b > /dev/null
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+      - name: Launch and memory (simulator)
+        run: |
+          cp evals/perf/pairs/streakly/ios.json "$RUNNER_TEMP/out/"
+          sleep 30
+          node evals/perf/measure-ios.mjs --udid "${{ steps.sim.outputs.udid }}" --apps "$RUNNER_TEMP/out/ios.json" \
+            --out "$RUNNER_TEMP/results" --runs "${{ inputs.runs || '20' }}"
+          node evals/perf/summarize.mjs "$RUNNER_TEMP/results/runs.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          cp "$RUNNER_TEMP/out/size-ios.json" "$RUNNER_TEMP/out/build-env.txt" "$RUNNER_TEMP/results/"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: ios-streakly-results
+          path: ${{ runner.temp }}/results
+          retention-days: 14

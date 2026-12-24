@@ -95,6 +95,31 @@ fun flutterSpacedBy(space: Dp): Arrangement.Vertical = object : Arrangement.Vert
     }
 }
 
+/**
+ * Flutter's Wrap for children of known fractional widths: each child starts at the rounded sum of the widths and gaps before it in its
+ * run, as Flutter places them, instead of at a sum of widths each rounded to whole pixels (chips drifted up to 4 px along a row).
+ */
+@Composable
+fun FlutterWrap(widths: List<Dp>, spacing: Dp, runSpacing: Dp, runHeight: Dp, content: @Composable () -> Unit) {
+    Layout(content) { measurables, c ->
+        val placeables = measurables.map { it.measure(Constraints()) }
+        val max = c.maxWidth.toFloat()
+        var x = 0f
+        var y = 0f
+        val pos = placeables.indices.map { i ->
+            val w = widths[i].toPx()
+            if (x > 0f && x + w > max + 0.01f) {
+                x = 0f
+                y += runHeight.toPx() + runSpacing.toPx()
+            }
+            val p = Math.round(x) to Math.round(y)
+            x += w + spacing.toPx()
+            p
+        }
+        layout(c.maxWidth, Math.round(y + runHeight.toPx())) { placeables.forEachIndexed { i, p -> p.place(pos[i].first, pos[i].second) } }
+    }
+}
+
 /** Card: elevation 0, radius 20, margin 0, surfaceContainerLow (the original's CardTheme). */
 @Composable
 fun Card(modifier: Modifier = Modifier, color: Color = C.surfaceContainerLow, content: @Composable () -> Unit) {

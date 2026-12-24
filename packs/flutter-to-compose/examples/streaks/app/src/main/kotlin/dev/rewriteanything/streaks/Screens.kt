@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -332,8 +331,9 @@ fun NewHabitSheet(store: HabitStore, top: Dp, onClose: () -> Unit) {
                 Spacer(Modifier.height(18.dp))
                 Txt("Icon", Role.TitleSmall, C.onSurface)
                 Spacer(Modifier.height(8.dp))
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    for (h in HabitIcon.entries) Chip(h.label, h.icon, h == icon) { icon = h }
+                val widths = chipWidths(HabitIcon.entries.map { it.label })
+                FlutterWrap(widths, spacing = 8.dp, runSpacing = 8.dp, runHeight = 48.dp) {
+                    HabitIcon.entries.forEachIndexed { i, h -> Chip(h.label, h.icon, h == icon, widths[i]) { icon = h } }
                 }
                 Spacer(Modifier.height(18.dp))
                 Txt("Color", Role.TitleSmall, C.onSurface)
@@ -405,14 +405,22 @@ private fun NameField(value: String, onChange: (String) -> Unit, error: String?,
     if (RWA_PROOF) HideKeyboard(focused)
 }
 
-/** ChoiceChip with an avatar, as measured on the emulator: 37.7 dp inside a 48 dp tap target, radius 8. */
+/**
+ * Each chip's width from the label's fractional width, as Flutter sizes it (rounding each part made chips 1 to 2 px narrower); the
+ * 1.2 dp is calibrated: every chip was 3 px narrower than Flutter's with the measured line width alone (run 51532175591).
+ */
 @Composable
-private fun Chip(label: String, icon: String, selected: Boolean, onTap: () -> Unit) {
-    // the chip's width from the label's fractional width, as Flutter sizes it (rounding each part made chips 1 to 2 px narrower);
-    // the 1.2 dp is calibrated: every chip was 3 px narrower than Flutter's with the measured line width alone (run 51532175591)
+private fun chipWidths(labels: List<String>): List<Dp> {
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
-    val width = remember(label) { with(density) { (8.7f + 20.2f + 8f + 16.7f + 1.2f).dp + measurer.measure(label, textStyle(Role.LabelLarge, C.onSurface)).multiParagraph.getLineRight(0).toDp() } }
+    return remember(labels) {
+        with(density) { labels.map { (8.7f + 20.2f + 8f + 16.7f + 1.2f).dp + measurer.measure(it, textStyle(Role.LabelLarge, C.onSurface)).multiParagraph.getLineRight(0).toDp() } }
+    }
+}
+
+/** ChoiceChip with an avatar, as measured on the emulator: 37.7 dp inside a 48 dp tap target, radius 8. */
+@Composable
+private fun Chip(label: String, icon: String, selected: Boolean, width: Dp, onTap: () -> Unit) {
     Box(Modifier.height(48.dp).label(label).clickable(onClick = onTap), contentAlignment = Alignment.Center) {
         Row(
             Modifier

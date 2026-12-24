@@ -110,6 +110,13 @@ warns when an opt-in kind you listed produced no probe, and when a listed name i
   without the canonical form, exactly as before (with no list, `content-type`, `www-authenticate`, `allow` and
   `location` stay text). A difference a pair must keep
   is waived with a reason, never dropped from the list.
+- **Headers the original sends on every response** (presence only): any other header present on every response of
+  the original (every request both sides answered) must be present on the port's response too, whatever its value. It
+  catches a middleware the port did not carry over, for example a custom `X-Api-Version`, `X-RateLimit-Limit` or
+  helmet's `X-DNS-Prefetch-Control`. Headers on the not-compared list, `content-type`, `set-cookie` and names the config
+  compares by value are left out; a header whose presence differs between two runs of the original is marked noise.
+  Category `header`, low. A header the port adds, or one the original sends on only some responses, is compared only
+  when you add it to `normalise.headers`.
 - **Cookies** (on by default; `normalise.cookies: false` switches it off): the `Set-Cookie` headers of each response,
   compared by cookie name, attribute set and lifetime: `HttpOnly`, `Secure`, `Partitioned`, `SameSite=<v>`, `Path=<v>`,
   `Domain=<v>`, `Max-Age=<seconds>` (0 or less is a deletion), and `Expires` as its distance from the response's `Date`

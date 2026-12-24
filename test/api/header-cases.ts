@@ -16,6 +16,9 @@ export interface HeaderCase {
   /** When the harness received each response (an HTTP date): the reference for absolute dates of a response without `Date`. */
   oldReceivedAt?: string;
   newReceivedAt?: string;
+  /** Headers of the original's other responses in the same run. When given, the presence check runs: a header the
+   * original sends on every response (`old` and each of these) must be sent by the port (issue 302). */
+  otherOld?: Record<string, string>[];
 }
 
 const json = { 'content-type': 'application/json; charset=utf-8' };
@@ -192,6 +195,30 @@ export const PLANTED: HeaderCase[] = [
     old: { 'content-type': 'application/json; charset=utf-8' },
     new: { 'content-type': 'application/json' },
   },
+  {
+    id: 'always-sent-custom-dropped',
+    what: 'the original sends X-Api-Version on every response, the port never does (a header on no list; issue 302)',
+    old: { ...json, 'x-api-version': '2' },
+    new: { ...json },
+    otherOld: [
+      { ...json, 'x-api-version': '2' },
+      { 'content-type': 'text/plain', 'x-api-version': '2' },
+    ],
+  },
+  {
+    id: 'always-sent-rate-limit-dropped',
+    what: 'a rate-limit middleware sets X-RateLimit-Limit on every response; the port has no such middleware',
+    old: { ...json, 'x-ratelimit-limit': '60', 'x-ratelimit-remaining': '57' },
+    new: { ...json },
+    otherOld: [{ ...json, 'x-ratelimit-limit': '60', 'x-ratelimit-remaining': '58' }],
+  },
+  {
+    id: 'always-sent-helmet-extras-dropped',
+    what: 'helmet adds X-DNS-Prefetch-Control and Origin-Agent-Cluster to every response; the port sends neither',
+    old: { ...json, 'x-dns-prefetch-control': 'off', 'origin-agent-cluster': '?1' },
+    new: { ...json },
+    otherOld: [{ 'content-type': 'text/html', 'x-dns-prefetch-control': 'off', 'origin-agent-cluster': '?1' }],
+  },
 ];
 
 export const BENIGN: HeaderCase[] = [
@@ -297,5 +324,26 @@ export const BENIGN: HeaderCase[] = [
     old: { ...json, date: D1, 'retry-after': 'Thu, 18 Dec 2026 10:02:00 GMT' },
     new: { ...json, date: D2, 'retry-after': 'Fri, 19 Dec 2026 11:32:07 GMT' },
     status: 503,
+  },
+  {
+    id: 'always-sent-value-differs',
+    what: 'a header on every response of both sides with another value (presence is compared, not the value)',
+    old: { ...json, 'x-ratelimit-remaining': '57' },
+    new: { ...json, 'x-ratelimit-remaining': '12' },
+    otherOld: [{ ...json, 'x-ratelimit-remaining': '58' }],
+  },
+  {
+    id: 'not-on-every-response',
+    what: 'the original sends X-Total-Count on this response only, not on its others',
+    old: { ...json, 'x-total-count': '3' },
+    new: { ...json },
+    otherOld: [{ ...json }],
+  },
+  {
+    id: 'always-sent-not-behaviour',
+    what: 'the original sends a request id, X-Runtime and Keep-Alive on every response, the port none',
+    old: { ...json, 'x-request-id': 'a1', 'x-runtime': '0.01', 'keep-alive': 'timeout=5' },
+    new: { ...json },
+    otherOld: [{ ...json, 'x-request-id': 'a2', 'x-runtime': '0.02', 'keep-alive': 'timeout=5' }],
   },
 ];

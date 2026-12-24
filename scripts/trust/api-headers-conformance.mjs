@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { compareExchanges } from '../../dist/src/modes/api/compare/response.js';
-import { BEHAVIOUR_HEADERS, NOT_BEHAVIOUR } from '../../dist/src/modes/api/compare/headers.js';
+import { alwaysSentHeaders, BEHAVIOUR_HEADERS, NOT_BEHAVIOUR } from '../../dist/src/modes/api/compare/headers.js';
 import { parseApiConfig } from '../../dist/src/modes/api/config.js';
 import { BENIGN, PLANTED } from '../../dist/test/api/header-cases.js';
 
@@ -23,8 +23,14 @@ const ex = (headers, status, setCookies, receivedAt) => ({
 });
 const judge = (c) =>
   compareExchanges(ex(c.old, c.status ?? 200, c.oldCookies, c.oldReceivedAt), ex(c.new, c.status ?? 200, c.newCookies, c.newReceivedAt), {
-    cfg, oldName: 'old', newName: 'new', oldCaptured: { list: [] }, newCaptured: { list: [] },
+    cfg, oldName: 'old', newName: 'new', oldCaptured: { list: [] }, newCaptured: { list: [] }, alwaysOld: alwaysOld(c),
   });
+// the presence check (issue 302) runs when a case gives the original's other responses of the run
+function alwaysOld(c) {
+  if (!c.otherOld) return undefined;
+  const all = [c.old, ...c.otherOld].map((headers) => ({ status: c.status ?? 200, headers }));
+  return { names: alwaysSentHeaders(all, cfg.normalise.headers), of: all.length };
+}
 
 const planted = PLANTED.map((c) => {
   const f = judge(c);
@@ -72,6 +78,14 @@ ${benign.map((b) => `| ${b.id} | ${esc(b.what)} | ${b.falseAlarm ? `FALSE ALARM:
 | content-type | media | media type (own finding) and parameters (charset is compared, case-insensitively: \`application/json; charset=utf-8\` and \`application/json\` differ, and so do two charsets) |
 | set-cookie | cookies | cookie names, attribute sets and lifetimes (values masked) |
 ${BEHAVIOUR_HEADERS.map((h) => `| ${h.name} | ${h.family} | ${esc(h.why)} |`).join('\n')}
+
+## On every response of the original (presence only)
+
+Any other header the original sends on every response of the run (every request both sides answered, at least two) must
+be sent by the port too: presence is compared, not the value. The headers compared by default above, those not compared (below), \`content-type\`, \`set-cookie\`
+and the config's \`normalise.headers\` are left to their own checks. A header whose presence differs between two runs of
+the original is marked noise by the noise runs. A header the port adds, or one the original sends on only some responses,
+is not looked at unless the config lists it in \`normalise.headers\`.
 
 ## Not compared by default
 

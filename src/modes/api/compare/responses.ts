@@ -1,6 +1,7 @@
 import type { Finding } from '../findings.js';
 import type { ApiConfig, CorpusRequest, Exchange, RunResult } from '../types.js';
 import { type CapturedValues, capturedValues } from './normalise.js';
+import { alwaysSentHeaders } from './headers.js';
 import { type CompareCtx, compareExchanges } from './response.js';
 
 export interface NoiseFloor {
@@ -38,6 +39,10 @@ function pairFindings(
   const bc = capOf(b);
   const findings: Finding[] = [];
   let compared = 0;
+  // headers the first side sends on every response it gave to a request both sides ran
+  const both = a.exchanges.filter((e) => bm.has(e.id));
+  const names = alwaysSentHeaders(both, cfg.normalise.headers);
+  const alwaysOld = { names, of: both.filter((e) => e.status !== 0).length };
   for (const ea of a.exchanges) {
     const eb = bm.get(ea.id);
     if (!eb) continue;
@@ -49,6 +54,7 @@ function pairFindings(
       oldCaptured: ac,
       newCaptured: bc,
       req: corpus.get(ea.id),
+      alwaysOld,
     };
     findings.push(...compareExchanges(ea, eb, ctx));
   }

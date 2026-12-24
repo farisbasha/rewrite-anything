@@ -14,7 +14,7 @@ import { DEFAULT_BODY_NORMALISE, parseApiConfig } from '../../src/modes/api/conf
 import { loadCorpus } from '../../src/modes/api/corpus/load.js';
 import { applyWaivers, counts, type Finding } from '../../src/modes/api/findings.js';
 import { replayAll } from '../../src/modes/api/replay/run.js';
-import type { ApiConfig, CorpusRequest, Exchange } from '../../src/modes/api/types.js';
+import type { ApiConfig, CorpusRequest, Exchange, RunResult } from '../../src/modes/api/types.js';
 import { type FixtureApp, startFixtureApp } from './fixture-app.js';
 
 const opts = DEFAULT_BODY_NORMALISE;
@@ -364,5 +364,48 @@ describe('compare two live fixture apps (end to end, loopback)', () => {
     assert.ok(r.noise.differing >= 1 && r.noise.steps.includes('auth/login'));
     assert.equal(r.noise.runs, 1);
     assert.ok(r.compared >= c.requests.length - 1);
+  });
+});
+
+describe('headers the original sends on every response (presence across the run, issue 302)', () => {
+  const json = { 'content-type': 'application/json' };
+  const run = (side: 'old' | 'new', headers: Record<string, string>[]): RunResult => ({
+    label: side,
+    side,
+    exchanges: headers.map((h, i) => ex({ id: `r/${i}`, side, run: side, headers: h })),
+    vars: {},
+    startedAt: '',
+    ms: 0,
+    extras: {},
+  });
+  const tagged = { ...json, 'x-api-version': '2' };
+  const corpus: CorpusRequest[] = [];
+  it('reports the responses where the port drops a header the original sends on every response', () => {
+    const o = run('old', [tagged, tagged, tagged]);
+    const n = run('new', [tagged, json, json]);
+    const r = compareResponses(cfg0, corpus, o, n, []);
+    assert.deepEqual(
+      r.findings.map((f) => f.id),
+      ['response:r/1:header:x-api-version', 'response:r/2:header:x-api-version'],
+    );
+    assert.match(r.findings[0].summary, /gin sends it on every response \(3\)/);
+  });
+  it('looks at nothing the original leaves out of even one response', () => {
+    const r = compareResponses(
+      cfg0,
+      corpus,
+      run('old', [tagged, tagged, json]),
+      run('new', [json, json, json]),
+      [],
+    );
+    assert.deepEqual(r.findings, []);
+  });
+  it('marks the finding noise when a second run of the original drops the header too', () => {
+    const o = run('old', [tagged, tagged, tagged]);
+    const r = compareResponses(cfg0, corpus, o, run('new', [tagged, json, tagged]), [
+      run('old', [tagged, json, tagged]),
+    ]);
+    assert.equal(r.findings.length, 1);
+    assert.equal(r.findings[0].noise, true);
   });
 });

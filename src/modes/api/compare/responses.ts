@@ -1,7 +1,7 @@
 import type { Finding } from '../findings.js';
 import type { ApiConfig, CorpusRequest, Exchange, RunResult } from '../types.js';
-import { type CapturedValues, capturedValues } from './normalise.js';
 import { alwaysSentHeaders } from './headers.js';
+import { type CapturedValues, capturedValues } from './normalise.js';
 import { type CompareCtx, compareExchanges } from './response.js';
 
 export interface NoiseFloor {

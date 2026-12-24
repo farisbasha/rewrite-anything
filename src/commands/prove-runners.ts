@@ -8,7 +8,7 @@ import type { ItemResult, ModeOutcome, ModeRunner, ProveFinding } from '../core/
 import { unitSelector } from '../core/harness/prove.js';
 import { loadApiConfig } from '../modes/api/config.js';
 import { loadCorpus } from '../modes/api/corpus/load.js';
-import { PROBE_KINDS } from '../modes/api/corpus/probes.js';
+import { DEFAULT_PROBE_KINDS } from '../modes/api/corpus/probes.js';
 import { runApiParity } from '../modes/api/parity.js';
 import type { Waiver } from '../modes/api/types.js';
 
@@ -27,8 +27,9 @@ export const apiRunner: ModeRunner = async (a) => {
   cfg.waivers = [...cfg.waivers, ...(a.waivers as unknown as Waiver[])];
   let held: { seed: string; kinds: string[]; note?: string } | undefined;
   if (a.heldout) {
-    const visible = new Set(cfg.probes.enabled ? (cfg.probes.kinds ?? PROBE_KINDS) : []);
-    const unseen = PROBE_KINDS.filter((k) => !visible.has(k));
+    const visible = new Set<string>(cfg.probes.enabled ? (cfg.probes.kinds ?? DEFAULT_PROBE_KINDS) : []);
+    // held-out probes come from the default kinds only, so adding an opt-in kind never changes a held-out run
+    const unseen = DEFAULT_PROBE_KINDS.filter((k) => !visible.has(k));
     const kinds = seededPick(unseen, Math.max(1, Math.ceil(unseen.length / 2)), a.heldout.seed);
     held = {
       seed: a.heldout.seed,

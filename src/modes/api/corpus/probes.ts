@@ -15,6 +15,8 @@ export const PROBE_KINDS = [
   'field-wrong-type',
   'field-empty-string',
   'field-too-long',
+  'field-whitespace-only',
+  'field-unicode',
   'unknown-id',
   'pagination',
   'method-unsupported',
@@ -22,6 +24,20 @@ export const PROBE_KINDS = [
   'unknown-route',
 ] as const;
 export type ProbeKind = (typeof PROBE_KINDS)[number];
+
+/**
+ * Kinds generated only when `probes.kinds` names them. Adding a kind to the default set would change the probe
+ * corpus, and so the counts and verdicts, of every committed proof; new kinds start here.
+ */
+export const OPT_IN_PROBE_KINDS: readonly ProbeKind[] = ['field-whitespace-only', 'field-unicode'];
+
+/** The kinds generated when `probes.kinds` is not set: every kind except the opt-in ones. */
+export const DEFAULT_PROBE_KINDS: readonly ProbeKind[] = PROBE_KINDS.filter(
+  (k) => !OPT_IN_PROBE_KINDS.includes(k),
+);
+
+/** Accents, a CJK word, an emoji outside the BMP and right-to-left text: tests encoding, length and collation. */
+export const UNICODE_SAMPLE = 'Zoë Ångström 名前 🚀 مرحبا';
 
 /**
  * Probes that reach a protocol answer (405 with `Allow`, 415 with `Accept`) instead of the endpoint's own validation.
@@ -210,6 +226,32 @@ function draftsFor(r: CorpusRequest, authHeaders: string[], wanted: Set<string>)
               }
             : undefined,
       ],
+      [
+        'field-whitespace-only',
+        (p) =>
+          typeof getAt(j, p) === 'string'
+            ? {
+                ...base,
+                headers: { ...r.headers },
+                kind: 'field-whitespace-only',
+                detail: `${p.join('.')} is only spaces`,
+                body: JSON.stringify(setAt(j, p, '   ')),
+              }
+            : undefined,
+      ],
+      [
+        'field-unicode',
+        (p) =>
+          typeof getAt(j, p) === 'string'
+            ? {
+                ...base,
+                headers: { ...r.headers },
+                kind: 'field-unicode',
+                detail: `${p.join('.')} is non-ASCII text`,
+                body: JSON.stringify(setAt(j, p, UNICODE_SAMPLE)),
+              }
+            : undefined,
+      ],
     ];
     for (const leaf of leaves)
       for (const [k, f] of per) {
@@ -272,7 +314,7 @@ export function generateProbes(requests: CorpusRequest[], opts: ProbeOptions): C
   const authHeaders = (opts.authHeaders ?? ['authorization', 'cookie', 'x-api-key']).map((h) =>
     h.toLowerCase(),
   );
-  const wanted = new Set<string>(opts.kinds ?? PROBE_KINDS);
+  const wanted = new Set<string>(opts.kinds ?? DEFAULT_PROBE_KINDS);
   const seen = new Set<string>();
   const out: CorpusRequest[] = [];
   const seenTemplates = new Set<string>();

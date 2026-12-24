@@ -77,6 +77,14 @@ JSON body sent as `text/plain`), plus one `unknown-route`. Each probe names what
 corpus and do not feed captures into later requests. `probes.maxPerRequest` (default 12) caps them per endpoint; the
 405 and 415 probes are outside the cap, so a full cap of body and field probes never crowds them out.
 
+Two kinds are opt-in: they run only when `probes.kinds` names them, so turning them on is a choice and the default probe
+set (and every committed report) stays the same. `field-whitespace-only` sets a string field to three spaces (trimming and
+"required" checks differ between frameworks); `field-unicode` sets it to `Zoë Ångström 名前 🚀 مرحبا` (accents, a CJK
+word, an emoji outside the Basic Multilingual Plane and right-to-left text: encoding, length counting and collation).
+Both apply to string leaf fields only and count towards `maxPerRequest`. Name every kind you want, for example
+`"kinds": ["field-missing", "field-empty-string", "field-whitespace-only", "field-unicode"]`. Held-out probes
+(`rwa prove` sign-off) are drawn from the default kinds only.
+
 ## Comparators
 
 - **Status**, **content type** (the media type is its own finding; its parameters, such as `charset`, are compared too:

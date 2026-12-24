@@ -348,4 +348,11 @@ export const BENIGN: HeaderCase[] = [
     new: { ...json },
     otherOld: [{ ...json, 'x-request-id': 'a2', 'x-runtime': '0.02', 'keep-alive': 'timeout=5' }],
   },
+  {
+    id: 'always-sent-server-identity',
+    what: 'the original sends a response Host (PHP built-in server) and X-AspNet-Version on every response, the port neither',
+    old: { ...json, host: 'localhost:8000', 'x-aspnet-version': '4.0.30319' },
+    new: { ...json },
+    otherOld: [{ ...json, host: 'localhost:8000', 'x-aspnet-version': '4.0.30319' }],
+  },
 ];

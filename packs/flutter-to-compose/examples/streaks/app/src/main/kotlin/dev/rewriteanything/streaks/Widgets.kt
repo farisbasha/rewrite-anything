@@ -61,8 +61,9 @@ fun Card(modifier: Modifier = Modifier, color: Color = C.surfaceContainerLow, co
 
 /** A titled card used on the Stats and detail pages: padding 18, titleMedium, 14 dp gap. */
 @Composable
-fun SectionCard(title: String, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    Card(modifier.fillMaxWidth()) {
+// The Card's Semantics label spans the card (the title, or a merged label); the card's own controls keep their nodes.
+fun SectionCard(title: String, modifier: Modifier = Modifier, label: String = title, content: @Composable ColumnScope.() -> Unit) {
+    Card(modifier.fillMaxWidth().semantics { contentDescription = label }) {
         Column(Modifier.padding(18.dp)) {
             Txt(title, Role.TitleMedium, C.onSurface)
             Spacer(Modifier.height(14.dp))

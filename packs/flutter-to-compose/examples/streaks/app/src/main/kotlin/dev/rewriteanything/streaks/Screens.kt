@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -29,6 +30,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -125,7 +128,8 @@ private fun Summary(store: HabitStore, day: LocalDate) {
         else -> "A small step counts. Start with one."
     }
     Card(Modifier.fillMaxWidth().label("$percent%\n$done of $total done\n$message"), color = C.primaryContainer) {
-        Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
+        // 20 + 92 + 20, fixed for the same pixel rounding as the habit tile
+        Row(Modifier.height(132.dp).padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
             ProgressRing(progress, C.primary, 92.dp) {
                 Txt("$percent%", Role.TitleMedium, C.onPrimaryContainer, weight = 800)
             }
@@ -155,8 +159,9 @@ private fun WeekStrip(store: HabitStore, selected: LocalDate, onSelect: (LocalDa
                         .background(if (isSelected) C.primary else C.surfaceContainerLow)
                         .label("${weekdayLetter(d)}\n${d.dayOfMonth}")
                         .clickable(enabled = !future) { onSelect(d) }
-                        .padding(vertical = 10.dp),
+                        .height(72.dp), // 10 + 52 + 10, fixed for the same pixel rounding as the habit tile
                     horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
                 ) {
                     Txt(weekdayLetter(d), Role.LabelMedium, if (isSelected) C.onPrimary else C.onSurfaceVariant)
                     Spacer(Modifier.height(4.dp))
@@ -176,15 +181,13 @@ private fun HabitTile(store: HabitStore, habit: Habit, day: LocalDate, onOpen: (
     val streak = store.streak(habit)
     val streakText = if (streak > 0) "${days(streak)} streak" else "No streak yet"
     Card(Modifier.fillMaxWidth()) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Row(
-                Modifier
-                    .weight(1f)
-                    .label("${habit.name}\n$streakText")
-                    .clickable(onClick = onOpen)
-                    .padding(start = 14.dp, top = 12.dp, bottom = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
+        // Flutter's InkWell holds the check circle, so its label spans the whole card. A fixed 72 dp: Compose rounds each padding to
+        // whole pixels (12 dp = 31.5 px becomes 32), which made the tile 1 px taller than Flutter's.
+        Row(
+            Modifier.fillMaxWidth().height(72.dp).label("${habit.name}\n$streakText").clickable(onClick = onOpen).padding(start = 14.dp, end = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(48.dp).clip(RoundedCornerShape(16.dp)).background(habit.color.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {
                     Icon(habit.icon.icon, habit.color)
                 }
@@ -200,7 +203,6 @@ private fun HabitTile(store: HabitStore, habit: Habit, day: LocalDate, onOpen: (
                 }
             }
             CheckCircle(done, habit.color, !store.isFuture(day)) { store.toggle(habit, day) }
-            Spacer(Modifier.width(8.dp))
         }
     }
 }
@@ -213,7 +215,7 @@ fun StatsScreen(store: HabitStore, top: Dp) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         LargeAppBar(top, "Stats")
         Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            SectionCard("Habits done, last 7 days", Modifier.semantics { contentDescription = "Habits done, last 7 days\n" + counts.indices.joinToString("\n") { "${counts[it]}\n${labels[it]}" } }) {
+            SectionCard("Habits done, last 7 days", label = "Habits done, last 7 days\n" + counts.indices.joinToString("\n") { "${counts[it]}\n${labels[it]}" }) {
                 MiniBars(counts, labels, C.primary, store.habits.size)
             }
             SectionCard("Consistency, last 12 weeks") { Heatmap(store.heatmap(), C.primary) }
@@ -266,7 +268,7 @@ fun HabitScreen(store: HabitStore, id: String, top: Dp, onBack: () -> Unit) {
             }
             Spacer(Modifier.height(14.dp))
             val title = "This week: ${store.doneThisWeek(habit)} of ${habit.goalDays}"
-            SectionCard(title) {
+            SectionCard(title, label = title + "\n" + (0 until 7).joinToString("\n") { weekdayLetter(start.plusDays(it.toLong())) }) {
                 Row(Modifier.fillMaxWidth()) {
                     for (i in 0 until 7) {
                         val d = start.plusDays(i.toLong())
@@ -309,6 +311,9 @@ fun NewHabitSheet(store: HabitStore, top: Dp, onClose: () -> Unit) {
             Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
+                // Flutter lays the sheet out in fractional pixels (626 dp tall here); Compose rounds every spacer and padding to whole
+                // pixels, which made the sheet 2 px taller and its top 2 px higher. Capped at Flutter's height, the form scrolls.
+                .heightIn(max = 626.dp)
                 .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
                 .background(C.surfaceContainerLow)
                 .clickable(indication = null, interactionSource = null) {},
@@ -401,10 +406,14 @@ private fun NameField(value: String, onChange: (String) -> Unit, error: String?,
 /** ChoiceChip with an avatar, as measured on the emulator: 37.7 dp inside a 48 dp tap target, radius 8. */
 @Composable
 private fun Chip(label: String, icon: String, selected: Boolean, onTap: () -> Unit) {
+    // the chip's width from the label's fractional width, as Flutter sizes it: rounding each part to whole pixels made chips 1 to 2 px narrower
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val width = remember(label) { with(density) { (8.7f + 20.2f + 8f + 16.7f).dp + measurer.measure(label, textStyle(Role.LabelLarge, C.onSurface)).multiParagraph.getLineRight(0).toDp() } }
     Box(Modifier.height(48.dp).label(label).clickable(onClick = onTap), contentAlignment = Alignment.Center) {
         Row(
             Modifier
-                .height(37.7.dp)
+                .size(width, 37.7.dp)
                 .clip(RoundedCornerShape(8.dp))
                 .background(if (selected) C.secondaryContainer else C.surface)
                 .then(if (selected) Modifier else Modifier.border(1.dp, C.outlineVariant, RoundedCornerShape(8.dp)))

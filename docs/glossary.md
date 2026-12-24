@@ -1,52 +1,60 @@
 # Glossary
 
-The words the docs use, in one place, alphabetical. Each entry is short and links to the page that explains it in full.
+The words the docs use, in one place, alphabetical. Each entry is short and links to a page that explains it in full.
 Nothing here is new: if an entry and its page disagree, the page is right and this one is a bug. Please report it.
 
 ## Capture set
 
-A committed set of original and port screenshots together with the proof report they back. CI re-judges them
-offline and fails when a recorded number does not reproduce.
-See [reproducing captures](trust/reproducing-captures.md) and [CI](ci.md).
+A committed set of native screenshots, original and port, together with the proof report they back. CI re-judges them
+offline and fails when a recorded number does not reproduce. A pull request re-judges only a sample (two screens per
+set); the weekly run covers every screen. See [reproducing captures](trust/reproducing-captures.md) and [CI](ci.md).
 
 ## Comparator
 
 One check inside the judge. It looks at one thing about the original and the port (pixels, element frames,
-accessibility, a flow checkpoint) and reports findings. Comparators are built in and reviewed in this repository.
-See [writing a comparator](contributing/comparator.md) and the [judge change policy](policies/judge-changes.md).
+accessibility, a flow checkpoint) and reports findings. In app mode the replica judge is itself a comparator, and the
+others never back a `verified` pack on their own; in API mode the comparators decide the API verdict. Comparators are
+built in and reviewed in this repository. See [writing a comparator](contributing/comparator.md) and the
+[judge change policy](policies/judge-changes.md).
 
 ## Corpus
 
 The list of requests an API proof replays against the original and the port. It is imported from Bruno, Postman or
-OpenAPI, or written in the config. See [The corpus](api-mode.md#the-corpus).
+OpenAPI, written in the config, or produced by a `command` importer you add yourself.
+See [The corpus](api-mode.md#the-corpus) and [adapters](contributing/adapters.md).
 
 ## Driver
 
-The code that drives one platform for the engine: a simulator, an emulator or HTTP. Not the same as a profile.
-See [Packs, profiles and drivers](../CONTRIBUTING.md#packs-profiles-and-drivers) and, for Android,
-[the Android driver](android.md).
+The code that drives one platform for the engine: an iOS simulator, an Android emulator or phone, or a browser. Not the
+same as a profile. See [Packs, profiles and drivers](../CONTRIBUTING.md#packs-profiles-and-drivers) and, for
+Android, [the Android driver](android.md).
 
 ## Experimental
 
-The status of every pack the [proof ledger](proof-ledger.md) does not show as verified. It is the default: nobody types a
-status into a pack. See [how the status is computed](proof-ledger.md#how-the-status-is-computed).
+The status of every pack whose computed status is neither verified nor stable. It is the default: nobody types a status
+into a pack, it is computed from the [proof ledger](proof-ledger.md) and the pack's own checks.
+See [how the status is computed](proof-ledger.md#how-the-status-is-computed).
 
 ## Finding
 
-One difference the judge reports between the original and the port. In the accessibility check each finding is
-`regression` (the original is fine, the port is worse: it fails the verdict) or `inherited` (the original has the same
-problem: a warning). See [accessibility](a11y.md).
+One problem the judge reports in the port, compared with the original. In the accessibility check each finding is
+`regression` (the original is fine, the port is worse: it fails the accessibility verdict) or `inherited` (the original
+has the same problem: a warning). Accessibility findings never change a screen's PASS or FAIL. See
+[accessibility](a11y.md).
 
 ## Ledger
 
-The record of proof runs: the `proofs` branch of this repository, one entry per run, appended and never edited. Pack
-status is computed from it. `rwa ledger pull` copies it to `./proofs`. See [the proof ledger](proof-ledger.md).
+The record of proof runs: the `proofs` branch of this repository, one entry per run and application, appended and
+never edited. Pack status is computed from it. `rwa ledger pull` copies it to `./proofs`.
+See [the proof ledger](proof-ledger.md).
 
 ## Noise floor
 
-How much the original varies from one run to the next. A threshold tighter than that would fail a perfect port at
-random, so the judge captures the original several times, compares the runs with each other and loosens a threshold only as far
-as it must. Defaults are never tightened. See [Noise floor](trust.md#noise-floor); for APIs, [api-mode.md](api-mode.md).
+How much the original varies from one run to the next, so that a perfect port is not failed at random.
+In app mode, `rwa prove --noise-floor` captures each original state several times (3 by default), compares the runs
+with each other and loosens a threshold only as far as it must; defaults are never tightened. In API mode the original
+is run `noiseRuns` more times (default 1) and findings that differ between those runs are marked noise and not counted;
+no threshold moves. See [Noise floor](trust.md#noise-floor) and [api-mode.md](api-mode.md).
 
 ## Pack
 
@@ -85,12 +93,15 @@ See [the loop](loop.md), [the proof ledger](proof-ledger.md) and [the proof rule
 
 ## Replica judge
 
-The part of the judge that compares what the original and the port look like (pixels and element frames). It sits next to
-the structure and accessibility checks. See [how the judge is tested](trust.md).
+The comparator that compares what the original and the port look like (pixels and element frames). The accessibility check
+is a second opinion next to it and never changes its PASS or FAIL. See [accessibility](a11y.md) and
+[writing a comparator](contributing/comparator.md).
 
 ## Scope
 
-Whether a finding is a `regression` or `inherited`. See Finding.
+A field of a finding: `regression` or `inherited`. Only comparator and accessibility findings carry it, see Finding and
+[accessibility](a11y.md). It is not the plan's "out of scope" list, which holds what the plan leaves out, each with a
+reason ([the loop](loop.md)).
 
 ## Sink
 
@@ -115,12 +126,15 @@ at once with `rwa claim` and `rwa release`. See [the harness](harness.md) and [t
 
 ## Verified
 
-A pack the ledger shows with a passing newest proof (of every surface it claims) that is intact and well formed, which also passes
-its structural checks and has evidence for every mapping. Computed, never typed.
-See [how the status is computed](proof-ledger.md#how-the-status-is-computed) and [proof rules](proof-rules.md).
+A pack whose newest proof passes. Among other gates: every surface and every application it claims must pass, only
+`prove` and `repro` entries decide (never the monthly `fresh` run), two cancelled runs in a row remove the status, there
+is no `TODO(pack)`, evidence exists for every mapping and the examples licence is decided. Computed, never typed.
+See [how the status is computed](proof-ledger.md#how-the-status-is-computed) and
+[the proof rules in plain words](proof-rules.md).
 
 ## Waiver
 
-An excuse for a finding, listed in the config with its area, step, category and text. A waiver appears in the report, and one
-that matches nothing is reported as stale. Agents propose them with `rwa waiver propose`; they never edit the judge config.
-See [api-mode.md](api-mode.md) and [how it works](how-it-works.md).
+An excuse for a finding, with a reason. In API mode it is listed in the config with its area, step, category and text; it
+appears in the report, and one that matches nothing is reported as stale. In the harness an agent proposes it with
+`rwa waiver propose --reason`; it counts only after a person runs `rwa waiver approve <id>`, until then the unit is
+`waiting`, and the judge config file is never edited. See [api-mode.md](api-mode.md) and [the harness](harness.md).

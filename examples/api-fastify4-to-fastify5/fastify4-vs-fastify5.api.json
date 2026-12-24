@@ -1,0 +1,1247 @@
+{
+  "title": "wealth-tracker: Fastify 4 to Fastify 5",
+  "outDir": "results",
+  "old": {
+    "name": "fastify4",
+    "baseUrl": "http://127.0.0.1:${RWA_RIG_PORT_OLD:-18441}",
+    "reset": "${PAIR_DIR}/rig/rig.sh reset old >/dev/null",
+    "ready": {
+      "path": "/api/heart",
+      "timeoutMs": 180000
+    }
+  },
+  "new": {
+    "name": "fastify5",
+    "baseUrl": "http://127.0.0.1:${RWA_RIG_PORT_NEW:-18442}",
+    "reset": "${PAIR_DIR}/rig/rig.sh reset new >/dev/null",
+    "ready": {
+      "path": "/api/heart",
+      "timeoutMs": 180000
+    }
+  },
+  "headers": {
+    "Cookie": "sessionId={{sid}}"
+  },
+  "corpus": [
+    {
+      "kind": "requests",
+      "requests": [
+        {
+          "id": "password/01-check-before-set",
+          "area": "password",
+          "method": "GET",
+          "path": "/api/password/check",
+          "headers": {
+            "Cookie": ""
+          }
+        },
+        {
+          "id": "password/02-set-no-body",
+          "area": "password",
+          "method": "POST",
+          "path": "/api/password/set",
+          "headers": {
+            "Cookie": ""
+          }
+        },
+        {
+          "id": "password/03-set-empty",
+          "area": "password",
+          "method": "POST",
+          "path": "/api/password/set",
+          "headers": {
+            "Cookie": ""
+          },
+          "json": {
+            "password": "  "
+          }
+        },
+        {
+          "id": "password/04-set-number",
+          "area": "password",
+          "method": "POST",
+          "path": "/api/password/set",
+          "headers": {
+            "Cookie": ""
+          },
+          "json": {
+            "password": 12345
+          }
+        },
+        {
+          "id": "password/05-set",
+          "area": "password",
+          "method": "POST",
+          "path": "/api/password/set",
+          "headers": {
+            "Cookie": ""
+          },
+          "json": {
+            "password": "correct horse"
+          },
+          "captures": [
+            {
+              "var": "sid",
+              "from": "cookie.sessionId"
+            }
+          ]
+        },
+        {
+          "id": "password/06-check-with-cookie",
+          "area": "password",
+          "method": "GET",
+          "path": "/api/password/check"
+        },
+        {
+          "id": "password/07-check-without-cookie",
+          "area": "password",
+          "method": "GET",
+          "path": "/api/password/check",
+          "headers": {
+            "Cookie": ""
+          }
+        },
+        {
+          "id": "password/08-verify-wrong",
+          "area": "password",
+          "method": "POST",
+          "path": "/api/password/verify",
+          "headers": {
+            "Cookie": ""
+          },
+          "json": {
+            "password": "wrong horse"
+          }
+        },
+        {
+          "id": "password/09-verify-right",
+          "area": "password",
+          "method": "POST",
+          "path": "/api/password/verify",
+          "headers": {
+            "Cookie": ""
+          },
+          "json": {
+            "password": "correct horse"
+          },
+          "captures": [
+            {
+              "var": "sid2",
+              "from": "cookie.sessionId"
+            }
+          ]
+        },
+        {
+          "id": "password/10-set-again-with-cookie",
+          "area": "password",
+          "method": "POST",
+          "path": "/api/password/set",
+          "headers": {
+            "Cookie": "sessionId={{sid2}}"
+          },
+          "json": {
+            "password": "correct horse"
+          },
+          "captures": [
+            {
+              "var": "sid",
+              "from": "cookie.sessionId"
+            }
+          ]
+        },
+        {
+          "id": "assets/11-create-cash",
+          "area": "assets",
+          "method": "POST",
+          "path": "/api/assets",
+          "json": {
+            "type": "cash",
+            "alias": "Cash",
+            "amount": 1200.5,
+            "currency": "USD",
+            "note": "wallet",
+            "datetime": "2026-12-01",
+            "risk": "LOW",
+            "liquidity": "GOOD",
+            "tags": "daily"
+          }
+        },
+        {
+          "id": "assets/12-create-stock",
+          "area": "assets",
+          "method": "POST",
+          "path": "/api/assets",
+          "json": {
+            "type": "stock-acme",
+            "alias": "ACME shares",
+            "amount": 3400,
+            "currency": "EUR",
+            "note": "",
+            "datetime": "2026-12-02",
+            "risk": "HIGH",
+            "liquidity": "MEDIUM",
+            "tags": "broker,long"
+          }
+        },
+        {
+          "id": "assets/13-create-coin",
+          "area": "assets",
+          "method": "POST",
+          "path": "/api/assets",
+          "json": {
+            "type": "coin",
+            "amount": 0.25,
+            "currency": "BTC",
+            "datetime": "2026-12-03",
+            "risk": "HIGH",
+            "liquidity": "GOOD"
+          }
+        },
+        {
+          "id": "assets/14-create-duplicate-type",
+          "area": "assets",
+          "method": "POST",
+          "path": "/api/assets",
+          "json": {
+            "type": "cash",
+            "alias": "Cash",
+            "amount": 1200.5,
+            "currency": "USD",
+            "note": "wallet",
+            "datetime": "2026-12-01",
+            "risk": "LOW",
+            "liquidity": "GOOD",
+            "tags": "daily"
+          }
+        },
+        {
+          "id": "assets/15-create-no-amount",
+          "area": "assets",
+          "method": "POST",
+          "path": "/api/assets",
+          "json": {
+            "type": "house",
+            "currency": "USD"
+          }
+        },
+        {
+          "id": "assets/16-create-string-amount",
+          "area": "assets",
+          "method": "POST",
+          "path": "/api/assets",
+          "json": {
+            "type": "car",
+            "amount": "a lot",
+            "currency": "USD"
+          }
+        },
+        {
+          "id": "assets/17-list",
+          "area": "assets",
+          "method": "GET",
+          "path": "/api/assets"
+        },
+        {
+          "id": "assets/18-update-stock",
+          "area": "assets",
+          "method": "PUT",
+          "path": "/api/assets",
+          "json": {
+            "type": "stock-acme",
+            "alias": "ACME shares",
+            "amount": 3650.75,
+            "currency": "EUR",
+            "note": "after dividend",
+            "datetime": "2026-12-02",
+            "risk": "HIGH",
+            "liquidity": "MEDIUM",
+            "tags": "broker,long"
+          }
+        },
+        {
+          "id": "assets/19-update-unknown-type",
+          "area": "assets",
+          "method": "PUT",
+          "path": "/api/assets",
+          "json": {
+            "type": "nothing-here",
+            "amount": 1,
+            "currency": "USD"
+          }
+        },
+        {
+          "id": "assets/20-delete-coin",
+          "area": "assets",
+          "method": "DELETE",
+          "path": "/api/assets",
+          "json": {
+            "type": "coin"
+          }
+        },
+        {
+          "id": "assets/21-delete-empty-json",
+          "area": "assets",
+          "method": "DELETE",
+          "path": "/api/assets",
+          "body": "",
+          "contentType": "application/json"
+        },
+        {
+          "id": "assets/22-delete-no-content-type",
+          "area": "assets",
+          "method": "DELETE",
+          "path": "/api/assets"
+        },
+        {
+          "id": "assets/23-delete-unknown-type",
+          "area": "assets",
+          "method": "DELETE",
+          "path": "/api/assets",
+          "json": {
+            "type": "nothing-here"
+          }
+        },
+        {
+          "id": "assets/24-list-after",
+          "area": "assets",
+          "method": "GET",
+          "path": "/api/assets"
+        },
+        {
+          "id": "records/25-list",
+          "area": "records",
+          "method": "GET",
+          "path": "/api/records",
+          "captures": [
+            {
+              "var": "rec_first",
+              "from": "body.data[0].id"
+            },
+            {
+              "var": "rec_last",
+              "from": "body.data[3].id"
+            }
+          ]
+        },
+        {
+          "id": "records/26-size-2",
+          "area": "records",
+          "method": "GET",
+          "path": "/api/records?size=2"
+        },
+        {
+          "id": "records/27-size-2-page-2",
+          "area": "records",
+          "method": "GET",
+          "path": "/api/records?size=2&page=2"
+        },
+        {
+          "id": "records/28-size-2-semicolon",
+          "area": "records",
+          "method": "GET",
+          "path": "/api/records?size=2;page=2"
+        },
+        {
+          "id": "records/29-size-abc",
+          "area": "records",
+          "method": "GET",
+          "path": "/api/records?size=abc"
+        },
+        {
+          "id": "records/30-page-0",
+          "area": "records",
+          "method": "GET",
+          "path": "/api/records?size=2&page=0"
+        },
+        {
+          "id": "records/31-edit",
+          "area": "records",
+          "method": "POST",
+          "path": "/api/records",
+          "json": {
+            "id": "{{rec_last}}",
+            "type": "cash",
+            "alias": "Cash (edited)",
+            "amount": 1100,
+            "currency": "USD",
+            "note": "edited",
+            "datetime": "2026-12-01",
+            "risk": "LOW",
+            "liquidity": "GOOD",
+            "tags": "daily"
+          }
+        },
+        {
+          "id": "records/32-delete-one",
+          "area": "records",
+          "method": "DELETE",
+          "path": "/api/records",
+          "json": {
+            "id": "{{rec_first}}"
+          }
+        },
+        {
+          "id": "records/33-delete-empty-json",
+          "area": "records",
+          "method": "DELETE",
+          "path": "/api/records",
+          "body": "",
+          "contentType": "application/json"
+        },
+        {
+          "id": "records/34-delete-unknown",
+          "area": "records",
+          "method": "DELETE",
+          "path": "/api/records",
+          "json": {
+            "id": 99999
+          }
+        },
+        {
+          "id": "records/35-list-after",
+          "area": "records",
+          "method": "GET",
+          "path": "/api/records"
+        },
+        {
+          "id": "insights/36-create",
+          "area": "insights",
+          "method": "POST",
+          "path": "/api/insights",
+          "json": {
+            "title": "Rebalance in January",
+            "content": "Move 10% from cash to bonds.",
+            "tags": "plan"
+          },
+          "captures": [
+            {
+              "var": "ins_id",
+              "from": "body.id"
+            }
+          ]
+        },
+        {
+          "id": "insights/37-create-xml",
+          "area": "insights",
+          "method": "POST",
+          "path": "/api/insights",
+          "body": "<?xml version=\"1.0\"?><insight><title>From XML</title><content>Parsed by the XML body parser 0042</content><tags>xml</tags></insight>",
+          "contentType": "application/xml"
+        },
+        {
+          "id": "insights/38-create-no-title",
+          "area": "insights",
+          "method": "POST",
+          "path": "/api/insights",
+          "json": {
+            "content": "no title"
+          }
+        },
+        {
+          "id": "insights/39-list",
+          "area": "insights",
+          "method": "GET",
+          "path": "/api/insights"
+        },
+        {
+          "id": "insights/40-range",
+          "area": "insights",
+          "method": "GET",
+          "path": "/api/insights?startDate=2000-01-01&endDate=2100-01-01&size=1"
+        },
+        {
+          "id": "insights/41-range-semicolon",
+          "area": "insights",
+          "method": "GET",
+          "path": "/api/insights?startDate=2000-01-01;endDate=2001-01-01"
+        },
+        {
+          "id": "insights/42-calendar-no-dates",
+          "area": "insights",
+          "method": "GET",
+          "path": "/api/insights/calendar"
+        },
+        {
+          "id": "insights/43-calendar-range",
+          "area": "insights",
+          "method": "GET",
+          "path": "/api/insights/calendar?startDate=2000-01-01&endDate=2100-12-31"
+        },
+        {
+          "id": "insights/44-update",
+          "area": "insights",
+          "method": "PUT",
+          "path": "/api/insights",
+          "json": {
+            "id": "{{ins_id}}",
+            "title": "Rebalance in February",
+            "content": "Later.",
+            "tags": ""
+          }
+        },
+        {
+          "id": "insights/45-delete",
+          "area": "insights",
+          "method": "DELETE",
+          "path": "/api/insights",
+          "json": {
+            "id": "{{ins_id}}"
+          }
+        },
+        {
+          "id": "insights/46-delete-empty-json",
+          "area": "insights",
+          "method": "DELETE",
+          "path": "/api/insights",
+          "body": "",
+          "contentType": "application/json"
+        },
+        {
+          "id": "insights/47-list-after",
+          "area": "insights",
+          "method": "GET",
+          "path": "/api/insights"
+        },
+        {
+          "id": "goals/48-create",
+          "area": "goals",
+          "method": "POST",
+          "path": "/api/goals",
+          "json": {
+            "name": "Emergency fund",
+            "amount": 10000,
+            "currency": "USD",
+            "deadline": "2027-06-30"
+          },
+          "captures": [
+            {
+              "var": "goal_id",
+              "from": "body.id"
+            }
+          ]
+        },
+        {
+          "id": "goals/49-create-second",
+          "area": "goals",
+          "method": "POST",
+          "path": "/api/goals",
+          "json": {
+            "name": "  Trip  ",
+            "amount": "2500",
+            "deadline": ""
+          },
+          "captures": [
+            {
+              "var": "goal2_id",
+              "from": "body.id"
+            }
+          ]
+        },
+        {
+          "id": "goals/50-create-no-name",
+          "area": "goals",
+          "method": "POST",
+          "path": "/api/goals",
+          "json": {
+            "amount": 100
+          }
+        },
+        {
+          "id": "goals/51-create-negative",
+          "area": "goals",
+          "method": "POST",
+          "path": "/api/goals",
+          "json": {
+            "name": "Debt",
+            "amount": -5
+          }
+        },
+        {
+          "id": "goals/52-create-bad-deadline",
+          "area": "goals",
+          "method": "POST",
+          "path": "/api/goals",
+          "json": {
+            "name": "Soon",
+            "amount": 5,
+            "deadline": "31/12/2027"
+          }
+        },
+        {
+          "id": "goals/53-list",
+          "area": "goals",
+          "method": "GET",
+          "path": "/api/goals"
+        },
+        {
+          "id": "goals/54-update-amount",
+          "area": "goals",
+          "method": "PUT",
+          "path": "/api/goals",
+          "json": {
+            "id": "{{goal_id}}",
+            "amount": 12000,
+            "achievedAt": ""
+          }
+        },
+        {
+          "id": "goals/55-update-bad-deadline",
+          "area": "goals",
+          "method": "PUT",
+          "path": "/api/goals",
+          "json": {
+            "id": "{{goal_id}}",
+            "deadline": "2027-13-45"
+          }
+        },
+        {
+          "id": "goals/56-delete",
+          "area": "goals",
+          "method": "DELETE",
+          "path": "/api/goals",
+          "json": {
+            "id": "{{goal2_id}}"
+          }
+        },
+        {
+          "id": "goals/57-delete-empty-json",
+          "area": "goals",
+          "method": "DELETE",
+          "path": "/api/goals",
+          "body": "",
+          "contentType": "application/json"
+        },
+        {
+          "id": "goals/58-list-after",
+          "area": "goals",
+          "method": "GET",
+          "path": "/api/goals"
+        },
+        {
+          "id": "currencies/59-list-active-empty",
+          "area": "currencies",
+          "method": "GET",
+          "path": "/api/currencies"
+        },
+        {
+          "id": "currencies/60-create",
+          "area": "currencies",
+          "method": "POST",
+          "path": "/api/currencies",
+          "json": {
+            "code": "zar",
+            "symbol": "R",
+            "name": "Rand",
+            "exchangeRate": 0.39
+          },
+          "captures": [
+            {
+              "var": "cur_id",
+              "from": "body.data.id"
+            }
+          ]
+        },
+        {
+          "id": "currencies/61-create-inactive",
+          "area": "currencies",
+          "method": "POST",
+          "path": "/api/currencies",
+          "json": {
+            "code": "NOK",
+            "symbol": "kr",
+            "isActive": false
+          },
+          "captures": [
+            {
+              "var": "cur2_id",
+              "from": "body.data.id"
+            }
+          ]
+        },
+        {
+          "id": "currencies/62-create-duplicate",
+          "area": "currencies",
+          "method": "POST",
+          "path": "/api/currencies",
+          "json": {
+            "code": "ZAR",
+            "symbol": "R"
+          }
+        },
+        {
+          "id": "currencies/63-create-system-code",
+          "area": "currencies",
+          "method": "POST",
+          "path": "/api/currencies",
+          "json": {
+            "code": "usd",
+            "symbol": "$"
+          }
+        },
+        {
+          "id": "currencies/64-create-no-symbol",
+          "area": "currencies",
+          "method": "POST",
+          "path": "/api/currencies",
+          "json": {
+            "code": "INR"
+          }
+        },
+        {
+          "id": "currencies/65-list-active",
+          "area": "currencies",
+          "method": "GET",
+          "path": "/api/currencies"
+        },
+        {
+          "id": "currencies/66-list-all",
+          "area": "currencies",
+          "method": "GET",
+          "path": "/api/currencies/all"
+        },
+        {
+          "id": "currencies/67-update",
+          "area": "currencies",
+          "method": "PUT",
+          "path": "/api/currencies/{{cur_id}}",
+          "json": {
+            "name": "South African rand",
+            "exchangeRate": 0.4
+          }
+        },
+        {
+          "id": "currencies/68-update-unknown",
+          "area": "currencies",
+          "method": "PUT",
+          "path": "/api/currencies/99999",
+          "json": {
+            "name": "x"
+          }
+        },
+        {
+          "id": "currencies/69-update-to-system-code",
+          "area": "currencies",
+          "method": "PUT",
+          "path": "/api/currencies/{{cur_id}}",
+          "json": {
+            "code": "EUR"
+          }
+        },
+        {
+          "id": "currencies/70-delete",
+          "area": "currencies",
+          "method": "DELETE",
+          "path": "/api/currencies/{{cur2_id}}"
+        },
+        {
+          "id": "currencies/71-delete-unknown",
+          "area": "currencies",
+          "method": "DELETE",
+          "path": "/api/currencies/99999"
+        },
+        {
+          "id": "currencies/72-list-all-after",
+          "area": "currencies",
+          "method": "GET",
+          "path": "/api/currencies/all"
+        },
+        {
+          "id": "settings/73-read",
+          "area": "settings",
+          "method": "GET",
+          "path": "/api/settings"
+        },
+        {
+          "id": "settings/74-change",
+          "area": "settings",
+          "method": "PUT",
+          "path": "/api/settings",
+          "json": {
+            "theme": "dark",
+            "model": "gpt-4o-mini",
+            "language": "en"
+          }
+        },
+        {
+          "id": "settings/75-read-after",
+          "area": "settings",
+          "method": "GET",
+          "path": "/api/settings"
+        },
+        {
+          "id": "settings/76-not-json",
+          "area": "settings",
+          "method": "PUT",
+          "path": "/api/settings",
+          "body": "{theme: dark",
+          "contentType": "application/json"
+        },
+        {
+          "id": "settings/77-temperature-text",
+          "area": "settings",
+          "method": "PUT",
+          "path": "/api/settings",
+          "json": {
+            "temperature": "hot"
+          }
+        },
+        {
+          "id": "backup/78-export",
+          "area": "backup",
+          "method": "GET",
+          "path": "/api/backup/export"
+        },
+        {
+          "id": "backup/79-import-not-a-backup",
+          "area": "backup",
+          "method": "POST",
+          "path": "/api/backup/import",
+          "json": {
+            "hello": "world"
+          }
+        },
+        {
+          "id": "backup/80-import",
+          "area": "backup",
+          "method": "POST",
+          "path": "/api/backup/import",
+          "json": {
+            "app": "wealth-tracker",
+            "version": 1,
+            "exportedAt": "2026-12-20T10:00:00.000Z",
+            "data": {
+              "assets": [
+                {
+                  "type": "gold",
+                  "alias": "Gold",
+                  "amount": 15,
+                  "currency": "USD",
+                  "datetime": "2026-11-30",
+                  "created": "2026-11-30T08:00:00.000Z"
+                }
+              ],
+              "records": [
+                {
+                  "type": "gold",
+                  "alias": "Gold",
+                  "amount": 15,
+                  "currency": "USD",
+                  "datetime": "2026-11-30",
+                  "created": "2026-11-30T08:00:00.000Z"
+                }
+              ],
+              "insights": [
+                {
+                  "title": "Imported note",
+                  "content": "from a backup",
+                  "created": "2026-11-01T09:00:00.000Z"
+                }
+              ],
+              "goals": [
+                {
+                  "name": "Imported goal",
+                  "amount": 500,
+                  "deadline": "2027-01-01"
+                }
+              ],
+              "customCurrencies": [
+                {
+                  "code": "MXN",
+                  "symbol": "$",
+                  "name": "Peso",
+                  "exchangeRate": 0.05
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "backup/81-import-again",
+          "area": "backup",
+          "method": "POST",
+          "path": "/api/backup/import",
+          "json": {
+            "app": "wealth-tracker",
+            "version": 1,
+            "exportedAt": "2026-12-20T10:00:00.000Z",
+            "data": {
+              "assets": [
+                {
+                  "type": "gold",
+                  "alias": "Gold",
+                  "amount": 15,
+                  "currency": "USD",
+                  "datetime": "2026-11-30",
+                  "created": "2026-11-30T08:00:00.000Z"
+                }
+              ],
+              "records": [
+                {
+                  "type": "gold",
+                  "alias": "Gold",
+                  "amount": 15,
+                  "currency": "USD",
+                  "datetime": "2026-11-30",
+                  "created": "2026-11-30T08:00:00.000Z"
+                }
+              ],
+              "insights": [
+                {
+                  "title": "Imported note",
+                  "content": "from a backup",
+                  "created": "2026-11-01T09:00:00.000Z"
+                }
+              ],
+              "goals": [
+                {
+                  "name": "Imported goal",
+                  "amount": 500,
+                  "deadline": "2027-01-01"
+                }
+              ],
+              "customCurrencies": [
+                {
+                  "code": "MXN",
+                  "symbol": "$",
+                  "name": "Peso",
+                  "exchangeRate": 0.05
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "backup/82-import-multipart",
+          "area": "backup",
+          "method": "POST",
+          "path": "/api/backup/import",
+          "form": {
+            "files": [
+              {
+                "field": "file",
+                "filename": "backup.json",
+                "contentType": "application/json",
+                "text": "{\"app\": \"wealth-tracker\", \"version\": 1, \"exportedAt\": \"2026-12-20T10:00:00.000Z\", \"data\": {\"assets\": [{\"type\": \"gold\", \"alias\": \"Gold\", \"amount\": 15, \"currency\": \"USD\", \"datetime\": \"2026-11-30\", \"created\": \"2026-11-30T08:00:00.000Z\"}], \"records\": [{\"type\": \"gold\", \"alias\": \"Gold\", \"amount\": 15, \"currency\": \"USD\", \"datetime\": \"2026-11-30\", \"created\": \"2026-11-30T08:00:00.000Z\"}], \"insights\": [{\"title\": \"Imported note\", \"content\": \"from a backup\", \"created\": \"2026-11-01T09:00:00.000Z\"}], \"goals\": [{\"name\": \"Imported goal\", \"amount\": 500, \"deadline\": \"2027-01-01\"}], \"customCurrencies\": [{\"code\": \"MXN\", \"symbol\": \"$\", \"name\": \"Peso\", \"exchangeRate\": 0.05}]}}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "backup/83-export-after",
+          "area": "backup",
+          "method": "GET",
+          "path": "/api/backup/export"
+        },
+        {
+          "id": "advice/84-no-settings",
+          "area": "advice",
+          "method": "POST",
+          "path": "/api/generate-advice",
+          "json": {
+            "prompt": "How am I doing?"
+          }
+        },
+        {
+          "id": "advice/85-no-key",
+          "area": "advice",
+          "method": "POST",
+          "path": "/api/generate-advice",
+          "json": {
+            "settings": {
+              "model": "gpt-4o-mini"
+            },
+            "prompt": "How am I doing?"
+          }
+        },
+        {
+          "id": "advice/86-no-prompt",
+          "area": "advice",
+          "method": "POST",
+          "path": "/api/generate-advice",
+          "json": {
+            "settings": {
+              "apiKey": "sk-not-used",
+              "baseURL": "http://127.0.0.1:9/v1/"
+            }
+          }
+        },
+        {
+          "id": "access/87-assets-without-cookie",
+          "area": "access",
+          "method": "GET",
+          "path": "/api/assets",
+          "headers": {
+            "Cookie": ""
+          }
+        },
+        {
+          "id": "access/88-records-without-cookie",
+          "area": "access",
+          "method": "GET",
+          "path": "/api/records?size=1",
+          "headers": {
+            "Cookie": ""
+          }
+        },
+        {
+          "id": "access/89-settings-without-cookie",
+          "area": "access",
+          "method": "GET",
+          "path": "/api/settings",
+          "headers": {
+            "Cookie": ""
+          }
+        },
+        {
+          "id": "access/90-check-without-cookie",
+          "area": "access",
+          "method": "GET",
+          "path": "/api/password/check",
+          "headers": {
+            "Cookie": ""
+          }
+        },
+        {
+          "id": "access/91-heart-without-cookie",
+          "area": "access",
+          "method": "GET",
+          "path": "/api/heart",
+          "headers": {
+            "Cookie": ""
+          }
+        },
+        {
+          "id": "access/92-garbage-cookie",
+          "area": "access",
+          "method": "GET",
+          "path": "/api/goals",
+          "headers": {
+            "Cookie": "sessionId=0123456789abcdef"
+          }
+        },
+        {
+          "id": "http/93-heart",
+          "area": "http",
+          "method": "GET",
+          "path": "/api/heart"
+        },
+        {
+          "id": "http/94-unknown-api-path",
+          "area": "http",
+          "method": "GET",
+          "path": "/api/nothing-here"
+        },
+        {
+          "id": "http/95-root",
+          "area": "http",
+          "method": "GET",
+          "path": "/"
+        },
+        {
+          "id": "http/96-robots",
+          "area": "http",
+          "method": "GET",
+          "path": "/robots.txt"
+        },
+        {
+          "id": "http/97-script",
+          "area": "http",
+          "method": "GET",
+          "path": "/assets/app.js"
+        },
+        {
+          "id": "http/98-dotfile",
+          "area": "http",
+          "method": "GET",
+          "path": "/.well-known/security.txt"
+        },
+        {
+          "id": "http/99-unknown-page",
+          "area": "http",
+          "method": "GET",
+          "path": "/goals/2027"
+        },
+        {
+          "id": "http/100-head-heart",
+          "area": "http",
+          "method": "HEAD",
+          "path": "/api/heart"
+        },
+        {
+          "id": "http/101-options-heart",
+          "area": "http",
+          "method": "OPTIONS",
+          "path": "/api/heart"
+        },
+        {
+          "id": "http/102-propfind-root",
+          "area": "http",
+          "method": "PROPFIND",
+          "path": "/"
+        },
+        {
+          "id": "http/103-mkcol-api",
+          "area": "http",
+          "method": "MKCOL",
+          "path": "/api/heart"
+        },
+        {
+          "id": "http/104-text-plain-post",
+          "area": "http",
+          "method": "POST",
+          "path": "/api/goals",
+          "body": "name=Plain",
+          "contentType": "text/plain"
+        },
+        {
+          "id": "http/105-malformed-json",
+          "area": "http",
+          "method": "POST",
+          "path": "/api/goals",
+          "body": "{\"name\": \"Broken\",",
+          "contentType": "application/json"
+        },
+        {
+          "id": "http/106-upper-case-path",
+          "area": "http",
+          "method": "GET",
+          "path": "/API/HEART"
+        },
+        {
+          "id": "http/107-double-slash",
+          "area": "http",
+          "method": "GET",
+          "path": "//api/heart"
+        },
+        {
+          "id": "http/108-query-semicolon-heart",
+          "area": "http",
+          "method": "GET",
+          "path": "/api/heart?a=1;b=2"
+        },
+        {
+          "id": "reset/109-reset",
+          "area": "reset",
+          "method": "POST",
+          "path": "/api/reset"
+        },
+        {
+          "id": "reset/110-assets-after-reset",
+          "area": "reset",
+          "method": "GET",
+          "path": "/api/assets"
+        },
+        {
+          "id": "reset/111-records-after-reset",
+          "area": "reset",
+          "method": "GET",
+          "path": "/api/records"
+        }
+      ]
+    }
+  ],
+  "probes": {
+    "maxPerRequest": 6
+  },
+  "matrix": {
+    "enabled": true,
+    "authHeaders": [
+      "cookie"
+    ],
+    "methods": [
+      "GET"
+    ]
+  },
+  "noiseRuns": 1,
+  "timeoutMs": 20000,
+  "determinism": {
+    "runId": "r1"
+  },
+  "db": {
+    "logical": {
+      "assets": {
+        "key": [
+          "type"
+        ]
+      },
+      "records": {
+        "key": [
+          "type",
+          "alias",
+          "amount",
+          "datetime",
+          "note"
+        ]
+      },
+      "insights": {
+        "key": [
+          "title"
+        ]
+      },
+      "goals": {
+        "key": [
+          "name"
+        ]
+      },
+      "currencies": {
+        "key": [
+          "code"
+        ]
+      },
+      "settings": {
+        "key": [
+          "theme"
+        ]
+      },
+      "passwords": {
+        "key": [
+          "row"
+        ],
+        "columns": {
+          "hash": {
+            "as": "bcrypt-cost"
+          }
+        }
+      },
+      "sessions": {
+        "key": [
+          "row"
+        ]
+      }
+    },
+    "old": {
+      "connection": {
+        "kind": "sqlite",
+        "path": "/data/wealth_tracker.sqlite",
+        "exec": "docker exec -i rwa-ff-old"
+      },
+      "tables": {
+        "assets": "select type, alias, cast(amount as text) as amount, currency, note, datetime, risk, liquidity, tags from assets",
+        "records": "select type, alias, cast(amount as text) as amount, currency, note, datetime, risk, liquidity, tags, count(*) as copies from record group by type, alias, amount, currency, note, datetime, risk, liquidity, tags",
+        "insights": "select title, content, tags from insights",
+        "goals": "select name, cast(amount as text) as amount, currency, coalesce(deadline, '') as deadline, case when achievedAt is null then 0 else 1 end as achieved from goals",
+        "currencies": "select code, symbol, name, cast(exchangeRate as text) as exchangeRate, cast(isActive as text) as isActive from custom_currencies",
+        "settings": "select theme, language, targetCurrency, model, cast(temperature as text) as temperature from UserSettings",
+        "passwords": "select 'password' as row, hash from Passwords",
+        "sessions": "select 'sessions' as row, count(*) as n from Sessions"
+      }
+    },
+    "new": {
+      "connection": {
+        "kind": "sqlite",
+        "path": "/data/wealth_tracker.sqlite",
+        "exec": "docker exec -i rwa-ff-new"
+      },
+      "tables": {
+        "assets": "select type, alias, cast(amount as text) as amount, currency, note, datetime, risk, liquidity, tags from assets",
+        "records": "select type, alias, cast(amount as text) as amount, currency, note, datetime, risk, liquidity, tags, count(*) as copies from record group by type, alias, amount, currency, note, datetime, risk, liquidity, tags",
+        "insights": "select title, content, tags from insights",
+        "goals": "select name, cast(amount as text) as amount, currency, coalesce(deadline, '') as deadline, case when achievedAt is null then 0 else 1 end as achieved from goals",
+        "currencies": "select code, symbol, name, cast(exchangeRate as text) as exchangeRate, cast(isActive as text) as isActive from custom_currencies",
+        "settings": "select theme, language, targetCurrency, model, cast(temperature as text) as temperature from UserSettings",
+        "passwords": "select 'password' as row, hash from Passwords",
+        "sessions": "select 'sessions' as row, count(*) as n from Sessions"
+      }
+    }
+  }
+}

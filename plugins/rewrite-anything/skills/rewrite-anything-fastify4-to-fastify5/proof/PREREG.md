@@ -1,0 +1,185 @@
+# Pre-registration: fastify4-to-fastify5
+
+Written 24 December 2026, **before any line of the port exists and before any run**. It is committed on its own; the rig,
+the corpus and the pack's rules come in later commits of the same pull request, and two scout runs follow them (below). After
+the port starts, nothing above "Amendments" changes: changes are dated amendments. Cards: `harness/contrib/pack/1-original.md`,
+`harness/contrib/pack/2-prereg.md`, `harness/contrib/pack-api.md`.
+
+Why this pair: Fastify 4 reached the end of its support on 30 June 2025 (the Fastify LTS table), and the upgrade looks like a
+version bump. It is not one, for two reasons. Every `@fastify/*` plugin built for Fastify 4 declares `fastify: '4.x'` through
+`fastify-plugin` and refuses to load on Fastify 5, so the plugins move a major with the core, and each new major brings its own
+defaults (security headers, cookie serialisation, static file headers). And the core changes answers without failing at start:
+`useSemicolonDelimiter` is now false (`?a=1;b=2` is one key), a `DELETE` with `Content-Type: application/json` and an empty body
+is now rejected, the params object has no prototype, full JSON schemas are required, `reply.redirect(code, url)` became
+`reply.redirect(url, code)`, and a few non-standard HTTP methods are gone. The port changes only what Fastify 5 needs.
+
+## Application
+
+- Repository: https://github.com/nicejade/wealth-tracker, folder `server/`
+- Commit: a362316dd23014db1a24672916b060a18ac40922 (24 December 2026, the head of `main`)
+- Licence: MIT, `LICENSE` at that commit (copyright 2024 JadeYang). `server/package.json` also says `"license": "MIT"`.
+- What it is and who uses it: Wealth Tracker (生财有迹), a self-hosted personal asset tracker: assets and their history,
+  goals, notes ("insights") with a calendar, custom currencies, backup export and import, an optional access password with a
+  session cookie, and AI advice through an OpenAI-compatible API. 922 stars and 79 forks on 24 December 2026; it ships a
+  Docker image and a desktop build, and it is maintained (commits every week).
+- Stack (from `server/yarn.lock`): Fastify 4.29.1, `@fastify/cookie` 8.3.0, `@fastify/helmet` 10.1.1 (helmet 6),
+  `@fastify/multipart` 7.7.3, `@fastify/rate-limit` 8.1.1, `@fastify/static` 7.0.4, `fastify-plugin` 5.0.1,
+  `fastify-xml-body-parser` 2.2.0, Sequelize 6.37.7 on SQLite (`sqlite3` 5.1.7), `bcrypt` 6.0.0, TypeScript run with `tsx`
+  4 (its `start` script: `npx tsx src/index.ts`).
+- Size: 31 routes under `/api` (assets 4, records 3, insights 5, goals 4, currencies 5, settings 2, backup 2, password 3,
+  advice 1, heart 1, reset 1) on 17 paths, static files and a single-page fallback for every other path. No route has a
+  schema.
+- Candidates you looked at and why you did not use them (each checked for Fastify 4 at a commit with a lock file, the
+  licence, and whether it runs offline in Docker):
+  - ducktors/turborepo-remote-cache (MIT, about 1,500 stars): Fastify 4.12.0 until `d0be6edf33` (24 November 2024), where
+    upstream did its own Fastify 5 upgrade. A clean candidate with a filesystem store, but 6 endpoints, and upstream's diff
+    of the upgrade is public, which a port should not be able to copy. A good second application.
+  - Tony133/fastify-api-boilerplate-jwt (MIT, about 600 stars): on Fastify 5 at its head; an older Fastify 4 commit is a
+    boilerplate with one users resource.
+  - kyantech/Palmr (Apache-2.0, about 2,400 stars): already on Fastify 5.
+  - riccardoperra/codeimage (MIT, about 2,100 stars): signs in through Auth0 only, not offline.
+  - delvedor/fastify-example (Apache-2.0, about 780 stars): Fastify 3, needs GitHub OAuth and Elasticsearch.
+  - HospitalRun/hospitalrun-server (MIT, about 880 stars): Fastify 2 and CouchDB, unmaintained.
+  None was built or ported.
+
+What of Fastify 5 it reaches, and what it does not (file at the pin, under `server/src/`):
+
+| Fastify 5 change | Here | Expected after the bump |
+|---|---|---|
+| plugins built for Fastify 4 refuse to load (`fastify-plugin` version check) | `register.ts` registers helmet, cookie, rate-limit, multipart (all `fastify: '4.x'`) and `index.ts` registers static (`'4.x'`); `fastify-xml-body-parser` 2.2.0 declares `'>=3.0.0'` | bump of `fastify` alone: the Fastify 5 side never serves the API (the first plugin fails with `FST_ERR_PLUGIN_VERSION_MISMATCH`) |
+| helmet 6 to helmet 8 defaults (`@fastify/helmet` 10 to 13) | `register.ts`: `global: true, contentSecurityPolicy: false`, every other header at helmet's default | every response loses `Cross-Origin-Embedder-Policy: require-corp` (off by default since helmet 7) and `Strict-Transport-Security` goes from `max-age=15552000` to `max-age=31536000` (helmet 8) |
+| `cookie` 0.5 to 2.0 (`@fastify/cookie` 8 to 11) | `password.ts`: `reply.setCookie('sessionId', id, { httpOnly, secure, sameSite: 'strict', path: '/', maxAge: 900 })`; `request.cookies.sessionId` in the auth hook | no difference expected in the `Set-Cookie` attributes; any one is a finding the port fixes |
+| `useSemicolonDelimiter` false by default | `records.ts` and `insights.ts` read `size`, `page`, `startDate`, `endDate` from `request.query` | `?size=2;page=2` is page 1 of size 2 on Fastify 5, page 2 on Fastify 4: other rows |
+| `DELETE` with `Content-Type: application/json` and an empty body is rejected | `assets.ts`, `records.ts`, `insights.ts`, `goals.ts` read the key to delete from the body; `assets.ts` destructures `request?.body` outside its `try` | Fastify 4 answers 500 (destructuring `undefined`, the handler's rejection), Fastify 5 answers 400 `FST_ERR_CTP_EMPTY_JSON_BODY` |
+| `@fastify/static` 7 to 11 (`@fastify/send` 2 to 4) | `index.ts`: root `PUBLIC_DIR`, prefix `''`; the not-found handler sends `index.html` for paths outside `/api/` | no difference expected in compared headers (`cache-control`, `accept-ranges`, content type); any one is a finding |
+| `@fastify/rate-limit` 8 to 11 | `register.ts`: 600 per minute, `ban: 10`, `hook: 'preHandler'` | not reached: one run sends fewer than 600 requests (below) |
+| `@fastify/multipart` 7 to 10 | registered, no route reads a file | a multipart post to a JSON route: no difference expected |
+| params object without a prototype | `customCurrency.ts` reads `request.params.id` only | none |
+| removed methods (`TRACE`, `PROPFIND`, ...) | no route uses them | a `TRACE` or `PROPFIND` request: no difference expected (404 from the not-found handler on both) |
+| full JSON schema required, `jsonShortHand` removed | no route has a schema | none |
+| `reply.redirect(url, code)`, `reply.sent` read-only, `request.connection`, `reply.getResponseTime()`, `logger` takes no instance, `listen()` takes one options object, reference types in decorators | not used (`listen({ host, port })` and `logger: true` already have the Fastify 5 form) | none |
+| `req.hostname` without the port, `req.host` | not used | none |
+
+The rows marked "none" are not reached by this application: the pack's rules for them come from the Fastify migration guide and
+the planted defects below only.
+
+## Proof kind and setup
+
+- Kind: api (`harness/contrib/pack-api.md`), the hosted workflow "API proof (hosted)" on GitHub-hosted ubuntu runners, with
+  the SQLite tables of both sides compared after each run.
+- Original: built from its pin by `rig/Dockerfile.old` from `server/` with its own `yarn.lock` (yarn 1.22.22,
+  `--frozen-lockfile`, install scripts on: `sqlite3` fetches its prebuilt binary; devDependencies kept: the start script runs
+  `tsx`), Node 22, started with `npx tsx src/index.ts` (upstream's `start` script). The image also gets the `sqlite3`
+  command-line tool from Debian, so the judge can read the database; nothing in the checkout changes.
+- Environment of both sides: `HOST=127.0.0.1`, a port per side, `TZ=UTC`, `ALLOW_PASSWORD=true` (the access password is
+  on, so the session cookie and the auth hook are compared), `CAN_BE_RESET=true` (the reset endpoint answers), a fixed
+  `PEPPER_SECRET`, `SQLITE_DB_PATH` on tmpfs, `PUBLIC_DIR` pointing at a small fixed folder the rig ships (`index.html`,
+  `robots.txt`, `assets/app.js`): the original's `public/` is the client build, which is not in the repository. A reset
+  starts a fresh container, so a fresh database and a fresh rate-limit counter.
+- Seed: none. The database starts empty, as a first start does (`sequelize.sync()` creates the tables); the corpus creates
+  everything it reads.
+- The port: the same `server/` with `fastify` and the five `@fastify/*` plugins raised to their newest releases on 24
+  December 2026 (fastify ^5.12.10, `@fastify/cookie` ^11.1.6, `@fastify/helmet` ^13.2.1, `@fastify/multipart` ^10.1.10,
+  `@fastify/rate-limit` ^11.3.1, `@fastify/static` ^11.0.0), its `yarn.lock` resolved by yarn; every other dependency at the
+  original's locked version. `fastify-xml-body-parser` stays at 2.2.0: it loads on Fastify 5. Built the same way.
+
+## What will be compared
+
+`fastify4-vs-fastify5.api.json`: about 100 requests written for this proof, in the order below, then the generated edge probes
+(`maxPerRequest` 6), the access matrix (GET, anonymous) and the tables `assets`, `record`, `insights`, `goals`,
+`custom_currencies`, `UserSettings`, `Passwords` (hash compared by bcrypt cost) and `Sessions` (count). The first request sets
+the access password and captures the session cookie; every later request sends it, unless it tests access without it.
+
+| Id | Requests | How they are reached | Why it matters |
+|---|---|---|---|
+| password | 9 | check before a password exists; set with no body, an empty password, a number; set it (cookie captured); check with and without the cookie; verify wrong, verify right (second cookie); set again with the cookie | `@fastify/cookie` serialisation (`Set-Cookie` attributes), the auth hook, body parsing errors |
+| assets | 14 | create three assets (cash, a stock, a coin), a duplicate type, one without amount, one with a string amount; list; update the stock, update an unknown type; delete with a JSON body; delete with `Content-Type: application/json` and no body; delete with no content type; list after | the DELETE empty-body change, error texts of Sequelize through Fastify's error handler |
+| records | 11 | list all; `size=2`; `size=2&page=2`; `size=2;page=2`; `size=abc`; `page=0`; edit a record (POST by captured id); delete one by id; delete with an empty JSON body; list after | the semicolon delimiter, pagination |
+| insights | 13 | create (JSON), create with an XML body, create without a title; list; list with a date range, the same range with `;`; calendar without dates (400), calendar over a range; update; delete; delete with an empty JSON body | the semicolon delimiter, `fastify-xml-body-parser` on Fastify 5, the DELETE change |
+| goals | 10 | create; without a name; a negative amount; a bad deadline; list; update the amount; update with a bad deadline; delete; delete with an empty JSON body; list after | validation answers, the DELETE change |
+| currencies | 12 | list active, list all; create; a duplicate code; a system code; without a symbol; update by id; update an unknown id (404); update to a system code; delete; delete an unknown id; list after | path params (`:id`, no prototype on Fastify 5), 404s |
+| settings | 5 | read (creates the row); change the theme and model; read again; a body that is not JSON; a number for `temperature` | singleton row, JSON parser errors |
+| backup | 6 | export; import something that is not a backup; import a small valid backup; import the same file again (dedupe); import as multipart; export after | the 50 MiB route `bodyLimit`, multipart on a JSON route |
+| advice | 3 | no settings (400), settings without a key (400), no prompt (400) | no outgoing call is ever made |
+| access | 6 | without the cookie: assets, records, settings (401), `password/check` and `heart` (allowed); a garbage cookie | the auth hook's whitelist |
+| http | 14 | `/api/heart`, an unknown `/api/` path (JSON 404), `/` (static `index.html`), `/robots.txt`, `/assets/app.js`, an unknown page (single-page fallback), `HEAD /api/heart`, `OPTIONS /api/heart`, `TRACE /api/heart`, `PROPFIND /`, a `text/plain` post, malformed JSON, an upper-case path, `//api/heart` | static headers, the not-found handler, removed methods, content-type parser errors |
+| reset | 2 | `POST /api/reset`, then the asset list | the reset endpoint (on through `CAN_BE_RESET`) |
+
+Every response carries the helmet headers, so every request also checks them.
+
+A run sends at most about 450 requests per side (the corpus, at most 6 probes per endpoint plus the 405 and 415 probes, the
+access matrix), under the limit of 600 per minute of `@fastify/rate-limit` in a fresh process.
+
+## Pass criteria
+
+- Every item of the report (requests, probes, access matrix, tables) passes at the project's default thresholds and
+  normalisers: no waiver, no `mask`, `ignore` or extra normaliser in the config, `failOn: any`. A request the original
+  answers is never dropped from the corpus to make the run pass.
+- The noise floor (the original against its own second run) is 0; if it is not, the cause is fixed in the setup (order, clock,
+  environment), never in a threshold.
+- The port: the six packages above raised, everything else at the original's locked version, no new dependency; changes only
+  where Fastify 5 or a plugin's new major needs them, each with a comment naming the change. No clean-up that Fastify 5 would
+  allow.
+- Planted defects, written now (below): each goes into a fresh copy of the finished port, one at a time, with
+  `scripts/api-proof/mutants.mjs` on the hosted workflow ("API seeded defects"); each recorded as caught or missed with the
+  reason; the unchanged control must have no finding. A miss is reported as a miss.
+- The proof that counts is the hosted run on `main`. The application passes with every item; otherwise it is recorded as failed.
+
+Scouts, after the rig and the corpus are committed and before any port file exists (never-merged branches, their results read
+only after the port's first hosted run is dispatched, as in express4-to-express5):
+
+- `fastify5/scout-aa`: the original in the port's place (A/A). Predicted: every item passes, noise 0.
+- `fastify5/scout-bump`: the original with only `fastify` raised to ^5.12.10. Predicted: the Fastify 5 side never serves the
+  API (the plugin version check).
+- `fastify5/scout-bump-plugins`: the original with `fastify` and the five plugins raised as the port raises them, no code
+  changed. Predicted: every response differs in `cross-origin-embedder-policy` and `strict-transport-security`, the
+  semicolon requests return other rows, and the empty-body deletes answer 400 instead of 500.
+
+Planted defects, fixed before the port (each a realistic Fastify 5 upgrade mistake; ids are the rule areas of the pack):
+
+| Id | Defect | Fastify 5 change | Requests expected to show it |
+|---|---|---|---|
+| semicolon-delimiter-dropped | the port does not set `useSemicolonDelimiter: true` | semicolon delimiter default | records/size-2-semicolon, insights/range-semicolon |
+| delete-empty-body-rejected | the port does not keep Fastify 4's answer to a JSON `DELETE` without a body | DELETE empty JSON body | assets/delete-empty-json, records/delete-empty-json, insights/delete-empty-json, goals/delete-empty-json |
+| helmet-coep-dropped | helmet 8 keeps its default, without `Cross-Origin-Embedder-Policy` | helmet 7 default | every request |
+| helmet-hsts-default | helmet 8's `Strict-Transport-Security` default (365 days) is kept | helmet 8 default | every request |
+| params-has-own-property | `updateCustomCurrency` checks `request.params.hasOwnProperty('id')` before reading it (Fastify 4 code) | params without a prototype | currencies/update, currencies/update-unknown, currencies/update-to-system-code (500) |
+| xml-parser-bumped | `fastify-xml-body-parser` raised to 3.0.0 with the rest ("bump everything Fastify") | none in Fastify; fast-xml-parser 4 to 5 under it | insights/create-xml (other parsed values), predicted caught |
+| rate-limit-hook-default | the `hook: 'preHandler'` option of the rate limiter is dropped | none reached | none expected: the corpus stays under the limit, so the hook never decides an answer; a miss is predicted |
+
+Not planted, because the result is not a difference the runner can score: a plugin left at its Fastify 4 major makes the
+process fail at start (the runner records "the patched port does not start", an error, not a catch). The bump scout is the
+evidence for that breaker. `reply.redirect`, `reply.sent`, `request.connection` and the logger instance have no place in this
+application.
+
+Rules for the port: written from this pack's files, the application's source, the Fastify "V5 Migration Guide"
+(https://fastify.dev/docs/latest/Guides/Migration-Guide-V5/) and the release notes of each plugin major in between; each rule
+names its page. The whole port is written before anything is compared; the numbers of the first complete hosted run are kept as
+they are. Every place where the pack was wrong or silent is logged in `PORT-LOG.md`. No change to a comparator, a normaliser, the
+corpus, the rig or this list after the port starts, except as a dated amendment below.
+
+## Not compared
+
+- The client (Vue single-page application) and its build: the static folder is a fixed stand-in for it.
+- AI advice with a key: `/api/generate-advice` would call an outside API; only its validation answers are compared.
+- Timing, logs, concurrency, the rate limiter's 429 and ban answers (the corpus stays under the limit), session expiry after
+  15 minutes, the desktop build, Bun (the upstream image runs the compiled server with Bun; the proof runs the `start` script on
+  Node 22), other Node versions.
+- `x-ratelimit-*` headers: not behaviour headers in the comparator's list.
+- Fastify 5 changes this application does not reach (table above): covered by the planted defects or by the documentation only.
+
+## Amendments
+
+<!-- Empty until the port starts. Each change after that: date, what changed, why. Never change a criterion to fit a result. -->
+- 24 December 2026, before any run and before any port file (only the pre-registration commit existed). (1) The replay
+  client is `fetch`, which refuses to send `TRACE`, so the http group sends `MKCOL /api/heart` in its place (another of the
+  methods Fastify 5 removed); the prediction is unchanged (404 from the not-found handler on both). It also sends
+  `/api/heart?a=1;b=2`, a semicolon on a route that reads no query (no difference expected). (2) `@fastify/static` 11.0.0
+  changed `dotfiles` to `'ignore'` (release notes of v11.0.0): files under a dot folder are no longer served. The stand-in
+  `PUBLIC_DIR` now holds `.well-known/security.txt` and the http group requests it. Predicted: Fastify 4 serves the file, the
+  bump with plugins answers the single-page fallback or a 404 in its place. Planted defect added with it:
+  `static-dotfiles-ignored` (the port keeps `@fastify/static`'s new default), expected caught by http/dotfile. The corpus
+  has 111 requests; every other request, criterion and defect is as written above. (3) Counting: as written, the groups
+  have password 10 (the set with the cookie added), assets 14, records 11, insights 12 (one list request fewer), goals 11 (a
+  second goal, deleted later), currencies 14 (an inactive currency, so the active and full lists differ), settings 5, backup
+  6, advice 3, access 6, http 16, reset 3 (records after the reset); the table above is the plan they were written from.

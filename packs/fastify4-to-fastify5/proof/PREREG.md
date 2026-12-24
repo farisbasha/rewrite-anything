@@ -171,3 +171,15 @@ corpus, the rig or this list after the port starts, except as a dated amendment 
 ## Amendments
 
 <!-- Empty until the port starts. Each change after that: date, what changed, why. Never change a criterion to fit a result. -->
+- 24 December 2026, before any run and before any port file (only the pre-registration commit existed). (1) The replay
+  client is `fetch`, which refuses to send `TRACE`, so the http group sends `MKCOL /api/heart` in its place (another of the
+  methods Fastify 5 removed); the prediction is unchanged (404 from the not-found handler on both). It also sends
+  `/api/heart?a=1;b=2`, a semicolon on a route that reads no query (no difference expected). (2) `@fastify/static` 11.0.0
+  changed `dotfiles` to `'ignore'` (release notes of v11.0.0): files under a dot folder are no longer served. The stand-in
+  `PUBLIC_DIR` now holds `.well-known/security.txt` and the http group requests it. Predicted: Fastify 4 serves the file, the
+  bump with plugins answers the single-page fallback or a 404 in its place. Planted defect added with it:
+  `static-dotfiles-ignored` (the port keeps `@fastify/static`'s new default), expected caught by http/dotfile. The corpus
+  has 111 requests; every other request, criterion and defect is as written above. (3) Counting: as written, the groups
+  have password 10 (the set with the cookie added), assets 14, records 11, insights 12 (one list request fewer), goals 11 (a
+  second goal, deleted later), currencies 14 (an inactive currency, so the active and full lists differ), settings 5, backup
+  6, advice 3, access 6, http 16, reset 3 (records after the reset); the table above is the plan they were written from.

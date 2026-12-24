@@ -227,6 +227,16 @@ and transitions are switched off for the capture and are not affected. For such 
 the clock starts at `now` (or the default date) on each page load and runs at real speed, and a `wait` after the action lets the
 animation finish. A page that shows seconds or a live timer then differs between two captures; the noise floor shows it.
 
+## Toasts and the page's own timeouts
+
+After a load or an action a capture waits for the timeouts the page set of up to 5 s (`TIMER_WAIT_MS`), so a toast or flash
+message that removes itself is gone when the capture is taken. That is needed when the other side is a native application, whose
+capture settles for seconds and cannot be taken inside such a timer. It also means a toast is never compared: a port that drops its
+toaster looks the same as one that keeps it. When both sides are web pages captured by this driver, put `"timeouts": "no-wait"` in the
+flow file: the page's timeouts are not tracked and each capture is taken two frames and 120 ms after the action on both sides, with
+the toast on screen. Default `"wait"`. Decide it in the pre-registration, before the port: changing it later changes what the states
+show on both sides.
+
 ## Vue 3 and the frozen clock
 
 Vue 3's event wrapper stamps each event with `Date.now()` the first time a Vue listener sees it, and skips a later listener whose own

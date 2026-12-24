@@ -61,6 +61,7 @@ describe('createImage and files', () => {
       writePng(file, img);
       const back = readPng(file);
       assert.equal(back.width, 4);
+      assert.equal(back.height, 4);
       assert.deepEqual([...back.data], [...img.data]);
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
@@ -194,10 +195,26 @@ describe('fillRect and strokeRect', () => {
       assert.deepEqual(px(img, x, y), [255, 255, 255, 255], `${x},${y}`);
     }
   });
-  it('strokeRect partly outside the image does not throw', () => {
+  it('strokeRect partly outside the image clips: only the bottom and right edges land, the corner is inked', () => {
     const img = createImage(5, 5);
-    strokeRect(img, -2, -2, 20, 20, 1, [0, 0, 0]);
-    assert.deepEqual(px(img, 2, 2), [255, 255, 255, 255]);
+    strokeRect(img, -2, -2, 5, 5, 1, [0, 0, 0]);
+    for (const [x, y] of [
+      [0, 2],
+      [1, 2],
+      [2, 2],
+      [2, 0],
+      [2, 1],
+    ])
+      assert.deepEqual(px(img, x, y), [0, 0, 0, 255], `${x},${y}`);
+    for (const [x, y] of [
+      [0, 0],
+      [1, 1],
+      [0, 1],
+      [3, 3],
+      [4, 4],
+      [3, 2],
+    ])
+      assert.deepEqual(px(img, x, y), [255, 255, 255, 255], `${x},${y}`);
   });
 });
 

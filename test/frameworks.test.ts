@@ -14,6 +14,7 @@ import {
   FRAMEWORK_ADAPTER_API,
 } from '../src/core/frameworks/index.js';
 import { appHandlerMethods, pagesApiMethods, serverActionsIn } from '../src/core/frameworks/nextjs.js';
+import { pageRouteOf, serverRouteOf, vueRouterParams } from '../src/core/frameworks/nuxt.js';
 import { decodeEscapes, routeFile, routeOfDir } from '../src/core/frameworks/sveltekit.js';
 import { bracketParams, maskComments, matchBracket, Src, splitTop } from '../src/core/frameworks/util.js';
 import { loadApiConfig } from '../src/modes/api/config.js';
@@ -31,6 +32,7 @@ const FIXTURES: Record<string, string[]> = {
   nextjs: ['next-app-router', 'next-pages-router'],
   'react-web': ['vite-router-app', 'react-router-7', 'react-router-7-flat-routes'],
   sveltekit: ['sveltekit-app', 'sveltekit-custom-routes'],
+  nuxt: ['nuxt-app'],
 };
 
 const get = (name: string, id?: string): Discovery => {
@@ -517,7 +519,7 @@ describe('rwa routes (CLI)', () => {
   it('fails clearly on a folder that is not a supported web project', () => {
     const r = run('routes', path.join(repo, 'test/fixtures/assess/unknown-app'));
     assert.equal(r.status, 1);
-    assert.ok(r.stderr.includes('rwa routes reads Next.js, SvelteKit, React (web) routes'), r.stderr);
+    assert.ok(r.stderr.includes('rwa routes reads Next.js, Nuxt, SvelteKit, React (web) routes'), r.stderr);
   });
 });
 describe('React Router 7 flatRoutes()', () => {
@@ -854,5 +856,164 @@ describe('SvelteKit', () => {
       c.apiRoutes.map((r) => r.route),
       ['/hello'],
     );
+  });
+});
+
+describe('Nuxt', () => {
+  const d = get('nuxt-app');
+  const page = (route: string) => d.pages.find((p) => p.route === route && !p.special);
+
+  it('file name helpers: verb suffix, index, groups, client/server pages, vue-router params', () => {
+    assert.deepEqual(serverRouteOf('users/[id].delete.ts'), { route: '/users/[id]', method: 'DELETE' });
+    assert.deepEqual(serverRouteOf('index.post.ts'), { route: '/', method: 'POST' });
+    assert.deepEqual(serverRouteOf('sitemap.xml.ts'), { route: '/sitemap.xml', method: undefined });
+    assert.deepEqual(pageRouteOf('(shop)/cart/index.vue'), { segs: ['cart'], mode: undefined });
+    assert.deepEqual(pageRouteOf('admin.client.vue'), { segs: ['admin'], mode: 'client' });
+    assert.deepEqual(vueRouterParams('/:lang?/u/:id(\\d+)/:rest(.*)*'), [
+      { name: 'lang', kind: 'optional' },
+      { name: 'id', kind: 'dynamic' },
+      { name: 'rest', kind: 'optional-catch-all' },
+    ]);
+  });
+
+  it('auto-detects Nuxt 3 and its folders', () => {
+    assert.equal(d.adapter.id, 'nuxt');
+    assert.equal(d.framework.version, '3.15.1');
+    assert.deepEqual(d.framework.routers, ['pages', 'server']);
+  });
+
+  it('lists pages: index, params, optional, catch-all, groups, nested parents, ignored files', () => {
+    const routes = d.pages.filter((p) => !p.special).map((p) => p.route);
+    assert.deepEqual(
+      [...routes].sort(),
+      [
+        '/',
+        '/[[lang]]/contact',
+        '/about',
+        '/admin/dashboard',
+        '/blog/[...slug]',
+        '/dynamic',
+        '/old/:id',
+        '/pricing',
+        '/settings',
+        '/settings/profile',
+        '/user-[group]-[id]',
+        '/users',
+        '/users/[id]',
+      ].sort(),
+    );
+    assert.ok(d.pages.every((p) => p.router === 'nuxt'));
+    assert.ok(!d.pages.some((p) => p.file.includes('-draft')));
+    assert.equal(page('/users')?.file, 'pages/users/index.vue');
+    assert.equal(page('/settings')?.file, 'pages/settings.vue');
+    assert.deepEqual(page('/blog/[...slug]')?.params, [{ name: 'slug', kind: 'catch-all' }]);
+    assert.deepEqual(page('/[[lang]]/contact')?.params, [{ name: 'lang', kind: 'optional' }]);
+    assert.equal(page('/[[lang]]/contact')?.locale, true);
+    assert.deepEqual(
+      page('/user-[group]-[id]')?.params.map((p) => p.name),
+      ['group', 'id'],
+    );
+    assert.equal(d.pages.find((p) => p.special)?.file, 'error.vue');
+  });
+
+  it('layouts: app.vue, the named or default layout, then parent pages', () => {
+    assert.deepEqual(page('/users/[id]')?.layouts, ['app.vue', 'layouts/default.vue', 'pages/users.vue']);
+    assert.deepEqual(page('/settings/profile')?.layouts, [
+      'app.vue',
+      'layouts/default.vue',
+      'pages/settings.vue',
+    ]);
+    assert.deepEqual(page('/about')?.layouts, ['app.vue', 'layouts/plain.vue']);
+    assert.deepEqual(page('/old/:id')?.layouts, ['app.vue']);
+    assert.ok(page('/old/:id')?.tags.includes('no-layout'));
+    assert.ok(page('/old/:id')?.tags.includes('custom-path'));
+    assert.deepEqual(page('/old/:id')?.params, [{ name: 'id', kind: 'dynamic' }]);
+  });
+
+  it('a definePageMeta value that is not a literal is a warning, not a guess', () => {
+    assert.deepEqual(page('/dynamic')?.layouts, ['app.vue']);
+    assert.ok(
+      d.warnings.some((w) => w.startsWith('pages/dynamic.vue:4 definePageMeta path is not a literal')),
+    );
+    assert.ok(
+      d.warnings.some((w) => w.startsWith('pages/dynamic.vue:5 definePageMeta layout is not a literal')),
+    );
+    assert.ok(d.warnings.some((w) => w.includes('pages:extend')));
+  });
+
+  it('rendering from routeRules and .client pages, data functions from the script', () => {
+    assert.equal(page('/')?.rendering, 'ssg');
+    assert.equal(page('/admin/dashboard')?.rendering, 'client');
+    assert.ok(page('/admin/dashboard')?.tags.includes('client-only'));
+    assert.equal(page('/about')?.rendering, 'ssr');
+    assert.deepEqual(page('/')?.dataFns, ['useFetch']);
+    assert.deepEqual(page('/users/[id]')?.dataFns, ['$fetch', 'useAsyncData']);
+  });
+
+  it('server/api and server/routes: verb suffix, assertMethod, ANY, ignored files', () => {
+    const ops = d.apiRoutes.flatMap((r) => r.methods.map((m) => `${m.method} ${r.route}`)).sort();
+    assert.deepEqual(ops, [
+      'ANY /api/me',
+      'ANY /sitemap.xml',
+      'DELETE /api/items/[id]',
+      'GET /api/files/[...]',
+      'GET /api/items',
+      'GET /api/items/[id]',
+      'GET /health',
+      'POST /api/items',
+      'POST /api/upload',
+    ]);
+    assert.ok(
+      d.apiRoutes.every(
+        (r) => r.router === 'nuxt' && !r.file.includes('-wip') && !r.file.includes('middleware'),
+      ),
+    );
+    const me = d.apiRoutes.find((r) => r.route === '/api/me');
+    assert.equal(me?.methodsDetected, false);
+    assert.equal(me?.authHint, true);
+    assert.deepEqual(d.apiRoutes.find((r) => r.route === '/api/files/[...]')?.params, [
+      { name: '_', kind: 'catch-all' },
+    ]);
+    assert.equal(d.apiRoutes.find((r) => r.route === '/api/upload')?.upload, true);
+    assert.ok(d.apiRoutes.find((r) => r.route === '/health')?.tags.includes('cached'));
+    assert.equal(d.apiRoutes.find((r) => r.route === '/api/items/[id]')?.line, 2);
+  });
+
+  it('env, data layer, client calls, components, i18n', () => {
+    assert.deepEqual(
+      d.env.map((e) => [e.name, e.public]),
+      [
+        ['DATABASE_URL', false],
+        ['NUXT_PUBLIC_API_BASE', true],
+        ['NUXT_SESSION_PASSWORD', false],
+      ],
+    );
+    assert.ok(d.dataLayer.some((c) => c.kind === 'prisma'));
+    assert.deepEqual(d.clientApiCalls.map((c) => c.path).sort(), [
+      '/api/items',
+      '/api/items/${route.params.id}',
+      '/api/me',
+    ]);
+    assert.equal(d.components.total, 1);
+    assert.equal(d.i18n?.kind, 'locale segment');
+  });
+
+  it('OpenAPI and requests: one path for both item files, the bare catch-all as {_}', () => {
+    const o = discoveryToOpenApi(d, 'fx') as { paths: Record<string, Record<string, unknown>> };
+    assert.deepEqual(Object.keys(o.paths['/api/items']), ['get', 'post']);
+    assert.ok(o.paths['/api/files/{_}']);
+    const r = discoveryToRequests(d);
+    assert.ok(r.entry.requests.some((q) => q.method === 'DELETE' && q.path === '/api/items/{{id}}'));
+    assert.ok(!r.entry.requests.some((q) => q.path === '/api/upload'));
+  });
+
+  it('leaves a Nuxt 2 project to the nuxt2 reader', () => {
+    const dir = fs.mkdtempSync(path.join(repo, 'dist', 'nuxt2-'));
+    try {
+      fs.writeFileSync(path.join(dir, 'package.json'), '{"dependencies":{"nuxt":"^2.17.3"}}');
+      assert.equal(ADAPTERS.find((a) => a.id === 'nuxt')?.detect(dir), undefined);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   });
 });

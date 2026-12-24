@@ -18,7 +18,7 @@ export interface Evidence {
 
 export interface Param {
   name: string;
-  /** `optional` is one optional segment (`[[lang]]` in SvelteKit), added in interface 1 without a bump. */
+  /** `optional` is one optional segment (`[[lang]]` in SvelteKit and Nuxt, `:lang?` in a Nuxt `definePageMeta` path), added in interface 1 without a bump. */
   kind: 'dynamic' | 'catch-all' | 'optional-catch-all' | 'optional';
   /** SvelteKit param matcher (`[id=integer]` -> `integer`); the name never includes it. */
   matcher?: string;
@@ -38,6 +38,7 @@ export interface PageRoute extends Evidence {
     | 'wouter'
     | 'tanstack-file'
     | 'sveltekit'
+    | 'nuxt'
     | 'heuristic';
   params: Param[];
   rendering: Rendering;
@@ -66,7 +67,7 @@ export interface HttpMethod {
 export interface ApiRoute extends Evidence {
   route: string;
   /** New values may be added within interface 1; treat an unknown one as "file-based". */
-  router: 'app' | 'pages' | 'sveltekit';
+  router: 'app' | 'pages' | 'sveltekit' | 'nuxt';
   params: Param[];
   /** Verbs the handler answers. `ANY` when the file handles every method and none could be read. */
   methods: HttpMethod[];

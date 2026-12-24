@@ -1,5 +1,6 @@
 import { pickStack } from '../detect/pick.js';
 import { nextjs } from './nextjs.js';
+import { nuxt } from './nuxt.js';
 import { reactWeb } from './react-web.js';
 import { sveltekit } from './sveltekit.js';
 import type { Discovery, FrameworkAdapter } from './types.js';
@@ -13,7 +14,7 @@ export { FRAMEWORK_ADAPTER_API } from './types.js';
  * `FrameworkAdapter`, add it here, add a fixture in test/fixtures/frameworks and one line in
  * test/frameworks.test.ts, and map its detector id in ROUTE_READERS. See docs/assess-frameworks.md.
  */
-export const ADAPTERS: readonly FrameworkAdapter[] = [nextjs, sveltekit, reactWeb];
+export const ADAPTERS: readonly FrameworkAdapter[] = [nextjs, nuxt, sveltekit, reactWeb];
 
 export function findAdapter(id: string): FrameworkAdapter | undefined {
   return ADAPTERS.find((a) => a.id === id);
@@ -21,10 +22,11 @@ export function findAdapter(id: string): FrameworkAdapter | undefined {
 
 /**
  * Detector framework id (`rwa detect`) -> the route reader for it. A new adapter adds its detector id here too, or
- * auto-detection (`rwa routes` without `--framework`, `rwa next` gap checks) never picks it.
+ * auto-detection (`rwa routes` without `--framework`, the plan gap check in harness/gaps.ts) never picks it.
  */
 export const ROUTE_READERS: Readonly<Record<string, string>> = {
   nextjs: 'nextjs',
+  nuxt: 'nuxt',
   sveltekit: 'sveltekit',
   'react-web': 'react-web',
 };

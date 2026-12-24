@@ -1,0 +1,22 @@
+{
+  "title": "Streaks: Flutter to SwiftUI",
+  "device": "${RWA_DEVICE}",
+  "appearance": "light",
+  "original": {
+    "bundleId": "dev.rewriteanything.streaksHabits",
+    "scheme": "streaksorig",
+    "app": "${ORIGINAL_APP}"
+  },
+  "native": {
+    "bundleId": "dev.rewriteanything.streaksswiftui",
+    "app": "build/StreaksSwiftUI.app",
+    "build": "./build.sh",
+    "routeMode": "launch-arg"
+  },
+  "flats": ["#FFF8F4", "#FFF1E5", "#FFDDB8", "#F9ECE0"],
+  "screens": [
+    { "name": "today", "route": "/", "note": "Today: summary ring, week strip, five seeded habits (live date)", "expect": ["/^\\d+ of \\d+ done$/"] },
+    { "name": "habit", "route": "/habit/h1", "note": "Habit detail (Drink water): tiles, week row, 12-week heatmap", "expect": ["/^This week: \\d+ of \\d+$/"] },
+    { "name": "new", "route": "/new", "note": "New habit bottom sheet over Today, the name field autofocused with the system keyboard; capture mode: steady caret on both sides (proof/PREREG.md)", "expect": ["Icon", "Color"] }
+  ]
+}

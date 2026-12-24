@@ -116,7 +116,9 @@ warns when an opt-in kind you listed produced no probe, and when a listed name i
   helmet's `X-DNS-Prefetch-Control`. Headers on the not-compared list, `content-type`, `set-cookie` and names the config
   compares by value are left out; a header whose presence differs between two runs of the original is marked noise.
   Category `header`, low. A header the port adds, or one the original sends on only some responses, is compared only
-  when you add it to `normalise.headers`.
+  when you add it to `normalise.headers`. The not-compared list includes headers that identify the server software
+  or echo the request and that no client acts on (`Server`, `X-Powered-By`, `X-AspNet-Version`, `X-AspNetMvc-Version`,
+  `X-Generator`, a response `Host`); a header that changes what a browser, a cache or a client does is never on it.
 - **Cookies** (on by default; `normalise.cookies: false` switches it off): the `Set-Cookie` headers of each response,
   compared by cookie name, attribute set and lifetime: `HttpOnly`, `Secure`, `Partitioned`, `SameSite=<v>`, `Path=<v>`,
   `Domain=<v>`, `Max-Age=<seconds>` (0 or less is a deletion), and `Expires` as its distance from the response's `Date`

@@ -236,6 +236,14 @@
     {
       "report": "plugins/rewrite-anything/skills/rewrite-anything-flutter-to-compose/proof/proof-report.v0.json",
       "reason": "Branch run report of the Streaks Compose port (hosted android-proof run 51557511847, light: 4 of 4 screens pass); the ledger run on main replaces it. Its captures were not committed, so it is shown as recorded and not re-judged here. (plugin copy of packs/flutter-to-compose/proof/proof-report.v0.json)"
+    },
+    {
+      "report": "packs/flutter-to-swiftui/proof/proof-report.v0.json",
+      "reason": "Branch run report of the Streaks SwiftUI port (hosted ios-proof run 51551690251, light: 3 of 3 screens pass); the ledger run on main replaces it. Its captures were not committed, so it is shown as recorded and not re-judged here."
+    },
+    {
+      "report": "plugins/rewrite-anything/skills/rewrite-anything-flutter-to-swiftui/proof/proof-report.v0.json",
+      "reason": "Branch run report of the Streaks SwiftUI port (hosted ios-proof run 51551690251, light: 3 of 3 screens pass); the ledger run on main replaces it. Its captures were not committed, so it is shown as recorded and not re-judged here. (plugin copy of packs/flutter-to-swiftui/proof/proof-report.v0.json)"
     }
   ]
 }

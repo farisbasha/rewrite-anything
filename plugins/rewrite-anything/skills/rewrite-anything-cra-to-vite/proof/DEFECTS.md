@@ -138,7 +138,5 @@ run again with the judge of `main` (`ab4af7be`), the same port and the same defe
 
 **Unchanged: 5 of 11 judged defects caught, 6 missed, 4 errors, 0 already failing in control.** The control passes all four checks
 on all 17 states, so the control-relative rule of #999 changes nothing here, and every row has the verdicts of the last section
-(run 50423255327): `relative-base` is caught as blank pages, `type-error` and the three API defects are errors. One note on the
-scoring script: `scripts/web-proof/score-defects.mjs` reads this table's `build-fail` cell as a failing-results column and so, run
-without options, scores the rows by the wrong key; with `--keys checks` it gives the numbers above for every row except `type-error`,
-which it counts as missed where the table (and the rule of #650) counts a failed build as an error. The script is not changed here.
+(run 50423255327): `relative-base` is caught as blank pages, `type-error` and the three API defects are errors.
+`scripts/web-proof/score-defects.mjs` gives these numbers for every row since #1094, which reads a `build-fail` cell as an error.

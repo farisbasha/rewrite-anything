@@ -28,9 +28,9 @@ clone_at() { # repo sha dir
 }
 start_pg() {
   local side=$1 i
-  docker rm -f -v "$P-pg-$side" >/dev/null 2>&1 || true
-  docker network rm "$(net_of "$side")" >/dev/null 2>&1 || true
-  docker network create "$(net_of "$side")" >/dev/null
+  # The app container is still attached on a reset, so it goes first; the network is kept and made only when missing.
+  docker rm -f -v "$P-$side" "$P-pg-$side" >/dev/null 2>&1 || true
+  docker network inspect "$(net_of "$side")" >/dev/null 2>&1 || docker network create "$(net_of "$side")" >/dev/null
   docker run -d --name "$P-pg-$side" --network "$(net_of "$side")" --tmpfs /var/lib/postgresql/data \
     -e POSTGRES_USER=kails -e POSTGRES_PASSWORD=kails -e POSTGRES_DB=kails -e TZ=UTC "$PG_IMAGE" \
     postgres -c fsync=off -c full_page_writes=off >/dev/null

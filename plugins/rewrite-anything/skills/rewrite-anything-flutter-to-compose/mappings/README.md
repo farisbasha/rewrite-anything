@@ -8,3 +8,4 @@ evidence. `rwa pack check` warns about a file with no evidence link, and the pac
 | Mapping | What it covers | Evidence |
 |---|---|---|
 | [concepts.md](concepts.md) | Routes of the original and how the port opens them | the Streaks port, `examples/streaks`, and the original's route hook ([`examples/streaks-expo/original/original.patch`](../../../examples/streaks-expo/original/original.patch)) |
+| [measured.md](measured.md) | Layout, text, accessibility, input and chip rules measured on the emulator | [`proof/PORT-LOG.md`](../proof/PORT-LOG.md) and the branch runs it names |

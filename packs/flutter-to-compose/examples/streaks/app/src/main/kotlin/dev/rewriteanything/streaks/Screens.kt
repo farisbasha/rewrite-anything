@@ -409,8 +409,9 @@ private fun NameField(value: String, onChange: (String) -> Unit, error: String?,
 /**
  * Each chip's layout slot from the label's fractional width, as Flutter sizes it (rounding each part made chips 1 to 2 px narrower):
  * the paddings, avatar, gap and label plus 0.4 dp (**calibrated** against the original's element frames, which are the slots: every
- * chip of run 51543988532 came out exactly 3.8 dp wider with 4.2 dp). The painted chip is 2.2 dp narrower than its slot, 1.1 dp each
- * side (the original's outlines against its frames, e.g. Read: frame 119.2 to 205.3 dp, outline 316 to 536 px).
+ * chip of run 51543988532 came out exactly 3.8 dp wider with 4.2 dp). The chip is drawn 1.2 dp wider than its slot, overflowing it
+ * evenly (**calibrated** on the painted outlines: drawn at the slot width every chip was 3 px narrower than Flutter's, run 51532175591;
+ * drawn 2.2 dp narrower, 9 px, run 51546281726).
  */
 @Composable
 private fun chipWidths(labels: List<String>): List<Dp> {
@@ -427,7 +428,7 @@ private fun Chip(label: String, icon: String, selected: Boolean, width: Dp, onTa
     Box(Modifier.size(width, 48.dp).label(label).clickable(onClick = onTap), contentAlignment = Alignment.Center) {
         Row(
             Modifier
-                .requiredSize(width - 2.2.dp, 37.7.dp)
+                .requiredSize(width + 1.2.dp, 37.7.dp)
                 .clip(RoundedCornerShape(8.dp))
                 .background(if (selected) C.secondaryContainer else C.surface)
                 .then(if (selected) Modifier else Modifier.border(1.dp, C.outlineVariant, RoundedCornerShape(8.dp)))

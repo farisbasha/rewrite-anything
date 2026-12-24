@@ -41,8 +41,10 @@ function pairFindings(
   let compared = 0;
   // headers the first side sends on every response it gave to a request both sides ran
   const both = a.exchanges.filter((e) => bm.has(e.id));
-  const names = alwaysSentHeaders(both, cfg.normalise.headers);
-  const alwaysOld = { names, of: both.filter((e) => e.status !== 0).length };
+  const alwaysOld = {
+    names: alwaysSentHeaders(both, cfg.normalise.headers),
+    of: both.filter((e) => e.status !== 0).length,
+  };
   for (const ea of a.exchanges) {
     const eb = bm.get(ea.id);
     if (!eb) continue;

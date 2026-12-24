@@ -171,7 +171,10 @@ describe('headers the original sends on every response (presence, issue 302)', (
   });
   it('needs at least two answered responses, and skips names the config compares by value', () => {
     assert.deepEqual(alwaysSentHeaders([r({ 'x-a': '1' }), r({ 'x-a': '1' }, 0)], DEFAULT_HEADERS), []);
-    assert.deepEqual(alwaysSentHeaders([r({ 'x-a': '1' }), r({ 'x-a': '2' })], [...DEFAULT_HEADERS, 'x-a']), []);
+    assert.deepEqual(
+      alwaysSentHeaders([r({ 'x-a': '1' }), r({ 'x-a': '2' })], [...DEFAULT_HEADERS, 'x-a']),
+      [],
+    );
   });
   it('reports a dropped header once per response, low severity, with the header in the id', () => {
     const c = PLANTED.find((p) => p.id === 'always-sent-custom-dropped') as HeaderCase;

@@ -217,7 +217,9 @@ export const PLANTED: HeaderCase[] = [
     what: 'helmet adds X-DNS-Prefetch-Control and Origin-Agent-Cluster to every response; the port sends neither',
     old: { ...json, 'x-dns-prefetch-control': 'off', 'origin-agent-cluster': '?1' },
     new: { ...json },
-    otherOld: [{ 'content-type': 'text/html', 'x-dns-prefetch-control': 'off', 'origin-agent-cluster': '?1' }],
+    otherOld: [
+      { 'content-type': 'text/html', 'x-dns-prefetch-control': 'off', 'origin-agent-cluster': '?1' },
+    ],
   },
 ];
 

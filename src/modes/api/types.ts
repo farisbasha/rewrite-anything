@@ -127,7 +127,7 @@ export interface RequestInput {
 
 export interface ProbesConfig {
   enabled: boolean;
-  /** Subset of probe kinds; default all. */
+  /** Probe kinds to generate; default every kind except the opt-in ones (`OPT_IN_PROBE_KINDS`). */
   kinds?: string[];
   /** Cap on generated probes per source request. */
   maxPerRequest: number;

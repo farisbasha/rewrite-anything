@@ -77,6 +77,17 @@ JSON body sent as `text/plain`), plus one `unknown-route`. Each probe names what
 corpus and do not feed captures into later requests. `probes.maxPerRequest` (default 12) caps them per endpoint; the
 405 and 415 probes are outside the cap, so a full cap of body and field probes never crowds them out.
 
+Two kinds are opt-in: they run only when `probes.kinds` names them, so turning them on is a choice and the default probe
+set (and every committed report) stays the same. `field-whitespace-only` sets a string field to three spaces (trimming and
+"required" checks differ between frameworks); `field-unicode` sets it to `Zoë Ångström 名前 🚀 مرحبا` (accents, a CJK
+word, an emoji outside the Basic Multilingual Plane and right-to-left text: encoding, length counting and collation).
+Both apply to string leaf fields only and count towards `maxPerRequest`. `kinds` replaces the default list, so name
+every kind you want (copying an example with fewer kinds drops the others). The opt-in kinds come last in each
+endpoint's order: with every default kind listed and the default cap of 12, an authenticated JSON request fills the cap
+before them (3 auth, 5 body, then the field kinds). Raise `maxPerRequest` (for example to 40) or list fewer kinds; a run
+warns when an opt-in kind you listed produced no probe, and when a listed name is not a probe kind. Held-out probes
+(`rwa signoff`) are drawn from the default kinds only.
+
 ## Comparators
 
 - **Status**, **content type** (the media type is its own finding; its parameters, such as `charset`, are compared too:
@@ -164,7 +175,7 @@ String values can use `${ENV}` and `${ENV:-default}`. Relative paths resolve aga
         "captures": [{ "var": "tok", "from": "body.user.token" }] }
     ] }
   ],
-  "probes": { "enabled": true, "kinds": ["auth-missing", "field-missing"], "maxPerRequest": 12 },
+  "probes": { "enabled": true, "kinds": ["auth-missing", "field-missing"], "maxPerRequest": 12 }, // kinds REPLACES the default list: only these two run
   "chain": { "autoCaptureKeys": ["id", "slug", "token"], "vars": { "tenant": "acme" },
              "varsFile": "rig-vars.json" },          // JSON file of variables written by the rig, read once after `start` (below `vars`)
   "determinism": {

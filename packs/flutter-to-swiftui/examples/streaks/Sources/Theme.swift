@@ -141,8 +141,9 @@ struct Txt: View {
             .truncationMode(.tail)
             .lineSpacing(role.line - natural)
             .padding(.vertical, pad)
-            // the element's frame is the line box, as Flutter's text node is (the even-leading padding included), not the glyphs
-            .accessibilityElement(children: .combine)
+            // the element's frame is the line box, as Flutter's text node is (the even-leading padding included), not the glyphs.
+            // (An accessibilityElement(children: .combine) here kept the glyph frame and let texts escape their cards' labels.)
+            .contentShape(.accessibility, Rectangle())
             .fixedSize(horizontal: false, vertical: true)
             .overlay(alignment: .topLeading) {
                 if let strike {

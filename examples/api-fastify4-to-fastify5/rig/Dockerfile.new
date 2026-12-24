@@ -1,0 +1,12 @@
+# The port: the same server on Fastify 5. Built from the port directory; this Dockerfile comes from the judge checkout.
+# RWA_FRESH=1 (build arg FRESH=1): the monthly fresh run resolves the newest versions the ranges allow.
+FROM mirror.gcr.io/library/node:22-slim
+ARG FRESH=0
+RUN apt-get update && apt-get install -y --no-install-recommends sqlite3 python3 make g++ ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY package.json yarn.lock ./
+RUN if [ "$FRESH" = 1 ]; then rm yarn.lock; fi; \
+    npx --yes yarn@1.22.22 install $([ "$FRESH" = 1 ] || echo --frozen-lockfile) --non-interactive --network-timeout 600000
+COPY . ./
+CMD ["npx", "tsx", "src/index.ts"]

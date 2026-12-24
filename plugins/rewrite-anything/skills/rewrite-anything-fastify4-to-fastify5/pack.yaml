@@ -1,0 +1,39 @@
+# From the wanted catalogue (packs/wanted.yaml, entry fastify4-to-fastify5): plugins built for Fastify 4 refuse to load on
+# Fastify 5, and the core changes a few answers without failing at start.
+# Proof: api. Difficulty S: few core changes, but every @fastify plugin moves a major with the core.
+# Note: An in-place upgrade: the Fastify 4 build stays the reference and `rwa prove api` replays the same requests.
+# Pack manifest, schema v0 (src/core/schema/pack.v0.json). Packs hold knowledge, never engine code.
+# Run `rwa pack ready fastify4-to-fastify5` after every change: it lists what is still open. Each unfinished marker is a warning.
+schema_version: 0
+id: fastify4-to-fastify5
+title: "Fastify 4 to Fastify 5"
+mode: api
+from:
+  framework: fastify4
+  tested_versions: ["Fastify 4.29.1 (@fastify/cookie 8.3.0, @fastify/helmet 10.1.1 with helmet 6.2.0, @fastify/multipart 7.7.3, @fastify/rate-limit 8.1.1, @fastify/static 7.0.4) on node 22, wealth-tracker a362316d with SQLite"]
+to:
+  framework: fastify
+  tested_versions: ["Fastify 5.12 (@fastify/cookie 11, @fastify/helmet 13 with helmet 8, @fastify/multipart 10, @fastify/rate-limit 11, @fastify/static 11) on node 22"]
+profiles: []
+maintainers:
+  - farisbasha
+targets_schema:
+  proof_report: 0
+entry:
+  skill: SKILL.md
+  poster: poster.json
+examples:
+  licence: MIT
+  source: https://github.com/nicejade/wealth-tracker
+commands:
+  - run: npx rewrite-anything doctor
+    purpose: Check the machine before the first port.
+  - run: npx rewrite-anything prove api --config rewrite-anything.api.json
+    purpose: Replay the corpus against the original and the port, then diff responses, database rows and the access matrix.
+# Status is never typed here: it is computed from the proof ledger (docs/proof-ledger.md).
+# After the proof run: copy the report and board into examples/api-fastify4-to-fastify5/results/ and uncomment the next
+# three lines, then run `rwa report validate` on the report (docs/api-proofs.md, "Add another pair").
+# proof:
+#   report: ../../examples/api-fastify4-to-fastify5/results/proof-report.v0.json
+#   board: ../../examples/api-fastify4-to-fastify5/results/report.html
+proof: {}

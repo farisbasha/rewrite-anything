@@ -1,7 +1,6 @@
 {
   "start": "/",
   "clock": "running",
-  "timeouts": "no-wait",
   "states": [
     {
       "name": "home",

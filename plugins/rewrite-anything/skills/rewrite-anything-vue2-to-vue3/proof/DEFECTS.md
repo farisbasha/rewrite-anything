@@ -78,3 +78,12 @@ run again with the judge of `main` (`ab4af7be`), the same port and the same defe
 [51354729047](https://github.com/farisbasha/rewrite-anything/actions/runs/51354729047) (23 December 2026, UTC).
 
 **Unchanged: 11 of 16 caught, 5 missed, 0 already failing in control, 0 errors.** The control (the unchanged port) passes all three checks, so the control-relative rule of #999 changes nothing here, and no verdict of any row differs from the table above.
+
+## Capture inside the page's timeouts: tried, not adopted (24 December)
+
+The pre-registration's amendments of 24 December tried `"timeouts": "no-wait"` (#1101) so that the toast of
+`toast-route-watch-dropped` is on screen when `home-toast-navigate` is captured. With it, the defect run
+[51469196426](https://github.com/farisbasha/rewrite-anything/actions/runs/51469196426) caught that defect (structure, pixel and strict
+pixel fail; control clean) and every other row had its verdict of the table above: 12 of 16. The option was not adopted, because the
+original's noise floor on the phone was no longer zero with it (amendment, branch proofs 51469190524 and 51472954673 against
+51472949880). **The table stays 11 of 16**; `toast-route-watch-dropped` stays missed for the reason in its row.

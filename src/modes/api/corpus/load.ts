@@ -1,6 +1,6 @@
 import type { ApiConfig, CorpusRequest } from '../types.js';
 import { fromInput } from './from-input.js';
-import { generateProbes } from './probes.js';
+import { generateProbes, probeKindWarnings } from './probes.js';
 import { IMPORTERS } from './registry.js';
 import { type LoadResult, uniqueIds } from './shared.js';
 
@@ -31,6 +31,8 @@ export function loadCorpus(cfg: ApiConfig): LoadedCorpus {
         authHeaders: cfg.matrix.authHeaders,
       })
     : [];
+  if (cfg.probes.enabled)
+    warnings.push(...probeKindWarnings(cfg.probes.kinds, probes, cfg.probes.maxPerRequest));
   const all = uniqueIds([...ids, ...probes]);
   return { requests: all, main: all.slice(0, ids.length), probes: all.slice(ids.length), vars, warnings };
 }

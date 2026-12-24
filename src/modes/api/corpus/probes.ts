@@ -306,6 +306,30 @@ function draftsFor(r: CorpusRequest, authHeaders: string[], wanted: Set<string>)
 }
 
 /**
+ * Warnings about a `probes.kinds` list: names that are not a probe kind, and opt-in kinds that produced no probe
+ * (they come last in each endpoint's order, so a full `maxPerRequest` cap leaves no room for them).
+ */
+export function probeKindWarnings(
+  kinds: string[] | undefined,
+  probes: CorpusRequest[],
+  maxPerRequest: number,
+): string[] {
+  if (!kinds) return [];
+  const known = new Set<string>(PROBE_KINDS);
+  const made = new Set(probes.map((p) => p.probe?.kind));
+  const out: string[] = [];
+  for (const k of kinds)
+    if (!known.has(k))
+      out.push(`probes.kinds: "${k}" is not a probe kind (known: ${PROBE_KINDS.join(', ')})`);
+  for (const k of OPT_IN_PROBE_KINDS)
+    if (kinds.includes(k) && !made.has(k))
+      out.push(
+        `probes.kinds: "${k}" produced no probe: no string field in a JSON body, or the cap (maxPerRequest ${maxPerRequest}) was filled by the kinds before it; raise probes.maxPerRequest or list fewer kinds`,
+      );
+  return out;
+}
+
+/**
  * Edge-case requests derived from the corpus: missing/invalid fields, missing or wrong credentials,
  * pagination bounds, unknown ids, wrong methods. Each probe carries what it changed, so a finding can
  * say "PUT /x returned 500 when password was omitted".

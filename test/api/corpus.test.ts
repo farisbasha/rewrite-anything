@@ -11,6 +11,8 @@ import {
   generateProbes,
   leafPaths,
   OPT_IN_PROBE_KINDS,
+  PROBE_KINDS,
+  probeKindWarnings,
   UNICODE_SAMPLE,
 } from '../../src/modes/api/corpus/probes.js';
 import { stripBase } from '../../src/modes/api/corpus/shared.js';
@@ -287,6 +289,28 @@ describe('probes', () => {
       kinds: ['field-whitespace-only', 'field-unicode'],
     });
     assert.equal(opt.filter((p) => p.probe?.of === 'auth/register').length, 3);
+  });
+  it('leaves no room for the opt-in kinds behind every default kind at the default cap, and warns about it', () => {
+    // an authenticated JSON POST: 3 auth + 5 body probes, then the field kinds round-robin; the opt-in ones come last
+    const all = generateProbes([reg], { maxPerRequest: 12, kinds: [...PROBE_KINDS] });
+    for (const k of OPT_IN_PROBE_KINDS) assert.ok(!all.some((p) => p.probe?.kind === k), k);
+    const w = probeKindWarnings([...PROBE_KINDS], all, 12);
+    assert.equal(w.length, 2);
+    assert.match(w[0], /"field-whitespace-only" produced no probe.*raise probes\.maxPerRequest/);
+    // a higher cap or a shorter list makes room
+    const roomy = generateProbes([reg], { maxPerRequest: 40, kinds: [...PROBE_KINDS] });
+    for (const k of OPT_IN_PROBE_KINDS)
+      assert.ok(
+        roomy.some((p) => p.probe?.kind === k),
+        k,
+      );
+    assert.deepEqual(probeKindWarnings([...PROBE_KINDS], roomy, 40), []);
+  });
+  it('warns about a kind name that does not exist, and says nothing without a kinds list', () => {
+    const w = probeKindWarnings(['field-missing', 'field-unicod'], [], 12);
+    assert.equal(w.length, 1);
+    assert.match(w[0], /"field-unicod" is not a probe kind/);
+    assert.deepEqual(probeKindWarnings(undefined, [], 12), []);
   });
   it('probes an endpoint once and finds leaf paths', () => {
     const twice = generateProbes([reg, { ...reg, id: 'auth/register-2' }], { maxPerRequest: 100 });

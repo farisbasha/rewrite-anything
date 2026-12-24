@@ -89,8 +89,8 @@ private struct WeekStrip: View {
                     Spacer().frame(height: 6)
                     Circle().fill(dot).frame(width: 6, height: 6)
                 }
-                .padding(.vertical, 10)
-                .frame(maxWidth: .infinity)
+                // 10 + 52 + 10 pinned: the text lines' own heights made the cell 1 px taller than Flutter's
+                .frame(maxWidth: .infinity, minHeight: 72, maxHeight: 72)
                 .background(sel ? C.primary : C.surfaceContainerLow, in: RoundedRectangle(cornerRadius: 16, style: .circular))
                 .contentShape(Rectangle())
                 .onTapGesture { if !future { onSelect(d) } }
@@ -386,6 +386,8 @@ private struct NameField: View {
                     .accessibilityHidden(true)
             }
             .frame(height: 56)
+            // Flutter's text field node is the whole decorated box (353 x 56), not the editable line inside it
+            .accessibilityElement(children: .combine)
             if let error { Txt(error, .bodySmall, C.error).padding(.leading, 16).padding(.top, 4) }
         }
         // autofocus: SwiftUI drops a focus set before the field is in a window, so it is set on the next turn of the run loop

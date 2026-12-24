@@ -141,6 +141,8 @@ struct Txt: View {
             .truncationMode(.tail)
             .lineSpacing(role.line - natural)
             .padding(.vertical, pad)
+            // the element's frame is the line box, as Flutter's text node is (the even-leading padding included), not the glyphs
+            .accessibilityElement(children: .combine)
             .fixedSize(horizontal: false, vertical: true)
             .overlay(alignment: .topLeading) {
                 if let strike {

@@ -59,7 +59,7 @@ struct StatTile: View {
     }
 }
 
-/// Round check button: 34 pt circle with a 2 pt border inside 6 pt of padding. On iOS Flutter exposes the checked node as a switch
+/// Round check button: a 34 pt circle (narrower where its slot is) with a 2 pt border inside 6 pt of padding. On iOS Flutter exposes the checked node as a switch
 /// (FlutterSwitchSemanticsObject: toggle traits, value 1 or 0; packs/flutter-to-expo/mappings/ios-widgets.md, rule 3).
 struct CheckCircle: View {
     let checked: Bool, color: Color, enabled: Bool
@@ -70,7 +70,9 @@ struct CheckCircle: View {
             Circle().strokeBorder(checked ? color : C.outlineVariant, lineWidth: 2)
             if checked { Icon("check_rounded", .white, size: 20) }
         }
-        .frame(width: 34, height: 34)
+        // Container(width: 34) in a slot narrower than 46 (the week row: 317 / 7 = 45.3 pt) is clamped to the slot minus the padding,
+        // and BoxShape.circle draws the shortest side: a 33.3 pt circle, centred in the 34 pt height
+        .frame(minWidth: 0, idealWidth: 34, maxWidth: 34, minHeight: 34, maxHeight: 34)
         .padding(6)
         .contentShape(Rectangle())
         .onTapGesture { if enabled { onTap() } }

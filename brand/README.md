@@ -37,8 +37,11 @@ stops with that message before Chrome starts. `npm run check` runs on Node 20.
   theme, add an entry of `"kind": "proof"` to `captures.json` (pack, `ledgerEntry` key, application name, credit line,
   licence, the captures and their crop), run `node build.mjs facts` with the ledger pulled (it writes
   `posters/proof-entries.json`), then `node build.mjs`. The numbers are never typed: they come from the entry.
-- A pack: nothing to do. Every pack the ledger counts as verified gets `posters/packs/pack-<id>.png` and every pack gets a
-  social card in `posters/og/packs/`. `rwa poster <pack>` renders one on demand.
+- A pack: every pack the ledger counts as verified gets `posters/packs/pack-<id>.png` and every pack gets a social card in
+  `posters/og/packs/`. `rwa poster <pack>` renders one on demand. The only step is when the pack's `from.framework` or
+  `to.framework` is new: map it to a technology id in `TECH` (`src/facts.mjs`) and, if that technology is new too, add it to
+  the allow-list (below). `npm run check` fails on a poster or pack whose technology has no allow-list entry, so the poster
+  never shows an empty plate.
 - Then `node build.mjs` and `npm run check`, and look at the PNGs.
 
 ## Poster claims need a verified pack

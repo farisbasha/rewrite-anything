@@ -17,6 +17,8 @@ largest cluster ≤ 150 px², frames within 2 pt).
 | habit | 99.42% | 0 px² | 14 of 15 | PASS |
 | new | 99.05% | 72 px² | 51 of 51 | PASS |
 
+Report (schema v0, from that run): [`proof-report.v0.json`](proof-report.v0.json).
+
 3 of 3 registered screens pass (stats is not registered on iOS, see PREREG). Noise floor of the original: 100 % ink match between
 three captures of every screen (run 51542643597, the same port but for the switch fix), so the default thresholds stand. The first run
 scored 98.03 / 95.15 / 99.05 % (run 51522748697); what changed in between is in [PORT-LOG.md](PORT-LOG.md). Planted defects:

@@ -13,7 +13,7 @@ Predictions: `PREREG.md`.
 | d4-week-selection | no day selected in the week strip | today | an amber cell turns pale | caught | |
 | d5-fab-icon | FAB without its plus icon | today | the icon is gone, the label moves | caught | |
 | d8-best-streak | Best streak tile shows the current streak | habit | none (predicted missed) | missed | on this seed the current and best streak of Drink water are equal, so the screen does not change; predicted in PREREG |
-| d9-heatmap-title | heatmap card titled Last 10 weeks | habit | element text differs | missed | predicted caught. The port labels the card with a fixed string (`.label("Last 12 weeks")`), so the defect changed only the glyphs "12" to "10": a 26 pt² cluster, under the 150 px² threshold, and ink 99.38 %. On Android the label follows the title and the same defect was caught. |
+| d9-heatmap-title | heatmap card titled Last 10 weeks | habit | element text differs | missed | predicted caught. The port labels the card with a fixed string (`.label("Last 12 weeks")`), so the defect changed only the glyphs "12" to "10": a 26 px² cluster, under the 150 px² threshold, and ink 99.38 %. On Android the label follows the title and the same defect was caught. |
 | d10-goal-default | Goal starts at 5 days | new | the selected segment moves | missed | predicted caught. On iOS the system keyboard covers the sheet below "Color", so the goal segments are not in the captured viewport and the screen is unchanged (ink 99.05 %, as the faithful run). The prediction did not account for the keyboard. |
 | d11-colour-order | first two colours swapped | new | two dots change colour | caught | |
 | d12-best-streak-off-by-one | Best streak one day less | habit | the number changes | caught | |

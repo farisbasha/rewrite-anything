@@ -227,6 +227,56 @@ and transitions are switched off for the capture and are not affected. For such 
 the clock starts at `now` (or the default date) on each page load and runs at real speed, and a `wait` after the action lets the
 animation finish. A page that shows seconds or a live timer then differs between two captures; the noise floor shows it.
 
+## How timing is handled
+
+One place for the rules; the sections below say more about each. Everything here is what `src/modes/app/drivers/web/capture.ts` and
+`flow.ts` do today.
+
+- **Same input on both sides.** One `flow.json` drives both captures, and every state starts from a fresh page load, so a state
+  never depends on another. The actions are the ones in [Behaviour: keys, Enter and selects](#behaviour-keys-enter-and-selects):
+  `type` sets the value and fires one `input` event, `keys` sends `keydown`, `keypress`, `input` and `keyup` per character, with no
+  pause of its own between characters.
+- **The clock is frozen.** Unless the flow says `"clock": "running"`, every `Date.now()` and `new Date()` answers `now` (default 2
+  March 2026) and `performance.now()` stands still. Timers still fire in real time: only the readings of the clock are frozen.
+  `Math.random` is seeded and CSS animations and transitions are switched off.
+- **A running clock, for script animations.** A `fadeIn` or `slideUp` that times itself by `Date.now()` never ends under a frozen
+  clock. With `"clock": "running"` the clock starts at `now` on each page load and runs at real speed; add a `wait` after the action
+  to let the animation finish ([details](#pages-that-load-other-pages-and-script-animations)).
+- **How a capture settles.** After every action a capture waits for fonts, two animation frames and 120 ms, then for the page's own
+  `setTimeout` calls of more than 0 and up to 5 s (`TIMER_WAIT_MS`), and takes the capture once no new such timeout has been set for
+  500 ms. The wait is bounded at 5.5 s, so a page that keeps setting timeouts still settles. An action that loads a new page waits for
+  that page's load (up to 30 s) first.
+- **What the wait does not cover.** `setInterval`, timeouts longer than 5 s, and requests in flight are not tracked. A request is
+  covered only by the 500 ms quiet period, so a slow response needs a `wait` in the flow.
+- **Toasts.** By default the wait above means a toast that removes itself is gone before the capture, on both sides. For two web
+  sides, `"timeouts": "no-wait"` stops tracking the page's timeouts and takes the capture two frames and 120 ms after the action, with
+  the toast on screen ([details](#toasts-and-the-pages-own-timeouts)). Decide it in the pre-registration.
+- **Debounced search.** Both sides receive the same typed text (`keys`, so the key handlers run). The capture then waits for the
+  debounce timer, if it is a `setTimeout` of up to 5 s, and for the quiet period, and is taken after the results have been drawn.
+  A 300 ms debounce and a 500 ms one both end before the capture. A debounce that is longer than 5 s, or built on `setInterval`, is not
+  waited for: add a `wait`.
+- **Polling.** A page that refreshes itself on `setInterval` is not waited for, so a capture can fall before or after a refresh. The
+  noise pair (the original captured twice) shows it as a difference between the two runs; check it before you trust the states.
+- **A modal in the middle of an animation.** CSS animations and transitions are off, so a modal that opens with a CSS transition is
+  captured open. A modal opened by a script animation (`fadeIn`, `animate`) needs a running clock and a `wait`, as above, or it is
+  captured part-way.
+
+### Not compared yet
+
+- **Timing itself.** Only the states at the capture points are compared. A 300 ms debounce that became 500 ms, with the same state
+  once it has settled, passes; so does a toast that lives 1 s instead of 4 s: with the default `wait` both are gone at the capture, with `no-wait` both are on screen.
+- **Anything between the capture points**: how the state got there, in what order, or how long a loading state showed. The captures
+  are one screenshot and one element tree per state.
+- **Animations.** CSS animations and transitions are switched off, so their duration, easing and whether they play are not compared.
+  A script animation is compared only at the moment of the capture.
+- **Intervals and polling**: the refresh rate of a page that polls is not compared, and a state that depends on which refresh the
+  capture fell on is a source of noise, not a result.
+- **Time-dependent output under a frozen clock**: relative times ("5 minutes ago") and live clocks show the same value on both sides
+  and never change. Under a running clock they differ between captures (see the noise pair).
+- **Requests in flight** and the order in which responses arrive: the mock API answers both sides the same way, and a state is
+  captured after the page went quiet, not while it waits.
+- **Events the capture never sends**, such as hover and focus-driven timing ([Limits](#limits)).
+
 ## Toasts and the page's own timeouts
 
 After a load or an action a capture waits for the timeouts the page set of up to 5 s (`TIMER_WAIT_MS`), so a toast or flash

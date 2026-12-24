@@ -2,14 +2,14 @@
   "schema": "rewrite-anything/seeded-defect-patches@0",
   "pair": "typeorm->prisma",
   "root": ".",
-  "note": "One planted defect per entry: in port/<file> the text `old` (exactly once) becomes `new`. Run with scripts/api-proof/mutants.mjs. `expectedCaught: false` needs a `missReason`. Each defect is a mistake a Prisma ORM 8 port of a TypeORM data layer makes: an eager relation, a soft-delete filter or the @AfterLoad marker lost, a save() answer or write TypeORM did differently, timestamps from the application, a schema that differs from the one TypeORM's migration made. The schema defects are planted in the planned migration (migration.ts), which the port's build recompiles into ops.json (npm run migration:emit). The first 15 are the predictions of packs/typeorm-to-prisma/proof/PREREG.md, fixed before the port; the last two were added with the port.",
+  "note": "One planted defect per entry: in port/<file> the text `old` (exactly once) becomes `new`. Run with scripts/api-proof/mutants.mjs. `expectedCaught: false` needs a `missReason`. Each defect is a mistake a Prisma ORM 8 port of a TypeORM data layer makes: an eager relation, a soft-delete filter or the @AfterLoad marker lost, a save() answer or write TypeORM did differently, timestamps from the application, a schema that differs from the one TypeORM's migration made. The schema defects are planted in the planned migration (migration.ts), which the port's build recompiles into ops.json (npm run migration:emit). 14 of the 15 predictions of packs/typeorm-to-prisma/proof/PREREG.md, fixed before the port, and two added with the port. The prediction `timestamptz(3)` date columns is not here: Prisma ORM 8 checks the migrated schema against the migration's destination contract and refuses to start when they differ (MIGRATION.SCHEMA_VERIFY_FAILED, run 51514650549), so a single edit cannot plant it (see DEFECTS.md).",
   "defects": [
     {
       "id": "eager-relations-lost",
-      "defect": "users are read without their role and status (the eager relations TypeORM loaded on every find)",
-      "file": "src/users/infrastructure/persistence/relational/repositories/user.repository.ts",
-      "old": "      .include('photo')\n      .include('role')\n      .include('status');\n  }",
-      "new": "      .include('photo');\n  }",
+      "defect": "users come back without their role and status (the eager relations TypeORM loaded on every find are not loaded)",
+      "file": "src/users/infrastructure/persistence/relational/entities/user-row.ts",
+      "old": "  entity.role = row.role\n    ? loaded(Object.assign(new RoleEntity(), row.role))\n    : null;\n  entity.status = (\n    row.status ? loaded(Object.assign(new StatusEntity(), row.status)) : null\n  ) as StatusEntity;",
+      "new": "  entity.role = null;\n  entity.status = null as unknown as StatusEntity;",
       "expectedCaught": true
     },
     {
@@ -48,8 +48,8 @@
       "id": "updated-at-not-set",
       "defect": "an update of a user does not set updatedAt",
       "file": "src/users/infrastructure/persistence/relational/repositories/user.repository.ts",
-      "old": "          ...changes,\n          updatedAt: fns.raw`CURRENT_TIMESTAMP`.returns('pg/timestamp-date@1'),\n        }));\n      entity.updatedAt = row!.updatedAt;",
-      "new": "          ...changes,\n        }));\n      entity.updatedAt = row!.updatedAt;",
+      "old": "        .updateFirst((_u, { fns }) => ({\n          ...changes,\n          updatedAt: fns.raw`CURRENT_TIMESTAMP`.returns('pg/timestamp-date@1'),\n        }));",
+      "new": "        .updateFirst(changes as never);",
       "expectedCaught": true
     },
     {
@@ -90,14 +90,6 @@
       "file": "migrations/app/20261223T2159_init/migration.ts",
       "old": "default: fn(sql`uuid_generate_v4()`),",
       "new": "default: fn(sql`gen_random_uuid()`),",
-      "expectedCaught": true
-    },
-    {
-      "id": "timestamptz-3",
-      "defect": "user.createdAt is timestamptz(3) (what temporal.CreatedAt makes) instead of TypeORM's timestamp with 6 digits",
-      "file": "migrations/app/20261223T2159_init/migration.ts",
-      "old": "          col('lastName', 'character varying', { codecRef: { codecId: 'sql/varchar@1' } }),\n          col('createdAt', 'timestamp(6)', {\n            notNull: true,\n            default: fn(sql`now()`),\n            codecRef: { codecId: 'pg/timestamp-date@1', typeParams: { precision: 6 } },",
-      "new": "          col('lastName', 'character varying', { codecRef: { codecId: 'sql/varchar@1' } }),\n          col('createdAt', 'timestamptz(3)', {\n            notNull: true,\n            default: fn(sql`now()`),\n            codecRef: { codecId: 'pg/timestamptz-date@1', typeParams: { precision: 3 } },",
       "expectedCaught": true
     },
     {

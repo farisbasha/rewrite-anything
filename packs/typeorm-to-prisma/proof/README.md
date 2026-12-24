@@ -1,19 +1,48 @@
 # Proof
 
-TODO(pack): link the proof report that backs this pack (schema v0, check it with
-`rwa report validate <file>`) and say where and when it was produced.
+- Report: [proof-report.v0.json](../../../examples/api-typeorm-to-prisma/results/proof-report.v0.json) (schema v0;
+  check it with `rwa report validate <file>`).
+- Board: [report.html](../../../examples/api-typeorm-to-prisma/results/report.html).
+- Agent file: `findings.json`, next to them.
 
-Status: experimental until the report is reproduced in this project's CI. See
-[the style guide](https://github.com/farisbasha/rewrite-anything/blob/main/docs/packs/STYLE.md) for what each status needs.
+They come from the hosted workflow "API proof (hosted)" on the pack branch, on a GitHub-hosted ubuntu runner: run
+[51513435511](https://github.com/farisbasha/rewrite-anything/actions/runs/51513435511) (judge and port commit 1a7469dd,
+Prisma ORM 8.0.1, NestJS 11.1.18, pg 8.23.1 and Node 24.14.1 in the run's stack). A run from `main` replaces them for
+the ledger.
+
+Status: computed from the proof ledger, never written here. See
+[the style guide](https://github.com/farisbasha/rewrite-anything/blob/main/docs/packs/STYLE.md).
 
 ## Result
 
-TODO(pack) the numbers of your local run, copied from the report: items that pass, findings, noise floor, planted
-defects caught (see DEFECTS.md). Say where and when it ran.
+**365 of 365 items pass** at the default thresholds (`failOn: any`), with 0 findings and no waiver. The items are:
+
+- 342 requests: 116 written for this proof (`auth/`, `files/`, `admin/`, `access/`, `protocol/`) and 226 generated
+  probes;
+- 11 database tables: six of rows (users, user ids, sessions, files, roles, statuses), four of schema (columns with
+  position, indexes, constraints, extensions) and one of timestamps;
+- 12 access-matrix rows.
+
+Noise floor: 0 of 342 requests differ between two runs of the original. The original's statuses over the 342
+requests: 97 × 200, 71 × 422, 68 × 401, 39 × 404, 25 × 400, 22 × 500, 13 × 204, 4 × 201, 3 × 403.
+
+Before the port, scout run 51449244859 (the original on both sides) gave 365 of 365 with noise 0 of 342 (the first
+scout, 51447705164, did not start: PREREG amendment 1). On Fida's Mac, the same corpus against two local servers went
+from 341 of 363 (13 high findings) to 355 of 363 during the port (PORT-LOG entries 12 and 14).
+
+Planted defects: see [DEFECTS.md](DEFECTS.md).
 
 ## Not covered
 
-<!-- What this proof does not show. `rwa pack done` needs at least one line. -->
-
-- TODO(pack) for example: behaviour after the first paint, dark mode, uploads, concurrency, other versions
-
+- TypeORM features the sample does not use: transactions, relation cascades, lazy relations, listeners other than
+  `@AfterLoad`, query builders and raw queries, naming strategies, native enums, many-to-many join tables. No rule of
+  this pack covers them yet.
+- The four social logins (they need real provider tokens), mail contents and the reset-password success path
+  (PREREG, "Not compared").
+- Whether a logged-out session's hash is rotated by a refresh (planted defect `refresh-skips-deleted-session`).
+- Migrating an existing production database: every reset starts empty and both sides run their own migration; the
+  port's bookkeeping schema `prisma` and the original's `migrations` table are left out.
+- MySQL, SQLite and other databases: one PostgreSQL 17 sample.
+- Load, latency and concurrency: requests are sent one at a time.
+- Headers outside the configured list, JSON key order inside a body, and the exact values of ids, timestamps, tokens
+  and hashes (masked to their shape, captured or reduced to a pattern or a bcrypt cost).

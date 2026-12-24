@@ -30,9 +30,6 @@ commands:
   - run: npx rewrite-anything prove api --config rewrite-anything.api.json
     purpose: Replay the corpus against the TypeORM original and the Prisma ORM 8 port, then diff responses, database rows, the schema (columns, indexes, constraints), timestamps and the access matrix.
 # Status is never typed here: it is computed from the proof ledger (docs/proof-ledger.md).
-# After your proof run: copy out/proof-report.v0.json and out/report.html into examples/api-typeorm-to-prisma/results/ and
-# uncomment the next three lines, then run `rwa report validate` on the report (docs/api-proofs.md, "Add another pair").
-# proof:
-#   report: ../../examples/api-typeorm-to-prisma/results/proof-report.v0.json
-#   board: ../../examples/api-typeorm-to-prisma/results/report.html
-proof: {}
+proof:
+  report: ../../examples/api-typeorm-to-prisma/results/proof-report.v0.json
+  board: ../../examples/api-typeorm-to-prisma/results/report.html

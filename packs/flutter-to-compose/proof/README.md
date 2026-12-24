@@ -1,0 +1,40 @@
+# Proof
+
+Status: experimental. The ledger run from `main` waits for the workflow change that records this pack (PR #1131); until it is merged
+the result below is a branch run and is not in the [proof ledger](../../../docs/proof-ledger.md).
+
+## Result
+
+Branch run [51557511847](https://github.com/farisbasha/rewrite-anything/actions/runs/51557511847) of `android-proof.yml`, 24 Dec 2026:
+hosted emulator (API 34 `google_apis` x86_64, Pixel 6 profile, 2.625 px/dp, light mode, first viewport). Original: Streaks
+(lenivalestevao/flutter-habit-tracker at `1a7bcfa0`, Flutter 3.50.3), built by `examples/streaks-expo/original/build-original.sh`.
+Port: [`examples/streaks`](../examples/streaks). Default thresholds (ink match ≥ 98.5 %, largest cluster ≤ 150 px², frames within 2 dp).
+
+| Screen | Ink match | Largest cluster | Elements within 2 dp | Status |
+|---|---|---|---|---|
+| today | 98.85% | 0 px² | 17 of 17 | PASS |
+| stats | 99.25% | 0 px² | 8 of 8 | PASS |
+| habit | 98.97% | 0 px² | 8 of 8 | PASS |
+| new | 98.98% | 33 px² | 23 of 23 | PASS |
+
+4 of 4 registered screens pass. Noise floor of the original: 100 % ink match between three captures of every screen, so the default
+thresholds stand. The first full run scored 88.3 / 98.7 / 98.5 / 96.1 % (run 51521734652); what changed in between is in
+[PORT-LOG.md](PORT-LOG.md). Planted defects: [DEFECTS.md](DEFECTS.md).
+
+Reproduce:
+
+```sh
+gh workflow run android-proof.yml -f config=packs/flutter-to-compose/examples/streaks/rewrite-anything.config.json \
+  -f from_framework=flutter -f to_framework=jetpack-compose \
+  -f original_build='bash examples/streaks-expo/original/build-original.sh "$ORIG_OUT"' \
+  -f source_repo=https://github.com/lenivalestevao/flutter-habit-tracker \
+  -f source_sha=1a7bcfa0fa31cff26c418ca500bbabf6fb692652 -f env_prefix=ORIGINAL -f noise_floor=true
+```
+
+## Not covered
+
+- Behaviour after the first paint: taps, toggling a habit, adding one, navigation between routes.
+- Dark mode, other font scales, other screen sizes and densities; a physical device.
+- Scrolled content below the first viewport.
+- Other Flutter or Compose versions than the ones named above.
+- Several measured values are calibrated on this emulator at 2.625 px/dp (marked **calibrated** in `mappings/measured.md`).

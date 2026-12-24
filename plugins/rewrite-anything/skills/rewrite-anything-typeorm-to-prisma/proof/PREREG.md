@@ -193,3 +193,7 @@ Amendment 4 is made after the first defect run and before the scored one.
    and basic-ftp fixes it carries) and mongoose 9.4.1 to 9.13.6, which the original pins and still loads on PostgreSQL
    (the document persistence of the boilerplate stays in the port, as it is in the original). The criteria and
    predictions are unchanged; the change is kept only if a branch proof gives the same numbers.
+6. 24 Dec 2026, port dependencies. Dependabot's in-range security update multer 2.1.1 to 2.5.0 (#1136) is taken in
+   the port, so the port no longer has the original's exact multer pin either; file upload is outside the data layer.
+   Branch proof 51542559980 on the update gave the same numbers (365 of 365, 0 findings, matching the committed
+   report). The criteria and predictions are unchanged.

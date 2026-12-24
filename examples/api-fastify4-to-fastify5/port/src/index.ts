@@ -86,12 +86,23 @@ const connectToSqlite = async () => {
 }
 
 const setupStaticFiles = (app: FastifyInstance, publicDir: string) => {
-  app.register(fastifyStatic, {
-    root: publicDir,
-    prefix: '',
-    // @fastify/static 11 (fastify4-to-fastify5/plugins.04) ignores dot folders by default; version 7 served them
-    // (`.well-known/`).
-    dotfiles: 'allow',
+  // Its own scope, so the error handler below sees only the static routes (@fastify/static 11 hands a route's errors
+  // to the error handler of the scope it was registered in).
+  app.register(async (scope) => {
+    // fastify4-to-fastify5/plugins.08: @fastify/static 11 answers 403 FST_STATIC_FORBIDDEN_PATH to a non-canonical
+    // path (`//`, `.` segments) before looking for a file; version 7 found no file and the not-found handler
+    // answered. The guard stays (no file is served through such a path); the answer is the not-found handler's again.
+    scope.setErrorHandler((error, _request, reply) => {
+      if ((error as { code?: string }).code === 'FST_STATIC_FORBIDDEN_PATH') return reply.callNotFound()
+      throw error
+    })
+    await scope.register(fastifyStatic, {
+      root: publicDir,
+      prefix: '',
+      // @fastify/static 11 (fastify4-to-fastify5/plugins.04) ignores dot folders by default; version 7 served them
+      // (`.well-known/`).
+      dotfiles: 'allow',
+    })
   })
 }
 

@@ -1468,6 +1468,25 @@
           "headers": {
             "Cookie": "sessionId={{sid}}"
           }
+        },
+        {
+          "id": "password/116-set-behind-https-proxy",
+          "area": "password",
+          "method": "POST",
+          "path": "/api/password/set",
+          "headers": {
+            "Cookie": "",
+            "X-Forwarded-Proto": "https"
+          },
+          "json": {
+            "password": "correct horse"
+          },
+          "captures": [
+            {
+              "var": "sid3",
+              "from": "cookie.sessionId"
+            }
+          ]
         }
       ]
     }

@@ -1,0 +1,11 @@
+{
+  "title": "Flutter to Jetpack Compose",
+  "subtitle": "One Flutter app, two native versions: the Jetpack Compose side, proved on the Android emulator.",
+  "from": {
+    "label": "Flutter"
+  },
+  "to": {
+    "label": "Jetpack Compose"
+  },
+  "example": "Streaks"
+}

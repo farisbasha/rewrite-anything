@@ -25,10 +25,17 @@ export interface PackListRow {
 
 const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
 
-function oneOf<T extends string>(what: string, value: string | undefined, allowed: T[]): T | undefined {
-  if (value === undefined) return undefined;
-  const v = allowed.find((a) => same(a, value));
-  if (!v) throw new Error(`--${what} must be one of ${allowed.join(', ')} (got "${value}")`);
+/** A filter value: undefined = no filter; an empty or blank value is a usage error, never "no filter". */
+function value(what: string, v: string | undefined): string | undefined {
+  if (v === undefined) return undefined;
+  if (!v.trim()) throw new Error(`--${what} needs a value (a framework id such as react-native-expo)`);
+  return v;
+}
+
+function oneOf<T extends string>(what: string, raw: string | undefined, allowed: T[]): T | undefined {
+  if (raw === undefined) return undefined;
+  const v = allowed.find((a) => same(a, raw));
+  if (!v) throw new Error(`--${what} must be one of ${allowed.join(', ')} (got "${raw}")`);
   return v;
 }
 
@@ -36,19 +43,24 @@ function oneOf<T extends string>(what: string, value: string | undefined, allowe
 export function listRows(entries: CatalogEntry[], filters: PackListFilters = {}): PackListRow[] {
   const status = oneOf('status', filters.status, STATUSES);
   const mode = oneOf('mode', filters.mode, MODES);
-  return entries
-    .filter((e) => !status || e.status === status)
-    .filter((e) => !mode || e.mode === mode)
-    .filter((e) => !filters.from || same(e.from.framework, filters.from))
-    .filter((e) => !filters.to || same(e.to.framework, filters.to))
-    .map((e) => ({
-      id: e.id,
-      mode: e.mode,
-      status: e.status,
-      from: e.from.framework,
-      to: e.to.framework,
-    }))
-    .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  const from = value('from', filters.from);
+  const to = value('to', filters.to);
+  return (
+    entries
+      .filter((e) => !status || e.status === status)
+      .filter((e) => !mode || e.mode === mode)
+      .filter((e) => from === undefined || same(e.from.framework, from))
+      .filter((e) => to === undefined || same(e.to.framework, to))
+      .map((e) => ({
+        id: e.id,
+        mode: e.mode,
+        status: e.status,
+        from: e.from.framework,
+        to: e.to.framework,
+      }))
+      // code-point order on purpose (buildCatalog sorts with localeCompare): the list is stable across locales
+      .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+  );
 }
 
 /** Aligned columns: `id  mode  status  from -> to`. */
@@ -83,7 +95,7 @@ export function packList(
       JSON.stringify({ schema: PACK_LIST_SCHEMA, ledger: ledgerField(copy), packs: rows }, null, 2),
     );
   } else if (rows.length === 0) {
-    console.log('no packs match');
+    console.error('no packs match');
   } else {
     process.stdout.write(renderRows(rows));
   }

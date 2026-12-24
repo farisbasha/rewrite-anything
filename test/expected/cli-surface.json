@@ -239,7 +239,7 @@
     "rwa pack ready <pack-id|path>",
     "rwa pack done <pack-id> [--base <ref>]",
     "rwa pr ready [file...] [--base <ref>] [--type <id>] [--no-run] [--no-changelog \"<reason>\"]",
-    "rwa pack list [--status verified] [--mode app|api] [--from <fw>] [--to <fw>] [--json] [--ledger <dir>]",
+    "rwa pack list [--status experimental|verified|stable] [--mode app|api|lib] [--from <fw>] [--to <fw>] [--json]",
     "rwa pack catalog [--out <file>] [--check] [--ledger <dir>]",
     "rwa ledger pull|list|show|verify|add",
     "rwa new pack <from>-to-<to> [--mode app|api] [--maintainer <handle>]",

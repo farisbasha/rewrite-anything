@@ -132,7 +132,7 @@ export function packCommand(rest: string[], flags: PackFlags): number {
       return packDoneCommand(args[0], { base: flags.base });
     default:
       throw new Error(
-        'usage: rwa pack check [path|--all] [--strict] [--json] [--ledger <dir>]\n       rwa pack ready <pack-id|path>\n       rwa pack done <pack-id> [--base <ref>]\n       rwa pack list [--status verified] [--mode app|api] [--from <fw>] [--to <fw>] [--json] [--ledger <dir>]\n       rwa pack catalog [--out <file>] [--check] [--ledger <dir>]',
+        'usage: rwa pack check [path|--all] [--strict] [--json] [--ledger <dir>]\n       rwa pack ready <pack-id|path>\n       rwa pack done <pack-id> [--base <ref>]\n       rwa pack list [--status experimental|verified|stable] [--mode app|api|lib] [--from <framework-id>] [--to <framework-id>] [--json] [--ledger <dir>]\n       rwa pack catalog [--out <file>] [--check] [--ledger <dir>]',
       );
   }
 }

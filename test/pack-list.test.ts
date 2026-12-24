@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { after, describe, it } from 'node:test';
@@ -23,11 +24,12 @@ function makeRoot(name: string, withLedger = true): string {
   return root;
 }
 
-function capture(fn: () => number): { code: number; out: string } {
+function capture(fn: () => number): { code: number; out: string; err: string } {
   const log = console.log;
   const write = process.stdout.write.bind(process.stdout);
-  const err = console.error;
+  const errFn = console.error;
   let out = '';
+  let err = '';
   console.log = (...a: unknown[]) => {
     out += `${a.join(' ')}\n`;
   };
@@ -35,13 +37,15 @@ function capture(fn: () => number): { code: number; out: string } {
     out += s;
     return true;
   }) as typeof process.stdout.write;
-  console.error = () => {};
+  console.error = (...a: unknown[]) => {
+    err += `${a.join(' ')}\n`;
+  };
   try {
-    return { code: fn(), out };
+    return { code: fn(), out, err };
   } finally {
     console.log = log;
     process.stdout.write = write;
-    console.error = err;
+    console.error = errFn;
   }
 }
 
@@ -68,7 +72,7 @@ describe('pack list', () => {
     assert.throws(() => ids({ status: 'great' }), /--status must be one of/);
     assert.throws(() => ids({ mode: 'web' }), /--mode must be one of/);
     assert.match(
-      capture(() => packList({ mode: 'app', status: 'experimental' }, root)).out,
+      capture(() => packList({ mode: 'app', status: 'experimental' }, root)).err,
       /no packs match/,
     );
   });
@@ -101,6 +105,74 @@ describe('pack list', () => {
     );
     const idsOf = lines.map((l) => l.split(/\s/)[0]);
     assert.deepEqual(idsOf, [...idsOf].sort());
+  });
+
+  it('empty --from or --to is a usage error, not "no filter"', () => {
+    const entries = buildCatalog(makeRoot('empty', false), {});
+    assert.throws(() => listRows(entries, { from: '' }), /--from needs a value/);
+    assert.throws(() => listRows(entries, { to: '  ' }), /--to needs a value/);
+  });
+
+  it('filters combine with AND and keep matching rows', () => {
+    const entries = buildCatalog(makeRoot('and'), {});
+    assert.deepEqual(
+      listRows(entries, { status: 'verified', mode: 'app', from: 'alpha', to: 'beta' }).map((r) => r.id),
+      ['alpha-to-beta'],
+    );
+    assert.deepEqual(listRows(entries, { status: 'verified', mode: 'api' }), []);
+  });
+
+  it('a pack.yaml that claims verified without a ledger entry is listed experimental', () => {
+    const root = path.join(tmp, 'claims');
+    fs.mkdirSync(path.join(root, 'packs'), { recursive: true });
+    fs.mkdirSync(path.join(root, 'proofs'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'package.json'), '{}');
+    const dir = makePack(tmp, (m) => {
+      m.status = 'verified';
+    });
+    fs.cpSync(dir, path.join(root, 'packs', 'alpha-to-beta'), { recursive: true });
+    const { out } = capture(() => packList({ json: true }, root));
+    assert.equal(JSON.parse(out).packs[0].status, 'experimental');
+  });
+
+  it('notes a missing ledger on stderr and keeps stdout the list', () => {
+    const root = makeRoot('noted', false);
+    fs.rmSync(path.join(root, 'proofs'), { recursive: true });
+    const { out, err } = capture(() => packList({}, root));
+    assert.match(err, /no proof ledger copy/);
+    assert.ok(out.startsWith('alpha-to-beta'));
+  });
+
+  it('--json with no match is an empty packs array; rows are sorted by id', () => {
+    const root = makeRoot('emptyjson');
+    const none = JSON.parse(capture(() => packList({ json: true, from: 'nothing' }, root)).out);
+    assert.deepEqual(none.packs, []);
+    const all = JSON.parse(capture(() => packList({ json: true }, root)).out);
+    assert.deepEqual(
+      all.packs.map((p: { id: string }) => p.id),
+      ['alpha-to-beta', 'gamma-to-delta'],
+    );
+  });
+
+  it('through the CLI: a bad filter exits 1 with the usage error, a good one exits 0', () => {
+    const cli = path.join(repo, 'dist/src/cli.js');
+    const bad = spawnSync(process.execPath, [cli, 'pack', 'list', '--mode', 'web'], {
+      cwd: repo,
+      encoding: 'utf8',
+    });
+    assert.equal(bad.status, 1);
+    assert.match(bad.stderr, /--mode must be one of app, api, lib/);
+    const empty = spawnSync(process.execPath, [cli, 'pack', 'list', '--from', ''], {
+      cwd: repo,
+      encoding: 'utf8',
+    });
+    assert.equal(empty.status, 1);
+    const ok = spawnSync(process.execPath, [cli, 'pack', 'list', '--json', '--to', 'swiftui'], {
+      cwd: repo,
+      encoding: 'utf8',
+    });
+    assert.equal(ok.status, 0, ok.stderr);
+    assert.ok(JSON.parse(ok.stdout).packs.length > 0);
   });
 
   it('renderRows pads columns', () => {

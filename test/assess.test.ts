@@ -356,3 +356,64 @@ describe('assess: Vue, Angular and Svelte front ends', () => {
     assert.equal(r.packs.length, 0);
   });
 });
+
+describe('assess: Node and Spring Boot backends', () => {
+  const dfx = (name: string) => path.join(repo, 'test/fixtures/detect', name);
+  const cases: [string, string, string, string, string][] = [
+    ['fastify', 'fastify', 'Fastify', 'fastify', 'Fastify 5.1.0'],
+    ['hono', 'hono', 'Hono', 'hono', 'Hono 4.6.0'],
+    ['koa', 'koa', 'Koa', 'koa', 'Koa 2.15.0'],
+    ['spring-boot-maven', 'spring-boot', 'Spring Boot', 'spring', 'Spring Boot 3.4.0'],
+    ['spring-boot-gradle-kotlin', 'spring-boot', 'Spring Boot', 'spring', 'Spring Boot 3.3.5'],
+  ];
+  for (const [dir, kind, label, id, version] of cases)
+    it(`${dir}: kind, label, framework id and version come from the manifest`, () => {
+      const { detection } = detectProject(dfx(dir));
+      assert.equal(detection.kind, kind);
+      assert.equal(detection.label, label);
+      assert.equal(detection.frameworkId, id);
+      assert.deepEqual(detection.versions, [version]);
+      assert.equal(detection.dir, '.');
+    });
+
+  it('a Maven and a Gradle Kotlin Spring Boot project are both offered spring-to-nestjs', () => {
+    for (const dir of ['spring-boot-maven', 'spring-boot-gradle-kotlin']) {
+      const r = assess(dfx(dir));
+      assert.equal(r.project.kind, 'spring-boot');
+      assert.ok(
+        r.packs.some((p) => p.id === 'spring-to-nestjs' && p.to === 'nestjs'),
+        `${dir}: ${r.packs.map((p) => p.id).join(', ')}`,
+      );
+      assert.ok(
+        r.packs.every((p) => p.id.startsWith('spring-to-')),
+        'only packs that start from Spring',
+      );
+    }
+  });
+
+  it('fastify, hono and koa projects assess without crashing and keep their detected name', () => {
+    for (const [dir, kind, label] of cases.slice(0, 3)) {
+      const r = assess(dfx(dir));
+      assert.equal(r.project.kind, kind);
+      assert.equal(r.project.label, label);
+    }
+  });
+
+  it('several Node frameworks in one package.json: the first in registry order wins and the rest are listed as also', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rwa-assess-multi-'));
+    try {
+      const write = (deps: Record<string, string>) =>
+        fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ name: 'x', dependencies: deps }));
+      write({ koa: '^2.15.0', hono: '^4.6.0', fastify: '^5.1.0' });
+      let found = detectProject(dir);
+      assert.equal(found.detection.kind, 'fastify');
+      assert.deepEqual(found.stacks[0].also, ['hono', 'koa']);
+      write({ koa: '^2.15.0', hono: '^4.6.0' });
+      found = detectProject(dir);
+      assert.equal(found.detection.kind, 'hono');
+      assert.deepEqual(found.stacks[0].also, ['koa']);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});

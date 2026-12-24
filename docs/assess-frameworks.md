@@ -38,6 +38,23 @@ rwa routes [dir] --framework nextjs|react-web     skip auto-detection
 "no pack yet". `proven` is `false` for every web path: it turns true only with a committed, CI-reproduced proof report.
 The effort numbers are counts times constants (see the note printed with them), not measurements.
 
+## Backend stacks `rwa assess` names
+
+Besides Next.js and React web, `rwa assess` reads the manifest of a backend and reports its framework, version and the packs that
+start from it. The detection is by manifest only (`package.json`, `pom.xml`, `build.gradle`, `build.gradle.kts`); nothing is run.
+
+| Stack | Manifest evidence | Reported as | Pack offered from it |
+| --- | --- | --- | --- |
+| Fastify | `fastify` in `package.json` | `Fastify 5.1.0` | packs that start from `fastify` |
+| Hono | `hono` in `package.json` | `Hono 4.6.0` | packs that start from `hono` |
+| Koa | `koa` in `package.json` | `Koa 2.15.0` | packs that start from `koa` |
+| Spring Boot (Maven) | `spring-boot-starter-parent` in `pom.xml` | `Spring Boot 3.4.0` | `spring-to-nestjs` and the other `spring-to-*` packs |
+| Spring Boot (Gradle, Groovy or Kotlin) | `org.springframework.boot` plugin | `Spring Boot 3.3.5` | `spring-to-nestjs` and the other `spring-to-*` packs |
+
+When one `package.json` lists several Node frameworks, the stack the detector registry lists first wins when their
+confidence is equal (NestJS, Express, Fastify, Hono, Koa, in that order); the others are kept in the stack's `also` list. A
+framework with a source entry file or route calls found in the code gets a higher confidence and wins instead.
+
 ## Limits (read before trusting a count)
 
 - A route is found by file layout or by reading a literal route table. Routes built in a loop, spread from another

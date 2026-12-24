@@ -129,8 +129,8 @@
       "id": "limit-zero-lists-none",
       "defect": "`limit=0` lists no users (TypeORM applied take only when it was truthy, so it listed them all)",
       "file": "src/users/infrastructure/persistence/relational/repositories/user.repository.ts",
-      "old": "    if (!skip && !take) {",
-      "new": "    if (!skip && take) {",
+      "old": "    const take = paginationOptions.limit;\n    if (!skip && !take) {",
+      "new": "    const take = paginationOptions.limit;\n    if (take === 0) return [];\n    if (!skip && !take) {",
       "expectedCaught": true
     }
   ]

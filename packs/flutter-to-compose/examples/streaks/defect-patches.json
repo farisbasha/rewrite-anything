@@ -1,1 +1,77 @@
-{"about":"Planted defects of the Streaks Compose port, filled before the first defect run.","defects":[]}
+{
+  "about": "Planted defects of the Streaks Jetpack Compose port (flutter-to-compose), written and committed before any defect run. Planted into the Kotlin source by scripts/android-defect-patch.mjs when build.sh runs with RWA_DEFECT=<id>; scored by scripts/android-defects.mjs against defects.json.",
+  "defects": [
+    {
+      "id": "d1-summary-percent",
+      "file": "app/src/main/kotlin/dev/rewriteanything/streaks/Screens.kt",
+      "old": "val percent = Math.round(progress * 100)",
+      "new": "val percent = Math.round(progress * 100) + 20"
+    },
+    {
+      "id": "d2-habit-name",
+      "file": "app/src/main/kotlin/dev/rewriteanything/streaks/Store.kt",
+      "old": "Triple(\"Drink water\",",
+      "new": "Triple(\"Drink tea\","
+    },
+    {
+      "id": "d3-tile-gap",
+      "file": "app/src/main/kotlin/dev/rewriteanything/streaks/Screens.kt",
+      "old": "verticalArrangement = flutterSpacedBy(10.dp)",
+      "new": "verticalArrangement = flutterSpacedBy(6.dp)"
+    },
+    {
+      "id": "d4-week-selection",
+      "file": "app/src/main/kotlin/dev/rewriteanything/streaks/Screens.kt",
+      "old": ".background(if (isSelected) C.primary else C.surfaceContainerLow)",
+      "new": ".background(C.surfaceContainerLow)"
+    },
+    {
+      "id": "d5-fab-icon",
+      "file": "app/src/main/kotlin/dev/rewriteanything/streaks/Screens.kt",
+      "old": "ExtendedFab(\"add_rounded\", \"New habit\"",
+      "new": "ExtendedFab(null, \"New habit\""
+    },
+    {
+      "id": "d6-bar-colour",
+      "file": "app/src/main/kotlin/dev/rewriteanything/streaks/Screens.kt",
+      "old": "MiniBars(counts, labels, C.primary,",
+      "new": "MiniBars(counts, labels, C.outline,"
+    },
+    {
+      "id": "d7-streak-order",
+      "file": "app/src/main/kotlin/dev/rewriteanything/streaks/Screens.kt",
+      "old": "store.habits.sortedByDescending { store.streak(it) }",
+      "new": "store.habits.sortedBy { store.streak(it) }"
+    },
+    {
+      "id": "d8-best-streak",
+      "file": "app/src/main/kotlin/dev/rewriteanything/streaks/Screens.kt",
+      "old": "StatTile(\"${store.bestStreak(habit)}\", \"Best streak\"",
+      "new": "StatTile(\"${store.streak(habit)}\", \"Best streak\""
+    },
+    {
+      "id": "d9-heatmap-title",
+      "file": "app/src/main/kotlin/dev/rewriteanything/streaks/Screens.kt",
+      "old": "SectionCard(\"Last 12 weeks\")",
+      "new": "SectionCard(\"Last 10 weeks\")"
+    },
+    {
+      "id": "d10-goal-default",
+      "file": "app/src/main/kotlin/dev/rewriteanything/streaks/Screens.kt",
+      "old": "var goal by remember { mutableIntStateOf(7) }",
+      "new": "var goal by remember { mutableIntStateOf(5) }"
+    },
+    {
+      "id": "d11-colour-order",
+      "file": "app/src/main/kotlin/dev/rewriteanything/streaks/Screens.kt",
+      "old": "val colours = palette",
+      "new": "val colours = listOf(palette[1], palette[0]) + palette.drop(2)"
+    },
+    {
+      "id": "d12-best-streak-off-by-one",
+      "file": "app/src/main/kotlin/dev/rewriteanything/streaks/Screens.kt",
+      "old": "StatTile(\"${store.bestStreak(habit)}\", \"Best streak\"",
+      "new": "StatTile(\"${store.bestStreak(habit) - 1}\", \"Best streak\""
+    }
+  ]
+}

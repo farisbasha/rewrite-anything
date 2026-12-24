@@ -1,12 +1,12 @@
 # Proof
 
-Recorded in the [proof ledger](../../../docs/proof-ledger.md): attested entry `flutter-to-compose/2026-12-24-51634804105`, the
-ledger run [51634804105](https://github.com/farisbasha/rewrite-anything/actions/runs/51634804105) of `android-proof.yml` from `main`
+Recorded in the [proof ledger](../../../docs/proof-ledger.md): attested entry `flutter-to-compose/2026-12-24-51662331383`, the
+ledger run [51662331383](https://github.com/farisbasha/rewrite-anything/actions/runs/51662331383) of `android-proof.yml` from `main`
 (stack: Flutter 3.50.3, Compose BOM 2024.12.01, Kotlin 2.1.20). The status is computed from the ledger, never typed in `pack.yaml`.
 
 ## Result
 
-Ledger run [51634804105](https://github.com/farisbasha/rewrite-anything/actions/runs/51634804105) of `android-proof.yml` from `main`, 24 Dec 2026 (the same numbers as branch run 51557511847):
+Ledger run [51662331383](https://github.com/farisbasha/rewrite-anything/actions/runs/51662331383) of `android-proof.yml` from `main`, 24 Dec 2026, after the port changes of #1169 (the same numbers as branch run 51557511847):
 hosted emulator (API 34 `google_apis` x86_64, Pixel 6 profile, 2.625 px/dp, light mode, first viewport). Original: Streaks
 (lenivalestevao/flutter-habit-tracker at `1a7bcfa0`, Flutter 3.50.3), built by `examples/streaks-expo/original/build-original.sh`.
 Port: [`examples/streaks`](../examples/streaks). Default thresholds (ink match ≥ 98.5 %, largest cluster ≤ 150 px², frames within 2 dp).

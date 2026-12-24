@@ -44,6 +44,7 @@ pin_gradle() {
   case "$zip" in
     gradle-8.10.2-bin.zip) sum=31c55713e40233a8303827ceb42ca48a47267a0ad4bab9177123121e71524c26 ;;
     gradle-9.5.0-bin.zip) sum=553c78f50dafcd54d65b9a444649057857469edf836431389695608536d6b746 ;;
+    gradle-9.5.0-all.zip) sum=a3c4ba4aca8f0075688b9c5b18939fd28e8cb4357c227da5c1d9f38343791439 ;;
     *) echo "no sha256 known for '$zip' ($1); add it to pin_gradle" >&2; exit 1 ;;
   esac
   grep -v '^distributionSha256Sum=' "$1" > "$1.new" && echo "distributionSha256Sum=$sum" >> "$1.new" && mv "$1.new" "$1"

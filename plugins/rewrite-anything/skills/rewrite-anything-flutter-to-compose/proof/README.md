@@ -1,11 +1,12 @@
 # Proof
 
-Status: experimental. The ledger run from `main` waits for the workflow change that records this pack (PR #1131); until it is merged
-the result below is a branch run and is not in the [proof ledger](../../../docs/proof-ledger.md).
+Recorded in the [proof ledger](../../../docs/proof-ledger.md): attested entry `flutter-to-compose/2026-12-24-51634804105`, the
+ledger run [51634804105](https://github.com/farisbasha/rewrite-anything/actions/runs/51634804105) of `android-proof.yml` from `main`
+(stack: Flutter 3.50.3, Compose BOM 2024.12.01, Kotlin 2.1.20). The status is computed from the ledger, never typed in `pack.yaml`.
 
 ## Result
 
-Branch run [51557511847](https://github.com/farisbasha/rewrite-anything/actions/runs/51557511847) of `android-proof.yml`, 24 Dec 2026:
+Ledger run [51634804105](https://github.com/farisbasha/rewrite-anything/actions/runs/51634804105) of `android-proof.yml` from `main`, 24 Dec 2026 (the same numbers as branch run 51557511847):
 hosted emulator (API 34 `google_apis` x86_64, Pixel 6 profile, 2.625 px/dp, light mode, first viewport). Original: Streaks
 (lenivalestevao/flutter-habit-tracker at `1a7bcfa0`, Flutter 3.50.3), built by `examples/streaks-expo/original/build-original.sh`.
 Port: [`examples/streaks`](../examples/streaks). Default thresholds (ink match ≥ 98.5 %, largest cluster ≤ 150 px², frames within 2 dp).
@@ -17,7 +18,7 @@ Port: [`examples/streaks`](../examples/streaks). Default thresholds (ink match �
 | habit | 98.97% | 0 px² | 8 of 8 | PASS |
 | new | 98.98% | 33 px² | 23 of 23 | PASS |
 
-Report (schema v0, from that run): [`proof-report.v0.json`](proof-report.v0.json).
+Report (schema v0, the ledger entry's report): [`proof-report.v0.json`](proof-report.v0.json).
 
 4 of 4 registered screens pass. Noise floor of the original: 100 % ink match between three captures of every screen, so the default
 thresholds stand. The first full run scored 88.3 / 98.7 / 98.5 / 96.1 % (run 51521734652); what changed in between is in

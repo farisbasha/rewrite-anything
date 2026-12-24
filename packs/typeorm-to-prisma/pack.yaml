@@ -5,30 +5,30 @@
 # Run `rwa pack ready typeorm-to-prisma` after every change: it lists what is still open. Each unfinished marker is a warning.
 schema_version: 0
 id: typeorm-to-prisma
-title: "TypeORM to Prisma"
+title: "TypeORM to Prisma ORM 8"
 mode: api
 from:
   framework: typeorm
-  tested_versions: ["TODO(pack): the exact version you tested, for example 'Framework 5.2'"]
+  tested_versions: ["TypeORM 0.3.28 with pg 8.20 on NestJS 11.1 (brocoders/nestjs-boilerplate 9620f15, relational)", "PostgreSQL 17", "Node 24"]
 to:
   framework: prisma
-  tested_versions: ["TODO(pack): the exact version you tested"]
-profiles: []   # TODO(pack): engine profiles this pack relies on (see docs/packs/WRITING-A-PACK.md)
+  tested_versions: ["Prisma ORM 8.0.1 (@prisma/orm-postgres, planned migrations) with pg 8.23", "PostgreSQL 17", "Node 24"]
+profiles: []
 maintainers:
-  - your-github-handle
+  - farisbasha
 targets_schema:
   proof_report: 0
 entry:
   skill: SKILL.md
   poster: poster.json
 examples:
-  licence: MIT   # checked when the entry was added; check it again
-  source: https://github.com/hhsadiq/realworld-nestjs-medium-blog
+  licence: MIT
+  source: https://github.com/brocoders/nestjs-boilerplate
 commands:
   - run: npx rewrite-anything doctor
     purpose: Check the machine before the first port.
   - run: npx rewrite-anything prove api --config rewrite-anything.api.json
-    purpose: Replay the corpus against the original and the port, then diff responses, database rows and the access matrix.
+    purpose: Replay the corpus against the TypeORM original and the Prisma ORM 8 port, then diff responses, database rows, the schema (columns, indexes, constraints), timestamps and the access matrix.
 # Status is never typed here: it is computed from the proof ledger (docs/proof-ledger.md).
 # After your proof run: copy out/proof-report.v0.json and out/report.html into examples/api-typeorm-to-prisma/results/ and
 # uncomment the next three lines, then run `rwa report validate` on the report (docs/api-proofs.md, "Add another pair").

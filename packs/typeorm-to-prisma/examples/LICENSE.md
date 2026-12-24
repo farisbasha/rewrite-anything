@@ -1,6 +1,7 @@
 # Licence of the sample
 
-TODO(pack): name the sample, its author and its licence, and link the licence text. The sample must
-be this project's own reference or third-party code under a permissive licence (MIT, Apache-2.0,
-BSD, ISC, CC0, CC-BY). No copyleft. Read the licence of fonts, images and brand terms separately.
-Then set `examples.licence` and `examples.source` in `pack.yaml` to match.
+The sample port in `examples/api-typeorm-to-prisma/port/` is derived from
+[brocoders/nestjs-boilerplate](https://github.com/brocoders/nestjs-boilerplate) at commit
+9620f159eefe38f47747d02ab162852367c5472c, MIT licence (`LICENSE` at the repository root at that commit). The licence
+text is in [port/LICENSE-original](../../../examples/api-typeorm-to-prisma/port/LICENSE-original). No fonts, images
+or brand terms are copied.

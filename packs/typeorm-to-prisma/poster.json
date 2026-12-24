@@ -1,7 +1,11 @@
 {
-  "title": "TypeORM to Prisma",
-  "subtitle": "TODO(pack): one line, what this pack proves",
-  "from": { "label": "TypeORM" },
-  "to": { "label": "Prisma" },
+  "title": "TypeORM to Prisma ORM 8",
+  "subtitle": "Replay one request corpus on the TypeORM original and the Prisma ORM 8 port, then diff every response and the database rows and schema.",
+  "from": {
+    "label": "TypeORM"
+  },
+  "to": {
+    "label": "Prisma ORM 8"
+  },
   "status": "experimental"
 }

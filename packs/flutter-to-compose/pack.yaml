@@ -1,0 +1,34 @@
+# From the wanted catalogue (packs/wanted.yaml, entry flutter-to-compose): A fully native Android application with no separate rendering engine.
+# Proof: app. Difficulty M: Both are declarative; widget trees map closely to composables, Material 3 on both sides.
+# Pack manifest, schema v0 (src/core/schema/pack.v0.json). Packs hold knowledge, never engine code.
+# Run `rwa pack check packs/flutter-to-compose` after every change. Each unfinished marker is a warning until you remove it.
+schema_version: 0
+id: flutter-to-compose
+title: "Flutter to Jetpack Compose"
+mode: app
+from:
+  framework: flutter
+  tested_versions: ["Flutter 3.50.3 (the Streaks original, lenivalestevao/flutter-habit-tracker at 1a7bcfa)"]
+to:
+  framework: jetpack-compose
+  platform: android
+  tested_versions: ["Compose BOM 2024.12.01, Android 14 emulator (API 34)"]
+profiles: [flutter, compose]
+driver: android
+platforms: [android]
+comparator: replica
+maintainers:
+  - farisbasha
+targets_schema:
+  proof_report: 0
+entry:
+  skill: SKILL.md
+  poster: poster.json
+examples:
+  licence: MIT
+  source: https://github.com/lenivalestevao/flutter-habit-tracker
+commands:
+  - run: npx rewrite-anything doctor
+    purpose: Check the machine before the first port.
+# Status is never typed here: it is computed from the proof ledger (docs/proof-ledger.md).
+proof: {}   # TODO(pack): optional: report: proof/proof-report.v0.json (your own showcase report, once `rwa report validate` accepts it)

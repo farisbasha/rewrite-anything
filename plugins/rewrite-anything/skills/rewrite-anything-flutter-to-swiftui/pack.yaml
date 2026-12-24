@@ -1,0 +1,35 @@
+# From the wanted catalogue (packs/wanted.yaml, entry flutter-to-swiftui): A fully native iOS application uses the platform's own controls and accessibility.
+# Proof: app. Difficulty M: Widgets become views; Material looks have to be rebuilt by hand to match.
+# Note: The hosted iOS proof builds only Expo originals today, so a step that builds this original has to be added there before the pack can be verified.
+# Pack manifest, schema v0 (src/core/schema/pack.v0.json). Packs hold knowledge, never engine code.
+# Run `rwa pack check packs/flutter-to-swiftui` after every change. Each unfinished marker is a warning until you remove it.
+schema_version: 0
+id: flutter-to-swiftui
+title: "Flutter to SwiftUI"
+mode: app
+from:
+  framework: flutter
+  tested_versions: ["Flutter 3.50.3 (the Streaks original, lenivalestevao/flutter-habit-tracker at 1a7bcfa)"]
+to:
+  framework: swiftui
+  platform: ios
+  tested_versions: ["iOS 26.5 simulator (hosted macos-26), swiftc"]
+profiles: [flutter, swiftui]
+driver: ios
+platforms: [ios]
+comparator: replica
+maintainers:
+  - farisbasha
+targets_schema:
+  proof_report: 0
+entry:
+  skill: SKILL.md
+  poster: poster.json
+examples:
+  licence: MIT
+  source: https://github.com/lenivalestevao/flutter-habit-tracker
+commands:
+  - run: npx rewrite-anything doctor
+    purpose: Check the machine before the first port.
+# Status is never typed here: it is computed from the proof ledger (docs/proof-ledger.md).
+proof: {}   # TODO(pack): optional: report: proof/proof-report.v0.json (your own showcase report, once `rwa report validate` accepts it)

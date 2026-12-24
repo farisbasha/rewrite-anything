@@ -246,4 +246,78 @@ describe('access matrix with credentials in the config-level headers (issue 1172
     assert.equal(api.Authorization, 'Bearer K');
     assert.equal(cookie(api), undefined);
   });
+  it('matches header names in any case (a global COOKIE, authHeaders ["Cookie"])', () => {
+    const c = parseApiConfig(
+      {
+        old: { name: 'o', baseUrl: 'http://a:1' },
+        new: { name: 'n', baseUrl: 'http://b:2' },
+        corpus: [{ kind: 'requests', requests: [] }],
+        headers: { COOKIE: 'sessionId={{sid}}' },
+        matrix: { authHeaders: ['Cookie'] },
+      },
+      os.tmpdir(),
+    );
+    const v = initialVars(c, 'old', {});
+    v.set('sid', 'S');
+    const h = resolve(roleRequest(c, req, ANON, roleHeaders(c, req, ANON)), v, c).headers;
+    assert.equal(cookie(h), undefined);
+    assert.equal(cookie(resolve(req, v, c).headers), 'sessionId=S');
+  });
+  it('keeps the global Cookie off a request with a per-side header override', () => {
+    const sided: CorpusRequest = { ...req, sides: { new: { headers: { 'X-Side': 'n' } } } };
+    const h = resolve(roleRequest(cfg, sided, ANON, roleHeaders(cfg, sided, ANON)), vars, cfg, 'new').headers;
+    assert.equal(h['X-Side'], 'n');
+    assert.equal(cookie(h), undefined);
+  });
+});
+
+describe('access matrix end to end with the credential only in the config-level headers (issue 1172)', () => {
+  let a: FixtureApp;
+  let b: FixtureApp;
+  before(async () => {
+    a = await startFixtureApp({ variant: 'old' });
+    b = await startFixtureApp({ variant: 'new' });
+  });
+  after(async () => {
+    await a.close();
+    await b.close();
+  });
+  it('the anonymous cell is refused on both sides; the request as written is allowed', async () => {
+    const reset = 'curl -sf -X POST "$RWA_BASE_URL/__reset" >/dev/null';
+    const c = parseApiConfig(
+      {
+        old: { name: 'old-app', baseUrl: a.url, reset },
+        new: { name: 'new-app', baseUrl: b.url, reset },
+        headers: { Cookie: 'token={{tok}}' },
+        corpus: [
+          {
+            kind: 'requests',
+            requests: [
+              {
+                id: 'auth/register',
+                method: 'POST',
+                path: '/api/users',
+                // its own (empty) Cookie: the global one needs {{tok}}, which this request captures
+                headers: { Cookie: '' },
+                json: { user: { username: 'g_{{uid}}', email: 'g_{{uid}}@x.com', password: 'pw' } },
+                captures: [{ var: 'tok', from: 'body.user.token' }],
+              },
+              { id: 'admin/users', method: 'GET', path: '/api/admin/users' },
+            ],
+          },
+        ],
+        probes: { enabled: false },
+        matrix: { methods: ['GET'] },
+        noiseRuns: 0,
+      },
+      os.tmpdir(),
+    );
+    const corpus = loadCorpus(c);
+    const [o, n] = await replayAll(c, corpus.main, corpus.probes, corpus.vars, matrixHooks(c));
+    for (const m of [matrixOf(o), matrixOf(n)]) {
+      const row = m?.rows.find((r) => r.endpoint === 'GET /api/admin/users');
+      assert.equal(row?.cells.anon.status, 401, 'the global Cookie must not be sent on the anonymous cell');
+      assert.equal(row?.cells['as-written'].status, 200);
+    }
+  });
 });

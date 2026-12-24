@@ -46,7 +46,7 @@ folder holding a checkout of this repository), B with the `--global` skill
 Other agents are not run yet ([docs/agents.md](docs/agents.md)).
 
 <p align="center">
-  <a href="#verified-packs"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/posters/overview-dark.png"><img src="brand/posters/overview.png" alt="Rewrite any application: Vue, Angular and React to React and Next.js; Express, Spring Boot, Django, Flask, Laravel and Rails to Fastify, Hono, NestJS, FastAPI, Go and Rust; Expo and Flutter to SwiftUI, Compose, Flutter and Expo; WordPress, Symfony and Next.js to Next.js and Laravel. Stacks with a pack in this repository; verified migrations, every one proved." width="100%"></picture></a>
+  <a href="#verified-packs"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/posters/overview-dark.png"><img src="brand/posters/overview.png" alt="Rewrite any application: Vue, Angular and React to React and Next.js; Express, Spring Boot, Django, Flask, Laravel and Rails to Fastify, Hono, NestJS, FastAPI, Go and Rust; Expo to SwiftUI, Jetpack Compose and Flutter, and Flutter to SwiftUI, Jetpack Compose and Expo; WordPress, Symfony and Next.js to Next.js and Laravel. Stacks with a pack in this repository; verified migrations, every one proved." width="100%"></picture></a>
 </p>
 
 <p align="center">
@@ -298,7 +298,7 @@ Every number is read from the proof ledger (`brand/posters/facts.json`, checked 
 </tr>
 <tr>
 <td width="50%"><a href="packs/django-to-fastapi"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/posters/kinds/backend-languages-dark.png"><img src="brand/posters/kinds/backend-languages.png" alt="Backend and API in other languages: Django, Flask, Laravel, Spring Boot and Ruby on Rails to Express, FastAPI and NestJS"></picture></a></td>
-<td width="50%"><a href="examples/streakly-swiftui/proof/index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/posters/kinds/mobile-dark.png"><img src="brand/posters/kinds/mobile.png" alt="Mobile: Expo applications rewritten in SwiftUI, Jetpack Compose and Flutter, Android Views to Jetpack Compose, Flutter to Expo and to Jetpack Compose, and Xamarin.Forms to .NET MAUI, every screen compared; Android Views to Flutter and bare React Native to Expo are experimental"></picture></a></td>
+<td width="50%"><a href="examples/streakly-swiftui/proof/index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/posters/kinds/mobile-dark.png"><img src="brand/posters/kinds/mobile.png" alt="Mobile: Expo applications rewritten in SwiftUI, Jetpack Compose and Flutter, Android Views to Jetpack Compose, Flutter to Expo, SwiftUI and Jetpack Compose, and Xamarin.Forms to .NET MAUI, every screen compared; Android Views to Flutter and bare React Native to Expo are experimental"></picture></a></td>
 </tr>
 <tr>
 <td width="50%"><a href="packs/express-to-axum"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/posters/kinds/backend-rust-go-dark.png"><img src="brand/posters/kinds/backend-rust-go.png" alt="Backend and API to Rust and Go: Express, Spring Boot, Django, Flask, Laravel and Ruby on Rails to Rust (Axum), and Express and Spring Boot to Go, every request replayed on both"></picture></a></td>

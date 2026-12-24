@@ -6,7 +6,7 @@ import { jsDep, jsMatch } from './js-common.js';
 /**
  * Shared by the Node HTTP framework detectors (Express, Fastify, Hono, Koa). Internal. Mongoose in package.json adds the
  * feature `mongoose`, which offers the packs that start from `mongoose` (Mongoose to Prisma); Sequelize adds `sequelize`
- * (Sequelize to Drizzle); `@prisma/client` or `prisma` at major version 7 adds `prisma7` (the upgrade to Prisma 8).
+ * (Sequelize to Drizzle); TypeORM adds `typeorm` (TypeORM to Prisma); `@prisma/client` or `prisma` at major version 7 adds `prisma7` (the upgrade to Prisma 8).
  */
 export function nodeServer(
   v: DirView,
@@ -29,6 +29,7 @@ export function nodeServer(
       ...(feature ? [feature] : []),
       ...(jsDep(v, 'mongoose') ? ['mongoose'] : []),
       ...(jsDep(v, 'sequelize') ? ['sequelize'] : []),
+      ...(jsDep(v, 'typeorm') ? ['typeorm'] : []),
       ...(prisma7(v) ? ['prisma7'] : []),
     ],
   });

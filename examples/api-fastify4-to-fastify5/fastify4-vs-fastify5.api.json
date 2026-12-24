@@ -19,9 +19,6 @@
       "timeoutMs": 180000
     }
   },
-  "headers": {
-    "Cookie": "sessionId={{sid}}"
-  },
   "corpus": [
     {
       "kind": "requests",
@@ -90,7 +87,10 @@
           "id": "password/06-check-with-cookie",
           "area": "password",
           "method": "GET",
-          "path": "/api/password/check"
+          "path": "/api/password/check",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "password/07-check-without-cookie",
@@ -154,6 +154,9 @@
           "area": "assets",
           "method": "POST",
           "path": "/api/assets",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "type": "cash",
             "alias": "Cash",
@@ -171,6 +174,9 @@
           "area": "assets",
           "method": "POST",
           "path": "/api/assets",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "type": "stock-acme",
             "alias": "ACME shares",
@@ -188,6 +194,9 @@
           "area": "assets",
           "method": "POST",
           "path": "/api/assets",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "type": "coin",
             "amount": 0.25,
@@ -202,6 +211,9 @@
           "area": "assets",
           "method": "POST",
           "path": "/api/assets",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "type": "cash",
             "alias": "Cash",
@@ -219,6 +231,9 @@
           "area": "assets",
           "method": "POST",
           "path": "/api/assets",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "type": "house",
             "currency": "USD"
@@ -229,6 +244,9 @@
           "area": "assets",
           "method": "POST",
           "path": "/api/assets",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "type": "car",
             "amount": "a lot",
@@ -239,13 +257,19 @@
           "id": "assets/17-list",
           "area": "assets",
           "method": "GET",
-          "path": "/api/assets"
+          "path": "/api/assets",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "assets/18-update-stock",
           "area": "assets",
           "method": "PUT",
           "path": "/api/assets",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "type": "stock-acme",
             "alias": "ACME shares",
@@ -263,6 +287,9 @@
           "area": "assets",
           "method": "PUT",
           "path": "/api/assets",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "type": "nothing-here",
             "amount": 1,
@@ -274,6 +301,9 @@
           "area": "assets",
           "method": "DELETE",
           "path": "/api/assets",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "type": "coin"
           }
@@ -283,6 +313,9 @@
           "area": "assets",
           "method": "DELETE",
           "path": "/api/assets",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "body": "",
           "contentType": "application/json"
         },
@@ -290,13 +323,19 @@
           "id": "assets/22-delete-no-content-type",
           "area": "assets",
           "method": "DELETE",
-          "path": "/api/assets"
+          "path": "/api/assets",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "assets/23-delete-unknown-type",
           "area": "assets",
           "method": "DELETE",
           "path": "/api/assets",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "type": "nothing-here"
           }
@@ -305,13 +344,19 @@
           "id": "assets/24-list-after",
           "area": "assets",
           "method": "GET",
-          "path": "/api/assets"
+          "path": "/api/assets",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "records/25-list",
           "area": "records",
           "method": "GET",
           "path": "/api/records",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "captures": [
             {
               "var": "rec_first",
@@ -327,43 +372,64 @@
           "id": "records/26-size-2",
           "area": "records",
           "method": "GET",
-          "path": "/api/records?size=2"
+          "path": "/api/records?size=2",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "records/27-size-2-page-2",
           "area": "records",
           "method": "GET",
-          "path": "/api/records?size=2&page=2"
+          "path": "/api/records?size=2&page=2",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "records/28-size-2-semicolon",
           "area": "records",
           "method": "GET",
-          "path": "/api/records?size=2;page=2"
+          "path": "/api/records?size=2;page=2",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "records/29-path-semicolon",
           "area": "records",
           "method": "GET",
-          "path": "/api/records;size=2&page=2"
+          "path": "/api/records;size=2&page=2",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "records/30-size-abc",
           "area": "records",
           "method": "GET",
-          "path": "/api/records?size=abc"
+          "path": "/api/records?size=abc",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "records/31-page-0",
           "area": "records",
           "method": "GET",
-          "path": "/api/records?size=2&page=0"
+          "path": "/api/records?size=2&page=0",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "records/32-edit",
           "area": "records",
           "method": "POST",
           "path": "/api/records",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "id": "{{rec_last}}",
             "type": "cash",
@@ -382,6 +448,9 @@
           "area": "records",
           "method": "DELETE",
           "path": "/api/records",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "id": "{{rec_first}}"
           }
@@ -391,6 +460,9 @@
           "area": "records",
           "method": "DELETE",
           "path": "/api/records",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "body": "",
           "contentType": "application/json"
         },
@@ -399,6 +471,9 @@
           "area": "records",
           "method": "DELETE",
           "path": "/api/records",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "id": 99999
           }
@@ -407,13 +482,19 @@
           "id": "records/36-list-after",
           "area": "records",
           "method": "GET",
-          "path": "/api/records"
+          "path": "/api/records",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "insights/37-create",
           "area": "insights",
           "method": "POST",
           "path": "/api/insights",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "title": "Rebalance in January",
             "content": "Move 10% from cash to bonds.",
@@ -431,6 +512,9 @@
           "area": "insights",
           "method": "POST",
           "path": "/api/insights",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "body": "<?xml version=\"1.0\"?><insight><title>From XML</title><content>Parsed by the XML body parser 0042</content><tags>xml</tags></insight>",
           "contentType": "application/xml"
         },
@@ -439,6 +523,9 @@
           "area": "insights",
           "method": "POST",
           "path": "/api/insights",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "content": "no title"
           }
@@ -447,37 +534,55 @@
           "id": "insights/40-list",
           "area": "insights",
           "method": "GET",
-          "path": "/api/insights"
+          "path": "/api/insights",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "insights/41-range",
           "area": "insights",
           "method": "GET",
-          "path": "/api/insights?startDate=2000-01-01&endDate=2100-01-01&size=1"
+          "path": "/api/insights?startDate=2000-01-01&endDate=2100-01-01&size=1",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "insights/42-range-semicolon",
           "area": "insights",
           "method": "GET",
-          "path": "/api/insights?startDate=2000-01-01;endDate=2001-01-01"
+          "path": "/api/insights?startDate=2000-01-01;endDate=2001-01-01",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "insights/43-calendar-no-dates",
           "area": "insights",
           "method": "GET",
-          "path": "/api/insights/calendar"
+          "path": "/api/insights/calendar",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "insights/44-calendar-range",
           "area": "insights",
           "method": "GET",
-          "path": "/api/insights/calendar?startDate=2000-01-01&endDate=2100-12-31"
+          "path": "/api/insights/calendar?startDate=2000-01-01&endDate=2100-12-31",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "insights/45-update",
           "area": "insights",
           "method": "PUT",
           "path": "/api/insights",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "id": "{{ins_id}}",
             "title": "Rebalance in February",
@@ -490,6 +595,9 @@
           "area": "insights",
           "method": "DELETE",
           "path": "/api/insights",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "id": "{{ins_id}}"
           }
@@ -499,6 +607,9 @@
           "area": "insights",
           "method": "DELETE",
           "path": "/api/insights",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "body": "",
           "contentType": "application/json"
         },
@@ -506,13 +617,19 @@
           "id": "insights/48-list-after",
           "area": "insights",
           "method": "GET",
-          "path": "/api/insights"
+          "path": "/api/insights",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "goals/49-create",
           "area": "goals",
           "method": "POST",
           "path": "/api/goals",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "name": "Emergency fund",
             "amount": 10000,
@@ -531,6 +648,9 @@
           "area": "goals",
           "method": "POST",
           "path": "/api/goals",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "name": "  Trip  ",
             "amount": "2500",
@@ -548,6 +668,9 @@
           "area": "goals",
           "method": "POST",
           "path": "/api/goals",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "amount": 100
           }
@@ -557,6 +680,9 @@
           "area": "goals",
           "method": "POST",
           "path": "/api/goals",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "name": "Debt",
             "amount": -5
@@ -567,6 +693,9 @@
           "area": "goals",
           "method": "POST",
           "path": "/api/goals",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "name": "Soon",
             "amount": 5,
@@ -577,13 +706,19 @@
           "id": "goals/54-list",
           "area": "goals",
           "method": "GET",
-          "path": "/api/goals"
+          "path": "/api/goals",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "goals/55-update-amount",
           "area": "goals",
           "method": "PUT",
           "path": "/api/goals",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "id": "{{goal_id}}",
             "amount": 12000,
@@ -595,6 +730,9 @@
           "area": "goals",
           "method": "PUT",
           "path": "/api/goals",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "id": "{{goal_id}}",
             "deadline": "2027-13-45"
@@ -605,6 +743,9 @@
           "area": "goals",
           "method": "DELETE",
           "path": "/api/goals",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "id": "{{goal2_id}}"
           }
@@ -614,6 +755,9 @@
           "area": "goals",
           "method": "DELETE",
           "path": "/api/goals",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "body": "",
           "contentType": "application/json"
         },
@@ -621,19 +765,28 @@
           "id": "goals/59-list-after",
           "area": "goals",
           "method": "GET",
-          "path": "/api/goals"
+          "path": "/api/goals",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "currencies/60-list-active-empty",
           "area": "currencies",
           "method": "GET",
-          "path": "/api/currencies"
+          "path": "/api/currencies",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "currencies/61-create",
           "area": "currencies",
           "method": "POST",
           "path": "/api/currencies",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "code": "zar",
             "symbol": "R",
@@ -652,6 +805,9 @@
           "area": "currencies",
           "method": "POST",
           "path": "/api/currencies",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "code": "NOK",
             "symbol": "kr",
@@ -669,6 +825,9 @@
           "area": "currencies",
           "method": "POST",
           "path": "/api/currencies",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "code": "ZAR",
             "symbol": "R"
@@ -679,6 +838,9 @@
           "area": "currencies",
           "method": "POST",
           "path": "/api/currencies",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "code": "usd",
             "symbol": "$"
@@ -689,6 +851,9 @@
           "area": "currencies",
           "method": "POST",
           "path": "/api/currencies",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "code": "INR"
           }
@@ -697,19 +862,28 @@
           "id": "currencies/66-list-active",
           "area": "currencies",
           "method": "GET",
-          "path": "/api/currencies"
+          "path": "/api/currencies",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "currencies/67-list-all",
           "area": "currencies",
           "method": "GET",
-          "path": "/api/currencies/all"
+          "path": "/api/currencies/all",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "currencies/68-update",
           "area": "currencies",
           "method": "PUT",
           "path": "/api/currencies/{{cur_id}}",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "name": "South African rand",
             "exchangeRate": 0.4
@@ -720,6 +894,9 @@
           "area": "currencies",
           "method": "PUT",
           "path": "/api/currencies/99999",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "name": "x"
           }
@@ -729,6 +906,9 @@
           "area": "currencies",
           "method": "PUT",
           "path": "/api/currencies/{{cur_id}}",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "code": "EUR"
           }
@@ -737,31 +917,46 @@
           "id": "currencies/71-delete",
           "area": "currencies",
           "method": "DELETE",
-          "path": "/api/currencies/{{cur2_id}}"
+          "path": "/api/currencies/{{cur2_id}}",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "currencies/72-delete-unknown",
           "area": "currencies",
           "method": "DELETE",
-          "path": "/api/currencies/99999"
+          "path": "/api/currencies/99999",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "currencies/73-list-all-after",
           "area": "currencies",
           "method": "GET",
-          "path": "/api/currencies/all"
+          "path": "/api/currencies/all",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "settings/74-read",
           "area": "settings",
           "method": "GET",
-          "path": "/api/settings"
+          "path": "/api/settings",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "settings/75-change",
           "area": "settings",
           "method": "PUT",
           "path": "/api/settings",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "theme": "dark",
             "model": "gpt-4o-mini",
@@ -772,13 +967,19 @@
           "id": "settings/76-read-after",
           "area": "settings",
           "method": "GET",
-          "path": "/api/settings"
+          "path": "/api/settings",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "settings/77-not-json",
           "area": "settings",
           "method": "PUT",
           "path": "/api/settings",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "body": "{theme: dark",
           "contentType": "application/json"
         },
@@ -787,6 +988,9 @@
           "area": "settings",
           "method": "PUT",
           "path": "/api/settings",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "temperature": "hot"
           }
@@ -795,13 +999,19 @@
           "id": "backup/79-export",
           "area": "backup",
           "method": "GET",
-          "path": "/api/backup/export"
+          "path": "/api/backup/export",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "backup/80-import-not-a-backup",
           "area": "backup",
           "method": "POST",
           "path": "/api/backup/import",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "hello": "world"
           }
@@ -811,6 +1021,9 @@
           "area": "backup",
           "method": "POST",
           "path": "/api/backup/import",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "app": "wealth-tracker",
             "version": 1,
@@ -866,6 +1079,9 @@
           "area": "backup",
           "method": "POST",
           "path": "/api/backup/import",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "app": "wealth-tracker",
             "version": 1,
@@ -921,6 +1137,9 @@
           "area": "backup",
           "method": "POST",
           "path": "/api/backup/import",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "form": {
             "files": [
               {
@@ -936,13 +1155,19 @@
           "id": "backup/84-export-after",
           "area": "backup",
           "method": "GET",
-          "path": "/api/backup/export"
+          "path": "/api/backup/export",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "advice/85-no-settings",
           "area": "advice",
           "method": "POST",
           "path": "/api/generate-advice",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "prompt": "How am I doing?"
           }
@@ -952,6 +1177,9 @@
           "area": "advice",
           "method": "POST",
           "path": "/api/generate-advice",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "settings": {
               "model": "gpt-4o-mini"
@@ -964,6 +1192,9 @@
           "area": "advice",
           "method": "POST",
           "path": "/api/generate-advice",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "settings": {
               "apiKey": "sk-not-used",
@@ -1029,73 +1260,109 @@
           "id": "http/94-heart",
           "area": "http",
           "method": "GET",
-          "path": "/api/heart"
+          "path": "/api/heart",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "http/95-unknown-api-path",
           "area": "http",
           "method": "GET",
-          "path": "/api/nothing-here"
+          "path": "/api/nothing-here",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "http/96-root",
           "area": "http",
           "method": "GET",
-          "path": "/"
+          "path": "/",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "http/97-robots",
           "area": "http",
           "method": "GET",
-          "path": "/robots.txt"
+          "path": "/robots.txt",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "http/98-script",
           "area": "http",
           "method": "GET",
-          "path": "/assets/app.js"
+          "path": "/assets/app.js",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "http/99-dotfile",
           "area": "http",
           "method": "GET",
-          "path": "/.well-known/security.txt"
+          "path": "/.well-known/security.txt",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "http/100-unknown-page",
           "area": "http",
           "method": "GET",
-          "path": "/goals/2027"
+          "path": "/goals/2027",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "http/101-head-heart",
           "area": "http",
           "method": "HEAD",
-          "path": "/api/heart"
+          "path": "/api/heart",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "http/102-options-heart",
           "area": "http",
           "method": "OPTIONS",
-          "path": "/api/heart"
+          "path": "/api/heart",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "http/103-propfind-root",
           "area": "http",
           "method": "PROPFIND",
-          "path": "/"
+          "path": "/",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "http/104-mkcol-api",
           "area": "http",
           "method": "MKCOL",
-          "path": "/api/heart"
+          "path": "/api/heart",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "http/105-text-plain-post",
           "area": "http",
           "method": "POST",
           "path": "/api/goals",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "body": "name=Plain",
           "contentType": "text/plain"
         },
@@ -1104,6 +1371,9 @@
           "area": "http",
           "method": "POST",
           "path": "/api/goals",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "body": "{\"name\": \"Broken\",",
           "contentType": "application/json"
         },
@@ -1111,49 +1381,73 @@
           "id": "http/107-upper-case-path",
           "area": "http",
           "method": "GET",
-          "path": "/API/HEART"
+          "path": "/API/HEART",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "http/108-double-slash",
           "area": "http",
           "method": "GET",
-          "path": "//api/heart"
+          "path": "/api//heart",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "http/109-query-semicolon-heart",
           "area": "http",
           "method": "GET",
-          "path": "/api/heart?a=1;b=2"
+          "path": "/api/heart?a=1;b=2",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "http/110-path-semicolon-heart",
           "area": "http",
           "method": "GET",
-          "path": "/api/heart;a=1"
+          "path": "/api/heart;a=1",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "reset/111-reset",
           "area": "reset",
           "method": "POST",
-          "path": "/api/reset"
+          "path": "/api/reset",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "reset/112-assets-after-reset",
           "area": "reset",
           "method": "GET",
-          "path": "/api/assets"
+          "path": "/api/assets",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "reset/113-records-after-reset",
           "area": "reset",
           "method": "GET",
-          "path": "/api/records"
+          "path": "/api/records",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         },
         {
           "id": "reset/114-create-after-reset",
           "area": "reset",
           "method": "POST",
           "path": "/api/assets",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
           "json": {
             "type": "cash",
             "alias": "Cash",
@@ -1170,7 +1464,10 @@
           "id": "reset/115-assets-after-create",
           "area": "reset",
           "method": "GET",
-          "path": "/api/assets"
+          "path": "/api/assets",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          }
         }
       ]
     }
@@ -1271,7 +1568,7 @@
         "insights": "select title, content, tags from insights",
         "goals": "select name, cast(amount as text) as amount, currency, coalesce(deadline, '') as deadline, case when achievedAt is null then 0 else 1 end as achieved from goals",
         "currencies": "select code, symbol, name, cast(exchangeRate as text) as exchangeRate, cast(isActive as text) as isActive from custom_currencies",
-        "settings": "select theme, language, targetCurrency, model, cast(temperature as text) as temperature from UserSettings",
+        "settings": "select theme, language, targetCurrency, model, cast(temperature as text) as temperature, coalesce(exchangeRateApiKey, '') as exchangeRateApiKey, coalesce(bitcoinApiKey, '') as bitcoinApiKey, coalesce(apiKey, '') as apiKey, coalesce(baseURL, '') as baseURL from UserSettings",
         "passwords": "select 'password' as row, hash from Passwords",
         "sessions": "select 'sessions' as row, count(*) as n from Sessions"
       }
@@ -1288,7 +1585,7 @@
         "insights": "select title, content, tags from insights",
         "goals": "select name, cast(amount as text) as amount, currency, coalesce(deadline, '') as deadline, case when achievedAt is null then 0 else 1 end as achieved from goals",
         "currencies": "select code, symbol, name, cast(exchangeRate as text) as exchangeRate, cast(isActive as text) as isActive from custom_currencies",
-        "settings": "select theme, language, targetCurrency, model, cast(temperature as text) as temperature from UserSettings",
+        "settings": "select theme, language, targetCurrency, model, cast(temperature as text) as temperature, coalesce(exchangeRateApiKey, '') as exchangeRateApiKey, coalesce(bitcoinApiKey, '') as bitcoinApiKey, coalesce(apiKey, '') as apiKey, coalesce(baseURL, '') as baseURL from UserSettings",
         "passwords": "select 'password' as row, hash from Passwords",
         "sessions": "select 'sessions' as row, count(*) as n from Sessions"
       }

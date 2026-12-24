@@ -1,0 +1,65 @@
+{
+  "about": "Planted defects of the Streaks SwiftUI port (flutter-to-swiftui), written and committed before any defect run. Planted into the Swift source by scripts/android-defect-patch.mjs when build.sh runs with RWA_DEFECT=<id>; scored by scripts/android-defects.mjs (scale 3) against defects.json.",
+  "defects": [
+    {
+      "id": "d1-summary-percent",
+      "file": "Sources/Screens.swift",
+      "old": "let percent = Int((progress * 100).rounded())",
+      "new": "let percent = Int((progress * 100).rounded()) + 20"
+    },
+    {
+      "id": "d2-habit-name",
+      "file": "Sources/Store.swift",
+      "old": "(\"Drink water\", .water,",
+      "new": "(\"Drink tea\", .water,"
+    },
+    {
+      "id": "d3-tile-gap",
+      "file": "Sources/Screens.swift",
+      "old": "                        VStack(spacing: 10) {",
+      "new": "                        VStack(spacing: 6) {"
+    },
+    {
+      "id": "d4-week-selection",
+      "file": "Sources/Screens.swift",
+      "old": ".background(sel ? C.primary : C.surfaceContainerLow, in:",
+      "new": ".background(C.surfaceContainerLow, in:"
+    },
+    {
+      "id": "d5-fab-icon",
+      "file": "Sources/Screens.swift",
+      "old": "ExtendedFab(icon: \"add_rounded\", label: \"New habit\")",
+      "new": "ExtendedFab(icon: nil, label: \"New habit\")"
+    },
+    {
+      "id": "d8-best-streak",
+      "file": "Sources/Screens.swift",
+      "old": "StatTile(value: \"\\(store.bestStreak(habit))\", label: \"Best streak\"",
+      "new": "StatTile(value: \"\\(store.streak(habit))\", label: \"Best streak\""
+    },
+    {
+      "id": "d9-heatmap-title",
+      "file": "Sources/Screens.swift",
+      "old": "SectionCard(title: \"Last 12 weeks\")",
+      "new": "SectionCard(title: \"Last 10 weeks\")"
+    },
+    {
+      "id": "d10-goal-default",
+      "file": "Sources/Screens.swift",
+      "old": "@State private var goal = 7",
+      "new": "@State private var goal = 5"
+    },
+    {
+      "id": "d11-colour-order",
+      "file": "Sources/Theme.swift",
+      "old": "let palette: [Color] = [0xF59E0B, 0xEF4444,",
+      "new": "let palette: [Color] = [0xEF4444, 0xF59E0B,"
+    },
+    {
+      "id": "d12-best-streak-off-by-one",
+      "file": "Sources/Screens.swift",
+      "old": "StatTile(value: \"\\(store.bestStreak(habit))\", label: \"Best streak\"",
+      "new": "StatTile(value: \"\\(store.bestStreak(habit) - 1)\", label: \"Best streak\""
+    }
+  ]
+}

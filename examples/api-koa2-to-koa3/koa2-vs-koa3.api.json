@@ -31,7 +31,13 @@
           "headers": {
             "Accept": "text/html"
           },
-          "expectStatus": 200
+          "expectStatus": 200,
+          "captures": [
+            {
+              "var": "page01",
+              "from": "match:name=\"csrf-token\" content=\"([^\"]+)\""
+            }
+          ]
         },
         {
           "id": "smoke/02-about",
@@ -41,7 +47,13 @@
           "headers": {
             "Accept": "text/html"
           },
-          "expectStatus": 200
+          "expectStatus": 200,
+          "captures": [
+            {
+              "var": "page02",
+              "from": "match:name=\"csrf-token\" content=\"([^\"]+)\""
+            }
+          ]
         },
         {
           "id": "smoke/03-article",
@@ -51,7 +63,13 @@
           "headers": {
             "Accept": "text/html"
           },
-          "expectStatus": 200
+          "expectStatus": 200,
+          "captures": [
+            {
+              "var": "page03",
+              "from": "match:name=\"csrf-token\" content=\"([^\"]+)\""
+            }
+          ]
         },
         {
           "id": "smoke/04-sign-in-form",
@@ -109,7 +127,13 @@
             "Accept": "text/html",
             "Cookie": "kails.sid={{sid2}}; kails.sid.sig={{sig2}}"
           },
-          "expectStatus": 200
+          "expectStatus": 200,
+          "captures": [
+            {
+              "var": "page06",
+              "from": "match:name=\"csrf-token\" content=\"([^\"]+)\""
+            }
+          ]
         },
         {
           "id": "smoke/07-new-article-anonymous",
@@ -136,7 +160,13 @@
           "path": "/?page=2",
           "headers": {
             "Accept": "text/html"
-          }
+          },
+          "captures": [
+            {
+              "var": "page09",
+              "from": "match:name=\"csrf-token\" content=\"([^\"]+)\""
+            }
+          ]
         },
         {
           "id": "smoke/10-favicon",

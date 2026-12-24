@@ -6,8 +6,10 @@ const { Client } = require('pg');
   const c = new Client({ host: process.env.PG_HOST, port: 5432, user: 'kails', password: 'kails', database: 'kails' });
   await c.connect();
   const at = '2026-12-01T10:00:00Z';
+  // A fixed salt, so both sides and every run store the same digest (kails renders the author, digest included).
+  const DIGEST = bcrypt.hashSync('password1', '$2b$10$rwakailsseedsalt012345');
   for (const [id, name, email] of [[1, 'Ada Writer', 'ada@example.com'], [2, 'Ben Reader', 'ben@example.com']])
-    await c.query('insert into users (id, name, email, password_digest, created_at, updated_at) values ($1,$2,$3,$4,$5,$5)', [id, name, email, bcrypt.hashSync('password1', 10), at]);
+    await c.query('insert into users (id, name, email, password_digest, created_at, updated_at) values ($1,$2,$3,$4,$5,$5)', [id, name, email, DIGEST, at]);
   await c.query("select setval(pg_get_serial_sequence('users','id'), 2)");
   for (const [id, title, uid] of [[1, 'First steps with Koa', 1], [2, 'A second article', 1]])
     await c.query('insert into articles (id, title, description, content, user_id, created_at, updated_at) values ($1,$2,$3,$4,$5,$6,$6)', [id, title, 'About ' + title, 'Body of ' + title, uid, at]);

@@ -60,6 +60,19 @@ also quotes the clause of the guideline it relies on.
 | Xamarin.Forms | text | name as text | [guideline](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks) | 2026-12-22 |  |
 | .NET MAUI | text | name as text | [guideline](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks) | 2026-12-22 |  |
 | Astro | text | name as text | [guideline](https://astro.build/press/) | 2026-12-23 |  |
+| Prisma | logo | simple-icons 16.41.0 [`prisma`](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/prisma.svg) (CC0 artwork) | [guideline](https://github.com/prisma/prisma) | 2026-12-24 |  |
+| TypeORM | logo | simple-icons 16.41.0 [`typeorm`](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/typeorm.svg) (CC0 artwork) | [guideline](https://github.com/typeorm/typeorm) | 2026-12-24 |  |
+| Mongoose | logo | simple-icons 16.41.0 [`mongoose`](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/mongoose.svg) (CC0 artwork) | [guideline](https://github.com/Automattic/mongoose) | 2026-12-24 |  |
+| Sequelize | logo | simple-icons 16.41.0 [`sequelize`](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/sequelize.svg) (CC0 artwork) | [guideline](https://github.com/sequelize/sequelize) | 2026-12-24 |  |
+| Drizzle ORM | logo | simple-icons 16.41.0 [`drizzle`](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/drizzle.svg) (CC0 artwork) | [guideline](https://github.com/drizzle-team/drizzle-orm) | 2026-12-24 |  |
+| Backbone.js | logo | simple-icons 16.41.0 [`backbonedotjs`](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/backbonedotjs.svg) (CC0 artwork) | [guideline](https://github.com/jashkenas/backbone) | 2026-12-24 |  |
+| Redux | logo | simple-icons 16.41.0 [`redux`](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/redux.svg) (CC0 artwork) | [guideline](https://github.com/reduxjs/redux/blob/master/LICENSE-logo.md) | 2026-12-24 |  |
+| styled-components | logo | simple-icons 16.41.0 [`styledcomponents`](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/styledcomponents.svg) (CC0 artwork) | [guideline](https://github.com/styled-components/styled-components) | 2026-12-24 |  |
+| Ionic | logo | simple-icons 16.41.0 [`ionic`](https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/ionic.svg) (CC0 artwork) | [guideline](https://ionic.io/about/brand) | 2026-12-24 |  |
+| Ember.js | text | name as text | [guideline](https://emberjs.com/logos/) | 2026-12-24 |  |
+| Tailwind CSS | text | name as text | [guideline](https://tailwindcss.com/brand) | 2026-12-24 |  |
+| Docusaurus | text | name as text | [guideline](https://opensource.fb.com/legal/trademark/) | 2026-12-24 |  |
+| Zustand | text | name as text | [guideline](https://github.com/pmndrs/zustand) | 2026-12-24 |  |
 
 ## Why, for decisions made after a closer reading
 

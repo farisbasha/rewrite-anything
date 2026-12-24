@@ -367,12 +367,12 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
         ['Full-stack and CMS', ['nextjs-to-laravel', 'symfony-to-laravel', 'wordpress-to-nextjs', 'wordpress-to-laravel', 'codeigniter-to-laravel']],
       ],
       [
+        // flutter-to-compose makes this column fourteen rows, the tallest of the second grid row: the grid is one row taller
         ['Mobile', ['expo-to-swiftui', 'expo-to-compose', 'expo-to-flutter', 'flutter-to-expo', 'flutter-to-compose', 'android-views-to-compose', 'android-views-to-flutter', 'react-native-to-expo', 'xamarin-forms-to-maui']],
         // a thirteenth row in "Backend and API" pushed the first grid row into the headline and the footer: the two backend
         // upgrades (same language, new major or new platform) share the shorter Mobile column. A fourth upgrade made that column
         // thirteen rows and pushed the headline into the lockup, so sequelize-to-drizzle takes the twelfth row of "Backend and API"
         // prisma7-to-prisma8 makes it thirteen again, with every column of both grid rows full: the rows go down a step (`jammed`)
-        // flutter-to-compose makes this column fourteen rows, the tallest of the second grid row: the grid is one row taller
         ['Backend, upgrades', ['aspnet-webapi2-to-aspnet-core', 'express4-to-express5', 'mongoose-to-prisma', 'prisma7-to-prisma8']],
       ],
     ],

@@ -69,19 +69,21 @@ sees the gaps before the port starts. rwa builds the list from the files on disk
   `discovery.json` lists). An app screen counts as listed when its route matches a listed route or deep link
   (`myapp://habit/{id}` lists `/habit/[id]`), or its name (a React Navigation screen, a Flutter widget) is the name or
   route of a listed screen;
-- open questions of `discovery.json` (`unknowns`);
+- open questions of `discovery.json` (`unknowns`), printed as `<question>: not answered in discovery.json (blocks <phase>)`;
 - what the plan puts out of scope, with its reason.
 
 ```
 NOT MAPPED YET (approving the plan accepts these; fix them first or accept them)
   - rwa routes (web): React Router flatRoutes() detected. File-based routes were not expanded.
   - not mapped (web): /teams/{}: found by rwa routes, not listed in discovery.json
-  - rwa inventory (mobile): unmapped native module react-native-ble-plx: check by hand
+  - rwa inventory (mobile): unmapped native module react-native-ble-plx: not in the module table, so no SwiftUI counterpart is recorded; read its README and find the iOS API it wraps
   - not mapped (mobile): /user/{} (Profile): found by rwa inventory, not listed in discovery.json
   - out of scope: CSV export: streams a file the judge cannot compare yet
 ```
 
-Approving the plan accepts these gaps. To close one first, add it to `discovery.json` with its evidence and to a unit
+Every line says why it is not mapped, right next to it: the detector's or reader's own sentence, "found by ..., not
+listed in discovery.json", the question's `blocks`, or the plan's own `reason`. A test fails when one has none. Approving the plan
+accepts these gaps. To close one first, add it to `discovery.json` with its evidence and to a unit
 (or to `out_of_scope` with a reason), then validate both files again. `rwa validate` prints the same list after a
 clean `plan.json`, `rwa approve plan` prints it, and the `plan-approved` journal event records it (`not_mapped`).
 

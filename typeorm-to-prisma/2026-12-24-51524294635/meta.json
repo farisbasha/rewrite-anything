@@ -1,0 +1,57 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "typeorm-to-prisma",
+  "original": {
+    "repo": "https://github.com/brocoders/nestjs-boilerplate",
+    "sha": "9620f159eefe38f47747d02ab162852367c5472c"
+  },
+  "kind": "prove",
+  "mode": "api",
+  "surface": "api",
+  "recorded": "2026-12-24T06:22:03.812Z",
+  "result": "pass",
+  "run": {
+    "id": "51524294635",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/51524294635",
+    "workflow": "API proof (hosted)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "44778d25d0d43035dfefe9c08e5fdc38d06be1b4"
+  },
+  "port": {
+    "sha": "44778d25d0d43035dfefe9c08e5fdc38d06be1b4",
+    "tree": "dacd8b40588252a6f3426e78d116de7e1c56a937"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "a607bc9054b45a0f61ca57dc5abba533fd1abe9760d6b8cf84bdb9d6fbb05c6f",
+    "verdict": "pass",
+    "generated": "2026-12-24T06:19:06.214Z"
+  },
+  "stack": [
+    {
+      "id": "node",
+      "version": "24.14.1"
+    },
+    {
+      "id": "prisma-orm-postgres",
+      "version": "8.0.1"
+    },
+    {
+      "id": "nestjs-core",
+      "version": "11.1.18"
+    },
+    {
+      "id": "pg",
+      "version": "8.23.1"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:a607bc9054b45a0f61ca57dc5abba533fd1abe9760d6b8cf84bdb9d6fbb05c6f"
+  },
+  "waivers": 0
+}

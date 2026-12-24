@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it } from 'node:test';
 import { renderCard, renderMarkdown, renderSvg } from '../src/core/assess/render.js';
+import { templateRoute } from '../src/core/frameworks/export.js';
 import {
   ADAPTERS,
   type Discovery,
@@ -13,7 +14,6 @@ import {
   FRAMEWORK_ADAPTER_API,
 } from '../src/core/frameworks/index.js';
 import { appHandlerMethods, pagesApiMethods, serverActionsIn } from '../src/core/frameworks/nextjs.js';
-import { templateRoute } from '../src/core/frameworks/export.js';
 import { routeFile, routeOfDir } from '../src/core/frameworks/sveltekit.js';
 import { bracketParams, maskComments, matchBracket, Src, splitTop } from '../src/core/frameworks/util.js';
 import { loadApiConfig } from '../src/modes/api/config.js';
@@ -517,7 +517,7 @@ describe('rwa routes (CLI)', () => {
   it('fails clearly on a folder that is not a supported web project', () => {
     const r = run('routes', path.join(repo, 'test/fixtures/assess/unknown-app'));
     assert.equal(r.status, 1);
-    assert.ok(r.stderr.includes('rwa routes reads Next.js, SvelteKit, React web routes'), r.stderr);
+    assert.ok(r.stderr.includes('rwa routes reads Next.js, SvelteKit, React (web) routes'), r.stderr);
   });
 });
 describe('React Router 7 flatRoutes()', () => {
@@ -542,7 +542,9 @@ describe('bracket params (shared by the file-based adapters)', () => {
       { name: 'lang', kind: 'optional' },
       { name: 'path', kind: 'optional-catch-all' },
     ]);
-    assert.deepEqual(bracketParams('/items/[id=integer]'), [{ name: 'id', kind: 'dynamic', matcher: 'integer' }]);
+    assert.deepEqual(bracketParams('/items/[id=integer]'), [
+      { name: 'id', kind: 'dynamic', matcher: 'integer' },
+    ]);
     assert.deepEqual(bracketParams('/files/[...]'), [{ name: '_', kind: 'catch-all' }]);
     assert.deepEqual(bracketParams('/u/user-[a]-[b]'), [
       { name: 'a', kind: 'dynamic' },
@@ -551,7 +553,10 @@ describe('bracket params (shared by the file-based adapters)', () => {
   });
 
   it('templates every form without brackets left over', () => {
-    assert.equal(templateRoute('/[[lang]]/items/[id=integer]/[...rest]', 'openapi'), '/{lang}/items/{id}/{rest}');
+    assert.equal(
+      templateRoute('/[[lang]]/items/[id=integer]/[...rest]', 'openapi'),
+      '/{lang}/items/{id}/{rest}',
+    );
     assert.equal(templateRoute('/docs/[[...path]]', 'corpus'), '/docs/{{path}}');
   });
 });
@@ -597,7 +602,9 @@ describe('SvelteKit', () => {
     assert.deepEqual(page('/docs/[...path]')?.params, [{ name: 'path', kind: 'catch-all' }]);
     assert.deepEqual(page('/[[lang]]/contact')?.params, [{ name: 'lang', kind: 'optional' }]);
     assert.equal(page('/[[lang]]/contact')?.locale, true);
-    assert.deepEqual(page('/items/[id=integer]')?.params, [{ name: 'id', kind: 'dynamic', matcher: 'integer' }]);
+    assert.deepEqual(page('/items/[id=integer]')?.params, [
+      { name: 'id', kind: 'dynamic', matcher: 'integer' },
+    ]);
     assert.ok(page('/items/[id=integer]')?.tags.includes('param-matcher'));
     assert.equal(d.pages.find((p) => p.special)?.special, 'error');
   });
@@ -664,7 +671,9 @@ describe('SvelteKit', () => {
   });
 
   it('OpenAPI and requests exports template optional, matcher and catch-all params', () => {
-    const o = discoveryToOpenApi(d, 'fx') as { paths: Record<string, Record<string, { parameters?: unknown[] }>> };
+    const o = discoveryToOpenApi(d, 'fx') as {
+      paths: Record<string, Record<string, { parameters?: unknown[] }>>;
+    };
     assert.deepEqual(Object.keys(o.paths), [
       '/api/items',
       '/api/items/{id}',

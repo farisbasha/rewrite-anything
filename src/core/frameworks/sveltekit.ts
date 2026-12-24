@@ -20,7 +20,14 @@ import {
   uploadHits,
 } from './common.js';
 import { apiTags, appHandlerMethods } from './nextjs.js';
-import type { AdapterDetection, Capability, Discovery, Evidence, FrameworkAdapter, Rendering } from './types.js';
+import type {
+  AdapterDetection,
+  Capability,
+  Discovery,
+  Evidence,
+  FrameworkAdapter,
+  Rendering,
+} from './types.js';
 import {
   blankHtmlComments,
   bracketParams,
@@ -45,11 +52,18 @@ const EXTS = [...CODE_EXTS, '.svelte'];
 const JS = '(?:ts|js|mjs)';
 
 /** `+page@(app).svelte` -> { kind: 'page', reset: '(app)' }; anything that is not a route file -> undefined. */
-export function routeFile(
-  base: string,
-): { kind: 'page' | 'layout' | 'error' | 'server' | 'page-js' | 'layout-js'; server?: boolean; reset?: string } | undefined {
+export function routeFile(base: string):
+  | {
+      kind: 'page' | 'layout' | 'error' | 'server' | 'page-js' | 'layout-js';
+      server?: boolean;
+      reset?: string;
+    }
+  | undefined {
   let m = /^\+(page|layout)(?:@([^.]*))?\.svelte$/.exec(base);
-  if (m) return m[2] === undefined ? { kind: m[1] as 'page' | 'layout' } : { kind: m[1] as 'page' | 'layout', reset: m[2] };
+  if (m)
+    return m[2] === undefined
+      ? { kind: m[1] as 'page' | 'layout' }
+      : { kind: m[1] as 'page' | 'layout', reset: m[2] };
   if (base === '+error.svelte') return { kind: 'error' };
   m = new RegExp(`^\\+(page|layout)(\\.server)?\\.${JS}$`).exec(base);
   if (m) return { kind: m[1] === 'page' ? 'page-js' : 'layout-js', server: !!m[2] };
@@ -92,7 +106,9 @@ interface PageOptions {
 /** `export const prerender = true | 'auto' | false`, `ssr`, `csr` in a +page/+layout script. */
 function pageOptions(s: Src): PageOptions {
   const out: PageOptions = {};
-  for (const m of s.text.matchAll(/\bexport\s+const\s+(prerender|ssr|csr)\s*(?::\s*[\w']+\s*)?=\s*(true|false|'auto'|"auto")/g)) {
+  for (const m of s.text.matchAll(
+    /\bexport\s+const\s+(prerender|ssr|csr)\s*(?::\s*[\w']+\s*)?=\s*(true|false|'auto'|"auto")/g,
+  )) {
     const key = m[1] as keyof PageOptions;
     out[key] = { value: m[2] !== 'false', ev: s.ev(m.index ?? 0) };
   }
@@ -158,7 +174,9 @@ export const sveltekit: FrameworkAdapter = {
       byDir.set(dir, [...(byDir.get(dir) ?? []), { s, info }]);
     }
     const at = (dir: string, kind: Entry['info']['kind'], server?: boolean) =>
-      (byDir.get(dir) ?? []).find((e) => e.info.kind === kind && (server === undefined || !!e.info.server === server));
+      (byDir.get(dir) ?? []).find(
+        (e) => e.info.kind === kind && (server === undefined || !!e.info.server === server),
+      );
     const ancestors = (dir: string): string[] => {
       const segs = dir ? dir.split('/') : [];
       return ['', ...segs.map((_, i) => segs.slice(0, i + 1).join('/'))];
@@ -298,7 +316,9 @@ export const sveltekit: FrameworkAdapter = {
     }
 
     // ---- components: .svelte files that are not route files
-    d.components.total = srcs.filter((s) => s.rel.endsWith('.svelte') && !path.posix.basename(s.rel).startsWith('+')).length;
+    d.components.total = srcs.filter(
+      (s) => s.rel.endsWith('.svelte') && !path.posix.basename(s.rel).startsWith('+'),
+    ).length;
 
     // ---- cross-cutting
     const scriptSrcs = srcs.filter((s) => !/\+server\.|hooks\.server\./.test(s.rel));
@@ -309,9 +329,12 @@ export const sveltekit: FrameworkAdapter = {
     d.heavyDeps = scanHeavyDeps(root, deps);
     d.clientApiCalls = scanClientApiCalls(scriptSrcs);
     d.env = mergeEnv(scanEnv(root, srcs), svelteEnv(srcs));
-    const intl = ['@inlang/paraglide-sveltekit', '@inlang/paraglide-js', 'sveltekit-i18n', 'svelte-i18n'].find(
-      (x) => deps[x],
-    );
+    const intl = [
+      '@inlang/paraglide-sveltekit',
+      '@inlang/paraglide-js',
+      'sveltekit-i18n',
+      'svelte-i18n',
+    ].find((x) => deps[x]);
     const loc = d.pages.find((p) => p.locale);
     if (intl) d.i18n = { kind: intl, evidence: [{ file: 'package.json', line: manifestLine(root, intl) }] };
     else if (loc) d.i18n = { kind: 'locale segment', evidence: [{ file: loc.file, line: 1 }] };
@@ -323,7 +346,9 @@ export const sveltekit: FrameworkAdapter = {
 function svelteEnv(srcs: Src[]): { name: string; public: boolean; ev: Evidence }[] {
   const out: { name: string; public: boolean; ev: Evidence }[] = [];
   for (const s of srcs) {
-    for (const m of s.text.matchAll(/\bimport\s*\{([^}]*)\}\s*from\s*['"]\$env\/static\/(private|public)['"]/g)) {
+    for (const m of s.text.matchAll(
+      /\bimport\s*\{([^}]*)\}\s*from\s*['"]\$env\/static\/(private|public)['"]/g,
+    )) {
       const base = (m.index ?? 0) + m[0].indexOf(m[1]);
       for (const part of m[1].matchAll(/([A-Za-z_][A-Za-z0-9_]*)(?:\s+as\s+\w+)?/g))
         out.push({ name: part[1], public: m[2] === 'public', ev: s.ev(base + (part.index ?? 0)) });

@@ -247,7 +247,13 @@ export function bracketParams(route: string): Param[] {
   for (const m of route.matchAll(BRACKET_PARAM)) {
     const raw = m[1] ?? m[2] ?? m[3] ?? m[4] ?? '';
     const kind: Param['kind'] =
-      m[1] !== undefined ? 'optional-catch-all' : m[2] !== undefined ? 'optional' : m[3] !== undefined ? 'catch-all' : 'dynamic';
+      m[1] !== undefined
+        ? 'optional-catch-all'
+        : m[2] !== undefined
+          ? 'optional'
+          : m[3] !== undefined
+            ? 'catch-all'
+            : 'dynamic';
     const eq = raw.indexOf('=');
     const p: Param = { name: (eq < 0 ? raw : raw.slice(0, eq)) || '_', kind };
     if (eq >= 0) p.matcher = raw.slice(eq + 1);

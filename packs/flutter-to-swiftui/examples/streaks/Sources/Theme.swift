@@ -119,14 +119,17 @@ struct Txt: View {
     var weight: Int?
     var strike: Color?
     var lines: Int?
+    /// A text that is its own accessibility element (not inside a labelled card): its frame is the line box, as Flutter's text node is.
+    var element: Bool
 
-    init(_ text: String, _ role: Role, _ color: Color, weight: Int? = nil, strike: Color? = nil, lines: Int? = nil) {
+    init(_ text: String, _ role: Role, _ color: Color, weight: Int? = nil, strike: Color? = nil, lines: Int? = nil, element: Bool = false) {
         self.text = text
         self.role = role
         self.color = color
         self.weight = weight
         self.strike = strike
         self.lines = lines
+        self.element = element
     }
 
     var body: some View {
@@ -141,9 +144,9 @@ struct Txt: View {
             .truncationMode(.tail)
             .lineSpacing(role.line - natural)
             .padding(.vertical, pad)
-            // the element's frame is the line box, as Flutter's text node is (the even-leading padding included), not the glyphs.
-            // (An accessibilityElement(children: .combine) here kept the glyph frame and let texts escape their cards' labels.)
-            .contentShape(.accessibility, Rectangle())
+            // a standalone text's element frame is the line box (the even-leading padding included), not the glyphs. Only there: on
+            // every text this exposed the texts inside labelled cards and moved the switches' frames to their tiles (run 51534820474).
+            .lineBoxElement(element)
             .fixedSize(horizontal: false, vertical: true)
             .overlay(alignment: .topLeading) {
                 if let strike {
@@ -296,5 +299,12 @@ enum SVGPath {
             p.addCurve(to: pt(c2, s2), control1: pt(c1 - k * s1, s1 + k * c1), control2: pt(c2 + k * s2, s2 - k * c2))
             t += step
         }
+    }
+}
+
+extension View {
+    /// The accessibility frame over this view's whole box (a standalone text's line box, a field's decorated box).
+    @ViewBuilder func lineBoxElement(_ on: Bool) -> some View {
+        if on { contentShape(.accessibility, Rectangle()) } else { self }
     }
 }

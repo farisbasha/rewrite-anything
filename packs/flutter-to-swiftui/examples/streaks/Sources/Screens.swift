@@ -236,7 +236,7 @@ struct HabitScreen: View {
                                     let d = start.adding(i)
                                     VStack(spacing: 0) {
                                         Txt(weekdayLetter(d), .labelMedium, C.onSurfaceVariant).accessibilityHidden(true)
-                                        CheckCircle(checked: store.isDone(habit, d), color: habit.color, enabled: !store.isFuture(d)) { store.toggle(habit, d) }
+                                        CheckCircle(checked: store.isDone(habit, d), color: habit.color, enabled: !store.isFuture(d), width: min(34, (393 - 76) / 7 - 12)) { store.toggle(habit, d) }
                                     }
                                     .frame(maxWidth: .infinity)
                                 }
@@ -296,17 +296,17 @@ struct NewHabitSheet: View {
 
     private var form: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Txt("New habit", .headlineSmall, C.onSurface)
+            Txt("New habit", .headlineSmall, C.onSurface, element: true)
             Spacer().frame(height: 16)
             NameField(value: $name, error: error) { save() }
             Spacer().frame(height: 18)
-            Txt("Icon", .titleSmall, C.onSurface)
+            Txt("Icon", .titleSmall, C.onSurface, element: true)
             Spacer().frame(height: 8)
             Flow(spacing: 8, runSpacing: 8) {
                 ForEach(HabitIcon.allCases, id: \.self) { h in Chip(label: h.label, icon: h.icon, selected: h == icon) { icon = h } }
             }
             Spacer().frame(height: 18)
-            Txt("Color", .titleSmall, C.onSurface)
+            Txt("Color", .titleSmall, C.onSurface, element: true)
             Spacer().frame(height: 8)
             HStack(spacing: 12) {
                 ForEach(palette.indices, id: \.self) { i in
@@ -319,7 +319,7 @@ struct NewHabitSheet: View {
                 }
             }
             Spacer().frame(height: 18)
-            Txt("Goal", .titleSmall, C.onSurface)
+            Txt("Goal", .titleSmall, C.onSurface, element: true)
             Spacer().frame(height: 8)
             Segmented(options: [(3, "3 days"), (5, "5 days"), (7, "Every day")], value: goal) { goal = $0 }
             Spacer().frame(height: 24)
@@ -386,7 +386,9 @@ private struct NameField: View {
                     .accessibilityHidden(true)
             }
             .frame(height: 56)
-            // Flutter's text field node is the whole decorated box (353 x 56), not the editable line inside it
+            // Flutter's text field node is the whole decorated box (353 x 56), not the editable line inside it; combined alone, the
+            // floating label above the box made the frame 63 pt tall (run 51534820474)
+            .lineBoxElement(true)
             .accessibilityElement(children: .combine)
             if let error { Txt(error, .bodySmall, C.error).padding(.leading, 16).padding(.top, 4) }
         }

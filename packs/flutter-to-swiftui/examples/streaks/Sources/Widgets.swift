@@ -63,6 +63,9 @@ struct StatTile: View {
 /// (FlutterSwitchSemanticsObject: toggle traits, value 1 or 0; packs/flutter-to-expo/mappings/ios-widgets.md, rule 3).
 struct CheckCircle: View {
     let checked: Bool, color: Color, enabled: Bool
+    /// Container(width: 34) in a slot narrower than 46 pt is clamped to the slot minus the padding, and BoxShape.circle draws the
+    /// shortest side (the week row: 317 / 7 = 45.3 pt slots, so 33.3 pt circles, centred in the 34 pt height)
+    var width: CGFloat = 34
     let onTap: () -> Void
     var body: some View {
         ZStack {
@@ -70,9 +73,7 @@ struct CheckCircle: View {
             Circle().strokeBorder(checked ? color : C.outlineVariant, lineWidth: 2)
             if checked { Icon("check_rounded", .white, size: 20) }
         }
-        // Container(width: 34) in a slot narrower than 46 (the week row: 317 / 7 = 45.3 pt) is clamped to the slot minus the padding,
-        // and BoxShape.circle draws the shortest side: a 33.3 pt circle, centred in the 34 pt height
-        .frame(minWidth: 0, idealWidth: 34, maxWidth: 34, minHeight: 34, maxHeight: 34)
+        .frame(width: width, height: 34)
         .padding(6)
         .contentShape(Rectangle())
         .onTapGesture { if enabled { onTap() } }
@@ -86,7 +87,7 @@ struct CheckCircle: View {
 struct LargeAppBar: View {
     let top: CGFloat, title: String
     var body: some View {
-        Txt(title, .headlineMedium, C.onSurface)
+        Txt(title, .headlineMedium, C.onSurface, element: true)
             .padding(.leading, 16)
             .padding(.bottom, 28)
             .frame(maxWidth: .infinity, minHeight: top + 152, maxHeight: top + 152, alignment: .bottomLeading)

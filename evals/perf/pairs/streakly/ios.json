@@ -1,0 +1,4 @@
+[
+  { "label": "expo", "bundleId": "dev.rewriteanything.gate.streakly", "app": "original/Streakly.app" },
+  { "label": "swiftui", "bundleId": "dev.rewriteanything.streakly.native", "app": "port/StreaklyNative.app" }
+]

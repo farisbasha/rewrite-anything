@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import type { Freshness } from '../ledger/freshness.js';
-import { type Ledger, loadLedgerFor } from '../ledger/ledger.js';
+import { type Ledger, type LedgerCopyInfo, loadLedgerFor } from '../ledger/ledger.js';
 import { checkPack, isShipped, type PackCheckResult } from './check.js';
 import { listPackDirs, type PackMode, type PackSide, type PackStatus } from './manifest.js';
 
@@ -232,7 +232,18 @@ or [write the pack](docs/packs/WRITING-A-PACK.md).
 }
 
 /** Small JSON index that ships in the npm package (metadata only, no pack content). */
-export function renderIndex(entries: CatalogEntry[]): string {
+/** The ledger copy as the `--json` outputs show it. */
+export const ledgerField = (l: LedgerCopyInfo) => ({
+  source: l.source,
+  pulledAt: l.pulledAt,
+  ageDays: l.ageDays,
+  commit: l.commit,
+  stale: l.stale,
+  notice: l.notice,
+});
+
+/** The pack index (JSON). `ledger`, when given, is added as a top-level field (the CLI's `--json`; never in the shipped index). */
+export function renderIndex(entries: CatalogEntry[], ledger?: LedgerCopyInfo): string {
   const packs = entries.map((e) => ({
     id: e.id,
     title: e.title,
@@ -244,7 +255,7 @@ export function renderIndex(entries: CatalogEntry[]): string {
     maintainers: e.maintainers,
     url: `${REPO_URL}/tree/main/${e.path}`,
   }));
-  return `${JSON.stringify({ schema: INDEX_SCHEMA, packs }, null, 2)}\n`;
+  return `${JSON.stringify(ledger ? { schema: INDEX_SCHEMA, ledger: ledgerField(ledger), packs } : { schema: INDEX_SCHEMA, packs }, null, 2)}\n`;
 }
 
 export interface PackIndexEntry {

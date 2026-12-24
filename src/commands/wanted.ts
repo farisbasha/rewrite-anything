@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 
 import type { Values } from '../cli-options.js';
-import { loadLedgerFor } from '../core/ledger/ledger.js';
+import { ledgerCopyInfo, loadLedgerFor } from '../core/ledger/ledger.js';
 import { buildCatalog } from '../core/packs/catalog.js';
 import { findPacksRoot } from '../core/packs/manifest.js';
 import {
@@ -55,6 +55,10 @@ export function cmdWanted(values: Values, _rest: string[]): number {
   const proof = oneOf('proof', values.proof, Object.keys(PROOF_MODES));
   const status = oneOf('status', values.status, WANTED_STATUSES);
   const ledger = loadLedgerFor(root, values.ledger);
+  if (ledger.root) {
+    const copy = ledgerCopyInfo(root, values.ledger);
+    if (copy.notice) console.error(c.yellow(`note: ${copy.notice}`));
+  }
   const rows = wantedRows(file, buildCatalog(root, { ledger }), new Date()).filter(
     (r) =>
       (!category || r.category === category) &&

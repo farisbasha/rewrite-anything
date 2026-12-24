@@ -99,6 +99,8 @@ ${Object.entries(NOT_BEHAVIOUR).map(([k, v]) => `| ${k} | ${esc(v)} |`).join('\n
   API proof (see the pull request that introduced this comparison).
 - A header only a request can reveal (a CORS preflight, a 405, a 415) is compared only when the corpus or the probes send
   that request.
+- The presence check (a header the original sends on every response) leaves out every not-compared name, so a port that
+  drops \`ETag\`, \`Last-Modified\` or a request id header on every response is not caught.
 `;
 const files = {
   'docs/trust/comparator-api-headers.json': `${JSON.stringify(doc, null, 2)}\n`,

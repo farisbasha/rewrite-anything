@@ -54,6 +54,13 @@ export interface Determinism {
    * `animate`): with a frozen clock they never end and the capture shows a state no person sees.
    */
   clock?: 'frozen' | 'running';
+  /**
+   * `wait` (default): a capture waits for the page's own timeouts of up to `TIMER_WAIT_MS`, so a toast that removes itself is gone on
+   * both sides (a native capture cannot be taken inside such a timer). `no-wait`: they are not tracked, and a capture is taken
+   * `settle`'s two frames and 120 ms after the action, inside them: for a flow whose two sides are both captured by this driver,
+   * where both are captured as fast, so a toast or flash message is compared. A native counterpart keeps `wait`.
+   */
+  timeouts?: 'wait' | 'no-wait';
 }
 
 export const DEFAULT_DETERMINISM: Determinism = {
@@ -91,7 +98,7 @@ export const determinismScript = (d: Determinism): string => `(() => {
   // Timeouts of up to TIMER_WAIT_MS that the page sets (a toast removed after 3.2 s) are tracked, so \`settle\` waits for them: a native
   // capture cannot be taken inside such a timer, so both sides are captured after it. setInterval and longer timeouts are not waited for.
   const realSet = window.setTimeout, realClear = window.clearTimeout;
-  if (typeof realSet === 'function') {
+  if (typeof realSet === 'function' && ${JSON.stringify(d.timeouts !== 'no-wait')}) {
     const due = new Map();
     window.setTimeout = function (fn, ms, ...args) {
       const delay = Number(ms) || 0;

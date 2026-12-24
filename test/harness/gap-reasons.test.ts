@@ -22,12 +22,17 @@ describe('every unmapped entry carries its reason', () => {
       fs.cpSync(risky, path.join(p.root, 'mobile'), { recursive: true });
       p.write(
         '.rewrite-anything/detect.json',
-        JSON.stringify({ notes: ['stopped after 1500 folders: point rwa detect at a sub-folder for the rest'] }),
+        JSON.stringify({
+          notes: ['stopped after 1500 folders: point rwa detect at a sub-folder for the rest'],
+        }),
       );
       const df = path.join(p.root, '.rewrite-anything/discovery.json');
       const d = JSON.parse(fs.readFileSync(df, 'utf8'));
       d.stacks.push({ dir: 'mobile', frameworkId: 'expo', surface: { screens: [] } });
-      d.unknowns = [{ question: 'Where do the users come from?', blocks: 'prove' }, { question: 'Who owns it?' }];
+      d.unknowns = [
+        { question: 'Where do the users come from?', blocks: 'prove' },
+        { question: 'Who owns it?' },
+      ];
       fs.writeFileSync(df, JSON.stringify(d));
       const pf = path.join(p.root, '.rewrite-anything/plan.json');
       const plan = JSON.parse(fs.readFileSync(pf, 'utf8'));

@@ -159,4 +159,20 @@ probes and the access matrix. The RealWorld corpora of the other backend proofs 
 
 ## Amendments
 
-<!-- Empty until the port starts. Each change after that: date, what changed, why. Never change a criterion to fit a result. -->
+<!-- Each change: date, what changed, why. Never change a criterion to fit a result. -->
+
+All three are made after the scout and before the first port commit; none changes a pass criterion or a prediction.
+
+1. 24 Dec 2026, rig. The first scout (original on both sides, run 51447705164) never started a server: the fixed clock
+   replaced `Date` with a subclass, and Mongoose, which the application loads even on PostgreSQL, refuses a schema type
+   whose function name is not `Date`. `rig/clock.cjs` now keeps the real `Date` behind a Proxy (same fixed instant for
+   `Date.now()`, `new Date()` and `Date()`). The second scout (run 51449244859) is clean: 365/365 items, 0 findings,
+   noise 0/342.
+2. 24 Dec 2026, corpus. Two requests added before the port: `admin/delete-07b-bob-refresh` and
+   `admin/delete-09b-cy-refresh-after` (refresh with the token of a user deleted by the admin, and of a user who deleted
+   themselves). Why: the original's session read joins the eager user with the user's own `deletedAt IS NULL` in the ON
+   clause, so the session comes back with no user and the refresh fails with 500; a port that loads the session's user
+   without that condition answers 401. The original answers 500 to both in the second scout.
+3. 24 Dec 2026, wording. "Not compared" says each `save()` is its own statement. It is not: TypeORM wraps every
+   `save()` in `START TRANSACTION` ... `COMMIT` (its select of the stored row and the write). Nothing in the application
+   asks for a transaction, and a single-statement write leaves the same rows, so nothing compared changes.

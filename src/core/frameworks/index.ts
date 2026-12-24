@@ -25,8 +25,8 @@ export function findAdapter(id: string): FrameworkAdapter | undefined {
  */
 export const ROUTE_READERS: Readonly<Record<string, string>> = {
   nextjs: 'nextjs',
-  'react-web': 'react-web',
   sveltekit: 'sveltekit',
+  'react-web': 'react-web',
 };
 
 /**

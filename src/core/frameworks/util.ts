@@ -237,14 +237,15 @@ export const slugify = (s: string): string =>
     .toLowerCase() || 'root';
 
 /**
- * Bracket params of a file-based route, in every syntax the adapters read: `[x]`, `[...x]`, `[[...x]]`, `[[x]]`
- * (one optional segment), `[x=matcher]` (SvelteKit) and a bare `[...]` (Nitro, param `_`).
+ * Bracket params of a file-based route: `[x]`, `[...x]`, `[[...x]]`, `[[x]]` (one optional segment), `[x=matcher]`
+ * (SvelteKit) and a bare `[...]` (param `_`). A new regex each call, so callers never share `lastIndex`.
  */
-export const BRACKET_PARAM = /\[\[\.\.\.([^\]]+)\]\]|\[\[([^\]]+)\]\]|\[\.\.\.([^\]]*)\]|\[([^\]]+)\]/g;
+export const bracketParamRe = (): RegExp =>
+  /\[\[\.\.\.([^\]]+)\]\]|\[\[([^\]]+)\]\]|\[\.\.\.([^\]]*)\]|\[([^\]]+)\]/g;
 
 export function bracketParams(route: string): Param[] {
   const out: Param[] = [];
-  for (const m of route.matchAll(BRACKET_PARAM)) {
+  for (const m of route.matchAll(bracketParamRe())) {
     const raw = m[1] ?? m[2] ?? m[3] ?? m[4] ?? '';
     const kind: Param['kind'] =
       m[1] !== undefined
@@ -260,6 +261,45 @@ export function bracketParams(route: string): Param[] {
     out.push(p);
   }
   return out;
+}
+
+/** Test, story and mock files (`x.test.ts`, `__tests__/`, `e2e/`, ...), which are not app code. */
+export const isTestFile = (rel: string): boolean => TEST_FILE.test(rel);
+
+/**
+ * Every file below `root/sub` with one of `exts`, sorted, as paths relative to `root`. Unlike `listFiles` it keeps
+ * every folder (`.well-known`, `build`, `ios`, `e2e`, ...) except `node_modules`, because in a routes folder a folder
+ * name is a URL. Bounded like `listFiles`; folders it cannot list go to `skipped`.
+ */
+export function listTree(
+  root: string,
+  sub: string,
+  exts: string[],
+  limit = 8000,
+  skipped?: string[],
+): string[] {
+  const out: string[] = [];
+  const stack = [path.join(root, sub)];
+  while (stack.length && out.length < limit) {
+    const dir = stack.pop() as string;
+    let entries: fs.Dirent[];
+    try {
+      entries = fs.readdirSync(dir, { withFileTypes: true });
+    } catch {
+      if (dir !== path.join(root, sub))
+        skipped?.push(`${path.relative(root, dir).split(path.sep).join('/')}/`);
+      continue;
+    }
+    for (const e of entries) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) {
+        if (e.name !== 'node_modules') stack.push(p);
+      } else if (e.isFile() && exts.some((x) => e.name.endsWith(x)))
+        out.push(path.relative(root, p).split(path.sep).join('/'));
+    }
+  }
+  if (out.length >= limit && stack.length) skipped?.push(`${STOPPED}${limit}`);
+  return out.sort().slice(0, limit);
 }
 
 /** Blanks `<!-- -->` comments in a component file (Svelte, Vue), keeping every offset and newline. */

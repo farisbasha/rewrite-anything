@@ -26,6 +26,7 @@ import type {
   Discovery,
   Evidence,
   FrameworkAdapter,
+  Param,
   Rendering,
 } from './types.js';
 import {
@@ -33,7 +34,9 @@ import {
   bracketParams,
   CODE_EXTS,
   dedupeEvidence,
+  isTestFile,
   listFiles,
+  listTree,
   loadSources,
   manifestLine,
   Src,
@@ -71,11 +74,45 @@ export function routeFile(base: string):
   return undefined;
 }
 
-/** Route of a folder below the routes root: `(group)` folders removed, everything else kept as written. */
+/** Characters that stay percent-encoded after an escape is decoded (they mean something in a route). */
+const KEEP_ENCODED = new Set(['[', ']', '%', '#', '?', '/']);
+
+/** `[x+3a]` (hex) and `[u+1f600]` / `[u+d83d-de00]` (code points) -> the character, as SvelteKit decodes them. */
+export function decodeEscapes(seg: string): string {
+  return seg.replace(/\[(x|u)\+([0-9a-fA-F]+(?:-[0-9a-fA-F]+)*)\]/g, (m, kind: string, hex: string) => {
+    if (kind === 'x' && hex.includes('-')) return m;
+    let ch: string;
+    try {
+      const codes = hex.split('-').map((h) => Number.parseInt(h, 16));
+      ch = kind === 'x' ? String.fromCharCode(codes[0]) : String.fromCharCode(...codes);
+      if (kind === 'u' && codes.length === 1 && codes[0] > 0xffff) ch = String.fromCodePoint(codes[0]);
+    } catch {
+      return m;
+    }
+    return [...ch].map((c) => (KEEP_ENCODED.has(c) ? encodeURIComponent(c) : c)).join('');
+  });
+}
+
+/**
+ * Route of a folder below the routes root: `(group)` folders removed, `[x+nn]` / `[u+nnnn]` escapes decoded,
+ * everything else kept as written.
+ */
 export function routeOfDir(dir: string): string {
   const segs = dir ? dir.split('/').filter((s) => !/^\(.*\)$/.test(s)) : [];
-  return `/${segs.join('/')}`;
+  return `/${segs.map(decodeEscapes).join('/')}`;
 }
+
+/** Params of a SvelteKit route: `[...rest]` also matches zero segments, so it is an optional catch-all. */
+export function svelteParams(route: string): Param[] {
+  return bracketParams(route).map((p) => (p.kind === 'catch-all' ? { ...p, kind: 'optional-catch-all' } : p));
+}
+
+/** Route with param names and matchers removed, so `/[id=integer]` and `/[slug]` compare equal. */
+const routeShape = (route: string): string =>
+  route
+    .replace(/\[\[\.\.\.[^\]]*\]\]|\[\.\.\.[^\]]*\]/g, '[...]')
+    .replace(/\[\[[^\]]*\]\]/g, '[[]]')
+    .replace(/\[[^\].]*\]/g, '[]');
 
 /** The routes folder: literal `kit.files.routes` in svelte.config, else `src/routes`. */
 function routesDir(root: string): { dir: string; warning?: string } {
@@ -122,7 +159,7 @@ const hasExport = (s: Src, name: string): number | undefined => {
   return m ? m.index : undefined;
 };
 
-const SVELTE_AUTH = /\blocals\.(?:user|session|auth|getSession|safeGetSession)\b|\bcookies\.get\s*\(/;
+const SVELTE_AUTH = /\blocals\.(?:user|session|auth|getSession|safeGetSession)\b/;
 
 export const sveltekit: FrameworkAdapter = {
   apiVersion: 1,
@@ -154,7 +191,13 @@ export const sveltekit: FrameworkAdapter = {
     if (!isDir) d.warnings.push(`No ${rd.dir}/ folder found.`);
 
     const unread: string[] = [];
-    const srcs = loadSources(root, listFiles(root, EXTS, undefined, unread), unread).map((s) =>
+    // the routes folder is listed in full (`.well-known`, `build`, `ios`, `e2e` are URLs there); test files count
+    // only when they are not `+` route files
+    const routeRels = listTree(root, rd.dir, EXTS, undefined, unread).filter(
+      (r) => path.posix.basename(r).startsWith('+') || !isTestFile(r),
+    );
+    const rels = [...new Set([...listFiles(root, EXTS, undefined, unread), ...routeRels])].sort();
+    const srcs = loadSources(root, rels, unread).map((s) =>
       s.rel.endsWith('.svelte') ? new Src(s.rel, blankHtmlComments(s.raw)) : s,
     );
     const unreadNote = unreadWarning(unread);
@@ -196,10 +239,10 @@ export const sveltekit: FrameworkAdapter = {
       let i = reset === undefined ? anc.length - 1 : find(anc.length - 1, reset, where);
       while (i >= 0) {
         const lay = at(anc[i], 'layout');
-        if (lay) {
+        if (lay || at(anc[i], 'layout-js')) {
           out.unshift(anc[i]);
           // `+layout@x.svelte`: its parent is the layout of folder x (the root layout for `@`)
-          if (lay.info.reset !== undefined && i > 0) {
+          if (lay && lay.info.reset !== undefined && i > 0) {
             i = find(i - 1, lay.info.reset, lay.s.rel);
             continue;
           }
@@ -213,7 +256,7 @@ export const sveltekit: FrameworkAdapter = {
     const orphanPageJs: string[] = [];
     for (const dir of dirs) {
       const route = routeOfDir(dir);
-      const params = bracketParams(route);
+      const params = svelteParams(route);
       const page = at(dir, 'page');
       const pageJs = at(dir, 'page-js', false);
       const pageServer = at(dir, 'page-js', true);
@@ -250,7 +293,7 @@ export const sveltekit: FrameworkAdapter = {
           params,
           rendering,
           runtime: rt?.runtime ?? 'unknown',
-          layouts: lays.map((l) => (at(l, 'layout') as Entry).s.rel),
+          layouts: lays.map((l) => at(l, 'layout')?.s.rel).filter((x): x is string => !!x),
           locale: /^\[{1,2}(?:lang|locale)(?:=\w+)?\]{1,2}$/.test(first) || undefined,
           dataFns: dataFns.length ? dataFns.sort() : undefined,
           tags: tags.sort(),
@@ -282,8 +325,10 @@ export const sveltekit: FrameworkAdapter = {
         const found = appHandlerMethods(s);
         const fallback = hasExport(s, 'fallback');
         const methods = found.length ? found : [{ method: 'ANY', line: s.lineAt(fallback ?? 0) }];
-        const tags = apiTags(s);
+        const tags = apiTags(s).filter((t) => t !== 'next-auth');
         if (fallback !== undefined) tags.push('fallback');
+        // other verbs than the ones listed reach `fallback`
+        if (fallback !== undefined && found.length) tags.push('fallback-other-verbs');
         if (page) tags.push('content-negotiation');
         if (!found.length && fallback === undefined)
           d.warnings.push(`${s.rel} exports no request handler that could be read; listed as ANY.`);
@@ -303,13 +348,26 @@ export const sveltekit: FrameworkAdapter = {
         });
       }
     }
+    for (const [kind, list] of [
+      ['page', d.pages.filter((p) => !p.special)],
+      ['endpoint', d.apiRoutes],
+    ] as const) {
+      const byShape = new Map<string, string[]>();
+      for (const r of list)
+        byShape.set(routeShape(r.route), [...(byShape.get(routeShape(r.route)) ?? []), r.file]);
+      for (const files of byShape.values())
+        if (files.length > 1)
+          d.warnings.push(
+            `${files.length} ${kind} files give the same route shape: ${files.join(', ')}. SvelteKit picks one by its sorting rules (or fails the build when they are equal).`,
+          );
+    }
     if (orphanPageJs.length)
       d.warnings.push(
         `${orphanPageJs.length} folder(s) have +page.ts/+page.server.ts but no +page.svelte, so they are not listed as pages: ${orphanPageJs.join(', ')}.`,
       );
 
     // ---- hooks (server middleware: every request goes through `handle`)
-    for (const f of ['src/hooks.server.ts', 'src/hooks.server.js']) {
+    for (const f of ['src/hooks.server.ts', 'src/hooks.server.js', 'src/hooks.server.mjs']) {
       const s = srcs.find((x) => x.rel === f);
       const at2 = s && hasExport(s, 'handle');
       if (s && at2 !== undefined) d.middleware.push({ ...s.ev(at2), matcher: [], runtime: 'unknown' });
@@ -321,7 +379,8 @@ export const sveltekit: FrameworkAdapter = {
     ).length;
 
     // ---- cross-cutting
-    const scriptSrcs = srcs.filter((s) => !/\+server\.|hooks\.server\./.test(s.rel));
+    // front-end code only: not endpoints, hooks, `.server` modules or `$lib/server`
+    const scriptSrcs = srcs.filter((s) => !/\+server\.|\.server\.|(^|\/)src\/lib\/server\//.test(s.rel));
     d.dataLayer = scanDataLayer(root, codeSrcs, deps);
     d.auth = scanAuth(root, codeSrcs, deps);
     d.caching = scanCaching(codeSrcs).concat(svelteCaching(codeSrcs));
@@ -353,10 +412,14 @@ function svelteEnv(srcs: Src[]): { name: string; public: boolean; ev: Evidence }
       for (const part of m[1].matchAll(/([A-Za-z_][A-Za-z0-9_]*)(?:\s+as\s+\w+)?/g))
         out.push({ name: part[1], public: m[2] === 'public', ev: s.ev(base + (part.index ?? 0)) });
     }
-    const dyn = /\bimport\s*\{\s*env\s*\}\s*from\s*['"]\$env\/dynamic\/(private|public)['"]/.exec(s.text);
-    if (dyn)
-      for (const m of s.text.matchAll(/\benv\.([A-Za-z_][A-Za-z0-9_]*)/g))
-        out.push({ name: m[1], public: dyn[1] === 'public', ev: s.ev(m.index ?? 0) });
+    for (const dyn of s.text.matchAll(
+      /\bimport\s*\{\s*env(?:\s+as\s+([A-Za-z_$][\w$]*))?\s*\}\s*from\s*['"]\$env\/dynamic\/(private|public)['"]/g,
+    )) {
+      const local = (dyn[1] ?? 'env').replace(/\$/g, '\\$');
+      // `env.X` on the imported binding, never `process.env.X` or `foo.env.X`
+      for (const m of s.text.matchAll(new RegExp(`(?<![\\w$.])${local}\\.([A-Za-z_][A-Za-z0-9_]*)`, 'g')))
+        out.push({ name: m[1], public: dyn[2] === 'public', ev: s.ev(m.index ?? 0) });
+    }
   }
   return out;
 }

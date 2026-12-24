@@ -1,6 +1,6 @@
 # Framework discovery: `rwa routes` and `rwa assess` for web apps
 
-`rwa routes` reads a Next.js, React web or SvelteKit project (`rwa assess` covers Next.js and React web) and list what is in it: pages, API routes
+`rwa routes` reads a Next.js, SvelteKit or React web project (`rwa assess` covers Next.js and React web) and lists what is in it: pages, API routes
 (per HTTP verb), server actions, middleware, data layer, auth, caching, environment variables and uploads.
 Everything is **static analysis**: files are read, nothing is installed, built or run, and no project code
 is executed. Every item carries `file:line` evidence, and the output is deterministic (sorted, relative
@@ -12,7 +12,7 @@ rwa routes [dir]                                  the discovery as text
 rwa routes [dir] --json                           the full discovery (schema rewrite-anything/routes@0)
 rwa routes [dir] --openapi                        OpenAPI 3.0 skeleton of the API routes
 rwa routes [dir] --requests                       a { "kind": "requests" } corpus entry for API mode
-rwa routes [dir] --framework nextjs|react-web|sveltekit   skip auto-detection
+rwa routes [dir] --framework nextjs|sveltekit|react-web   skip auto-detection
 ```
 
 ## What is detected
@@ -27,20 +27,29 @@ rwa routes [dir] --framework nextjs|react-web|sveltekit   skip auto-detection
 ### SvelteKit (`sveltekit`)
 
 Detected from `@sveltejs/kit` in `package.json`. Routes come from `src/routes` (or a plain-string `kit.files.routes` in
-`svelte.config.js`; anything else is a warning and `src/routes` is read).
+`svelte.config.js`; anything else is a warning and `src/routes` is read). The routes folder is read in full: folders that
+other readers skip (`.well-known`, `build`, `ios`, `e2e`, ...) are URLs there. Only non-`+` test files are left out.
 
 | | What is read |
 | --- | --- |
-| Pages | every `+page.svelte`; `(group)` folders are dropped from the URL; `[slug]` (dynamic), `[...rest]` (catch-all), `[[lang]]` (`optional`), `[id=integer]` (param with `matcher: "integer"`, tag `param-matcher`); `[lang]`/`[locale]` first segment marks `locale` |
+| Pages | every `+page.svelte`; `(group)` folders are dropped from the URL; `[x+nn]` / `[u+nnnn]` escapes are decoded (`[x+3a]-[x+29]` is `:-)`; `[ ] % # ? /` stay percent-encoded); `[slug]` (dynamic), `[...rest]` (`optional-catch-all`: in SvelteKit it also matches zero segments), `[[lang]]` (`optional`), `[id=integer]` (param with `matcher: "integer"`, tag `param-matcher`), matchers on optional and rest params too; a `[lang]`/`[locale]` first segment marks `locale` |
 | Layouts | `+layout.svelte` of every parent folder, `(group)` folders included, outermost first; `+page@x.svelte` and `+layout@x.svelte` resets (`@` = root layout) cut the chain; a reset naming no parent folder is a warning |
-| Rendering | `ssr` by default; `export const prerender = true` or `'auto'` in the page or a layout that applies gives `ssg`; `export const ssr = false` gives `client`; `csr = false` adds tag `no-csr`. The nearest file wins |
+| Rendering | `ssr` by default; `export const prerender = true` or `'auto'` in the page or a layout that applies gives `ssg`; `export const ssr = false` gives `client`; `csr = false` adds tag `no-csr`. Options come from every layout folder on the chain, also one with only a `+layout.ts` / `+layout.server.ts`. The nearest file wins |
 | Data | `dataFns`: `load` (`+page.ts`), `server-load` (`+page.server.ts`), `actions` (form actions) |
-| API | `+server.ts`/`.js`: verbs from `export function GET`, `export const POST = ...`, `export { handler as PUT }`; commented-out exports do not count. Only `export const fallback` gives `ANY` (`methodsDetected: false`, tag `fallback`); a `+server` next to a `+page.svelte` gets tag `content-negotiation` |
-| Server side | `src/hooks.server.ts` `handle` is listed as middleware (every request, matcher empty); `export const config = { runtime: 'edge' }` as a runtime hint |
-| Cross-cutting | the shared scanners (data layer, auth, uploads, heavy packages, literal `fetch` URLs in `.svelte` and `src/lib`) plus `$env/static/private\|public` imports and `env.X` after an `$env/dynamic/*` import; `prerender` and `setHeaders({ 'cache-control' })` under caching; Paraglide / `svelte-i18n` / `sveltekit-i18n` as i18n |
+| API | `+server.ts`/`.js`: verbs from `export function GET`, `export const POST = ...`, `export { handler as PUT }`; commented-out exports do not count. `export const fallback` alone gives `ANY` (`methodsDetected: false`, tag `fallback`); next to named verbs it adds tags `fallback` and `fallback-other-verbs` (other verbs reach it, they are not listed). A `+server` next to a `+page.svelte` gets tag `content-negotiation` |
+| Server side | `src/hooks.server.ts`/`.js`/`.mjs` `handle` is listed as middleware (every request, matcher empty); `export const config = { runtime: 'edge' }` as a runtime hint |
+| Cross-cutting | the shared scanners (data layer, auth, uploads, heavy packages; literal `fetch` URLs in front-end code, so not in `+server`, `.server` modules or `$lib/server`) plus `$env/static/private\|public` imports and `env.X` on an `$env/dynamic/*` import (also `env as e`); `prerender` and `setHeaders({ 'cache-control' })` under caching; Paraglide / `svelte-i18n` / `sveltekit-i18n` as i18n |
+| Warnings | two page files (or two endpoints) with the same route shape (`(a)/x` and `(b)/x`, `[id=integer]` and `[id]`); `+page.ts` without a `+page.svelte` |
 
-Not read: `+page.ts` without a `+page.svelte` (a warning lists them), `hooks.ts` reroute, `src/params` matcher bodies,
-server-only `handleFetch`, and `entries()` for prerendered dynamic pages. `rwa assess` has no SvelteKit rewrite paths yet.
+Not read: `hooks.ts` reroute, `kit.files.hooks`, `src/params` matcher bodies, server-only `handleFetch`, `entries()` for
+prerendered dynamic pages, `trailingSlash`, and mdsvex pages (`+page.svx`, `+page.md`). `rwa assess` has no SvelteKit
+rewrite paths yet.
+
+**In the exports** (`--openapi`, `--requests`), a route with `[[x]]` segments gives one path with each optional segment and
+one without (`/[[lang]]/about` is `/{lang}/about` and `/about`; up to 4 optional segments). `[[...x]]` (Next.js) stays one
+path. OpenAPI extensions: `x-rwa-source` (file:line), path params `x-rwa-catch-all`, `x-rwa-optional`, `x-rwa-matcher`,
+operations `x-rwa-methods-unknown`, `x-rwa-auth-hint`, `x-rwa-tags`, and a top-level `x-rwa-collisions` list when two
+routes give the same path and verb (the first is kept; `--requests` skips the second and says so).
 
 `rwa assess` turns that into:
 
@@ -107,8 +116,9 @@ Checklist:
 4. Every page, API route, server action and capability needs `file:line` evidence that points at a real line.
    Never execute, import or `require` project code. Only read files.
 5. Register it in `ADAPTERS` in `src/core/frameworks/index.ts` (more specific adapters first), and map the detector's
-   framework id to it in `ROUTE_READERS` (same file). Without that line only `--framework <id>` reaches it: auto-detection
-   and the `rwa next` gap check go through the detector registry.
+   framework id to it in `ROUTE_READERS` (same file). Without that line only `--framework <id>` reaches it: `rwa routes`
+   auto-detection (`pickAdapter`) and the plan gap check (`planGaps` in `src/core/harness/gaps.ts`, which `rwa next` and
+   `rwa validate` show) look the reader up there.
    If your router does not fit an existing `router` value or `Param.kind`, add one literal to the union in `types.ts`
    with a comment (additions keep `FRAMEWORK_ADAPTER_API = 1`; removing or renaming one is a version bump). Route params use
    the shared `bracketParams` in `util.ts`, which the OpenAPI and requests exports also use.

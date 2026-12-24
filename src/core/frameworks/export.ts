@@ -1,9 +1,9 @@
 import type { ApiRoute, Discovery } from './types.js';
-import { BRACKET_PARAM, bracketParams, slugify } from './util.js';
+import { bracketParamRe, bracketParams, slugify } from './util.js';
 
 /** `/api/articles/[slug]` -> `/api/articles/{slug}` (OpenAPI) or `{{slug}}` (corpus variable). */
 export function templateRoute(route: string, style: 'openapi' | 'corpus'): string {
-  return route.replace(BRACKET_PARAM, (m) => {
+  return route.replace(bracketParamRe(), (m) => {
     const n = bracketParams(m)[0]?.name ?? '_';
     return style === 'openapi' ? `{${n}}` : `{{${n}}}`;
   });
@@ -29,46 +29,82 @@ function operationsOf(r: ApiRoute): { method: string; line: number; guessed: boo
 }
 
 /**
+ * A route with one optional segment per `[[x]]` (not `[[...x]]`) expands to every combination, so `/[[lang]]/about`
+ * is both `/[[lang]]/about` and `/about`. Up to 4 optional segments (16 routes); more are kept as written.
+ */
+export function routeVariants(route: string): string[] {
+  const segs = route.split('/');
+  const opt = segs.map((s, i) => (/^\[\[(?!\.\.\.)[^\]]+\]\]$/.test(s) ? i : -1)).filter((i) => i >= 0);
+  if (!opt.length || opt.length > 4) return [route];
+  const out: string[] = [];
+  for (let mask = 0; mask < 1 << opt.length; mask++) {
+    const drop = new Set(opt.filter((_, k) => mask & (1 << k)));
+    out.push(segs.filter((_, i) => !drop.has(i)).join('/') || '/');
+  }
+  return out;
+}
+
+/** The route variants of an API route, each with only the params it still has. */
+function variantsOf(r: ApiRoute): { route: string; params: ApiRoute['params'] }[] {
+  return routeVariants(r.route).map((route) => {
+    const names = new Set(bracketParams(route).map((p) => p.name));
+    return { route, params: r.params.filter((p) => names.has(p.name)) };
+  });
+}
+
+/**
  * OpenAPI 3.0 skeleton from discovered API routes. It has paths, verbs and path parameters; no
  * schemas (static analysis cannot know them). Feed it to the API corpus as `{ "kind": "openapi" }`
- * or open it in any OpenAPI tool and fill in the bodies.
+ * or open it in any OpenAPI tool and fill in the bodies. Extensions: `x-rwa-source` (file:line),
+ * `x-rwa-catch-all`, `x-rwa-optional`, `x-rwa-matcher` (path params), `x-rwa-methods-unknown`,
+ * `x-rwa-auth-hint`, `x-rwa-tags`, and `x-rwa-collisions` at the top when two routes give the same
+ * path and verb (the first one is kept).
  */
 export function discoveryToOpenApi(d: Discovery, title = 'Discovered API'): Record<string, unknown> {
   const paths: Record<string, Record<string, OpenApiOp>> = {};
-  for (const r of d.apiRoutes) {
-    const p = templateRoute(r.route, 'openapi');
-    for (const op of operationsOf(r)) {
-      const verb = op.method.toLowerCase();
-      const entry: OpenApiOp = {
-        operationId: slugify(`${verb}-${r.route}`).replace(/-([a-z0-9])/g, (_m, c: string) =>
-          c.toUpperCase(),
-        ),
-        summary: `${op.method} ${r.route}`,
-        responses: { default: { description: 'Unknown: read from the code' } },
-        'x-rwa-source': `${r.file}:${op.line}`,
-      };
-      if (r.params.length)
-        entry.parameters = r.params.map((x) => ({
-          name: x.name,
-          in: 'path',
-          required: true,
-          schema: { type: 'string' },
-          ...(x.kind === 'catch-all' || x.kind === 'optional-catch-all' ? { 'x-rwa-catch-all': true } : {}),
-          ...(x.kind === 'optional' || x.kind === 'optional-catch-all' ? { 'x-rwa-optional': true } : {}),
-          ...(x.matcher ? { 'x-rwa-matcher': x.matcher } : {}),
-        }));
-      if (BODY_METHODS.has(op.method))
-        entry.requestBody = {
-          content: r.upload
-            ? { 'multipart/form-data': { schema: { type: 'object' } } }
-            : { 'application/json': { schema: { type: 'object' } } },
+  const collisions: string[] = [];
+  for (const r of d.apiRoutes)
+    for (const v of variantsOf(r)) {
+      const p = templateRoute(v.route, 'openapi');
+      for (const op of operationsOf(r)) {
+        const verb = op.method.toLowerCase();
+        const entry: OpenApiOp = {
+          operationId: slugify(`${verb}-${v.route}`).replace(/-([a-z0-9])/g, (_m, c: string) =>
+            c.toUpperCase(),
+          ),
+          summary: `${op.method} ${v.route}`,
+          responses: { default: { description: 'Unknown: read from the code' } },
+          'x-rwa-source': `${r.file}:${op.line}`,
         };
-      if (op.guessed) entry['x-rwa-methods-unknown'] = true;
-      if (r.authHint) entry['x-rwa-auth-hint'] = true;
-      if (r.tags.length) entry['x-rwa-tags'] = r.tags;
-      paths[p] = { ...paths[p], [verb]: entry };
+        if (v.params.length)
+          entry.parameters = v.params.map((x) => ({
+            name: x.name,
+            in: 'path',
+            required: true,
+            schema: { type: 'string' },
+            ...(x.kind === 'catch-all' || x.kind === 'optional-catch-all' ? { 'x-rwa-catch-all': true } : {}),
+            ...(x.kind === 'optional' || x.kind === 'optional-catch-all' ? { 'x-rwa-optional': true } : {}),
+            ...(x.matcher ? { 'x-rwa-matcher': x.matcher } : {}),
+          }));
+        if (BODY_METHODS.has(op.method))
+          entry.requestBody = {
+            content: r.upload
+              ? { 'multipart/form-data': { schema: { type: 'object' } } }
+              : { 'application/json': { schema: { type: 'object' } } },
+          };
+        if (op.guessed) entry['x-rwa-methods-unknown'] = true;
+        if (r.authHint) entry['x-rwa-auth-hint'] = true;
+        if (r.tags.length) entry['x-rwa-tags'] = r.tags;
+        const prev = paths[p]?.[verb];
+        if (prev) {
+          collisions.push(
+            `${op.method} ${p}: ${prev['x-rwa-source']} and ${entry['x-rwa-source']} (first kept)`,
+          );
+          continue;
+        }
+        paths[p] = { ...paths[p], [verb]: entry };
+      }
     }
-  }
   const sorted: Record<string, unknown> = {};
   for (const k of Object.keys(paths).sort()) sorted[k] = paths[k];
   return {
@@ -78,6 +114,7 @@ export function discoveryToOpenApi(d: Discovery, title = 'Discovered API'): Reco
       version: '0.0.0',
       description: `Skeleton generated by rwa routes from ${d.adapter.label} route files (static analysis, no schemas).`,
     },
+    ...(collisions.length ? { 'x-rwa-collisions': collisions } : {}),
     paths: sorted,
   };
 }
@@ -90,7 +127,8 @@ export interface CorpusRequestsEntry {
 /**
  * A `{ "kind": "requests" }` corpus entry for rewrite-anything.api.json. Path parameters become
  * `{{name}}` variables: define them under `chain.vars` (or capture them from an earlier request).
- * Routes that need multipart bodies or are auth-library handlers are skipped and reported.
+ * Routes that need multipart bodies or are auth-library handlers are skipped and reported, and so is
+ * a second route that gives the same method and path.
  */
 export function discoveryToRequests(d: Discovery): {
   entry: CorpusRequestsEntry;
@@ -100,25 +138,35 @@ export function discoveryToRequests(d: Discovery): {
   const requests: CorpusRequestsEntry['requests'] = [];
   const vars = new Set<string>();
   const skipped: string[] = [];
+  const seen = new Map<string, string>();
   for (const r of d.apiRoutes) {
     if (r.tags.includes('next-auth')) {
       skipped.push(`${r.route}: auth-library handler, drive the login flow by hand`);
       continue;
     }
-    for (const op of operationsOf(r)) {
-      if (r.upload && BODY_METHODS.has(op.method)) {
-        skipped.push(`${op.method} ${r.route}: multipart upload (requests entries carry JSON bodies only)`);
-        continue;
+    for (const v of variantsOf(r))
+      for (const op of operationsOf(r)) {
+        if (r.upload && BODY_METHODS.has(op.method)) {
+          skipped.push(`${op.method} ${v.route}: multipart upload (requests entries carry JSON bodies only)`);
+          continue;
+        }
+        const pathT = templateRoute(v.route, 'corpus');
+        const key = `${op.method} ${pathT}`;
+        const prev = seen.get(key);
+        if (prev) {
+          skipped.push(`${key}: same request as ${prev} (${r.file}:${op.line})`);
+          continue;
+        }
+        seen.set(key, `${r.file}:${op.line}`);
+        for (const p of v.params) vars.add(p.name);
+        const item: CorpusRequestsEntry['requests'][number] = {
+          id: slugify(`${op.method}-${v.route}`),
+          method: op.method,
+          path: pathT,
+        };
+        if (BODY_METHODS.has(op.method)) item.json = {};
+        requests.push(item);
       }
-      for (const p of r.params) vars.add(p.name);
-      const item: CorpusRequestsEntry['requests'][number] = {
-        id: slugify(`${op.method}-${r.route}`),
-        method: op.method,
-        path: templateRoute(r.route, 'corpus'),
-      };
-      if (BODY_METHODS.has(op.method)) item.json = {};
-      requests.push(item);
-    }
   }
   return { entry: { kind: 'requests', requests }, vars: [...vars].sort(), skipped };
 }

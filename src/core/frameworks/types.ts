@@ -18,7 +18,7 @@ export interface Evidence {
 
 export interface Param {
   name: string;
-  /** `optional` is one optional segment (`[[lang]]` in SvelteKit and Nuxt), added in interface 1 without a bump. */
+  /** `optional` is one optional segment (`[[lang]]` in SvelteKit), added in interface 1 without a bump. */
   kind: 'dynamic' | 'catch-all' | 'optional-catch-all' | 'optional';
   /** SvelteKit param matcher (`[id=integer]` -> `integer`); the name never includes it. */
   matcher?: string;

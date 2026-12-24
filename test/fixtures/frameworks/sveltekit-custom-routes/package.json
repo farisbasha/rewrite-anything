@@ -1,0 +1,5 @@
+{
+  "name": "sveltekit-custom-routes",
+  "private": true,
+  "devDependencies": { "@sveltejs/kit": "^2.15.1", "svelte": "^5.16.0" }
+}

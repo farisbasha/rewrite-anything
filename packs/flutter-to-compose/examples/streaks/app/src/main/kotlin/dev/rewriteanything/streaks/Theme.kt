@@ -74,13 +74,14 @@ enum class Role(val size: Float, val weight: Int, val spacing: Float, val height
 
     /**
      * Where Compose's centred line box puts the glyphs against Flutter's, in dp, **calibrated** on the pixel_6 emulator (API 34,
-     * 2.625 px/dp) from the glyph tops of the same text on both sides (branch run 51530238660): Compose rounds the line height
+     * 2.625 px/dp) from the glyph tops of the same text on both sides (branch runs 51530238660 and 51552627640): Compose rounds the line height
      * and the leading split to whole pixels, Flutter keeps them fractional. 0 where no difference was measured.
      */
     val glyphShift: Float get() = when (this) {
         HeadlineMedium -> 3f / 2.625f
         TitleMedium -> -2f / 2.625f
         LabelMedium -> 2f / 2.625f
+        BodyLarge -> -2f / 2.625f // the name field's hint (run 51552627640)
         else -> 0f
     }
 }

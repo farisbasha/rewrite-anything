@@ -11,7 +11,7 @@ import { buildKit, checkKit } from './src/kit.mjs';
 import { checkTech, writeTech } from './src/tech.mjs';
 import { buildFacts, FACTS_FILE, loadFacts, verifiedIds } from './src/facts.mjs';
 import { verifiedBadge } from './src/badge.mjs';
-import { CAPTURES, ILLUSTRATED, KINDS, PROOFS, checkSpec, generalPoster, heroMobile, illustratedPoster, kindPoster, THEME_NAMES, useTheme, ogCard, overviewHero, overviewPoster, packPoster, proofNumbers, proofPoster, socialPoster, visibleText } from './src/posters.mjs';
+import { CAPTURES, ILLUSTRATED, KINDS, PROOFS, checkTechRefs, checkSpec, generalPoster, heroMobile, illustratedPoster, kindPoster, THEME_NAMES, useTheme, ogCard, overviewHero, overviewPoster, packPoster, proofNumbers, proofPoster, socialPoster, visibleText } from './src/posters.mjs';
 import { PROOF_ENTRIES_SCHEMA, deriveProofEntry, diffProofEntry, ledgerDir } from './src/proof-entry.mjs';
 
 const args = process.argv.slice(2);
@@ -182,7 +182,7 @@ function strays(list) {
 async function main() {
   if (check) {
     const f = loadFacts();
-    const problems = [...checkKit(), ...checkTech(), ...checkPosters(f), ...checkProofs(f)];
+    const problems = [...checkKit(), ...checkTech(), ...checkTechRefs(f), ...checkPosters(f), ...checkProofs(f)];
     const badge = rootOut('docs', 'badges', 'verified-packs.svg');
     if (!fs.existsSync(badge) || fs.readFileSync(badge, 'utf8') !== verifiedBadge(verifiedIds(f).length)) problems.push('docs/badges/verified-packs.svg differs from the verified packs in facts.json (run node build.mjs facts)');
     const cur = readJson(out('posters', 'manifest.json'));

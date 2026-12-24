@@ -32,6 +32,8 @@ const GLYPH = {
   'native-ui': '<rect x="3.5" y="3.5" width="11.5" height="11.5" rx="3"/><rect x="9" y="9" width="11.5" height="11.5" rx="3"/>',
   meta: '<circle cx="12" cy="12" r="8"/>',
 };
+/** Whether `cat` is one of our category glyphs (an unknown category would draw the plain circle of `meta`). */
+export const hasGlyph = (cat) => Object.hasOwn(GLYPH, cat);
 /** Our own category glyph as an inline SVG. */
 export const glyph = (cat, { size = 24, stroke = 'currentColor' } = {}) =>
   `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="${stroke}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GLYPH[cat] ?? GLYPH.meta}</svg>`;
@@ -129,6 +131,7 @@ export function checkTech() {
   const problems = [];
   if (allow.simpleIconsVersion !== JSON.parse(fs.readFileSync(path.join(BRAND, 'node_modules', 'simple-icons', 'package.json'), 'utf8')).version) problems.push('simple-icons version differs from allowlist.json');
   for (const e of allow.entries) {
+    if (e.decision !== 'meta' && (!hasGlyph(e.category) || e.category === 'meta')) problems.push(`${e.id}: category "${e.category}" is not one of our glyphs (${Object.keys(GLYPH).filter((c) => c !== 'meta').join(', ')})`);
     if (!/^https:\/\//.test(e.guidelineUrl) || !/^\d{4}-\d{2}-\d{2}$/.test(e.checked) || !['logo', 'text', 'meta'].includes(e.decision) || !e.clause) problems.push(`${e.id}: incomplete allow-list entry`);
     if (e.decision === 'logo') {
       if (!e.source) problems.push(`${e.id}: logo needs a source`);

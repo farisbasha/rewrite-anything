@@ -127,3 +127,19 @@ test('the "app" rule passes product names with "App" and still fails our own "ap
   assert.equal(appProblems('create react app to Vite').length, 1);
   assert.equal(appProblems('Create React App: move the apps').length, 1);
 });
+
+test('every technology a poster shows has an allow-list entry (no empty plate)', { skip }, async () => {
+  needBrand();
+  const { checkTechRefs } = await load('src/posters.mjs');
+  const { loadFacts } = await load('src/facts.mjs');
+  const f = loadFacts();
+  assert.deepEqual(checkTechRefs(f), []);
+  // a pack whose framework has no technology, and one whose technology has no allow-list entry, both fail
+  const bad = structuredClone(f);
+  const [first] = Object.keys(bad.packs);
+  bad.packs[first].fromTech = null;
+  bad.packs[first].toTech = 'no-such-tech';
+  const problems = checkTechRefs(bad).join('\n');
+  assert.match(problems, new RegExp(`pack ${first} \\(from .*no technology`));
+  assert.match(problems, /technology "no-such-tech" has no entry in tech\/allowlist\.json/);
+});

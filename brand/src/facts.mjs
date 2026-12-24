@@ -60,6 +60,29 @@ export const TECH = {
   'aspnet-core': 'aspnet-core',
   'xamarin-forms': 'xamarin-forms',
   maui: 'maui',
+  // upgrades within one technology show that technology on both sides; the labels say which version
+  express4: 'express',
+  vue2: 'vue',
+  'nextjs-app': 'nextjs',
+  prisma7: 'prisma',
+  prisma: 'prisma',
+  mongoose: 'mongoose',
+  sequelize: 'sequelize',
+  drizzle: 'drizzle',
+  'react-native': 'react-native',
+  html: 'html',
+  backbone: 'backbone',
+  ember: 'ember',
+  svelte: 'svelte',
+  redux: 'redux',
+  zustand: 'zustand',
+  'styled-components': 'styled-components',
+  tailwind: 'tailwind',
+  docusaurus: 'docusaurus',
+  // Starlight is Astro's documentation framework; the label says "Astro Starlight"
+  starlight: 'astro',
+  ionic: 'ionic',
+  typeorm: 'typeorm',
 };
 
 // poster names: the framework, not its parts ("Android Views (XML layouts, Activities, Fragments)" is "Android Views")

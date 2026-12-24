@@ -8,7 +8,7 @@
 import { pathToFileURL } from 'node:url';
 import { ROOT, fontUrl, readJson, tokens } from './lib.mjs';
 import { LOCKUP_VIEWBOX, MARK_D, lockupInner } from './kit.mjs';
-import { isLogo, legendsFor, nameOf, techSlot } from './tech.mjs';
+import { entries, isLogo, legendsFor, nameOf, techSlot } from './tech.mjs';
 import { JARGON } from '../../scripts/old-name-scan.mjs';
 import { screen } from './illustrations.mjs';
 
@@ -875,4 +875,24 @@ ${stats}
 <div class="sides"><div data-box="side-old">${side(p?.fromTech ?? 'meta', p?.from, 'original')}</div><div data-box="side-new">${side(p?.toTech ?? 'meta', p?.to, 'port')}</div></div>
 </div></div></div>${foot(esc(c.credit))}`;
   return { html: page(body, { ...size }), claims: [{ pack: c.pack, claim }], text: [head, sub], numbers: claim ? n : null, entry: e ?? null };
+}
+
+/**
+ * Every technology a poster shows has an allow-list entry. Without one the poster silently draws our plain circle where the
+ * logo or category glyph belongs (pack-prisma7-to-prisma8 shipped that way), so a missing id fails the check instead.
+ */
+export function checkTechRefs(f) {
+  const P = [];
+  const need = (id, where) => {
+    if (!id) P.push(`${where}: no technology (add its framework to TECH in src/facts.mjs, then node build.mjs facts)`);
+    else if (!entries[id]) P.push(`${where}: technology "${id}" has no entry in tech/allowlist.json (see "Adding a technology" in TRADEMARKS.md)`);
+  };
+  for (const k of KINDS) for (const r of k.rows) for (const id of [r.from, ...r.to]) need(id, `kind poster ${k.id}, row ${r.packs.join(', ')}`);
+  for (const [id, p] of Object.entries(f.packs)) {
+    need(p.fromTech, `pack ${id} (from "${p.from}")`);
+    need(p.toTech, `pack ${id} (to "${p.to}")`);
+  }
+  for (const c of ILLUSTRATED) for (const id of [c.from, c.to]) need(id, `illustrated poster ${c.id}`);
+  for (const g of OVERVIEW_GROUPS) for (const id of [...g.from, ...g.to]) need(id, `overview hero group ${g.kind}`);
+  return P;
 }

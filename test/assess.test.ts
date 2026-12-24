@@ -394,7 +394,8 @@ describe('assess: Node and Spring Boot backends', () => {
       assert.equal(r.project.kind, kind);
       assert.equal(r.project.label, label);
       assert.deepEqual(r.effort, [], `${dir}: no estimate for this stack`);
-      assert.deepEqual(r.packs, [], `${dir}: no pack starts from it yet`);
+      for (const p of r.packs)
+        assert.ok(p.id.startsWith(kind), `${dir}: ${p.id} does not start from ${kind}`);
     }
     assert.match(renderCard(assess(dfx('fastify'))), /No estimate for this stack yet/);
   });
@@ -413,9 +414,9 @@ describe('assess: Node and Spring Boot backends', () => {
       'package.json': JSON.stringify({ name: 'x', dependencies: deps }),
     });
 
-    // Equal manifests tie on confidence, so the registry order decides: NestJS, Express, Fastify, Hono, Koa.
+    // NestJS supersedes Express and Fastify; equal manifests of the rest tie, so the registry order decides: Express, Fastify, Hono, Koa.
     const pairs: [string, Record<string, string>, string][] = [
-      ['NestJS before Express', { express: '^4.19.0', '@nestjs/core': '^10.0.0' }, 'nestjs'],
+      ['NestJS supersedes Express', { express: '^4.19.0', '@nestjs/core': '^10.0.0' }, 'nestjs'],
       ['Express before Fastify', { fastify: '^5.1.0', express: '^4.19.0' }, 'express'],
       ['Fastify before Hono', { hono: '^4.6.0', fastify: '^5.1.0' }, 'fastify'],
       ['Hono before Koa', { koa: '^2.15.0', hono: '^4.6.0' }, 'hono'],

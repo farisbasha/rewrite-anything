@@ -47,6 +47,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlin.math.floor
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.IntOffset
 import kotlinx.coroutines.delay
 import java.time.LocalDate
@@ -453,7 +455,9 @@ private fun Chip(label: String, icon: String, selected: Boolean, width: Dp, onTa
 @Composable
 private fun Segmented(options: List<Pair<Int, String>>, value: Int, onChange: (Int) -> Unit) {
     val widths = listOf(84f, 84.6f, 85.1f)
-    Row {
+    // Flutter paints the outline from x = 52.5 px (20 dp); the floored sheet padding put it on 52, its lines 1 px left of Flutter's
+    // (run 51548089742). The row is drawn shifted by the remainder, as the chips are (FlutterWrap).
+    Row(Modifier.graphicsLayer { translationX = 20.dp.toPx() - floor(20.dp.toPx()) }) {
         options.forEachIndexed { i, (v, label) ->
             val first = i == 0
             val last = i == options.size - 1

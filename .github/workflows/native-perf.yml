@@ -35,6 +35,8 @@ env:
   SOURCE_SHA: 06649b9d8825689981075a2c4b6c1f1d6608a83a
   SHRINK_RES: ${{ inputs.shrink_resources && 'true' || 'false' }}
   BUNDLETOOL_URL: https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
+  # sha256 of that jar (32505571 bytes); the download is refused if it differs.
+  BUNDLETOOL_SHA256: 675786493983787ffa11550bdb7c0715679a44e1643f3ff980a529e9c822595c
 
 jobs:
   android:
@@ -59,6 +61,7 @@ jobs:
         run: |
           OUT="$RUNNER_TEMP/out"
           curl -sSL -o "$RUNNER_TEMP/bundletool.jar" "$BUNDLETOOL_URL"
+          echo "$BUNDLETOOL_SHA256  $RUNNER_TEMP/bundletool.jar" | sha256sum -c -
           cp evals/perf/pairs/streakly/device-spec-arm64.json "$OUT/"
           node -e 'const a=require("./evals/perf/pairs/streakly/sizes.json").filter(x=>x.platform==="android");require("fs").writeFileSync(process.argv[1],JSON.stringify(a))' "$OUT/sizes-android.json"
           node evals/perf/size.mjs --artifacts "$OUT/sizes-android.json" --out "$OUT/size-android.json" \

@@ -4,7 +4,7 @@ import path from 'node:path';
 import { after, describe, it } from 'node:test';
 
 import { buildCatalog } from '../src/core/packs/catalog.js';
-import { packList, listRows, renderRows } from '../src/core/packs/list.js';
+import { listRows, packList, renderRows } from '../src/core/packs/list.js';
 import { scaffoldPack } from '../src/core/packs/scaffold.js';
 import { writeEntry } from './helpers/ledger.js';
 import { makePack, repo, tmpRoot } from './helpers/pack.js';

@@ -60,6 +60,7 @@
     "spring-to-nestjs",
     "styled-components-to-tailwind",
     "symfony-to-laravel",
+    "typeorm-to-prisma",
     "vue-options-to-composition",
     "vue-to-react",
     "vue2-to-vue3",

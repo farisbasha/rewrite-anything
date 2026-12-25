@@ -34,11 +34,12 @@ changes that answer a difference only a scout showed are marked "learned from a 
 patches of the planted defects (`rig/mutants.json`) came with the port commit (24 December, 19:10Z), after the scouts were
 read; the defects themselves were fixed in PREREG before.
 
-Rules: 4 of 8 compared differences predicted; 4 of 9 counting `Connection: close`. Predicted: the embedder policy, the
+Rules: 4 of 9 compared differences predicted; 4 of 10 counting `Connection: close`. Predicted: the embedder policy, the
 HSTS max-age, the empty-body `DELETE`, the dotfile. Missed, three in the scouts: the path semicolon (`request.01` was
-wrong, amendment 2), the malformed-JSON `code` and message, the 415 wording; and one in the port's proof run: the 403 of
-`@fastify/static` 11 on a non-canonical path (`plugins.08`, amendment 5). The ninth, outside what the comparator reads and
-predicted by no rule: `Connection: close` after a content-type parser error on Fastify 5 (PREREG, "Not compared").
+wrong, amendment 2), the malformed-JSON `code` and message, the 415 wording; one in the port's proof run: the 403 of
+`@fastify/static` 11 on a non-canonical path (`plugins.08`, amendment 5); and the `__proto__` answer (amendment 11,
+found in review). The tenth, outside what the comparator reads and predicted by no rule: `Connection: close` after a
+content-type parser error on Fastify 5 (PREREG, "Not compared").
 
 Every request carries its session cookie in its own `Cookie` header, a workaround for #1172 (PREREG amendment 5). That
 added auth probes to every endpoint, which took the cap from other probe kinds until amendment 8 left out
@@ -52,6 +53,9 @@ shape (#1162, amendment 7).
 
 - The client (a Vue single-page application) and its build: a fixed stand-in folder is served in its place.
 - AI advice with a key (an outside API), the rate limiter's 429 and ban answers, session expiry, timing, concurrency, performance.
+- A JSON body with `"constructor": null`: Fastify 4 answered 400 "Cannot convert undefined or null to object", a bug of
+  secure-json-parse 2.7.0 (fixed upstream in #142); 4.1.1 lets the body through, and the port does not copy the bug
+  (`request.07`). The corpus sends none.
 - A bodiless `DELETE` or `OPTIONS` with a content type other than JSON (`request.02`), and a body sent with no
   `Content-Type` header at all (`request.08`): not restored and not sent by the corpus.
 - Fastify 5 changes the application does not reach, so the rules for them rest on the migration guide only: full JSON

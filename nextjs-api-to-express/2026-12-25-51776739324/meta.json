@@ -1,0 +1,49 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "nextjs-api-to-express",
+  "original": {
+    "repo": "https://github.com/likui628/next-fullstack-realworld-app",
+    "sha": "896dad69e00c04946077bd4472c4a223dc7c0303"
+  },
+  "kind": "prove",
+  "mode": "api",
+  "surface": "api",
+  "recorded": "2026-12-25T11:23:56.425Z",
+  "result": "fail",
+  "run": {
+    "id": "51776739324",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/51776739324",
+    "workflow": "API proof (hosted)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "7d94710e4cdf7e66b7f41fcfe3710ca1117a3eb5"
+  },
+  "port": {
+    "sha": "7d94710e4cdf7e66b7f41fcfe3710ca1117a3eb5",
+    "tree": "b17e17f1fa7cc3b18bd7dc9ae315feeb2d07a4e8"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "40f8d889f08286fb414bb77e758a4c4149cb2909207a1ff50f05b0dc05350e04",
+    "verdict": "fail",
+    "generated": "2026-12-25T11:23:12.170Z"
+  },
+  "stack": [
+    {
+      "id": "express",
+      "version": "4.22.3"
+    },
+    {
+      "id": "prisma-client",
+      "version": "5.22.0"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:40f8d889f08286fb414bb77e758a4c4149cb2909207a1ff50f05b0dc05350e04"
+  },
+  "waivers": 1
+}

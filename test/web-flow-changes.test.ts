@@ -254,6 +254,72 @@ document.getElementById('go').onclick = () => {
   });
 });
 
+describe('web flow: the wait after an action with changes is capped (Chrome)', () => {
+  it('warns when the wait uses its whole extension for paused timers', {
+    skip: haveChrome ? false : 'no Chrome on this machine',
+    timeout: 120_000,
+  }, async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rwa-changes-capped-'));
+    // A fixed fake instead of a slow page: from the click on, the page reports a timeout always due and 1 s more paused time at
+    // every reading, so the settle of that action uses its whole 5 s extension after a few readings, however fast the runner is
+    // (each settle then takes 10.5 s: the action's, and the state capture's after it).
+    fs.writeFileSync(
+      path.join(dir, 'index.html'),
+      `<!doctype html><title>t</title><button id="go">Go</button>
+<script>
+document.getElementById('go').onclick = () => {
+  let held = 0;
+  window.__rwaHeldMs = () => (held += 1000);
+  window.__rwaTimersDue = () => 40;
+};
+</script>`,
+    );
+    const warnings: string[] = [];
+    try {
+      await captureFlow({
+        target: dir,
+        outDir: path.join(dir, 'out'),
+        device: 'desktop-1280',
+        warn: (m) => warnings.push(m),
+        flow: { states: [{ name: 's', actions: [{ tap: 'Go', changes: true }] }] },
+      });
+      assert.ok(
+        warnings.some((w) => /whole 5 s extension/.test(w)),
+        warnings.join('\n') || 'no warning',
+      );
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('does not warn when the wait ends before its extension is used', {
+    skip: haveChrome ? false : 'no Chrome on this machine',
+    timeout: 120_000,
+  }, async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rwa-changes-uncapped-'));
+    fs.writeFileSync(
+      path.join(dir, 'index.html'),
+      `<!doctype html><title>t</title><button id="go">Go</button><p id="m"></p>
+<script>
+document.getElementById('go').onclick = () => { setTimeout(() => { document.getElementById('m').textContent = 'done'; }, 200); };
+</script>`,
+    );
+    const warnings: string[] = [];
+    try {
+      await captureFlow({
+        target: dir,
+        outDir: path.join(dir, 'out'),
+        device: 'desktop-1280',
+        warn: (m) => warnings.push(m),
+        flow: { states: [{ name: 's', actions: [{ tap: 'Go', changes: true }] }] },
+      });
+      assert.ok(!warnings.some((w) => /extension/.test(w)), warnings.join('\n'));
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
 describe('web flow: changes needs the deterministic page', () => {
   it('is refused with determinism off, before anything is served', async () => {
     await assert.rejects(

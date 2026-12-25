@@ -1,9 +1,9 @@
 {
   "schema": "rewrite-anything/proof-report@0",
-  "generated": "2026-12-18T19:58:01.230Z",
+  "generated": "2026-12-25T11:23:12.170Z",
   "tool": {
     "name": "rewrite-anything",
-    "version": "0.4.0-alpha.13"
+    "version": "0.6.1"
   },
   "title": "Next.js app to Express: likui628/next-fullstack-realworld-app",
   "mode": "api",
@@ -20,7 +20,7 @@
     "covers": [
       "Status code, content type and these headers: content-type, location, refresh, www-authenticate, content-disposition, content-language, allow, accept, accept-patch, accept-post, accept-ranges, retry-after, access-control-allow-origin, access-control-allow-credentials, access-control-allow-methods, access-control-allow-headers, access-control-expose-headers, access-control-max-age, access-control-allow-private-network, cache-control, expires, pragma, vary, strict-transport-security, content-security-policy, content-security-policy-report-only, x-content-type-options, x-frame-options, referrer-policy, permissions-policy, cross-origin-opener-policy, cross-origin-embedder-policy, cross-origin-resource-policy",
       "JSON bodies after normalisation (ids, timestamps, tokens, uuids, values captured per side; 2 mask and 0 ignore rule(s); float tolerance 1e-9; extra fields in NEW reported)",
-      "50 corpus request(s) and 131 generated edge probe(s), replayed on both sides from a clean reset",
+      "50 corpus request(s) and 123 generated edge probe(s), replayed on both sides from a clean reset",
       "Database state after the run, through the logical mapping: tables users, articles, comments, follows, favorites, tags, article_tags",
       "Access matrix: 11 endpoint(s) x roles anon, member, as-written"
     ],
@@ -37,7 +37,7 @@
   },
   "corpus": {
     "kind": "requests",
-    "count": 199,
+    "count": 191,
     "items": [
       {
         "id": "users/register-alice",
@@ -380,11 +380,6 @@
         "note": "probe (auth-garbage): Cookie is a malformed token"
       },
       {
-        "id": "probe/auth-login-alice/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "POST /api/auth/callback/credentials",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
-      },
-      {
         "id": "probe/auth-login-alice/body-empty-object-body-is",
         "locator": "POST /api/auth/callback/credentials",
         "note": "probe (body-empty-object): body is {}"
@@ -398,6 +393,11 @@
         "id": "probe/auth-login-alice/body-null-body-is-null",
         "locator": "POST /api/auth/callback/credentials",
         "note": "probe (body-null): body is null"
+      },
+      {
+        "id": "probe/auth-login-alice/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+        "locator": "POST /api/auth/callback/credentials",
+        "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
       },
       {
         "id": "probe/auth-login-alice/media-type-unsupported-json-body-sent-as-text-plain",
@@ -420,11 +420,6 @@
         "note": "probe (auth-garbage): Cookie is a malformed token"
       },
       {
-        "id": "probe/users-update-self/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "PUT /api/user",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
-      },
-      {
         "id": "probe/users-update-self/body-empty-object-body-is",
         "locator": "PUT /api/user",
         "note": "probe (body-empty-object): body is {}"
@@ -438,6 +433,11 @@
         "id": "probe/users-update-self/body-null-body-is-null",
         "locator": "PUT /api/user",
         "note": "probe (body-null): body is null"
+      },
+      {
+        "id": "probe/users-update-self/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+        "locator": "PUT /api/user",
+        "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
       },
       {
         "id": "probe/users-update-self/media-type-unsupported-json-body-sent-as-text-plain",
@@ -460,11 +460,6 @@
         "note": "probe (auth-garbage): Cookie is a malformed token"
       },
       {
-        "id": "probe/articles-create/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "POST /api/articles",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
-      },
-      {
         "id": "probe/articles-create/body-empty-object-body-is",
         "locator": "POST /api/articles",
         "note": "probe (body-empty-object): body is {}"
@@ -478,6 +473,11 @@
         "id": "probe/articles-create/body-null-body-is-null",
         "locator": "POST /api/articles",
         "note": "probe (body-null): body is null"
+      },
+      {
+        "id": "probe/articles-create/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+        "locator": "POST /api/articles",
+        "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
       },
       {
         "id": "probe/articles-create/media-type-unsupported-json-body-sent-as-text-plain",
@@ -500,11 +500,6 @@
         "note": "probe (auth-garbage): Cookie is a malformed token"
       },
       {
-        "id": "probe/articles-third-slug-comment/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "POST /api/articles/first-post-{{uid}}-1-2/comments",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
-      },
-      {
         "id": "probe/articles-third-slug-comment/body-empty-object-body-is",
         "locator": "POST /api/articles/first-post-{{uid}}-1-2/comments",
         "note": "probe (body-empty-object): body is {}"
@@ -518,6 +513,11 @@
         "id": "probe/articles-third-slug-comment/body-null-body-is-null",
         "locator": "POST /api/articles/first-post-{{uid}}-1-2/comments",
         "note": "probe (body-null): body is null"
+      },
+      {
+        "id": "probe/articles-third-slug-comment/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+        "locator": "POST /api/articles/first-post-{{uid}}-1-2/comments",
+        "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
       },
       {
         "id": "probe/articles-third-slug-comment/media-type-unsupported-json-body-sent-as-text-plain",
@@ -565,11 +565,6 @@
         "note": "probe (auth-garbage): Cookie is a malformed token"
       },
       {
-        "id": "probe/articles-update/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "PUT /api/articles/{{slug1}}",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
-      },
-      {
         "id": "probe/articles-update/body-empty-object-body-is",
         "locator": "PUT /api/articles/{{slug1}}",
         "note": "probe (body-empty-object): body is {}"
@@ -585,6 +580,11 @@
         "note": "probe (body-null): body is null"
       },
       {
+        "id": "probe/articles-update/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+        "locator": "PUT /api/articles/{{slug1}}",
+        "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
         "id": "probe/articles-update/media-type-unsupported-json-body-sent-as-text-plain",
         "locator": "PUT /api/articles/{{slug1}}",
         "note": "probe (media-type-unsupported): JSON body sent as text/plain"
@@ -598,11 +598,6 @@
         "id": "probe/articles-favorite/auth-garbage-cookie-is-a-malformed-token",
         "locator": "POST /api/articles/{{slug1}}/favorite",
         "note": "probe (auth-garbage): Cookie is a malformed token"
-      },
-      {
-        "id": "probe/articles-favorite/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "POST /api/articles/{{slug1}}/favorite",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
       },
       {
         "id": "probe/articles-favorite/unknown-id-resource-id-that-does-not-exist",
@@ -625,11 +620,6 @@
         "note": "probe (auth-garbage): Cookie is a malformed token"
       },
       {
-        "id": "probe/articles-favorite-ghost/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "POST /api/articles/no-such-article/favorite",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
-      },
-      {
         "id": "probe/articles-favorite-ghost/method-unsupported-delete-on-a-post-route",
         "locator": "DELETE /api/articles/no-such-article/favorite",
         "note": "probe (method-unsupported): DELETE on a POST route"
@@ -643,11 +633,6 @@
         "id": "probe/articles-unfavorite/auth-garbage-cookie-is-a-malformed-token",
         "locator": "DELETE /api/articles/{{slug1}}/favorite",
         "note": "probe (auth-garbage): Cookie is a malformed token"
-      },
-      {
-        "id": "probe/articles-unfavorite/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "DELETE /api/articles/{{slug1}}/favorite",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
       },
       {
         "id": "probe/articles-unfavorite/unknown-id-resource-id-that-does-not-exist",
@@ -670,11 +655,6 @@
         "note": "probe (auth-garbage): Cookie is a malformed token"
       },
       {
-        "id": "probe/articles-favorite-for-delete-check/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "POST /api/articles/{{slug2}}/favorite",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
-      },
-      {
         "id": "probe/profiles-follow/auth-missing-no-cookie-header",
         "locator": "POST /api/profiles/alice{{uid}}/follow",
         "note": "probe (auth-missing): no Cookie header"
@@ -683,11 +663,6 @@
         "id": "probe/profiles-follow/auth-garbage-cookie-is-a-malformed-token",
         "locator": "POST /api/profiles/alice{{uid}}/follow",
         "note": "probe (auth-garbage): Cookie is a malformed token"
-      },
-      {
-        "id": "probe/profiles-follow/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "POST /api/profiles/alice{{uid}}/follow",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
       },
       {
         "id": "probe/profiles-follow/unknown-id-resource-id-that-does-not-exist",
@@ -710,11 +685,6 @@
         "note": "probe (auth-garbage): Cookie is a malformed token"
       },
       {
-        "id": "probe/profiles-follow-ghost/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "POST /api/profiles/ghost{{uid}}/follow",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
-      },
-      {
         "id": "probe/profiles-follow-ghost/unknown-id-resource-id-that-does-not-exist",
         "locator": "POST /api/profiles/ghostrwa-does-not-exist-0/follow",
         "note": "probe (unknown-id): resource id that does not exist"
@@ -735,11 +705,6 @@
         "note": "probe (auth-garbage): Cookie is a malformed token"
       },
       {
-        "id": "probe/comments-create/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "POST /api/articles/{{slug1}}/comments",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
-      },
-      {
         "id": "probe/comments-create/body-empty-object-body-is",
         "locator": "POST /api/articles/{{slug1}}/comments",
         "note": "probe (body-empty-object): body is {}"
@@ -753,6 +718,11 @@
         "id": "probe/comments-create/body-null-body-is-null",
         "locator": "POST /api/articles/{{slug1}}/comments",
         "note": "probe (body-null): body is null"
+      },
+      {
+        "id": "probe/comments-create/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+        "locator": "POST /api/articles/{{slug1}}/comments",
+        "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
       },
       {
         "id": "probe/comments-create/media-type-unsupported-json-body-sent-as-text-plain",
@@ -800,11 +770,6 @@
         "note": "probe (auth-garbage): Cookie is a malformed token"
       },
       {
-        "id": "probe/comments-delete-not-author/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "DELETE /api/articles/{{slug1}}/comments/{{comment1}}",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
-      },
-      {
         "id": "probe/comments-delete-not-author/unknown-id-resource-id-that-does-not-exist",
         "locator": "DELETE /api/articles/rwa-does-not-exist-0/comments/rwa-does-not-exist-0",
         "note": "probe (unknown-id): resource id that does not exist"
@@ -823,11 +788,6 @@
         "id": "probe/profiles-unfollow/auth-garbage-cookie-is-a-malformed-token",
         "locator": "DELETE /api/profiles/alice{{uid}}/follow",
         "note": "probe (auth-garbage): Cookie is a malformed token"
-      },
-      {
-        "id": "probe/profiles-unfollow/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "DELETE /api/profiles/alice{{uid}}/follow",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
       },
       {
         "id": "probe/profiles-unfollow/unknown-id-resource-id-that-does-not-exist",
@@ -860,11 +820,6 @@
         "note": "probe (auth-garbage): Cookie is a malformed token"
       },
       {
-        "id": "probe/auth-signout-alice/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "POST /api/auth/signout",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
-      },
-      {
         "id": "probe/auth-signout-alice/body-empty-object-body-is",
         "locator": "POST /api/auth/signout",
         "note": "probe (body-empty-object): body is {}"
@@ -878,6 +833,11 @@
         "id": "probe/auth-signout-alice/body-null-body-is-null",
         "locator": "POST /api/auth/signout",
         "note": "probe (body-null): body is null"
+      },
+      {
+        "id": "probe/auth-signout-alice/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+        "locator": "POST /api/auth/signout",
+        "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
       },
       {
         "id": "probe/auth-signout-alice/media-type-unsupported-json-body-sent-as-text-plain",
@@ -983,7 +943,7 @@
     "status": "measured",
     "method": "nextjs was run 2 times from a clean reset with the same corpus and run id; the runs were compared with the same comparators",
     "runs": 2,
-    "total": 181,
+    "total": 173,
     "differing": 0,
     "note": "No request differed between runs of the original: the normalisation is sufficient for this corpus."
   },
@@ -2560,26 +2520,6 @@
       ]
     },
     {
-      "id": "probe/auth-login-alice/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 200,
-        "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:probe/auth-login-alice/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "POST /api/auth/callback/credentials (Cookie uses the scheme Bearer): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer)."
-      ]
-    },
-    {
       "id": "probe/auth-login-alice/body-empty-object-body-is",
       "status": "close",
       "iterations": 1,
@@ -2632,6 +2572,26 @@
             "severity": "low",
             "category": "header",
             "summary": "POST /api/auth/callback/credentials (body is null): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
+          }
+        ]
+      },
+      "reasons": [
+        "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer)."
+      ]
+    },
+    {
+      "id": "probe/auth-login-alice/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": [
+          {
+            "id": "response:probe/auth-login-alice/body-wrong-content-type-sent-as-application-x-www-form-urlencoded:header:vary",
+            "severity": "low",
+            "category": "header",
+            "summary": "POST /api/auth/callback/credentials (sent as application/x-www-form-urlencoded): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
           }
         ]
       },
@@ -2720,26 +2680,6 @@
       ]
     },
     {
-      "id": "probe/users-update-self/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 200,
-        "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:probe/users-update-self/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "PUT /api/user (Cookie uses the scheme Bearer): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer)."
-      ]
-    },
-    {
       "id": "probe/users-update-self/body-empty-object-body-is",
       "status": "close",
       "iterations": 1,
@@ -2792,6 +2732,26 @@
             "severity": "low",
             "category": "header",
             "summary": "PUT /api/user (body is null): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
+          }
+        ]
+      },
+      "reasons": [
+        "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer)."
+      ]
+    },
+    {
+      "id": "probe/users-update-self/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": [
+          {
+            "id": "response:probe/users-update-self/body-wrong-content-type-sent-as-application-x-www-form-urlencoded:header:vary",
+            "severity": "low",
+            "category": "header",
+            "summary": "PUT /api/user (sent as application/x-www-form-urlencoded): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
           }
         ]
       },
@@ -2880,26 +2840,6 @@
       ]
     },
     {
-      "id": "probe/articles-create/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 200,
-        "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:probe/articles-create/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "POST /api/articles (Cookie uses the scheme Bearer): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer)."
-      ]
-    },
-    {
       "id": "probe/articles-create/body-empty-object-body-is",
       "status": "close",
       "iterations": 1,
@@ -2952,6 +2892,26 @@
             "severity": "low",
             "category": "header",
             "summary": "POST /api/articles (body is null): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
+          }
+        ]
+      },
+      "reasons": [
+        "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer)."
+      ]
+    },
+    {
+      "id": "probe/articles-create/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": [
+          {
+            "id": "response:probe/articles-create/body-wrong-content-type-sent-as-application-x-www-form-urlencoded:header:vary",
+            "severity": "low",
+            "category": "header",
+            "summary": "POST /api/articles (sent as application/x-www-form-urlencoded): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
           }
         ]
       },
@@ -3040,26 +3000,6 @@
       ]
     },
     {
-      "id": "probe/articles-third-slug-comment/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 200,
-        "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:probe/articles-third-slug-comment/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "POST /api/articles/first-post-{{uid}}-1-2/comments (Cookie uses the scheme Bearer): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer)."
-      ]
-    },
-    {
       "id": "probe/articles-third-slug-comment/body-empty-object-body-is",
       "status": "close",
       "iterations": 1,
@@ -3112,6 +3052,26 @@
             "severity": "low",
             "category": "header",
             "summary": "POST /api/articles/first-post-{{uid}}-1-2/comments (body is null): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
+          }
+        ]
+      },
+      "reasons": [
+        "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer)."
+      ]
+    },
+    {
+      "id": "probe/articles-third-slug-comment/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": [
+          {
+            "id": "response:probe/articles-third-slug-comment/body-wrong-content-type-sent-as-application-x-www-form-urlencoded:header:vary",
+            "severity": "low",
+            "category": "header",
+            "summary": "POST /api/articles/first-post-{{uid}}-1-2/comments (sent as application/x-www-form-urlencoded): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
           }
         ]
       },
@@ -3300,26 +3260,6 @@
       ]
     },
     {
-      "id": "probe/articles-update/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 200,
-        "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:probe/articles-update/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "PUT /api/articles/{{slug1}} (Cookie uses the scheme Bearer): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer)."
-      ]
-    },
-    {
       "id": "probe/articles-update/body-empty-object-body-is",
       "status": "close",
       "iterations": 1,
@@ -3380,6 +3320,26 @@
       ]
     },
     {
+      "id": "probe/articles-update/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": [
+          {
+            "id": "response:probe/articles-update/body-wrong-content-type-sent-as-application-x-www-form-urlencoded:header:vary",
+            "severity": "low",
+            "category": "header",
+            "summary": "PUT /api/articles/{{slug1}} (sent as application/x-www-form-urlencoded): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
+          }
+        ]
+      },
+      "reasons": [
+        "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer)."
+      ]
+    },
+    {
       "id": "probe/articles-update/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "close",
       "iterations": 1,
@@ -3432,26 +3392,6 @@
             "severity": "low",
             "category": "header",
             "summary": "POST /api/articles/{{slug1}}/favorite (Cookie is a malformed token): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer)."
-      ]
-    },
-    {
-      "id": "probe/articles-favorite/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 200,
-        "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:probe/articles-favorite/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "POST /api/articles/{{slug1}}/favorite (Cookie uses the scheme Bearer): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
           }
         ]
       },
@@ -3540,26 +3480,6 @@
       ]
     },
     {
-      "id": "probe/articles-favorite-ghost/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 404,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:probe/articles-favorite-ghost/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "POST /api/articles/no-such-article/favorite (Cookie uses the scheme Bearer): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer)."
-      ]
-    },
-    {
       "id": "probe/articles-favorite-ghost/method-unsupported-delete-on-a-post-route",
       "status": "close",
       "iterations": 1,
@@ -3612,26 +3532,6 @@
             "severity": "low",
             "category": "header",
             "summary": "DELETE /api/articles/{{slug1}}/favorite (Cookie is a malformed token): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer)."
-      ]
-    },
-    {
-      "id": "probe/articles-unfavorite/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 200,
-        "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:probe/articles-unfavorite/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "DELETE /api/articles/{{slug1}}/favorite (Cookie uses the scheme Bearer): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
           }
         ]
       },
@@ -3720,26 +3620,6 @@
       ]
     },
     {
-      "id": "probe/articles-favorite-for-delete-check/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 200,
-        "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:probe/articles-favorite-for-delete-check/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "POST /api/articles/{{slug2}}/favorite (Cookie uses the scheme Bearer): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer)."
-      ]
-    },
-    {
       "id": "probe/profiles-follow/auth-missing-no-cookie-header",
       "status": "close",
       "iterations": 1,
@@ -3772,26 +3652,6 @@
             "severity": "low",
             "category": "header",
             "summary": "POST /api/profiles/alice{{uid}}/follow (Cookie is a malformed token): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer)."
-      ]
-    },
-    {
-      "id": "probe/profiles-follow/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 200,
-        "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:probe/profiles-follow/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "POST /api/profiles/alice{{uid}}/follow (Cookie uses the scheme Bearer): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
           }
         ]
       },
@@ -3880,26 +3740,6 @@
       ]
     },
     {
-      "id": "probe/profiles-follow-ghost/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 404,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:probe/profiles-follow-ghost/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "POST /api/profiles/ghost{{uid}}/follow (Cookie uses the scheme Bearer): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer)."
-      ]
-    },
-    {
       "id": "probe/profiles-follow-ghost/unknown-id-resource-id-that-does-not-exist",
       "status": "close",
       "iterations": 1,
@@ -3980,26 +3820,6 @@
       ]
     },
     {
-      "id": "probe/comments-create/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 200,
-        "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:probe/comments-create/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "POST /api/articles/{{slug1}}/comments (Cookie uses the scheme Bearer): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer)."
-      ]
-    },
-    {
       "id": "probe/comments-create/body-empty-object-body-is",
       "status": "close",
       "iterations": 1,
@@ -4052,6 +3872,26 @@
             "severity": "low",
             "category": "header",
             "summary": "POST /api/articles/{{slug1}}/comments (body is null): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
+          }
+        ]
+      },
+      "reasons": [
+        "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer)."
+      ]
+    },
+    {
+      "id": "probe/comments-create/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": [
+          {
+            "id": "response:probe/comments-create/body-wrong-content-type-sent-as-application-x-www-form-urlencoded:header:vary",
+            "severity": "low",
+            "category": "header",
+            "summary": "POST /api/articles/{{slug1}}/comments (sent as application/x-www-form-urlencoded): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
           }
         ]
       },
@@ -4240,26 +4080,6 @@
       ]
     },
     {
-      "id": "probe/comments-delete-not-author/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 400,
-        "newStatus": 400,
-        "findings": [
-          {
-            "id": "response:probe/comments-delete-not-author/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "DELETE /api/articles/{{slug1}}/comments/{{comment1}} (Cookie uses the scheme Bearer): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer)."
-      ]
-    },
-    {
       "id": "probe/comments-delete-not-author/unknown-id-resource-id-that-does-not-exist",
       "status": "close",
       "iterations": 1,
@@ -4332,26 +4152,6 @@
             "severity": "low",
             "category": "header",
             "summary": "DELETE /api/profiles/alice{{uid}}/follow (Cookie is a malformed token): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer)."
-      ]
-    },
-    {
-      "id": "probe/profiles-unfollow/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 200,
-        "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:probe/profiles-unfollow/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "DELETE /api/profiles/alice{{uid}}/follow (Cookie uses the scheme Bearer): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
           }
         ]
       },
@@ -4480,26 +4280,6 @@
       ]
     },
     {
-      "id": "probe/auth-signout-alice/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 200,
-        "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:probe/auth-signout-alice/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "POST /api/auth/signout (Cookie uses the scheme Bearer): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer)."
-      ]
-    },
-    {
       "id": "probe/auth-signout-alice/body-empty-object-body-is",
       "status": "close",
       "iterations": 1,
@@ -4552,6 +4332,26 @@
             "severity": "low",
             "category": "header",
             "summary": "POST /api/auth/signout (body is null): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
+          }
+        ]
+      },
+      "reasons": [
+        "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer)."
+      ]
+    },
+    {
+      "id": "probe/auth-signout-alice/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 200,
+        "newStatus": 200,
+        "findings": [
+          {
+            "id": "response:probe/auth-signout-alice/body-wrong-content-type-sent-as-application-x-www-form-urlencoded:header:vary",
+            "severity": "low",
+            "category": "header",
+            "summary": "POST /api/auth/signout (sent as application/x-www-form-urlencoded): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs"
           }
         ]
       },
@@ -5011,10 +4811,10 @@
     }
   ],
   "summary": {
-    "total": 199,
+    "total": 191,
     "pass": 19,
     "candidate": 0,
-    "close": 180,
+    "close": 172,
     "fail": 0,
     "verdict": "fail"
   },
@@ -5029,7 +4829,7 @@
   "environment": {
     "tools": {
       "node": "v22.24.0",
-      "rewrite-anything": "0.4.0-alpha.13",
+      "rewrite-anything": "0.6.1",
       "old": "nextjs (http://127.0.0.1:18091)",
       "new": "express (http://127.0.0.1:18092)"
     }

@@ -353,3 +353,7 @@ Each amendment gives the UTC time its text was written. Never change a criterion
   - Not compared, by choice: `articles.created_at` and `updated_at` (clock values) stay out of the table comparison. A
     timestamp treatment would check their presence and shape, and Koa 3 does not write them. The only check on the created
     article's time is the show page's relative time.
+  - Added 25 December 2026, 09:22Z (UTC), replacing the line above that begins "Not compared, by choice" (its subject and
+    reason were filled in by me, not taken from the review): Not compared, by choice: `articles.created_at`/`updated_at`
+    and `users.updated_at`. A `timestamp` treatment would check their presence and shape, and Koa 3 does not write
+    them. The only check on the created article's time is the show page's relative time ("a few seconds ago").

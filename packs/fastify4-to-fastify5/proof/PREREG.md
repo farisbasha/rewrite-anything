@@ -257,8 +257,9 @@ corpus, the rig or this list after the port starts, except as a dated amendment 
   so its prediction was written after the result. From the review of this pull request. The corpus:
   (1) every request carries the session cookie in its own `Cookie` header instead of the config's global `headers`. The
   access matrix removes a request's own credentials, but the replay adds global headers back (#1172), so its anonymous
-  requests carried the cookie and every anonymous cell answered 200. A workaround for #1172. The requests send what they
-  sent before, but the generated probes changed (amendment 8). (2) http/108 sends `/api//heart`; `//api/heart` was read
+  requests carried the cookie and every anonymous cell answered 200. A workaround for #1172. The corpus requests carry the
+  same headers as before; the access matrix's anonymous cells now drop the cookie, and the generated probes changed
+  (amendment 8). (2) http/108 sends `/api//heart`; `//api/heart` was read
   as a protocol-relative URL by `fetch`, so both sides answered with a DNS error (status 0) and the request tested
   nothing. (3) The `UserSettings` table also compares
   `exchangeRateApiKey`, `bitcoinApiKey`, `apiKey` and `baseURL` (empty on both unless set). (4) A last request,
@@ -298,49 +299,59 @@ corpus, the rig or this list after the port starts, except as a dated amendment 
   both ways (`DEFECTS.md`). If a run fails, the failure is reported as it is and the cause goes in a later amendment
   before any change. These runs replace the earlier ones (port proof 51661212730, A/A 51659364138, defects 51661224925,
   all with the mask) as the runs this pull request reports; the proof that counts is still the one from `main`.
-- 25 December 2026, 04:50Z, from round 2 of the review of this pull request, after the runs of amendment 7 finished and
-  before any run on this. (1) password/116 answered 401 on both sides in every run: it sent an empty `Cookie`, and setting
-  a password that exists needs a session (`password.ts` of the pinned commit, line 64), so the `Secure` path was never
-  compared. It now sends `Cookie: sessionId={{sid}}` with `X-Forwarded-Proto: https`; `isRequestSecure` reads that header
-  (line 15). (2) Moving the cookie into each request (amendment 5) changed the generated probes: an endpoint whose request
-  carries the auth header now gets three auth probes first, and they took the cap of 6 per endpoint from other kinds. From
-  the first port run on 115 requests with the global cookie
-  ([51650313903](https://github.com/farisbasha/rewrite-anything/actions/runs/51650313903), 415/415) to the port's proof of
-  amendment 7 ([51725375189](https://github.com/farisbasha/rewrite-anything/actions/runs/51725375189), 455/455), probe
-  counts by kind: `auth-missing` 4 to 46, `auth-garbage` 4 to 47, `auth-wrong-scheme` 4 to 47, `body-wrong-content-type`
-  17 to 0, `body-no-content-type` 17 to 0, `field-missing` 10 to 0, `field-null` 7 to 0, `pagination` 101 to 63; the
-  others unchanged (`body-empty-object`, `body-null` and `body-bad-json` 18 each, `method-unsupported` 32,
-  `media-type-unsupported` 18, `unknown-id` 2, `unknown-route` 1). `auth-wrong-scheme` on a cookie repeats the request as
-  it was (`src/modes/api/corpus/probes.ts` replaces a leading scheme word, and a cookie has none; #1189). The config now
-  sets `probes.kinds` to the default kinds without `auth-wrong-scheme`, and `maxPerRequest` to 8: an endpoint gets its two
-  auth probes and then the same drafts, in the same order, that it had before amendment 5, plus up to two more where it
-  already had auth probes then. (3) Correction to the defect table's reason for `rate-limit-hook-default`: the limiter
-  answers only on the static files and the not-found handler (the `x-ratelimit-*` headers appear on no API route in the
-  exchanges of run 51725375189), so dropping the hook changes no answer the corpus reaches; still predicted missed.
-  (4) The runs of amendment 7 count for information only: A/A
+- 25 December 2026, 04:49Z (first written 04:50Z, corrected in amendment 10), from round 2 of the review of this pull
+  request, after the runs of amendment 7 finished and before any run on this. (1) password/116 answered 401 on both
+  sides in every run: it sent an empty `Cookie`, and setting a password that exists needs a session (`password.ts` of
+  the pinned commit, line 64), so the `Secure` path was never compared. It now sends `Cookie: sessionId={{sid}}` with
+  `X-Forwarded-Proto: https`; `isRequestSecure` reads that header (line 15). (2) Moving the cookie into each request
+  (amendment 5) changed the generated probes: an endpoint whose request carries the auth header now gets three auth
+  probes first, and they took the cap of 6 per endpoint from other kinds. From the first port run on 115 requests with
+  the global cookie ([51650313903](https://github.com/farisbasha/rewrite-anything/actions/runs/51650313903), 415/415)
+  to the port's proof of amendment 7
+  ([51725375189](https://github.com/farisbasha/rewrite-anything/actions/runs/51725375189), 455/455), probe counts by
+  kind: `auth-missing` 4 to 46, `auth-garbage` 4 to 47, `auth-wrong-scheme` 4 to 47, `body-wrong-content-type` 17 to
+  0, `body-no-content-type` 17 to 0, `field-missing` 10 to 0, `field-null` 7 to 0, `pagination` 101 to 63; the others
+  unchanged (`body-empty-object`, `body-null` and `body-bad-json` 18 each, `method-unsupported` 32,
+  `media-type-unsupported` 18, `unknown-id` 2, `unknown-route` 1). `auth-wrong-scheme` on a cookie repeats the request
+  as it was (`src/modes/api/corpus/probes.ts` replaces a leading scheme word, and a cookie has none; #1189). The
+  config now sets `probes.kinds` to the default kinds without `auth-wrong-scheme`, and `maxPerRequest` to 8: an
+  endpoint gets its two auth probes and then the same drafts, in the same order, that it had before amendment 5, plus
+  up to two more where it already had auth probes then. (3) Correction to the defect table's reason for
+  `rate-limit-hook-default`: the limiter answers only on the static files and the not-found handler (the
+  `x-ratelimit-*` headers appear on no API route in the exchanges of run 51725375189), so dropping the hook changes no
+  answer the corpus reaches; still predicted missed. (4) The runs of amendment 7 count for information only: A/A
   [51725371522](https://github.com/farisbasha/rewrite-anything/actions/runs/51725371522) 455/455, noise 0; the port's
   proof [51725375189](https://github.com/farisbasha/rewrite-anything/actions/runs/51725375189) MATCH 455/455, noise 0;
   planted defects [51725378588](https://github.com/farisbasha/rewrite-anything/actions/runs/51725378588), 6 caught, 1
-  expected miss, 1 not run, of 8, all as predicted. **The rerun plan**, with the corpus of this amendment, in this order,
-  hosted on the port's branch: (a) A/A with the original in the port's place: passes with noise 0; password/116 answers
-  200 on both sides with a `Set-Cookie` that carries `Secure`; `auth-wrong-scheme` 0; every other kind at least its count
-  in 51650313903 (`body-wrong-content-type` and `body-no-content-type` 17 or more, `field-missing` 10 or more,
-  `field-null` 7 or more, `pagination` 101 or more). (b) The port's proof: passes, no finding, noise 0 (the restored
-  415 and malformed-body probes are the cases `request.07` and `request.08` answer). (c) The planted defects, as amendment
-  7 predicts them, scored against all 8 both ways. A failure is reported as it is, its cause in a later amendment before
-  any change.
-- 25 December 2026, 04:58Z, the results of the rerun plan of amendment 8, hosted on the port's branch; every prediction
-  held. (a) A/A, the original in the port's place:
-  [run 51727219269](https://github.com/farisbasha/rewrite-anything/actions/runs/51727219269) (head 1c818e3a), 504/504
-  items pass, noise 0; password/116 answers 200 on both sides with `Set-Cookie: sessionId=...; HttpOnly; Secure;
+  expected miss, 1 not run, of 8, all as predicted. **The rerun plan**, with the corpus of this amendment, in this
+  order, hosted on the port's branch: (a) A/A with the original in the port's place: passes with noise 0; password/116
+  answers 200 on both sides with a `Set-Cookie` that carries `Secure`; `auth-wrong-scheme` 0; every other kind at
+  least its count in 51650313903 (`body-wrong-content-type` and `body-no-content-type` 17 or more, `field-missing` 10
+  or more, `field-null` 7 or more, `pagination` 101 or more). (b) The port's proof: passes, no finding, noise 0 (the
+  restored 415 and malformed-body probes are the cases `request.07` and `request.08` answer). (c) The planted defects,
+  as amendment 7 predicts them, scored against all 8 both ways. A failure is reported as it is, its cause in a later
+  amendment before any change.
+- 25 December 2026, 04:57Z (first written 04:58Z, corrected in amendment 10), the results of the rerun plan of
+  amendment 8, hosted on the port's branch; every prediction held. (a) A/A, the original in the port's place: [run
+  51727219269](https://github.com/farisbasha/rewrite-anything/actions/runs/51727219269) (head 1c818e3a), 504/504 items
+  pass, noise 0; password/116 answers 200 on both sides with `Set-Cookie: sessionId=...; HttpOnly; Secure;
   SameSite=strict; Path=/; Max-Age=900`. Probes by kind: `auth-missing` 46, `auth-garbage` 47, `auth-wrong-scheme` 0,
-  `body-empty-object`, `body-null` and `body-bad-json` 18 each, `body-wrong-content-type` 18, `body-no-content-type` 18,
-  `field-missing` 10, `field-null` 8, `pagination` 105, `unknown-id` 2, `method-unsupported` 32,
+  `body-empty-object`, `body-null` and `body-bad-json` 18 each, `body-wrong-content-type` 18, `body-no-content-type`
+  18, `field-missing` 10, `field-null` 8, `pagination` 105, `unknown-id` 2, `method-unsupported` 32,
   `media-type-unsupported` 18, `unknown-route` 1: 359 probes, every non-auth kind at least its count in 51650313903.
   (b) The port's proof: [run 51727223161](https://github.com/farisbasha/rewrite-anything/actions/runs/51727223161)
-  (head 59d1d5ef), MATCH 504/504, 0 findings, noise 0, the same probes; password/116 200 on both sides, no difference in
-  its cookie. Its report and board are in `results/`. (c) Planted defects:
-  [run 51727226852](https://github.com/farisbasha/rewrite-anything/actions/runs/51727226852) (head 59d1d5ef), the control
-  clean; 6 caught, 1 expected miss (`rate-limit-hook-default`), 1 not run (`xml-parser-bumped`), of 8 pre-registered; 5
-  of 8 against the predictions made before the scouts. These are branch runs; the proof that counts is the hosted run on
-  `main`. No criterion changes.
+  (head 59d1d5ef), MATCH 504/504, 0 findings, noise 0, the same probes; password/116 200 on both sides, no difference
+  in its cookie. Its report and board are in `results/`. (c) Planted defects: [run
+  51727226852](https://github.com/farisbasha/rewrite-anything/actions/runs/51727226852) (head 59d1d5ef), the control
+  clean; 6 caught, 1 expected miss (`rate-limit-hook-default`), 1 not run (`xml-parser-bumped`), of 8 pre-registered;
+  5 of 8 against the predictions made before the scouts. These are branch runs; the proof that counts is the hosted
+  run on `main`. No criterion changes.
+- 25 December 2026, 05:22Z, corrections from round 3 of the review of this pull request; no criterion, corpus or run
+  changes. (1) Amendment 8 was committed at 04:49Z and amendment 9 at 04:57Z; their headings said 04:50Z and 04:58Z and
+  now give both. (2) Edits made at 04:49Z with amendment 8 and not marked there as later text: in "Not compared", the
+  `x-ratelimit-*` bullet was rewritten (the limiter's routes, the same headers wherever the status is the same) and merged
+  with its duplicate, and the `Connection` bullet was rewritten with its cause in the Fastify source in place of "the
+  cause was not traced"; in amendment 5, the sentences "It answered 401 on both sides: corrected in amendment 8", "the
+  generated probes changed (amendment 8)" and the one citing run 51659376328 as 449/455 were added. (3) Amendment 5's
+  sentence on what the requests send is reworded now: the corpus requests carry the same headers as before; the access
+  matrix's anonymous cells now drop the cookie, and the generated probes changed (amendment 8).

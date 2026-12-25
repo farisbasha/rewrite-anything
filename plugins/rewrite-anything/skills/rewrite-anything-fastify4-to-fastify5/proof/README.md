@@ -20,10 +20,10 @@ changes that answer a difference only a scout showed are marked "learned from a 
 patches of the planted defects (`rig/mutants.json`) came with the port commit (24 December, 19:10Z), after the scouts were
 read; the defects themselves were fixed in PREREG before.
 
-Rules: 4 of 8 differences predicted (the embedder policy, the HSTS max-age, the empty-body `DELETE`, the dotfile). Missed,
-three in the scouts: the path semicolon (`request.01` was wrong, amendment 2), the malformed-JSON `code` and message, the 415
+Rules: 4 of 8 compared differences predicted; 4 of 9 counting `Connection: close`. Predicted: the embedder policy, the
+HSTS max-age, the empty-body `DELETE`, the dotfile. Missed, three in the scouts: the path semicolon (`request.01` was wrong, amendment 2), the malformed-JSON `code` and message, the 415
 wording; and one in the port's proof run: the 403 of `@fastify/static` 11 on a non-canonical path (`plugins.08`, amendment 5).
-One more difference no rule predicted, outside what the comparator reads: `Connection: close` after a content-type parser
+The ninth, outside what the comparator reads and predicted by no rule: `Connection: close` after a content-type parser
 error on Fastify 5 (PREREG, "Not compared").
 
 Every request carries its session cookie in its own `Cookie` header, a workaround for #1172 (PREREG amendment 5). That

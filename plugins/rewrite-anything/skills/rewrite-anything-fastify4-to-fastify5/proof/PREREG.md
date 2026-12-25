@@ -175,6 +175,9 @@ corpus, the rig or this list after the port starts, except as a dated amendment 
   (`lib/content-type-parser.js`, line 241, "We must close the connection as the client may send more data"); 4.29.1 sends
   the error without it (`lib/contentTypeParser.js`, `done`). A difference no rule predicted; connection handling, not in
   the comparator's header list.
+- A `DELETE` or `OPTIONS` with no body and a content type other than JSON (amendment 11): Fastify 4 skipped every parser
+  for it, Fastify 5 runs the parser of that type, and the port restores only the JSON case (`request.02`). The corpus
+  sends none.
 - Table columns left out (amendment 6): row ids (SQLite autoincrement; the API answers that carry them are compared through
   captures, and an extra or missing row shows in the keys); `goals.achievedAt` reduced to achieved or not (it is the time the
   goal was reached, a clock value); `Sessions` by count only (random ids, expiry from the clock).
@@ -355,3 +358,41 @@ corpus, the rig or this list after the port starts, except as a dated amendment 
   generated probes changed (amendment 8)" and the one citing run 51659376328 as 449/455 were added. (3) Amendment 5's
   sentence on what the requests send is reworded now: the corpus requests carry the same headers as before; the access
   matrix's anonymous cells now drop the cookie, and the generated probes changed (amendment 8).
+- 25 December 2026, 05:58Z, from the review of the port's pull request (#1190), before the port change it asks for and
+  before any run on this corpus. (1) A JSON body with a `__proto__` key, or a `constructor` with a `prototype`:
+  Fastify 4 answers 400 with secure-json-parse's message "Object contains forbidden prototype property" and no `code`
+  (`getDefaultJsonParser` in `lib/contentTypeParser.js` of 4.29.1 runs secure-json-parse with both actions 'error' and
+  sets `statusCode = 400` on its error). The port as reviewed answers `FST_ERR_CTP_INVALID_JSON_BODY`: its pre-check
+  lets the body through `JSON.parse`, then Fastify 5's own parser refuses it and wraps the error. No request covered
+  it. A last request, http/117, sends `POST /api/assets` with a raw JSON body that has `"__proto__": {"admin": true}`,
+  so the key reaches the server as written. Predicted: on the port as reviewed, a finding on http/117 (the `code` and
+  the message); after the change, which is written after this commit, 400 on both sides with that message and no
+  `code`, and no asset created. The change: the port's JSON parser runs secure-json-parse itself with `protoAction`
+  and `constructorAction` 'error', as Fastify 4's did, sets `statusCode = 400` and passes its own error on; an empty
+  body still goes to Fastify's parser (`FST_ERR_CTP_EMPTY_JSON_BODY` on both majors). `secure-json-parse` is declared
+  in the port's `package.json` with the range its lock already resolves (`^4.0.0`, locked at 4.1.1, the copy Fastify 5
+  uses); versions 2.7.0 (under the original) and 4.1.1 throw the same message for both keys and both drop a leading
+  byte order mark (their `index.js`). (2) Disclosed, not changed: a `DELETE` or `OPTIONS` with no body and a content
+  type other than JSON. Fastify 4 skipped every parser for it (`lib/handleRequest.js` of 4.29.1); Fastify 5 runs the
+  parser of that type (`lib/handle-request.js` of 5.12.10); the port restores only the JSON case (`request.02`). The
+  corpus sends none; added to "Not compared". (3) The rerun plan, on the port's branch with this corpus (117
+  requests), after the change: A/A with the original in the port's place, predicted to pass with noise 0 and http/117
+  answering 400 on both sides; the port's proof, predicted to pass with no finding and noise 0; the planted defects,
+  predicted as in amendment 7 and scored against all 8 both ways. Before the change, one run of the port's proof on
+  the port as reviewed shows the predicted finding. A failure is reported as it is, its cause in a later amendment
+  before any change.
+- 25 December 2026, 06:12Z, the results of amendment 11, hosted; every prediction held. Before the change, the port's
+  proof on the port as reviewed ([run
+  51735851774](https://github.com/farisbasha/rewrite-anything/actions/runs/51735851774), head a8e63d8c): 504/505, one
+  finding, "POST /api/assets: error body shape differs (status 400)", on http/117. After the change (head c7478d78):
+  A/A with the original in the port's place, [run
+  51736611191](https://github.com/farisbasha/rewrite-anything/actions/runs/51736611191) (head 91a31a78), 505/505,
+  noise 0; the port's proof, [run
+  51736615306](https://github.com/farisbasha/rewrite-anything/actions/runs/51736615306), MATCH 505/505, 0 findings,
+  noise 0, http/117 answering 400 on both sides with `{"statusCode":400,"error":"Bad Request","message":"Object
+  contains forbidden prototype property"}` and the assets table holding the one asset created after the reset on both
+  sides; its report and board replace the earlier ones in `results/`. Planted defects, [run
+  51736618887](https://github.com/farisbasha/rewrite-anything/actions/runs/51736618887): the control clean; 6 caught,
+  1 expected miss (`rate-limit-hook-default`), 1 not run (`xml-parser-bumped`), of 8 pre-registered; 5 of 8 against
+  the predictions made before the scouts. These are branch runs; the proof that counts is the hosted run on `main`. No
+  criterion changes.

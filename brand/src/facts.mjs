@@ -62,6 +62,7 @@ export const TECH = {
   maui: 'maui',
   // upgrades within one technology show that technology on both sides; the labels say which version
   express4: 'express',
+  fastify4: 'fastify',
   vue2: 'vue',
   'nextjs-app': 'nextjs',
   prisma7: 'prisma',

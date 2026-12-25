@@ -8,7 +8,7 @@ import type { ItemResult, ModeOutcome, ModeRunner, ProveFinding } from '../core/
 import { unitSelector } from '../core/harness/prove.js';
 import { loadApiConfig } from '../modes/api/config.js';
 import { loadCorpus } from '../modes/api/corpus/load.js';
-import { PROBE_KINDS } from '../modes/api/corpus/probes.js';
+import { DEFAULT_PROBE_KINDS } from '../modes/api/corpus/probes.js';
 import { runApiParity } from '../modes/api/parity.js';
 import type { Waiver } from '../modes/api/types.js';
 
@@ -27,21 +27,12 @@ export const apiRunner: ModeRunner = async (a) => {
   cfg.waivers = [...cfg.waivers, ...(a.waivers as unknown as Waiver[])];
   let held: { seed: string; kinds: string[]; note?: string } | undefined;
   if (a.heldout) {
-    const visible = new Set(cfg.probes.enabled ? (cfg.probes.kinds ?? PROBE_KINDS) : []);
-    const unseen = PROBE_KINDS.filter((k) => !visible.has(k));
-    const kinds = seededPick(unseen, Math.max(1, Math.ceil(unseen.length / 2)), a.heldout.seed);
-    held = {
-      seed: a.heldout.seed,
-      kinds,
-      note: unseen.length
-        ? undefined
-        : 'every probe kind is already in the visible corpus: no held-out probes',
-    };
-    if (kinds.length)
+    held = heldoutKinds(cfg.probes, a.heldout.seed);
+    if (held.kinds.length)
       cfg.probes = {
         ...cfg.probes,
         enabled: true,
-        kinds,
+        kinds: held.kinds,
         maxPerRequest: Math.max(cfg.probes.maxPerRequest, 4),
       };
   }
@@ -101,8 +92,28 @@ export const apiRunner: ModeRunner = async (a) => {
   return { items, findings, fresh: true, report: path.join(a.runDir, 'proof-report.v0.json'), rig, heldout };
 };
 
+/**
+ * The held-out probe kinds of a `rwa signoff` run: half of the default kinds the visible corpus does not use, chosen by
+ * the seed. Only default kinds are drawn, so adding an opt-in kind (`OPT_IN_PROBE_KINDS`) never changes a held-out run.
+ */
+export function heldoutKinds(
+  probes: { enabled: boolean; kinds?: string[] },
+  seed: string,
+): { seed: string; kinds: string[]; note?: string } {
+  const visible = new Set<string>(probes.enabled ? (probes.kinds ?? DEFAULT_PROBE_KINDS) : []);
+  const unseen = DEFAULT_PROBE_KINDS.filter((k) => !visible.has(k));
+  const kinds = seededPick(unseen, Math.max(1, Math.ceil(unseen.length / 2)), seed);
+  return {
+    seed,
+    kinds,
+    note: unseen.length
+      ? undefined
+      : 'every default probe kind is already in the visible corpus: no held-out probes',
+  };
+}
+
 /** `n` items of `xs` chosen by `seed` (deterministic for one seed, unknowable before it is drawn). */
-function seededPick<T>(xs: readonly T[], n: number, seed: string): T[] {
+export function seededPick<T>(xs: readonly T[], n: number, seed: string): T[] {
   let h = 2166136261;
   for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
   const rnd = () => {

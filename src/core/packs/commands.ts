@@ -6,6 +6,7 @@ import { c } from '../util/log.js';
 import { buildCatalog, ledgerField, renderCatalog, renderIndex } from './catalog.js';
 import { type CheckOptions, checkPack, type PackCheckResult } from './check.js';
 import { packDoneCommand } from './done.js';
+import { packList } from './list.js';
 import { boundaryRoot, findPacksRoot, listPackDirs, type PackMode } from './manifest.js';
 import { type ProofLang, scaffoldProof } from './proof-scaffold.js';
 import { packReady, staleGenerated } from './ready.js';
@@ -29,6 +30,11 @@ export interface PackFlags {
   ledger?: string;
   /** `pack done`: the ref the branch started from. */
   base?: string;
+  /** `pack list` filters. */
+  status?: string;
+  mode?: string;
+  from?: string;
+  to?: string;
 }
 
 /** Folders to check: the given path, or every pack under the repo root (`--all`, or no path outside a pack). */
@@ -116,6 +122,8 @@ export function packCommand(rest: string[], flags: PackFlags): number {
       return packCheck(args[0], flags);
     case 'catalog':
       return packCatalog(flags);
+    case 'list':
+      return packList(flags);
     case 'ready': {
       const ledger = loadLedgerFor(boundaryRoot(path.resolve(args[0] ?? '.')), flags.ledger);
       return packReady(args[0], { ledger });
@@ -124,7 +132,7 @@ export function packCommand(rest: string[], flags: PackFlags): number {
       return packDoneCommand(args[0], { base: flags.base });
     default:
       throw new Error(
-        'usage: rwa pack check [path|--all] [--strict] [--json] [--ledger <dir>]\n       rwa pack ready <pack-id|path>\n       rwa pack done <pack-id> [--base <ref>]\n       rwa pack catalog [--out <file>] [--check] [--ledger <dir>]',
+        'usage: rwa pack check [path|--all] [--strict] [--json] [--ledger <dir>]\n       rwa pack ready <pack-id|path>\n       rwa pack done <pack-id> [--base <ref>]\n       rwa pack list [--status experimental|verified|stable] [--mode app|api|lib] [--from <framework-id>] [--to <framework-id>] [--json] [--ledger <dir>]\n       rwa pack catalog [--out <file>] [--check] [--ledger <dir>]',
       );
   }
 }

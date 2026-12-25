@@ -5,6 +5,7 @@ import path from 'node:path';
 import { describe, it } from 'node:test';
 import { cookieShape } from '../../src/modes/api/compare/cookies.js';
 import {
+  alwaysSentHeaders,
   BEHAVIOUR_HEADERS,
   canonCacheControl,
   canonRelativeDate,
@@ -50,6 +51,13 @@ const ex = (
   ...(receivedAt ? { receivedAt: Date.parse(receivedAt) } : {}),
 });
 
+/** The presence check of a case: what the original sends on every one of its responses (`old` and `otherOld`). */
+export function alwaysOldOf(c: HeaderCase, cfg: ApiConfig) {
+  if (!c.otherOld) return undefined;
+  const all = [c.old, ...c.otherOld].map((headers) => ({ status: c.status ?? 200, headers }));
+  return { names: alwaysSentHeaders(all, cfg.normalise.headers), of: all.length };
+}
+
 export function judgeCase(c: HeaderCase, cfg: ApiConfig = cfgOf()) {
   const s = c.status ?? 200;
   return compareExchanges(
@@ -61,6 +69,7 @@ export function judgeCase(c: HeaderCase, cfg: ApiConfig = cfgOf()) {
       newName: 'new',
       oldCaptured: { list: [] },
       newCaptured: { list: [] },
+      alwaysOld: alwaysOldOf(c, cfg),
     },
   );
 }
@@ -144,6 +153,52 @@ describe('response headers: which are compared', () => {
     assert.equal(sev('cors-origin-dropped'), 'medium');
     assert.equal(sev('nosniff-dropped'), 'medium');
     assert.equal(sev('cache-control-dropped'), 'low');
+  });
+});
+
+describe('headers the original sends on every response (presence, issue 302)', () => {
+  const r = (headers: Record<string, string>, status = 200) => ({ status, headers });
+  it('lists only names on every answered response that no other check compares', () => {
+    const names = alwaysSentHeaders(
+      [
+        r({ 'content-type': 'a', 'x-api-version': '1', 'x-request-id': 'a', vary: 'origin', 'x-only': '1' }),
+        r({ 'content-type': 'b', 'X-Api-Version': '1', 'x-request-id': 'b', vary: 'origin' }),
+        r({}, 0),
+      ],
+      DEFAULT_HEADERS,
+    );
+    assert.deepEqual(names, ['x-api-version']);
+  });
+  it('needs at least two answered responses, and skips names the config compares by value', () => {
+    assert.deepEqual(alwaysSentHeaders([r({ 'x-a': '1' }), r({ 'x-a': '1' }, 0)], DEFAULT_HEADERS), []);
+    assert.deepEqual(
+      alwaysSentHeaders([r({ 'x-a': '1' }), r({ 'x-a': '2' })], [...DEFAULT_HEADERS, 'x-a']),
+      [],
+    );
+  });
+  it('reports a dropped header once per response, low severity, with the header in the id', () => {
+    const c = PLANTED.find((p) => p.id === 'always-sent-custom-dropped') as HeaderCase;
+    const f = judgeCase(c);
+    assert.equal(f.length, 1);
+    assert.equal(f[0].severity, 'low');
+    assert.ok(f[0].id.endsWith(':header:x-api-version'), f[0].id);
+    assert.match(f[0].summary, /old sends it on every response \(3\)/);
+  });
+  it('a response Host or X-AspNet-Version missing on the port is not a finding; a behaviour header still is', () => {
+    const base = { 'content-type': 'application/json' };
+    const ident = { ...base, host: 'localhost:8000', 'x-aspnet-version': '4.0.30319' };
+    const quiet: HeaderCase = { id: 'i', what: 'i', old: ident, new: base, otherOld: [ident] };
+    assert.deepEqual(judgeCase(quiet), []);
+    const withCors = { ...ident, 'access-control-allow-origin': '*' };
+    const loud: HeaderCase = { id: 'c', what: 'c', old: withCors, new: base, otherOld: [withCors] };
+    assert.deepEqual(
+      judgeCase(loud).map((f) => f.id.split(':').pop()),
+      ['access-control-allow-origin'],
+    );
+  });
+  it('does not run without the other responses of the run (a single exchange on its own)', () => {
+    const c = PLANTED.find((p) => p.id === 'always-sent-custom-dropped') as HeaderCase;
+    assert.equal(judgeCase({ ...c, otherOld: undefined }).length, 0);
   });
 });
 

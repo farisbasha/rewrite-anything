@@ -1,6 +1,6 @@
 {
   "schema": "rewrite-anything/api-findings@0",
-  "generated": "2026-12-22T03:58:04.103Z",
+  "generated": "2026-12-25T01:32:11.900Z",
   "title": "RealWorld (Conduit): Spring Boot to NestJS",
   "verdict": "pass",
   "old": {
@@ -12,7 +12,7 @@
     "baseUrl": "http://127.0.0.1:18112"
   },
   "totals": {
-    "requests": 572,
+    "requests": 638,
     "findings": {
       "high": 0,
       "medium": 0,
@@ -24,7 +24,7 @@
   },
   "noiseFloor": {
     "runs": 1,
-    "total": 572,
+    "total": 638,
     "differing": 0,
     "steps": [],
     "ids": []
@@ -497,52 +497,52 @@
       {
         "table": "users",
         "old": {
-          "raw": 26,
-          "live": 26,
+          "raw": 28,
+          "live": 28,
           "softDeleted": 0
         },
         "new": {
-          "raw": 26,
-          "live": 26,
+          "raw": 28,
+          "live": 28,
           "softDeleted": 0
         }
       },
       {
         "table": "articles",
         "old": {
-          "raw": 6,
-          "live": 6,
+          "raw": 27,
+          "live": 27,
           "softDeleted": 0
         },
         "new": {
-          "raw": 6,
-          "live": 6,
+          "raw": 27,
+          "live": 27,
           "softDeleted": 0
         }
       },
       {
         "table": "comments",
         "old": {
-          "raw": 1,
-          "live": 1,
+          "raw": 5,
+          "live": 5,
           "softDeleted": 0
         },
         "new": {
-          "raw": 1,
-          "live": 1,
+          "raw": 5,
+          "live": 5,
           "softDeleted": 0
         }
       },
       {
         "table": "follows",
         "old": {
-          "raw": 3,
-          "live": 3,
+          "raw": 4,
+          "live": 4,
           "softDeleted": 0
         },
         "new": {
-          "raw": 3,
-          "live": 3,
+          "raw": 4,
+          "live": 4,
           "softDeleted": 0
         }
       },
@@ -562,13 +562,13 @@
       {
         "table": "tags",
         "old": {
-          "raw": 13,
-          "live": 13,
+          "raw": 14,
+          "live": 14,
           "softDeleted": 0
         },
         "new": {
-          "raw": 13,
-          "live": 13,
+          "raw": 14,
+          "live": 14,
           "softDeleted": 0
         }
       }
@@ -1125,6 +1125,42 @@
       {
         "endpoint": "GET /articles/{{slug_ord1}}",
         "step": "edges/fav-02-get-favorited",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /articles/{{slug_lst21}}/comments",
+        "step": "lists/cmt-04-list",
         "cells": {
           "anon": {
             "old": {

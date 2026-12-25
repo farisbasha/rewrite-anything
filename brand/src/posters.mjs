@@ -187,6 +187,7 @@ export const KINDS = [
       { from: 'nextjs', fromLabel: 'Next.js API', to: ['hono'], packs: ['nextjs-api-to-hono'] },
       { from: 'aspnet-webapi', fromLabel: 'ASP.NET Web API 2', to: ['aspnet-core'], packs: ['aspnet-webapi2-to-aspnet-core'] },
       { from: 'express', fromLabel: 'Express 4', to: ['express'], toLabels: ['Express 5'], packs: ['express4-to-express5'] },
+      { from: 'fastify', fromLabel: 'Fastify 4', to: ['fastify'], toLabels: ['Fastify 5'], packs: ['fastify4-to-fastify5'] },
       { from: 'mongoose', fromLabel: 'Mongoose', to: ['prisma'], toLabels: ['Prisma'], packs: ['mongoose-to-prisma'] },
       { from: 'prisma', fromLabel: 'Prisma 7', to: ['prisma'], toLabels: ['Prisma 8'], packs: ['prisma7-to-prisma8'] },
       { from: 'sequelize', fromLabel: 'Sequelize', to: ['drizzle'], toLabels: ['Drizzle'], packs: ['sequelize-to-drizzle'] },
@@ -244,6 +245,7 @@ export const KINDS = [
       { from: 'android', fromLabel: 'Android Views', to: ['flutter'], packs: ['android-views-to-flutter'] },
       { from: 'expo', to: ['flutter'], packs: ['expo-to-flutter'] },
       { from: 'flutter', to: ['expo'], packs: ['flutter-to-expo'] },
+      { from: 'flutter', to: ['swiftui'], packs: ['flutter-to-swiftui'] },
       { from: 'flutter', to: ['jetpack-compose'], packs: ['flutter-to-compose'] },
       { from: 'react-native', fromLabel: 'React Native (bare)', to: ['expo'], packs: ['react-native-to-expo'] },
       { from: 'xamarin-forms', to: ['maui'], packs: ['xamarin-forms-to-maui'] },
@@ -335,6 +337,8 @@ const OVERVIEW_LABELS = {
   'redux-to-zustand': { from: 'Redux', to: 'Zustand' },
   // both sides are Express: the names say which major
   'express4-to-express5': { from: 'Express 4', to: 'Express 5' },
+  // both sides are Fastify: the names say which major
+  'fastify4-to-fastify5': { from: 'Fastify 4', to: 'Fastify 5' },
   // the catalogue's framework ids are lower case; the overview shows the library names
   'mongoose-to-prisma': { from: 'Mongoose', to: 'Prisma' },
   'sequelize-to-drizzle': { from: 'Sequelize', to: 'Drizzle' },
@@ -360,20 +364,24 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
       // eleven web upgrades, which makes that column thirteen rows, as tall as the Mobile one
       [
         ['Web frontend, upgrades', ['vue2-to-vue3', 'vue-options-to-composition', 'class-components-to-hooks', 'styled-components-to-tailwind', 'redux-to-zustand', 'cra-to-vite', 'react-vite-to-nextjs', 'gatsby-to-nextjs', 'gatsby-to-astro', 'nuxt2-to-nuxt3', 'remix-to-react-router7']],
-        ['Backend, data layer', ['typeorm-to-prisma']],
+        ['Backend, data layer', ['typeorm-to-prisma', 'mongoose-to-prisma']],
       ],
       [
         ['Backend, other languages', ['django-to-express', 'django-to-fastapi', 'flask-to-fastapi', 'laravel-to-express', 'spring-to-nestjs', 'rails-to-express']],
         ['Full-stack and CMS', ['nextjs-to-laravel', 'symfony-to-laravel', 'wordpress-to-nextjs', 'wordpress-to-laravel', 'codeigniter-to-laravel']],
+        // fastify4-to-fastify5 would make the Mobile column fifteen rows: the one new-platform upgrade moved here, so this column is
+        // fourteen rows too
+        ['Backend, new platform', ['aspnet-webapi2-to-aspnet-core']],
       ],
       [
-        // flutter-to-compose makes this column fourteen rows, the tallest of the second grid row: the grid is one row taller
-        ['Mobile', ['expo-to-swiftui', 'expo-to-compose', 'expo-to-flutter', 'flutter-to-expo', 'flutter-to-compose', 'android-views-to-compose', 'android-views-to-flutter', 'react-native-to-expo', 'xamarin-forms-to-maui']],
+        // flutter-to-compose made this column fourteen rows, the tallest of the second grid row (the grid one row taller);
+        // flutter-to-swiftui would make it fifteen, so mongoose-to-prisma moved to "Backend, data layer": both columns are fourteen rows
+        ['Mobile', ['expo-to-swiftui', 'expo-to-compose', 'expo-to-flutter', 'flutter-to-expo', 'flutter-to-swiftui', 'flutter-to-compose', 'android-views-to-compose', 'android-views-to-flutter', 'react-native-to-expo', 'xamarin-forms-to-maui']],
         // a thirteenth row in "Backend and API" pushed the first grid row into the headline and the footer: the two backend
         // upgrades (same language, new major or new platform) share the shorter Mobile column. A fourth upgrade made that column
         // thirteen rows and pushed the headline into the lockup, so sequelize-to-drizzle takes the twelfth row of "Backend and API"
         // prisma7-to-prisma8 makes it thirteen again, with every column of both grid rows full: the rows go down a step (`jammed`)
-        ['Backend, upgrades', ['aspnet-webapi2-to-aspnet-core', 'express4-to-express5', 'mongoose-to-prisma', 'prisma7-to-prisma8']],
+        ['Backend, upgrades', ['express4-to-express5', 'prisma7-to-prisma8', 'fastify4-to-fastify5']],
       ],
     ],
   ];

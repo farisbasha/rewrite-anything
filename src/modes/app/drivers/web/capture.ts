@@ -626,7 +626,9 @@ export class WebSession {
     const capped = await this.eval<boolean>(`(async () => {
       await document.fonts.ready;
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-      await new Promise((r) => setTimeout(r, 120));
+      // with the pausing timers (\`changes\`) the page's setTimeout stays paused until a change is captured, which never happens on a
+      // page that redraws on every frame: this wait would hang, so it uses the real timer
+      await (window.__rwaHold ? window.__rwaSleep(120) : new Promise((r) => setTimeout(r, 120)));
       // The page's own timeouts of up to TIMER_WAIT_MS (the shim tracks them), also those set a little after the action (after an
       // await or a few frames): wait while one is due, and settle only after ${TIMER_WATCH_MS} ms with none. Bounded, so a page that
       // keeps setting them still settles (real time: the page's Date is frozen).

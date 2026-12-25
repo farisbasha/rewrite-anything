@@ -78,18 +78,16 @@ export function routeFile(base: string):
 /** Characters that stay percent-encoded after an escape is decoded (they mean something in a route). */
 const KEEP_ENCODED = new Set(['[', ']', '%', '#', '?', '/']);
 
-/** `[x+3a]` (hex) and `[u+1f600]` / `[u+d83d-de00]` (code points) -> the character, as SvelteKit decodes them. */
+/**
+ * `[x+3a]` (two hex digits) and `[u+1f600]` (four to six hex digits, one code point) -> the character, as SvelteKit
+ * decodes them. Any other form (`[u+d83d-de00]`, `[x+3]`, upper case) fails SvelteKit's build, so it is left as written.
+ */
 export function decodeEscapes(seg: string): string {
-  return seg.replace(/\[(x|u)\+([0-9a-fA-F]+(?:-[0-9a-fA-F]+)*)\]/g, (m, kind: string, hex: string) => {
-    if (kind === 'x' && hex.includes('-')) return m;
-    let ch: string;
-    try {
-      const codes = hex.split('-').map((h) => Number.parseInt(h, 16));
-      ch = kind === 'x' ? String.fromCharCode(codes[0]) : String.fromCharCode(...codes);
-      if (kind === 'u' && codes.length === 1 && codes[0] > 0xffff) ch = String.fromCodePoint(codes[0]);
-    } catch {
-      return m;
-    }
+  return seg.replace(/\[(x|u)\+([0-9a-f]+)\]/g, (m, kind: string, hex: string) => {
+    if (kind === 'x' ? hex.length !== 2 : hex.length < 4 || hex.length > 6) return m;
+    const code = Number.parseInt(hex, 16);
+    if (code > 0x10ffff) return m;
+    const ch = String.fromCodePoint(code);
     return [...ch].map((c) => (KEEP_ENCODED.has(c) ? encodeURIComponent(c) : c)).join('');
   });
 }

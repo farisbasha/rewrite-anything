@@ -12,7 +12,8 @@ from both.
 
 Status: experimental until a proof run from `main` is in the ledger (see `proof/README.md`). The proof is measured on one
 application (wealth-tracker's server: 31 routes, SQLite through Sequelize, a session cookie, helmet, rate limiting, static
-files). It does not cover schemas and type providers, redirects, websockets, streaming or performance.
+files). It does not cover schemas and type providers, redirects, websockets, streaming or performance. Its scout runs were
+read before the port was written, against the order its pre-registration set (`proof/PREREG.md`, amendment 2).
 
 ## Guardrails
 

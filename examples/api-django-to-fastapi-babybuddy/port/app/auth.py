@@ -149,6 +149,19 @@ def access_expired(db, user):
 # --- DRF authentication (SessionAuthentication, then api.authentication.TokenAuthentication) -------------------------
 
 
+def csrf_process_request(req):
+    """CsrfViewMiddleware.process_request, on every request whatever the method or the user: a csrftoken cookie of the
+    wrong format is replaced (_add_new_csrf_cookie), so the answer sets a fresh cookie with Vary: Cookie. A missing
+    cookie is left alone; it is only set when a view asks for a token."""
+    cookie = req.cookies.get("csrftoken")
+    if cookie is None:
+        return
+    try:
+        compat.check_token_format(cookie)
+    except compat.InvalidTokenFormat:
+        req.rotate_csrf()
+
+
 def csrf_reason(req, form=None):
     """CsrfViewMiddleware.process_view for an unsafe method: the reason it rejects the request, or None."""
     if req.method in SAFE_METHODS:
@@ -159,7 +172,7 @@ def csrf_reason(req, form=None):
         try:
             compat.check_token_format(cookie)
         except compat.InvalidTokenFormat as exc:
-            req.rotate_csrf()
+            # csrf_process_request has already set a new cookie for this answer
             return "CSRF cookie %s." % exc.reason
         secret = compat.unmask_cipher_token(cookie) if len(cookie) == compat.CSRF_TOKEN_LENGTH else cookie
     if secret is None:

@@ -167,12 +167,21 @@ corpus, the rig or this list after the port starts, except as a dated amendment 
   Node 22), other Node versions.
 - `x-ratelimit-*` headers: not behaviour headers in the comparator's list.
 - The nine timestamp values of the backup export masked by amendment 2 (Sequelize's SQLite shape).
+- `Connection` and `Keep-Alive` (amendment 6): after a 400 from a content-type parser Fastify 5 sends `Connection: close`
+  where Fastify 4 kept the connection alive (found in the review of this pull request; the cause was not traced).
+  Connection handling, not part of the answer a client reads, and not in the comparator's header list.
+- `x-ratelimit-*` (amendment 6): Fastify 5 also sends them on the not-found answer, Fastify 4 did not (found in the same
+  review; the cause was not traced). The corpus stays under the limit, so no status or body depends on them; the counter
+  headers are not compared.
+- Table columns left out (amendment 6): row ids (SQLite autoincrement; the API answers that carry them are compared through
+  captures, and an extra or missing row shows in the keys); `goals.achievedAt` reduced to achieved or not (it is the time the
+  goal was reached, a clock value); `Sessions` by count only (random ids, expiry from the clock).
 - Fastify 5 changes this application does not reach (table above): covered by the planted defects or by the documentation only.
 
 ## Amendments
 
 <!-- Empty until the port starts. Each change after that: date, what changed, why. Never change a criterion to fit a result. -->
-- 24 December 2026, before any run and before any port file (only the pre-registration commit existed). (1) The replay
+- 24 December 2026, 18:14Z, before any run and before any port file (only the pre-registration commit existed). (1) The replay
   client is `fetch`, which refuses to send `TRACE`, so the http group sends `MKCOL /api/heart` in its place (another of the
   methods Fastify 5 removed); the prediction is unchanged (404 from the not-found handler on both). It also sends
   `/api/heart?a=1;b=2`, a semicolon on a route that reads no query (no difference expected). (2) `@fastify/static` 11.0.0
@@ -184,7 +193,7 @@ corpus, the rig or this list after the port starts, except as a dated amendment 
   have password 10 (the set with the cookie added), assets 14, records 11, insights 12 (one list request fewer), goals 11 (a
   second goal, deleted later), currencies 14 (an inactive currency, so the active and full lists differ), settings 5, backup
   6, advice 3, access 6, http 16, reset 3 (records after the reset); the table above is the plan they were written from.
-- 25 December 2026, after the three scouts and before any port file. **Order broken:** the section above says the scouts'
+- 24 December 2026, 18:47Z, after the three scouts and before any port file. **Order broken:** the section above says the scouts'
   results are read only after the port's first hosted run is dispatched; I read them before writing any port file, because
   the A/A run failed and the rig had to be fixed first. So the port is written knowing the bump scouts' differences. Every
   port change that answers one of the two differences no rule predicted (below) is marked in `PORT-LOG.md` as learned from
@@ -224,10 +233,50 @@ corpus, the rig or this list after the port starts, except as a dated amendment 
   the shape, the mask goes. The corpus has 115 requests: records 12, http 17, reset 5, the other groups as in amendment 1.
   New predictions for the re-run scouts: A/A every item passes, noise 0; bump-plugins as above, plus the two path-semicolon
   requests differ in status (200 on Fastify 4, 404 on Fastify 5).
-- 25 December 2026, with the port written and before its first run. (1) Correction of the defect table: `fastify-xml-body-parser`
-  3.0.0 depends on `@nodable/flexible-xml-parser` 1, not on fast-xml-parser 5 (its published `package.json`). The defect
-  `xml-parser-bumped` is unchanged in intent (the plugin raised with the rest) and still predicted caught by
-  insights/create-xml. A planted defect edits one file, so it replaces the plugin's block in `yarn.lock` with the 3.0.0
-  resolution and its dependency tree from the registry. (2) The port answers the two differences that only the scout showed
-  (malformed JSON, 415 wording) with rules `request.07` and `request.08`, written from the Fastify source and marked in
-  `PORT-LOG.md` as learned from a scout. No new planted defect for them. Every criterion is as written.
+- 24 December 2026, 19:10Z, with the port written and before its first run (moved here from the port's pull request, whose
+  commit at 19:10Z carried it). (1) Correction of the defect table: `fastify-xml-body-parser` 3.0.0 depends on
+  `@nodable/flexible-xml-parser` 1, not on fast-xml-parser 5 (its published `package.json`). The defect `xml-parser-bumped`
+  is unchanged in intent (the plugin raised with the rest) and still predicted caught by insights/create-xml. A planted
+  defect edits one file, so it replaces the plugin's block in `yarn.lock` with the 3.0.0 resolution and its dependency tree
+  from the registry. (2) The port answers the two differences that only the scout showed (malformed JSON, 415 wording) with
+  rules `request.07` and `request.08`, written from the Fastify source and marked in `PORT-LOG.md` as learned from a scout.
+  No new planted defect for them. The patches of every planted defect (`rig/mutants.json`) came with the port commit, after
+  the scouts were read. Every criterion is as written.
+- 24 December 2026, 19:55Z, after the first planted-defect run (written 25 December). `xml-parser-bumped` **was not run**:
+  the patched port did not build ([run 51650318970](https://github.com/farisbasha/rewrite-anything/actions/runs/51650318970)).
+  yarn checks each lock entry against its range in `package.json` ("Lockfile has incorrect entry for
+  fastify-xml-body-parser@^2.2.0", then "Your lockfile needs to be updated"), so a version bump has to change `package.json`
+  and `yarn.lock` together, and a planted defect patches one file (`scripts/api-proof/mutants.mjs`, one `file` per
+  defect). The scout run that showed the error:
+  [51656074933](https://github.com/farisbasha/rewrite-anything/actions/runs/51656074933).
+  The defect is removed from `rig/mutants.json` and stays counted among the 8: it is reported as not run, never as caught or
+  missed. Widening the patch format is a change to the judge's scripts, not made here.
+- 24 December 2026, 20:08Z to 20:13Z, after the port's first runs, from the review of this pull request. The corpus:
+  (1) every request carries the session cookie in its own `Cookie` header instead of the config's global `headers`. The
+  access matrix removes a request's own credentials, but the replay adds global headers back (#1172), so its anonymous
+  requests carried the cookie and every anonymous cell answered 200. A workaround for #1172; the requests send what they
+  sent before. (2) http/108 sends `/api//heart`; `//api/heart` was read as a protocol-relative URL by `fetch`, so both sides
+  answered with a DNS error (status 0) and the request tested nothing. (3) The `UserSettings` table also compares
+  `exchangeRateApiKey`, `bitcoinApiKey`, `apiKey` and `baseURL` (empty on both unless set). (4) A last request,
+  password/116, sets the password with `X-Forwarded-Proto: https`, so the `Secure` cookie path is compared (`isRequestSecure`
+  in `password.ts`); last, so no earlier id moves. The corpus has 116 requests. Predicted: the A/A run passes with noise 0;
+  the access matrix shows 401 for the anonymous calls on both sides. A/A on this corpus:
+  [run 51659364138](https://github.com/farisbasha/rewrite-anything/actions/runs/51659364138), 455/455, noise 0.
+  The corrected http/108 showed a difference no rule predicted: `GET /api//heart` answers 404 on Fastify 4 and 403
+  `FST_STATIC_FORBIDDEN_PATH` on Fastify 5
+  ([run 51659376328](https://github.com/farisbasha/rewrite-anything/actions/runs/51659376328)).
+  `@fastify/static` 11 refuses a non-canonical path (`//`, `.` segments) before it looks for a file (`index.js` of 11.0.0,
+  `isNonCanonicalPathname`); version 7 found no file and the not-found handler answered. The port answers it with rule
+  `plugins.08`, learned from that run and checked in the source.
+- 25 December 2026, corrections from the review of this pull request; no criterion changes. (1) Line 4 says two scout
+  runs; there were three (A/A, the bump, the bump with plugins). (2) The opening paragraph and the `useSemicolonDelimiter` row
+  of the table say `?size=2;page=2` reads two keys on Fastify 4: wrong, corrected in amendment 2 (the option ends the path
+  at `;`). (3) The table's prediction for `PROPFIND /` (a 404) is wrong in its reason: `/` is not under `/api/`, so both
+  sides answer with the single-page fallback, 200; the same on both, as predicted. (4) The proof that counts runs on `main`
+  only after #1162 merges and the mask of amendment 2 is removed, with a new A/A run; the mask also hides the `created`
+  value `2026-11-30T08:00:00.000Z` that backup/81 imports. Until then no run of this pair is the proof. (5) Scoring of the
+  planted defects, both ways: against the predictions written before the scouts, `semicolon-delimiter-dropped` would have
+  been missed (records/size-2-semicolon and insights/range-semicolon do not show it, amendment 2), so the score against the
+  first predictions counts it as missed; against the predictions after amendment 2 it is expected caught by the two
+  path-semicolon requests added after the scouts. Both scores are reported in `DEFECTS.md`. (6) "Not compared" gained the
+  `Connection` header, the `x-ratelimit-*` headers and the table columns left out, each with its reason.

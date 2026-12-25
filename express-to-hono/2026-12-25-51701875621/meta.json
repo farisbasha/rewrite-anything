@@ -1,0 +1,40 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "express-to-hono",
+  "original": {
+    "repo": "https://github.com/TonyMckes/conduit-realworld-example-app",
+    "sha": "5e127d8569b300e0a21dc2c20ea680da4967b1aa"
+  },
+  "kind": "prove",
+  "mode": "api",
+  "surface": "api",
+  "recorded": "2026-12-25T01:32:40.732Z",
+  "result": "pass",
+  "run": {
+    "id": "51701875621",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/51701875621",
+    "workflow": "API proof (hosted)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "90908fa8ca5dd2dc20d7b260044ea1f030786321"
+  },
+  "port": {
+    "sha": "90908fa8ca5dd2dc20d7b260044ea1f030786321",
+    "tree": "59f2b8005d5513c11c800b42bff8cb8665edf43e"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "bee6c713a7de4e1a9a9ea44e0af8896f4186e4c06203e5293faa06e445608b13",
+    "verdict": "pass",
+    "generated": "2026-12-25T01:31:51.096Z"
+  },
+  "stack": [],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:bee6c713a7de4e1a9a9ea44e0af8896f4186e4c06203e5293faa06e445608b13"
+  },
+  "waivers": 1
+}

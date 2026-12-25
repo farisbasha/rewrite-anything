@@ -24,9 +24,9 @@ Original: lenivalestevao/flutter-habit-tracker at 1a7bcfa0 (MIT, `LICENSE-origin
 | Stats | ported; not compared on iOS (`../../proof/PREREG.md`) |
 | Light and dark theme following the system | ported (dynamic `UIColor` roles); dark not compared |
 | NavigationRail at 840 pt and wider | ported (`NavigationRail`); not compared, and the app is portrait iPhone only |
-| Delete confirmation dialog | ported (`DeleteDialog`: barrier, Cancel, Delete) |
-| Implicit animations: ring 600 ms easeOutCubic, check pop 220 ms easeOutBack, bars 500 ms easeOutCubic | ported; a change animates, the first build does not, like the original |
-| Sheet (250 / 200 ms, legacyDecelerate) and dialog (150 ms fade) transitions | ported |
+| Delete confirmation dialog | ported (`DeleteDialog`: barrier, Cancel, Delete); not compared |
+| Implicit animations: ring 600 ms easeOutCubic, check pop 220 ms easeOutBack, bars 500 ms easeOutCubic | ported; a change animates, the first build does not, like the original; not compared |
+| Sheet (250 / 200 ms, legacyDecelerate) and dialog (150 ms fade) transitions | ported; not compared |
 | Page transition of the habit page (CupertinoPageTransitionsBuilder) | not ported: the page appears at once |
 | Ink ripples | not ported |
 

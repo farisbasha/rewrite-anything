@@ -128,7 +128,7 @@ describe('plan gaps', () => {
       fs.writeFileSync(pf, JSON.stringify(plan));
       assert.deepEqual(gapLines(planGaps(p.root, loadContext(p.root).plan)), [
         'rwa detect: stopped after 1500 folders: point rwa detect at a sub-folder for the rest',
-        'open question: Where does the admin area get its users? (blocks prove)',
+        'open question: Where does the admin area get its users?: not answered in discovery.json (blocks prove)',
         'out of scope: CSV export: streams a file the judge cannot compare yet',
       ]);
     } finally {

@@ -134,8 +134,10 @@ def _run_sync(req, view, args):
 
 
 def _session_middleware_in(db, req):
-    """SessionMiddleware, RollingSessionMiddleware, AuthenticationMiddleware, AccessExpiry."""
+    """SessionMiddleware, RollingSessionMiddleware, CsrfViewMiddleware.process_request, AuthenticationMiddleware,
+    AccessExpiry."""
     req.session = auth.Session(db, req.cookies.get("sessionid"))
+    auth.csrf_process_request(req)
     if req.session.data:
         refresh = req.session.get("session_refresh")
         if refresh:
@@ -156,7 +158,9 @@ def _session_middleware_in(db, req):
 def _session_middleware_out(db, req, res):
     """The response side: the CSRF cookie when it changed, then the session cookie (saved, or deleted)."""
     cookies = []
-    if req.csrf_rotated:
+    # CommonMiddleware sits outside CsrfViewMiddleware: its APPEND_SLASH 301 replaces the answer that carried the
+    # new CSRF cookie and its Vary, so the redirect sets neither
+    if req.csrf_rotated and not getattr(res, "rwa_append_slash", False):
         cookies.append(_cookie_header("csrftoken", req.csrf_rotated, CSRF_COOKIE_AGE))
     s = req.session
     had_cookie = "sessionid" in req.cookies
@@ -180,7 +184,7 @@ def _middleware_headers(req, res):
     h = res.headers
     if not getattr(res, "rwa_append_slash", False):
         h["X-Frame-Options"] = "DENY"
-    vary = ["Cookie"] if req.csrf_rotated else []
+    vary = ["Cookie"] if req.csrf_rotated and not getattr(res, "rwa_append_slash", False) else []
     for v in ("Accept-Language", "Cookie", "origin"):
         if v not in vary:
             vary.append(v)

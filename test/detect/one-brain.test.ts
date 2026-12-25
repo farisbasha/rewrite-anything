@@ -51,8 +51,14 @@ describe('one detection brain: assess agrees with detect on every fixture', () =
     assert.equal(routes.status, 0, routes.stderr);
     const d = JSON.parse(routes.stdout);
     assert.equal(d.adapter.id, 'nuxt');
-    assert.deepEqual(d.pages.map((p: { route: string }) => p.route), ['/']);
-    assert.deepEqual(d.apiRoutes.map((r: { route: string }) => r.route), ['/api/hello']);
+    assert.deepEqual(
+      d.pages.map((p: { route: string }) => p.route),
+      ['/'],
+    );
+    assert.deepEqual(
+      d.apiRoutes.map((r: { route: string }) => r.route),
+      ['/api/hello'],
+    );
     const inv = run('inventory', fx('nuxt'), '--out', path.join(repo, 'dist/tmp-one-brain'));
     assert.equal(inv.status, 1);
     assert.match(inv.stderr, /React Native \/ Expo apps; detected here: Nuxt in \./);

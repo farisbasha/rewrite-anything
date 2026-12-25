@@ -14,6 +14,8 @@ export interface WebPixelState {
   notCaptured?: true;
   /** The port's page did not render while both sides were captured and the original loaded (StateSet.portNotLoaded). */
   notLoaded?: 'port';
+  /** A change inside a step that the original showed and the port never did (StateSet.portLacksChange): judged, and it fails. */
+  changeMissing?: 'port';
   reasons: string[];
   pixel: Pick<
     PixelResult,

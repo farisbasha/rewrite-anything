@@ -308,6 +308,11 @@ can fire before that change is captured: two timeouts 100 ms apart give two chan
 start of the next action. A state that cannot be reached leaves no changes, and a page load in the middle of a capture leaves no
 screenshot without its tree.
 
+When the changes of a state were not all followed, the capture says so in `changes/<state>.unfollowed.json`, with the reasons:
+`no-changes-option` (no action of that state has `"changes": true`), `capped` (the wait after an action used its whole extension,
+below), `never-settled` (the page redrew on every frame) or `navigated` (a page load dropped a change while it was captured). It is
+written only in a flow that uses `changes`, or when `changes/` is already there, and a capture again removes the old one.
+
 Compare the changes the way you compare states, folder against folder, without `--flow` (every change either side has is judged, so
 a toast the port never shows is a change the port lacks, and fails):
 
@@ -316,19 +321,31 @@ rwa web compare original/changes port/changes --noise original/changes,original-
 rwa web compare original/changes port/changes --pixel --device desktop-1280 --noise original/changes,original-b/changes
 ```
 
+A change the original showed in both of its captures (the folder compared and a `--noise` folder) and the port never did, while
+the port followed the changes of that state (it has a `changes/` folder and no `<state>.unfollowed.json`) and its own capture of
+that state is there, did not fail and loaded, is reported as `change-missing` with `"changeMissing": "port"`: "the port has no change
+numbered n (it showed fewer changes than the original)". That is a difference the comparison found, so a planted-defect run counts
+it as caught. Anything else that is missing stays "not captured" and fails without having been judged: a change missing on both
+sides, a change seen in one capture of the original only (no `--noise`, or the two captures disagree), a change of the original
+that shows nothing, a name that is not `<state>.<n>`, a change only the port has, a port that did not follow the changes of that
+state, or a port whose state failed or did not load (part of #1201).
+
 Read the result with three things in mind:
 
 - **Changes are paired by number.** When one side settles once more than the other (a spinner the port shows for one paint longer, an
   extra "Saving…" line), every later change is compared with the wrong one and fails. The first failing number is where the two
-  sequences part; the ones after it say little on their own.
+  sequences part; the ones after it say little on their own. The same goes the other way: a port that shows the same states but
+  merges two of them into one change (they came within two frames and 50 ms of each other) has one change fewer, so its last
+  number is reported `change-missing` although nothing was skipped. A `change-missing` is a false alarm in that case: look at the
+  PNGs of the numbers before it to see which one holds two states.
 - **Two empty folders prove nothing.** No change on either side means the watched action showed nothing between its start and its
   end on either side, or that the option is on an action that changes nothing. Check that the original's folder has the changes you
   expect before you trust a pass.
 - **The noise pair matters more than for states.** When the original captured twice does not give the same changes, that step's
   sequence depends on timing and cannot back a verdict.
 
-The proof workflow (`compare.sh`, `rwa web report`) does not read `changes/` yet (#1201); until it does, the changes are a check you
-run yourself next to the proof.
+The proof workflow (`compare.sh`, `rwa web report`) does not read `changes/` yet (open in #1201); until it does, the changes are a
+check you run yourself next to the proof.
 
 When to use it: steps whose transient states are part of what the visitor is told (toasts, flash messages, inline "saved" or error
 lines, loading states that a slow response would show), on a flow whose two sides are both web pages captured by this driver.
@@ -371,13 +388,14 @@ tap of `home-toast`, three toast defects planted in the port, written before the
 | Row | State capture (structure, pixel, strict pixel, console) | `changes/` without the option | `changes/` with the option (structure, strict pixel) |
 | --- | --- | --- | --- |
 | control (port unchanged) | pass | nothing to compare | pass, pass |
-| toast never shown | pass (missed) | nothing to compare (missed) | error, error: `home-toast.1` not captured on the port (the comparison fails it) |
+| toast never shown | pass (missed) | nothing to compare (missed) | fail, fail: `home-toast.1` shown by the original, never by the port (`change-missing`) |
 | toast text `hello` → `hullo` | pass (missed) | nothing to compare (missed) | fail, fail: text differs `"hello"` / `"hullo"` |
 | toast type success → info | pass (missed) | nothing to compare (missed) | fail, fail: left border `#0000ff` in the port, `#008000` in the original |
 
 So with the option all three defects fail the comparison of `changes/` on both checks and the control passes. Without it all three
-pass. The toast that is never shown fails the comparison as "not captured" on the port, and the defect runner printed `error` for
-it: a state one side did not capture counts as neither caught nor missed. Scoring it as caught is a judge change, tracked in #1201. The original captured twice gave the same change
+pass. Until #1201 the toast that is never shown was reported "not captured" on the port, and the defect runner printed `error, error`
+for it (neither caught nor missed) in every run below; since #1204 it is `change-missing`, and the run on that code printed `fail,
+fail` (caught): web-mutants 51770491434 on the final code (51764496344 on the first version of the rule, same verdicts). The original captured twice gave the same change
 (`home-toast.1`) both times.
 
 Runs: web-mutants 51757588554 (with) and 51757594461 (without), on the code of this page. Superseded, each on earlier code:

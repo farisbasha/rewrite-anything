@@ -367,8 +367,17 @@ describe('probes', () => {
     );
     // a value with an = inside keeps only its name
     assert.equal(garbled('t=a=b'), 't=abc.def.ghi');
-    // nothing that looks like a pair: the whole value is replaced
+    // prefixed names, quoted values and spaces around the = keep the (trimmed) name
+    assert.equal(garbled('__Host-sid=abc; __Secure-id=1'), '__Host-sid=abc.def.ghi; __Secure-id=abc.def.ghi');
+    assert.equal(garbled('sid="abc def"; csrftoken=x'), 'sid=abc.def.ghi; csrftoken=abc.def.ghi');
+    assert.equal(garbled('sid = abc ;  csrftoken =x'), 'sid=abc.def.ghi; csrftoken=abc.def.ghi');
+    // a chunk with no name is garbled in place, not dropped
+    assert.equal(garbled('sid=abc; flag; csrftoken=x'), 'sid=abc.def.ghi; abc.def.ghi; csrftoken=abc.def.ghi');
+    assert.equal(garbled('=abc; sid=x'), 'abc.def.ghi; sid=abc.def.ghi');
+    // nothing that looks like a pair, or a cookie that is one template: the whole value is replaced
     assert.equal(garbled('opaque'), 'abc.def.ghi');
+    assert.equal(garbled('{{cookie}}'), 'abc.def.ghi');
+    assert.equal(garbled('sid={{s}}; {{more}}'), 'sid=abc.def.ghi; abc.def.ghi');
     assert.equal(
       authProbe({ cookie: 'sid=abc; theme=dark' }, 'auth-garbage')[0]?.headers.cookie,
       'sid=abc.def.ghi; theme=abc.def.ghi',

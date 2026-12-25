@@ -76,8 +76,10 @@ JSON body sent as `text/plain`), plus one `unknown-route`. Each probe names what
 "`PUT /api/user` (user.password omitted) returns 500 on express; gin returns 200". Probes run after the main
 corpus and do not feed captures into later requests. `probes.maxPerRequest` (default 12) caps them per endpoint; the
 405 and 415 probes are outside the cap, so a full cap of body and field probes never crowds them out. `auth-wrong-scheme`
-is made only when the credential starts with a scheme word (`Bearer x`, `Token x`, `Basic x`): a `Cookie` or a bare
-token has no scheme to swap, so that probe would repeat the request.
+is made only when the credential starts with a scheme (any RFC 9110 token, matched in any case: `Bearer x`, `token x`,
+`AWS4-HMAC-SHA256 …`). A `Bearer` scheme becomes `Token`, and every other scheme becomes `Bearer`. A `Cookie` or a bare
+token has no scheme to swap, so it gets no such probe. `auth-garbage` keeps the scheme and replaces the credential;
+on a `Cookie` it keeps every cookie name and replaces each value (`sid=abc.def.ghi; csrftoken=abc.def.ghi`).
 
 Two kinds are opt-in: they run only when `probes.kinds` names them, so turning them on is a choice and the default probe
 set (and every committed report) stays the same. `field-whitespace-only` sets a string field to three spaces (trimming and

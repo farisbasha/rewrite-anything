@@ -259,3 +259,38 @@ test('header-set-object: drops an Express res.set({ headers }) but never a model
     ],
   );
 });
+
+// --- knex sort order (issue #1001) ---
+
+const KNEX = [
+  "const a = db('c').where({ x: 1 }).orderBy('created', 'desc').orderBy('id', 'desc');",
+  "const b = db('c').orderBy('a.created_at', 'asc').orderBy('a.id');",
+  "const c = db('t').orderBy('id');",
+  "const d = db('t').orderBy('name', 'asc');",
+].join('\n');
+
+const planted = (rule: string) =>
+  sitesIn('api', { 'src/q.ts': KNEX }, rule).map((s) => `${s.line}: ${s.before} -> ${s.after}`);
+
+test('sort order: the first key is flipped in both directions', () => {
+  assert.deepEqual(planted('order-knex'), ["1: .orderBy('created', 'desc' -> .orderBy('created', 'asc'"]);
+  assert.deepEqual(planted('order-knex-ascending'), [
+    "2: .orderBy('a.created_at', 'asc') -> .orderBy('a.created_at', 'desc')",
+    "3: .orderBy('id') -> .orderBy('id', 'desc')",
+    "4: .orderBy('name', 'asc') -> .orderBy('name', 'desc')",
+  ]);
+});
+
+test('sort order: a later key has its own rule and is no longer a first-key site', () => {
+  assert.deepEqual(planted('order-knex-later-key'), [
+    "1: .orderBy('id', 'desc') -> .orderBy('id', 'asc')",
+    "2: .orderBy('a.id') -> .orderBy('a.id', 'desc')",
+  ]);
+});
+
+test('sort order: no name-based skip, a key after a timestamp is still planted (timestamps can tie)', () => {
+  assert.equal(
+    EQUIVALENTS.some((e) => e.rules.some((r) => r.startsWith('order-knex'))),
+    false,
+  );
+});

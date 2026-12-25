@@ -43,16 +43,5 @@
   },
   "express-to-hono": {},
   "express-to-nestjs": {},
-  "django-to-express": {
-    "sort-order-1": {
-      "file": "src/routes/comments.ts",
-      "class": "equivalent",
-      "text": "The change flips only the second sort key (id) after created, descending. The original orders comments by -created alone (apps/comments/api.py, order_by(\"-created\")), and created is set by the server per comment to the microsecond, so no two comments of a run share it and the id key never decides the order. The list corpus (three comments listed in order) catches a change of the created order; this one shows only on equal timestamps, which no request can make."
-    },
-    "sort-order-3": {
-      "file": "src/routes/articles.ts",
-      "class": "equivalent",
-      "text": "The change flips only the second sort key (a.id) after a.created, descending. The original orders the list by -created alone (apps/articles/api.py, order_by(\"-created\")), and created is set by the server per article to the microsecond, so no two articles of a run share it and the id key never decides the order. The list corpus (21 articles by one author) catches a change of the created order and of the page size; this one shows only on equal timestamps, which no request can make."
-    }
-  }
+  "django-to-express": {}
 }

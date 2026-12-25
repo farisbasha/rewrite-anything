@@ -54,6 +54,12 @@ Sites whose change cannot be seen from outside are listed, each with a one-line 
 (the receiver is recognised by its name; Fastify defaults to `text/plain`, so its `reply.type()` is still planted) |
 | `swap-exclusive-audience` | `swap-adjacent-objects` | two list entries with different `display` audiences (`anonym`, `authorized`; not `all`) are never shown together, so their order is never visible |
 
+A sort key after a timestamp is **not** skipped by name: timestamps tie when two rows are written in the same second. The knex sort-order
+rules plant the first key in both directions (`order-knex`: `'desc'` to `'asc'`; `order-knex-ascending`: `'asc'` or no
+direction to `'desc'`) and a later key (`order-knex-later-key`) as separate rules. When a pack's later-key flip cannot be seen
+(the key before it is unique per row in that pack), the pack's notes file says so with its evidence (class `equivalent`).
+The `sort-order` class plants 4 sites instead of 3 so the sorted-list rule stays in the plan.
+
 Add an entry only with evidence that both programs behave the same, plus a test in
 [test/trust/source-mutants-equivalents.test.ts](../test/trust/source-mutants-equivalents.test.ts). Changing what is
 skipped changes the plan, so the committed reports of the affected packs are re-run.

@@ -25,7 +25,7 @@ How it is kept honest:
 
 | Pack | Mode | Judged | Caught | Missed | Catch rate |
 |---|---|---:|---:|---:|---:|
-| django-to-express | api | 24 | 22 | 2 | 91.7% |
+| django-to-express | api | 24 | 24 | 0 | 100% |
 | express-to-hono | api | 27 | 27 | 0 | 100% |
 | express-to-nestjs | api | 25 | 25 | 0 | 100% |
 | vue-to-react | web | 24 | 16 | 8 | 66.7% |
@@ -37,7 +37,7 @@ Reproduce: `rwa trust mutate <pack> --out docs/trust` (needs Docker for API pack
 
 API proof `examples/api-django-express`, port source `examples/api-django-express/port` (digest `ad27ab162bc8`). Clean baseline: **pass** (259/259 items pass, 0 counted finding(s)). Proof arguments, the same for the baseline and every mutant: `--no-probes --noise-runs 0`.
 
-**22 of 24 mutants caught (91.7%)**, 2 missed, 3 stillborn (did not build or start, not counted).
+**24 of 24 mutants caught (100%)**, 0 missed, 3 stillborn (did not build or start, not counted).
 
 | Class of mistake | Judged | Caught | Missed |
 |---|---:|---:|---:|
@@ -50,7 +50,7 @@ API proof `examples/api-django-express`, port source `examples/api-django-expres
 | an error answers with a different JSON shape or message | 2 | 2 | 0 |
 | a response header the original sends is not sent | 1 | 1 | 0 |
 | a number is serialised as a string | 3 | 3 | 0 |
-| a list comes back in another order | 3 | 1 | 2 |
+| a list comes back in another order | 3 | 3 | 0 |
 
 | Mutant | Where | Planted | Result | Fired | Why it was missed |
 |---|---|---|---|---|---|
@@ -63,7 +63,7 @@ API proof `examples/api-django-express`, port source `examples/api-django-expres
 | error-body-1 | `src/errors.ts:22` | `new Reply(status, { errors: errs }` to `new Reply(status, { error: errs }` | caught | response:error-shape |  |
 | dropped-header-1 | `src/app.ts:56` | `.type('application/json; charset=utf-8')` to `` | caught | response:content-type |  |
 | number-as-string-1 | `src/routes/articles.ts:137` | `articlesCount: Number(total.n) }` to `articlesCount: String(Number(total.n)) }` | caught | response:field-type |  |
-| sort-order-1 | `src/routes/comments.ts:26` | `.orderBy('id', 'desc'` to `.orderBy('id', 'asc'` | **missed** |  | equivalent: The change flips only the second sort key (id) after created, descending. The original orders comments by -created alone (apps/comments/api.py, order_by("-created")), and created is set by the server per comment to the microsecond, so no two comments of a run share it and the id key never decides the order. The list corpus (three comments listed in order) catches a change of the created order; this one shows only on equal timestamps, which no request can make. |
+| sort-order-1 | `src/routes/comments.ts:25` | `.orderBy('created', 'desc'` to `.orderBy('created', 'asc'` | caught | response:value |  |
 | status-code-2 | `src/routes/articles.ts:78` | `status: 200` to `status: 201` | caught | response:status |  |
 | missing-field-2 | `src/resources.ts:72` | `title: a.title,` to `` | caught | response:field-removed |  |
 | null-vs-missing-2 | `src/routes/users.ts:16` | `?? null` to `?? undefined` | stillborn: the port does not build: 10 \| RUN for p in $(echo "$PLANT" … |  |  |
@@ -72,7 +72,7 @@ API proof `examples/api-django-express`, port source `examples/api-django-expres
 | missing-auth-2 | `src/routes/articles.ts:207` | `auth: 'required'` to `auth: 'none'` | caught | permission:error, response:content-type, response:field-added +2 |  |
 | error-body-2 | `src/errors.ts:24` | `['not found']` to `['Not found']` | caught | response:error-text |  |
 | number-as-string-2 | `src/resources.ts:78` | `favoritesCount: a.num_favorites,` to `favoritesCount: String(a.num_favorites),` | caught | response:field-type |  |
-| sort-order-2 | `src/resources.ts:80` | `.slice().sort(byCodePoint)` to `.slice()` | caught | response:value |  |
+| sort-order-2 | `src/routes/articles.ts:239` | `.orderBy('id')` to `.orderBy('id', 'desc')` | caught | response:value |  |
 | status-code-3 | `src/errors.ts:24` | `errors(404` to `errors(400` | caught | response:status |  |
 | missing-field-3 | `src/routes/users.ts:47` | `bio: '',` to `` | caught | db:check, db:retention, db:row-missing +7 |  |
 | null-vs-missing-3 | `src/routes/articles.ts:183` | `?? null` to `?? undefined` | stillborn: the port does not build: 10 \| RUN for p in $(echo "$PLANT" … |  |  |
@@ -80,7 +80,7 @@ API proof `examples/api-django-express`, port source `examples/api-django-expres
 | date-format-3 | `src/resources.ts:76` | `updatedAt: s.updated` to `updatedAt: new Date(s.updated).toISOString().slice(0, 19)` | stillborn: the port does not build: 10 \| RUN for p in $(echo "$PLANT" … |  |  |
 | missing-auth-3 | `src/routes/comments.ts:41` | `auth: 'required'` to `auth: 'none'` | caught | db:retention, db:row-missing, permission:access-class +5 |  |
 | number-as-string-3 | `src/routes/articles.ts:108` | `articlesCount: Number(total.n),` to `articlesCount: String(Number(total.n)),` | caught | response:field-type |  |
-| sort-order-3 | `src/routes/articles.ts:105` | `.orderBy('a.id', 'desc'` to `.orderBy('a.id', 'asc'` | **missed** |  | equivalent: The change flips only the second sort key (a.id) after a.created, descending. The original orders the list by -created alone (apps/articles/api.py, order_by("-created")), and created is set by the server per article to the microsecond, so no two articles of a run share it and the id key never decides the order. The list corpus (21 articles by one author) catches a change of the created order and of the page size; this one shows only on equal timestamps, which no request can make. |
+| sort-order-3 | `src/resources.ts:80` | `.slice().sort(byCodePoint)` to `.slice()` | caught | response:value |  |
 
 ## express-to-hono
 

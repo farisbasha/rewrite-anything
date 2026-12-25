@@ -111,11 +111,12 @@ export interface PlanOptions {
  * by a hash of pack, rule and ordinal (never by chance). Same port folder, same plan.
  */
 export function planMutants(portDir: string, o: PlanOptions): Mutant[] {
-  const per = o.perOperator ?? (o.family === 'web' ? 4 : 3);
+  const basePer = o.perOperator ?? (o.family === 'web' ? 4 : 3);
   const all = findSites(portDir, o.family);
   const picked: Mutant[][] = [];
   for (const op of operatorsOf(o.family)) {
     if (o.only?.length && !o.only.includes(op.id)) continue;
+    const per = op.sites ?? basePer;
     const sites = all.filter((s) => s.operator === op.id);
     if (!sites.length) continue;
     const rules = [...new Set(sites.map((s) => s.rule))].sort();

@@ -1,6 +1,6 @@
 {
   "schema": "rewrite-anything/api-findings@0",
-  "generated": "2026-12-18T19:58:01.230Z",
+  "generated": "2026-12-25T11:23:12.170Z",
   "title": "Next.js app to Express: likui628/next-fullstack-realworld-app",
   "verdict": "fail",
   "old": {
@@ -12,11 +12,11 @@
     "baseUrl": "http://127.0.0.1:18092"
   },
   "totals": {
-    "requests": 181,
+    "requests": 173,
     "findings": {
       "high": 0,
       "medium": 0,
-      "low": 180
+      "low": 172
     },
     "noise": 0,
     "cascade": 0,
@@ -24,7 +24,7 @@
   },
   "noiseFloor": {
     "runs": 1,
-    "total": 181,
+    "total": 173,
     "differing": 0,
     "steps": [],
     "ids": []
@@ -181,7 +181,7 @@
         "method": "POST",
         "path": "/api/articles",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>",
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>",
           "Content-Type": "application/json"
         },
         "body": "{\"article\":{\"title\":\"First post r1\",\"body\":\"body three\"}}"
@@ -203,7 +203,7 @@
         "method": "POST",
         "path": "/api/articles",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>",
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>",
           "Content-Type": "application/json"
         },
         "body": "{\"article\":{\"title\":\"First post r1\",\"body\":\"body two\",\"tagList\":[\"tag-a\"]}}"
@@ -225,7 +225,7 @@
         "method": "POST",
         "path": "/api/articles",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>",
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>",
           "Content-Type": "application/json"
         },
         "body": "{\"article\":{\"title\":\"First post r1\",\"description\":\"d\",\"body\":\"body one\",\"tagList\":[\"tag-a\",\"tag-b\"]}}"
@@ -264,7 +264,7 @@
         "method": "DELETE",
         "path": "/api/articles/{{slug1}}",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>"
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..eyZoibjIHOpY2pzV.CUtMW2JimU20xzGy9f1uYhTk1P8uAwgTtOyHdixTESGcKO1u26wYEv7oU8DSRW8KVuAvrDgXY9oxD_GG3tZWp_iFeyPyzjgz3kooTdve3FpZDsw67DpBUQcxNi-KMQPhYznYRWyW3VYVw9QJPsFqy7VflnDgftBglTgMHcd5vBv7bYT5HRQSYCw-hi74a2kCXFQhwMjo5pS3nnP4-eYOk2Ec.is6fosx6PAJqbUSq7VjS_w <redacted>"
         }
       },
       "category": "header",
@@ -284,7 +284,7 @@
         "method": "DELETE",
         "path": "/api/articles/{{slug1}}",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>"
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>"
         }
       },
       "category": "header",
@@ -304,7 +304,7 @@
         "method": "DELETE",
         "path": "/api/articles/{{slug1}}",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>"
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>"
         }
       },
       "category": "header",
@@ -324,7 +324,7 @@
         "method": "POST",
         "path": "/api/articles/{{slug1}}/favorite",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>"
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..eyZoibjIHOpY2pzV.CUtMW2JimU20xzGy9f1uYhTk1P8uAwgTtOyHdixTESGcKO1u26wYEv7oU8DSRW8KVuAvrDgXY9oxD_GG3tZWp_iFeyPyzjgz3kooTdve3FpZDsw67DpBUQcxNi-KMQPhYznYRWyW3VYVw9QJPsFqy7VflnDgftBglTgMHcd5vBv7bYT5HRQSYCw-hi74a2kCXFQhwMjo5pS3nnP4-eYOk2Ec.is6fosx6PAJqbUSq7VjS_w <redacted>"
         }
       },
       "category": "header",
@@ -361,7 +361,7 @@
         "method": "POST",
         "path": "/api/articles/{{slug2}}/favorite",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>"
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..eyZoibjIHOpY2pzV.CUtMW2JimU20xzGy9f1uYhTk1P8uAwgTtOyHdixTESGcKO1u26wYEv7oU8DSRW8KVuAvrDgXY9oxD_GG3tZWp_iFeyPyzjgz3kooTdve3FpZDsw67DpBUQcxNi-KMQPhYznYRWyW3VYVw9QJPsFqy7VflnDgftBglTgMHcd5vBv7bYT5HRQSYCw-hi74a2kCXFQhwMjo5pS3nnP4-eYOk2Ec.is6fosx6PAJqbUSq7VjS_w <redacted>"
         }
       },
       "category": "header",
@@ -381,7 +381,7 @@
         "method": "POST",
         "path": "/api/articles/no-such-article/favorite",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>"
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..eyZoibjIHOpY2pzV.CUtMW2JimU20xzGy9f1uYhTk1P8uAwgTtOyHdixTESGcKO1u26wYEv7oU8DSRW8KVuAvrDgXY9oxD_GG3tZWp_iFeyPyzjgz3kooTdve3FpZDsw67DpBUQcxNi-KMQPhYznYRWyW3VYVw9QJPsFqy7VflnDgftBglTgMHcd5vBv7bYT5HRQSYCw-hi74a2kCXFQhwMjo5pS3nnP4-eYOk2Ec.is6fosx6PAJqbUSq7VjS_w <redacted>"
         }
       },
       "category": "header",
@@ -401,7 +401,7 @@
         "method": "POST",
         "path": "/api/articles/{{slug1}}/favorite",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>"
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..eyZoibjIHOpY2pzV.CUtMW2JimU20xzGy9f1uYhTk1P8uAwgTtOyHdixTESGcKO1u26wYEv7oU8DSRW8KVuAvrDgXY9oxD_GG3tZWp_iFeyPyzjgz3kooTdve3FpZDsw67DpBUQcxNi-KMQPhYznYRWyW3VYVw9QJPsFqy7VflnDgftBglTgMHcd5vBv7bYT5HRQSYCw-hi74a2kCXFQhwMjo5pS3nnP4-eYOk2Ec.is6fosx6PAJqbUSq7VjS_w <redacted>"
         }
       },
       "category": "header",
@@ -421,7 +421,7 @@
         "method": "POST",
         "path": "/api/articles/first-post-{{uid}}-1-2/comments",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>",
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>",
           "Content-Type": "application/json"
         },
         "body": "{\"comment\":\"read back by the literal slug\"}"
@@ -477,7 +477,7 @@
         "method": "DELETE",
         "path": "/api/articles/{{slug1}}/favorite",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>"
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..eyZoibjIHOpY2pzV.CUtMW2JimU20xzGy9f1uYhTk1P8uAwgTtOyHdixTESGcKO1u26wYEv7oU8DSRW8KVuAvrDgXY9oxD_GG3tZWp_iFeyPyzjgz3kooTdve3FpZDsw67DpBUQcxNi-KMQPhYznYRWyW3VYVw9QJPsFqy7VflnDgftBglTgMHcd5vBv7bYT5HRQSYCw-hi74a2kCXFQhwMjo5pS3nnP4-eYOk2Ec.is6fosx6PAJqbUSq7VjS_w <redacted>"
         }
       },
       "category": "header",
@@ -497,7 +497,7 @@
         "method": "PUT",
         "path": "/api/articles/{{slug1}}",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>",
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..eyZoibjIHOpY2pzV.CUtMW2JimU20xzGy9f1uYhTk1P8uAwgTtOyHdixTESGcKO1u26wYEv7oU8DSRW8KVuAvrDgXY9oxD_GG3tZWp_iFeyPyzjgz3kooTdve3FpZDsw67DpBUQcxNi-KMQPhYznYRWyW3VYVw9QJPsFqy7VflnDgftBglTgMHcd5vBv7bYT5HRQSYCw-hi74a2kCXFQhwMjo5pS3nnP4-eYOk2Ec.is6fosx6PAJqbUSq7VjS_w <redacted>",
           "Content-Type": "application/json"
         },
         "body": "{\"article\":{\"slug\":\"first-post-r1\",\"title\":\"hijack\",\"body\":\"x\"}}"
@@ -519,7 +519,7 @@
         "method": "PUT",
         "path": "/api/articles/{{slug1}}",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>",
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>",
           "Content-Type": "application/json"
         },
         "body": "{\"article\":{\"title\":\"X\",\"body\":\"edited\"}}"
@@ -541,7 +541,7 @@
         "method": "PUT",
         "path": "/api/articles/{{slug1}}",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>",
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>",
           "Content-Type": "application/json"
         },
         "body": "{\"article\":{\"slug\":\"first-post-r1\",\"title\":\"First post edited r1\",\"description\":\"d2\",\"body\":\"edited\",\"tagList\":[\"tag-b\",\"tag-c\"]}}"
@@ -598,7 +598,7 @@
         "path": "/api/auth/callback/credentials",
         "headers": {
           "Content-Type": "application/x-www-form-urlencoded",
-          "Cookie": "next-auth.csrf-token=5b69058c8882a4f58d8d597439e81a22132be9505630309106145dd8cc95ac63%7Cefb54773780da2a226cbe4e7411deaca4429a3963105c6608d1196efe0d5aa02 <redacted>"
+          "Cookie": "next-auth.csrf-token=85155c5c1723d3cb2c451b2648b54ec955fd930576fcdc0506343d7388bc3c34%7C1d94ec8fad52005d2d54604ce2b49992fe8ecc218ffc793aa931f987c8e1736a <redacted>"
         },
         "body": "csrfToken=<redacted>&email=alicer1%40x.com&password=<redacted>&json=true"
       },
@@ -620,7 +620,7 @@
         "path": "/api/auth/callback/credentials",
         "headers": {
           "Content-Type": "application/x-www-form-urlencoded",
-          "Cookie": "next-auth.csrf-token=5b69058c8882a4f58d8d597439e81a22132be9505630309106145dd8cc95ac63%7Cefb54773780da2a226cbe4e7411deaca4429a3963105c6608d1196efe0d5aa02 <redacted>"
+          "Cookie": "next-auth.csrf-token=85155c5c1723d3cb2c451b2648b54ec955fd930576fcdc0506343d7388bc3c34%7C1d94ec8fad52005d2d54604ce2b49992fe8ecc218ffc793aa931f987c8e1736a <redacted>"
         },
         "body": "csrfToken=<redacted>&email=alicer1%40x.com&password=<redacted>&json=true"
       },
@@ -642,7 +642,7 @@
         "path": "/api/auth/callback/credentials",
         "headers": {
           "Content-Type": "application/x-www-form-urlencoded",
-          "Cookie": "next-auth.csrf-token=a3b3f2e18ac1eb1ac8bb7b0a86d1731de1fcf35df12bb55c7979960ce9780623%7Ce9af746d87f340a4c66c5752e00cc957f2e6282888aa17901b88749c57e70a56 <redacted>"
+          "Cookie": "next-auth.csrf-token=fc7fbc6bc8b65ff0affff65c41f89386418742c46d3c214d01c630dd5d3ae096%7Cfaf9193b615b15232e7fec7b96ac21262c344a17889c5c664b597a7c48d370c0 <redacted>"
         },
         "body": "csrfToken=<redacted>&email=bobr1%40x.com&password=<redacted>&json=true"
       },
@@ -664,7 +664,7 @@
         "path": "/api/auth/callback/credentials",
         "headers": {
           "Content-Type": "application/x-www-form-urlencoded",
-          "Cookie": "next-auth.csrf-token=5b69058c8882a4f58d8d597439e81a22132be9505630309106145dd8cc95ac63%7Cefb54773780da2a226cbe4e7411deaca4429a3963105c6608d1196efe0d5aa02 <redacted>"
+          "Cookie": "next-auth.csrf-token=85155c5c1723d3cb2c451b2648b54ec955fd930576fcdc0506343d7388bc3c34%7C1d94ec8fad52005d2d54604ce2b49992fe8ecc218ffc793aa931f987c8e1736a <redacted>"
         },
         "body": "csrfToken=<redacted>&email=alicer1%40x.com&password=<redacted>&json=true"
       },
@@ -702,7 +702,7 @@
         "method": "GET",
         "path": "/api/auth/session",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>"
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>"
         }
       },
       "category": "header",
@@ -740,7 +740,7 @@
         "path": "/api/auth/signout",
         "headers": {
           "Content-Type": "application/x-www-form-urlencoded",
-          "Cookie": "next-auth.csrf-token=5b69058c8882a4f58d8d597439e81a22132be9505630309106145dd8cc95ac63%7Cefb54773780da2a226cbe4e7411deaca4429a3963105c6608d1196efe0d5aa02; <redacted>"
+          "Cookie": "next-auth.csrf-token=85155c5c1723d3cb2c451b2648b54ec955fd930576fcdc0506343d7388bc3c34%7C1d94ec8fad52005d2d54604ce2b49992fe8ecc218ffc793aa931f987c8e1736a; <redacted>"
         },
         "body": "csrfToken=<redacted>&json=true"
       },
@@ -782,7 +782,7 @@
         "method": "POST",
         "path": "/api/articles/{{slug1}}/comments",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>",
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..eyZoibjIHOpY2pzV.CUtMW2JimU20xzGy9f1uYhTk1P8uAwgTtOyHdixTESGcKO1u26wYEv7oU8DSRW8KVuAvrDgXY9oxD_GG3tZWp_iFeyPyzjgz3kooTdve3FpZDsw67DpBUQcxNi-KMQPhYznYRWyW3VYVw9QJPsFqy7VflnDgftBglTgMHcd5vBv7bYT5HRQSYCw-hi74a2kCXFQhwMjo5pS3nnP4-eYOk2Ec.is6fosx6PAJqbUSq7VjS_w <redacted>",
           "Content-Type": "application/json"
         },
         "body": "{\"comment\":\"\"}"
@@ -804,7 +804,7 @@
         "method": "POST",
         "path": "/api/articles/{{slug1}}/comments",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>",
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..eyZoibjIHOpY2pzV.CUtMW2JimU20xzGy9f1uYhTk1P8uAwgTtOyHdixTESGcKO1u26wYEv7oU8DSRW8KVuAvrDgXY9oxD_GG3tZWp_iFeyPyzjgz3kooTdve3FpZDsw67DpBUQcxNi-KMQPhYznYRWyW3VYVw9QJPsFqy7VflnDgftBglTgMHcd5vBv7bYT5HRQSYCw-hi74a2kCXFQhwMjo5pS3nnP4-eYOk2Ec.is6fosx6PAJqbUSq7VjS_w <redacted>",
           "Content-Type": "application/json"
         },
         "body": "{\"comment\":\"nice article\"}"
@@ -843,7 +843,7 @@
         "method": "DELETE",
         "path": "/api/articles/{{slug1}}/comments/{{comment1}}",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>"
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>"
         }
       },
       "category": "header",
@@ -863,7 +863,7 @@
         "method": "DELETE",
         "path": "/api/articles/{{slug1}}/comments/{{comment1}}",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>"
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..eyZoibjIHOpY2pzV.CUtMW2JimU20xzGy9f1uYhTk1P8uAwgTtOyHdixTESGcKO1u26wYEv7oU8DSRW8KVuAvrDgXY9oxD_GG3tZWp_iFeyPyzjgz3kooTdve3FpZDsw67DpBUQcxNi-KMQPhYznYRWyW3VYVw9QJPsFqy7VflnDgftBglTgMHcd5vBv7bYT5HRQSYCw-hi74a2kCXFQhwMjo5pS3nnP4-eYOk2Ec.is6fosx6PAJqbUSq7VjS_w <redacted>"
         }
       },
       "category": "header",
@@ -953,28 +953,6 @@
       }
     },
     {
-      "id": "response:probe/articles-create/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-      "area": "response",
-      "step": "probe/articles-create/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "repro": {
-        "method": "POST",
-        "path": "/api/articles",
-        "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>",
-          "Content-Type": "application/json"
-        },
-        "body": "{\"article\":{\"title\":\"First post r1\",\"description\":\"d\",\"body\":\"body one\",\"tagList\":[\"tag-a\",\"tag-b\"]}}"
-      },
-      "category": "header",
-      "severity": "low",
-      "summary": "POST /api/articles (Cookie uses the scheme Bearer): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs",
-      "fixHint": "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer).",
-      "evidence": {
-        "old": "next-router-prefetch, next-router-state-tree, next-url, rsc",
-        "new": ""
-      }
-    },
-    {
       "id": "response:probe/articles-create/body-bad-json-body-is-not-valid-json:header:vary",
       "area": "response",
       "step": "probe/articles-create/body-bad-json-body-is-not-valid-json",
@@ -982,7 +960,7 @@
         "method": "POST",
         "path": "/api/articles",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>",
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>",
           "Content-Type": "application/json"
         },
         "body": "{not json"
@@ -1004,7 +982,7 @@
         "method": "POST",
         "path": "/api/articles",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>",
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>",
           "Content-Type": "application/json"
         },
         "body": "{}"
@@ -1026,7 +1004,7 @@
         "method": "POST",
         "path": "/api/articles",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>",
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>",
           "Content-Type": "application/json"
         },
         "body": "null"
@@ -1041,6 +1019,28 @@
       }
     },
     {
+      "id": "response:probe/articles-create/body-wrong-content-type-sent-as-application-x-www-form-urlencoded:header:vary",
+      "area": "response",
+      "step": "probe/articles-create/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+      "repro": {
+        "method": "POST",
+        "path": "/api/articles",
+        "headers": {
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>",
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        "body": "{\"article\":{\"title\":\"First post r1\",\"description\":\"d\",\"body\":\"body one\",\"tagList\":[\"tag-a\",\"tag-b\"]}}"
+      },
+      "category": "header",
+      "severity": "low",
+      "summary": "POST /api/articles (sent as application/x-www-form-urlencoded): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs",
+      "fixHint": "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer).",
+      "evidence": {
+        "old": "next-router-prefetch, next-router-state-tree, next-url, rsc",
+        "new": ""
+      }
+    },
+    {
       "id": "response:probe/articles-create/media-type-unsupported-json-body-sent-as-text-plain:header:vary",
       "area": "response",
       "step": "probe/articles-create/media-type-unsupported-json-body-sent-as-text-plain",
@@ -1048,7 +1048,7 @@
         "method": "POST",
         "path": "/api/articles",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>",
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>",
           "Content-Type": "text/plain"
         },
         "body": "{\"article\":{\"title\":\"First post r1\",\"description\":\"d\",\"body\":\"body one\",\"tagList\":[\"tag-a\",\"tag-b\"]}}"
@@ -1151,26 +1151,6 @@
       }
     },
     {
-      "id": "response:probe/articles-favorite-for-delete-check/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-      "area": "response",
-      "step": "probe/articles-favorite-for-delete-check/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "repro": {
-        "method": "POST",
-        "path": "/api/articles/{{slug2}}/favorite",
-        "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>"
-        }
-      },
-      "category": "header",
-      "severity": "low",
-      "summary": "POST /api/articles/{{slug2}}/favorite (Cookie uses the scheme Bearer): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs",
-      "fixHint": "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer).",
-      "evidence": {
-        "old": "next-router-prefetch, next-router-state-tree, next-url, rsc",
-        "new": ""
-      }
-    },
-    {
       "id": "response:probe/articles-favorite-ghost/auth-garbage-cookie-is-a-malformed-token:header:vary",
       "area": "response",
       "step": "probe/articles-favorite-ghost/auth-garbage-cookie-is-a-malformed-token",
@@ -1201,26 +1181,6 @@
       "category": "header",
       "severity": "low",
       "summary": "POST /api/articles/no-such-article/favorite (no Cookie header): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs",
-      "fixHint": "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer).",
-      "evidence": {
-        "old": "next-router-prefetch, next-router-state-tree, next-url, rsc",
-        "new": ""
-      }
-    },
-    {
-      "id": "response:probe/articles-favorite-ghost/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-      "area": "response",
-      "step": "probe/articles-favorite-ghost/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "repro": {
-        "method": "POST",
-        "path": "/api/articles/no-such-article/favorite",
-        "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>"
-        }
-      },
-      "category": "header",
-      "severity": "low",
-      "summary": "POST /api/articles/no-such-article/favorite (Cookie uses the scheme Bearer): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs",
       "fixHint": "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer).",
       "evidence": {
         "old": "next-router-prefetch, next-router-state-tree, next-url, rsc",
@@ -1282,26 +1242,6 @@
       }
     },
     {
-      "id": "response:probe/articles-favorite/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-      "area": "response",
-      "step": "probe/articles-favorite/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "repro": {
-        "method": "POST",
-        "path": "/api/articles/{{slug1}}/favorite",
-        "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>"
-        }
-      },
-      "category": "header",
-      "severity": "low",
-      "summary": "POST /api/articles/{{slug1}}/favorite (Cookie uses the scheme Bearer): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs",
-      "fixHint": "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer).",
-      "evidence": {
-        "old": "next-router-prefetch, next-router-state-tree, next-url, rsc",
-        "new": ""
-      }
-    },
-    {
       "id": "response:probe/articles-favorite/unknown-id-resource-id-is-a-negative-number:header:vary",
       "area": "response",
       "step": "probe/articles-favorite/unknown-id-resource-id-is-a-negative-number",
@@ -1309,7 +1249,7 @@
         "method": "POST",
         "path": "/api/articles/-1/favorite",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>"
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..eyZoibjIHOpY2pzV.CUtMW2JimU20xzGy9f1uYhTk1P8uAwgTtOyHdixTESGcKO1u26wYEv7oU8DSRW8KVuAvrDgXY9oxD_GG3tZWp_iFeyPyzjgz3kooTdve3FpZDsw67DpBUQcxNi-KMQPhYznYRWyW3VYVw9QJPsFqy7VflnDgftBglTgMHcd5vBv7bYT5HRQSYCw-hi74a2kCXFQhwMjo5pS3nnP4-eYOk2Ec.is6fosx6PAJqbUSq7VjS_w <redacted>"
         }
       },
       "category": "header",
@@ -1329,7 +1269,7 @@
         "method": "POST",
         "path": "/api/articles/rwa-does-not-exist-0/favorite",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>"
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..eyZoibjIHOpY2pzV.CUtMW2JimU20xzGy9f1uYhTk1P8uAwgTtOyHdixTESGcKO1u26wYEv7oU8DSRW8KVuAvrDgXY9oxD_GG3tZWp_iFeyPyzjgz3kooTdve3FpZDsw67DpBUQcxNi-KMQPhYznYRWyW3VYVw9QJPsFqy7VflnDgftBglTgMHcd5vBv7bYT5HRQSYCw-hi74a2kCXFQhwMjo5pS3nnP4-eYOk2Ec.is6fosx6PAJqbUSq7VjS_w <redacted>"
         }
       },
       "category": "header",
@@ -1385,28 +1325,6 @@
       }
     },
     {
-      "id": "response:probe/articles-third-slug-comment/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-      "area": "response",
-      "step": "probe/articles-third-slug-comment/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "repro": {
-        "method": "POST",
-        "path": "/api/articles/first-post-{{uid}}-1-2/comments",
-        "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>",
-          "Content-Type": "application/json"
-        },
-        "body": "{\"comment\":\"read back by the literal slug\"}"
-      },
-      "category": "header",
-      "severity": "low",
-      "summary": "POST /api/articles/first-post-{{uid}}-1-2/comments (Cookie uses the scheme Bearer): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs",
-      "fixHint": "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer).",
-      "evidence": {
-        "old": "next-router-prefetch, next-router-state-tree, next-url, rsc",
-        "new": ""
-      }
-    },
-    {
       "id": "response:probe/articles-third-slug-comment/body-bad-json-body-is-not-valid-json:header:vary",
       "area": "response",
       "step": "probe/articles-third-slug-comment/body-bad-json-body-is-not-valid-json",
@@ -1414,7 +1332,7 @@
         "method": "POST",
         "path": "/api/articles/first-post-{{uid}}-1-2/comments",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>",
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>",
           "Content-Type": "application/json"
         },
         "body": "{not json"
@@ -1436,7 +1354,7 @@
         "method": "POST",
         "path": "/api/articles/first-post-{{uid}}-1-2/comments",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>",
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>",
           "Content-Type": "application/json"
         },
         "body": "{}"
@@ -1458,7 +1376,7 @@
         "method": "POST",
         "path": "/api/articles/first-post-{{uid}}-1-2/comments",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>",
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>",
           "Content-Type": "application/json"
         },
         "body": "null"
@@ -1473,6 +1391,28 @@
       }
     },
     {
+      "id": "response:probe/articles-third-slug-comment/body-wrong-content-type-sent-as-application-x-www-form-urlencoded:header:vary",
+      "area": "response",
+      "step": "probe/articles-third-slug-comment/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+      "repro": {
+        "method": "POST",
+        "path": "/api/articles/first-post-{{uid}}-1-2/comments",
+        "headers": {
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>",
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        "body": "{\"comment\":\"read back by the literal slug\"}"
+      },
+      "category": "header",
+      "severity": "low",
+      "summary": "POST /api/articles/first-post-{{uid}}-1-2/comments (sent as application/x-www-form-urlencoded): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs",
+      "fixHint": "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer).",
+      "evidence": {
+        "old": "next-router-prefetch, next-router-state-tree, next-url, rsc",
+        "new": ""
+      }
+    },
+    {
       "id": "response:probe/articles-third-slug-comment/media-type-unsupported-json-body-sent-as-text-plain:header:vary",
       "area": "response",
       "step": "probe/articles-third-slug-comment/media-type-unsupported-json-body-sent-as-text-plain",
@@ -1480,7 +1420,7 @@
         "method": "POST",
         "path": "/api/articles/first-post-{{uid}}-1-2/comments",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>",
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>",
           "Content-Type": "text/plain"
         },
         "body": "{\"comment\":\"read back by the literal slug\"}"
@@ -1634,26 +1574,6 @@
       }
     },
     {
-      "id": "response:probe/articles-unfavorite/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-      "area": "response",
-      "step": "probe/articles-unfavorite/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "repro": {
-        "method": "DELETE",
-        "path": "/api/articles/{{slug1}}/favorite",
-        "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>"
-        }
-      },
-      "category": "header",
-      "severity": "low",
-      "summary": "DELETE /api/articles/{{slug1}}/favorite (Cookie uses the scheme Bearer): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs",
-      "fixHint": "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer).",
-      "evidence": {
-        "old": "next-router-prefetch, next-router-state-tree, next-url, rsc",
-        "new": ""
-      }
-    },
-    {
       "id": "response:probe/articles-unfavorite/unknown-id-resource-id-is-a-negative-number:header:vary",
       "area": "response",
       "step": "probe/articles-unfavorite/unknown-id-resource-id-is-a-negative-number",
@@ -1661,7 +1581,7 @@
         "method": "DELETE",
         "path": "/api/articles/-1/favorite",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>"
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..eyZoibjIHOpY2pzV.CUtMW2JimU20xzGy9f1uYhTk1P8uAwgTtOyHdixTESGcKO1u26wYEv7oU8DSRW8KVuAvrDgXY9oxD_GG3tZWp_iFeyPyzjgz3kooTdve3FpZDsw67DpBUQcxNi-KMQPhYznYRWyW3VYVw9QJPsFqy7VflnDgftBglTgMHcd5vBv7bYT5HRQSYCw-hi74a2kCXFQhwMjo5pS3nnP4-eYOk2Ec.is6fosx6PAJqbUSq7VjS_w <redacted>"
         }
       },
       "category": "header",
@@ -1681,7 +1601,7 @@
         "method": "DELETE",
         "path": "/api/articles/rwa-does-not-exist-0/favorite",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>"
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..eyZoibjIHOpY2pzV.CUtMW2JimU20xzGy9f1uYhTk1P8uAwgTtOyHdixTESGcKO1u26wYEv7oU8DSRW8KVuAvrDgXY9oxD_GG3tZWp_iFeyPyzjgz3kooTdve3FpZDsw67DpBUQcxNi-KMQPhYznYRWyW3VYVw9QJPsFqy7VflnDgftBglTgMHcd5vBv7bYT5HRQSYCw-hi74a2kCXFQhwMjo5pS3nnP4-eYOk2Ec.is6fosx6PAJqbUSq7VjS_w <redacted>"
         }
       },
       "category": "header",
@@ -1737,28 +1657,6 @@
       }
     },
     {
-      "id": "response:probe/articles-update/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-      "area": "response",
-      "step": "probe/articles-update/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "repro": {
-        "method": "PUT",
-        "path": "/api/articles/{{slug1}}",
-        "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>",
-          "Content-Type": "application/json"
-        },
-        "body": "{\"article\":{\"slug\":\"first-post-r1\",\"title\":\"First post edited r1\",\"description\":\"d2\",\"body\":\"edited\",\"tagList\":[\"tag-b\",\"tag-c\"]}}"
-      },
-      "category": "header",
-      "severity": "low",
-      "summary": "PUT /api/articles/{{slug1}} (Cookie uses the scheme Bearer): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs",
-      "fixHint": "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer).",
-      "evidence": {
-        "old": "next-router-prefetch, next-router-state-tree, next-url, rsc",
-        "new": ""
-      }
-    },
-    {
       "id": "response:probe/articles-update/body-bad-json-body-is-not-valid-json:header:vary",
       "area": "response",
       "step": "probe/articles-update/body-bad-json-body-is-not-valid-json",
@@ -1766,7 +1664,7 @@
         "method": "PUT",
         "path": "/api/articles/{{slug1}}",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>",
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>",
           "Content-Type": "application/json"
         },
         "body": "{not json"
@@ -1788,7 +1686,7 @@
         "method": "PUT",
         "path": "/api/articles/{{slug1}}",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>",
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>",
           "Content-Type": "application/json"
         },
         "body": "{}"
@@ -1810,7 +1708,7 @@
         "method": "PUT",
         "path": "/api/articles/{{slug1}}",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>",
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>",
           "Content-Type": "application/json"
         },
         "body": "null"
@@ -1825,6 +1723,28 @@
       }
     },
     {
+      "id": "response:probe/articles-update/body-wrong-content-type-sent-as-application-x-www-form-urlencoded:header:vary",
+      "area": "response",
+      "step": "probe/articles-update/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+      "repro": {
+        "method": "PUT",
+        "path": "/api/articles/{{slug1}}",
+        "headers": {
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>",
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        "body": "{\"article\":{\"slug\":\"first-post-r1\",\"title\":\"First post edited r1\",\"description\":\"d2\",\"body\":\"edited\",\"tagList\":[\"tag-b\",\"tag-c\"]}}"
+      },
+      "category": "header",
+      "severity": "low",
+      "summary": "PUT /api/articles/{{slug1}} (sent as application/x-www-form-urlencoded): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs",
+      "fixHint": "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer).",
+      "evidence": {
+        "old": "next-router-prefetch, next-router-state-tree, next-url, rsc",
+        "new": ""
+      }
+    },
+    {
       "id": "response:probe/articles-update/media-type-unsupported-json-body-sent-as-text-plain:header:vary",
       "area": "response",
       "step": "probe/articles-update/media-type-unsupported-json-body-sent-as-text-plain",
@@ -1832,7 +1752,7 @@
         "method": "PUT",
         "path": "/api/articles/{{slug1}}",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>",
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>",
           "Content-Type": "text/plain"
         },
         "body": "{\"article\":{\"slug\":\"first-post-r1\",\"title\":\"First post edited r1\",\"description\":\"d2\",\"body\":\"edited\",\"tagList\":[\"tag-b\",\"tag-c\"]}}"
@@ -1992,28 +1912,6 @@
       }
     },
     {
-      "id": "response:probe/auth-login-alice/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-      "area": "response",
-      "step": "probe/auth-login-alice/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "repro": {
-        "method": "POST",
-        "path": "/api/auth/callback/credentials",
-        "headers": {
-          "Content-Type": "application/x-www-form-urlencoded",
-          "Cookie": "next-auth.csrf-token=5b69058c8882a4f58d8d597439e81a22132be9505630309106145dd8cc95ac63%7Cefb54773780da2a226cbe4e7411deaca4429a3963105c6608d1196efe0d5aa02 <redacted>"
-        },
-        "body": "csrfToken=<redacted>&email=alicer1%40x.com&password=<redacted>&json=true"
-      },
-      "category": "header",
-      "severity": "low",
-      "summary": "POST /api/auth/callback/credentials (Cookie uses the scheme Bearer): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs",
-      "fixHint": "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer).",
-      "evidence": {
-        "old": "next-router-prefetch, next-router-state-tree, next-url, rsc",
-        "new": ""
-      }
-    },
-    {
       "id": "response:probe/auth-login-alice/body-bad-json-body-is-not-valid-json:header:vary",
       "area": "response",
       "step": "probe/auth-login-alice/body-bad-json-body-is-not-valid-json",
@@ -2022,7 +1920,7 @@
         "path": "/api/auth/callback/credentials",
         "headers": {
           "Content-Type": "application/x-www-form-urlencoded",
-          "Cookie": "next-auth.csrf-token=5b69058c8882a4f58d8d597439e81a22132be9505630309106145dd8cc95ac63%7Cefb54773780da2a226cbe4e7411deaca4429a3963105c6608d1196efe0d5aa02 <redacted>"
+          "Cookie": "next-auth.csrf-token=85155c5c1723d3cb2c451b2648b54ec955fd930576fcdc0506343d7388bc3c34%7C1d94ec8fad52005d2d54604ce2b49992fe8ecc218ffc793aa931f987c8e1736a <redacted>"
         },
         "body": "{not json"
       },
@@ -2044,7 +1942,7 @@
         "path": "/api/auth/callback/credentials",
         "headers": {
           "Content-Type": "application/x-www-form-urlencoded",
-          "Cookie": "next-auth.csrf-token=5b69058c8882a4f58d8d597439e81a22132be9505630309106145dd8cc95ac63%7Cefb54773780da2a226cbe4e7411deaca4429a3963105c6608d1196efe0d5aa02 <redacted>"
+          "Cookie": "next-auth.csrf-token=85155c5c1723d3cb2c451b2648b54ec955fd930576fcdc0506343d7388bc3c34%7C1d94ec8fad52005d2d54604ce2b49992fe8ecc218ffc793aa931f987c8e1736a <redacted>"
         },
         "body": "{}"
       },
@@ -2066,13 +1964,35 @@
         "path": "/api/auth/callback/credentials",
         "headers": {
           "Content-Type": "application/x-www-form-urlencoded",
-          "Cookie": "next-auth.csrf-token=5b69058c8882a4f58d8d597439e81a22132be9505630309106145dd8cc95ac63%7Cefb54773780da2a226cbe4e7411deaca4429a3963105c6608d1196efe0d5aa02 <redacted>"
+          "Cookie": "next-auth.csrf-token=85155c5c1723d3cb2c451b2648b54ec955fd930576fcdc0506343d7388bc3c34%7C1d94ec8fad52005d2d54604ce2b49992fe8ecc218ffc793aa931f987c8e1736a <redacted>"
         },
         "body": "null"
       },
       "category": "header",
       "severity": "low",
       "summary": "POST /api/auth/callback/credentials (body is null): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs",
+      "fixHint": "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer).",
+      "evidence": {
+        "old": "next-router-prefetch, next-router-state-tree, next-url, rsc",
+        "new": ""
+      }
+    },
+    {
+      "id": "response:probe/auth-login-alice/body-wrong-content-type-sent-as-application-x-www-form-urlencoded:header:vary",
+      "area": "response",
+      "step": "probe/auth-login-alice/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+      "repro": {
+        "method": "POST",
+        "path": "/api/auth/callback/credentials",
+        "headers": {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "Cookie": "next-auth.csrf-token=85155c5c1723d3cb2c451b2648b54ec955fd930576fcdc0506343d7388bc3c34%7C1d94ec8fad52005d2d54604ce2b49992fe8ecc218ffc793aa931f987c8e1736a <redacted>"
+        },
+        "body": "csrfToken=<redacted>&email=alicer1%40x.com&password=<redacted>&json=true"
+      },
+      "category": "header",
+      "severity": "low",
+      "summary": "POST /api/auth/callback/credentials (sent as application/x-www-form-urlencoded): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs",
       "fixHint": "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer).",
       "evidence": {
         "old": "next-router-prefetch, next-router-state-tree, next-url, rsc",
@@ -2087,7 +2007,7 @@
         "method": "POST",
         "path": "/api/auth/callback/credentials",
         "headers": {
-          "Cookie": "next-auth.csrf-token=5b69058c8882a4f58d8d597439e81a22132be9505630309106145dd8cc95ac63%7Cefb54773780da2a226cbe4e7411deaca4429a3963105c6608d1196efe0d5aa02 <redacted>",
+          "Cookie": "next-auth.csrf-token=85155c5c1723d3cb2c451b2648b54ec955fd930576fcdc0506343d7388bc3c34%7C1d94ec8fad52005d2d54604ce2b49992fe8ecc218ffc793aa931f987c8e1736a <redacted>",
           "Content-Type": "text/plain"
         },
         "body": "csrfToken=<redacted>&email=alicer1%40x.com&password=<redacted>&json=true"
@@ -2331,7 +2251,7 @@
         "path": "/api/auth/signout",
         "headers": {
           "Content-Type": "application/x-www-form-urlencoded",
-          "Cookie": "next-auth.csrf-token=5b69058c8882a4f58d8d597439e81a22132be9505630309106145dd8cc95ac63%7Cefb54773780da2a226cbe4e7411deaca4429a3963105c6608d1196efe0d5aa02; <redacted>"
+          "Cookie": "next-auth.csrf-token=85155c5c1723d3cb2c451b2648b54ec955fd930576fcdc0506343d7388bc3c34%7C1d94ec8fad52005d2d54604ce2b49992fe8ecc218ffc793aa931f987c8e1736a; <redacted>"
         },
         "body": "csrfToken=<redacted>&json=true"
       },
@@ -2366,28 +2286,6 @@
       }
     },
     {
-      "id": "response:probe/auth-signout-alice/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-      "area": "response",
-      "step": "probe/auth-signout-alice/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "repro": {
-        "method": "POST",
-        "path": "/api/auth/signout",
-        "headers": {
-          "Content-Type": "application/x-www-form-urlencoded",
-          "Cookie": "next-auth.csrf-token=5b69058c8882a4f58d8d597439e81a22132be9505630309106145dd8cc95ac63%7Cefb54773780da2a226cbe4e7411deaca4429a3963105c6608d1196efe0d5aa02; <redacted>"
-        },
-        "body": "csrfToken=<redacted>&json=true"
-      },
-      "category": "header",
-      "severity": "low",
-      "summary": "POST /api/auth/signout (Cookie uses the scheme Bearer): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs",
-      "fixHint": "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer).",
-      "evidence": {
-        "old": "next-router-prefetch, next-router-state-tree, next-url, rsc",
-        "new": ""
-      }
-    },
-    {
       "id": "response:probe/auth-signout-alice/body-bad-json-body-is-not-valid-json:header:vary",
       "area": "response",
       "step": "probe/auth-signout-alice/body-bad-json-body-is-not-valid-json",
@@ -2396,7 +2294,7 @@
         "path": "/api/auth/signout",
         "headers": {
           "Content-Type": "application/x-www-form-urlencoded",
-          "Cookie": "next-auth.csrf-token=5b69058c8882a4f58d8d597439e81a22132be9505630309106145dd8cc95ac63%7Cefb54773780da2a226cbe4e7411deaca4429a3963105c6608d1196efe0d5aa02; <redacted>"
+          "Cookie": "next-auth.csrf-token=85155c5c1723d3cb2c451b2648b54ec955fd930576fcdc0506343d7388bc3c34%7C1d94ec8fad52005d2d54604ce2b49992fe8ecc218ffc793aa931f987c8e1736a; <redacted>"
         },
         "body": "{not json"
       },
@@ -2418,7 +2316,7 @@
         "path": "/api/auth/signout",
         "headers": {
           "Content-Type": "application/x-www-form-urlencoded",
-          "Cookie": "next-auth.csrf-token=5b69058c8882a4f58d8d597439e81a22132be9505630309106145dd8cc95ac63%7Cefb54773780da2a226cbe4e7411deaca4429a3963105c6608d1196efe0d5aa02; <redacted>"
+          "Cookie": "next-auth.csrf-token=85155c5c1723d3cb2c451b2648b54ec955fd930576fcdc0506343d7388bc3c34%7C1d94ec8fad52005d2d54604ce2b49992fe8ecc218ffc793aa931f987c8e1736a; <redacted>"
         },
         "body": "{}"
       },
@@ -2440,13 +2338,35 @@
         "path": "/api/auth/signout",
         "headers": {
           "Content-Type": "application/x-www-form-urlencoded",
-          "Cookie": "next-auth.csrf-token=5b69058c8882a4f58d8d597439e81a22132be9505630309106145dd8cc95ac63%7Cefb54773780da2a226cbe4e7411deaca4429a3963105c6608d1196efe0d5aa02; <redacted>"
+          "Cookie": "next-auth.csrf-token=85155c5c1723d3cb2c451b2648b54ec955fd930576fcdc0506343d7388bc3c34%7C1d94ec8fad52005d2d54604ce2b49992fe8ecc218ffc793aa931f987c8e1736a; <redacted>"
         },
         "body": "null"
       },
       "category": "header",
       "severity": "low",
       "summary": "POST /api/auth/signout (body is null): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs",
+      "fixHint": "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer).",
+      "evidence": {
+        "old": "next-router-prefetch, next-router-state-tree, next-url, rsc",
+        "new": ""
+      }
+    },
+    {
+      "id": "response:probe/auth-signout-alice/body-wrong-content-type-sent-as-application-x-www-form-urlencoded:header:vary",
+      "area": "response",
+      "step": "probe/auth-signout-alice/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+      "repro": {
+        "method": "POST",
+        "path": "/api/auth/signout",
+        "headers": {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "Cookie": "next-auth.csrf-token=85155c5c1723d3cb2c451b2648b54ec955fd930576fcdc0506343d7388bc3c34%7C1d94ec8fad52005d2d54604ce2b49992fe8ecc218ffc793aa931f987c8e1736a; <redacted>"
+        },
+        "body": "csrfToken=<redacted>&json=true"
+      },
+      "category": "header",
+      "severity": "low",
+      "summary": "POST /api/auth/signout (sent as application/x-www-form-urlencoded): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs",
       "fixHint": "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer).",
       "evidence": {
         "old": "next-router-prefetch, next-router-state-tree, next-url, rsc",
@@ -2461,7 +2381,7 @@
         "method": "POST",
         "path": "/api/auth/signout",
         "headers": {
-          "Cookie": "next-auth.csrf-token=5b69058c8882a4f58d8d597439e81a22132be9505630309106145dd8cc95ac63%7Cefb54773780da2a226cbe4e7411deaca4429a3963105c6608d1196efe0d5aa02; <redacted>",
+          "Cookie": "next-auth.csrf-token=85155c5c1723d3cb2c451b2648b54ec955fd930576fcdc0506343d7388bc3c34%7C1d94ec8fad52005d2d54604ce2b49992fe8ecc218ffc793aa931f987c8e1736a; <redacted>",
           "Content-Type": "text/plain"
         },
         "body": "csrfToken=<redacted>&json=true"
@@ -2536,28 +2456,6 @@
       }
     },
     {
-      "id": "response:probe/comments-create/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-      "area": "response",
-      "step": "probe/comments-create/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "repro": {
-        "method": "POST",
-        "path": "/api/articles/{{slug1}}/comments",
-        "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>",
-          "Content-Type": "application/json"
-        },
-        "body": "{\"comment\":\"nice article\"}"
-      },
-      "category": "header",
-      "severity": "low",
-      "summary": "POST /api/articles/{{slug1}}/comments (Cookie uses the scheme Bearer): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs",
-      "fixHint": "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer).",
-      "evidence": {
-        "old": "next-router-prefetch, next-router-state-tree, next-url, rsc",
-        "new": ""
-      }
-    },
-    {
       "id": "response:probe/comments-create/body-bad-json-body-is-not-valid-json:header:vary",
       "area": "response",
       "step": "probe/comments-create/body-bad-json-body-is-not-valid-json",
@@ -2565,7 +2463,7 @@
         "method": "POST",
         "path": "/api/articles/{{slug1}}/comments",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>",
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..eyZoibjIHOpY2pzV.CUtMW2JimU20xzGy9f1uYhTk1P8uAwgTtOyHdixTESGcKO1u26wYEv7oU8DSRW8KVuAvrDgXY9oxD_GG3tZWp_iFeyPyzjgz3kooTdve3FpZDsw67DpBUQcxNi-KMQPhYznYRWyW3VYVw9QJPsFqy7VflnDgftBglTgMHcd5vBv7bYT5HRQSYCw-hi74a2kCXFQhwMjo5pS3nnP4-eYOk2Ec.is6fosx6PAJqbUSq7VjS_w <redacted>",
           "Content-Type": "application/json"
         },
         "body": "{not json"
@@ -2587,7 +2485,7 @@
         "method": "POST",
         "path": "/api/articles/{{slug1}}/comments",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>",
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..eyZoibjIHOpY2pzV.CUtMW2JimU20xzGy9f1uYhTk1P8uAwgTtOyHdixTESGcKO1u26wYEv7oU8DSRW8KVuAvrDgXY9oxD_GG3tZWp_iFeyPyzjgz3kooTdve3FpZDsw67DpBUQcxNi-KMQPhYznYRWyW3VYVw9QJPsFqy7VflnDgftBglTgMHcd5vBv7bYT5HRQSYCw-hi74a2kCXFQhwMjo5pS3nnP4-eYOk2Ec.is6fosx6PAJqbUSq7VjS_w <redacted>",
           "Content-Type": "application/json"
         },
         "body": "{}"
@@ -2609,7 +2507,7 @@
         "method": "POST",
         "path": "/api/articles/{{slug1}}/comments",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>",
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..eyZoibjIHOpY2pzV.CUtMW2JimU20xzGy9f1uYhTk1P8uAwgTtOyHdixTESGcKO1u26wYEv7oU8DSRW8KVuAvrDgXY9oxD_GG3tZWp_iFeyPyzjgz3kooTdve3FpZDsw67DpBUQcxNi-KMQPhYznYRWyW3VYVw9QJPsFqy7VflnDgftBglTgMHcd5vBv7bYT5HRQSYCw-hi74a2kCXFQhwMjo5pS3nnP4-eYOk2Ec.is6fosx6PAJqbUSq7VjS_w <redacted>",
           "Content-Type": "application/json"
         },
         "body": "null"
@@ -2624,6 +2522,28 @@
       }
     },
     {
+      "id": "response:probe/comments-create/body-wrong-content-type-sent-as-application-x-www-form-urlencoded:header:vary",
+      "area": "response",
+      "step": "probe/comments-create/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+      "repro": {
+        "method": "POST",
+        "path": "/api/articles/{{slug1}}/comments",
+        "headers": {
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..eyZoibjIHOpY2pzV.CUtMW2JimU20xzGy9f1uYhTk1P8uAwgTtOyHdixTESGcKO1u26wYEv7oU8DSRW8KVuAvrDgXY9oxD_GG3tZWp_iFeyPyzjgz3kooTdve3FpZDsw67DpBUQcxNi-KMQPhYznYRWyW3VYVw9QJPsFqy7VflnDgftBglTgMHcd5vBv7bYT5HRQSYCw-hi74a2kCXFQhwMjo5pS3nnP4-eYOk2Ec.is6fosx6PAJqbUSq7VjS_w <redacted>",
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        "body": "{\"comment\":\"nice article\"}"
+      },
+      "category": "header",
+      "severity": "low",
+      "summary": "POST /api/articles/{{slug1}}/comments (sent as application/x-www-form-urlencoded): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs",
+      "fixHint": "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer).",
+      "evidence": {
+        "old": "next-router-prefetch, next-router-state-tree, next-url, rsc",
+        "new": ""
+      }
+    },
+    {
       "id": "response:probe/comments-create/media-type-unsupported-json-body-sent-as-text-plain:header:vary",
       "area": "response",
       "step": "probe/comments-create/media-type-unsupported-json-body-sent-as-text-plain",
@@ -2631,7 +2551,7 @@
         "method": "POST",
         "path": "/api/articles/{{slug1}}/comments",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>",
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..eyZoibjIHOpY2pzV.CUtMW2JimU20xzGy9f1uYhTk1P8uAwgTtOyHdixTESGcKO1u26wYEv7oU8DSRW8KVuAvrDgXY9oxD_GG3tZWp_iFeyPyzjgz3kooTdve3FpZDsw67DpBUQcxNi-KMQPhYznYRWyW3VYVw9QJPsFqy7VflnDgftBglTgMHcd5vBv7bYT5HRQSYCw-hi74a2kCXFQhwMjo5pS3nnP4-eYOk2Ec.is6fosx6PAJqbUSq7VjS_w <redacted>",
           "Content-Type": "text/plain"
         },
         "body": "{\"comment\":\"nice article\"}"
@@ -2683,26 +2603,6 @@
       }
     },
     {
-      "id": "response:probe/comments-delete-not-author/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-      "area": "response",
-      "step": "probe/comments-delete-not-author/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "repro": {
-        "method": "DELETE",
-        "path": "/api/articles/{{slug1}}/comments/{{comment1}}",
-        "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>"
-        }
-      },
-      "category": "header",
-      "severity": "low",
-      "summary": "DELETE /api/articles/{{slug1}}/comments/{{comment1}} (Cookie uses the scheme Bearer): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs",
-      "fixHint": "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer).",
-      "evidence": {
-        "old": "next-router-prefetch, next-router-state-tree, next-url, rsc",
-        "new": ""
-      }
-    },
-    {
       "id": "response:probe/comments-delete-not-author/unknown-id-resource-id-is-a-negative-number:header:vary",
       "area": "response",
       "step": "probe/comments-delete-not-author/unknown-id-resource-id-is-a-negative-number",
@@ -2710,7 +2610,7 @@
         "method": "DELETE",
         "path": "/api/articles/-1/comments/-1",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>"
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>"
         }
       },
       "category": "header",
@@ -2730,7 +2630,7 @@
         "method": "DELETE",
         "path": "/api/articles/rwa-does-not-exist-0/comments/rwa-does-not-exist-0",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>"
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>"
         }
       },
       "category": "header",
@@ -2882,26 +2782,6 @@
       }
     },
     {
-      "id": "response:probe/profiles-follow-ghost/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-      "area": "response",
-      "step": "probe/profiles-follow-ghost/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "repro": {
-        "method": "POST",
-        "path": "/api/profiles/ghost{{uid}}/follow",
-        "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>"
-        }
-      },
-      "category": "header",
-      "severity": "low",
-      "summary": "POST /api/profiles/ghost{{uid}}/follow (Cookie uses the scheme Bearer): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs",
-      "fixHint": "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer).",
-      "evidence": {
-        "old": "next-router-prefetch, next-router-state-tree, next-url, rsc",
-        "new": ""
-      }
-    },
-    {
       "id": "response:probe/profiles-follow-ghost/unknown-id-resource-id-is-a-negative-number:header:vary",
       "area": "response",
       "step": "probe/profiles-follow-ghost/unknown-id-resource-id-is-a-negative-number",
@@ -2909,7 +2789,7 @@
         "method": "POST",
         "path": "/api/profiles/ghost-1/follow",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>"
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..eyZoibjIHOpY2pzV.CUtMW2JimU20xzGy9f1uYhTk1P8uAwgTtOyHdixTESGcKO1u26wYEv7oU8DSRW8KVuAvrDgXY9oxD_GG3tZWp_iFeyPyzjgz3kooTdve3FpZDsw67DpBUQcxNi-KMQPhYznYRWyW3VYVw9QJPsFqy7VflnDgftBglTgMHcd5vBv7bYT5HRQSYCw-hi74a2kCXFQhwMjo5pS3nnP4-eYOk2Ec.is6fosx6PAJqbUSq7VjS_w <redacted>"
         }
       },
       "category": "header",
@@ -2929,7 +2809,7 @@
         "method": "POST",
         "path": "/api/profiles/ghostrwa-does-not-exist-0/follow",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>"
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..eyZoibjIHOpY2pzV.CUtMW2JimU20xzGy9f1uYhTk1P8uAwgTtOyHdixTESGcKO1u26wYEv7oU8DSRW8KVuAvrDgXY9oxD_GG3tZWp_iFeyPyzjgz3kooTdve3FpZDsw67DpBUQcxNi-KMQPhYznYRWyW3VYVw9QJPsFqy7VflnDgftBglTgMHcd5vBv7bYT5HRQSYCw-hi74a2kCXFQhwMjo5pS3nnP4-eYOk2Ec.is6fosx6PAJqbUSq7VjS_w <redacted>"
         }
       },
       "category": "header",
@@ -2979,26 +2859,6 @@
       }
     },
     {
-      "id": "response:probe/profiles-follow/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-      "area": "response",
-      "step": "probe/profiles-follow/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "repro": {
-        "method": "POST",
-        "path": "/api/profiles/alice{{uid}}/follow",
-        "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>"
-        }
-      },
-      "category": "header",
-      "severity": "low",
-      "summary": "POST /api/profiles/alice{{uid}}/follow (Cookie uses the scheme Bearer): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs",
-      "fixHint": "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer).",
-      "evidence": {
-        "old": "next-router-prefetch, next-router-state-tree, next-url, rsc",
-        "new": ""
-      }
-    },
-    {
       "id": "response:probe/profiles-follow/unknown-id-resource-id-is-a-negative-number:header:vary",
       "area": "response",
       "step": "probe/profiles-follow/unknown-id-resource-id-is-a-negative-number",
@@ -3006,7 +2866,7 @@
         "method": "POST",
         "path": "/api/profiles/alice-1/follow",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>"
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..eyZoibjIHOpY2pzV.CUtMW2JimU20xzGy9f1uYhTk1P8uAwgTtOyHdixTESGcKO1u26wYEv7oU8DSRW8KVuAvrDgXY9oxD_GG3tZWp_iFeyPyzjgz3kooTdve3FpZDsw67DpBUQcxNi-KMQPhYznYRWyW3VYVw9QJPsFqy7VflnDgftBglTgMHcd5vBv7bYT5HRQSYCw-hi74a2kCXFQhwMjo5pS3nnP4-eYOk2Ec.is6fosx6PAJqbUSq7VjS_w <redacted>"
         }
       },
       "category": "header",
@@ -3026,7 +2886,7 @@
         "method": "POST",
         "path": "/api/profiles/alicerwa-does-not-exist-0/follow",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>"
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..eyZoibjIHOpY2pzV.CUtMW2JimU20xzGy9f1uYhTk1P8uAwgTtOyHdixTESGcKO1u26wYEv7oU8DSRW8KVuAvrDgXY9oxD_GG3tZWp_iFeyPyzjgz3kooTdve3FpZDsw67DpBUQcxNi-KMQPhYznYRWyW3VYVw9QJPsFqy7VflnDgftBglTgMHcd5vBv7bYT5HRQSYCw-hi74a2kCXFQhwMjo5pS3nnP4-eYOk2Ec.is6fosx6PAJqbUSq7VjS_w <redacted>"
         }
       },
       "category": "header",
@@ -3076,26 +2936,6 @@
       }
     },
     {
-      "id": "response:probe/profiles-unfollow/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-      "area": "response",
-      "step": "probe/profiles-unfollow/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "repro": {
-        "method": "DELETE",
-        "path": "/api/profiles/alice{{uid}}/follow",
-        "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>"
-        }
-      },
-      "category": "header",
-      "severity": "low",
-      "summary": "DELETE /api/profiles/alice{{uid}}/follow (Cookie uses the scheme Bearer): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs",
-      "fixHint": "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer).",
-      "evidence": {
-        "old": "next-router-prefetch, next-router-state-tree, next-url, rsc",
-        "new": ""
-      }
-    },
-    {
       "id": "response:probe/profiles-unfollow/unknown-id-resource-id-is-a-negative-number:header:vary",
       "area": "response",
       "step": "probe/profiles-unfollow/unknown-id-resource-id-is-a-negative-number",
@@ -3103,7 +2943,7 @@
         "method": "DELETE",
         "path": "/api/profiles/alice-1/follow",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>"
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..eyZoibjIHOpY2pzV.CUtMW2JimU20xzGy9f1uYhTk1P8uAwgTtOyHdixTESGcKO1u26wYEv7oU8DSRW8KVuAvrDgXY9oxD_GG3tZWp_iFeyPyzjgz3kooTdve3FpZDsw67DpBUQcxNi-KMQPhYznYRWyW3VYVw9QJPsFqy7VflnDgftBglTgMHcd5vBv7bYT5HRQSYCw-hi74a2kCXFQhwMjo5pS3nnP4-eYOk2Ec.is6fosx6PAJqbUSq7VjS_w <redacted>"
         }
       },
       "category": "header",
@@ -3123,7 +2963,7 @@
         "method": "DELETE",
         "path": "/api/profiles/alicerwa-does-not-exist-0/follow",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>"
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..eyZoibjIHOpY2pzV.CUtMW2JimU20xzGy9f1uYhTk1P8uAwgTtOyHdixTESGcKO1u26wYEv7oU8DSRW8KVuAvrDgXY9oxD_GG3tZWp_iFeyPyzjgz3kooTdve3FpZDsw67DpBUQcxNi-KMQPhYznYRWyW3VYVw9QJPsFqy7VflnDgftBglTgMHcd5vBv7bYT5HRQSYCw-hi74a2kCXFQhwMjo5pS3nnP4-eYOk2Ec.is6fosx6PAJqbUSq7VjS_w <redacted>"
         }
       },
       "category": "header",
@@ -3343,7 +3183,7 @@
           "Cookie": "abc.def.ghi <redacted>",
           "Content-Type": "application/json"
         },
-        "body": "{\"user\":{\"id\":\"2dfb8afe-a5dc-4ab7-adfc-db5166d8db87\",\"bio\":\"hello from alice\",\"image\":\"https://x.test/a.png\"}}"
+        "body": "{\"user\":{\"id\":\"af52e8be-8e90-42bb-b8ca-1741b28f4e2f\",\"bio\":\"hello from alice\",\"image\":\"https://x.test/a.png\"}}"
       },
       "category": "header",
       "severity": "low",
@@ -3364,33 +3204,11 @@
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": "{\"user\":{\"id\":\"2dfb8afe-a5dc-4ab7-adfc-db5166d8db87\",\"bio\":\"hello from alice\",\"image\":\"https://x.test/a.png\"}}"
+        "body": "{\"user\":{\"id\":\"af52e8be-8e90-42bb-b8ca-1741b28f4e2f\",\"bio\":\"hello from alice\",\"image\":\"https://x.test/a.png\"}}"
       },
       "category": "header",
       "severity": "low",
       "summary": "PUT /api/user (no Cookie header): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs",
-      "fixHint": "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer).",
-      "evidence": {
-        "old": "next-router-prefetch, next-router-state-tree, next-url, rsc",
-        "new": ""
-      }
-    },
-    {
-      "id": "response:probe/users-update-self/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-      "area": "response",
-      "step": "probe/users-update-self/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "repro": {
-        "method": "PUT",
-        "path": "/api/user",
-        "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>",
-          "Content-Type": "application/json"
-        },
-        "body": "{\"user\":{\"id\":\"2dfb8afe-a5dc-4ab7-adfc-db5166d8db87\",\"bio\":\"hello from alice\",\"image\":\"https://x.test/a.png\"}}"
-      },
-      "category": "header",
-      "severity": "low",
-      "summary": "PUT /api/user (Cookie uses the scheme Bearer): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs",
       "fixHint": "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer).",
       "evidence": {
         "old": "next-router-prefetch, next-router-state-tree, next-url, rsc",
@@ -3405,7 +3223,7 @@
         "method": "PUT",
         "path": "/api/user",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>",
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>",
           "Content-Type": "application/json"
         },
         "body": "{not json"
@@ -3427,7 +3245,7 @@
         "method": "PUT",
         "path": "/api/user",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>",
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>",
           "Content-Type": "application/json"
         },
         "body": "{}"
@@ -3449,7 +3267,7 @@
         "method": "PUT",
         "path": "/api/user",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>",
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>",
           "Content-Type": "application/json"
         },
         "body": "null"
@@ -3464,6 +3282,28 @@
       }
     },
     {
+      "id": "response:probe/users-update-self/body-wrong-content-type-sent-as-application-x-www-form-urlencoded:header:vary",
+      "area": "response",
+      "step": "probe/users-update-self/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
+      "repro": {
+        "method": "PUT",
+        "path": "/api/user",
+        "headers": {
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>",
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        "body": "{\"user\":{\"id\":\"af52e8be-8e90-42bb-b8ca-1741b28f4e2f\",\"bio\":\"hello from alice\",\"image\":\"https://x.test/a.png\"}}"
+      },
+      "category": "header",
+      "severity": "low",
+      "summary": "PUT /api/user (sent as application/x-www-form-urlencoded): header vary is \"(absent)\" on express, \"next-router-prefetch, next-router-state-tree, next-url, rsc\" on nextjs",
+      "fixHint": "Set header vary: next-router-prefetch, next-router-state-tree, next-url, rsc on express for this request (which request headers select a cached answer).",
+      "evidence": {
+        "old": "next-router-prefetch, next-router-state-tree, next-url, rsc",
+        "new": ""
+      }
+    },
+    {
       "id": "response:probe/users-update-self/media-type-unsupported-json-body-sent-as-text-plain:header:vary",
       "area": "response",
       "step": "probe/users-update-self/media-type-unsupported-json-body-sent-as-text-plain",
@@ -3471,10 +3311,10 @@
         "method": "PUT",
         "path": "/api/user",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>",
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>",
           "Content-Type": "text/plain"
         },
-        "body": "{\"user\":{\"id\":\"2dfb8afe-a5dc-4ab7-adfc-db5166d8db87\",\"bio\":\"hello from alice\",\"image\":\"https://x.test/a.png\"}}"
+        "body": "{\"user\":{\"id\":\"af52e8be-8e90-42bb-b8ca-1741b28f4e2f\",\"bio\":\"hello from alice\",\"image\":\"https://x.test/a.png\"}}"
       },
       "category": "header",
       "severity": "low",
@@ -3510,7 +3350,7 @@
         "method": "POST",
         "path": "/api/profiles/alice{{uid}}/follow",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>"
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..eyZoibjIHOpY2pzV.CUtMW2JimU20xzGy9f1uYhTk1P8uAwgTtOyHdixTESGcKO1u26wYEv7oU8DSRW8KVuAvrDgXY9oxD_GG3tZWp_iFeyPyzjgz3kooTdve3FpZDsw67DpBUQcxNi-KMQPhYznYRWyW3VYVw9QJPsFqy7VflnDgftBglTgMHcd5vBv7bYT5HRQSYCw-hi74a2kCXFQhwMjo5pS3nnP4-eYOk2Ec.is6fosx6PAJqbUSq7VjS_w <redacted>"
         }
       },
       "category": "header",
@@ -3547,7 +3387,7 @@
         "method": "POST",
         "path": "/api/profiles/ghost{{uid}}/follow",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>"
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..eyZoibjIHOpY2pzV.CUtMW2JimU20xzGy9f1uYhTk1P8uAwgTtOyHdixTESGcKO1u26wYEv7oU8DSRW8KVuAvrDgXY9oxD_GG3tZWp_iFeyPyzjgz3kooTdve3FpZDsw67DpBUQcxNi-KMQPhYznYRWyW3VYVw9QJPsFqy7VflnDgftBglTgMHcd5vBv7bYT5HRQSYCw-hi74a2kCXFQhwMjo5pS3nnP4-eYOk2Ec.is6fosx6PAJqbUSq7VjS_w <redacted>"
         }
       },
       "category": "header",
@@ -3567,7 +3407,7 @@
         "method": "POST",
         "path": "/api/profiles/alice{{uid}}/follow",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>"
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..eyZoibjIHOpY2pzV.CUtMW2JimU20xzGy9f1uYhTk1P8uAwgTtOyHdixTESGcKO1u26wYEv7oU8DSRW8KVuAvrDgXY9oxD_GG3tZWp_iFeyPyzjgz3kooTdve3FpZDsw67DpBUQcxNi-KMQPhYznYRWyW3VYVw9QJPsFqy7VflnDgftBglTgMHcd5vBv7bYT5HRQSYCw-hi74a2kCXFQhwMjo5pS3nnP4-eYOk2Ec.is6fosx6PAJqbUSq7VjS_w <redacted>"
         }
       },
       "category": "header",
@@ -3587,7 +3427,7 @@
         "method": "DELETE",
         "path": "/api/profiles/alice{{uid}}/follow",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>"
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..eyZoibjIHOpY2pzV.CUtMW2JimU20xzGy9f1uYhTk1P8uAwgTtOyHdixTESGcKO1u26wYEv7oU8DSRW8KVuAvrDgXY9oxD_GG3tZWp_iFeyPyzjgz3kooTdve3FpZDsw67DpBUQcxNi-KMQPhYznYRWyW3VYVw9QJPsFqy7VflnDgftBglTgMHcd5vBv7bYT5HRQSYCw-hi74a2kCXFQhwMjo5pS3nnP4-eYOk2Ec.is6fosx6PAJqbUSq7VjS_w <redacted>"
         }
       },
       "category": "header",
@@ -3607,7 +3447,7 @@
         "method": "DELETE",
         "path": "/api/profiles/alice{{uid}}/follow",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..31_X3Zx2oSS3B9Jo.173DtYlKgV66AVw0ZWYKqEzDngKuw17UoUz3XQXEr3BT-LK929Uh2LVJKhdyFejRxcMU3u01itP1YcK9cHsphG0HcExLAJKHEYQONTqkqkWqNqeB13IfN5_2K2NmWL33IJmqiNW06ipElcYziQ6XhdtcArzvYuz71aJIRSEEmmrId_heOqipWxNZ06O1sD7_pZk3ouIw96mp-QjiWZ1ghYRM.iBnmZMV0aTfHhG9a5DsCKQ <redacted>"
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..eyZoibjIHOpY2pzV.CUtMW2JimU20xzGy9f1uYhTk1P8uAwgTtOyHdixTESGcKO1u26wYEv7oU8DSRW8KVuAvrDgXY9oxD_GG3tZWp_iFeyPyzjgz3kooTdve3FpZDsw67DpBUQcxNi-KMQPhYznYRWyW3VYVw9QJPsFqy7VflnDgftBglTgMHcd5vBv7bYT5HRQSYCw-hi74a2kCXFQhwMjo5pS3nnP4-eYOk2Ec.is6fosx6PAJqbUSq7VjS_w <redacted>"
         }
       },
       "category": "header",
@@ -3713,7 +3553,7 @@
         "headers": {
           "Content-Type": "application/json"
         },
-        "body": "{\"user\":{\"id\":\"71a23f53-7ff3-44f0-b6b2-1bd00013dfb3\",\"bio\":\"set by nobody\"}}"
+        "body": "{\"user\":{\"id\":\"438022ce-c6da-4a31-a237-83a92836d63a\",\"bio\":\"set by nobody\"}}"
       },
       "category": "header",
       "severity": "low",
@@ -3732,10 +3572,10 @@
         "method": "PUT",
         "path": "/api/user",
         "headers": {
-          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..uPqN9saDlg7QDfLU.UnJPophEqhWx2_PLQKNrHxGME5vgLcTzFH-M7cIolq0o2a4s8eniUwmYbXECE8cDiXt-wP1pT1Nopve2u7MN0k1owxnuKqC12wlbZgWGT1LQ7UfKGGAm4nbcmddZ4SEQT_5Lmi90jYeeI03QfugwHe0-oKS-RhsZNv6B6kQyijMRpxUi__PqSoG7eKXTOHbC_pEFCDOoDxHUIXTvhdq3Oj7V648.GvkAgDPOFnIfdZeNe9mGHA <redacted>",
+          "Cookie": "next-auth.session-token=eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..mYACdluwfLWF1L1h.W0He9kbZDRPf4M2uOZ_JNAk0s3vDLAh8SLdGxNZ7qWQmGMjCp4bYQbBLne9BnfYGvutfMG6y54as3hMUVEjrC3tL0Pk6vArroykRgynuEnEbxS_n1qirX7CA1KMzhYCCxy8tyAYFfKg_FzoOyuvYIXsQH27OmjCeKE--zGGlz-FQLw5eZl1rkBrYF3D17Djl2F_obF0pDJ3T7VwUm0io6PpG7tA.7yTUim8sFz6acBrM_fu_cA <redacted>",
           "Content-Type": "application/json"
         },
-        "body": "{\"user\":{\"id\":\"2dfb8afe-a5dc-4ab7-adfc-db5166d8db87\",\"bio\":\"hello from alice\",\"image\":\"https://x.test/a.png\"}}"
+        "body": "{\"user\":{\"id\":\"af52e8be-8e90-42bb-b8ca-1741b28f4e2f\",\"bio\":\"hello from alice\",\"image\":\"https://x.test/a.png\"}}"
       },
       "category": "header",
       "severity": "low",

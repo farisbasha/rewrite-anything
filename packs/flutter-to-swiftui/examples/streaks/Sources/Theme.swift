@@ -7,24 +7,50 @@ extension Color {
     }
 }
 
-/// Material 3 colour roles of the original: ColorScheme.fromSeed(seedColor: 0xFFF59E0B), light (the tonal-spot scheme Flutter computes;
-/// the same table as examples/streaks-expo/src/theme.ts, checked against pixels of the running original there).
+/// Material 3 colour roles of the original: ColorScheme.fromSeed(seedColor: 0xFFF59E0B), light and dark (MaterialApp themeMode:
+/// ThemeMode.system, lib/main.dart). The tonal-spot scheme Flutter computes: the same tables as examples/streaks-expo/src/theme.ts
+/// (material-color-utilities SchemeTonalSpot; the light table is checked against pixels of the running original there, the dark one is
+/// not). Each role is a dynamic UIColor, so it follows the system appearance like the original.
 enum C {
-    static let primary = Color(hex: 0x825513)
-    static let onPrimary = Color(hex: 0xFFFFFF)
-    static let primaryContainer = Color(hex: 0xFFDDB8)
-    static let onPrimaryContainer = Color(hex: 0x653E00)
-    static let secondaryContainer = Color(hex: 0xFCDDBD)
-    static let onSecondaryContainer = Color(hex: 0x57432B)
-    static let surface = Color(hex: 0xFFF8F4)
-    static let onSurface = Color(hex: 0x211A13)
-    static let onSurfaceVariant = Color(hex: 0x504539)
-    static let outline = Color(hex: 0x827568)
-    static let outlineVariant = Color(hex: 0xD4C4B5)
-    static let surfaceContainerLow = Color(hex: 0xFFF1E5)
-    static let surfaceContainer = Color(hex: 0xF9ECE0)
-    static let surfaceContainerHighest = Color(hex: 0xEEE0D4)
-    static let error = Color(hex: 0xBA1A1A)
+    static func dyn(_ light: UInt32, _ dark: UInt32) -> Color {
+        Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: dark) : UIColor(hex: light) })
+    }
+    static let primary = dyn(0x825513, 0xF8BB71)
+    static let onPrimary = dyn(0xFFFFFF, 0x472A00)
+    static let primaryContainer = dyn(0xFFDDB8, 0x653E00)
+    static let onPrimaryContainer = dyn(0x653E00, 0xFFDDB8)
+    static let secondaryContainer = dyn(0xFCDDBD, 0x57432B)
+    static let onSecondaryContainer = dyn(0x57432B, 0xFCDDBD)
+    static let surface = dyn(0xFFF8F4, 0x18120C)
+    static let onSurface = dyn(0x211A13, 0xEEE0D4)
+    static let onSurfaceVariant = dyn(0x504539, 0xD4C4B5)
+    static let outline = dyn(0x827568, 0x9C8E80)
+    static let outlineVariant = dyn(0xD4C4B5, 0x504539)
+    static let surfaceContainerLow = dyn(0xFFF1E5, 0x211A13)
+    static let surfaceContainer = dyn(0xF9ECE0, 0x251E17)
+    static let surfaceContainerHigh = dyn(0xF3E6DA, 0x302921)
+    static let surfaceContainerHighest = dyn(0xEEE0D4, 0x3B332B)
+    // the error palette of the tonal-spot scheme: tone 40 light, tone 80 dark
+    static let error = dyn(0xBA1A1A, 0xFFB4AB)
+}
+
+extension UIColor {
+    convenience init(hex: UInt32) {
+        self.init(red: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255, blue: CGFloat(hex & 0xFF) / 255, alpha: 1)
+    }
+}
+
+/// Flutter's curves (packages/flutter/lib/src/animation/curves.dart) as SwiftUI timing curves. A Flutter route or implicit animation
+/// runs the curve forward on the way in and backward on the way out; [reversed] is the curve SwiftUI needs for the way out.
+struct FlutterCurve {
+    let x1: Double, y1: Double, x2: Double, y2: Double
+    static let easeOutBack = FlutterCurve(x1: 0.175, y1: 0.885, x2: 0.32, y2: 1.275)
+    static let easeOutCubic = FlutterCurve(x1: 0.215, y1: 0.61, x2: 0.355, y2: 1)
+    static let easeOut = FlutterCurve(x1: 0, y1: 0, x2: 0.58, y2: 1)
+    static let ease = FlutterCurve(x1: 0.25, y1: 0.1, x2: 0.25, y2: 1)
+    static let legacyDecelerate = FlutterCurve(x1: 0, y1: 0, x2: 0.2, y2: 1)
+    var reversed: FlutterCurve { FlutterCurve(x1: 1 - x2, y1: 1 - y2, x2: 1 - x1, y2: 1 - y1) }
+    func animation(_ seconds: Double) -> Animation { .timingCurve(x1, y1, x2, y2, duration: seconds) }
 }
 
 /// AppTheme.palette of the original.

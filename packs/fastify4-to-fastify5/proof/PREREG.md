@@ -329,3 +329,18 @@ corpus, the rig or this list after the port starts, except as a dated amendment 
   415 and malformed-body probes are the cases `request.07` and `request.08` answer). (c) The planted defects, as amendment
   7 predicts them, scored against all 8 both ways. A failure is reported as it is, its cause in a later amendment before
   any change.
+- 25 December 2026, 04:58Z, the results of the rerun plan of amendment 8, hosted on the port's branch; every prediction
+  held. (a) A/A, the original in the port's place:
+  [run 51727219269](https://github.com/farisbasha/rewrite-anything/actions/runs/51727219269) (head 1c818e3a), 504/504
+  items pass, noise 0; password/116 answers 200 on both sides with `Set-Cookie: sessionId=...; HttpOnly; Secure;
+  SameSite=strict; Path=/; Max-Age=900`. Probes by kind: `auth-missing` 46, `auth-garbage` 47, `auth-wrong-scheme` 0,
+  `body-empty-object`, `body-null` and `body-bad-json` 18 each, `body-wrong-content-type` 18, `body-no-content-type` 18,
+  `field-missing` 10, `field-null` 8, `pagination` 105, `unknown-id` 2, `method-unsupported` 32,
+  `media-type-unsupported` 18, `unknown-route` 1: 359 probes, every non-auth kind at least its count in 51650313903.
+  (b) The port's proof: [run 51727223161](https://github.com/farisbasha/rewrite-anything/actions/runs/51727223161)
+  (head 59d1d5ef), MATCH 504/504, 0 findings, noise 0, the same probes; password/116 200 on both sides, no difference in
+  its cookie. Its report and board are in `results/`. (c) Planted defects:
+  [run 51727226852](https://github.com/farisbasha/rewrite-anything/actions/runs/51727226852) (head 59d1d5ef), the control
+  clean; 6 caught, 1 expected miss (`rate-limit-hook-default`), 1 not run (`xml-parser-bumped`), of 8 pre-registered; 5
+  of 8 against the predictions made before the scouts. These are branch runs; the proof that counts is the hosted run on
+  `main`. No criterion changes.

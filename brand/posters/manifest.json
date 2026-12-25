@@ -2,7 +2,7 @@
   "schema": "rewrite-anything/poster-manifest@2",
   "note": "Posters are generated from these committed inputs. Run `node build.mjs` in brand/ after any of them changes.",
   "inputs": {
-    "brand/posters/facts.json": "8d7063d015cd73c6",
+    "brand/posters/facts.json": "8902a8a31b038b7a",
     "brand/posters/og-pages.json": "10bd7974d113a3fc",
     "brand/posters/pack-status.json": "18cba7b71038e849",
     "brand/tech/allowlist.json": "afb843e243d35e0f",

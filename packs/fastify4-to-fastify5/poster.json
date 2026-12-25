@@ -1,0 +1,7 @@
+{
+  "title": "Fastify 4 to Fastify 5",
+  "subtitle": "The same API on Fastify 5: plugin majors, security headers, query delimiters and empty bodies",
+  "from": { "label": "Fastify 4" },
+  "to": { "label": "Fastify 5" },
+  "status": "experimental"
+}

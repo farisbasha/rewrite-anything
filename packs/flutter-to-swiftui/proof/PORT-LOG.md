@@ -36,6 +36,12 @@ hosted branch runs of `ios-proof.yml` (iPhone 16, iOS 26.5, scale 3) and a launc
 - Stats is not registered on iOS (PREREG): the original builds for the simulator only in debug mode, where `MiniBars` paints an
   overflow stripe on its tallest bars that a release build does not.
 
+## Sheet launch slide (25 Dec)
+
+- The `new` route opens the sheet with the original's 250 ms slide-in, so a /new capture can land on a mid-transition frame.
+  It happened once, in run 51650818675, where d10 was flagged by a diff on the Today background and not by the defect. It did
+  not recur in run 51680398060. A capture-side settle wait is tracked in #1182.
+
 ## Turned into rules
 
 - `layout.01`: from the week-circle entry (Flutter clamps a fixed size to tight constraints).

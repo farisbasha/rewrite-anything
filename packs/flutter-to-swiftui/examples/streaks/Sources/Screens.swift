@@ -161,6 +161,8 @@ struct StatsScreen: View {
                                     RoundedRectangle(cornerRadius: 8, style: .circular)
                                         .fill(i == 6 ? C.primary : C.primary.opacity(0.35))
                                         .frame(height: 6 + 104 * CGFloat(counts[i]) / CGFloat(max(1, store.habits.count)))
+                                        // AnimatedContainer(500 ms, Curves.easeOutCubic): a new count grows or shrinks the bar
+                                        .animation(FlutterCurve.easeOutCubic.animation(0.5), value: counts[i])
                                         .padding(.horizontal, 6)
                                     Spacer().frame(height: 6)
                                     Txt(labels[i], .labelSmall, C.onSurfaceVariant)
@@ -199,6 +201,7 @@ struct HabitScreen: View {
     let id: String
     let insets: Insets
     let onBack: () -> Void
+    let onDelete: () -> Void
 
     var body: some View {
         if let habit = store.habits.first(where: { $0.id == id }) {
@@ -207,7 +210,7 @@ struct HabitScreen: View {
             let title = "This week: \(store.doneThisWeek(habit)) of \(habit.goalDays)"
             VStack(spacing: 0) {
                 TopBar(top: insets.top, onBack: onBack) {
-                    IconButton(label: "Delete habit", onTap: { store.removeHabit(habit); onBack() }) { Icon("delete_outline_rounded", C.onSurfaceVariant) }
+                    IconButton(label: "Delete habit", onTap: onDelete) { Icon("delete_outline_rounded", C.onSurfaceVariant) }
                 }
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
@@ -273,13 +276,32 @@ struct NewHabitSheet: View {
     @State private var goal = 7
     @State private var error: String?
     @State private var formHeight: CGFloat = 1000
+    /// The route animation (bottom_sheet.dart and ModalRoute.barrierCurve, Flutter 3.50.3): the sheet slides in over 250 ms by
+    /// Easing.legacyDecelerate and out over 200 ms by the same curve run backward; the black54 barrier fades by Curves.ease.
+    @State private var shown = false
+
+    private func close(then done: (() -> Void)? = nil) {
+        withAnimation(FlutterCurve.legacyDecelerate.reversed.animation(0.2)) { shown = false } completion: {
+            done?()
+            onClose()
+        }
+    }
 
     var body: some View {
         ZStack(alignment: .bottom) {
-            Color.black.opacity(0.54).onTapGesture(perform: onClose).accessibilityHidden(true)
+            Color.black.opacity(shown ? 0.54 : 0)
+                .animation(shown ? FlutterCurve.ease.animation(0.25) : FlutterCurve.ease.reversed.animation(0.2), value: shown)
+                .onTapGesture { close() }
+                .accessibilityHidden(true)
+            if shown { sheet.transition(.move(edge: .bottom)) }
+        }
+        .onAppear { withAnimation(FlutterCurve.legacyDecelerate.animation(0.25)) { shown = true } }
+    }
+
+    private var sheet: some View {
             VStack(spacing: 0) {
                 RoundedRectangle(cornerRadius: 2, style: .circular).fill(C.onSurfaceVariant).frame(width: 32, height: 4)
-                    .frame(width: 48, height: 48).contentShape(Rectangle()).onTapGesture(perform: onClose).label("Dismiss", button: true)
+                    .frame(width: 48, height: 48).contentShape(Rectangle()).onTapGesture { close() }.label("Dismiss", button: true)
                 // as tall as the form, or what is left above the keyboard (then the form scrolls)
                 ScrollView {
                     form.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { formHeight = $0 }
@@ -292,7 +314,6 @@ struct NewHabitSheet: View {
             .frame(maxWidth: .infinity)
             .background(C.surfaceContainerLow, in: UnevenRoundedRectangle(topLeadingRadius: 28, topTrailingRadius: 28, style: .circular))
             .padding(.top, insets.top)
-        }
     }
 
     private var form: some View {
@@ -338,8 +359,62 @@ struct NewHabitSheet: View {
         let v = name.trimmingCharacters(in: .whitespaces)
         if v.isEmpty { error = "Give your habit a name"; return }
         if v.count > 30 { error = "Keep it under 30 characters"; return }
-        store.addHabit(v, icon, color, goalDays: goal)
-        onClose()
+        close { store.addHabit(v, icon, color, goalDays: goal) }
+    }
+}
+
+/// showDialog + AlertDialog (Material 3) of _confirmDelete in habit_detail_screen.dart: a black54 barrier, the dialog fading in over
+/// 150 ms (Curves.easeOut, the barrier by Curves.ease) and out the same way; a surfaceContainerHigh card, radius 28, centred with
+/// 40 / 24 pt insets, at least 280 pt wide; title headlineSmall 24 pt in, content bodyMedium 16 pt below it and 24 pt above the actions;
+/// actions 24 pt in, 8 pt apart, end-aligned: TextButton "Cancel" and FilledButton "Delete" (the original's theme: 52 pt high,
+/// radius 16). Tapping the barrier is Cancel. [onDone] gets true for Delete.
+struct DeleteDialog: View {
+    let habit: Habit
+    let onDone: (Bool) -> Void
+    @State private var shown = false
+
+    private func finish(_ ok: Bool) {
+        withAnimation(FlutterCurve.easeOut.reversed.animation(0.15)) { shown = false } completion: { onDone(ok) }
+    }
+
+    var body: some View {
+        ZStack {
+            Color.black.opacity(shown ? 0.54 : 0)
+                .animation(shown ? FlutterCurve.ease.animation(0.15) : FlutterCurve.ease.reversed.animation(0.15), value: shown)
+                .onTapGesture { finish(false) }
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 0) {
+                Txt("Delete habit?", .headlineSmall, C.onSurface, element: true)
+                    .padding(.horizontal, 24).padding(.top, 24)
+                Txt("\"\(habit.name)\" and its history will be removed.", .bodyMedium, C.onSurface, element: true)
+                    .padding(.horizontal, 24).padding(.top, 16).padding(.bottom, 24)
+                HStack(spacing: 8) {
+                    Spacer(minLength: 0)
+                    // TextButton: at least 64 x 40, 12 pt side padding, labelLarge in primary
+                    Txt("Cancel", .labelLarge, C.primary)
+                        .padding(.horizontal, 12)
+                        .frame(minWidth: 64, minHeight: 40)
+                        .contentShape(Capsule())
+                        .onTapGesture { finish(false) }
+                        .label("Cancel", button: true)
+                    // FilledButton with the original's filledButtonTheme: at least 64 x 52, radius 16, 24 pt side padding
+                    Txt("Delete", .labelLarge, C.onPrimary)
+                        .padding(.horizontal, 24)
+                        .frame(minWidth: 64, minHeight: 52)
+                        .background(C.primary, in: RoundedRectangle(cornerRadius: 16, style: .circular))
+                        .contentShape(Rectangle())
+                        .onTapGesture { finish(true) }
+                        .label("Delete", button: true)
+                }
+                .padding(.horizontal, 24).padding(.bottom, 24)
+            }
+            .frame(minWidth: 280, alignment: .leading)
+            .fixedSize(horizontal: false, vertical: true)
+            .background(C.surfaceContainerHigh, in: RoundedRectangle(cornerRadius: 28, style: .circular))
+            .padding(.horizontal, 40).padding(.vertical, 24)
+            .opacity(shown ? 1 : 0)
+        }
+        .onAppear { withAnimation(FlutterCurve.easeOut.animation(0.15)) { shown = true } }
     }
 }
 
@@ -419,7 +494,8 @@ private struct Chip: View {
     var body: some View {
         let line = Role.labelLarge.line
         let scrim = Color(hex: 0x191919, alpha: Double(0x60) / 255)
-        let glyph: Color = selected ? blend(0x60, 0x191919, over: 0x57432B) : C.primary
+        // the scrim over onSecondaryContainer of the current theme
+        let glyph: Color = selected ? C.dyn(blend(0x60, 0x191919, over: 0x57432B), blend(0x60, 0x191919, over: 0xFCDDBD)) : C.primary
         HStack(spacing: 0) {
             ZStack {
                 Circle().fill(selected ? scrim : .clear)
@@ -446,14 +522,14 @@ private struct Chip: View {
     }
 }
 
-/// Color.alphaBlend of an ARGB foreground over an opaque background, as Flutter composes it.
-func blend(_ a: Int, _ fg: UInt32, over bg: UInt32) -> Color {
+/// Color.alphaBlend of an ARGB foreground over an opaque background, as Flutter composes it (an RGB value).
+func blend(_ a: Int, _ fg: UInt32, over bg: UInt32) -> UInt32 {
     let al = Double(a) / 255
     func ch(_ v: UInt32, _ s: UInt32) -> Double { Double((v >> s) & 0xFF) }
     let r = (ch(fg, 16) * al + ch(bg, 16) * (1 - al)).rounded()
     let g = (ch(fg, 8) * al + ch(bg, 8) * (1 - al)).rounded()
     let b = (ch(fg, 0) * al + ch(bg, 0) * (1 - al)).rounded()
-    return Color(hex: UInt32(r) << 16 | UInt32(g) << 8 | UInt32(b))
+    return UInt32(r) << 16 | UInt32(g) << 8 | UInt32(b)
 }
 
 /// SegmentedButton (segmented_button.dart, 3.50.3): every segment as wide as the widest label + 24, 40 pt inside a 48 pt tap target,

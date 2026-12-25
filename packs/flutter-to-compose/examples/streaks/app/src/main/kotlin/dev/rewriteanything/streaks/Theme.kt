@@ -31,25 +31,37 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /**
- * Material 3 colour roles of the original: ColorScheme.fromSeed(seedColor: 0xFFF59E0B), light. The values are the tonal-spot scheme
- * Flutter computes (the same table as examples/streaks-expo/src/theme.ts, checked against pixels of the running original there).
+ * Material 3 colour roles of the original: ColorScheme.fromSeed(seedColor: 0xFFF59E0B), light and dark (MaterialApp themeMode:
+ * ThemeMode.system, lib/main.dart). The values are the tonal-spot scheme Flutter computes (the same tables as
+ * examples/streaks-expo/src/theme.ts: material-color-utilities SchemeTonalSpot; the light table is checked against pixels of the running
+ * original there, the dark one is not). [dark] follows the system setting (MainActivity) and every role is read through it, so a
+ * change of the system theme recomposes the app.
  */
 object C {
-    val primary = Color(0xFF825513)
-    val onPrimary = Color(0xFFFFFFFF)
-    val primaryContainer = Color(0xFFFFDDB8)
-    val onPrimaryContainer = Color(0xFF653E00)
-    val secondaryContainer = Color(0xFFFCDDBD)
-    val onSecondaryContainer = Color(0xFF57432B)
-    val surface = Color(0xFFFFF8F4)
-    val onSurface = Color(0xFF211A13)
-    val onSurfaceVariant = Color(0xFF504539)
-    val outline = Color(0xFF827568)
-    val outlineVariant = Color(0xFFD4C4B5)
-    val surfaceContainerLow = Color(0xFFFFF1E5)
-    val surfaceContainer = Color(0xFFF9ECE0)
-    val surfaceContainerHighest = Color(0xFFEEE0D4)
-    val error = Color(0xFFBA1A1A)
+    var dark by mutableStateOf(false)
+    private fun pick(light: Long, dark: Long) = Color(if (this.dark) dark else light)
+    val primary get() = pick(0xFF825513, 0xFFF8BB71)
+    val onPrimary get() = pick(0xFFFFFFFF, 0xFF472A00)
+    val primaryContainer get() = pick(0xFFFFDDB8, 0xFF653E00)
+    val onPrimaryContainer get() = pick(0xFF653E00, 0xFFFFDDB8)
+    val secondaryContainer get() = pick(0xFFFCDDBD, 0xFF57432B)
+    val onSecondaryContainer get() = pick(0xFF57432B, 0xFFFCDDBD)
+    val surface get() = pick(0xFFFFF8F4, 0xFF18120C)
+    val onSurface get() = pick(0xFF211A13, 0xFFEEE0D4)
+    val onSurfaceVariant get() = pick(0xFF504539, 0xFFD4C4B5)
+    val outline get() = pick(0xFF827568, 0xFF9C8E80)
+    val outlineVariant get() = pick(0xFFD4C4B5, 0xFF504539)
+    val surfaceContainerLow get() = pick(0xFFFFF1E5, 0xFF211A13)
+    val surfaceContainer get() = pick(0xFFF9ECE0, 0xFF251E17)
+    val surfaceContainerHigh get() = pick(0xFFF3E6DA, 0xFF302921)
+    val surfaceContainerHighest get() = pick(0xFFEEE0D4, 0xFF3B332B)
+    // the error palette of the tonal-spot scheme: tone 40 light, tone 80 dark
+    val error get() = pick(0xFFBA1A1A, 0xFFFFB4AB)
+    // A selected ChoiceChip's avatar circle and glyph: chip.dart's selection scrim 0x60191919 alpha-blended over secondaryContainer
+    // (circle) and over onSecondaryContainer (glyph). Light matches what was measured on the emulator; dark is the same blend over the
+    // dark roles, which swaps the two values.
+    val chipAvatar get() = pick(0xFFA7937F, 0xFF403324)
+    val chipAvatarIcon get() = pick(0xFF403324, 0xFFA7937F)
 }
 
 /** AppTheme.palette of the original. */

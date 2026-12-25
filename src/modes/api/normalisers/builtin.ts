@@ -3,7 +3,10 @@ import { decodeFlight } from './flight.js';
 import { NORMALISERS } from './registry.js';
 
 const JWT = /^[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]*$/;
-const TS = /^\d{4}-\d{2}-\d{2}([T ]\d{2}:\d{2}(:\d{2})?(\.\d+)?(Z|[+-]\d{2}:?\d{2})?)?$/;
+// The second branch: one space before a numeric offset, seconds required. Sequelize writes SQLite
+// timestamps as `2026-12-24 18:24:32.776 +00:00`.
+const TS =
+  /^\d{4}-\d{2}-\d{2}([T ]\d{2}:\d{2}(:\d{2})?(\.\d+)?(Z|[+-]\d{2}:?\d{2})?|[T ]\d{2}:\d{2}:\d{2}(\.\d+)? [+-]\d{2}:?\d{2})?$/;
 /** An ISO-like timestamp in a shape the standard pattern does not accept (for example `...:40+00.000000Z`). */
 const TS_ODD = /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}[0-9.+\-:Zz]*$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

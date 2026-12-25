@@ -69,7 +69,7 @@ export default defineConfig({
           items: [{ slug: 'packs' }, { slug: 'packs/writing-a-pack' }, { slug: 'packs/style-guide' }],
         },
         { label: 'Agents', items: [{ slug: 'agents' }] },
-        { label: 'Guides', items: [{ slug: 'guides/ci' }, { slug: 'guides/contributing' }] },
+        { label: 'Guides', items: [{ slug: 'guides/ci' }, { slug: 'guides/contributing' }, { slug: 'guides/glossary' }] },
         {
           label: 'Reference',
           items: [{ slug: 'reference/cli' }, { slug: 'reference/report-schema' }, { slug: 'reference/pack-schema' }],

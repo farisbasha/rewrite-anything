@@ -148,6 +148,9 @@ ${BENCH_HELP}
                                           everything a pull request to this repository needs, any contribution type: names
                                           the type (harness/contrib/types.yaml), checks scope and never-list, generated
                                           files, changelog, runs its checks, prints the pull request body
+  rwa pack list [--status experimental|verified|stable] [--mode app|api|lib] [--from <fw>] [--to <fw>] [--json]
+                [--ledger <dir>]          one line per pack: id, mode, status (from the pulled ledger), from -> to;
+                                          --from/--to take framework ids (e.g. react-native-expo)
   rwa pack catalog [--out <file>] [--check] [--ledger <dir>]
                                           print the pack catalog (Markdown), or write it to --out
   rwa ledger pull|list|show|verify|add    the proof ledger (the proofs branch): fetch it, list entries, read one pack's

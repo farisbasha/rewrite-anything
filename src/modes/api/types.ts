@@ -71,6 +71,9 @@ export interface CorpusRequest {
   expectStatus?: number;
   /** For generated probes: the request it was derived from and what was changed. */
   probe?: { kind: string; of: string; detail: string };
+  /** Header names (lower case) the config's `headers` must not add to this request: the credentials the access matrix
+   * removed. A header the request sets itself (a role's own credentials) is still sent. */
+  withoutHeaders?: string[];
 }
 
 export interface ReadyConfig {
@@ -127,7 +130,7 @@ export interface RequestInput {
 
 export interface ProbesConfig {
   enabled: boolean;
-  /** Subset of probe kinds; default all. */
+  /** Probe kinds to generate; default every kind except the opt-in ones (`OPT_IN_PROBE_KINDS`). */
   kinds?: string[];
   /** Cap on generated probes per source request. */
   maxPerRequest: number;

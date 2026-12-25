@@ -77,6 +77,17 @@ JSON body sent as `text/plain`), plus one `unknown-route`. Each probe names what
 corpus and do not feed captures into later requests. `probes.maxPerRequest` (default 12) caps them per endpoint; the
 405 and 415 probes are outside the cap, so a full cap of body and field probes never crowds them out.
 
+Two kinds are opt-in: they run only when `probes.kinds` names them, so turning them on is a choice and the default probe
+set (and every committed report) stays the same. `field-whitespace-only` sets a string field to three spaces (trimming and
+"required" checks differ between frameworks); `field-unicode` sets it to `Zoë Ångström 名前 🚀 مرحبا` (accents, a CJK
+word, an emoji outside the Basic Multilingual Plane and right-to-left text: encoding, length counting and collation).
+Both apply to string leaf fields only and count towards `maxPerRequest`. `kinds` replaces the default list, so name
+every kind you want (copying an example with fewer kinds drops the others). The opt-in kinds come last in each
+endpoint's order: with every default kind listed and the default cap of 12, an authenticated JSON request fills the cap
+before them (3 auth, 5 body, then the field kinds). Raise `maxPerRequest` (for example to 40) or list fewer kinds; a run
+warns when an opt-in kind you listed produced no probe, and when a listed name is not a probe kind. Held-out probes
+(`rwa signoff`) are drawn from the default kinds only.
+
 ## Comparators
 
 - **Status**, **content type** (the media type is its own finding; its parameters, such as `charset`, are compared too:
@@ -99,6 +110,17 @@ corpus and do not feed captures into later requests. `probes.maxPerRequest` (def
   without the canonical form, exactly as before (with no list, `content-type`, `www-authenticate`, `allow` and
   `location` stay text). A difference a pair must keep
   is waived with a reason, never dropped from the list.
+- **Headers the original sends on every response** (presence only): any other header present on every response of
+  the original (every request both sides answered) must be present on the port's response too, whatever its value. It
+  catches a middleware the port did not carry over, for example a custom `X-Api-Version`, `X-RateLimit-Limit` or
+  helmet's `X-DNS-Prefetch-Control`. Headers on the not-compared list, `content-type`, `set-cookie` and names the config
+  compares by value are left out; a request whose header presence differs between two runs of the original has that finding marked noise (noise is decided per finding id, so per request and header).
+  Category `header`, low. A header the port adds, or one the original sends on only some responses, is compared only
+  when you add it to `normalise.headers`. Its server-identity and echo entries (`Server`, `X-Powered-By`,
+  `X-AspNet-Version`, `X-AspNetMvc-Version`, `X-Generator`, a response `Host`) are headers no client acts on; a header
+  that changes what a browser, a cache or a client does is never added under that rule. Limit: a name on the
+  not-compared list is also left out of this presence check, so a port that drops `ETag`, `Last-Modified` or a request
+  id header on every response is not caught (#1179).
 - **Cookies** (on by default; `normalise.cookies: false` switches it off): the `Set-Cookie` headers of each response,
   compared by cookie name, attribute set and lifetime: `HttpOnly`, `Secure`, `Partitioned`, `SameSite=<v>`, `Path=<v>`,
   `Domain=<v>`, `Max-Age=<seconds>` (0 or less is a deletion), and `Expires` as its distance from the response's `Date`
@@ -110,7 +132,9 @@ corpus and do not feed captures into later requests. `probes.maxPerRequest` (def
   high), `field-removed`, `field-type`, `value`, `error-shape` (different envelope) vs `error-text` (different
   wording, low). When the status already differs, the status finding carries the bodies.
 - **Normalisation**: ids, timestamps (the value is masked, the shape is kept: `<ts:9999-99-99T99:99:99.999Z>` is a
-  different token from `<ts:9999-99-99T99:99:99Z>`, and epoch seconds, milliseconds and fractions are told apart),
+  different token from `<ts:9999-99-99T99:99:99Z>`, and epoch seconds, milliseconds and fractions are told apart; one
+  space before a numeric offset after the seconds, as Sequelize writes SQLite timestamps, is read as a timestamp and
+  kept in the shape),
   JWTs/opaque tokens, UUIDs, and every value captured from that side's
   responses (replaced by `<name>`), plus your `mask`, `ignore` and `sortArrays` paths (`articles[].slug`,
   `*`, `**`), float tolerance, `nullEqualsMissing`, `allowExtraFields`.
@@ -123,6 +147,11 @@ corpus and do not feed captures into later requests. `probes.maxPerRequest` (def
   configured role. Allowed (2xx/3xx), denied (401/403), rejected (other 4xx), error (5xx) are compared:
   `door-opened` (NEW allows what OLD denied) is high. Write methods are safe with `matrix.isolatedWrites`
   (below): each endpoint and role gets its own reset, and the corpus is replayed up to that request first.
+  The credentials (`matrix.authHeaders`, by default `authorization`, `cookie` and `x-api-key`, any case) are removed
+  from the request, and the config-level `headers` do not add them back: a global `Cookie` or `Authorization` is not
+  sent on an anonymous cell, and a role cell sends only the role's own. Only names in `matrix.authHeaders` are removed:
+  a credential under another header name (for example `X-Session`) needs to be added to that list. A global `X-Api-Key`
+  is removed from role cells too, so a role that needs one sets it in its own `headers`.
 - **Noise floor**: OLD is run `noiseRuns` more times (default 1). Anything that differs there is not
   attributable to the rewrite and is listed under "Not counted".
 - **Waivers**: a finding is excused only by a listed waiver (area, step glob, category, text). Waivers are
@@ -164,7 +193,7 @@ String values can use `${ENV}` and `${ENV:-default}`. Relative paths resolve aga
         "captures": [{ "var": "tok", "from": "body.user.token" }] }
     ] }
   ],
-  "probes": { "enabled": true, "kinds": ["auth-missing", "field-missing"], "maxPerRequest": 12 },
+  "probes": { "enabled": true, "kinds": ["auth-missing", "field-missing"], "maxPerRequest": 12 }, // kinds REPLACES the default list: only these two run
   "chain": { "autoCaptureKeys": ["id", "slug", "token"], "vars": { "tenant": "acme" },
              "varsFile": "rig-vars.json" },          // JSON file of variables written by the rig, read once after `start` (below `vars`)
   "determinism": {

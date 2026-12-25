@@ -619,7 +619,9 @@ describe('SvelteKit', () => {
     assert.equal(routeOfDir(''), '/');
     assert.equal(decodeEscapes('[x+3a]-[x+29]'), ':-)');
     assert.equal(decodeEscapes('[u+1f600]'), '\u{1f600}');
-    assert.equal(decodeEscapes('[u+d83d-de00]'), '\u{1f600}');
+    // forms SvelteKit rejects at build time stay as written
+    assert.equal(decodeEscapes('[u+d83d-de00]'), '[u+d83d-de00]');
+    assert.equal(decodeEscapes('[X+3A]'), '[X+3A]');
     assert.equal(decodeEscapes('why[x+3f]'), 'why%3F');
     assert.equal(decodeEscapes('[x+5b]x[x+5d]'), '%5Bx%5D');
     // the keys SvelteKit compares for conflicts: matchers keep routes apart, a [[x]] that is not last is expanded

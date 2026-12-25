@@ -14,7 +14,13 @@ import {
   FRAMEWORK_ADAPTER_API,
 } from '../src/core/frameworks/index.js';
 import { appHandlerMethods, pagesApiMethods, serverActionsIn } from '../src/core/frameworks/nextjs.js';
-import { pageRouteOf, serverRouteOf, vueRouterParams } from '../src/core/frameworks/nuxt.js';
+import {
+  layoutNameOf,
+  nuxtIgnored,
+  pageRouteOf,
+  serverRouteOf,
+  vueRouterParams,
+} from '../src/core/frameworks/nuxt.js';
 import { conflictKeys, decodeEscapes, routeFile, routeOfDir } from '../src/core/frameworks/sveltekit.js';
 import { bracketParams, maskComments, matchBracket, Src, splitTop } from '../src/core/frameworks/util.js';
 import { loadApiConfig } from '../src/modes/api/config.js';
@@ -32,7 +38,7 @@ const FIXTURES: Record<string, string[]> = {
   nextjs: ['next-app-router', 'next-pages-router'],
   'react-web': ['vite-router-app', 'react-router-7', 'react-router-7-flat-routes'],
   sveltekit: ['sveltekit-app', 'sveltekit-custom-routes'],
-  nuxt: ['nuxt-app'],
+  nuxt: ['nuxt-app', 'nuxt4-app', 'nuxt-src-dir'],
 };
 
 const get = (name: string, id?: string): Discovery => {
@@ -908,6 +914,16 @@ describe('Nuxt', () => {
     assert.deepEqual(serverRouteOf('users/[id].delete.ts'), { route: '/users/[id]', method: 'DELETE' });
     assert.deepEqual(serverRouteOf('index.post.ts'), { route: '/', method: 'POST' });
     assert.deepEqual(serverRouteOf('sitemap.xml.ts'), { route: '/sitemap.xml', method: undefined });
+    // Nitro's suffixes are lowercase only; an environment suffix comes after the verb
+    assert.deepEqual(serverRouteOf('report.GET.ts'), { route: '/report.GET', method: undefined });
+    assert.deepEqual(serverRouteOf('debug.get.dev.ts'), { route: '/debug', method: 'GET', env: 'dev' });
+    const feed = serverRouteOf('feed.prerender.ts');
+    assert.deepEqual(feed, { route: '/feed', method: undefined, env: 'prerender' });
+    assert.equal(layoutNameOf('desktop/Wide.vue'), 'desktop-wide');
+    assert.equal(layoutNameOf('desktop/DesktopWide.vue'), 'desktop-wide');
+    assert.equal(layoutNameOf('MyLayout.vue'), 'my-layout');
+    assert.equal(nuxtIgnored('-draft.vue'), true);
+    assert.equal(nuxtIgnored('-partials/card.vue'), false);
     assert.deepEqual(pageRouteOf('(shop)/cart/index.vue'), { segs: ['cart'], mode: undefined });
     assert.deepEqual(pageRouteOf('admin.client.vue'), { segs: ['admin'], mode: 'client' });
     assert.deepEqual(vueRouterParams('/:lang?/u/:id(\\d+)/:rest(.*)*'), [
@@ -1047,6 +1063,8 @@ describe('Nuxt', () => {
     ]);
     assert.equal(d.components.total, 1);
     assert.equal(d.i18n?.kind, 'locale segment');
+    const log = { file: 'server/middleware/log.ts', line: 1, matcher: [], runtime: 'unknown' };
+    assert.deepEqual(d.middleware, [log]);
   });
 
   it('OpenAPI and requests: one path for both item files, the bare catch-all as {_}', () => {
@@ -1066,5 +1084,131 @@ describe('Nuxt', () => {
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }
+  });
+
+  it('--framework nuxt on a Nuxt 2 app lists nothing and says why', () => {
+    const run = (...args: string[]) => spawnSync('node', [cli, ...args], { encoding: 'utf8' });
+    const r = run('routes', path.join(repo, 'test/fixtures/detect/nuxt2'), '--framework', 'nuxt', '--json');
+    assert.equal(r.status, 0, r.stderr);
+    const j = JSON.parse(r.stdout) as Discovery;
+    assert.equal(j.pages.length + j.apiRoutes.length, 0);
+    assert.deepEqual(j.warnings, [
+      'package.json:11 has nuxt 2.15.6, which is Nuxt 2: this reader reads Nuxt 3 and 4 only, so no routes are listed.',
+    ]);
+  });
+
+  it('ssr: false on its own makes every page client-rendered', () => {
+    const dir = fs.mkdtempSync(path.join(repo, 'dist', 'nuxt-spa-'));
+    try {
+      fs.writeFileSync(path.join(dir, 'package.json'), '{"dependencies":{"nuxt":"^3.15.1"}}');
+      const config = 'export default defineNuxtConfig({ ssr: false });\n';
+      fs.writeFileSync(path.join(dir, 'nuxt.config.ts'), config);
+      fs.mkdirSync(path.join(dir, 'pages'));
+      fs.writeFileSync(path.join(dir, 'pages/index.vue'), '<template><p>Home</p></template>\n');
+      const t = discoverRoutes(dir);
+      assert.deepEqual(
+        t?.pages.map((p) => [p.route, p.rendering]),
+        [['/', 'client']],
+      );
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('Nuxt 4 layout: app/, layers, merged route rules, aliases, env suffixes', () => {
+  const d = get('nuxt4-app');
+  const page = (route: string) => d.pages.find((p) => p.route === route);
+
+  it('reads app/pages and the root server/ folder', () => {
+    assert.equal(d.framework.version, '4.1.3');
+    assert.deepEqual(d.framework.routers, ['app/pages', 'server']);
+    const routes = d.pages.map((p) => p.route).sort();
+    assert.deepEqual(routes, [
+      '/',
+      '/-partials/card',
+      '/beta',
+      '/docs/[...slug]',
+      '/docs/internal',
+      '/home',
+      '/start/:lang?',
+    ]);
+    const layers = 'layers/ holds Nuxt layers; their pages, layouts and server routes are not read.';
+    assert.ok(d.warnings.includes(layers));
+    assert.ok(
+      d.warnings.includes(
+        'nuxt.config.ts:3 extends other layers; their pages, layouts and server routes are not read.',
+      ),
+    );
+  });
+
+  it('route rules merge key by key, the most specific first; nested objects do not hide a rule', () => {
+    assert.equal(page('/')?.rendering, 'client'); // ssr: false
+    assert.equal(page('/docs/[...slug]')?.rendering, 'client'); // /docs/** prerenders, ssr stays false
+    assert.equal(page('/docs/internal')?.rendering, 'ssg'); // ssr: true here, prerender from /docs/**
+    assert.ok(
+      d.warnings.includes(
+        'nuxt.config.ts:8 a routeRules entry is not a quoted pattern with an object; its rules are not read.',
+      ),
+    );
+  });
+
+  it('definePageMeta: alias pages, nested layout names, a missing layout and a redirect', () => {
+    const lays = ['app/app.vue', 'app/layouts/desktop/Wide.vue'];
+    assert.deepEqual(page('/')?.layouts, lays);
+    assert.deepEqual(page('/home')?.layouts, lays);
+    assert.ok(page('/home')?.tags.includes('alias'));
+    assert.deepEqual(page('/start/:lang?')?.params, [{ name: 'lang', kind: 'optional' }]);
+    assert.ok(page('/docs/internal')?.tags.includes('redirect'));
+    assert.ok(page('/docs/internal')?.tags.includes('layout-unknown'));
+    assert.ok(
+      d.warnings.includes(
+        "app/pages/docs/internal.vue:2 definePageMeta layout 'missing' has no file in app/layouts/; its layout is not listed.",
+      ),
+    );
+    const alias = 'app/pages/beta.vue:3 definePageMeta alias is not a literal';
+    assert.ok(d.warnings.some((w) => w.startsWith(alias)));
+  });
+
+  it('server routes: env suffixes, lowercase verbs only, isMethod branches, - folders, middleware', () => {
+    const ops = d.apiRoutes.flatMap((r) => r.methods.map((m) => `${m.method} ${r.route}`)).sort();
+    assert.deepEqual(ops, [
+      'ANY /api/branch',
+      'ANY /api/report.GET',
+      'GET /-scratch/notes',
+      'GET /api/debug',
+      'GET /api/debug',
+      'GET /api/ping',
+    ]);
+    const debug = d.apiRoutes.filter((r) => r.route === '/api/debug').map((r) => r.tags.join(','));
+    assert.deepEqual(debug.sort(), ['env-dev', 'env-prod']);
+    assert.ok(!d.warnings.some((w) => w.includes('defined twice')));
+    assert.deepEqual(d.apiRoutes.find((r) => r.route === '/api/branch')?.tags, ['method-branches']);
+    assert.deepEqual(
+      d.middleware.map((m) => m.file),
+      ['server/middleware/auth.ts'],
+    );
+  });
+});
+
+describe('Nuxt with srcDir, pages: false and a non-literal ssr', () => {
+  const d = get('nuxt-src-dir');
+
+  it('app.vue is the only page; rendering is unknown and said so', () => {
+    assert.deepEqual(d.framework.routers, ['src/server']);
+    assert.deepEqual(
+      d.pages.map((p) => [p.route, p.file, p.rendering, p.tags.join(',')]),
+      [['/', 'src/app.vue', 'unknown', 'app-vue-only']],
+    );
+    assert.deepEqual(
+      d.apiRoutes.map((r) => r.route),
+      ['/api/hello'],
+    );
+    for (const w of [
+      'nuxt.config.ts:4 ssr is not a literal; pages are listed with rendering unknown.',
+      'nuxt.config.ts sets pages: false: the app has no file-based pages.',
+      'src/app.vue renders every URL without file-based pages; it is listed as /.',
+    ])
+      assert.ok(d.warnings.includes(w), w);
   });
 });

@@ -17,7 +17,7 @@ import {
   scanUploads,
   uploadHits,
 } from './common.js';
-import { apiTags, pagesApiMethods } from './nextjs.js';
+import { apiTags } from './nextjs.js';
 import type {
   AdapterDetection,
   ClientApiCall,
@@ -38,14 +38,15 @@ import {
   manifestLine,
   matchBracket,
   Src,
+  splitTop,
   unreadWarning,
 } from './util.js';
 
 /**
  * Nuxt 3 and 4: file-based pages under `pages/` (or `app/pages/`, or `<srcDir>/pages`) and Nitro server routes under
  * `server/api/**` (prefixed `/api`) and `server/routes/**`, with the verb from the file suffix (`users.get.ts`).
- * Reads `definePageMeta` (layout, path) and `routeRules` when they are literals; anything else is a warning, never a
- * guess. Never runs project code. Out of scope: modules, middleware, Nitro plugins.
+ * Reads `definePageMeta` (layout, path, alias, redirect) and `routeRules` when they are literals; anything else is a
+ * warning, never a guess. Never runs project code. Out of scope: modules, layers, Nitro plugins.
  */
 
 const ID = 'nuxt';
@@ -53,7 +54,8 @@ const LABEL = 'Nuxt';
 const PAGE_EXTS = ['.vue', '.tsx', '.jsx'];
 const SERVER_EXTS = ['.ts', '.js', '.mjs', '.mts', '.cjs'];
 const VERBS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS', 'CONNECT', 'TRACE'];
-const SUFFIX = new RegExp(`\\.(${VERBS.join('|')})$`, 'i');
+/** Nitro's file suffixes (lowercase only): `.get`, then `.dev` / `.prod` / `.prerender` for one environment. */
+const SUFFIX = /(\.(connect|delete|get|head|options|patch|post|put|trace))?(\.(dev|prod|prerender))?$/;
 
 /** Nuxt's default `ignore`: tests, specs, stories, type declarations, tool folders. */
 const NUXT_IGNORE =
@@ -66,6 +68,9 @@ const NUXT_IGNORE =
 export function pageParams(route: string): Param[] {
   return bracketParams(route).map((p) => (p.kind === 'catch-all' ? { ...p, kind: 'optional-catch-all' } : p));
 }
+
+/** Nuxt's `ignorePrefix` rule `**\/-*.*`: a file or folder whose name starts with `-` and has a dot in it. */
+export const nuxtIgnored = (rest: string): boolean => rest.split('/').some((x) => /^-.*\./.test(x));
 
 /** Route with param names removed, so `/[id]` and `/[slug]` compare equal. */
 const routeShape = (route: string): string =>
@@ -83,15 +88,35 @@ const isDir = (p: string): boolean => {
   }
 };
 
-/** `users/[id].get` -> { segs: ['users', '[id]'], method: 'GET' }. Drops `index` and `(group)` folders. */
-export function serverRouteOf(rest: string): { route: string; method?: string } {
-  let name = rest.replace(/\.(ts|js|mjs|mts|cjs)$/, '');
+/**
+ * `users/[id].get.ts` -> { route: '/users/[id]', method: 'GET' }; `x.get.dev.ts` also gives `env: 'dev'` (the route
+ * exists only in that environment). Drops `index` and `(group)` folders, as Nitro does.
+ */
+export function serverRouteOf(rest: string): { route: string; method?: string; env?: string } {
+  let name = rest.replace(/\.[A-Za-z]+$/, '');
   const m = SUFFIX.exec(name);
-  const method = m ? m[1].toUpperCase() : undefined;
-  if (m) name = name.slice(0, m.index);
+  const method = m?.index ? m[2]?.toUpperCase() : undefined;
+  const env = m?.index ? m[4] : undefined;
+  if (m?.index) name = name.slice(0, m.index);
   const segs = name.split('/').filter((s) => !/^\(.*\)$/.test(s));
   if (segs[segs.length - 1] === 'index') segs.pop();
-  return { route: `/${segs.join('/')}`, method };
+  return env ? { route: `/${segs.join('/')}`, method, env } : { route: `/${segs.join('/')}`, method };
+}
+
+/** A layout file below `layouts/` -> its name: kebab-case, folders joined (`desktop/Wide.vue` is `desktop-wide`). */
+export function layoutNameOf(rest: string): string {
+  const kebab = (x: string) =>
+    x
+      .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+      .replace(/[_\s.]+/g, '-')
+      .toLowerCase();
+  const parts = rest.replace(/\.(vue|tsx|jsx)$/, '').split('/');
+  for (let i = 0; i < parts.length; i++) parts[i] = kebab(parts[i]);
+  if (parts[parts.length - 1] === 'index') parts.pop();
+  const file = parts.pop() ?? '';
+  const dir = parts.join('-');
+  // a file name that repeats its folder (`desktop/DesktopWide.vue`) is not doubled
+  return !dir || file === dir || file.startsWith(`${dir}-`) ? file || dir : `${dir}-${file}`;
 }
 
 /** Page file below the pages folder -> route segments (index dropped, groups removed) and the mode suffix. */
@@ -136,10 +161,23 @@ function scriptRanges(s: Src): [number, number][] {
 
 const inScript = (ranges: [number, number][], i: number) => ranges.some(([a, b]) => i >= a && i < b);
 
-type Literal = { kind: 'string'; value: string } | { kind: 'false' } | { kind: 'other' } | undefined;
+type Literal =
+  | { kind: 'string'; value: string }
+  | { kind: 'true' }
+  | { kind: 'false' }
+  | { kind: 'other' }
+  | undefined;
 
-/** Value of a top-level `key:` inside an object literal body, read only when it is a plain literal. */
-function literalKey(text: string, from: number, to: number, key: string): { lit: Literal; at: number } {
+/**
+ * Value of a top-level `key:` inside an object literal body, read only when it is a plain literal. `at` is the key,
+ * `valueAt` the start of its value.
+ */
+function literalKey(
+  text: string,
+  from: number,
+  to: number,
+  key: string,
+): { lit: Literal; at: number; valueAt: number } {
   const re = new RegExp(`(?:^|[,{\\s])${key}\\s*:\\s*`, 'g');
   re.lastIndex = from;
   let m: RegExpExecArray | null = re.exec(text);
@@ -147,31 +185,62 @@ function literalKey(text: string, from: number, to: number, key: string): { lit:
     // only top level of the object: no unbalanced brace between `from` and the key
     const before = text.slice(from + 1, m.index);
     if ((before.match(/[{[(]/g) ?? []).length === (before.match(/[}\])]/g) ?? []).length) {
-      const v = text.slice(m.index + m[0].length, to);
+      const valueAt = m.index + m[0].length;
+      const v = text.slice(valueAt, to);
+      const at = m.index + (m[0].length - m[0].trimStart().length);
       const str = /^(['"])([^'"\n]*)\1\s*(?:[,}\n]|$)/.exec(v) ?? /^`([^`$]*)`\s*(?:[,}\n]|$)/.exec(v);
-      if (str) return { lit: { kind: 'string', value: str[2] ?? str[1] }, at: m.index };
-      if (/^false\b/.test(v)) return { lit: { kind: 'false' }, at: m.index };
-      return { lit: { kind: 'other' }, at: m.index };
+      if (str) return { lit: { kind: 'string', value: str[2] ?? str[1] }, at, valueAt };
+      if (/^(true|false)\s*(?:[,}\n]|$)/.test(v))
+        return { lit: { kind: v.startsWith('true') ? 'true' : 'false' }, at, valueAt };
+      return { lit: { kind: 'other' }, at, valueAt };
     }
     m = re.exec(text);
   }
-  return { lit: undefined, at: -1 };
+  return { lit: undefined, at: -1, valueAt: -1 };
 }
+
+/** The strings of a literal `'a'` or `['a', 'b']` value at `valueAt`; undefined when it is anything else. */
+function literalStrings(text: string, valueAt: number): string[] | undefined {
+  const one = /^(['"])([^'"\n]*)\1/.exec(text.slice(valueAt));
+  if (one) return [one[2]];
+  if (text[valueAt] !== '[') return undefined;
+  const end = matchBracket(text, valueAt);
+  if (end < 0) return undefined;
+  const out: string[] = [];
+  for (const [a, b] of splitTop(text, valueAt + 1, end - 1)) {
+    const str = /^(['"])([^'"\n]*)\1$/.exec(text.slice(a, b).trim());
+    if (!str) return undefined;
+    out.push(str[2]);
+  }
+  return out;
+}
+
+/** How a page renders, and whether a route rule applied to it. */
+type Rendered = { rendering: Rendering; rule: boolean };
+
+/** A rendering option: a literal, or `'unknown'` when the value is not one (a warning says where). */
+type Opt = boolean | 'unknown';
 
 interface RouteRule {
   pattern: string;
-  prerender?: boolean;
-  ssr?: boolean;
+  prerender?: Opt;
+  ssr?: Opt;
   line: number;
 }
 
 interface NuxtConfig {
   file?: string;
-  ssr?: boolean;
+  ssr?: Opt;
   srcDir?: string;
   rules: RouteRule[];
   warnings: string[];
   pagesOff?: boolean;
+}
+
+function optOf(lit: Literal): Opt | undefined {
+  if (lit === undefined) return undefined;
+  if (lit.kind === 'true' || lit.kind === 'false') return lit.kind === 'true';
+  return 'unknown';
 }
 
 function readConfig(root: string): NuxtConfig {
@@ -182,16 +251,28 @@ function readConfig(root: string): NuxtConfig {
     out.file = f;
     const s = new Src(f, raw);
     const t = s.text;
-    if (/(?:^|[,{\s])pages\s*:\s*false\b/.test(t)) out.pagesOff = true;
-    const src = /(?:^|[,{\s])srcDir\s*:\s*/.exec(t);
-    if (src) {
-      const v = /^(['"])([^'"]+)\1/.exec(t.slice(src.index + src[0].length));
-      if (v) out.srcDir = v[2].replace(/^\.\//, '').replace(/\/$/, '');
-      else
-        out.warnings.push(
-          `${f} sets srcDir to a value that is not a plain string; the default folders were read.`,
-        );
-    }
+    // top-level keys of the config object only (`vite: { ssr: {...} }` is not Nuxt's `ssr`)
+    const cfg = /\bdefineNuxtConfig\s*\(\s*\{|\bexport\s+default\s*\{/.exec(t);
+    const open = cfg ? cfg.index + cfg[0].length - 1 : 0;
+    const end = cfg ? matchBracket(t, open) : -1;
+    const top = (key: string) => literalKey(t, open, end < 0 ? t.length : end, key);
+    const where = (at: number) => `${f}:${s.lineAt(at)}`;
+    if (top('pages').lit?.kind === 'false') out.pagesOff = true;
+    const src = top('srcDir');
+    if (src.lit?.kind === 'string') out.srcDir = src.lit.value.replace(/^\.\//, '').replace(/\/$/, '');
+    else if (src.lit)
+      out.warnings.push(
+        `${where(src.at)} sets srcDir to a value that is not a plain string; the default folders were read.`,
+      );
+    const ssr = top('ssr');
+    out.ssr = optOf(ssr.lit);
+    if (out.ssr === 'unknown')
+      out.warnings.push(`${where(ssr.at)} ssr is not a literal; pages are listed with rendering unknown.`);
+    const ext = top('extends');
+    if (ext.lit)
+      out.warnings.push(
+        `${where(ext.at)} extends other layers; their pages, layouts and server routes are not read.`,
+      );
     if (/['"]pages:extend['"]|\bpages\s*:\s*\{\s*extend\b|['"]pages:resolved['"]/.test(t))
       out.warnings.push(
         `${f} changes the page list in a pages:extend hook; those routes are made at build time and are not listed.`,
@@ -199,36 +280,65 @@ function readConfig(root: string): NuxtConfig {
     const rr = /\brouteRules\s*:\s*\{/.exec(t);
     const rrOpen = rr ? rr.index + rr[0].length - 1 : -1;
     const rrEnd = rr ? matchBracket(t, rrOpen) : -1;
-    // top-level `ssr: false` (not one inside routeRules)
-    const outside = rr ? t.slice(0, rr.index) + t.slice(rrEnd < 0 ? t.length : rrEnd) : t;
-    if (/(?:^|[,{\s])ssr\s*:\s*false\b/.test(outside)) out.ssr = false;
-    if (rr) {
-      const open = rrOpen;
-      const body = rrEnd < 0 ? '' : t.slice(open, rrEnd);
-      for (const m of body.matchAll(/(['"])(\/[^'"]*)\1\s*:\s*\{([^{}]*)\}/g)) {
-        const rule: RouteRule = { pattern: m[2], line: s.lineAt(open + (m.index ?? 0)) };
-        const pre = /\bprerender\s*:\s*(true|false)/.exec(m[3]);
-        if (pre) rule.prerender = pre[1] === 'true';
-        const ssr = /\bssr\s*:\s*(true|false)/.exec(m[3]);
-        if (ssr) rule.ssr = ssr[1] === 'true';
-        out.rules.push(rule);
-      }
-    }
+    if (rr && rrEnd > 0) out.rules = readRouteRules(s, rrOpen, rrEnd, out.warnings);
     break;
   }
   return out;
 }
 
-/** The most specific route rule for a route (`/blog/**` matches `/blog` and everything below it). */
-function ruleFor(rules: RouteRule[], route: string): RouteRule | undefined {
-  let best: RouteRule | undefined;
-  for (const r of rules) {
-    const ok = r.pattern.endsWith('/**')
-      ? route === r.pattern.slice(0, -3) || route.startsWith(r.pattern.slice(0, -2))
-      : r.pattern === route;
-    if (ok && (!best || r.pattern.length > best.pattern.length)) best = r;
+/** `routeRules: { '/x/**': { prerender: true, headers: {...} } }`: patterns and their literal ssr / prerender. */
+function readRouteRules(s: Src, open: number, end: number, warnings: string[]): RouteRule[] {
+  const t = s.text;
+  const rules: RouteRule[] = [];
+  for (const [a, b] of splitTop(t, open + 1, end - 1)) {
+    const at = a + (t.slice(a, b).length - t.slice(a, b).trimStart().length);
+    const km = /^(['"])([^'"\n]*)\1\s*:\s*\{/.exec(t.slice(at, b));
+    if (!km) {
+      warnings.push(
+        `${s.rel}:${s.lineAt(at)} a routeRules entry is not a quoted pattern with an object; its rules are not read.`,
+      );
+      continue;
+    }
+    const ruleOpen = at + km[0].length - 1;
+    const ruleEnd = matchBracket(t, ruleOpen);
+    const rule: RouteRule = { pattern: km[2], line: s.lineAt(at) };
+    for (const key of ['prerender', 'ssr'] as const) {
+      const v = literalKey(t, ruleOpen, ruleEnd < 0 ? b : ruleEnd, key);
+      rule[key] = optOf(v.lit);
+      if (rule[key] === 'unknown')
+        warnings.push(
+          `${s.rel}:${s.lineAt(v.at)} routeRules '${km[2]}' ${key} is not a literal; matching pages are listed with rendering unknown.`,
+        );
+    }
+    rules.push(rule);
   }
-  return best;
+  return rules;
+}
+
+/** Whether a route rule pattern applies to a route: exact, `*` / `:x` for one segment, `/x/**` for x and below it. */
+function ruleMatches(pattern: string, route: string): boolean {
+  if (pattern.endsWith('/**')) {
+    const base = pattern.slice(0, -3);
+    return route === base || route.startsWith(`${base}/`);
+  }
+  const ps = pattern.split('/');
+  const rs = route.split('/');
+  return ps.length === rs.length && ps.every((p, i) => p === '*' || p.startsWith(':') || p === rs[i]);
+}
+
+/**
+ * The rules for a route, merged as Nitro does (`defu` over every matching rule, the most specific first): each key
+ * comes from the most specific rule that sets it.
+ */
+function rulesFor(rules: RouteRule[], route: string): { prerender?: Opt; ssr?: Opt; matched: boolean } {
+  const rank = (p: string) => (p.includes('*') || p.includes(':') ? p.length : 1e6 + p.length);
+  const hits = rules.filter((r) => ruleMatches(r.pattern, route));
+  hits.sort((a, b) => rank(b.pattern) - rank(a.pattern));
+  return {
+    prerender: hits.find((r) => r.prerender !== undefined)?.prerender,
+    ssr: hits.find((r) => r.ssr !== undefined)?.ssr,
+    matched: hits.length > 0,
+  };
 }
 
 const NUXT_AUTH =
@@ -237,19 +347,24 @@ const NUXT_UPLOAD = /\breadMultipartFormData\s*\(|\breadFormData\s*\(/;
 const HANDLER =
   /\b(?:defineEventHandler|eventHandler|defineCachedEventHandler|cachedEventHandler|defineWebSocketHandler)\s*\(|\bexport\s+default\b/;
 
-/** Verbs a suffix-less Nitro handler checks: `assertMethod(event, ...)`, `isMethod(event, ...)`, `event.method === ...`. */
+/**
+ * Verbs a suffix-less Nitro handler allows: only `assertMethod(event, ...)` restricts them. `isMethod(...)` and
+ * `event.method` checks are branches inside a handler that still answers every verb (see METHOD_BRANCH).
+ */
 export function nitroMethods(s: Src): HttpMethod[] {
   const out = new Map<string, number>();
-  for (const m of s.text.matchAll(/\b(?:assertMethod|isMethod)\s*\(\s*\w+\s*,\s*(\[[^\]]*\]|['"]\w+['"])/g))
+  for (const m of s.text.matchAll(/\bassertMethod\s*\(\s*\w+\s*,\s*(\[[^\]]*\]|['"]\w+['"])/g))
     for (const v of m[1].matchAll(/['"](\w+)['"]/g)) {
       const verb = v[1].toUpperCase();
       if (VERBS.includes(verb) && !out.has(verb)) out.set(verb, s.lineAt(m.index ?? 0));
     }
-  for (const x of pagesApiMethods(s)) if (!out.has(x.method)) out.set(x.method, x.line);
   return [...out]
     .map(([method, line]) => ({ method, line }))
     .sort((a, b) => VERBS.indexOf(a.method) - VERBS.indexOf(b.method));
 }
+
+/** A handler that branches on the verb: it answers every verb, so it stays ANY with tag `method-branches`. */
+const METHOD_BRANCH = /\bisMethod\s*\(|\bevent\.(?:node\.req\.)?method\b|\bgetMethod\s*\(/;
 
 export const nuxt: FrameworkAdapter = {
   apiVersion: 1,
@@ -266,6 +381,18 @@ export const nuxt: FrameworkAdapter = {
   discover(root: string): Discovery {
     const det = nuxt.detect(root);
     const deps = allDeps(root);
+    const old = deps.nuxt && !det ? cleanVersion(deps.nuxt) : undefined;
+    if (old) {
+      // `--framework nuxt` on a Nuxt 2 app: its pages and serverMiddleware work differently, so nothing is guessed
+      const d2 = emptyDiscovery(
+        { id: ID, label: LABEL, apiVersion: 1 },
+        { version: old, routers: [], evidence: [{ file: 'package.json', line: manifestLine(root, 'nuxt') }] },
+      );
+      d2.warnings.push(
+        `package.json:${manifestLine(root, 'nuxt')} has nuxt ${old}, which is Nuxt 2: this reader reads Nuxt 3 and 4 only, so no routes are listed.`,
+      );
+      return finish(d2);
+    }
     const cfg = readConfig(root);
     const srcDir =
       cfg.srcDir ??
@@ -281,6 +408,8 @@ export const nuxt: FrameworkAdapter = {
     d.warnings.push(...cfg.warnings);
     if (cfg.pagesOff) d.warnings.push(`${cfg.file} sets pages: false: the app has no file-based pages.`);
     if (!routers.length) d.warnings.push(`No ${pagesDir}/ or ${serverDir}/ folder found.`);
+    if (isDir(path.join(root, 'layers')))
+      d.warnings.push('layers/ holds Nuxt layers; their pages, layouts and server routes are not read.');
 
     const unread: string[] = [];
     const exts = [...CODE_EXTS, '.mts', '.vue'];
@@ -296,10 +425,27 @@ export const nuxt: FrameworkAdapter = {
     const unreadNote = unreadWarning(unread);
     if (unreadNote) d.warnings.push(unreadNote);
     const byRel = new Map(srcs.map((s) => [s.rel, s]));
-    const ignored = (rest: string) => rest.split('/').some((x) => x.startsWith('-'));
+    const ignored = nuxtIgnored;
+    const renderingOf = (route: string, mode?: 'client' | 'server'): Rendered => {
+      const r = rulesFor(cfg.rules, route);
+      const ssr = r.ssr ?? cfg.ssr;
+      const rendering: Rendering =
+        mode === 'client' || ssr === false
+          ? 'client'
+          : ssr === 'unknown' || r.prerender === 'unknown'
+            ? 'unknown'
+            : r.prerender
+              ? 'ssg'
+              : 'ssr';
+      return { rendering, rule: r.matched };
+    };
 
     // ---- pages
     const layoutsDir = join(srcDir, 'layouts');
+    const layoutFiles = new Map<string, string>();
+    for (const s of srcs)
+      if (s.rel.startsWith(`${layoutsDir}/`) && PAGE_EXTS.some((e) => s.rel.endsWith(e)))
+        layoutFiles.set(layoutNameOf(s.rel.slice(layoutsDir.length + 1)), s.rel);
     const appVue = byRel.get(join(srcDir, 'app.vue'));
     const pageSrcs = cfg.pagesOff
       ? []
@@ -327,19 +473,39 @@ export const nuxt: FrameworkAdapter = {
       const tags: string[] = [];
       const ranges = scriptRanges(s);
       let layoutName: string | false | undefined = 'default'; // undefined: not readable
+      let layoutAt = -1;
+      let aliases: string[] = [];
       const meta = /\bdefinePageMeta\s*\(\s*\{/.exec(s.text);
       if (meta && inScript(ranges, meta.index)) {
         const open = meta.index + meta[0].length - 1;
         const end = matchBracket(s.text, open);
         const to = end < 0 ? s.text.length : end;
         const lay = literalKey(s.text, open, to, 'layout');
+        layoutAt = lay.at;
         if (lay.lit?.kind === 'string') layoutName = lay.lit.value;
         else if (lay.lit?.kind === 'false') layoutName = false;
-        else if (lay.lit?.kind === 'other') {
+        else if (lay.lit) {
           layoutName = undefined;
           d.warnings.push(
             `${s.rel}:${s.lineAt(lay.at)} definePageMeta layout is not a literal; its layout is not listed.`,
           );
+        }
+        const al = literalKey(s.text, open, to, 'alias');
+        if (al.lit) {
+          const list = literalStrings(s.text, al.valueAt);
+          if (list) aliases = list;
+          else
+            d.warnings.push(
+              `${s.rel}:${s.lineAt(al.at)} definePageMeta alias is not a literal; the other paths of this page are not listed.`,
+            );
+        }
+        const red = literalKey(s.text, open, to, 'redirect');
+        if (red.lit) {
+          tags.push('redirect');
+          if (red.lit.kind !== 'string')
+            d.warnings.push(
+              `${s.rel}:${s.lineAt(red.at)} definePageMeta redirect is not a literal path; where it goes is not listed.`,
+            );
         }
         const p = literalKey(s.text, open, to, 'path');
         if (p.lit?.kind === 'string') {
@@ -355,18 +521,18 @@ export const nuxt: FrameworkAdapter = {
       const layouts: string[] = [];
       if (appVue) layouts.push(appVue.rel);
       if (typeof layoutName === 'string') {
-        const lf = PAGE_EXTS.map((e) => byRel.get(`${layoutsDir}/${layoutName}${e}`)).find((x) => x);
-        if (lf) layouts.push(lf.rel);
+        const lf = layoutFiles.get(layoutNameOf(layoutName));
+        if (lf) layouts.push(lf);
+        else if (layoutName !== 'default') {
+          tags.push('layout-unknown');
+          d.warnings.push(
+            `${s.rel}:${s.lineAt(layoutAt)} definePageMeta layout '${layoutName}' has no file in ${layoutsDir}/; its layout is not listed.`,
+          );
+        }
       } else if (layoutName === false) tags.push('no-layout');
       else tags.push('layout-unknown');
       layouts.push(...parents);
-      const rule = ruleFor(cfg.rules, route);
-      const rendering: Rendering =
-        mode === 'client' || rule?.ssr === false || (cfg.ssr === false && rule?.ssr !== true)
-          ? 'client'
-          : rule?.prerender
-            ? 'ssg'
-            : 'ssr';
+      const { rendering, rule } = renderingOf(route, mode);
       if (mode === 'server') tags.push('server-component');
       if (mode === 'client') tags.push('client-only');
       if (rule) tags.push('route-rule');
@@ -377,7 +543,8 @@ export const nuxt: FrameworkAdapter = {
           ),
         )
         .sort();
-      const first = route.split('/')[1] ?? '';
+      const isLocale = (r: string) =>
+        /^\[{1,2}(?:lang|locale)\]{1,2}$|^:(?:lang|locale)\??$/.test(r.split('/')[1] ?? '') || undefined;
       d.pages.push({
         route,
         file: s.rel,
@@ -387,9 +554,43 @@ export const nuxt: FrameworkAdapter = {
         rendering,
         runtime: 'unknown',
         layouts,
-        locale: /^\[{1,2}(?:lang|locale)\]{1,2}$|^:(?:lang|locale)\??$/.test(first) || undefined,
+        locale: isLocale(route),
         dataFns: dataFns.length ? dataFns : undefined,
         tags: tags.sort(),
+      });
+      // definePageMeta({ alias }): the same page at other paths
+      for (const a of aliases) {
+        const r = renderingOf(a, mode);
+        const aliasTags = tags.filter((t) => t !== 'route-rule' && t !== 'custom-path');
+        if (r.rule) aliasTags.push('route-rule');
+        d.pages.push({
+          route: a,
+          file: s.rel,
+          line: 1,
+          router: 'nuxt',
+          params: vueRouterParams(a),
+          rendering: r.rendering,
+          runtime: 'unknown',
+          layouts,
+          locale: isLocale(a),
+          dataFns: dataFns.length ? dataFns : undefined,
+          tags: [...aliasTags, 'alias'].sort(),
+        });
+      }
+    }
+    // no file-based pages: app.vue renders every URL
+    if (appVue && (cfg.pagesOff || !isDir(path.join(root, pagesDir)))) {
+      d.warnings.push(`${appVue.rel} renders every URL without file-based pages; it is listed as /.`);
+      d.pages.push({
+        route: '/',
+        file: appVue.rel,
+        line: 1,
+        router: 'nuxt',
+        params: [],
+        rendering: renderingOf('/').rendering,
+        runtime: 'unknown',
+        layouts: [],
+        tags: ['app-vue-only'],
       });
     }
     const errVue = byRel.get(join(srcDir, 'error.vue'));
@@ -425,6 +626,8 @@ export const nuxt: FrameworkAdapter = {
         const found = r.method ? [{ method: r.method, line: hLine }] : nitroMethods(s);
         const methods = found.length ? found : [{ method: 'ANY', line: hLine }];
         const tags = apiTags(s);
+        if (r.env) tags.push(`env-${r.env}`);
+        if (!found.length && METHOD_BRANCH.test(s.text)) tags.push('method-branches');
         if (/\bdefineCachedEventHandler\s*\(|\bcachedEventHandler\s*\(/.test(s.text)) tags.push('cached');
         if (/\bdefineWebSocketHandler\s*\(/.test(s.text)) tags.push('websocket');
         d.apiRoutes.push({
@@ -453,11 +656,23 @@ export const nuxt: FrameworkAdapter = {
     const seen = new Map<string, string>();
     for (const r of d.apiRoutes)
       for (const m of r.methods) {
+        // `x.get.dev.ts` and `x.get.prod.ts` are one route in two environments, not a duplicate
+        const env = r.tags.find((t) => t.startsWith('env-')) ?? '';
         const k = `${m.method} ${r.route}`;
-        const prev = seen.get(k);
+        const prev = seen.get(`${k} ${env}`);
         if (prev) d.warnings.push(`${k} is defined twice (${prev} and ${r.file}); Nitro serves one of them.`);
-        else seen.set(k, r.file);
+        else seen.set(`${k} ${env}`, r.file);
       }
+
+    // ---- server middleware: every request goes through it
+    for (const s of srcs) {
+      const base = `${serverDir}/middleware/`;
+      if (!s.rel.startsWith(base) || !SERVER_EXTS.some((e) => s.rel.endsWith(e)) || s.rel.endsWith('.d.ts'))
+        continue;
+      if (ignored(s.rel.slice(base.length))) continue;
+      const h = HANDLER.exec(s.text);
+      d.middleware.push({ ...s.ev(h?.index ?? 0), matcher: [], runtime: 'unknown' });
+    }
 
     // ---- components and cross-cutting
     const codeSrcs = srcs.filter((s) => CODE_EXTS.some((e) => s.rel.endsWith(e)) || s.rel.endsWith('.mts'));

@@ -21,10 +21,10 @@ patches of the planted defects (`rig/mutants.json`) came with the port commit (2
 read; the defects themselves were fixed in PREREG before.
 
 Rules: 4 of 8 compared differences predicted; 4 of 9 counting `Connection: close`. Predicted: the embedder policy, the
-HSTS max-age, the empty-body `DELETE`, the dotfile. Missed, three in the scouts: the path semicolon (`request.01` was wrong, amendment 2), the malformed-JSON `code` and message, the 415
-wording; and one in the port's proof run: the 403 of `@fastify/static` 11 on a non-canonical path (`plugins.08`, amendment 5).
-The ninth, outside what the comparator reads and predicted by no rule: `Connection: close` after a content-type parser
-error on Fastify 5 (PREREG, "Not compared").
+HSTS max-age, the empty-body `DELETE`, the dotfile. Missed, three in the scouts: the path semicolon (`request.01` was
+wrong, amendment 2), the malformed-JSON `code` and message, the 415 wording; and one in the port's proof run: the 403 of
+`@fastify/static` 11 on a non-canonical path (`plugins.08`, amendment 5). The ninth, outside what the comparator reads and
+predicted by no rule: `Connection: close` after a content-type parser error on Fastify 5 (PREREG, "Not compared").
 
 Every request carries its session cookie in its own `Cookie` header, a workaround for #1172 (PREREG amendment 5). That
 added auth probes to every endpoint, which took the cap from other probe kinds until amendment 8 left out

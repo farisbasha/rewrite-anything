@@ -15,7 +15,7 @@ import {
 } from '../src/core/frameworks/index.js';
 import { appHandlerMethods, pagesApiMethods, serverActionsIn } from '../src/core/frameworks/nextjs.js';
 import { pageRouteOf, serverRouteOf, vueRouterParams } from '../src/core/frameworks/nuxt.js';
-import { decodeEscapes, routeFile, routeOfDir } from '../src/core/frameworks/sveltekit.js';
+import { conflictKeys, decodeEscapes, routeFile, routeOfDir } from '../src/core/frameworks/sveltekit.js';
 import { bracketParams, maskComments, matchBracket, Src, splitTop } from '../src/core/frameworks/util.js';
 import { loadApiConfig } from '../src/modes/api/config.js';
 import { assess } from '../src/modes/app/assess.js';
@@ -624,6 +624,11 @@ describe('SvelteKit', () => {
     assert.equal(decodeEscapes('[u+d83d-de00]'), '\u{1f600}');
     assert.equal(decodeEscapes('why[x+3f]'), 'why%3F');
     assert.equal(decodeEscapes('[x+5b]x[x+5d]'), '%5Bx%5D');
+    // the keys SvelteKit compares for conflicts: matchers keep routes apart, a [[x]] that is not last is expanded
+    assert.deepEqual(conflictKeys('/[[lang]]/about'), ['about', '<*>/about']);
+    assert.deepEqual(conflictKeys('/(app)/items/[id=integer]'), ['items/<=integer>']);
+    assert.deepEqual(conflictKeys('/items/[slug]'), ['items/<*>']);
+    assert.deepEqual(conflictKeys('/about/[[lang]]'), ['about/<?*>']);
   });
 
   it('auto-detects the adapter and reads version and routes folder', () => {
@@ -640,17 +645,21 @@ describe('SvelteKit', () => {
         '/',
         '/[[lang]]/contact',
         '/about',
+        '/beta',
         '/blog/[slug]',
         '/build',
+        '/contact',
         '/dashboard',
         '/dashboard/reports',
         '/dashboard/settings',
         '/docs/[...path]',
+        '/drafts',
         '/e2e',
         '/embed',
         '/faq/why%3F',
         '/ios',
         '/items/[id=integer]',
+        '/items/[slug]',
         '/lost',
         '/pricing',
         '/smileys/:-)',
@@ -700,7 +709,7 @@ describe('SvelteKit', () => {
     assert.deepEqual(page('/lost')?.layouts, [root]);
     assert.ok(
       d.warnings.includes(
-        'src/routes/lost/+page@nowhere.svelte: layout reset @nowhere names no parent folder; the root layout is used.',
+        'src/routes/lost/+page@nowhere.svelte: layout reset @nowhere names no parent folder, so SvelteKit fails the build; listed with the root layout.',
       ),
     );
   });
@@ -713,20 +722,23 @@ describe('SvelteKit', () => {
     assert.equal(page('/blog/[slug]')?.rendering, 'ssr');
     assert.ok(page('/static')?.tags.includes('no-csr'));
     assert.deepEqual(page('/spa')?.layouts, ['src/routes/+layout.svelte']);
+    // prerender = !dev: not read, and said once at its line
+    assert.equal(page('/beta')?.rendering, 'unknown');
+    const site = 'src/routes/beta/+page.ts:3 prerender is not a literal';
+    const beta = d.warnings.filter((w) => w.startsWith(site));
+    assert.equal(beta.length, 1);
   });
 
-  it('load and actions as data functions; orphan scripts and duplicate routes are warnings', () => {
+  it('load and actions as data functions; a script-only page is listed; route conflicts warn', () => {
     assert.deepEqual(page('/')?.dataFns, ['load']);
     assert.deepEqual(page('/blog/[slug]')?.dataFns, ['actions', 'server-load']);
-    assert.ok(d.warnings.some((w) => w.includes('src/routes/drafts/+page.server.ts')));
-    assert.ok(
-      d.warnings.some(
-        (w) =>
-          w.startsWith('2 page files give the same route shape') &&
-          w.includes('src/routes/(app)/terms/+page.svelte') &&
-          w.includes('src/routes/(marketing)/terms/+page.svelte'),
-      ),
-    );
+    assert.equal(page('/drafts')?.file, 'src/routes/drafts/+page.server.ts');
+    assert.deepEqual(page('/drafts')?.tags, ['error-boundary', 'no-component']);
+    const conflicts = d.warnings.filter((w) => w.includes('SvelteKit fails the build on conflicting routes'));
+    assert.deepEqual(conflicts, [
+      'src/routes/(app)/terms/+page.svelte and src/routes/(marketing)/terms/+page.svelte give the same URLs (/terms); SvelteKit fails the build on conflicting routes.',
+      'src/routes/[[lang]]/contact/+page.svelte and src/routes/contact/+page.svelte give the same URLs (/contact); SvelteKit fails the build on conflicting routes.',
+    ]);
   });
 
   it('reads +server verbs, ignores commented-out exports, fallback alone gives ANY', () => {
@@ -845,9 +857,14 @@ describe('SvelteKit', () => {
     assert.equal(discoveryToRequests(dup).skipped.length, 1);
   });
 
-  it('kit.files.routes moves the routes folder', () => {
+  it('kit.files.routes moves the routes folder (nested objects too); extensions warn', () => {
     const c = get('sveltekit-custom-routes');
     assert.deepEqual(c.framework.routers, ['app/pages']);
+    assert.ok(
+      c.warnings.includes(
+        'svelte.config.js:2 sets extensions: page and layout files with other extensions (mdsvex +page.svx, +page.md) are not read.',
+      ),
+    );
     assert.deepEqual(
       c.pages.map((p) => p.file),
       ['app/pages/+page.svelte'],
@@ -856,6 +873,30 @@ describe('SvelteKit', () => {
       c.apiRoutes.map((r) => r.route),
       ['/hello'],
     );
+  });
+
+  it('a kit.files.routes that is not a plain string and an mdsvex dependency are warnings', () => {
+    const dir = fs.mkdtempSync(path.join(repo, 'dist', 'sveltekit-'));
+    try {
+      fs.writeFileSync(
+        path.join(dir, 'package.json'),
+        '{"devDependencies":{"@sveltejs/kit":"^2.15.1","mdsvex":"^0.12.0"}}',
+      );
+      fs.writeFileSync(
+        path.join(dir, 'svelte.config.js'),
+        "import path from 'node:path';\n\nexport default {\n  kit: { files: { routes: path.join('src', 'pages') } },\n};\n",
+      );
+      const t = discoverRoutes(dir);
+      assert.deepEqual(t?.framework.routers, ['src/routes']);
+      assert.ok(
+        t?.warnings.includes(
+          'svelte.config.js:4 sets kit.files.routes to a value that is not a plain string; read src/routes instead.',
+        ),
+      );
+      assert.ok(t?.warnings.includes('package.json:1 has mdsvex: +page.svx / +page.md pages are not read.'));
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
 

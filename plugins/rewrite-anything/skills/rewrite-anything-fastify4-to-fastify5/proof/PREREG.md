@@ -166,7 +166,7 @@ corpus, the rig or this list after the port starts, except as a dated amendment 
   15 minutes, the desktop build, Bun (the upstream image runs the compiled server with Bun; the proof runs the `start` script on
   Node 22), other Node versions.
 - `x-ratelimit-*` headers: not behaviour headers in the comparator's list.
-- The nine timestamp values of the backup export masked by amendment 2 (Sequelize's SQLite shape).
+- The nine timestamp values of the backup export masked by amendment 2 (Sequelize's SQLite shape), until amendment 7.
 - `Connection` and `Keep-Alive` (amendment 6): after a 400 from a content-type parser Fastify 5 sends `Connection: close`
   where Fastify 4 kept the connection alive (found in the review of this pull request; the cause was not traced).
   Connection handling, not part of the answer a client reads, and not in the comparator's header list.

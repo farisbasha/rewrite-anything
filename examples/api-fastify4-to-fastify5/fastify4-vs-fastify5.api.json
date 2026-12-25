@@ -1508,21 +1508,6 @@
   "determinism": {
     "runId": "r1"
   },
-  "normalise": {
-    "body": {
-      "mask": [
-        "data.assets[].created",
-        "data.assets[].updated",
-        "data.records[].created",
-        "data.insights[].created",
-        "data.insights[].updated",
-        "data.goals[].created",
-        "data.goals[].updated",
-        "data.customCurrencies[].createdAt",
-        "data.customCurrencies[].updatedAt"
-      ]
-    }
-  },
   "db": {
     "logical": {
       "assets": {

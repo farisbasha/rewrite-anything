@@ -19,11 +19,10 @@ from a scout.
 insights, goals, currencies, settings, backup, advice, access, http, reset). The first request sets the access password and
 captures the session cookie; every later request carries it in its own `Cookie` header. It is on each request rather than in
 the config's global `headers` as a workaround for #1172: the access matrix removes a request's own credentials, but global
-headers were added back, so its anonymous requests were not anonymous (PREREG amendment 4). Up to 6 generated probes per
+headers were added back, so its anonymous requests were not anonymous (PREREG amendment 5). Up to 6 generated probes per
 endpoint, the access matrix of the GET routes (anonymous), and eight tables read from each side's SQLite file after the run.
-No waiver, ignore or extra normaliser; one temporary `mask`, for the nine timestamp values of the backup export (Sequelize's
-SQLite shape, which the timestamp normaliser does not read; PREREG amendment 2). The proof that counts runs on `main` only
-after #1162 (the normaliser reads that shape) merges and the mask is removed.
+No waiver, mask, ignore or extra normaliser. The nine timestamp values of the backup export were masked until #1162 taught
+the timestamp normaliser Sequelize's SQLite shape (PREREG amendments 2 and 7); they are compared again.
 
 Each side runs in its own container with the database on tmpfs, so a reset is a fresh container. `rig/public/` stands in for
 the client build, which is not in the repository; both sides serve the same files from it.

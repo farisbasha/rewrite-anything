@@ -22,8 +22,8 @@ wording; and one in the port's proof run: the 403 of `@fastify/static` 11 on a n
 
 Every request carries its session cookie in its own `Cookie` header, a workaround for #1172 (PREREG amendment 5).
 
-The mask on nine export timestamps (amendment 2) is temporary: it goes when the timestamp normaliser reads Sequelize's
-SQLite shape (pull request #1162), followed by a new A/A run, both noted in a later amendment.
+The mask on nine export timestamps (amendment 2) is removed now that the timestamp normaliser reads Sequelize's SQLite
+shape (#1162); the runs on it follow the plan of amendment 7.
 
 ## Not covered
 
@@ -36,5 +36,4 @@ SQLite shape (pull request #1162), followed by a new A/A run, both noted in a la
   `request.connection`, `reply.getResponseTime()`, `hasRoute`, reference types in decorators, mixing callback and promise
   plugins, `request.host`, `hostname` and `port`, `getDefaultRoute` and `setDefaultRoute`, custom HTTP methods, Node 20 or
   newer.
-- The nine timestamp values of the backup export (masked, PREREG amendment 2).
 - Other Fastify 4 versions than 4.29.1, other Node versions than 22, Bun (upstream's image runs the compiled server with Bun).

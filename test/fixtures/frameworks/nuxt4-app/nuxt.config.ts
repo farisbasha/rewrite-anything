@@ -6,5 +6,7 @@ export default defineNuxtConfig({
     '/docs/**': { prerender: true, headers: { 'cache-control': 's-maxage=60' } },
     '/docs/internal': { ssr: true },
     ...extraRules,
+    '/:lang/**': { prerender: true },
+    '/docs/**/raw': { ssr: true },
   },
 });

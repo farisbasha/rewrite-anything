@@ -372,7 +372,10 @@ describe('probes', () => {
     assert.equal(garbled('sid="abc def"; csrftoken=x'), 'sid=abc.def.ghi; csrftoken=abc.def.ghi');
     assert.equal(garbled('sid = abc ;  csrftoken =x'), 'sid=abc.def.ghi; csrftoken=abc.def.ghi');
     // a chunk with no name is garbled in place, not dropped
-    assert.equal(garbled('sid=abc; flag; csrftoken=x'), 'sid=abc.def.ghi; abc.def.ghi; csrftoken=abc.def.ghi');
+    assert.equal(
+      garbled('sid=abc; flag; csrftoken=x'),
+      'sid=abc.def.ghi; abc.def.ghi; csrftoken=abc.def.ghi',
+    );
     assert.equal(garbled('=abc; sid=x'), 'abc.def.ghi; sid=abc.def.ghi');
     // nothing that looks like a pair, or a cookie that is one template: the whole value is replaced
     assert.equal(garbled('opaque'), 'abc.def.ghi');

@@ -266,7 +266,8 @@ One place for the rules; the sections below say more about each. Everything here
 - **Timing itself.** Only the states at the capture points are compared. A 300 ms debounce that became 500 ms, with the same state
   once it has settled, passes; so does a toast that lives 1 s instead of 4 s: with the default `wait` both are gone at the capture, with `no-wait` both are on screen.
 - **Anything between the capture points**: how the state got there, in what order, or how long a loading state showed. The captures
-  are one screenshot and one element tree per state.
+  are one screenshot and one element tree per state. `"changes": true` on an action also captures the states the page settles in
+  during that action, in order ([Changes inside a step](#changes-inside-a-step)); how long each one lasts is still not compared.
 - **Animations.** CSS animations and transitions are switched off, so their duration, easing and whether they play are not compared.
   A script animation is compared only at the moment of the capture.
 - **Intervals and polling**: the refresh rate of a page that polls is not compared, and a state that depends on which refresh the
@@ -286,6 +287,104 @@ toaster looks the same as one that keeps it. When both sides are web pages captu
 flow file: the page's timeouts are not tracked and each capture is taken two frames and 120 ms after the action on both sides, with
 the toast on screen. Default `"wait"`. Decide it in the pre-registration, before the port: changing it later changes what the states
 show on both sides.
+
+## Changes inside a step
+
+A state is captured where its actions end. A toast that shows and goes away, a "Saving…" line replaced by the saved row, or a
+spinner that ends in an error message all happen inside one step, and a port that drops the toast or shows the wrong message on the
+way can end in the same state. Put `"changes": true` on the action whose way there you want compared:
+
+```json
+{ "name": "home-toast", "actions": [{ "tap": "show toast", "changes": true }] }
+```
+
+While that action runs, the capture watches the page. As soon as the DOM changes, the page's timers are paused: every `setTimeout`
+of more than 0 ms and every `setInterval` stops and keeps the time it had left. Once the DOM has then stayed still for two animation
+frames and 50 ms, and the page looks different from the last change captured (its element tree, not the time), a screenshot and an element
+tree are written to `changes/<state>.<n>.png` and `.tree.json` next to the state's own capture, numbered from 1 in order over the
+whole state. Then each timer is started again with the time it had left, in the order it was due, each as its own task; an interval
+fires its next tick after the time that was left and then keeps its period. Because the timers stop at the first DOM change, no timer
+can fire before that change is captured: two timeouts 100 ms apart give two changes however slow the machine is. The state the action ends in is not written there again: it is the state's own capture, or the
+start of the next action. A state that cannot be reached leaves no changes, and a page load in the middle of a capture leaves no
+screenshot without its tree.
+
+Compare the changes the way you compare states, folder against folder, without `--flow` (every change either side has is judged, so
+a toast the port never shows is a change the port lacks, and fails):
+
+```sh
+rwa web compare original/changes port/changes --noise original/changes,original-b/changes
+rwa web compare original/changes port/changes --pixel --device desktop-1280 --noise original/changes,original-b/changes
+```
+
+Read the result with three things in mind:
+
+- **Changes are paired by number.** When one side settles once more than the other (a spinner the port shows for one paint longer, an
+  extra "Saving…" line), every later change is compared with the wrong one and fails. The first failing number is where the two
+  sequences part; the ones after it say little on their own.
+- **Two empty folders prove nothing.** No change on either side means the watched action showed nothing between its start and its
+  end on either side, or that the option is on an action that changes nothing. Check that the original's folder has the changes you
+  expect before you trust a pass.
+- **The noise pair matters more than for states.** When the original captured twice does not give the same changes, that step's
+  sequence depends on timing and cannot back a verdict.
+
+The proof workflow (`compare.sh`, `rwa web report`) does not read `changes/` yet (#1201); until it does, the changes are a check you
+run yourself next to the proof.
+
+When to use it: steps whose transient states are part of what the visitor is told (toasts, flash messages, inline "saved" or error
+lines, loading states that a slow response would show), on a flow whose two sides are both web pages captured by this driver.
+
+Limits:
+
+- Timers are paused, requests are not: a response that arrives, or an animation frame, can still change the page during a capture.
+  The screenshot and the tree are then taken again (up to three times) until they agree, and the state fails when they never do.
+- Changes that do not come from a timer (a response, a promise, an animation frame) and follow each other within two frames and
+  50 ms are one change. A page that redraws on every frame (a `requestAnimationFrame` ticker) never stays still: nothing is
+  captured, its timers stay paused until the wait below ends, and the capture prints a warning.
+- After the action the capture waits as usual for the page's timeouts, and also until 500 ms have passed without a new change, so an
+  interval that ticks a few times is followed to its end. The time spent paused is added to that wait, at most 5 s in all, so a page
+  that keeps pausing cannot hold a state open forever. Past that, the state is captured as it is.
+- It needs the deterministic page with `"timeouts": "wait"` (the default): with `no-wait`, or with `--no-deterministic`, a flow with
+  `changes` is refused. Only flows with `changes` get the pausing timers; every other capture is unchanged.
+- A timeout of 0 ms, a `MessageChannel` message, a promise or a request is not a timer the capture pauses: what they do runs on
+  during a capture (the screenshot and tree are retaken until they agree, as above).
+- With `"clock": "running"`, `Date.now()` keeps running while the timers are paused, so a page that times itself by the clock sees
+  more time pass than its timers do.
+- When the wait after the action uses its whole 5 s extension for paused timers, the capture prints a warning: the page may have
+  changed further after the last change written.
+- More than 20 changes in one action fail the state: a page that never stops changing has no sequence to compare.
+- It records which states the page went through and in what order, not when: a 300 ms debounce that became 500 ms gives the same
+  changes ([Not compared yet](#not-compared-yet), #1116).
+
+An action takes one of the verbs above plus, where it applies, `nth`, `selector` and `changes`. Any other key is refused, so a
+misspelt `"change": true` stops the capture instead of being ignored.
+
+Cost: each change captured is one screenshot and two element trees, and the page's timers are paused for that long. On a hosted
+runner (vue2-to-vue3, `home-toast` with one change, desktop) the capture of that state took 8.61 to 8.62 s with the option against
+8.18 to 8.74 s without, and the 16 states of the control row 73.3 s with it and 72.4 s without: two rows of one run each, so the
+difference is within the runner's noise, not a benchmark (web-mutants 51757588554 and 51757594461, `[timing]` lines). Across the
+earlier runs the option added 0.1 to 0.3 s to that state. The time that
+does add up is the comparison: one structural and one pixel comparison more per viewport for `changes/`.
+
+Tried on vue2-to-vue3 (beauty-boilerplate) on throwaway branches, not on the pack's own flow: `"changes": true` on the `show toast`
+tap of `home-toast`, three toast defects planted in the port, written before the runs.
+
+| Row | State capture (structure, pixel, strict pixel, console) | `changes/` without the option | `changes/` with the option (structure, strict pixel) |
+| --- | --- | --- | --- |
+| control (port unchanged) | pass | nothing to compare | pass, pass |
+| toast never shown | pass (missed) | nothing to compare (missed) | error, error: `home-toast.1` not captured on the port (the comparison fails it) |
+| toast text `hello` → `hullo` | pass (missed) | nothing to compare (missed) | fail, fail: text differs `"hello"` / `"hullo"` |
+| toast type success → info | pass (missed) | nothing to compare (missed) | fail, fail: left border `#0000ff` in the port, `#008000` in the original |
+
+So with the option all three defects fail the comparison of `changes/` on both checks and the control passes. Without it all three
+pass. The toast that is never shown fails the comparison as "not captured" on the port, and the defect runner printed `error` for
+it: a state one side did not capture counts as neither caught nor missed. Scoring it as caught is a judge change, tracked in #1201. The original captured twice gave the same change
+(`home-toast.1`) both times.
+
+Runs: web-mutants 51757588554 (with) and 51757594461 (without), on the code of this page. Superseded, each on earlier code:
+51744672417 and 51744678931 (before string intervals, the top-frame check and the capped-wait warning), 51734461337 and 51734464961 (timers paused only once the DOM was still), 51729048182 and 51729051575 (before a captured change
+restarted the quiet period), and 51638121964 and 51638127005 (timers held, not paused). All five pairs gave the same verdicts. The findings quoted in the table, and the pixel counts (66 px for the text, 280 px for the
+type, 0 px for the control against a noise floor of 0 px), are from the artifacts of the superseded run 51729048182; the runs on the
+final code were read from their logs only.
 
 ## Vue 3 and the frozen clock
 

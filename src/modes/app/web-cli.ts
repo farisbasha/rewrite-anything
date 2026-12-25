@@ -39,6 +39,8 @@ Flow file: { "start": "/", "states": [ { "name": "home" }, { "name": "daily", "a
 Actions: { "tap": "<text>" } | { "click": "<css>" } | { "type": { "selector": "<css>", "text": "<s>" } } | { "goto": "/path" } | { "wait": <ms> }
   | { "keys": { "selector": "<css>", "text": "<s>" } } (real keystrokes) | { "press": "Enter", "selector": "<css>" } | { "select": { "selector": "<css>", "value": "<v>" } }
   | { "scroll": <dp from the top> } | { "blur": true }
+  "changes": true on any action also captures each state the page settles in during it (toast shown, spinner gone), into
+  changes/<state>.<n>.png + .tree.json; compare them with rwa web compare <orig>/changes <port>/changes (no --flow)
 A state that cannot be reached is reported and the others are still captured (exit code 1); a comparison then fails it.
 
   rwa web compare <original-dir> <port-dir> --pixel [--noise <dirA>,<dirB>]... [--device <profile>] [--flow <flow.json>] [--state a,b] [--out <file>] [--diff-dir <dir>]

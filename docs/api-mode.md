@@ -110,6 +110,17 @@ warns when an opt-in kind you listed produced no probe, and when a listed name i
   without the canonical form, exactly as before (with no list, `content-type`, `www-authenticate`, `allow` and
   `location` stay text). A difference a pair must keep
   is waived with a reason, never dropped from the list.
+- **Headers the original sends on every response** (presence only): any other header present on every response of
+  the original (every request both sides answered) must be present on the port's response too, whatever its value. It
+  catches a middleware the port did not carry over, for example a custom `X-Api-Version`, `X-RateLimit-Limit` or
+  helmet's `X-DNS-Prefetch-Control`. Headers on the not-compared list, `content-type`, `set-cookie` and names the config
+  compares by value are left out; a request whose header presence differs between two runs of the original has that finding marked noise (noise is decided per finding id, so per request and header).
+  Category `header`, low. A header the port adds, or one the original sends on only some responses, is compared only
+  when you add it to `normalise.headers`. Its server-identity and echo entries (`Server`, `X-Powered-By`,
+  `X-AspNet-Version`, `X-AspNetMvc-Version`, `X-Generator`, a response `Host`) are headers no client acts on; a header
+  that changes what a browser, a cache or a client does is never added under that rule. Limit: a name on the
+  not-compared list is also left out of this presence check, so a port that drops `ETag`, `Last-Modified` or a request
+  id header on every response is not caught (#1179).
 - **Cookies** (on by default; `normalise.cookies: false` switches it off): the `Set-Cookie` headers of each response,
   compared by cookie name, attribute set and lifetime: `HttpOnly`, `Secure`, `Partitioned`, `SameSite=<v>`, `Path=<v>`,
   `Domain=<v>`, `Max-Age=<seconds>` (0 or less is a deletion), and `Expires` as its distance from the response's `Date`

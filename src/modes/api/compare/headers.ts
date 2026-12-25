@@ -216,6 +216,10 @@ export const BEHAVIOUR_BY_NAME = new Map(BEHAVIOUR_HEADERS.map((h) => [h.name, h
 /**
  * Not compared, and why. Listed so a reader (and a test) can see every common header was decided, not forgotten.
  * A config may still add any of them to `normalise.headers`.
+ *
+ * Rule for the server-identity and echo entries: a header that identifies the server software (its name, framework
+ * or version) or echoes the request back, and that no client acts on. A header that changes what a browser, a cache
+ * or an HTTP client does never goes here, whatever stack sends it.
  */
 export const NOT_BEHAVIOUR: Record<string, string> = {
   date: 'the time of the response: changes on every run',
@@ -237,7 +241,38 @@ export const NOT_BEHAVIOUR: Record<string, string> = {
   'x-response-time': 'timings: different on every request',
   'x-runtime': 'timings: different on every request',
   'x-xss-protection': 'current browsers ignore it',
+  // server identity and request echoes (the rule above)
+  host: 'a request header (RFC 9110 7.2); echoed on responses by the PHP built-in server, no client reads it there',
+  'x-aspnet-version': 'names the ASP.NET version (httpRuntime enableVersionHeader), no client acts on it',
+  'x-aspnetmvc-version':
+    'names the ASP.NET MVC version (MvcHandler.DisableMvcResponseHeader), no client acts on it',
+  'x-generator': 'names the software that generated the page (Drupal and other CMSs), no client acts on it',
 };
+
+/**
+ * Response headers the original sends on every response of the run and that no other check looks at: not a behaviour
+ * header, not on the not-compared list, not `content-type` or `set-cookie`, not in the config's `normalise.headers`.
+ * The port must send each of them too (issue 302). Only presence is compared, never the value: the value of a header
+ * nobody has classified may change per run, its presence on every single answer is a property of the application (a
+ * middleware that sets it). A header whose presence is not stable shows up in the noise runs (OLD against OLD) and is
+ * marked noise there. Exchanges without a response (status 0) are left out. Fewer than two responses: nothing.
+ */
+export function alwaysSentHeaders(
+  exchanges: { status: number; headers: Record<string, string> }[],
+  compared: readonly string[],
+): string[] {
+  const answered = exchanges.filter((e) => e.status !== 0);
+  if (answered.length < 2) return [];
+  const skip = new Set(['content-type', 'set-cookie', ...compared]);
+  let names = Object.keys(answered[0].headers).map((h) => h.toLowerCase());
+  for (const e of answered.slice(1)) {
+    const has = new Set(Object.keys(e.headers).map((h) => h.toLowerCase()));
+    names = names.filter((h) => has.has(h));
+  }
+  return [...new Set(names)]
+    .filter((h) => !skip.has(h) && !BEHAVIOUR_BY_NAME.has(h) && !(h in NOT_BEHAVIOUR))
+    .sort();
+}
 
 /** A parsed `Content-Type`: media type and parameters (names lower case). */
 export function parseContentType(v: string): { type: string; params: Map<string, string> } {

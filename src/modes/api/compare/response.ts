@@ -14,6 +14,9 @@ export interface CompareCtx {
   newCaptured: CapturedValues;
   /** The corpus request (template path, probe detail). */
   req?: CorpusRequest;
+  /** Headers OLD sends on every response of the run and no other check compares (`alwaysSentHeaders`): NEW must send
+   * them too. Absent: the presence check does not run (a single exchange compared on its own). */
+  alwaysOld?: { names: string[]; of: number };
 }
 
 const SENSITIVE = /e-?mail|pass(word)?|secret|token|hash|salt|phone|address|ssn|birth|iban|card/i;
@@ -189,6 +192,20 @@ export function compareExchanges(o: Exchange, n: Exchange, ctx: CompareCtx): Fin
         }),
       );
   }
+
+  // 5c. headers OLD sends on every response that no check above compares: presence only (issue 302)
+  for (const h of ctx.alwaysOld?.names ?? [])
+    if (n.headers[h] === undefined)
+      out.push(
+        mk({
+          key: h,
+          category: 'header',
+          severity: 'low',
+          summary: `${who}: header ${h} is not sent by ${ctx.newName}; ${ctx.oldName} sends it on every response (${ctx.alwaysOld?.of})`,
+          fixHint: `Send header ${h} from ${ctx.newName} like ${ctx.oldName} does on every response (${ctx.oldName} here: "${clip(o.headers[h] ?? '', 80)}"); if its value matters too, add it to normalise.headers.`,
+          evidence: { old: clip(o.headers[h] ?? '', 80), new: '(absent)' },
+        }),
+      );
 
   // 5a. content-type parameters (charset, version, profile...), when the media types agree and neither body is decoded
   if (

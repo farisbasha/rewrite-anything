@@ -1,7 +1,7 @@
 # Proof
 
 One site, the Testing Library docs (Docusaurus 2.0.1, `testing-library/testing-library-docs` at `1f73e6ed`, MIT), moved to
-Astro 7.5.3 with Starlight 0.43.4. Pre-registered in [PREREG.md](PREREG.md), with three dated amendments: every address by the
+Astro 7.5.3 with Starlight 0.43.4. Pre-registered in [PREREG.md](PREREG.md), with five dated amendments: every address by the
 content proof ([examples/api-docusaurus-to-starlight](../../../examples/api-docusaurus-to-starlight)), and 19 states on a phone and
 a desktop by the web proof ([examples/testing-library-docs](../examples/testing-library-docs)).
 
@@ -29,7 +29,9 @@ The report in [results/](results) is the ledger run from `main`,
 The six are Starlight or its Markdown pipeline by design, each with its evidence in
 [mappings/known-differences.md](../mappings/known-differences.md):
 
-- `/`, `/blog` and `/blog/archive`: Starlight draws the page title as an `<h1>` in the page (`known.01`).
+- `/`, `/blog` and `/blog/archive`: Starlight draws the page title as an `<h1>` in the page (`known.01`). `/blog/archive` also
+  listed its years in the other order, a port mistake found for #1177 and fixed (PORT-LOG entry 23, `blog.05`; branch run
+  [51772379626](https://github.com/farisbasha/rewrite-anything/actions/runs/51772379626): 201 of 207, the same six findings).
 - `/docs/nightwatch-testing-library/intro`: Expressive Code drops a code block's trailing blank lines (`known.03`).
 - `/docs/testcafe-testing-library/intro`: MDX 1 reads `get[All]By*, query[All]By*` as emphasis and CommonMark does not (`known.04`).
 - `/search`: no Algolia logo link (`known.05`).

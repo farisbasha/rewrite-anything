@@ -117,6 +117,18 @@ was built on the lane's own machine.
     Web run 51416809785 on the final port: all 38 states captured, phone structure 0 of 19 and pixels 0 of 19. The desktop
     pixels were not judged before the timeout (#1080). No rule came from this entry.
 
+23. 25 December, issue #1177 (the content proof red on `main`). No drift: the first run from `main` (51423747672, `ab9993f`)
+    and a later one (51694156937, `8094d50`) give the same six findings, the noise floor is 0 of 207 and the original and the
+    port's base image are pinned. #1177 read the `title` fact the wrong way round: the original's is the empty one (`known.01`).
+    Measured past the title: on `/blog/archive` the original starts `h3 #: 2018` ("December 29, 2018 - New Site"), the port
+    `h3 #: 2019` ("April 25, 2019 - Testing Library Updates..."). Cause: Docusaurus 2.0.1's `BlogArchivePage`
+    (`listPostsByYears`) groups the newest-first posts with `reduceRight`, so the oldest year comes first and each year keeps its
+    posts newest first; the port listed the years newest first. Entry 20 put the whole of `/blog/archive` on `known.01`, which
+    was wrong. Change: `archive.astro` sorts the years oldest first (`blog.05`). Rerun 51772379626 (branch
+    `fix/1177-archive-year-order`): 201 of 207, the same six findings, noise floor 0 of 207; the `/blog/archive` excerpt now
+    starts `h3 #: 2018` with "December 29, 2018 - New Site" on both sides and differs in the title (`known.01`). The judge
+    shows the start of a page only, so the rest of that page is not checked by this rerun.
+
 ## Turned into rules
 
 - addresses.01: from entry 1
@@ -152,6 +164,7 @@ was built on the lane's own machine.
 - links.04: from entry 18
 - blog.07: from entry 18
 - pages.07: from entry 18
+- blog.05: from entry 23
 - per-unit.08: from entry 19
 - known.01: from entry 20
 - known.03: from entry 20

@@ -236,3 +236,7 @@ below.
    json`), so the JSON Feed skipped the reduction. `page-facts.mjs` now reduces `content_html` in a parsed JSON Feed the same way.
    The comparison is the one amendment 1 describes, and it is the same for both sides. With this change and no change to the port, the next run
    (51408751888) gave 201 of 207. The 200 of 207 is kept in `PORT-LOG.md` and `README.md`.
+5. **25 December 2026, after the ledger run from `main` (51423747672), for #1177.** The port changed after its proof: `/blog/archive`
+   listed the years newest first, the original oldest first (`PORT-LOG.md` entry 23, rule `blog.05`). No criterion, comparator,
+   threshold, address or list above changed, and no waiver was added. The content proof still fails on the six addresses of
+   `known.01`, `known.03`, `known.04` and `known.05`; the numbers of the earlier runs are kept as they are.

@@ -15,3 +15,25 @@ Every score counts all 8 pre-registered defects, and is given two ways:
 
 `xml-parser-bumped` counts as not run in both (amendment 4): a defect that cannot be planted is neither caught nor missed.
 `rate-limit-hook-default` is predicted missed in both.
+
+## Results
+
+Run on the finished port (with the `plugins.08` change) and the 116-request corpus:
+[run 51661224925](https://github.com/farisbasha/rewrite-anything/actions/runs/51661224925), 24 December 2026. The
+unchanged control had no finding.
+
+**6 caught, 1 expected miss, 1 not run, of 8 pre-registered.** Against the predictions made before the scouts: **5 of 8**
+(`semicolon-delimiter-dropped` counts as missed there, see above).
+
+| Id | Predicted before the scouts | Predicted after amendment 2 | Result | What showed it |
+|---|---|---|---|---|
+| semicolon-delimiter-dropped | caught by records/size-2-semicolon, insights/range-semicolon | caught by the two path-semicolon requests | caught (4): counts as missed against the first prediction | first finding: `GET /api/heart;a=1` returns 404 on the defect, 200 on Fastify 4 |
+| delete-empty-body-rejected | caught | caught | caught (4) | first finding: `DELETE /api/assets` (JSON, no body) returns 400 on the defect, 500 on Fastify 4 |
+| helmet-coep-dropped | caught | caught | caught (116) | first finding: `GET /api/assets`, `cross-origin-embedder-policy` absent on the defect, `require-corp` on Fastify 4 |
+| helmet-hsts-default | caught | caught | caught (116) | first finding: `GET /api/assets`, `strict-transport-security` `max-age=31536000` on the defect |
+| params-has-own-property | caught | caught | caught (8) | first finding: `PUT /api/currencies/{{cur_id}}` returns 500 on the defect, 200 on Fastify 4 |
+| xml-parser-bumped | caught | caught | not run | the patched port does not build (PREREG amendment 4) |
+| rate-limit-hook-default | missed | missed | missed, as predicted | none: the corpus stays under the limit |
+| static-dotfiles-ignored | caught (amendment 1) | caught | caught (3) | first finding: `GET /.well-known/security.txt` is `text/html` (the single-page fallback) on the defect, `text/plain` on Fastify 4 |
+
+The numbers in brackets are the findings beyond the control; the last column is the first of them, as the run logs it.

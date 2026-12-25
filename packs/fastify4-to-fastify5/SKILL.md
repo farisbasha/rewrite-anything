@@ -51,7 +51,7 @@ Ids are short; the full id is `fastify4-to-fastify5/<id>`. Cite them in your map
 | [checklists/pre-port.md](checklists/pre-port.md) | plan, scaffold | all | `pre-port.*` (7) |
 | [checklists/per-unit.md](checklists/per-unit.md) | port, fix | all | `per-unit.*` (6) |
 | [checklists/done-when.md](checklists/done-when.md) | prove, signoff | all | `done-when.*` (6) |
-| [mappings/plugins.md](mappings/plugins.md) | plan, port, fix | plugins, headers, cookies, static files | `plugins.*` (7) |
+| [mappings/plugins.md](mappings/plugins.md) | plan, port, fix | plugins, headers, cookies, static files | `plugins.*` (8) |
 | [mappings/request.md](mappings/request.md) | port, fix | query, body, params, schemas | `request.*` (8) |
 | [mappings/response.md](mappings/response.md) | port, fix | replies | `response.*` (4) |
 | [mappings/server.md](mappings/server.md) | port, fix | server options, routes, plugins | `server.*` (11) |

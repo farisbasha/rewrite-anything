@@ -59,6 +59,17 @@ Written while preparing the pre-registration and during the port. The first entr
    fast-xml-parser 5 as PREREG says (amendment 3). A defect patches one file, so `xml-parser-bumped` replaces the plugin's
    block in `yarn.lock` with the 3.0.0 resolution and the ten blocks of its new tree, each from the registry's metadata.
 
+13. The corrected http/108 (`/api//heart`, PREREG amendment 5) answered 404 on Fastify 4 and 403
+   `FST_STATIC_FORBIDDEN_PATH` on Fastify 5 (run 51659376328). Learned from the port's proof run, then checked in the
+   source: `index.js` of `@fastify/static` 11.0.0 refuses a non-canonical path (`isNonCanonicalPathname`) before it looks
+   for a file, and its routes hand errors to `fastify.errorHandler` of the scope the plugin was registered in. The port
+   registers the plugin in its own scope whose error handler calls `reply.callNotFound()` for that one code and rethrows
+   every other error (`plugins.08`). A file under a non-canonical path is not served, where version 7 served it: kept on
+   purpose, it is the plugin's guard.
+14. Planted defects, first run (51650318970): `xml-parser-bumped` did not build, because yarn checks a lock entry against
+   its range in `package.json` and a defect patches one file. Removed from `rig/mutants.json`, reported as not run (PREREG
+   amendment 4).
+
 ## Turned into rules
 
 - `plugins.01`, `plugins.02`, `deps.02`: from entry 2
@@ -66,8 +77,9 @@ Written while preparing the pre-registration and during the port. The first entr
 - `plugins.04`, `plugins.05`, `plugins.06`: from entry 4
 - `request.01`, `pre-port.06`, `done-when.05` (rewritten): from entry 6
 - `request.02` (made exact), `request.07`, `request.08`: from entry 11 (the last two learned from a scout)
+- `plugins.08`: from entry 13 (learned from the port's proof run)
 
 ## Not turned into rules
 
 - Entries 1, 5 and 7 are about choosing the application, the corpus and the rig; they are in PREREG.
-- Entries 9, 10 and 12 apply rules that existed; entry 12 is about the defect runner.
+- Entries 9, 10 and 12 apply rules that existed; entries 12 and 14 are about the defect runner.

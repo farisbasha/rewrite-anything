@@ -11,6 +11,7 @@ The original is nicejade/wealth-tracker `server/` at a362316d (MIT). Every chang
 | `src/index.ts` | `dotfiles: 'allow'` in the `@fastify/static` options | `plugins.04` |
 | `src/index.ts` | `keepFastify4BodyAnswers`: the `application/json` parser returns `undefined` for a bodiless `DELETE`/`OPTIONS`, keeps the parser's message for malformed JSON, and hands every other body to Fastify's own parser | `request.02`, `request.07` |
 | `src/index.ts` | `onError` hook: the 415 message names the content type | `request.08` |
+| `src/index.ts` | `@fastify/static` in its own scope; its error handler answers `FST_STATIC_FORBIDDEN_PATH` with the not-found handler | `plugins.08` |
 | `src/register.ts` | helmet: `crossOriginEmbedderPolicy: true`, `strictTransportSecurity: { maxAge: 15552000, includeSubDomains: true }` | `plugins.03` |
 
 Unchanged on purpose: `fastify-xml-body-parser` 2.2.0 (declares `fastify: '>=3.0.0'`, `plugins.02`), the cookie, multipart and

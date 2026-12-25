@@ -75,7 +75,9 @@ JSON body), `unknown-id` (every `{{var}}` in the path replaced), `pagination` (`
 JSON body sent as `text/plain`), plus one `unknown-route`. Each probe names what it changed, so a finding reads
 "`PUT /api/user` (user.password omitted) returns 500 on express; gin returns 200". Probes run after the main
 corpus and do not feed captures into later requests. `probes.maxPerRequest` (default 12) caps them per endpoint; the
-405 and 415 probes are outside the cap, so a full cap of body and field probes never crowds them out.
+405 and 415 probes are outside the cap, so a full cap of body and field probes never crowds them out. `auth-wrong-scheme`
+is made only when the credential starts with a scheme word (`Bearer x`, `Token x`, `Basic x`): a `Cookie` or a bare
+token has no scheme to swap, so that probe would repeat the request.
 
 Two kinds are opt-in: they run only when `probes.kinds` names them, so turning them on is a choice and the default probe
 set (and every committed report) stays the same. `field-whitespace-only` sets a string field to three spaces (trimming and

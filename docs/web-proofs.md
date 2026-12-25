@@ -369,6 +369,13 @@ Limits:
 - When the wait after the action uses its whole 5 s extension for paused timers, the capture prints a warning: the page may have
   changed further after the last change written.
 - More than 20 changes in one action fail the state: a page that never stops changing has no sequence to compare.
+- The `unfollowed` marker does not catch every capture that missed changes, so a `change-missing` can still be a capture gap:
+  - a page that settles once and then redraws on every frame gets no `never-settled` (it did settle once), and the changes after
+    that first one are not followed;
+  - a port captured by an rwa older than the marker (before #1204) has none, even for a state without the option or with a capped
+    wait;
+  - the rule only checks that a `--noise` folder other than the two compared has the change, so a noise pair made of port captures
+    (or of anything other than a second capture of the original) counts as the second capture of the original.
 - It records which states the page went through and in what order, not when: a 300 ms debounce that became 500 ms gives the same
   changes ([Not compared yet](#not-compared-yet), #1116).
 

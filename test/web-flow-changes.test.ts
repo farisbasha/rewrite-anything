@@ -369,7 +369,10 @@ document.getElementById('go').onclick = () => {
         flow: { states: [{ name: 's', actions: [{ tap: 'Go', changes: true }] }] },
       });
       const changes = path.join(dir, 'out', 'changes');
-      assert.deepEqual(fs.readdirSync(changes).filter((f) => f.endsWith('.png')), []);
+      assert.deepEqual(
+        fs.readdirSync(changes).filter((f) => f.endsWith('.png')),
+        [],
+      );
       const marker = JSON.parse(fs.readFileSync(path.join(changes, 's.unfollowed.json'), 'utf8'));
       assert.ok(marker.reasons.includes('never-settled'), JSON.stringify(marker));
       assert.ok(

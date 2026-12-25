@@ -1,0 +1,49 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "spring-to-nestjs",
+  "original": {
+    "repo": "https://github.com/gothinkster/spring-boot-realworld-example-app",
+    "sha": "ee17e31aafe733d98c4853c8b9a74d7f2f6c924a"
+  },
+  "kind": "prove",
+  "mode": "api",
+  "surface": "api",
+  "recorded": "2026-12-25T01:32:59.816Z",
+  "result": "pass",
+  "run": {
+    "id": "51701887806",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/51701887806",
+    "workflow": "API proof (hosted)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "90908fa8ca5dd2dc20d7b260044ea1f030786321"
+  },
+  "port": {
+    "sha": "90908fa8ca5dd2dc20d7b260044ea1f030786321",
+    "tree": "4c93fbaf5b1b77567c69ebe609ca8e862cbca52b"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "df9202b594836c95de5fda6bba32aefe17992f4a9af7555d9c0522c58edd8598",
+    "verdict": "pass",
+    "generated": "2026-12-25T01:32:11.900Z"
+  },
+  "stack": [
+    {
+      "id": "node",
+      "version": "22.24.0"
+    },
+    {
+      "id": "nestjs",
+      "version": "11.2.13"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:df9202b594836c95de5fda6bba32aefe17992f4a9af7555d9c0522c58edd8598"
+  },
+  "waivers": 1
+}

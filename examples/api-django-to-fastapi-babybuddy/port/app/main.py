@@ -134,8 +134,10 @@ def _run_sync(req, view, args):
 
 
 def _session_middleware_in(db, req):
-    """SessionMiddleware, RollingSessionMiddleware, AuthenticationMiddleware, AccessExpiry."""
+    """SessionMiddleware, RollingSessionMiddleware, CsrfViewMiddleware.process_request, AuthenticationMiddleware,
+    AccessExpiry."""
     req.session = auth.Session(db, req.cookies.get("sessionid"))
+    auth.csrf_process_request(req)
     if req.session.data:
         refresh = req.session.get("session_refresh")
         if refresh:

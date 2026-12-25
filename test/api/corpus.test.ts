@@ -312,6 +312,47 @@ describe('probes', () => {
     assert.match(w[0], /"field-unicod" is not a probe kind/);
     assert.deepEqual(probeKindWarnings(undefined, [], 12), []);
   });
+  it('sends auth-wrong-scheme only when the credential has a scheme word to swap', () => {
+    const wrong = (headers: Record<string, string>) =>
+      generateProbes([{ ...reg, headers }], { maxPerRequest: 100 }).filter(
+        (p) => p.probe?.kind === 'auth-wrong-scheme',
+      );
+    // a cookie has no scheme: the probe would be the original request again
+    assert.deepEqual(wrong({ Cookie: 'sid=abc' }), []);
+    assert.deepEqual(wrong({ cookie: 'next-auth.session-token=a.b; theme=dark' }), []);
+    // a bare token, or a scheme word with no credential after it
+    assert.deepEqual(wrong({ Authorization: 'abc123' }), []);
+    assert.deepEqual(wrong({ Authorization: 'Token' }), []);
+    // the other auth probes still run on a cookie
+    const onCookie = generateProbes([{ ...reg, headers: { Cookie: 'sid=abc' } }], { maxPerRequest: 100 });
+    const cookieKinds = new Set(onCookie.map((p) => p.probe?.kind));
+    assert.ok(cookieKinds.has('auth-missing') && cookieKinds.has('auth-garbage'));
+    // a token with a scheme still gets the probe, with the scheme swapped
+    const bearer = wrong({ Authorization: 'Bearer t0k' });
+    assert.equal(bearer.length, 1);
+    assert.equal(bearer[0].headers.Authorization, 'Token t0k');
+    assert.equal(bearer[0].probe?.detail, 'Authorization uses the scheme Token');
+    assert.equal(wrong({ Authorization: 'Token t0k' })[0]?.headers.Authorization, 'Bearer t0k');
+  });
+  it('in a mixed corpus, probes only schemed credentials and gives a cookie endpoint its slot back', () => {
+    const cookie = { ...reg, id: 'c/create', path: '/api/c', headers: { Cookie: 'sid=abc' } };
+    const bearer = { ...reg, id: 'b/create', path: '/api/b', headers: { Authorization: 'Bearer t0k' } };
+    const token = { ...get, id: 't/get', path: '/api/t/{{id}}', headers: { Authorization: 'Token t0k' } };
+    const all = generateProbes([cookie, bearer, token], { maxPerRequest: 3 });
+    const kindsOf = (of: string) => all.filter((p) => p.probe?.of === of).map((p) => p.probe?.kind);
+    assert.ok(!kindsOf('c/create').includes('auth-wrong-scheme'));
+    assert.ok(kindsOf('b/create').includes('auth-wrong-scheme'));
+    assert.ok(kindsOf('t/get').includes('auth-wrong-scheme'));
+    // the third capped slot goes to the next kind instead of a repeat of the request
+    assert.deepEqual(
+      kindsOf('c/create').filter((k) => k !== 'method-unsupported' && k !== 'media-type-unsupported'),
+      ['auth-missing', 'auth-garbage', 'body-empty-object'],
+    );
+    // no probe is the request it came from
+    const key = (x: CorpusRequest) => JSON.stringify([x.method, x.path, x.headers, x.body, x.contentType]);
+    const originals = new Map([cookie, bearer, token].map((r) => [r.id, key(r)]));
+    for (const p of all) assert.notEqual(key(p), originals.get(p.probe?.of ?? ''), p.id);
+  });
   it('probes an endpoint once and finds leaf paths', () => {
     const twice = generateProbes([reg, { ...reg, id: 'auth/register-2' }], { maxPerRequest: 100 });
     assert.equal(twice.filter((p) => p.probe?.of === 'auth/register-2').length, 0);

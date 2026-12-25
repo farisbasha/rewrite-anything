@@ -77,9 +77,13 @@ JSON body sent as `text/plain`), plus one `unknown-route`. Each probe names what
 corpus and do not feed captures into later requests. `probes.maxPerRequest` (default 12) caps them per endpoint; the
 405 and 415 probes are outside the cap, so a full cap of body and field probes never crowds them out. `auth-wrong-scheme`
 is made only when the credential starts with a scheme (any RFC 9110 token, matched in any case: `Bearer x`, `token x`,
-`AWS4-HMAC-SHA256 …`). A `Bearer` scheme becomes `Token`, and every other scheme becomes `Bearer`. A `Cookie` or a bare
-token has no scheme to swap, so it gets no such probe. `auth-garbage` keeps the scheme and replaces the credential;
-on a `Cookie` it keeps every cookie name and replaces each value (`sid=abc.def.ghi; csrftoken=abc.def.ghi`).
+`AWS4-HMAC-SHA256 …`). A `Bearer` scheme in any case (`bearer`, `BEARER`) becomes `Token`, and every other scheme
+becomes `Bearer`. A `Cookie` or a bare token has no scheme to swap, so it gets no such probe. `auth-garbage` keeps the
+scheme and replaces the credential. On a `Cookie` it garbles every cookie, keeping each name
+(`sid=abc.def.ghi; csrftoken=abc.def.ghi`). That includes cookies that are not credentials, such as `csrftoken`, so the
+probe also tests how the port handles a malformed CSRF cookie. The case "malformed session, valid CSRF cookie" is not
+probed. A chunk with no name is replaced in place; a `Cookie` that is one `{{var}}` is sent as one nameless value,
+because its names are only known after substitution.
 
 Two kinds are opt-in: they run only when `probes.kinds` names them, so turning them on is a choice and the default probe
 set (and every committed report) stays the same. `field-whitespace-only` sets a string field to three spaces (trimming and

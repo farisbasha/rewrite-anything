@@ -87,7 +87,9 @@ jobs:
           cp evals/perf/pairs/streakly/device-spec-arm64.json "$OUT/"
           node -e 'const a=require("./evals/perf/pairs/streakly/sizes.json").filter(x=>x.platform==="android");require("fs").writeFileSync(process.argv[1],JSON.stringify(a))' "$OUT/sizes-android.json"
           node evals/perf/size.mjs --artifacts "$OUT/sizes-android.json" --out "$OUT/size-android.json" \
-            --bundletool "$RUNNER_TEMP/bundletool.jar" --device-spec "$OUT/device-spec-arm64.json"
+            --bundletool "$RUNNER_TEMP/bundletool.jar" --device-spec "$OUT/device-spec-arm64.json" > /dev/null
+          node -e 'const r=require(process.argv[1]);console.log("\n### streakly android (resource shrinking '"$SHRINK_RES"')\n\n| App | APK, bytes | Download (bundletool, arm64), bytes |\n| --- | --- | --- |");for(const s of r.sizes)console.log(`| ${s.label} | ${s.apkBytes} | ${s.aab?`${s.aab.downloadMinBytes}-${s.aab.downloadMaxBytes}`:"-"} |`)' "$OUT/size-android.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          cat evals/perf/pairs/streakly/gaps.md | tee -a "$GITHUB_STEP_SUMMARY"
           rm -rf "$OUT/port-src"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
@@ -117,7 +119,9 @@ jobs:
         run: |
           OUT="$RUNNER_TEMP/out"
           node -e 'const a=require("./evals/perf/pairs/streakly/sizes.json").filter(x=>x.platform==="ios");require("fs").writeFileSync(process.argv[1],JSON.stringify(a))' "$OUT/sizes-ios.json"
-          node evals/perf/size.mjs --artifacts "$OUT/sizes-ios.json" --out "$OUT/size-ios.json"
+          node evals/perf/size.mjs --artifacts "$OUT/sizes-ios.json" --out "$OUT/size-ios.json" > /dev/null
+          node -e 'const r=require(process.argv[1]);console.log("\n### streakly ios (simulator builds)\n\n| App | .app, bytes | Executable, bytes | Frameworks, bytes |\n| --- | --- | --- | --- |");for(const s of r.sizes)console.log(`| ${s.label} | ${s.app.totalBytes} | ${s.app.executableBytes} | ${s.app.frameworksBytes} |`)' "$OUT/size-ios.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          cat evals/perf/pairs/streakly/gaps.md | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Simulator (iPhone 16, newest iOS runtime)
         id: sim
         run: |
@@ -134,6 +138,7 @@ jobs:
           node evals/perf/measure-ios.mjs --udid "${{ steps.sim.outputs.udid }}" --apps "$RUNNER_TEMP/out/ios.json" \
             --out "$RUNNER_TEMP/results" --runs "$RUNS"
           node evals/perf/summarize.mjs "$RUNNER_TEMP/results/runs.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          cat evals/perf/pairs/streakly/gaps.md | tee -a "$GITHUB_STEP_SUMMARY"
           cp "$RUNNER_TEMP/out/size-ios.json" "$RUNNER_TEMP/out/build-env.txt" "$RUNNER_TEMP/results/"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
@@ -181,6 +186,7 @@ jobs:
             --bundletool "$RUNNER_TEMP/bundletool.jar" --device-spec "$OUT/device-spec-arm64.json" > /dev/null
           node -e 'const r=require(process.argv[1]);console.log("\n### streaks android (resource shrinking '"$SHRINK_RES"')\n\n| App | Play download (bundletool, arm64), bytes | APK, bytes (Flutter stores native libs uncompressed by default) |\n| --- | --- | --- |");for(const s of r.sizes)console.log(`| ${s.label} | ${s.aab?`${s.aab.downloadMinBytes}-${s.aab.downloadMaxBytes}`:"-"} | ${s.apkBytes} |`)' "$OUT/size-android.json" | tee -a "$GITHUB_STEP_SUMMARY"
           { echo; echo "Settings that differ between the sides:"; echo; sed -n 's/^differs: /- /p' "$OUT/build-env.txt"; } | tee -a "$GITHUB_STEP_SUMMARY"
+          cat evals/perf/pairs/streaks/gaps.md | tee -a "$GITHUB_STEP_SUMMARY"
           cat "$OUT/build-env.txt"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
@@ -221,6 +227,7 @@ jobs:
           node evals/perf/size.mjs --artifacts "$OUT/sizes-ios.json" --out "$OUT/size-ios.json" > /dev/null
           node -e 'const r=require(process.argv[1]);console.log("\n### streaks ios (device builds, unsigned, executables stripped with strip -x on both sides)\n\n| App | .app, bytes | Executable, bytes | Frameworks, bytes |\n| --- | --- | --- | --- |");for(const s of r.sizes)console.log(`| ${s.label} | ${s.app.totalBytes} | ${s.app.executableBytes} | ${s.app.frameworksBytes} |`)' "$OUT/size-ios.json" | tee -a "$GITHUB_STEP_SUMMARY"
           { echo; echo "Settings that differ between the sides:"; echo; sed -n 's/^differs: /- /p' "$OUT/build-env.txt"; } | tee -a "$GITHUB_STEP_SUMMARY"
+          cat evals/perf/pairs/streaks/gaps.md | tee -a "$GITHUB_STEP_SUMMARY"
           cat "$OUT/build-env.txt"
           mkdir -p "$RUNNER_TEMP/results" && cp "$OUT/size-ios.json" "$OUT/build-env.txt" "$RUNNER_TEMP/results/"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

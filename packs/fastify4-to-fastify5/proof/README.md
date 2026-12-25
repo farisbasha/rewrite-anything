@@ -16,9 +16,9 @@ changes that answer a difference only a scout showed are marked "learned from a 
 patches of the planted defects (`rig/mutants.json`) came with the port commit (24 December, 19:10Z), after the scouts were
 read; the defects themselves were fixed in PREREG before.
 
-Rules against the scouts: the rules predicted 4 of the 7 differences the bump with plugins showed (the embedder policy, the
-HSTS max-age, the empty-body `DELETE`, the dotfile). They missed the path semicolon (`request.01` was wrong, amendment 2),
-the malformed-JSON `code` and message, and the 415 wording.
+Rules: 4 of 8 differences predicted (the embedder policy, the HSTS max-age, the empty-body `DELETE`, the dotfile). Missed,
+three in the scouts: the path semicolon (`request.01` was wrong, amendment 2), the malformed-JSON `code` and message, the 415
+wording; and one in the port's proof run: the 403 of `@fastify/static` 11 on a non-canonical path (`plugins.08`, amendment 5).
 
 Every request carries its session cookie in its own `Cookie` header, a workaround for #1172 (PREREG amendment 5).
 

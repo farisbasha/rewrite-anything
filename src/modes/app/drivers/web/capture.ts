@@ -138,6 +138,8 @@ interface ChangeWatch {
   scriptId?: string;
   /** A settle during the action ran out of its extension for paused time (MAX_HELD_EXTENSION_MS). */
   capped?: boolean;
+  /** A change was dropped because the page navigated while it was captured. */
+  dropped?: boolean;
 }
 
 /** The default timer shim: timeouts of up to TIMER_WAIT_MS are tracked so `settle` waits for them. Unchanged by `changes`. */
@@ -492,9 +494,10 @@ export class WebSession {
    * settled in (that one is the state's own capture, or the start of the next action). Throws when a capture failed or the action
    * showed more than MAX_CHANGES_PER_ACTION changes. `neverSettled`: the DOM changed during the action but never stayed still for
    * two frames and CHANGE_QUIET_MS, so no change could be captured. `capped`: the wait after the action ran out of its extension for
-   * paused time, so the page may have changed further after the last change written.
+   * paused time, so the page may have changed further after the last change written. `dropped`: a change was not written because the
+   * page navigated while it was captured.
    */
-  async stopChanges(): Promise<{ last: number; neverSettled: boolean; capped: boolean }> {
+  async stopChanges(): Promise<{ last: number; neverSettled: boolean; capped: boolean; dropped: boolean }> {
     const w = this.watch;
     if (!w) throw new Error('not watching changes');
     // the DOM changed but never stayed still long enough (an animation-frame ticker): nothing could be captured
@@ -515,9 +518,9 @@ export class WebSession {
       const base = path.join(w.dir, `${w.state}.${w.n}`);
       fs.rmSync(`${base}.png`, { force: true });
       fs.rmSync(`${base}.tree.json`, { force: true });
-      return { last: w.n - 1, neverSettled, capped: Boolean(w.capped) };
+      return { last: w.n - 1, neverSettled, capped: Boolean(w.capped), dropped: Boolean(w.dropped) };
     }
-    return { last: w.n, neverSettled, capped: Boolean(w.capped) };
+    return { last: w.n, neverSettled, capped: Boolean(w.capped), dropped: Boolean(w.dropped) };
   }
 
   /** One `__rwaChange` call from the page: capture when the page looks different, then let the held timeouts go. */
@@ -553,8 +556,8 @@ export class WebSession {
       w.last = items;
     } catch (e) {
       if (part) fs.rmSync(part, { force: true });
-      if (!NAVIGATED.test(String((e as Error).message)))
-        w.error ??= e instanceof Error ? e : new Error(String(e));
+      if (NAVIGATED.test(String((e as Error).message))) w.dropped = true;
+      else w.error ??= e instanceof Error ? e : new Error(String(e));
     } finally {
       await this.eval('window.__rwaRelease && window.__rwaRelease()').catch(() => undefined);
     }

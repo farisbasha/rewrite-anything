@@ -1,0 +1,45 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "wordpress-to-laravel",
+  "kind": "prove",
+  "mode": "api",
+  "surface": "api",
+  "recorded": "2026-12-25T01:20:39.953Z",
+  "result": "pass",
+  "run": {
+    "id": "51699636191",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/51699636191",
+    "workflow": "API proof (hosted)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "90908fa8ca5dd2dc20d7b260044ea1f030786321"
+  },
+  "port": {
+    "sha": "90908fa8ca5dd2dc20d7b260044ea1f030786321",
+    "tree": "423a73ab04fd25b53e4217351491cbf2cd8db326"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "b96b3e4e65fd91437d5c5aba42ca7b1f4035e01d776fb4641e635775855324bb",
+    "verdict": "pass",
+    "generated": "2026-12-25T01:19:38.341Z"
+  },
+  "stack": [
+    {
+      "id": "laravel",
+      "version": "13.48.0"
+    },
+    {
+      "id": "php",
+      "version": "8.3.38"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:b96b3e4e65fd91437d5c5aba42ca7b1f4035e01d776fb4641e635775855324bb"
+  },
+  "waivers": 0
+}

@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { readText, SKIP_DIRS } from '../assess/detect.js';
-import type { Evidence } from './types.js';
+import type { Evidence, Param } from './types.js';
 
 /** Blanks `//` and block comments, keeping every offset and newline (so line numbers stay right). */
 export function maskComments(s: string): string {
@@ -235,3 +235,74 @@ export const slugify = (s: string): string =>
     .replace(/[^A-Za-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .toLowerCase() || 'root';
+
+/**
+ * Bracket params of a file-based route: `[x]`, `[...x]`, `[[...x]]`, `[[x]]` (one optional segment), `[x=matcher]`
+ * (SvelteKit) and a bare `[...]` (param `_`). A new regex each call, so callers never share `lastIndex`.
+ */
+export const bracketParamRe = (): RegExp =>
+  /\[\[\.\.\.([^\]]+)\]\]|\[\[([^\]]+)\]\]|\[\.\.\.([^\]]*)\]|\[([^\]]+)\]/g;
+
+export function bracketParams(route: string): Param[] {
+  const out: Param[] = [];
+  for (const m of route.matchAll(bracketParamRe())) {
+    const raw = m[1] ?? m[2] ?? m[3] ?? m[4] ?? '';
+    const kind: Param['kind'] =
+      m[1] !== undefined
+        ? 'optional-catch-all'
+        : m[2] !== undefined
+          ? 'optional'
+          : m[3] !== undefined
+            ? 'catch-all'
+            : 'dynamic';
+    const eq = raw.indexOf('=');
+    const p: Param = { name: (eq < 0 ? raw : raw.slice(0, eq)) || '_', kind };
+    if (eq >= 0) p.matcher = raw.slice(eq + 1);
+    out.push(p);
+  }
+  return out;
+}
+
+/** Test, story and mock files (`x.test.ts`, `__tests__/`, `e2e/`, ...), which are not app code. */
+export const isTestFile = (rel: string): boolean => TEST_FILE.test(rel);
+
+/**
+ * Every file below `root/sub` with one of `exts`, sorted, as paths relative to `root`. Unlike `listFiles` it keeps
+ * every folder (`.well-known`, `build`, `ios`, `e2e`, ...) except `node_modules`, because in a routes folder a folder
+ * name is a URL. Bounded like `listFiles`; folders it cannot list go to `skipped`.
+ */
+export function listTree(
+  root: string,
+  sub: string,
+  exts: string[],
+  limit = 8000,
+  skipped?: string[],
+): string[] {
+  const out: string[] = [];
+  const stack = [path.join(root, sub)];
+  while (stack.length && out.length < limit) {
+    const dir = stack.pop() as string;
+    let entries: fs.Dirent[];
+    try {
+      entries = fs.readdirSync(dir, { withFileTypes: true });
+    } catch {
+      if (dir !== path.join(root, sub))
+        skipped?.push(`${path.relative(root, dir).split(path.sep).join('/')}/`);
+      continue;
+    }
+    for (const e of entries) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) {
+        if (e.name !== 'node_modules') stack.push(p);
+      } else if (e.isFile() && exts.some((x) => e.name.endsWith(x)))
+        out.push(path.relative(root, p).split(path.sep).join('/'));
+    }
+  }
+  if (out.length >= limit && stack.length) skipped?.push(`${STOPPED}${limit}`);
+  return out.sort().slice(0, limit);
+}
+
+/** Blanks `<!-- -->` comments in a component file (Svelte, Vue), keeping every offset and newline. */
+export function blankHtmlComments(s: string): string {
+  return s.replace(/<!--[\s\S]*?-->/g, (m) => m.replace(/[^\n]/g, ' '));
+}

@@ -18,7 +18,10 @@ export interface Evidence {
 
 export interface Param {
   name: string;
-  kind: 'dynamic' | 'catch-all' | 'optional-catch-all';
+  /** `optional` is one optional segment (`[[lang]]` in SvelteKit), added in interface 1 without a bump. */
+  kind: 'dynamic' | 'catch-all' | 'optional-catch-all' | 'optional';
+  /** SvelteKit param matcher (`[id=integer]` -> `integer`); the name never includes it. */
+  matcher?: string;
 }
 
 export type Runtime = 'edge' | 'node' | 'unknown';
@@ -34,6 +37,7 @@ export interface PageRoute extends Evidence {
     | 'react-router-framework'
     | 'wouter'
     | 'tanstack-file'
+    | 'sveltekit'
     | 'heuristic';
   params: Param[];
   rendering: Rendering;
@@ -61,7 +65,8 @@ export interface HttpMethod {
 
 export interface ApiRoute extends Evidence {
   route: string;
-  router: 'app' | 'pages';
+  /** New values may be added within interface 1; treat an unknown one as "file-based". */
+  router: 'app' | 'pages' | 'sveltekit';
   params: Param[];
   /** Verbs the handler answers. `ANY` when the file handles every method and none could be read. */
   methods: HttpMethod[];

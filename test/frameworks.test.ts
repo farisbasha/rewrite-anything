@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it } from 'node:test';
 import { renderCard, renderMarkdown, renderSvg } from '../src/core/assess/render.js';
+import { routeVariants, templateRoute } from '../src/core/frameworks/export.js';
 import {
   ADAPTERS,
   type Discovery,
@@ -13,7 +14,8 @@ import {
   FRAMEWORK_ADAPTER_API,
 } from '../src/core/frameworks/index.js';
 import { appHandlerMethods, pagesApiMethods, serverActionsIn } from '../src/core/frameworks/nextjs.js';
-import { maskComments, matchBracket, Src, splitTop } from '../src/core/frameworks/util.js';
+import { conflictKeys, decodeEscapes, routeFile, routeOfDir } from '../src/core/frameworks/sveltekit.js';
+import { bracketParams, maskComments, matchBracket, Src, splitTop } from '../src/core/frameworks/util.js';
 import { loadApiConfig } from '../src/modes/api/config.js';
 import { assess } from '../src/modes/app/assess.js';
 
@@ -28,6 +30,7 @@ const cli = path.join(repo, 'dist/src/cli.js');
 const FIXTURES: Record<string, string[]> = {
   nextjs: ['next-app-router', 'next-pages-router'],
   'react-web': ['vite-router-app', 'react-router-7', 'react-router-7-flat-routes'],
+  sveltekit: ['sveltekit-app', 'sveltekit-custom-routes'],
 };
 
 const get = (name: string, id?: string): Discovery => {
@@ -514,7 +517,7 @@ describe('rwa routes (CLI)', () => {
   it('fails clearly on a folder that is not a supported web project', () => {
     const r = run('routes', path.join(repo, 'test/fixtures/assess/unknown-app'));
     assert.equal(r.status, 1);
-    assert.ok(r.stderr.includes('rwa routes reads Next.js and React web routes'), r.stderr);
+    assert.ok(r.stderr.includes('rwa routes reads Next.js, SvelteKit, React (web) routes'), r.stderr);
   });
 });
 describe('React Router 7 flatRoutes()', () => {
@@ -526,5 +529,373 @@ describe('React Router 7 flatRoutes()', () => {
 
   it('does not guess file-based routes', () => {
     assert.equal(d.pages.length, 0);
+  });
+});
+
+describe('bracket params (shared by the file-based adapters)', () => {
+  it('reads dynamic, catch-all, optional, optional catch-all, matchers and a bare [...]', () => {
+    assert.deepEqual(bracketParams('/a/[id]/[...rest]'), [
+      { name: 'id', kind: 'dynamic' },
+      { name: 'rest', kind: 'catch-all' },
+    ]);
+    assert.deepEqual(bracketParams('/[[lang]]/docs/[[...path]]'), [
+      { name: 'lang', kind: 'optional' },
+      { name: 'path', kind: 'optional-catch-all' },
+    ]);
+    assert.deepEqual(bracketParams('/items/[id=integer]'), [
+      { name: 'id', kind: 'dynamic', matcher: 'integer' },
+    ]);
+    assert.deepEqual(bracketParams('/[[lang=locale]]/[...rest=path]'), [
+      { name: 'lang', kind: 'optional', matcher: 'locale' },
+      { name: 'rest', kind: 'catch-all', matcher: 'path' },
+    ]);
+    assert.deepEqual(bracketParams('/files/[...]'), [{ name: '_', kind: 'catch-all' }]);
+    assert.deepEqual(bracketParams('/u/user-[a]-[b]'), [
+      { name: 'a', kind: 'dynamic' },
+      { name: 'b', kind: 'dynamic' },
+    ]);
+  });
+
+  it('templates every form without brackets left over', () => {
+    assert.equal(
+      templateRoute('/[[lang]]/items/[id=integer]/[...rest]', 'openapi'),
+      '/{lang}/items/{id}/{rest}',
+    );
+    assert.equal(templateRoute('/docs/[[...path]]', 'corpus'), '/docs/{{path}}');
+  });
+
+  it('expands each [[x]] segment to with and without it, never [[...x]]', () => {
+    assert.deepEqual(routeVariants('/[[lang]]/about'), ['/[[lang]]/about', '/about']);
+    assert.deepEqual(routeVariants('/[[a]]/[[b]]'), ['/[[a]]/[[b]]', '/[[b]]', '/[[a]]', '/']);
+    assert.deepEqual(routeVariants('/docs/[[...path]]'), ['/docs/[[...path]]']);
+  });
+
+  it('Next [[...x]] API route: one OpenAPI path, catch-all and optional marked', () => {
+    const d = {
+      adapter: { label: 'Next.js' },
+      apiRoutes: [
+        {
+          route: '/api/docs/[[...path]]',
+          file: 'app/api/docs/[[...path]]/route.ts',
+          line: 1,
+          router: 'app',
+          params: bracketParams('/api/docs/[[...path]]'),
+          methods: [{ method: 'GET', line: 1 }],
+          methodsDetected: true,
+          runtime: 'node',
+          authHint: false,
+          upload: false,
+          tags: [],
+        },
+      ],
+    } as unknown as Discovery;
+    const o = discoveryToOpenApi(d) as { paths: Record<string, Record<string, { parameters: unknown[] }>> };
+    assert.deepEqual(Object.keys(o.paths), ['/api/docs/{path}']);
+    assert.deepEqual(o.paths['/api/docs/{path}'].get.parameters, [
+      {
+        name: 'path',
+        in: 'path',
+        required: true,
+        schema: { type: 'string' },
+        'x-rwa-catch-all': true,
+        'x-rwa-optional': true,
+      },
+    ]);
+  });
+});
+
+describe('SvelteKit', () => {
+  const d = get('sveltekit-app');
+  const page = (route: string) => d.pages.find((p) => p.route === route && !p.special);
+  const api = (route: string) => d.apiRoutes.find((r) => r.route === route);
+
+  it('route file names, folders and escapes', () => {
+    assert.deepEqual(routeFile('+page@(app).svelte'), { kind: 'page', reset: '(app)' });
+    assert.deepEqual(routeFile('+page@.svelte'), { kind: 'page', reset: '' });
+    assert.deepEqual(routeFile('+page.server.ts'), { kind: 'page-js', server: true });
+    assert.deepEqual(routeFile('+server.js'), { kind: 'server' });
+    assert.equal(routeFile('Header.svelte'), undefined);
+    assert.equal(routeOfDir('(app)/dashboard/[id]'), '/dashboard/[id]');
+    assert.equal(routeOfDir(''), '/');
+    assert.equal(decodeEscapes('[x+3a]-[x+29]'), ':-)');
+    assert.equal(decodeEscapes('[u+1f600]'), '\u{1f600}');
+    // forms SvelteKit rejects at build time stay as written
+    assert.equal(decodeEscapes('[u+d83d-de00]'), '[u+d83d-de00]');
+    assert.equal(decodeEscapes('[X+3A]'), '[X+3A]');
+    assert.equal(decodeEscapes('why[x+3f]'), 'why%3F');
+    assert.equal(decodeEscapes('[x+5b]x[x+5d]'), '%5Bx%5D');
+    // the keys SvelteKit compares for conflicts: matchers keep routes apart, a [[x]] that is not last is expanded
+    assert.deepEqual(conflictKeys('/[[lang]]/about'), ['about', '<*>/about']);
+    assert.deepEqual(conflictKeys('/(app)/items/[id=integer]'), ['items/<=integer>']);
+    assert.deepEqual(conflictKeys('/items/[slug]'), ['items/<*>']);
+    assert.deepEqual(conflictKeys('/about/[[lang]]'), ['about/<?*>']);
+  });
+
+  it('auto-detects the adapter and reads version and routes folder', () => {
+    assert.equal(d.adapter.id, 'sveltekit');
+    assert.equal(d.framework.version, '2.15.1');
+    assert.deepEqual(d.framework.routers, ['src/routes']);
+  });
+
+  it('lists pages: groups removed, escapes decoded, every folder name kept', () => {
+    const routes = d.pages.filter((p) => !p.special).map((p) => p.route);
+    assert.deepEqual(
+      [...routes].sort(),
+      [
+        '/',
+        '/[[lang]]/contact',
+        '/about',
+        '/beta',
+        '/blog/[slug]',
+        '/build',
+        '/contact',
+        '/dashboard',
+        '/dashboard/reports',
+        '/dashboard/settings',
+        '/docs/[...path]',
+        '/drafts',
+        '/e2e',
+        '/embed',
+        '/faq/why%3F',
+        '/ios',
+        '/items/[id=integer]',
+        '/items/[slug]',
+        '/lost',
+        '/pricing',
+        '/smileys/:-)',
+        '/spa',
+        '/static',
+        '/terms',
+        '/terms',
+      ].sort(),
+    );
+    assert.ok(d.pages.every((p) => p.router === 'sveltekit'));
+    assert.ok(!d.pages.some((p) => p.file.endsWith('helpers.ts')));
+    assert.equal(d.pages.find((p) => p.special)?.special, 'error');
+  });
+
+  it('params: optional, matcher, and [...rest] as an optional catch-all (it matches zero segments)', () => {
+    assert.deepEqual(page('/docs/[...path]')?.params, [{ name: 'path', kind: 'optional-catch-all' }]);
+    assert.deepEqual(page('/[[lang]]/contact')?.params, [{ name: 'lang', kind: 'optional' }]);
+    assert.equal(page('/[[lang]]/contact')?.locale, true);
+    assert.deepEqual(page('/items/[id=integer]')?.params, [
+      { name: 'id', kind: 'dynamic', matcher: 'integer' },
+    ]);
+    assert.ok(page('/items/[id=integer]')?.tags.includes('param-matcher'));
+    assert.deepEqual(api('/api/[[v=version]]/things/[id=integer]/[...rest=path]')?.params, [
+      { name: 'v', kind: 'optional', matcher: 'version' },
+      { name: 'id', kind: 'dynamic', matcher: 'integer' },
+      { name: 'rest', kind: 'optional-catch-all', matcher: 'path' },
+    ]);
+  });
+
+  it('layout chains include (group) layouts and honour @ resets on pages and layouts', () => {
+    const root = 'src/routes/+layout.svelte';
+    assert.deepEqual(page('/pricing')?.layouts, [root, 'src/routes/(marketing)/+layout.svelte']);
+    assert.deepEqual(page('/dashboard')?.layouts, [
+      root,
+      'src/routes/(app)/+layout.svelte',
+      'src/routes/(app)/dashboard/+layout.svelte',
+    ]);
+    assert.deepEqual(page('/dashboard/settings')?.layouts, [root, 'src/routes/(app)/+layout.svelte']);
+    assert.ok(page('/dashboard/settings')?.tags.includes('layout-reset'));
+    assert.deepEqual(page('/embed')?.layouts, [root]);
+    // +layout@(app).svelte: its parent is the (app) layout, the dashboard layout is skipped
+    assert.deepEqual(page('/dashboard/reports')?.layouts, [
+      root,
+      'src/routes/(app)/+layout.svelte',
+      'src/routes/(app)/dashboard/reports/+layout@(app).svelte',
+    ]);
+    assert.deepEqual(page('/lost')?.layouts, [root]);
+    assert.ok(
+      d.warnings.includes(
+        'src/routes/lost/+page@nowhere.svelte: layout reset @nowhere names no parent folder, so SvelteKit fails the build; listed with the root layout.',
+      ),
+    );
+  });
+
+  it('rendering from page options, inherited from script-only layouts too', () => {
+    assert.equal(page('/')?.rendering, 'ssg'); // +page.ts prerender = true
+    assert.equal(page('/items/[id=integer]')?.rendering, 'client'); // +page.ts ssr = false
+    assert.equal(page('/spa')?.rendering, 'client'); // spa/+layout.ts ssr = false, no +layout.svelte
+    assert.equal(page('/docs/[...path]')?.rendering, 'ssg'); // docs/+layout.ts prerender = true
+    assert.equal(page('/blog/[slug]')?.rendering, 'ssr');
+    assert.ok(page('/static')?.tags.includes('no-csr'));
+    assert.deepEqual(page('/spa')?.layouts, ['src/routes/+layout.svelte']);
+    // prerender = !dev: not read, and said once at its line
+    assert.equal(page('/beta')?.rendering, 'unknown');
+    const site = 'src/routes/beta/+page.ts:3 prerender is not a literal';
+    const beta = d.warnings.filter((w) => w.startsWith(site));
+    assert.equal(beta.length, 1);
+  });
+
+  it('load and actions as data functions; a script-only page is listed; route conflicts warn', () => {
+    assert.deepEqual(page('/')?.dataFns, ['load']);
+    assert.deepEqual(page('/blog/[slug]')?.dataFns, ['actions', 'server-load']);
+    assert.equal(page('/drafts')?.file, 'src/routes/drafts/+page.server.ts');
+    assert.deepEqual(page('/drafts')?.tags, ['error-boundary', 'no-component']);
+    const conflicts = d.warnings.filter((w) => w.includes('SvelteKit fails the build on conflicting routes'));
+    assert.deepEqual(conflicts, [
+      'src/routes/(app)/terms/+page.svelte and src/routes/(marketing)/terms/+page.svelte give the same URLs (/terms); SvelteKit fails the build on conflicting routes.',
+      'src/routes/[[lang]]/contact/+page.svelte and src/routes/contact/+page.svelte give the same URLs (/contact); SvelteKit fails the build on conflicting routes.',
+    ]);
+  });
+
+  it('reads +server verbs, ignores commented-out exports, fallback alone gives ANY', () => {
+    const by = Object.fromEntries(d.apiRoutes.map((r) => [r.route, r.methods.map((m) => m.method)]));
+    assert.deepEqual(by, {
+      '/.well-known/security.txt': ['GET'],
+      '/about': ['GET'],
+      '/api/[[v=version]]/things/[id=integer]/[...rest=path]': ['GET'],
+      '/api/items': ['GET', 'POST'],
+      '/api/items/[id]': ['GET', 'PUT'],
+      '/api/mixed': ['GET'],
+      '/api/proxy/[...rest]': ['ANY'],
+      '/api/upload': ['POST'],
+      '/sitemap.xml': ['GET'],
+    });
+    assert.deepEqual(api('/api/items')?.methods, [
+      { method: 'GET', line: 4 },
+      { method: 'POST', line: 13 },
+    ]);
+    assert.equal(api('/api/proxy/[...rest]')?.methodsDetected, false);
+    assert.deepEqual(api('/api/proxy/[...rest]')?.tags, ['fallback']);
+    assert.deepEqual(api('/api/mixed')?.tags, ['fallback', 'fallback-other-verbs']);
+    assert.equal(api('/api/mixed')?.methodsDetected, true);
+    assert.deepEqual(api('/about')?.tags, ['content-negotiation']);
+    assert.equal(api('/api/items/[id]')?.authHint, true);
+    assert.equal(api('/api/items')?.authHint, false);
+    assert.equal(api('/api/upload')?.upload, true);
+    assert.equal(d.counts.apiOperations, 11);
+  });
+
+  it('hooks, env (static, dynamic, aliased), data layer, caching, client calls and i18n', () => {
+    assert.equal(d.middleware.length, 1);
+    assert.equal(d.middleware[0].file, 'src/hooks.server.ts');
+    const env = Object.fromEntries(d.env.map((e) => [e.name, e.public]));
+    assert.deepEqual(env, {
+      APP_MODE: false,
+      DATABASE_URL: false,
+      PUBLIC_SITE_NAME: true,
+      SESSION_SECRET: false,
+    });
+    assert.deepEqual(d.env.find((e) => e.name === 'SESSION_SECRET')?.uses, [
+      { file: 'src/lib/server/config.ts', line: 3 },
+    ]);
+    assert.deepEqual(d.env.find((e) => e.name === 'APP_MODE')?.uses, [
+      { file: 'src/lib/server/config.ts', line: 4 },
+    ]);
+    assert.deepEqual(d.dataLayer.find((c) => c.kind === 'drizzle')?.detail?.tables, ['items']);
+    assert.ok(d.caching.some((c) => c.kind === 'prerender' && c.count === 3));
+    assert.ok(d.caching.some((c) => c.kind === 'setHeaders-cache-control'));
+    // the apostrophe in Note.svelte markup does not hide the script after it; the HTML comment is not read
+    assert.deepEqual(
+      d.clientApiCalls.map((c) => c.path),
+      ['/api/items', '/api/note'],
+    );
+    assert.equal(d.i18n?.kind, '@inlang/paraglide-sveltekit');
+    assert.equal(d.components.total, 2);
+  });
+
+  it('OpenAPI: [[x]] gives both paths, params carry optional, matcher and catch-all marks', () => {
+    const o = discoveryToOpenApi(d, 'fx') as {
+      paths: Record<string, Record<string, { parameters?: Record<string, unknown>[] }>>;
+    };
+    assert.deepEqual(Object.keys(o.paths), [
+      '/.well-known/security.txt',
+      '/about',
+      '/api/items',
+      '/api/items/{id}',
+      '/api/mixed',
+      '/api/proxy/{rest}',
+      '/api/things/{id}/{rest}',
+      '/api/upload',
+      '/api/{v}/things/{id}/{rest}',
+      '/sitemap.xml',
+    ]);
+    assert.deepEqual(o.paths['/api/{v}/things/{id}/{rest}'].get.parameters, [
+      {
+        name: 'v',
+        in: 'path',
+        required: true,
+        schema: { type: 'string' },
+        'x-rwa-optional': true,
+        'x-rwa-matcher': 'version',
+      },
+      { name: 'id', in: 'path', required: true, schema: { type: 'string' }, 'x-rwa-matcher': 'integer' },
+      {
+        name: 'rest',
+        in: 'path',
+        required: true,
+        schema: { type: 'string' },
+        'x-rwa-catch-all': true,
+        'x-rwa-optional': true,
+        'x-rwa-matcher': 'path',
+      },
+    ]);
+    assert.deepEqual(
+      o.paths['/api/things/{id}/{rest}'].get.parameters?.map((p) => p.name),
+      ['id', 'rest'],
+    );
+    assert.equal((o as Record<string, unknown>)['x-rwa-collisions'], undefined);
+    const r = discoveryToRequests(d);
+    assert.ok(r.entry.requests.some((q) => q.method === 'PUT' && q.path === '/api/items/{{id}}'));
+    assert.ok(r.entry.requests.some((q) => q.path === '/api/things/{{id}}/{{rest}}'));
+    assert.ok(r.entry.requests.every((q) => !q.path.includes('[')));
+    assert.deepEqual(r.vars, ['id', 'rest', 'v']);
+  });
+
+  it('two routes giving one path and verb: the first is kept and the collision is listed', () => {
+    const dup = {
+      ...d,
+      apiRoutes: [api('/api/mixed'), { ...api('/api/mixed'), file: 'other/+server.ts' }],
+    } as Discovery;
+    const o = discoveryToOpenApi(dup) as Record<string, unknown>;
+    assert.deepEqual(o['x-rwa-collisions'], [
+      'GET /api/mixed: src/routes/api/mixed/+server.ts:1 and other/+server.ts:1 (first kept)',
+    ]);
+    assert.equal(discoveryToRequests(dup).skipped.length, 1);
+  });
+
+  it('kit.files.routes moves the routes folder (nested objects too); extensions warn', () => {
+    const c = get('sveltekit-custom-routes');
+    assert.deepEqual(c.framework.routers, ['app/pages']);
+    assert.ok(
+      c.warnings.includes(
+        'svelte.config.js:2 sets extensions: page and layout files with other extensions (mdsvex +page.svx, +page.md) are not read.',
+      ),
+    );
+    assert.deepEqual(
+      c.pages.map((p) => p.file),
+      ['app/pages/+page.svelte'],
+    );
+    assert.deepEqual(
+      c.apiRoutes.map((r) => r.route),
+      ['/hello'],
+    );
+  });
+
+  it('a kit.files.routes that is not a plain string and an mdsvex dependency are warnings', () => {
+    const dir = fs.mkdtempSync(path.join(repo, 'dist', 'sveltekit-'));
+    try {
+      fs.writeFileSync(
+        path.join(dir, 'package.json'),
+        '{"devDependencies":{"@sveltejs/kit":"^2.15.1","mdsvex":"^0.12.0"}}',
+      );
+      fs.writeFileSync(
+        path.join(dir, 'svelte.config.js'),
+        "import path from 'node:path';\n\nexport default {\n  kit: { files: { routes: path.join('src', 'pages') } },\n};\n",
+      );
+      const t = discoverRoutes(dir);
+      assert.deepEqual(t?.framework.routers, ['src/routes']);
+      assert.ok(
+        t?.warnings.includes(
+          'svelte.config.js:4 sets kit.files.routes to a value that is not a plain string; read src/routes instead.',
+        ),
+      );
+      assert.ok(t?.warnings.includes('package.json:1 has mdsvex: +page.svx / +page.md pages are not read.'));
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   });
 });

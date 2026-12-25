@@ -69,9 +69,15 @@ function readIfThere(file: string): unknown {
   }
 }
 
+/** A parameter inside a segment (`user-[id]`, `user-:id`, `user-{id}`). */
+const MID_PARAM = /\[\[[^\]]*\]\]|\[[^\]]*\]|:[A-Za-z_]\w*(?:\([^)]*\))?|\{[^}]*\}/g;
+const segShape = (seg: string): string =>
+  /^(?::.+|\{.+\}|\[.+\]|\$.*|\*)$/.test(seg) ? '{}' : seg.replace(/\?$/, '').replace(MID_PARAM, '{}');
+
 /**
  * A route as a comparable shape: no origin, no hash-router `/#`, no query, every parameter (`:id`, `{id}`, `[id]`,
- * `[...slug]`, `$id`, `*`) as `{}`, no trailing slash.
+ * `[...slug]`, `$id`, `*`) as `{}`, also inside a segment (`user-[id]`, `user-:id` and `user-{id}` give `user-{}`), no
+ * trailing slash.
  */
 export function pathShape(route: string): string {
   let p = route
@@ -80,14 +86,23 @@ export function pathShape(route: string): string {
     .replace(/[?].*$/, '');
   p = p.replace(/^\/?#/, '');
   if (!p.startsWith('/')) p = `/${p}`;
-  p = p
-    .split('/')
-    .map((seg) =>
-      /^(?::.+|\{.+\}|\[.+\]|\$.*|\*)$/.test(seg) ? '{}' : seg.replace(/\?$/, '').replace(/\{[^}]*\}/g, '{}'),
-    )
-    .join('/');
+  p = p.split('/').map(segShape).join('/');
   if (p.length > 1) p = p.replace(/\/+$/, '');
   return p || '/';
+}
+
+/**
+ * The shapes a found route can be listed as: an optional segment (`[[lang]]`, `[[...slug]]`, `:lang?`) may be there or
+ * not, so `/[[lang]]/about` is listed by `/about` or by `/{lang}/about`.
+ */
+function listedAs(route: string): string[] {
+  const segs = route.split('/');
+  const optional = (seg: string) => /^\[\[.+\]\]$|^:\w+(?:\([^)]*\))?\?$/.test(seg);
+  if (segs.length > 12 || !segs.some(optional)) return [pathShape(route)];
+  let out = [''];
+  for (const seg of segs.filter(Boolean))
+    out = out.flatMap((p) => (optional(seg) ? [p, `${p}/${seg}`] : [`${p}/${seg}`]));
+  return [...new Set(out.map((p) => pathShape(p || '/')))];
 }
 
 /**
@@ -96,7 +111,13 @@ export function pathShape(route: string): string {
  * found routes than no base does; the base itself is then the root page.
  */
 export function unlisted(found: string[], listed: string[]): string[] {
-  const shapes = [...new Set(found.map(pathShape))];
+  const forms = new Map<string, string[]>();
+  for (const r of found) {
+    const k = pathShape(r);
+    forms.set(k, [...(forms.get(k) ?? []), ...listedAs(r)]);
+  }
+  const shapes = [...forms.keys()];
+  const hit = (shape: string, set: Set<string>) => (forms.get(shape) ?? [shape]).some((f) => set.has(f));
   const have = [...new Set(listed.map(pathShape))];
   const segs = have.map((d) => d.split('/').filter(Boolean));
   const common: string[] = [];
@@ -105,16 +126,16 @@ export function unlisted(found: string[], listed: string[]): string[] {
   const sets = [''];
   for (let i = 1; i <= common.length; i++) sets.push(`/${common.slice(0, i).join('/')}`);
   let best = new Set(have);
-  let bestHits = shapes.filter((r) => best.has(r)).length;
+  let bestHits = shapes.filter((r) => hit(r, best)).length;
   for (const base of sets.slice(1)) {
     const strip = new Set(have.map((d) => d.slice(base.length) || '/'));
-    const hits = shapes.filter((r) => strip.has(r)).length;
+    const hits = shapes.filter((r) => hit(r, strip)).length;
     if (hits > bestHits) {
       best = strip;
       bestHits = hits;
     }
   }
-  return shapes.filter((r) => !best.has(r));
+  return shapes.filter((r) => !hit(r, best));
 }
 
 /**

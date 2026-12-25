@@ -9,6 +9,7 @@ import { CONFIG_FILE, loadConfig, screenByName } from '../core/config.js';
 import { describeFound, pickStack } from '../core/detect/pick.js';
 import { docsCommand } from '../core/docs/check.js';
 import {
+  ADAPTERS,
   discoverRoutes,
   discoveryToOpenApi,
   discoveryToRequests,
@@ -83,7 +84,7 @@ async function cmdRoutes(values: Values, rest: string[]): Promise<number> {
       c.red(
         stack
           ? `${here.length ? `No route reader for ${describeFound(here)}.` : 'No app in this folder itself.'} Found a readable app in ${stack.dir}: rwa routes ${path.join(rest[0] ?? '.', stack.dir)}`
-          : `rwa routes reads Next.js and React web routes; detected here: ${describeFound(found)}. For other stacks, see rwa detect (routes.files) or pass --framework <id>.`,
+          : `rwa routes reads ${ADAPTERS.map((a) => a.label).join(', ')} routes; detected here: ${describeFound(found)}. For other stacks, see rwa detect (routes.files) or pass --framework <id>.`,
       ),
     );
     return 1;

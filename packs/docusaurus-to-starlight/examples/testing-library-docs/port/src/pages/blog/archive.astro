@@ -4,7 +4,9 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { longDate, posts } from './_posts';
 
 const all = await posts();
-const years = [...new Set(all.map((p) => p.data.date.getUTCFullYear()))];
+// Years oldest first, each year's posts newest first: Docusaurus 2.0.1 groups the newest-first posts with reduceRight
+// (theme-classic BlogArchivePage, listPostsByYears), so its Map holds the oldest year first.
+const years = [...new Set(all.map((p) => p.data.date.getUTCFullYear()))].sort((a, b) => a - b);
 ---
 
 <StarlightPage frontmatter={{ title: 'Archive', description: 'Archive', tableOfContents: false }}>

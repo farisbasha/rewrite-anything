@@ -210,6 +210,135 @@ where the pack was wrong or silent is logged in `PORT-LOG.md`.
 
 ## Amendments
 
-<!-- Empty until the rig and the corpus are committed. Each change after this commit: the UTC date and time the text was
-written, what changed, why, and its predictions. A later edit of an amendment is marked as such. Never change a
-criterion to fit a result. -->
+<!-- Each change after the pre-registration commit is an amendment here, including corrections from review before the
+rig and the corpus: the UTC date and time the text was written, what changed, why, and its predictions. A later edit of
+an amendment is marked as such. -->
+
+Each amendment gives the UTC time its text was written. Never change a criterion to fit a result.
+
+- **Amendment 1, 25 December 2026, 09:18Z (UTC): corrections from review, before the rig and the corpus.** No rig,
+  corpus, scout or port file exists yet, so no run is affected. The review of #1203 checked the four predictions and their
+  citations. What follows replaces the text above where they disagree.
+
+  Predictions:
+  1. Query (the row on `ctx.query`). The limit applies to "1000 or more" pairs before `page` or `_csrf`, not "more than
+     1000". Node's `querystring` keeps the first 1000 pairs, so a key in pair 1001 or later is dropped. A **new predicted
+     difference**: a query string that starts with `?`. In `/??page=2`, Koa's `ctx.querystring` is `?page=2`. Node's
+     `querystring` reads the key `?page`. `URLSearchParams` drops one leading `?` and reads `page`. So home shows page 1 on
+     Koa 2 and page 2 (empty) on Koa 3. And `/users/sign_in??_csrf=<token>` with the token only there answers 403 on Koa 2
+     and 302 on Koa 3. Koa 2's query object has no prototype, while Koa 3's is a plain object whose keys are own
+     properties. kails reads only `page` and `_csrf`, so that part is not reached. The predicted differences are now five.
+  2. Cookie (the row on `cookies` 0.9). Koa 2 answers a quoted session as signed out, with a fresh `kails.sid` and
+     `kails.sid.sig` in `Set-Cookie`. `cookies` 0.8 first sets a deletion of `kails.sid.sig`. `koa-session` then commits
+     the new anonymous session (with the CSRF secret it got), and with `overwrite` its pair replaces that deletion. So
+     `Set-Cookie` shows a new pair, not a deletion. The quoted session is Ada's signed-in one, sent from its own variables
+     `ada_sid` and `ada_sig`. They are captured at Ada's sign-in and never overwritten. Koa 3 then shows her signed in.
+  3. `koa-flash-message` is locked at 0.1.6 (range `^0.1.4`), not 0.1.4.
+  4. `type-is`: Koa 3.3.1 asks `^2.0.1`, which resolves to 2.1.0. That version parses with `content-type` 2 (lenient)
+     and then tests with `media-typer` 1.1. Against `type-is` 1.6.18 (`media-typer` 0.3) they differ only on malformed
+     values. The corpus sends none, so the prediction stays "none".
+
+  Application facts:
+  5. The commit time: the text was written by 08:45Z, and commit ef2413ff is 08:46:04Z.
+  6. Upstream: the last code change by the author is 26 February 2023 ("fix: asset url issue", #110). The three commits of
+     14 March 2026 are Dependabot merges (webpack, vm2, dottie). Koa stays locked at 2.14.1. Strike "upstream keeps its
+     dependencies current".
+  7. Size: 14 routes on 12 paths is right, but the sentence counted `GET /` twice. Strike "plus `GET /` for the list";
+     `/` is already in "home and about (2)".
+  8. The editor entry also builds a bundle (`editor_bundle-<hash>.js` and its CSS; `config/webpack/base.js` has three
+     entries). `txt` is among the served extensions (webpack writes `*.LICENSE.txt` next to the minified bundles), and it
+     keeps `text/plain`. The `.js` prediction covers all three bundles.
+
+  Seed:
+  9. Decision: the two seeded articles are dated 2026-01-01T10:00:00Z, not 2026-12-01. moment rounds days, so with the
+     old date the text "24 days ago" turns into "25 days ago" at 22:00Z. A run that straddled that time would print two
+     texts. Dated a year back, the articles print "a year ago" until about July 2027 on both sides. Their fixed date
+     prints as `2026-01-01 10:00`.
+
+  Corpus (exact counts; 84 requests). A first anonymous request is sent with **no** `Cookie` header:
+  - home 13: `/`, `?page=2`, `?page=abc`, `?page=0`, `?page=-1`, `?page=1000000`, `?page=2&page=3`,
+    `?limit=0&offset=-1` (keys kails never reads), `?page=2` after 999 filler pairs (pair 1000, the same on both),
+    `?page=2` after 1000 filler pairs, `/??page=2`, `Accept: application/json`, `HEAD /`.
+  - about 1.
+  - articles-anon 7, as listed above.
+  - http 14: `/favicon.png`; the application, articles and editor JS bundles; the application and editor CSS; the
+    manifest; `/404.html`; an unknown page; `OPTIONS /articles/1`; `DELETE /articles/1` without a token; malformed JSON;
+    `/%E0%A4%A`; a form over 56 kB. The bundle paths are captured from the pages.
+  - sign-in 17:
+    - the form (session and token captured);
+    - no token; a wrong token; no password; a wrong password;
+    - five hand-written field cases on a JSON body that carries the token: `email` missing, `null`, a number, empty, and
+      300 characters (they re-render the form with a warning or without one);
+    - the token only in the query; the token after 1000 filler pairs; `??_csrf=`; a JSON body with the right password;
+    - the form with the right password as Ada (302; `ada_sid` and `ada_sig` captured here, never overwritten);
+    - the form while signed in; `/` signed in with the flash.
+  - users 4, as listed above. The signed-in logout uses a session other than Ada's captured one.
+  - access 5: a garbage `kails.sid` on `/articles/new`; `kails.sid` without a signature; Ada's session in quotes on
+    `/articles/new` and on `/users`; a garbage cookie on `/passwords/edit`.
+  - articles 16: Ada's re-sign-in (form and post: a fresh session after the users and access groups); the form; create
+    without a title; a title over 100 characters; create; show it signed out, then as Ada; edit; update by `_method=put`;
+    update by `PUT`; update without a description; Ben's sign-in (form and post); Ben edits Ada's article (redirect);
+    `PUT /articles/999` (redirect).
+  - passwords 7: signed out, edit (302); as Ben: edit; a wrong old password; a confirmation that does not match; a good
+    change; Ben's re-sign-in with the new password (form and post).
+
+  Probes:
+  - Kinds unchanged. The reasons are corrected.
+    - `field-*` drafts come only from a first request whose body is parseable JSON. Every endpoint's first post here is
+      a form, so the kind would make no probe.
+    - `pagination` drafts from the first request's own pagination keys (`src/modes/api/corpus/probes.ts`, line 105,
+      includes `page`). Each GET endpoint is first requested here without a query, so the kind would draft `limit` and
+      `offset`, which kails never reads. The hand-written home requests cover `page`.
+  - Decision: the field and limit cases are hand-written corpus requests (above). Each has its `match:` captures, and the
+    config has no CSRF normaliser.
+  - Disclosed: `auth-garbage` keeps `kails.sid` and replaces the signature. So it tests the signature check, not an
+    unknown session.
+
+  Captures (what is captured and why). The captured-value normaliser masks every captured value wherever it appears.
+  - Values a later request sends: the session pair, `ada_sid`/`ada_sig`, the forms' CSRF tokens, the created article's
+    id, and the bundle paths.
+  - Each page's `csrf-token` meta, whether or not a later request sends it. Every page carries a fresh random token that
+    no two runs share. On a page whose token no later request sends, the capture is there only to remove the token. This
+    is a capture working as a mask, and it is stated here as such.
+  - The bundle names are masked in the pages through their captures. The bundles' bytes are compared in their own
+    requests.
+
+  Port, scouts, defects:
+  - Port criterion: the port changes code only where Koa 3 fails or answers differently. It keeps Koa 2's answers for the
+    redirect body, the `.js` type, the query (the pair limit and the leading `?`) and the quoted cookie. `PORT-LOG.md`
+    records the `yarn.lock` diff with the reason for each changed entry.
+  - It also records the run id and UTC time of each scout and of the port's first hosted run, and it marks every change
+    made after a scout was read.
+  - The Node 22 image is pinned to an exact tag and digest in the rig commit.
+  - Scout `koa3/scout-bump`, wording completed. Predicted differences:
+    1. The body of every redirect answered through the HTML branch: the corpus redirects in the list of
+       `redirect-body-koa3` below, and the auth and `unknown-id` (`-1`) probes of login-protected endpoints.
+    2. The type of the three JS bundles.
+    3. The query requests: home's 1000-pair and `??` requests (page 2 on Koa 3), and sign-in's 1000-pair and `??` tokens
+       (302 on Koa 3, 403 on Koa 2).
+    4. The two quoted-cookie requests (Ada signed in on Koa 3, signed out with a fresh pair on Koa 2).
+    No other difference.
+  - Planted defects: 8, of which 7 are expected caught and 1 is an expected miss.
+    - `redirect-body-koa3`, expected catches completed:
+      - articles-anon: missing-article, new-html;
+      - sign-in: the signed-in form, every successful sign-in (query, JSON, form, Ada's and Ben's);
+      - users: both logouts;
+      - access: the garbage, unsigned and (on Koa 2) quoted cookies on `/articles/new`, the garbage cookie on
+        `/passwords/edit`;
+      - articles: create, both updates, Ben's edit of Ada's article, `PUT /articles/999`;
+      - passwords: signed-out edit and the three redirects of the update;
+      - probes: the `unknown-id` `-1` probes and the auth probes of login-protected endpoints.
+    - `js-type-koa3` and `js-type-no-charset` also expect http/editor-bundle.
+    - `query-no-pair-limit` expects the two 1000-pair requests and the two `??` requests.
+    - New: `query-leading-question-mark`. The port's query restoration keeps the 1000-pair limit but drops a leading
+      `?`, as `URLSearchParams` does. Expected caught by home/double-question-mark and sign-in/double-question-mark-token.
+  - Feasibility:
+    - The port's redirect restoration inlines its own HTML escape, so `redirect-not-escaped` removes it in one file.
+    - The port sets the `.js` type with `ctx.type`, so Koa adds the charset. `js-type-no-charset` sets the header
+      directly.
+    - Four defects (`redirect-body-koa3`, `js-type-koa3`, `query-no-pair-limit`, `quoted-cookie-accepted`) are subsets
+      of `koa3/scout-bump`: the scout already shows what each one undoes.
+  - No planted defect covers a row marked "none". Those rows rest on the rules and the source only.
+
+  Not compared, added: `articles.created_at` and `updated_at` (clock values) stay out of the table comparison. The
+  created article's answers are compared through its captured id.

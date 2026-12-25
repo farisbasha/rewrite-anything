@@ -1,0 +1,59 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "flutter-to-swiftui",
+  "kind": "prove",
+  "mode": "app",
+  "surface": "ios",
+  "recorded": "2026-12-25T01:49:25.645Z",
+  "result": "pass",
+  "run": {
+    "id": "51697873432",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/51697873432",
+    "workflow": "iOS proof (hosted macOS)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "90908fa8ca5dd2dc20d7b260044ea1f030786321"
+  },
+  "port": {
+    "sha": "90908fa8ca5dd2dc20d7b260044ea1f030786321",
+    "tree": "d20ba3b8434e9540eb95a8764bb0d93617a035c8",
+    "pr": 1181
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "0cf1052dacf7cc15900dca59ded1fb2c7f8410e9a08831844c82b40549b226f6",
+    "verdict": "pass",
+    "generated": "2026-12-25 01:47"
+  },
+  "stack": [
+    {
+      "id": "flutter",
+      "version": "3.50.3"
+    },
+    {
+      "id": "swift",
+      "version": "6.3.3"
+    },
+    {
+      "id": "ios",
+      "version": "26.5"
+    },
+    {
+      "id": "xcode",
+      "version": "Xcode 26.6"
+    },
+    {
+      "id": "runner",
+      "version": "macos26 20261215.0569.1"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:0cf1052dacf7cc15900dca59ded1fb2c7f8410e9a08831844c82b40549b226f6"
+  },
+  "waivers": 1,
+  "isolation": "shared-user"
+}

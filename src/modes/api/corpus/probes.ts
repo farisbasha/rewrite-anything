@@ -102,6 +102,28 @@ function parseBody(r: CorpusRequest): J | undefined {
   }
 }
 
+/** An auth scheme (RFC 9110 `token`, so `AWS4-HMAC-SHA256` too) followed by a space. */
+const SCHEME = /^([!#$%&'*+.^_`|~0-9A-Za-z-]+) /;
+
+/**
+ * Every cookie chunk is garbled in place: a `name=value` pair keeps its trimmed name and gets a malformed
+ * value; a chunk with no name (no `=`) is replaced by the malformed value. The probe keeps the shape of the
+ * browser's cookie and only the credentials are wrong. Splitting on a space took the first pair for a scheme
+ * (#1206). Limit: a cookie that is one `{{var}}` is sent as one nameless value, because its names are only
+ * known after substitution.
+ */
+function garbledCookie(value: string): string {
+  const chunks = value
+    .split(';')
+    .map((c) => c.trim())
+    .filter(Boolean)
+    .map((c) => {
+      const i = c.indexOf('=');
+      return i > 0 && c.slice(0, i).trim() ? `${c.slice(0, i).trim()}=abc.def.ghi` : 'abc.def.ghi';
+    });
+  return chunks.length ? chunks.join('; ') : 'abc.def.ghi';
+}
+
 const PAGINATION = /^(limit|offset|page|per_?page|page_?size|size|skip|take|count)$/i;
 
 function hasAuth(r: CorpusRequest, authHeaders: string[]): [string, string] | undefined {
@@ -130,22 +152,27 @@ function draftsFor(r: CorpusRequest, authHeaders: string[], wanted: Set<string>)
   const auth = hasAuth(r, authHeaders);
   if (auth) {
     const [name, value] = auth;
-    const scheme = value.includes(' ') ? value.split(' ')[0] : '';
+    const isCookie = name.toLowerCase() === 'cookie';
+    const scheme = isCookie ? undefined : SCHEME.exec(value)?.[1];
+    const other = scheme?.toLowerCase() === 'bearer' ? 'Token' : 'Bearer';
     const without = { ...r.headers };
     delete without[name];
     add({ kind: 'auth-missing', detail: `no ${name} header`, headers: without });
     add({
       kind: 'auth-garbage',
       detail: `${name} is a malformed token`,
-      headers: { ...r.headers, [name]: `${scheme ? `${scheme} ` : ''}abc.def.ghi` },
+      headers: {
+        ...r.headers,
+        [name]: isCookie ? garbledCookie(value) : `${scheme ? `${scheme} ` : ''}abc.def.ghi`,
+      },
     });
-    // only a value that starts with a scheme word has one to swap: a cookie or a bare token would come back
+    // only a value that starts with a scheme has one to swap: a cookie or a bare token would come back
     // unchanged, a repeat of the request that takes a capped slot and says something was sent that was not
-    if (name.toLowerCase() !== 'cookie' && /^\w+ /.test(value))
+    if (scheme)
       add({
         kind: 'auth-wrong-scheme',
-        detail: `${name} uses the scheme ${scheme === 'Bearer' ? 'Token' : 'Bearer'}`,
-        headers: { ...r.headers, [name]: value.replace(/^\w+ /, scheme === 'Bearer' ? 'Token ' : 'Bearer ') },
+        detail: `${name} uses the scheme ${other}`,
+        headers: { ...r.headers, [name]: value.replace(SCHEME, `${other} `) },
       });
   }
   const j = parseBody(r);

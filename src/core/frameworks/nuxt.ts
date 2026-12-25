@@ -162,11 +162,7 @@ function scriptRanges(s: Src): [number, number][] {
 const inScript = (ranges: [number, number][], i: number) => ranges.some(([a, b]) => i >= a && i < b);
 
 type Literal =
-  | { kind: 'string'; value: string }
-  | { kind: 'true' }
-  | { kind: 'false' }
-  | { kind: 'other' }
-  | undefined;
+  { kind: 'string'; value: string } | { kind: 'true' } | { kind: 'false' } | { kind: 'other' } | undefined;
 
 /**
  * Value of a top-level `key:` inside an object literal body, read only when it is a plain literal. `at` is the key,

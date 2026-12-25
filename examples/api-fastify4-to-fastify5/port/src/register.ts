@@ -11,14 +11,7 @@ export default async (fastify) => {
   }
 
   return await fastify
-    .register(import('@fastify/helmet'), {
-      global: true,
-      contentSecurityPolicy: false,
-      // @fastify/helmet 13 runs helmet 8 (fastify4-to-fastify5/plugins.03): helmet 7 turned the embedder policy off by
-      // default and helmet 8 raised the HSTS max-age to 365 days. These are helmet 6's defaults, as Fastify 4 sent them.
-      crossOriginEmbedderPolicy: true,
-      strictTransportSecurity: { maxAge: 15552000, includeSubDomains: true },
-    })
+    .register(import('@fastify/helmet'), { global: true, contentSecurityPolicy: false })
     .register(import('@fastify/cookie'))
     .register(import('@fastify/rate-limit'), rateLimitOptions)
     .register(import('fastify-xml-body-parser'))

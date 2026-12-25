@@ -86,68 +86,9 @@ const connectToSqlite = async () => {
 }
 
 const setupStaticFiles = (app: FastifyInstance, publicDir: string) => {
-  // Its own scope, so the error handler below sees only the static routes (@fastify/static 11 hands a route's errors
-  // to the error handler of the scope it was registered in).
-  app.register(async (scope) => {
-    // fastify4-to-fastify5/plugins.08: @fastify/static 11 answers 403 FST_STATIC_FORBIDDEN_PATH to a non-canonical
-    // path (`//`, `.` segments) before looking for a file; version 7 found no file and the not-found handler
-    // answered. The guard stays (no file is served through such a path); the answer is the not-found handler's again.
-    scope.setErrorHandler((error, _request, reply) => {
-      if ((error as { code?: string }).code === 'FST_STATIC_FORBIDDEN_PATH') return reply.callNotFound()
-      throw error
-    })
-    await scope.register(fastifyStatic, {
-      root: publicDir,
-      prefix: '',
-      // @fastify/static 11 (fastify4-to-fastify5/plugins.04) ignores dot folders by default; version 7 served them
-      // (`.well-known/`).
-      dotfiles: 'allow',
-    })
-  })
-}
-
-/**
- * Fastify 5 changed three answers about request bodies that the clients of this server rely on; this keeps Fastify 4's.
- * - fastify4-to-fastify5/request.02: a DELETE (or OPTIONS) with `Content-Type: application/json` and neither
- *   `Content-Length` nor `Transfer-Encoding` reached the handler with no body on Fastify 4 (lib/handleRequest.js of
- *   4.29.1); Fastify 5 runs the parser and answers 400 FST_ERR_CTP_EMPTY_JSON_BODY.
- * - fastify4-to-fastify5/request.07: malformed JSON answered 400 with the parser's own message on Fastify 4
- *   (lib/contentTypeParser.js of 4.29.1); Fastify 5 answers FST_ERR_CTP_INVALID_JSON_BODY with a fixed message.
- *   Fastify's own default parser still runs on valid JSON, so the prototype poisoning checks stay.
- * - fastify4-to-fastify5/request.08: the 415 message named the content type ("Unsupported Media Type: %s" in
- *   lib/errors.js of 4.29.1); Fastify 5 drops it.
- */
-const keepFastify4BodyAnswers = (app: FastifyInstance) => {
-  const fastifyJson = app.getDefaultJsonParser('error', 'error')
-  app.removeContentTypeParser('application/json')
-  app.addContentTypeParser('application/json', { parseAs: 'string' }, (request, body, done) => {
-    const text = body as string
-    const headers = request.headers
-    if (
-      text.length === 0 &&
-      (request.method === 'DELETE' || request.method === 'OPTIONS') &&
-      headers['content-length'] === undefined &&
-      headers['transfer-encoding'] === undefined
-    ) {
-      done(null, undefined)
-      return
-    }
-    if (text.length > 0) {
-      try {
-        // secure-json-parse (Fastify's parser on both majors) drops a leading byte order mark before JSON.parse.
-        JSON.parse(text.charCodeAt(0) === 0xfeff ? text.slice(1) : text)
-      } catch (err) {
-        ;(err as { statusCode?: number }).statusCode = 400
-        done(err as Error, undefined)
-        return
-      }
-    }
-    fastifyJson(request, text, done)
-  })
-  app.addHook('onError', async (request, _reply, error) => {
-    if ((error as { code?: string }).code === 'FST_ERR_CTP_INVALID_MEDIA_TYPE' && request.headers['content-type']) {
-      error.message = `Unsupported Media Type: ${request.headers['content-type']}`
-    }
+  app.register(fastifyStatic, {
+    root: publicDir,
+    prefix: '',
   })
 }
 
@@ -196,10 +137,7 @@ export const createApp = async (options: ServerRuntimeOptions = {}) => {
 
   appPromise = (async () => {
     const runtimeOptions = applyRuntimeOptions(options)
-    // Fastify 5 (fastify4-to-fastify5/request.01): useSemicolonDelimiter defaults to false, so `/api/x;a=1` would no longer
-    // route to `/api/x` with the query `a=1` as it did on Fastify 4.
-    const app = Fastify({ logger: true, useSemicolonDelimiter: true })
-    keepFastify4BodyAnswers(app)
+    const app = Fastify({ logger: true })
     const { registerPlugins, routes } = await loadServerModules()
 
     await connectToSqlite()

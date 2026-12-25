@@ -106,16 +106,22 @@ function parseBody(r: CorpusRequest): J | undefined {
 const SCHEME = /^([!#$%&'*+.^_`|~0-9A-Za-z-]+) /;
 
 /**
- * Every cookie pair keeps its name and gets a malformed value: the probe keeps the shape of the browser's
- * cookie and only the credentials are wrong. Splitting on a space took the first pair for a scheme (#1206).
+ * Every cookie chunk is garbled in place: a `name=value` pair keeps its trimmed name and gets a malformed
+ * value; a chunk with no name (no `=`) is replaced by the malformed value. The probe keeps the shape of the
+ * browser's cookie and only the credentials are wrong. Splitting on a space took the first pair for a scheme
+ * (#1206). Limit: a cookie that is one `{{var}}` is sent as one nameless value, because its names are only
+ * known after substitution.
  */
 function garbledCookie(value: string): string {
-  const pairs = value
+  const chunks = value
     .split(';')
-    .map((p) => p.trim())
-    .filter((p) => p.includes('='))
-    .map((p) => `${p.slice(0, p.indexOf('='))}=abc.def.ghi`);
-  return pairs.length ? pairs.join('; ') : 'abc.def.ghi';
+    .map((c) => c.trim())
+    .filter(Boolean)
+    .map((c) => {
+      const i = c.indexOf('=');
+      return i > 0 && c.slice(0, i).trim() ? `${c.slice(0, i).trim()}=abc.def.ghi` : 'abc.def.ghi';
+    });
+  return chunks.length ? chunks.join('; ') : 'abc.def.ghi';
 }
 
 const PAGINATION = /^(limit|offset|page|per_?page|page_?size|size|skip|take|count)$/i;

@@ -1,0 +1,49 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "fastify4-to-fastify5",
+  "original": {
+    "repo": "https://github.com/nicejade/wealth-tracker",
+    "sha": "a362316dd23014db1a24672916b060a18ac40922"
+  },
+  "kind": "prove",
+  "mode": "api",
+  "surface": "api",
+  "recorded": "2026-12-25T11:24:32.563Z",
+  "result": "pass",
+  "run": {
+    "id": "51776810431",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/51776810431",
+    "workflow": "API proof (hosted)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "7d94710e4cdf7e66b7f41fcfe3710ca1117a3eb5"
+  },
+  "port": {
+    "sha": "7d94710e4cdf7e66b7f41fcfe3710ca1117a3eb5",
+    "tree": "05a589b5c38e253eb07cc3fce2c8ee09281b4d7f"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "a78043f697e8fd9bb696ff31c4029a92d59adfb62b00c2ebaebe6407ea3bec9c",
+    "verdict": "pass",
+    "generated": "2026-12-25T11:23:43.082Z"
+  },
+  "stack": [
+    {
+      "id": "node",
+      "version": "22.24.0"
+    },
+    {
+      "id": "fastify",
+      "version": "5.12.10"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:a78043f697e8fd9bb696ff31c4029a92d59adfb62b00c2ebaebe6407ea3bec9c"
+  },
+  "waivers": 0
+}

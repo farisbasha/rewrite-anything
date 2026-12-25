@@ -1,6 +1,6 @@
 # Framework discovery: `rwa routes` and `rwa assess` for web apps
 
-`rwa routes` reads a Next.js, SvelteKit or React web project (`rwa assess` covers Next.js and React web) and lists what is in it: pages, API routes
+`rwa routes` reads a Next.js, Nuxt, SvelteKit or React web project (`rwa assess` covers Next.js and React web) and lists what is in it: pages, API routes
 (per HTTP verb), server actions, middleware, data layer, auth, caching, environment variables and uploads.
 Everything is **static analysis**: files are read, nothing is installed, built or run, and no project code
 is executed. Every item carries `file:line` evidence, and the output is deterministic (sorted, relative
@@ -12,7 +12,7 @@ rwa routes [dir]                                  the discovery as text
 rwa routes [dir] --json                           the full discovery (schema rewrite-anything/routes@0)
 rwa routes [dir] --openapi                        OpenAPI 3.0 skeleton of the API routes
 rwa routes [dir] --requests                       a { "kind": "requests" } corpus entry for API mode
-rwa routes [dir] --framework nextjs|sveltekit|react-web   skip auto-detection
+rwa routes [dir] --framework nextjs|nuxt|sveltekit|react-web   skip auto-detection
 ```
 
 ## What is detected
@@ -50,6 +50,32 @@ one without (`/[[lang]]/about` is `/{lang}/about` and `/about`; up to 4 optional
 path. OpenAPI extensions: `x-rwa-source` (file:line), path params `x-rwa-catch-all`, `x-rwa-optional`, `x-rwa-matcher`,
 operations `x-rwa-methods-unknown`, `x-rwa-auth-hint`, `x-rwa-tags`, and a top-level `x-rwa-collisions` list when two
 routes give the same path and verb (the first is kept; `--requests` skips the second and says so).
+
+### Nuxt 3 and 4 (`nuxt`)
+
+Detected from `nuxt` (major 3 or later) or `nuxt3` in `package.json`; Nuxt 2 stays with the `nuxt2` detector and is
+not read (`--framework nuxt` on a Nuxt 2 app lists nothing and says so). Folders: `pages/` (or `app/pages/` in the Nuxt 4 layout, or a plain-string `srcDir`), `server/` (or
+`<srcDir>/server`). Both folders are read in full (`.well-known`, `build`, `e2e` are URLs there), minus what Nuxt
+ignores by default: `*.test.*`, `*.spec.*`, `*.stories.*`, `*.d.ts`, folders such as `.output` and `.vercel`, and its
+`ignorePrefix` rule `-*.*`: a file or folder whose name starts with `-` and has a dot (`-draft.vue`, `-wip.get.ts`). A
+`-partials/` folder has no dot, so its pages are URLs.
+
+| | What is read |
+| --- | --- |
+| Pages | `pages/**/*.vue` (`.tsx`, `.jsx` too); `index` is the folder route; `[id]`, `[...slug]` (`optional-catch-all`: Vue Router's `/:slug(.*)*` also matches zero segments), `[[opt]]` (`optional`; the exports give the path with and without it), mixed segments (`user-[id]`); `(group)` folders dropped; `-*.*` names ignored (see above); `x.client.vue` gives `client` and tag `client-only`, `x.server.vue` tag `server-component` |
+| Nesting | `users.vue` next to `users/` wraps its children (listed in their `layouts`); with a `users/index.vue` the index is the `/users` page, without one `users.vue` is |
+| Layouts | `app.vue`, then `layouts/default.vue` or the literal `definePageMeta({ layout: 'x' })` (`layout: false` gives tag `no-layout`), then parent pages. Layout names are Nuxt's: kebab-case, folders joined (`layouts/desktop/Wide.vue` is `desktop-wide`); a named layout with no file is a warning and tag `layout-unknown` |
+| definePageMeta | literal `path` replaces the file route (vue-router syntax, `:id`, `:lang?`, `:rest(.*)*`; tag `custom-path`); a literal `alias` (string or array) lists the same page at each other path (tag `alias`); `redirect` gives tag `redirect`. A `path`, `layout`, `alias` or `redirect` that is not a literal is a **warning** with `file:line`; the file route is kept and no layout is listed (tag `layout-unknown`): never a guess |
+| Rendering | `ssr` by default; top-level `ssr: false` makes every page `client`. Literal `routeRules` in `nuxt.config` (`prerender: true` gives `ssg`, `ssr: false` gives `client`; patterns: exact, `*` or `:x` for one segment, `/x/**` for x and below) are merged the way Nitro does: every matching rule counts, and each key comes from the most specific rule that sets it. A top-level `ssr`, or a rule's `ssr` / `prerender`, that is not a literal is a warning with its line and the pages it applies to get rendering `unknown`. Without `pages/` (or with `pages: false`) `app.vue` renders every URL and is listed as `/` (tag `app-vue-only`) |
+| Data | `dataFns`: `useFetch`, `useAsyncData`, `useLazyFetch`, `useLazyAsyncData`, `$fetch` called in the page's `<script>` |
+| API | `server/api/**` (under `/api`) and `server/routes/**` (no prefix); the verb comes from Nitro's lowercase file suffix (`users.get.ts`, `[id].delete.ts`; `users.GET.ts` is the route `/users.GET`). An environment suffix after it (`.dev`, `.prod`, `.prerender`) is dropped from the route and gives tag `env-dev` and so on; `x.get.dev.ts` and `x.get.prod.ts` are not a duplicate. A file with no verb suffix reads `assertMethod` (the one call that restricts the verbs); otherwise it is `ANY` (`methodsDetected: false`), with tag `method-branches` when it branches on `isMethod` / `event.method` (it still answers every verb). A bare `[...]` is a catch-all param named `_` (server catch-alls stay `catch-all`). One entry per file, so `users.get.ts` and `users.post.ts` are two entries for one route; the OpenAPI export merges them |
+| Cross-cutting | the shared scanners plus `requireUserSession`/`getUserSession` and `authorization` headers as auth hints, `readMultipartFormData` as upload, `defineCachedEventHandler` (tag `cached`), `useFetch('/x')` client calls, `NUXT_PUBLIC_*` as public env, `@nuxtjs/i18n` |
+| Server side | `server/middleware/*` is listed as middleware (every request, matcher empty) |
+| Warnings | two page files with the same route shape (`posts/[id].vue` and `posts/[slug].vue`); the same verb, route and environment from two server files; non-literal `definePageMeta`, `ssr` and `routeRules` values; a routeRules entry that is not a quoted pattern; a named layout with no file; `extends` in `nuxt.config` and a `layers/` folder (their pages, layouts and server routes are not read); `pages: false` and an `app.vue` without pages; a `pages:extend` hook |
+
+Not read (out of scope): modules, layers (a warning says they are there), route middleware, Nitro plugins, routes added
+in a `pages:extend` hook (a warning says the hook is there), `server/routes` with `.d.ts`, and `nitro.prerender.routes`. `rwa assess` has no Nuxt
+rewrite paths yet.
 
 `rwa assess` turns that into:
 

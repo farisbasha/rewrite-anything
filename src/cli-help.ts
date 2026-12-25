@@ -76,7 +76,7 @@ Usage
                                           zero-build portability card: framework, size, risks, effort, packs
   rwa routes [dir] [--json|--openapi|--requests] [--framework <id>]
                                           pages, API routes (per verb), server actions, middleware, data layer, auth
-                                          for Next.js, SvelteKit, React web; --openapi / --requests feed the API corpus
+                                          for Next.js, Nuxt, SvelteKit, React web; --openapi / --requests: API corpus
   rwa doctor [--device <name|udid>]       check Xcode, simulator, Maestro, ffmpeg
              [--platform android]               Android: adb and a connected device
   rwa inventory [dir] [--out <dir>]       routes, deep links, native modules, port order

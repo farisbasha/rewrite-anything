@@ -1,0 +1,40 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "docusaurus-to-starlight",
+  "original": {
+    "repo": "https://github.com/testing-library/testing-library-docs",
+    "sha": "1f73e6ed196041116d5b924a375651c3c0344c5f"
+  },
+  "kind": "prove",
+  "mode": "api",
+  "surface": "api",
+  "recorded": "2026-12-25T00:32:58.847Z",
+  "result": "fail",
+  "run": {
+    "id": "51694156937",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/51694156937",
+    "workflow": "API proof (hosted)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "8094d50ef7e73f2f29f9f2ffac8c3e6ca0368620"
+  },
+  "port": {
+    "sha": "8094d50ef7e73f2f29f9f2ffac8c3e6ca0368620",
+    "tree": "6049a379ed42fe004cd9ef22c63b8ffcd47f82b5"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "ffc144e6455f66c0780ff2592008678064069f7ab3c8ccb196aa768a6efa0acd",
+    "verdict": "fail",
+    "generated": "2026-12-25T00:32:13.035Z"
+  },
+  "stack": [],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:ffc144e6455f66c0780ff2592008678064069f7ab3c8ccb196aa768a6efa0acd"
+  },
+  "waivers": 0
+}

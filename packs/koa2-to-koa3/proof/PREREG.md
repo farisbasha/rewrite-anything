@@ -342,3 +342,14 @@ Each amendment gives the UTC time its text was written. Never change a criterion
 
   Not compared, added: `articles.created_at` and `updated_at` (clock values) stay out of the table comparison. The
   created article's answers are compared through its captured id.
+
+  Added 25 December 2026, 09:21Z (UTC): corrections from review, round 2. They replace the matching text of this amendment.
+  - The `field-*` reason: every endpoint's first post here is a form, except `POST /users/sign_in`, whose first request
+    is http's malformed JSON; it does not parse, so the kind would make no probe.
+  - The field case with `email` as a number: expected 500 (a PostgreSQL varchar = integer error), the same on both
+    sides. Each field case's `expectStatus` is set from the original's answer.
+  - The capture list is closed: no other value is captured. A new capture is an amendment that names the value, as a
+    mask would be.
+  - Not compared, by choice: `articles.created_at` and `updated_at` (clock values) stay out of the table comparison. A
+    timestamp treatment would check their presence and shape, and Koa 3 does not write them. The only check on the created
+    article's time is the show page's relative time.

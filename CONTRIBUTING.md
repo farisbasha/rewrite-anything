@@ -231,7 +231,7 @@ listed in [PACKS.md](PACKS.md).
 | `packs/` | Community packs. `packs/expo-to-swiftui/` is the gold pack to copy. |
 | `templates/` | What `rwa new pack` and `rwa new profile` copy. |
 | `docs/packs/` | Pack style guide and the step-by-step guide. |
-| `src/core/frameworks/` | Framework adapters: static route discovery for `rwa routes` and `rwa assess` (Next.js, React web). How to add one: [docs/assess-frameworks.md](docs/assess-frameworks.md). |
+| `src/core/frameworks/` | Framework adapters: static route discovery for `rwa routes` and `rwa assess` (Next.js, React web, SvelteKit, Nuxt). How to add one: [docs/assess-frameworks.md](docs/assess-frameworks.md). |
 | `src/modes/api/{corpus,db,sinks}/registry.ts` | API-mode registries: one line adds a corpus importer, database adapter or sink. Guide: [docs/contributing/adapters.md](docs/contributing/adapters.md). |
 | `examples/adapters/` | Tiny command adapters (importer, database adapter, sink), MIT, proven by `rwa conformance`. |
 | `PACKS.md` | Short page about packs. The catalog itself is generated (`rwa pack catalog`), never committed. |

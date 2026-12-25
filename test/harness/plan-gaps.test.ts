@@ -59,6 +59,10 @@ describe('route shapes', () => {
     assert.equal(pathShape('/user-[group]-[id]'), '/user-{}-{}');
     assert.equal(pathShape('/user-:group-:id'), '/user-{}-{}');
     assert.equal(pathShape('/u/user-{id}.json'), '/u/user-{}.json');
+    // a `:word` after a letter or digit is literal text (Google-style custom methods), so these stay apart
+    assert.equal(pathShape('/v1/items:batchGet'), '/v1/items:batchGet');
+    const custom = unlisted(['/v1/items:batchGet', '/v1/items:batchDelete'], ['/v1/items:batchGet']);
+    assert.deepEqual(custom, ['/v1/items:batchDelete']);
     assert.deepEqual(unlisted(['/[[lang]]/contact', '/user-[id]'], ['/contact', '/user-{id}']), []);
     assert.deepEqual(unlisted(['/[[lang]]/contact', '/docs/[[...slug]]'], ['/{lang}/contact', '/docs']), []);
     assert.deepEqual(unlisted(['/[[lang]]/contact', '/about'], ['/contact']), ['/about']);

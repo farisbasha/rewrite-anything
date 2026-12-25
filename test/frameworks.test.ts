@@ -1125,6 +1125,9 @@ describe('Nuxt 4 layout: app/, layers, merged route rules, aliases, env suffixes
   it('reads app/pages and the root server/ folder', () => {
     assert.equal(d.framework.version, '4.1.3');
     assert.deepEqual(d.framework.routers, ['app/pages', 'server']);
+    // Nuxt 4's serverDir is <rootDir>/server: app/server is not read, and a warning says so
+    assert.ok(d.warnings.includes('app/server/ is not read: Nuxt 4 uses server/ for server routes.'));
+    assert.ok(!d.apiRoutes.some((r) => r.route === '/api/stray'));
     const routes = d.pages.map((p) => p.route).sort();
     assert.deepEqual(routes, [
       '/',
@@ -1153,6 +1156,10 @@ describe('Nuxt 4 layout: app/, layers, merged route rules, aliases, env suffixes
         'nuxt.config.ts:8 a routeRules entry is not a quoted pattern with an object; its rules are not read.',
       ),
     );
+    // shapes the reader does not match: one warning each, and they change no page
+    const shape = 'has a pattern shape this reader does not match; its rules are not applied to any page.';
+    assert.ok(d.warnings.includes(`nuxt.config.ts:9 routeRules '/:lang/**' ${shape}`));
+    assert.ok(d.warnings.includes(`nuxt.config.ts:10 routeRules '/docs/**/raw' ${shape}`));
   });
 
   it('definePageMeta: alias pages, nested layout names, a missing layout and a redirect', () => {

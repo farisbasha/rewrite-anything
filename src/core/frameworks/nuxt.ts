@@ -297,6 +297,12 @@ function readRouteRules(s: Src, open: number, end: number, warnings: string[]): 
     }
     const ruleOpen = at + km[0].length - 1;
     const ruleEnd = matchBracket(t, ruleOpen);
+    if (!ruleShapeRead(km[2])) {
+      warnings.push(
+        `${s.rel}:${s.lineAt(at)} routeRules '${km[2]}' has a pattern shape this reader does not match; its rules are not applied to any page.`,
+      );
+      continue;
+    }
     const rule: RouteRule = { pattern: km[2], line: s.lineAt(at) };
     for (const key of ['prerender', 'ssr'] as const) {
       const v = literalKey(t, ruleOpen, ruleEnd < 0 ? b : ruleEnd, key);
@@ -309,6 +315,18 @@ function readRouteRules(s: Src, open: number, end: number, warnings: string[]): 
     rules.push(rule);
   }
   return rules;
+}
+
+/**
+ * Whether ruleMatches models a pattern: literal, `*` and `:x` segments, optionally ending in `/**`. Others
+ * (`/:lang/**`, `**` in the middle, `foo*` inside a segment) are matched by radix3 in ways not modeled here.
+ */
+function ruleShapeRead(pattern: string): boolean {
+  const wild = pattern.endsWith('/**');
+  const segs = (wild ? pattern.slice(0, -3) : pattern).split('/').slice(1);
+  const plain = (x: string) => !/[*:]/.test(x);
+  if (wild) return segs.every(plain);
+  return segs.every((x) => x === '*' || /^:\w+$/.test(x) || plain(x));
 }
 
 /** Whether a route rule pattern applies to a route: exact, `*` / `:x` for one segment, `/x/**` for x and below it. */
@@ -397,7 +415,12 @@ export const nuxt: FrameworkAdapter = {
       (isDir(path.join(root, 'app/pages')) || fs.existsSync(path.join(root, 'app/app.vue')) ? 'app' : '');
     const join = (...p: string[]) => p.filter(Boolean).join('/');
     const pagesDir = join(srcDir, 'pages');
-    const serverDir = [join(srcDir, 'server'), 'server'].find((x) => isDir(path.join(root, x))) ?? 'server';
+    // Nuxt 4 resolves serverDir from the root (`<rootDir>/server`), Nuxt 3 from srcDir
+    const major = Number(/^\d+/.exec(det?.version ?? '')?.[0] ?? 0);
+    const nuxt4 = major >= 4 || (!cfg.srcDir && srcDir === 'app');
+    const serverDirs = nuxt4 ? ['server', join(srcDir, 'server')] : [join(srcDir, 'server'), 'server'];
+    const found = [...new Set(serverDirs)].filter((x) => isDir(path.join(root, x)));
+    const serverDir = found[0] ?? 'server';
     const routers = [pagesDir, serverDir].filter((x) => isDir(path.join(root, x)));
     const d = emptyDiscovery(
       { id: ID, label: LABEL, apiVersion: 1 },
@@ -406,6 +429,10 @@ export const nuxt: FrameworkAdapter = {
     d.warnings.push(...cfg.warnings);
     if (cfg.pagesOff) d.warnings.push(`${cfg.file} sets pages: false: the app has no file-based pages.`);
     if (!routers.length) d.warnings.push(`No ${pagesDir}/ or ${serverDir}/ folder found.`);
+    if (found.length > 1)
+      d.warnings.push(
+        `${found[1]}/ is not read: Nuxt ${nuxt4 ? 4 : 3} uses ${serverDir}/ for server routes.`,
+      );
     if (isDir(path.join(root, 'layers')))
       d.warnings.push('layers/ holds Nuxt layers; their pages, layouts and server routes are not read.');
 

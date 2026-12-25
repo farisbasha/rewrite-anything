@@ -69,15 +69,18 @@ function readIfThere(file: string): unknown {
   }
 }
 
-/** A parameter inside a segment (`user-[id]`, `user-:id`, `user-{id}`). */
-const MID_PARAM = /\[\[[^\]]*\]\]|\[[^\]]*\]|:[A-Za-z_]\w*(?:\([^)]*\))?|\{[^}]*\}/g;
+/**
+ * A parameter inside a segment (`user-[id]`, `user-:id`, `user-{id}`). A `:word` right after a letter or digit is
+ * literal text (`items:batchGet`, a Google-style custom method), not a parameter.
+ */
+const MID_PARAM = /\[\[[^\]]*\]\]|\[[^\]]*\]|(?<![A-Za-z0-9]):[A-Za-z_]\w*(?:\([^)]*\))?|\{[^}]*\}/g;
 const segShape = (seg: string): string =>
   /^(?::.+|\{.+\}|\[.+\]|\$.*|\*)$/.test(seg) ? '{}' : seg.replace(/\?$/, '').replace(MID_PARAM, '{}');
 
 /**
  * A route as a comparable shape: no origin, no hash-router `/#`, no query, every parameter (`:id`, `{id}`, `[id]`,
- * `[...slug]`, `$id`, `*`) as `{}`, also inside a segment (`user-[id]`, `user-:id` and `user-{id}` give `user-{}`), no
- * trailing slash.
+ * `[...slug]`, `$id`, `*`) as `{}`, also inside a segment (`user-[id]`, `user-:id` and `user-{id}` give `user-{}`;
+ * `items:batchGet` stays as written), no trailing slash.
  */
 export function pathShape(route: string): string {
   let p = route

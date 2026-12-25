@@ -8,14 +8,22 @@ The original is [nicejade/wealth-tracker](https://github.com/nicejade/wealth-tra
 calendar, custom currencies, backup export and import, an access password with a session cookie, on Sequelize and SQLite,
 with helmet, cookies, rate limiting, multipart, static files and an XML body parser.
 
-No run of the port yet: the pre-registration ([PREREG.md](../../packs/fastify4-to-fastify5/proof/PREREG.md)) comes first.
+The port is in [port/](port/), every changed line in [port/MAPPING.md](port/MAPPING.md). Its hosted branch run, with
+the final corpus (PREREG amendments 11 and 12): MATCH, 505 of 505 items pass, no finding, noise 0
+([run 51736615306](https://github.com/farisbasha/rewrite-anything/actions/runs/51736615306)); report and board in
+[results/](results/). A/A, the original in the port's place: 505 of 505, noise 0
+([run 51736611191](https://github.com/farisbasha/rewrite-anything/actions/runs/51736611191)). Planted defects: 6 caught,
+1 expected miss, 1 not run, of 8 pre-registered; 5 of 8 against the predictions made before the scouts
+([DEFECTS.md](../../packs/fastify4-to-fastify5/proof/DEFECTS.md)). The pre-registration
+([PREREG.md](../../packs/fastify4-to-fastify5/proof/PREREG.md)) came first; these are branch runs, and the pack's status
+comes from the hosted run on `main`.
 Order breach, disclosed: the three scout runs (an A/A run and two version bumps) were read before the port was written, so
 their differences were known when the rules were finished; PREREG amendment 2 records it and PORT-LOG marks each rule learned
 from a scout.
 
 ## What is compared
 
-[fastify4-vs-fastify5.api.json](fastify4-vs-fastify5.api.json): 116 requests in twelve groups (password, assets,
+[fastify4-vs-fastify5.api.json](fastify4-vs-fastify5.api.json): 117 requests in twelve groups (password, assets,
 records, insights, goals, currencies, settings, backup, advice, access, http, reset). The first request sets the access
 password and captures the session cookie; every later request carries it in its own `Cookie` header. It is on each
 request rather than in the config's global `headers` as a workaround for #1172: the access matrix removes a request's

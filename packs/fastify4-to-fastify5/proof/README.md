@@ -8,21 +8,25 @@ The pack's status comes from the proof ledger (`rwa ledger show fastify4-to-fast
 
 ## Result
 
-Runs on the port's branch with the final corpus (PREREG amendments 8 and 9), 25 December 2026:
+Runs on the port's branch with the final corpus (PREREG amendments 11 and 12), 25 December 2026:
 
-- The port: MATCH, 504 of 504 items pass, no finding, noise 0
-  ([run 51727223161](https://github.com/farisbasha/rewrite-anything/actions/runs/51727223161)). The report and board are in
-  `examples/api-fastify4-to-fastify5/results/`.
-- A/A, the original in the port's place: 504 of 504, noise 0
-  ([run 51727219269](https://github.com/farisbasha/rewrite-anything/actions/runs/51727219269)).
-- Planted defects: 6 caught, 1 expected miss, 1 not run, of 8 pre-registered; 5 of 8 against the predictions made before
-  the scouts ([DEFECTS.md](DEFECTS.md), [run 51727226852](https://github.com/farisbasha/rewrite-anything/actions/runs/51727226852)).
+- The port: MATCH, 505 of 505 items pass, no finding, noise 0
+  ([run 51736615306](https://github.com/farisbasha/rewrite-anything/actions/runs/51736615306)). The report and board
+  are in `examples/api-fastify4-to-fastify5/results/`.
+- A/A, the original in the port's place: 505 of 505, noise 0
+  ([run 51736611191](https://github.com/farisbasha/rewrite-anything/actions/runs/51736611191)).
+- Planted defects: 6 caught, 1 expected miss, 1 not run, of 8 pre-registered; 5 of 8 against the predictions made
+  before the scouts ([DEFECTS.md](DEFECTS.md),
+  [run 51736618887](https://github.com/farisbasha/rewrite-anything/actions/runs/51736618887)).
 
 These are branch runs, not the proof: the pack's status comes from the hosted run on `main`. The three scouts and what
-they changed are in PREREG, amendment 2. Earlier runs of the port, on its branch, all superseded: the first port
-proof on 115 requests ([51650313903](https://github.com/farisbasha/rewrite-anything/actions/runs/51650313903), 415/415);
-the proof that failed on `/api//heart` ([51659376328](https://github.com/farisbasha/rewrite-anything/actions/runs/51659376328),
-449/455, fixed by `plugins.08`); the runs of amendment 7, for information (PREREG amendment 8).
+they changed are in PREREG, amendment 2. Earlier runs of the port, on its branch, all superseded: the first port proof
+on 115 requests ([51650313903](https://github.com/farisbasha/rewrite-anything/actions/runs/51650313903), 415/415); the
+proof that failed on `/api//heart`
+([51659376328](https://github.com/farisbasha/rewrite-anything/actions/runs/51659376328), 449/455, fixed by
+`plugins.08`); the runs of amendment 7, for information (PREREG amendment 8); the runs of amendment 8 (504/504, before
+the `__proto__` request of amendment 11); the port as reviewed, 504/505 on that request
+([51735851774](https://github.com/farisbasha/rewrite-anything/actions/runs/51735851774)).
 
 Read before the port, against the order the pre-registration set: the scouts' results were read before any port file was
 written (it said after the port's first hosted run), because the A/A run failed and the rig had to be fixed first. Port

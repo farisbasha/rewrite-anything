@@ -1,6 +1,6 @@
 {
   "schema": "rewrite-anything/proof-report@0",
-  "generated": "2026-12-25T04:54:21.396Z",
+  "generated": "2026-12-25T06:09:48.400Z",
   "tool": {
     "name": "rewrite-anything",
     "version": "0.6.1"
@@ -20,7 +20,7 @@
     "covers": [
       "Status code, content type and these headers: content-type, location, refresh, www-authenticate, content-disposition, content-language, allow, accept, accept-patch, accept-post, accept-ranges, retry-after, access-control-allow-origin, access-control-allow-credentials, access-control-allow-methods, access-control-allow-headers, access-control-expose-headers, access-control-max-age, access-control-allow-private-network, cache-control, expires, pragma, vary, strict-transport-security, content-security-policy, content-security-policy-report-only, x-content-type-options, x-frame-options, referrer-policy, permissions-policy, cross-origin-opener-policy, cross-origin-embedder-policy, cross-origin-resource-policy",
       "JSON bodies after normalisation (ids, timestamps, tokens, uuids, values captured per side; 0 mask and 0 ignore rule(s); float tolerance 1e-9; extra fields in NEW reported)",
-      "116 corpus request(s) and 359 generated edge probe(s), replayed on both sides from a clean reset",
+      "117 corpus request(s) and 359 generated edge probe(s), replayed on both sides from a clean reset",
       "Database state after the run, through the logical mapping: tables assets, records, insights, goals, currencies, settings, passwords, sessions",
       "Access matrix: 21 endpoint(s) x roles anon, as-written"
     ],
@@ -37,7 +37,7 @@
   },
   "corpus": {
     "kind": "requests",
-    "count": 504,
+    "count": 505,
     "items": [
       {
         "id": "password/01-check-before-set",
@@ -502,6 +502,10 @@
       {
         "id": "password/116-set-behind-https-proxy",
         "locator": "POST /api/password/set"
+      },
+      {
+        "id": "http/117-proto-key-body",
+        "locator": "POST /api/assets"
       },
       {
         "id": "probe/password-01-check-before-set/auth-missing-no-cookie-header",
@@ -2441,7 +2445,7 @@
     "status": "measured",
     "method": "fastify4 was run 2 times from a clean reset with the same corpus and run id; the runs were compared with the same comparators",
     "runs": 2,
-    "total": 475,
+    "total": 476,
     "differing": 0,
     "note": "No request differed between runs of the original: the normalisation is sufficient for this corpus."
   },
@@ -3614,6 +3618,16 @@
       "metrics": {
         "oldStatus": 200,
         "newStatus": 200,
+        "findings": []
+      }
+    },
+    {
+      "id": "http/117-proto-key-body",
+      "status": "pass",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 400,
+        "newStatus": 400,
         "findings": []
       }
     },
@@ -7731,8 +7745,8 @@
     }
   ],
   "summary": {
-    "total": 504,
-    "pass": 504,
+    "total": 505,
+    "pass": 505,
     "candidate": 0,
     "close": 0,
     "fail": 0,

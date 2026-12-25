@@ -31,7 +31,7 @@ commands:
   - run: npx rewrite-anything prove api --config rewrite-anything.api.json
     purpose: Replay the corpus against the original and the port, then diff responses, database rows and the access matrix.
 # Status is never typed here: it is computed from the proof ledger (docs/proof-ledger.md).
-# The report and board of the port's hosted branch run (run 51727223161, PREREG amendment 9); the ledger is written by the
+# The report and board of the port's hosted branch run (run 51736615306, PREREG amendment 12); the ledger is written by the
 # hosted run on main.
 proof:
   report: ../../examples/api-fastify4-to-fastify5/results/proof-report.v0.json

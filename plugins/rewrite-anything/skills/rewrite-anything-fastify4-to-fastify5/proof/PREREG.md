@@ -381,3 +381,18 @@ corpus, the rig or this list after the port starts, except as a dated amendment 
   predicted as in amendment 7 and scored against all 8 both ways. Before the change, one run of the port's proof on
   the port as reviewed shows the predicted finding. A failure is reported as it is, its cause in a later amendment
   before any change.
+- 25 December 2026, 06:12Z, the results of amendment 11, hosted; every prediction held. Before the change, the port's
+  proof on the port as reviewed ([run
+  51735851774](https://github.com/farisbasha/rewrite-anything/actions/runs/51735851774), head a8e63d8c): 504/505, one
+  finding, "POST /api/assets: error body shape differs (status 400)", on http/117. After the change (head c7478d78):
+  A/A with the original in the port's place, [run
+  51736611191](https://github.com/farisbasha/rewrite-anything/actions/runs/51736611191) (head 91a31a78), 505/505,
+  noise 0; the port's proof, [run
+  51736615306](https://github.com/farisbasha/rewrite-anything/actions/runs/51736615306), MATCH 505/505, 0 findings,
+  noise 0, http/117 answering 400 on both sides with `{"statusCode":400,"error":"Bad Request","message":"Object
+  contains forbidden prototype property"}` and the assets table holding the one asset created after the reset on both
+  sides; its report and board replace the earlier ones in `results/`. Planted defects, [run
+  51736618887](https://github.com/farisbasha/rewrite-anything/actions/runs/51736618887): the control clean; 6 caught,
+  1 expected miss (`rate-limit-hook-default`), 1 not run (`xml-parser-bumped`), of 8 pre-registered; 5 of 8 against
+  the predictions made before the scouts. These are branch runs; the proof that counts is the hosted run on `main`. No
+  criterion changes.

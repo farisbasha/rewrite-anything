@@ -137,7 +137,12 @@ export function conflictKeys(id: string): string[] {
       );
     }
   }
-  return permutations.map((p) => p.replace(/\/{2,}/, '/').replace(/^\//, '').replace(/\/$/, ''));
+  return permutations.map((p) =>
+    p
+      .replace(/\/{2,}/, '/')
+      .replace(/^\//, '')
+      .replace(/\/$/, ''),
+  );
 }
 
 /**
@@ -364,7 +369,13 @@ export const sveltekit: FrameworkAdapter = {
         }
         const optUnknown = [opts.ssr, opts.prerender].some((o) => o && o.value === undefined);
         const rendering: Rendering =
-          opts.ssr?.value === false ? 'client' : optUnknown ? 'unknown' : opts.prerender?.value ? 'ssg' : 'ssr';
+          opts.ssr?.value === false
+            ? 'client'
+            : optUnknown
+              ? 'unknown'
+              : opts.prerender?.value
+                ? 'ssg'
+                : 'ssr';
         const dataFns: string[] = [];
         if (pageJs && hasExport(pageJs.s, 'load') !== undefined) dataFns.push('load');
         if (pageServer && hasExport(pageServer.s, 'load') !== undefined) dataFns.push('server-load');

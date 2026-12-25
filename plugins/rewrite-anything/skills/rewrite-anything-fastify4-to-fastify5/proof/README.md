@@ -54,8 +54,8 @@ shape (#1162, amendment 7).
 - The client (a Vue single-page application) and its build: a fixed stand-in folder is served in its place.
 - AI advice with a key (an outside API), the rate limiter's 429 and ban answers, session expiry, timing, concurrency, performance.
 - A JSON body with `"constructor": null`: Fastify 4 answered 400 "Cannot convert undefined or null to object", a bug of
-  secure-json-parse 2.7.0 (fixed upstream in #142); 4.1.1 lets the body through, and the port does not copy the bug
-  (`request.07`). The corpus sends none.
+  secure-json-parse 2.7.0 (fixed upstream in fastify/secure-json-parse#142); 4.1.1 lets the body through, and the port
+  does not copy the bug (`request.07`). The corpus sends none.
 - A bodiless `DELETE` or `OPTIONS` with a content type other than JSON (`request.02`), and a body sent with no
   `Content-Type` header at all (`request.08`): not restored and not sent by the corpus.
 - Fastify 5 changes the application does not reach, so the rules for them rest on the migration guide only: full JSON

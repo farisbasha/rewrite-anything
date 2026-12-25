@@ -31,6 +31,7 @@
     "express-to-nestjs",
     "express4-to-express5",
     "fastapi-to-axum",
+    "fastify4-to-fastify5",
     "flask-to-axum",
     "flask-to-fastapi",
     "flutter-to-compose",

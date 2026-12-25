@@ -39,6 +39,7 @@ import {
   listTree,
   loadSources,
   manifestLine,
+  matchBracket,
   Src,
   unreadWarning,
 } from './util.js';
@@ -107,47 +108,99 @@ export function svelteParams(route: string): Param[] {
   return bracketParams(route).map((p) => (p.kind === 'catch-all' ? { ...p, kind: 'optional-catch-all' } : p));
 }
 
-/** Route with param names and matchers removed, so `/[id=integer]` and `/[slug]` compare equal. */
-const routeShape = (route: string): string =>
-  route
-    .replace(/\[\[\.\.\.[^\]]*\]\]|\[\.\.\.[^\]]*\]/g, '[...]')
-    .replace(/\[\[[^\]]*\]\]/g, '[[]]')
-    .replace(/\[[^\].]*\]/g, '[]');
+/**
+ * The keys SvelteKit compares to refuse two routes with the same URLs (`prevent_conflicts` in its manifest code):
+ * groups removed, `[x]` is `<*>`, `[x=m]` is `<=m>` (a matcher keeps routes apart), and a `[[x]]` that is not last gives
+ * one key with and one without the segment.
+ */
+export function conflictKeys(id: string): string[] {
+  const normalized = id
+    .replace(/(?<=^|\/)\(.+?\)(?=$|\/)/g, '')
+    .replace(/\[[ux]\+([0-9a-f]+)\]/g, (m, x: string) => {
+      const code = Number.parseInt(x, 16);
+      return code > 0x10ffff ? m : String.fromCodePoint(code).replace(/\//g, '%2f');
+    })
+    .replace(
+      /\[(?:(\[)|(\.\.\.))?.+?(=.+?)?\]\]?/g,
+      (_, optional?: string, rest?: string, matcher?: string) =>
+        `<${optional ? '?' : ''}${rest ?? ''}${matcher ?? '*'}>`,
+    );
+  let permutations = [normalized];
+  if (!/<\?.+?>$/.test(normalized) && /<\?.+?>/.test(normalized)) {
+    const split = normalized.split(/<\?(.+?)>/g);
+    permutations = [split[0]];
+    for (let i = 1; i < split.length; i += 2) {
+      const matcher = split[i];
+      const next = split[i + 1];
+      permutations = permutations.flatMap((b) =>
+        matcher === '*' && b.endsWith('//') ? [b + next] : [b + next, `${b}<${matcher}>${next}`],
+      );
+    }
+  }
+  return permutations.map((p) => p.replace(/\/{2,}/, '/').replace(/^\//, '').replace(/\/$/, ''));
+}
 
-/** The routes folder: literal `kit.files.routes` in svelte.config, else `src/routes`. */
-function routesDir(root: string): { dir: string; warning?: string } {
+/**
+ * svelte.config: the routes folder (literal `kit.files.routes`, else `src/routes`) and warnings for what changes the
+ * route files in ways this reader does not follow.
+ */
+function readSvelteConfig(root: string, deps: Record<string, string>): { dir: string; warnings: string[] } {
+  const warnings: string[] = [];
+  let dir = 'src/routes';
   for (const f of ['svelte.config.js', 'svelte.config.mjs', 'svelte.config.ts']) {
     const t = readText(path.join(root, f));
     if (!t) continue;
-    const s = new Src(f, t).text;
+    const src = new Src(f, t);
+    const s = src.text;
     const files = /\bfiles\s*:\s*\{/.exec(s);
-    if (!files) continue;
-    const body = s.slice(files.index, s.indexOf('}', files.index) + 1);
-    const lit = /\broutes\s*:\s*(['"`])([^'"`$]+)\1/.exec(body);
-    if (lit) return { dir: lit[2].replace(/^\.\//, '').replace(/\/$/, '') };
-    if (/\broutes\s*:/.test(body))
-      return {
-        dir: 'src/routes',
-        warning: `${f} sets kit.files.routes to a value that is not a plain string; read src/routes instead.`,
-      };
+    if (files) {
+      const open = files.index + files[0].length - 1;
+      const end = matchBracket(s, open);
+      const body = s.slice(open, end < 0 ? s.length : end);
+      const key = /(?:^|[,{\s])routes\s*:\s*/.exec(body);
+      const lit = key && /^(['"`])([^'"`$\n]+)\1/.exec(body.slice(key.index + key[0].length));
+      if (lit) dir = lit[2].replace(/^\.\//, '').replace(/\/$/, '');
+      else if (key)
+        warnings.push(
+          `${f}:${src.lineAt(open + key.index + 1)} sets kit.files.routes to a value that is not a plain string; read src/routes instead.`,
+        );
+    }
+    const ext = /(?:^|[,{\s])extensions\s*:\s*/.exec(s);
+    if (ext) {
+      const v = s.slice(ext.index + ext[0].length);
+      const arr = v.startsWith('[') ? v.slice(0, Math.max(matchBracket(v, 0), 0)) : '';
+      const names = [...arr.matchAll(/(['"])([^'"]*)\1/g)].map((m) => m[2]);
+      if (!arr || /[^\s,'"[\]\w.-]/.test(arr) || names.some((n) => n !== '.svelte'))
+        warnings.push(
+          `${f}:${src.lineAt(ext.index + 1)} sets extensions: page and layout files with other extensions (mdsvex +page.svx, +page.md) are not read.`,
+        );
+    }
+    break;
   }
-  return { dir: 'src/routes' };
+  if (deps.mdsvex && !warnings.some((w) => w.includes('sets extensions')))
+    warnings.push(
+      `package.json:${manifestLine(root, 'mdsvex')} has mdsvex: +page.svx / +page.md pages are not read.`,
+    );
+  return { dir, warnings };
 }
 
+/** A page option; `value` is undefined when it is not a literal (`prerender = !dev`): not read, never guessed. */
 interface PageOptions {
-  prerender?: { value: boolean; ev: Evidence };
-  ssr?: { value: boolean; ev: Evidence };
-  csr?: { value: boolean; ev: Evidence };
+  prerender?: { value?: boolean; ev: Evidence };
+  ssr?: { value?: boolean; ev: Evidence };
+  csr?: { value?: boolean; ev: Evidence };
 }
 
 /** `export const prerender = true | 'auto' | false`, `ssr`, `csr` in a +page/+layout script. */
 function pageOptions(s: Src): PageOptions {
   const out: PageOptions = {};
-  for (const m of s.text.matchAll(
-    /\bexport\s+const\s+(prerender|ssr|csr)\s*(?::\s*[\w']+\s*)?=\s*(true|false|'auto'|"auto")/g,
-  )) {
+  for (const m of s.text.matchAll(/\bexport\s+const\s+(prerender|ssr|csr)\b\s*(?::[^=\n]+)?=\s*([^;\n]+)/g)) {
     const key = m[1] as keyof PageOptions;
-    out[key] = { value: m[2] !== 'false', ev: s.ev(m.index ?? 0) };
+    const v = m[2].trim();
+    out[key] = {
+      value: /^(?:true|'auto'|"auto")$/.test(v) ? true : v === 'false' ? false : undefined,
+      ev: s.ev(m.index ?? 0),
+    };
   }
   return out;
 }
@@ -176,12 +229,12 @@ export const sveltekit: FrameworkAdapter = {
   discover(root: string): Discovery {
     const det = sveltekit.detect(root);
     const deps = allDeps(root);
-    const rd = routesDir(root);
+    const rd = readSvelteConfig(root, deps);
     const d = emptyDiscovery(
       { id: ID, label: LABEL, apiVersion: 1 },
       { version: det?.version, routers: [rd.dir], bundler: 'vite', evidence: det?.evidence ?? [] },
     );
-    if (rd.warning) d.warnings.push(rd.warning);
+    d.warnings.push(...rd.warnings);
     let isDir = false;
     try {
       isDir = fs.statSync(path.join(root, rd.dir)).isDirectory();
@@ -226,21 +279,35 @@ export const sveltekit: FrameworkAdapter = {
     };
     const lastSeg = (dir: string) => dir.split('/').pop() ?? '';
 
-    /** Layout folders that wrap `dir` (outermost first), honouring `@` resets on the page and on layouts. */
-    const layoutDirs = (dir: string, reset: string | undefined, where: string): string[] => {
+    /**
+     * Layout folders that wrap `dir` (outermost first) and the folders whose `+error.svelte` applies, honouring `@`
+     * resets on the page and on layouts, as SvelteKit walks them.
+     */
+    const resetWarned = new Set<string>();
+    const layoutDirs = (
+      dir: string,
+      reset: string | undefined,
+      where: string,
+    ): { layouts: string[]; errors: string[] } => {
       const anc = ancestors(dir);
       const find = (from: number, seg: string, by: string): number => {
         if (seg === '' || from < 1) return 0;
         for (let k = from; k >= 1; k--) if (lastSeg(anc[k]) === seg) return k;
-        d.warnings.push(`${by}: layout reset @${seg} names no parent folder; the root layout is used.`);
+        if (!resetWarned.has(by))
+          d.warnings.push(
+            `${by}: layout reset @${seg} names no parent folder, so SvelteKit fails the build; listed with the root layout.`,
+          );
+        resetWarned.add(by);
         return 0;
       };
-      const out: string[] = [];
+      const layouts: string[] = [];
+      const errors: string[] = [];
       let i = reset === undefined ? anc.length - 1 : find(anc.length - 1, reset, where);
       while (i >= 0) {
+        if (at(anc[i], 'error')) errors.unshift(anc[i]);
         const lay = at(anc[i], 'layout');
         if (lay || at(anc[i], 'layout-js')) {
-          out.unshift(anc[i]);
+          layouts.unshift(anc[i]);
           // `+layout@x.svelte`: its parent is the layout of folder x (the root layout for `@`)
           if (lay && lay.info.reset !== undefined && i > 0) {
             i = find(i - 1, lay.info.reset, lay.s.rel);
@@ -249,19 +316,34 @@ export const sveltekit: FrameworkAdapter = {
         }
         i--;
       }
-      return out;
+      return { layouts, errors };
     };
+    const optionWarned = new Set<string>();
 
     const dirs = [...byDir.keys()].sort();
-    const orphanPageJs: string[] = [];
+    const conflicts = new Map<string, string>();
     for (const dir of dirs) {
       const route = routeOfDir(dir);
       const params = svelteParams(route);
-      const page = at(dir, 'page');
+      const component = at(dir, 'page');
       const pageJs = at(dir, 'page-js', false);
       const pageServer = at(dir, 'page-js', true);
+      // a +page.ts / +page.server.ts without +page.svelte is still a page (actions, a redirect in load)
+      const page = component ?? pageServer ?? pageJs;
+      const leafFile = (page ?? at(dir, 'server'))?.s.rel;
+      if (leafFile)
+        for (const key of conflictKeys(`/${dir}`)) {
+          const prev = conflicts.get(key);
+          if (prev)
+            d.warnings.push(
+              `${prev} and ${leafFile} give the same URLs (/${key}); SvelteKit fails the build on conflicting routes.`,
+            );
+          else conflicts.set(key, leafFile);
+        }
       if (page) {
-        const lays = layoutDirs(dir, page.info.reset, page.s.rel);
+        const reset = component?.info.reset;
+        const chain = layoutDirs(dir, reset, page.s.rel);
+        const lays = chain.layouts;
         // page options: layouts that apply (outer to inner), then the page's own scripts
         const optSrcs: Src[] = [];
         for (const l of lays)
@@ -272,17 +354,27 @@ export const sveltekit: FrameworkAdapter = {
         for (const e of [pageServer, pageJs]) if (e) optSrcs.push(e.s);
         const opts: PageOptions = {};
         for (const s of optSrcs) Object.assign(opts, pageOptions(s));
+        for (const [k, o] of Object.entries(opts) as [string, { value?: boolean; ev: Evidence }][]) {
+          const site = `${o.ev.file}:${o.ev.line}`;
+          if (o.value !== undefined || optionWarned.has(site)) continue;
+          optionWarned.add(site);
+          d.warnings.push(
+            `${site} ${k} is not a literal; pages it applies to are listed with ${k === 'csr' ? 'csr unknown' : 'rendering unknown'}.`,
+          );
+        }
+        const optUnknown = [opts.ssr, opts.prerender].some((o) => o && o.value === undefined);
         const rendering: Rendering =
-          opts.ssr?.value === false ? 'client' : opts.prerender?.value ? 'ssg' : 'ssr';
+          opts.ssr?.value === false ? 'client' : optUnknown ? 'unknown' : opts.prerender?.value ? 'ssg' : 'ssr';
         const dataFns: string[] = [];
         if (pageJs && hasExport(pageJs.s, 'load') !== undefined) dataFns.push('load');
         if (pageServer && hasExport(pageServer.s, 'load') !== undefined) dataFns.push('server-load');
         if (pageServer && hasExport(pageServer.s, 'actions') !== undefined) dataFns.push('actions');
         const tags: string[] = [];
         if (opts.csr?.value === false) tags.push('no-csr');
-        if (page.info.reset !== undefined) tags.push('layout-reset');
+        if (reset !== undefined) tags.push('layout-reset');
+        if (!component) tags.push('no-component');
         if (params.some((p) => p.matcher)) tags.push('param-matcher');
-        if (ancestors(dir).some((a) => at(a, 'error'))) tags.push('error-boundary');
+        if (chain.errors.length) tags.push('error-boundary');
         const rt = [pageServer, pageJs].map((e) => e && runtimeOf(e.s)).find((x) => x);
         const first = route.split('/')[1] ?? '';
         d.pages.push({
@@ -298,7 +390,7 @@ export const sveltekit: FrameworkAdapter = {
           dataFns: dataFns.length ? dataFns.sort() : undefined,
           tags: tags.sort(),
         });
-      } else if (pageJs || pageServer) orphanPageJs.push((pageServer ?? pageJs)?.s.rel as string);
+      }
       const err = at(dir, 'error');
       if (err && dir === '')
         d.pages.push({
@@ -313,7 +405,7 @@ export const sveltekit: FrameworkAdapter = {
           special: 'error',
           tags: [],
         });
-      for (const e of [page, pageJs, pageServer, at(dir, 'server')]) {
+      for (const e of [component, pageJs, pageServer, at(dir, 'server')]) {
         const rt = e && runtimeOf(e.s);
         if (e && rt) d.runtimeHints.push({ file: e.s.rel, line: rt.line, runtime: rt.runtime });
       }
@@ -348,23 +440,6 @@ export const sveltekit: FrameworkAdapter = {
         });
       }
     }
-    for (const [kind, list] of [
-      ['page', d.pages.filter((p) => !p.special)],
-      ['endpoint', d.apiRoutes],
-    ] as const) {
-      const byShape = new Map<string, string[]>();
-      for (const r of list)
-        byShape.set(routeShape(r.route), [...(byShape.get(routeShape(r.route)) ?? []), r.file]);
-      for (const files of byShape.values())
-        if (files.length > 1)
-          d.warnings.push(
-            `${files.length} ${kind} files give the same route shape: ${files.join(', ')}. SvelteKit picks one by its sorting rules (or fails the build when they are equal).`,
-          );
-    }
-    if (orphanPageJs.length)
-      d.warnings.push(
-        `${orphanPageJs.length} folder(s) have +page.ts/+page.server.ts but no +page.svelte, so they are not listed as pages: ${orphanPageJs.join(', ')}.`,
-      );
 
     // ---- hooks (server middleware: every request goes through `handle`)
     for (const f of ['src/hooks.server.ts', 'src/hooks.server.js', 'src/hooks.server.mjs']) {

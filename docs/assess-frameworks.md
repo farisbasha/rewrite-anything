@@ -27,19 +27,19 @@ rwa routes [dir] --framework nextjs|sveltekit|react-web   skip auto-detection
 ### SvelteKit (`sveltekit`)
 
 Detected from `@sveltejs/kit` in `package.json`. Routes come from `src/routes` (or a plain-string `kit.files.routes` in
-`svelte.config.js`; anything else is a warning and `src/routes` is read). The routes folder is read in full: folders that
+`svelte.config.js`; anything else is a warning with its line and `src/routes` is read). The routes folder is read in full: folders that
 other readers skip (`.well-known`, `build`, `ios`, `e2e`, ...) are URLs there. Only non-`+` test files are left out.
 
 | | What is read |
 | --- | --- |
-| Pages | every `+page.svelte`; `(group)` folders are dropped from the URL; `[x+nn]` / `[u+nnnn]` escapes are decoded (`[x+3a]-[x+29]` is `:-)`; `[ ] % # ? /` stay percent-encoded); `[slug]` (dynamic), `[...rest]` (`optional-catch-all`: in SvelteKit it also matches zero segments), `[[lang]]` (`optional`), `[id=integer]` (param with `matcher: "integer"`, tag `param-matcher`), matchers on optional and rest params too; a `[lang]`/`[locale]` first segment marks `locale` |
-| Layouts | `+layout.svelte` of every parent folder, `(group)` folders included, outermost first; `+page@x.svelte` and `+layout@x.svelte` resets (`@` = root layout) cut the chain; a reset naming no parent folder is a warning |
-| Rendering | `ssr` by default; `export const prerender = true` or `'auto'` in the page or a layout that applies gives `ssg`; `export const ssr = false` gives `client`; `csr = false` adds tag `no-csr`. Options come from every layout folder on the chain, also one with only a `+layout.ts` / `+layout.server.ts`. The nearest file wins |
-| Data | `dataFns`: `load` (`+page.ts`), `server-load` (`+page.server.ts`), `actions` (form actions) |
+| Pages | every `+page.svelte`, and a `+page.ts` / `+page.server.ts` without one (tag `no-component`: actions or a redirect in `load`); `(group)` folders are dropped from the URL; `[x+nn]` / `[u+nnnn]` escapes are decoded (`[x+3a]-[x+29]` is `:-)`; `[ ] % # ? /` stay percent-encoded); `[slug]` (dynamic), `[...rest]` (`optional-catch-all`: in SvelteKit it also matches zero segments), `[[lang]]` (`optional`), `[id=integer]` (param with `matcher: "integer"`, tag `param-matcher`), matchers on optional and rest params too; a `[lang]`/`[locale]` first segment marks `locale` |
+| Layouts | `+layout.svelte` of every parent folder, `(group)` folders included, outermost first; `+page@x.svelte` and `+layout@x.svelte` resets (`@` = root layout) cut the chain; a reset naming no parent folder is a warning (SvelteKit fails the build on it); tag `error-boundary` when an `+error.svelte` on that same chain applies |
+| Rendering | `ssr` by default; `export const prerender = true` or `'auto'` in the page or a layout that applies gives `ssg`; `export const ssr = false` gives `client`; `csr = false` adds tag `no-csr`. Options come from every layout folder on the chain, also one with only a `+layout.ts` / `+layout.server.ts`. The nearest file wins. A value that is not a literal (`prerender = !dev`) is a warning at its line and the page's rendering is `unknown` |
+| Data | `dataFns`: `load` (`+page.ts`), `server-load` (`+page.server.ts`), `actions` (form actions; they are not in `--openapi` / `--requests`, which list `+server` endpoints only) |
 | API | `+server.ts`/`.js`: verbs from `export function GET`, `export const POST = ...`, `export { handler as PUT }`; commented-out exports do not count. `export const fallback` alone gives `ANY` (`methodsDetected: false`, tag `fallback`); next to named verbs it adds tags `fallback` and `fallback-other-verbs` (other verbs reach it, they are not listed). A `+server` next to a `+page.svelte` gets tag `content-negotiation` |
 | Server side | `src/hooks.server.ts`/`.js`/`.mjs` `handle` is listed as middleware (every request, matcher empty); `export const config = { runtime: 'edge' }` as a runtime hint |
 | Cross-cutting | the shared scanners (data layer, auth, uploads, heavy packages; literal `fetch` URLs in front-end code, so not in `+server`, `.server` modules or `$lib/server`) plus `$env/static/private\|public` imports and `env.X` on an `$env/dynamic/*` import (also `env as e`); `prerender` and `setHeaders({ 'cache-control' })` under caching; Paraglide / `svelte-i18n` / `sveltekit-i18n` as i18n |
-| Warnings | two page files (or two endpoints) with the same route shape (`(a)/x` and `(b)/x`, `[id=integer]` and `[id]`); `+page.ts` without a `+page.svelte` |
+| Warnings | two routes SvelteKit refuses to build together, compared the way SvelteKit does: groups removed, pages and `+server` files in one namespace, a matcher keeps routes apart (`[id=integer]` and `[slug]` are fine), a `[[x]]` that is not last also gives the route without it (`[[lang]]/about` conflicts with `about`); `extensions` in `svelte.config` or an `mdsvex` dependency (other page files are not read) |
 
 Not read: `hooks.ts` reroute, `kit.files.hooks`, `src/params` matcher bodies, server-only `handleFetch`, `entries()` for
 prerendered dynamic pages, `trailingSlash`, and mdsvex pages (`+page.svx`, `+page.md`). `rwa assess` has no SvelteKit

@@ -55,6 +55,14 @@ describe('route shapes', () => {
     );
     assert.deepEqual(unlisted(['/', '/about', '/settings'], ['/#/', '/#/about']), ['/settings']);
   });
+  it('a parameter inside a segment and an optional segment are no gap (SvelteKit, Nuxt)', () => {
+    assert.equal(pathShape('/user-[group]-[id]'), '/user-{}-{}');
+    assert.equal(pathShape('/user-:group-:id'), '/user-{}-{}');
+    assert.equal(pathShape('/u/user-{id}.json'), '/u/user-{}.json');
+    assert.deepEqual(unlisted(['/[[lang]]/contact', '/user-[id]'], ['/contact', '/user-{id}']), []);
+    assert.deepEqual(unlisted(['/[[lang]]/contact', '/docs/[[...slug]]'], ['/{lang}/contact', '/docs']), []);
+    assert.deepEqual(unlisted(['/[[lang]]/contact', '/about'], ['/contact']), ['/about']);
+  });
   it('a listed route that only ends with a found one does not hide it', () => {
     assert.deepEqual(unlisted(['/', '/about'], ['/', '/team/about', '/contact']), ['/about']);
     assert.deepEqual(unlisted(['/projects', '/projects/:id', '/'], ['/projects', '/projects/{id}']), ['/']);

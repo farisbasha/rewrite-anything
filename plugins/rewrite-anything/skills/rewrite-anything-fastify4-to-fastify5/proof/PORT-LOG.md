@@ -53,8 +53,8 @@ Written while preparing the pre-registration and during the port. The first entr
    secure-json-parse's `SyntaxError` on with `statusCode = 400`, 5.12.10 throws `FST_ERR_CTP_INVALID_JSON_BODY`
    (`request.07`); `lib/errors.js` has `'Unsupported Media Type: %s'` in 4.29.1 and `'Unsupported Media Type'` in 5.12.10,
    and `lib/reply.js` of 5.12.10 runs `onError` hooks on the error before the default handler (`request.08`). Valid JSON
-   still goes through `getDefaultJsonParser('error', 'error')`, so prototype poisoning is still refused; secure-json-parse
-   2.7.0 drops a leading byte order mark, so the pre-check does too.
+   still went through `getDefaultJsonParser('error', 'error')`, so prototype poisoning was still refused, but with
+   Fastify 5's `FST_ERR_CTP_INVALID_JSON_BODY`, not Fastify 4's answer: corrected in entry 15.
 12. Planted defects (`rig/mutants.json`). `fastify-xml-body-parser` 3.0.0 depends on `@nodable/flexible-xml-parser`, not on
    fast-xml-parser 5 as PREREG says (amendment 3). A defect patches one file, so `xml-parser-bumped` replaces the plugin's
    block in `yarn.lock` with the 3.0.0 resolution and the ten blocks of its new tree, each from the registry's metadata.
@@ -70,6 +70,14 @@ Written while preparing the pre-registration and during the port. The first entr
    its range in `package.json` and a defect patches one file. Removed from `rig/mutants.json`, reported as not run (PREREG
    amendment 4).
 
+15. The review of the port found the `__proto__` case of entry 11 (PREREG amendment 11): Fastify 4's parser runs
+   secure-json-parse with both actions `'error'` and passes its `SyntaxError` on with status 400, so a poisoned body
+   answers "Object contains forbidden prototype property" with no `code`; the port's `JSON.parse` pre-check let it through
+   to Fastify 5's parser, which answers `FST_ERR_CTP_INVALID_JSON_BODY`. The parser now runs secure-json-parse itself the
+   same way, and `secure-json-parse` is declared with the range the lock already resolves. The same review: a bodiless
+   `DELETE` or `OPTIONS` with a content type other than JSON is not restored (disclosed in `request.02`), and with no
+   `Content-Type` at all Fastify 4's 415 message reads "Unsupported Media Type: undefined" (`request.08`).
+
 ## Turned into rules
 
 - `plugins.01`, `plugins.02`, `deps.02`: from entry 2
@@ -78,6 +86,8 @@ Written while preparing the pre-registration and during the port. The first entr
 - `request.01`, `pre-port.06`, `done-when.05` (rewritten): from entry 6
 - `request.02` (made exact), `request.07`, `request.08`: from entry 11 (the last two learned from a scout)
 - `plugins.08`: from entry 13 (learned from the port's proof run)
+- `request.07` (the `__proto__` case), `request.02` and `request.08` (the cases not restored): from entry 15 (learned
+  from the review of the port)
 
 ## Not turned into rules
 

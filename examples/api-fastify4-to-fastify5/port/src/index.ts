@@ -1,6 +1,7 @@
 import fs from 'fs/promises'
 import path from 'path'
 import Fastify, { FastifyInstance } from 'fastify'
+import secureJson from 'secure-json-parse'
 import fastifyStatic from '@fastify/static'
 // Fix Bug: [fetch is not defined](Ubuntu16 Cannot Upgrade Node to v18.*)
 import 'isomorphic-fetch'
@@ -111,9 +112,11 @@ const setupStaticFiles = (app: FastifyInstance, publicDir: string) => {
  * - fastify4-to-fastify5/request.02: a DELETE (or OPTIONS) with `Content-Type: application/json` and neither
  *   `Content-Length` nor `Transfer-Encoding` reached the handler with no body on Fastify 4 (lib/handleRequest.js of
  *   4.29.1); Fastify 5 runs the parser and answers 400 FST_ERR_CTP_EMPTY_JSON_BODY.
- * - fastify4-to-fastify5/request.07: malformed JSON answered 400 with the parser's own message on Fastify 4
- *   (lib/contentTypeParser.js of 4.29.1); Fastify 5 answers FST_ERR_CTP_INVALID_JSON_BODY with a fixed message.
- *   Fastify's own default parser still runs on valid JSON, so the prototype poisoning checks stay.
+ * - fastify4-to-fastify5/request.07: malformed JSON, and a body with a __proto__ key or a constructor with a prototype,
+ *   answered 400 with secure-json-parse's own message and no code on Fastify 4 (getDefaultJsonParser in
+ *   lib/contentTypeParser.js of 4.29.1); Fastify 5 wraps both as FST_ERR_CTP_INVALID_JSON_BODY. The parser below runs
+ *   secure-json-parse the way Fastify 4 did, so poisoned bodies are still refused. An empty body still goes to Fastify's
+ *   own parser (FST_ERR_CTP_EMPTY_JSON_BODY on both majors).
  * - fastify4-to-fastify5/request.08: the 415 message named the content type ("Unsupported Media Type: %s" in
  *   lib/errors.js of 4.29.1); Fastify 5 drops it.
  */
@@ -132,17 +135,19 @@ const keepFastify4BodyAnswers = (app: FastifyInstance) => {
       done(null, undefined)
       return
     }
-    if (text.length > 0) {
-      try {
-        // secure-json-parse (Fastify's parser on both majors) drops a leading byte order mark before JSON.parse.
-        JSON.parse(text.charCodeAt(0) === 0xfeff ? text.slice(1) : text)
-      } catch (err) {
-        ;(err as { statusCode?: number }).statusCode = 400
-        done(err as Error, undefined)
-        return
-      }
+    if (text.length === 0) {
+      fastifyJson(request, text, done)
+      return
     }
-    fastifyJson(request, text, done)
+    let json: unknown
+    try {
+      json = secureJson.parse(text, { protoAction: 'error', constructorAction: 'error' })
+    } catch (err) {
+      ;(err as { statusCode?: number }).statusCode = 400
+      done(err as Error, undefined)
+      return
+    }
+    done(null, json)
   })
   app.addHook('onError', async (request, _reply, error) => {
     if ((error as { code?: string }).code === 'FST_ERR_CTP_INVALID_MEDIA_TYPE' && request.headers['content-type']) {

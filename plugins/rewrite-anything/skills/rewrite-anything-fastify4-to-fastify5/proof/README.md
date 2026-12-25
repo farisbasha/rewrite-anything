@@ -48,6 +48,8 @@ shape (#1162, amendment 7).
 
 - The client (a Vue single-page application) and its build: a fixed stand-in folder is served in its place.
 - AI advice with a key (an outside API), the rate limiter's 429 and ban answers, session expiry, timing, concurrency, performance.
+- A bodiless `DELETE` or `OPTIONS` with a content type other than JSON (`request.02`), and a body sent with no
+  `Content-Type` header at all (`request.08`): not restored and not sent by the corpus.
 - Fastify 5 changes the application does not reach, so the rules for them rest on the migration guide only: full JSON
   schemas and `jsonShortHand`, type providers, `date-time` and `time` formats with a timezone, the logger options (no logger
   instance), `listen()` with one options object, trailers, `request.routeOptions` in place of `routeConfig` and

@@ -5,7 +5,13 @@ import { VERSION } from '../../cli-help.js';
 import { c, info } from '../../core/util/log.js';
 import { PROFILES } from './drivers/web/capture.js';
 import { captureFlow, loadFlow } from './drivers/web/flow.js';
-import { MISSING_HINT, missingMessage, stateSet } from './state-set.js';
+import {
+  LACKED_CHANGE_HINT,
+  lackedChangeMessage,
+  MISSING_HINT,
+  missingMessage,
+  stateSet,
+} from './state-set.js';
 import {
   type CompareResult,
   compareTrees,
@@ -311,7 +317,10 @@ async function compareCommand([refDir, candDir]: string[], flags: CompareFlags):
     tolerances,
     noise: noise.length ? { runs: noise.length } : 'not-measured',
     states: Object.fromEntries([
-      ...[...set.missing].map(([k, gone]) => [k, notCaptured(k, gone, set.portNotLoaded.has(k))]),
+      ...[...set.missing].map(([k, gone]) => [
+        k,
+        set.portLacksChange.has(k) ? lackedChange(k) : notCaptured(k, gone, set.portNotLoaded.has(k)),
+      ]),
       ...Object.entries(results).map(([k, r]) => [
         k,
         {
@@ -332,7 +341,9 @@ async function compareCommand([refDir, candDir]: string[], flags: CompareFlags):
   } else {
     for (const [k, gone] of set.missing)
       info(
-        `${c.red('FAIL')} ${k}  not captured\n     not-captured: ${missingMessage(k, gone)}\n       fix: ${MISSING_HINT}`,
+        set.portLacksChange.has(k)
+          ? `${c.red('FAIL')} ${k}  change missing on the port\n     change-missing: ${lackedChangeMessage(k)}\n       fix: ${LACKED_CHANGE_HINT}`
+          : `${c.red('FAIL')} ${k}  not captured\n     not-captured: ${missingMessage(k, gone)}\n       fix: ${MISSING_HINT}`,
       );
     for (const [k, r] of Object.entries(results)) {
       info(
@@ -369,6 +380,27 @@ const notCaptured = (name: string, gone: string[], portOnly = false) => ({
       severity: 'error' as const,
       message: missingMessage(name, gone),
       hint: MISSING_HINT,
+    },
+  ],
+  notes: [],
+});
+
+/**
+ * A change inside a step that the original showed and the port never did (StateSet.portLacksChange): a failing difference that was
+ * judged, not a capture that broke, so it carries no `notCaptured` (#1201).
+ */
+const lackedChange = (name: string) => ({
+  verdict: 'fail' as const,
+  changeMissing: 'port' as const,
+  coverage: 0,
+  counts: { ref: 0, cand: 0, matched: 0, missing: 0, extra: 0 },
+  worst: { position: 0, textSize: 0, boxSize: 0, color: 0, typeScale: 0 },
+  findings: [
+    {
+      kind: 'change-missing' as const,
+      severity: 'error' as const,
+      message: lackedChangeMessage(name),
+      hint: LACKED_CHANGE_HINT,
     },
   ],
   notes: [],
@@ -416,9 +448,13 @@ function pixelCommand(refDir: string, candDir: string, flags: CompareFlags): num
       n,
       {
         verdict: 'fail' as const,
-        notCaptured: true,
-        ...(set.portNotLoaded.has(n) ? { notLoaded: 'port' as const } : {}),
-        reasons: [missingMessage(n, gone)],
+        ...(set.portLacksChange.has(n)
+          ? { changeMissing: 'port' as const }
+          : {
+              notCaptured: true,
+              ...(set.portNotLoaded.has(n) ? { notLoaded: 'port' as const } : {}),
+            }),
+        reasons: [set.portLacksChange.has(n) ? lackedChangeMessage(n) : missingMessage(n, gone)],
         pixel: {
           width: 0,
           height: 0,

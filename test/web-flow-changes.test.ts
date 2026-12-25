@@ -64,12 +64,18 @@ describe('web flow: changes inside a step (Chrome)', () => {
         flow,
       });
       const changes = path.join(out, 'changes');
+      // `plain` has no action with the option: its marker says so, and the judge never reads a change it lacks as a skipped one
       assert.deepEqual(fs.readdirSync(changes).sort(), [
+        'plain.unfollowed.json',
         'saved.1.png',
         'saved.1.tree.json',
         'saved.2.png',
         'saved.2.tree.json',
       ]);
+      assert.deepEqual(JSON.parse(fs.readFileSync(path.join(changes, 'plain.unfollowed.json'), 'utf8')), {
+        state: 'plain',
+        reasons: ['no-changes-option'],
+      });
       assert.ok(texts(path.join(changes, 'saved.1.tree.json')).includes('Saving…'));
       const second = texts(path.join(changes, 'saved.2.tree.json'));
       assert.ok(
@@ -79,10 +85,7 @@ describe('web flow: changes inside a step (Chrome)', () => {
       // the state's own capture still waits for the toast's timeout, as without the option
       const end = trees.saved.items.map((i) => i.text).filter(Boolean);
       assert.ok(end.includes('row 2') && !end.includes('Saved'), end.join(' | '));
-      assert.ok(
-        !fs.readdirSync(changes).some((f) => f.startsWith('plain.')),
-        'no changes without the option',
-      );
+      assert.ok(!fs.readdirSync(changes).some((f) => /^plain\.\d/.test(f)), 'no changes without the option');
 
       // the same flow on a page without the toast: one change fewer, so the sequences differ
       const outB = path.join(dir, 'out-b');
@@ -93,6 +96,7 @@ describe('web flow: changes inside a step (Chrome)', () => {
         flow,
       });
       assert.deepEqual(fs.readdirSync(path.join(outB, 'changes')).sort(), [
+        'plain.unfollowed.json',
         'saved.1.png',
         'saved.1.tree.json',
       ]);
@@ -104,7 +108,11 @@ describe('web flow: changes inside a step (Chrome)', () => {
         device: 'desktop-1280',
         flow,
       });
-      assert.deepEqual(fs.readdirSync(changes).sort(), ['saved.1.png', 'saved.1.tree.json']);
+      assert.deepEqual(fs.readdirSync(changes).sort(), [
+        'plain.unfollowed.json',
+        'saved.1.png',
+        'saved.1.tree.json',
+      ]);
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }
@@ -287,6 +295,10 @@ document.getElementById('go').onclick = () => {
         warnings.some((w) => /whole 5 s extension/.test(w)),
         warnings.join('\n') || 'no warning',
       );
+      // and marks the state's changes as not all followed, so the judge never reads one missing here as skipped
+      const marker = path.join(dir, 'out', 'changes', 's.unfollowed.json');
+      assert.ok(fs.existsSync(marker), 'no marker');
+      assert.ok(JSON.parse(fs.readFileSync(marker, 'utf8')).reasons.includes('capped'));
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }
@@ -314,6 +326,10 @@ document.getElementById('go').onclick = () => { setTimeout(() => { document.getE
         flow: { states: [{ name: 's', actions: [{ tap: 'Go', changes: true }] }] },
       });
       assert.ok(!warnings.some((w) => /extension/.test(w)), warnings.join('\n'));
+      assert.ok(
+        !fs.existsSync(path.join(dir, 'out', 'changes', 's.unfollowed.json')),
+        'a marker without a reason',
+      );
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }

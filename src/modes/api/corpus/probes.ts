@@ -139,11 +139,14 @@ function draftsFor(r: CorpusRequest, authHeaders: string[], wanted: Set<string>)
       detail: `${name} is a malformed token`,
       headers: { ...r.headers, [name]: `${scheme ? `${scheme} ` : ''}abc.def.ghi` },
     });
-    add({
-      kind: 'auth-wrong-scheme',
-      detail: `${name} uses the scheme ${scheme === 'Bearer' ? 'Token' : 'Bearer'}`,
-      headers: { ...r.headers, [name]: value.replace(/^\w+ /, scheme === 'Bearer' ? 'Token ' : 'Bearer ') },
-    });
+    // only a value that starts with a scheme word has one to swap: a cookie or a bare token would come back
+    // unchanged, a repeat of the request that takes a capped slot and says something was sent that was not
+    if (name.toLowerCase() !== 'cookie' && /^\w+ /.test(value))
+      add({
+        kind: 'auth-wrong-scheme',
+        detail: `${name} uses the scheme ${scheme === 'Bearer' ? 'Token' : 'Bearer'}`,
+        headers: { ...r.headers, [name]: value.replace(/^\w+ /, scheme === 'Bearer' ? 'Token ' : 'Bearer ') },
+      });
   }
   const j = parseBody(r);
   if (r.body !== undefined && (!r.contentType || r.contentType.includes('json'))) {
@@ -168,7 +171,8 @@ function draftsFor(r: CorpusRequest, authHeaders: string[], wanted: Set<string>)
   }
   if (j) {
     const leaves = leafPaths(j);
-    // round-robin over the kinds so a small cap still covers every kind
+    // field by field: every per-field kind for the first leaf before any kind for the next, so a cap reaches
+    // each per-field kind before it spends slots on a second field
     const per: [ProbeKind, (p: string[]) => Draft | undefined][] = [
       [
         'field-missing',

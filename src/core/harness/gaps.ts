@@ -19,7 +19,13 @@ export interface PlanGap {
   stack?: string;
   /** The reader behind a `reader-warning` or `not-in-discovery` gap, when it is not `rwa routes`. */
   reader?: string;
+  /** What is not mapped. */
   text: string;
+  /**
+   * Why it is not mapped, always set. For a detector note or a reader warning the tool's own sentence is the reason,
+   * so it equals `text`; for the other kinds it is the second half of the line.
+   */
+  reason: string;
 }
 
 /** What a screen reader found in one app folder. */
@@ -140,7 +146,8 @@ export function planGaps(root: string, plan: Plan | undefined): PlanGap[] {
   const out: PlanGap[] = [];
   const h = path.join(root, HARNESS_DIR);
   const detect = readIfThere(path.join(h, 'detect.json')) as { notes?: unknown[] } | undefined;
-  for (const n of detect?.notes ?? []) if (typeof n === 'string') out.push({ kind: 'detect-note', text: n });
+  for (const n of detect?.notes ?? [])
+    if (typeof n === 'string') out.push({ kind: 'detect-note', text: n, reason: n });
 
   const discovery = readIfThere(path.join(h, 'discovery.json')) as DiscoveryFile | undefined;
   for (const s of discovery?.stacks ?? []) {
@@ -156,11 +163,12 @@ export function planGaps(root: string, plan: Plan | undefined): PlanGap[] {
     try {
       d = discoverRoutes(dir, reader);
     } catch (e) {
-      out.push({ kind: 'reader-warning', stack: s.dir, text: `rwa routes failed: ${(e as Error).message}` });
+      const failed = `rwa routes failed: ${(e as Error).message}`;
+      out.push({ kind: 'reader-warning', stack: s.dir, text: failed, reason: failed });
       continue;
     }
     if (!d) continue;
-    for (const w of d.warnings) out.push({ kind: 'reader-warning', stack: s.dir, text: w });
+    for (const w of d.warnings) out.push({ kind: 'reader-warning', stack: s.dir, text: w, reason: w });
     const found = [
       ...d.pages.filter((p) => p.router !== 'heuristic').map((p) => p.route),
       ...d.apiRoutes.map((r) => r.route),
@@ -173,7 +181,8 @@ export function planGaps(root: string, plan: Plan | undefined): PlanGap[] {
       out.push({
         kind: 'not-in-discovery',
         stack: s.dir,
-        text: `${r}: found by rwa routes, not listed in discovery.json`,
+        text: r,
+        reason: 'found by rwa routes, not listed in discovery.json',
       });
   }
 
@@ -182,13 +191,15 @@ export function planGaps(root: string, plan: Plan | undefined): PlanGap[] {
       out.push({
         kind: 'open-question',
         stack: u.stack,
-        text: `${u.question}${u.blocks && u.blocks !== 'none' ? ` (blocks ${u.blocks})` : ''}`,
+        text: u.question,
+        reason: `not answered in discovery.json${u.blocks && u.blocks !== 'none' ? ` (blocks ${u.blocks})` : ''}`,
       });
 
   for (const o of plan?.out_of_scope ?? [])
     out.push({
       kind: 'out-of-scope',
-      text: `${o.what}${o.routes?.length ? ` [${o.routes.join(', ')}]` : ''}: ${o.reason}`,
+      text: `${o.what}${o.routes?.length ? ` [${o.routes.join(', ')}]` : ''}`,
+      reason: o.reason?.trim() || 'no reason written in plan.json',
     });
   return out;
 }
@@ -215,9 +226,10 @@ function screenGaps(
   try {
     d = r.read(dir);
   } catch (e) {
-    return [{ kind: 'reader-warning', ...at, text: `${r.command} failed: ${(e as Error).message}` }];
+    const failed = `${r.command} failed: ${(e as Error).message}`;
+    return [{ kind: 'reader-warning', ...at, text: failed, reason: failed }];
   }
-  const out: PlanGap[] = d.warnings.map((w) => ({ kind: 'reader-warning', ...at, text: w }));
+  const out: PlanGap[] = d.warnings.map((w) => ({ kind: 'reader-warning', ...at, text: w, reason: w }));
   const listedScreens = s.surface?.screens ?? [];
   const listed = [
     ...(s.surface?.routes ?? []).map((x) => x.path ?? ''),
@@ -250,7 +262,8 @@ function screenGaps(
     out.push({
       kind: 'not-in-discovery',
       ...at,
-      text: `${shown}${name}: found by ${r.command}, not listed in discovery.json`,
+      text: `${shown}${name}`,
+      reason: `found by ${r.command}, not listed in discovery.json`,
     });
   }
   return out;
@@ -264,9 +277,9 @@ const LABEL: Record<PlanGap['kind'], string> = {
   'out-of-scope': 'out of scope',
 };
 
-/** One line per gap: `<label> (<stack>): <text>`. */
+/** One line per gap: `<label> (<stack>): <text>: <reason>`; the reason is never left out. */
 export const gapLines = (gaps: PlanGap[]): string[] =>
-  gaps.map(
-    (g) =>
-      `${g.kind === 'reader-warning' && g.reader ? g.reader : LABEL[g.kind]}${g.stack && g.stack !== '.' ? ` (${g.stack})` : ''}: ${g.text}`,
-  );
+  gaps.map((g) => {
+    const label = `${g.kind === 'reader-warning' && g.reader ? g.reader : LABEL[g.kind]}${g.stack && g.stack !== '.' ? ` (${g.stack})` : ''}`;
+    return g.reason === g.text ? `${label}: ${g.text}` : `${label}: ${g.text}: ${g.reason}`;
+  });

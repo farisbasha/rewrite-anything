@@ -108,6 +108,10 @@ const SKIP_DIRS = new Set([
 ]);
 const CODE_EXTS = ['.tsx', '.ts', '.jsx', '.js'];
 
+/** Why a native package is listed as unmapped: shown next to every such entry (inventory, plan gaps, assess). */
+export const UNMAPPED_NATIVE_WHY = 'not in the module table, so no SwiftUI counterpart is recorded';
+const UNMAPPED_NATIVE = `not mapped yet: ${UNMAPPED_NATIVE_WHY}`;
+
 const toPosix = (p: string): string => p.split(path.sep).join('/');
 
 /** Files and folders this scan could not read; reported as a warning. */
@@ -1036,7 +1040,7 @@ function buildModules(
     } else if (looksNative) {
       mods.push({
         ...base,
-        swiftui: 'unmapped native module: check by hand',
+        swiftui: UNMAPPED_NATIVE,
         effort: 'hard',
         note: 'Not in the curated table; read its README and find the iOS API it wraps.',
         status: 'unmapped-native',
@@ -1286,7 +1290,10 @@ export function scanProject(root: string): Inventory {
       `system permission prompts may cover screens (${perms.join(', ')}): pre-grant with \`xcrun simctl privacy\``,
     );
   for (const m of modules)
-    if (m.status === 'unmapped-native') warnings.push(`unmapped native module ${m.package}: check by hand`);
+    if (m.status === 'unmapped-native')
+      warnings.push(
+        `unmapped native module ${m.package}: ${UNMAPPED_NATIVE_WHY}; read its README and find the iOS API it wraps`,
+      );
   const notRead = unread.warning(root);
   if (notRead) warnings.push(notRead);
 

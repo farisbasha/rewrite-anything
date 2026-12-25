@@ -8,7 +8,11 @@ The pack's status comes from the proof ledger (`rwa ledger show fastify4-to-fast
 
 ## Result
 
-No run of a port yet. The three scouts and what they changed are in PREREG, amendment 2.
+No run of the final corpus yet: the runs of PREREG amendment 8 come with the port's pull request. The three scouts and
+what they changed are in PREREG, amendment 2. Earlier runs of the port, on its branch, all superseded: the first port
+proof on 115 requests ([51650313903](https://github.com/farisbasha/rewrite-anything/actions/runs/51650313903), 415/415);
+the proof that failed on `/api//heart` ([51659376328](https://github.com/farisbasha/rewrite-anything/actions/runs/51659376328),
+449/455, fixed by `plugins.08`); the runs of amendment 7, for information (PREREG amendment 8).
 
 Read before the port, against the order the pre-registration set: the scouts' results were read before any port file was
 written (it said after the port's first hosted run), because the A/A run failed and the rig had to be fixed first. Port
@@ -19,11 +23,16 @@ read; the defects themselves were fixed in PREREG before.
 Rules: 4 of 8 differences predicted (the embedder policy, the HSTS max-age, the empty-body `DELETE`, the dotfile). Missed,
 three in the scouts: the path semicolon (`request.01` was wrong, amendment 2), the malformed-JSON `code` and message, the 415
 wording; and one in the port's proof run: the 403 of `@fastify/static` 11 on a non-canonical path (`plugins.08`, amendment 5).
+One more difference no rule predicted, outside what the comparator reads: `Connection: close` after a content-type parser
+error on Fastify 5 (PREREG, "Not compared").
 
-Every request carries its session cookie in its own `Cookie` header, a workaround for #1172 (PREREG amendment 5).
+Every request carries its session cookie in its own `Cookie` header, a workaround for #1172 (PREREG amendment 5). That
+added auth probes to every endpoint, which took the cap from other probe kinds until amendment 8 left out
+`auth-wrong-scheme` (a repeat of the request for a cookie, #1189) and raised the cap to 8; the counts before and after are
+in amendment 8.
 
-The mask on nine export timestamps (amendment 2) is temporary: it goes when the timestamp normaliser reads Sequelize's
-SQLite shape (pull request #1162), followed by a new A/A run, both noted in a later amendment.
+The mask on nine export timestamps (amendment 2) is removed now that the timestamp normaliser reads Sequelize's SQLite
+shape (#1162, amendment 7).
 
 ## Not covered
 
@@ -36,5 +45,4 @@ SQLite shape (pull request #1162), followed by a new A/A run, both noted in a la
   `request.connection`, `reply.getResponseTime()`, `hasRoute`, reference types in decorators, mixing callback and promise
   plugins, `request.host`, `hostname` and `port`, `getDefaultRoute` and `setDefaultRoute`, custom HTTP methods, Node 20 or
   newer.
-- The nine timestamp values of the backup export (masked, PREREG amendment 2).
 - Other Fastify 4 versions than 4.29.1, other Node versions than 22, Bun (upstream's image runs the compiled server with Bun).

@@ -165,14 +165,16 @@ corpus, the rig or this list after the port starts, except as a dated amendment 
 - Timing, logs, concurrency, the rate limiter's 429 and ban answers (the corpus stays under the limit), session expiry after
   15 minutes, the desktop build, Bun (the upstream image runs the compiled server with Bun; the proof runs the `start` script on
   Node 22), other Node versions.
-- `x-ratelimit-*` headers: not behaviour headers in the comparator's list.
-- The nine timestamp values of the backup export masked by amendment 2 (Sequelize's SQLite shape).
-- `Connection` and `Keep-Alive` (amendment 6): after a 400 from a content-type parser Fastify 5 sends `Connection: close`
-  where Fastify 4 kept the connection alive (found in the review of this pull request; the cause was not traced).
-  Connection handling, not part of the answer a client reads, and not in the comparator's header list.
-- `x-ratelimit-*` (amendment 6): Fastify 5 also sends them on the not-found answer, Fastify 4 did not (found in the same
-  review; the cause was not traced). The corpus stays under the limit, so no status or body depends on them; the counter
-  headers are not compared.
+- `x-ratelimit-*` headers: not behaviour headers in the comparator's list. Both majors send them on the routes the limiter
+  covers, the static files and the not-found handler (no API route), and the same on both sides wherever the status is
+  the same. They differ only where the status differs, as on the path-semicolon requests with `useSemicolonDelimiter`
+  off (200 on Fastify 4, 404 on Fastify 5), and the status is compared (amendment 8).
+- The nine timestamp values of the backup export masked by amendment 2 (Sequelize's SQLite shape), until amendment 7.
+- `Connection` and `Keep-Alive` (amendments 6 and 8): after an error from a content-type parser Fastify 5 sends
+  `Connection: close` where Fastify 4 kept the connection alive. Fastify 5.12.10 sets it for every parser error
+  (`lib/content-type-parser.js`, line 241, "We must close the connection as the client may send more data"); 4.29.1 sends
+  the error without it (`lib/contentTypeParser.js`, `done`). A difference no rule predicted; connection handling, not in
+  the comparator's header list.
 - Table columns left out (amendment 6): row ids (SQLite autoincrement; the API answers that carry them are compared through
   captures, and an extra or missing row shows in the keys); `goals.achievedAt` reduced to achieved or not (it is the time the
   goal was reached, a clock value); `Sessions` by count only (random ids, expiry from the clock).
@@ -240,9 +242,9 @@ corpus, the rig or this list after the port starts, except as a dated amendment 
   defect edits one file, so it replaces the plugin's block in `yarn.lock` with the 3.0.0 resolution and its dependency tree
   from the registry. (2) The port answers the two differences that only the scout showed (malformed JSON, 415 wording) with
   rules `request.07` and `request.08`, written from the Fastify source and marked in `PORT-LOG.md` as learned from a scout.
-  No new planted defect for them. The patches of every planted defect (`rig/mutants.json`) came with the port commit, after
-  the scouts were read. Every criterion is as written.
-- 24 December 2026, 19:55Z, after the first planted-defect run (written 25 December). `xml-parser-bumped` **was not run**:
+  No new planted defect for them. Every criterion is as written. (Added 25 December, 04:08Z:) the patches of every planted
+  defect (`rig/mutants.json`) came with the port commit, after the scouts were read.
+- 24 December 2026, 19:55Z, after the first planted-defect run (written 25 December, 04:08Z). `xml-parser-bumped` **was not run**:
   the patched port did not build ([run 51650318970](https://github.com/farisbasha/rewrite-anything/actions/runs/51650318970)).
   yarn checks each lock entry against its range in `package.json` ("Lockfile has incorrect entry for
   fastify-xml-body-parser@^2.2.0", then "Your lockfile needs to be updated"), so a version bump has to change `package.json`
@@ -251,24 +253,28 @@ corpus, the rig or this list after the port starts, except as a dated amendment 
   [51656074933](https://github.com/farisbasha/rewrite-anything/actions/runs/51656074933).
   The defect is removed from `rig/mutants.json` and stays counted among the 8: it is reported as not run, never as caught or
   missed. Widening the patch format is a change to the judge's scripts, not made here.
-- 24 December 2026, 20:08Z to 20:13Z, after the port's first runs, from the review of this pull request. The corpus:
+- 24 December 2026, 20:08Z to 20:13Z (the corpus changes); the text written 25 December, 04:08Z, after the runs it cites,
+  so its prediction was written after the result. From the review of this pull request. The corpus:
   (1) every request carries the session cookie in its own `Cookie` header instead of the config's global `headers`. The
   access matrix removes a request's own credentials, but the replay adds global headers back (#1172), so its anonymous
-  requests carried the cookie and every anonymous cell answered 200. A workaround for #1172; the requests send what they
-  sent before. (2) http/108 sends `/api//heart`; `//api/heart` was read as a protocol-relative URL by `fetch`, so both sides
-  answered with a DNS error (status 0) and the request tested nothing. (3) The `UserSettings` table also compares
+  requests carried the cookie and every anonymous cell answered 200. A workaround for #1172. The requests send what they
+  sent before, but the generated probes changed (amendment 8). (2) http/108 sends `/api//heart`; `//api/heart` was read
+  as a protocol-relative URL by `fetch`, so both sides answered with a DNS error (status 0) and the request tested
+  nothing. (3) The `UserSettings` table also compares
   `exchangeRateApiKey`, `bitcoinApiKey`, `apiKey` and `baseURL` (empty on both unless set). (4) A last request,
   password/116, sets the password with `X-Forwarded-Proto: https`, so the `Secure` cookie path is compared (`isRequestSecure`
-  in `password.ts`); last, so no earlier id moves. The corpus has 116 requests. Predicted: the A/A run passes with noise 0;
-  the access matrix shows 401 for the anonymous calls on both sides. A/A on this corpus:
+  in `password.ts`); last, so no earlier id moves. (It answered 401 on both sides: corrected in amendment 8.) The corpus
+  has 116 requests. Predicted: the A/A run passes with noise 0; the access matrix shows 401 for the anonymous calls on
+  both sides. A/A on this corpus:
   [run 51659364138](https://github.com/farisbasha/rewrite-anything/actions/runs/51659364138), 455/455, noise 0.
   The corrected http/108 showed a difference no rule predicted: `GET /api//heart` answers 404 on Fastify 4 and 403
-  `FST_STATIC_FORBIDDEN_PATH` on Fastify 5
-  ([run 51659376328](https://github.com/farisbasha/rewrite-anything/actions/runs/51659376328)).
+  `FST_STATIC_FORBIDDEN_PATH` on Fastify 5. The port's proof on this corpus failed on it
+  ([run 51659376328](https://github.com/farisbasha/rewrite-anything/actions/runs/51659376328), 449/455: the request, four
+  of its probes and its access-matrix cell); `plugins.08` is the fix after that failure.
   `@fastify/static` 11 refuses a non-canonical path (`//`, `.` segments) before it looks for a file (`index.js` of 11.0.0,
   `isNonCanonicalPathname`); version 7 found no file and the not-found handler answered. The port answers it with rule
   `plugins.08`, learned from that run and checked in the source.
-- 25 December 2026, corrections from the review of this pull request; no criterion changes. (1) Line 4 says two scout
+- 25 December 2026, 04:08Z, corrections from the review of this pull request; no criterion changes. (1) Line 4 says two scout
   runs; there were three (A/A, the bump, the bump with plugins). (2) The opening paragraph and the `useSemicolonDelimiter` row
   of the table say `?size=2;page=2` reads two keys on Fastify 4: wrong, corrected in amendment 2 (the option ends the path
   at `;`). (3) The table's prediction for `PROPFIND /` (a 404) is wrong in its reason: `/` is not under `/api/`, so both
@@ -280,3 +286,46 @@ corpus, the rig or this list after the port starts, except as a dated amendment 
   first predictions counts it as missed; against the predictions after amendment 2 it is expected caught by the two
   path-semicolon requests added after the scouts. Both scores are reported in `DEFECTS.md`. (6) "Not compared" gained the
   `Connection` header, the `x-ratelimit-*` headers and the table columns left out, each with its reason.
+- 25 December 2026, 04:33Z, after #1162 merged (6d672a70) and before any run on it. **The rerun plan.** The timestamp normaliser
+  now reads Sequelize's SQLite shape, so the mask of amendment 2 on the nine export paths is removed (config and
+  generator), in a commit after this one; nothing else in the corpus, rig or port changes. Then, in this order, three
+  hosted runs on the port's branch: (1) an A/A run with the original in the port's place, predicted to pass with noise 0
+  and the export timestamps compared (backup/81's imported `created` value `2026-11-30T08:00:00.000Z` compared as it is,
+  the clock values as timestamps); (2) the port's proof, predicted to pass with noise 0 and no finding; (3) the planted
+  defects, predicted as in the table and amendments 1, 2 and 4: of the 8, `semicolon-delimiter-dropped`,
+  `delete-empty-body-rejected`, `helmet-coep-dropped`, `helmet-hsts-default`, `params-has-own-property` and
+  `static-dotfiles-ignored` caught, `rate-limit-hook-default` missed, `xml-parser-bumped` not run; scored against all 8
+  both ways (`DEFECTS.md`). If a run fails, the failure is reported as it is and the cause goes in a later amendment
+  before any change. These runs replace the earlier ones (port proof 51661212730, A/A 51659364138, defects 51661224925,
+  all with the mask) as the runs this pull request reports; the proof that counts is still the one from `main`.
+- 25 December 2026, 04:50Z, from round 2 of the review of this pull request, after the runs of amendment 7 finished and
+  before any run on this. (1) password/116 answered 401 on both sides in every run: it sent an empty `Cookie`, and setting
+  a password that exists needs a session (`password.ts` of the pinned commit, line 64), so the `Secure` path was never
+  compared. It now sends `Cookie: sessionId={{sid}}` with `X-Forwarded-Proto: https`; `isRequestSecure` reads that header
+  (line 15). (2) Moving the cookie into each request (amendment 5) changed the generated probes: an endpoint whose request
+  carries the auth header now gets three auth probes first, and they took the cap of 6 per endpoint from other kinds. From
+  the first port run on 115 requests with the global cookie
+  ([51650313903](https://github.com/farisbasha/rewrite-anything/actions/runs/51650313903), 415/415) to the port's proof of
+  amendment 7 ([51725375189](https://github.com/farisbasha/rewrite-anything/actions/runs/51725375189), 455/455), probe
+  counts by kind: `auth-missing` 4 to 46, `auth-garbage` 4 to 47, `auth-wrong-scheme` 4 to 47, `body-wrong-content-type`
+  17 to 0, `body-no-content-type` 17 to 0, `field-missing` 10 to 0, `field-null` 7 to 0, `pagination` 101 to 63; the
+  others unchanged (`body-empty-object`, `body-null` and `body-bad-json` 18 each, `method-unsupported` 32,
+  `media-type-unsupported` 18, `unknown-id` 2, `unknown-route` 1). `auth-wrong-scheme` on a cookie repeats the request as
+  it was (`src/modes/api/corpus/probes.ts` replaces a leading scheme word, and a cookie has none; #1189). The config now
+  sets `probes.kinds` to the default kinds without `auth-wrong-scheme`, and `maxPerRequest` to 8: an endpoint gets its two
+  auth probes and then the same drafts, in the same order, that it had before amendment 5, plus up to two more where it
+  already had auth probes then. (3) Correction to the defect table's reason for `rate-limit-hook-default`: the limiter
+  answers only on the static files and the not-found handler (the `x-ratelimit-*` headers appear on no API route in the
+  exchanges of run 51725375189), so dropping the hook changes no answer the corpus reaches; still predicted missed.
+  (4) The runs of amendment 7 count for information only: A/A
+  [51725371522](https://github.com/farisbasha/rewrite-anything/actions/runs/51725371522) 455/455, noise 0; the port's
+  proof [51725375189](https://github.com/farisbasha/rewrite-anything/actions/runs/51725375189) MATCH 455/455, noise 0;
+  planted defects [51725378588](https://github.com/farisbasha/rewrite-anything/actions/runs/51725378588), 6 caught, 1
+  expected miss, 1 not run, of 8, all as predicted. **The rerun plan**, with the corpus of this amendment, in this order,
+  hosted on the port's branch: (a) A/A with the original in the port's place: passes with noise 0; password/116 answers
+  200 on both sides with a `Set-Cookie` that carries `Secure`; `auth-wrong-scheme` 0; every other kind at least its count
+  in 51650313903 (`body-wrong-content-type` and `body-no-content-type` 17 or more, `field-missing` 10 or more,
+  `field-null` 7 or more, `pagination` 101 or more). (b) The port's proof: passes, no finding, noise 0 (the restored
+  415 and malformed-body probes are the cases `request.07` and `request.08` answer). (c) The planted defects, as amendment
+  7 predicts them, scored against all 8 both ways. A failure is reported as it is, its cause in a later amendment before
+  any change.

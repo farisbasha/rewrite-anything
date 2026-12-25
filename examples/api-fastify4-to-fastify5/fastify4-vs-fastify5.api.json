@@ -1475,7 +1475,7 @@
           "method": "POST",
           "path": "/api/password/set",
           "headers": {
-            "Cookie": "",
+            "Cookie": "sessionId={{sid}}",
             "X-Forwarded-Proto": "https"
           },
           "json": {
@@ -1492,7 +1492,26 @@
     }
   ],
   "probes": {
-    "maxPerRequest": 6
+    "maxPerRequest": 8,
+    "kinds": [
+      "auth-missing",
+      "auth-garbage",
+      "body-empty-object",
+      "body-null",
+      "body-bad-json",
+      "body-wrong-content-type",
+      "body-no-content-type",
+      "field-missing",
+      "field-null",
+      "field-wrong-type",
+      "field-empty-string",
+      "field-too-long",
+      "unknown-id",
+      "pagination",
+      "method-unsupported",
+      "media-type-unsupported",
+      "unknown-route"
+    ]
   },
   "matrix": {
     "enabled": true,
@@ -1507,21 +1526,6 @@
   "timeoutMs": 20000,
   "determinism": {
     "runId": "r1"
-  },
-  "normalise": {
-    "body": {
-      "mask": [
-        "data.assets[].created",
-        "data.assets[].updated",
-        "data.records[].created",
-        "data.insights[].created",
-        "data.insights[].updated",
-        "data.goals[].created",
-        "data.goals[].updated",
-        "data.customCurrencies[].createdAt",
-        "data.customCurrencies[].updatedAt"
-      ]
-    }
   },
   "db": {
     "logical": {

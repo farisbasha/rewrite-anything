@@ -327,7 +327,9 @@ function ruleMatches(pattern: string, route: string): boolean {
  * comes from the most specific rule that sets it.
  */
 function rulesFor(rules: RouteRule[], route: string): { prerender?: Opt; ssr?: Opt; matched: boolean } {
-  const rank = (p: string) => (p.includes('*') || p.includes(':') ? p.length : 1e6 + p.length);
+  // radix3's matchAll, reversed: the exact route, then `*` / `:x` patterns, then `/**` ones (longest first)
+  const rank = (p: string) =>
+    p.endsWith('/**') ? p.length : p.includes('*') || p.includes(':') ? 1e5 + p.length : 1e6 + p.length;
   const hits = rules.filter((r) => ruleMatches(r.pattern, route));
   hits.sort((a, b) => rank(b.pattern) - rank(a.pattern));
   return {

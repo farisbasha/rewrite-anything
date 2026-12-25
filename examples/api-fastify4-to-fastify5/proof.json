@@ -1,0 +1,23 @@
+{
+  "schema": 0,
+  "id": "fastify4-to-fastify5",
+  "title": "wealth-tracker: Fastify 4 to Fastify 5",
+  "pack": "fastify4-to-fastify5",
+  "config": "fastify4-vs-fastify5.api.json",
+  "newImage": "rwa-ff-new",
+  "portDir": "port",
+  "outDir": "results",
+  "failOn": "any",
+  "stack": [
+    {
+      "id": "node",
+      "version": "22",
+      "probe": "node -p process.versions.node"
+    },
+    {
+      "id": "fastify",
+      "version": "5.x",
+      "probe": "node -p \"require('fastify/package.json').version\""
+    }
+  ]
+}

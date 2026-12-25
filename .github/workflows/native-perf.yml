@@ -1,6 +1,10 @@
 name: Native perf (sizes, iOS simulator timings)
 
-# Builds an Expo original and its two native ports with the scripts in evals/perf/ and measures them:
+# Builds an original and its two native ports with the scripts in evals/perf/ and measures them. Two pairs:
+#   streakly: an Expo original (TanturliMatteo/streakly) against examples/streakly-compose and examples/streakly-swiftui.
+#   streaks:  a Flutter original (lenivalestevao/flutter-habit-tracker) against the Streaks examples of the flutter-to-compose
+#             and flutter-to-swiftui packs; sizes only (evals/perf/build-flutter.sh says why there are no iOS timings).
+# For streakly:
 #   android: arm64-v8a Release APKs and AABs of the original and the Compose port (same R8 / shrink settings), their
 #            sizes (APK, bundletool download size for an arm64 device). The APKs are uploaded so a phone run
 #            (evals/perf/measure-android.mjs) can install them; timings on a phone are not taken here.
@@ -18,16 +22,23 @@ on:
       runs:
         description: iOS launches per app
         default: '20'
+      pair:
+        description: Which pair to build and measure
+        type: choice
+        options: [all, streakly, streaks]
+        default: all
   pull_request:
     paths:
       - evals/perf/**
+      - packs/flutter-to-compose/examples/streaks/**
+      - packs/flutter-to-swiftui/examples/streaks/**
       - .github/workflows/native-perf.yml
 
 permissions:
   contents: read
 
 concurrency:
-  group: native-perf-${{ github.ref }}
+  group: native-perf-${{ github.ref }}-${{ inputs.pair || 'all' }}-${{ inputs.shrink_resources || false }}
   cancel-in-progress: true
 
 env:
@@ -37,9 +48,20 @@ env:
   BUNDLETOOL_URL: https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
   # sha256 of that jar (32505571 bytes); the download is refused if it differs.
   BUNDLETOOL_SHA256: 675786493983787ffa11550bdb7c0715679a44e1643f3ff980a529e9c822595c
+  FLUTTER_SOURCE_REPO: https://github.com/lenivalestevao/flutter-habit-tracker
+  FLUTTER_SOURCE_SHA: 1a7bcfa0fa31cff26c418ca500bbabf6fb692652
+  # Flutter 3.50.3 stable, the official release archives (releases_linux.json / releases_macos.json), checked by sha256 and by the
+  # commit inside. Not checksummed here: the engine artifacts, Dart SDK and Gradle plugins the SDK downloads itself on first use.
+  FLUTTER_BASE: https://storage.googleapis.com/flutter_infra_release/releases/stable
+  FLUTTER_COMMIT: 493b58a7f990b9f69491a0116208c713946ece77
+  FLUTTER_LINUX: linux/flutter_linux_3.50.3-stable.tar.xz
+  FLUTTER_LINUX_SHA256: 2e33e549e2dc61593bad95296ca55da2bae072c2d84e9c010d80a982037364ce
+  FLUTTER_MACOS_ARM64: macos/flutter_macos_arm64_3.50.3-stable.zip
+  FLUTTER_MACOS_ARM64_SHA256: 2a6c9fef5472d4edf8ca56ac32ba9b09220146c10e07ca219cd4b7d65cb981ae
 
 jobs:
   android:
+    if: ${{ (inputs.pair || 'all') != 'streaks' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -65,7 +87,9 @@ jobs:
           cp evals/perf/pairs/streakly/device-spec-arm64.json "$OUT/"
           node -e 'const a=require("./evals/perf/pairs/streakly/sizes.json").filter(x=>x.platform==="android");require("fs").writeFileSync(process.argv[1],JSON.stringify(a))' "$OUT/sizes-android.json"
           node evals/perf/size.mjs --artifacts "$OUT/sizes-android.json" --out "$OUT/size-android.json" \
-            --bundletool "$RUNNER_TEMP/bundletool.jar" --device-spec "$OUT/device-spec-arm64.json"
+            --bundletool "$RUNNER_TEMP/bundletool.jar" --device-spec "$OUT/device-spec-arm64.json" > /dev/null
+          node -e 'const r=require(process.argv[1]);console.log("\n### streakly android (resource shrinking '"$SHRINK_RES"')\n\n| App | APK, bytes | Download (bundletool, arm64), bytes |\n| --- | --- | --- |");for(const s of r.sizes)console.log(`| ${s.label} | ${s.apkBytes} | ${s.aab?`${s.aab.downloadMinBytes}-${s.aab.downloadMaxBytes}`:"-"} |`)' "$OUT/size-android.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          cat evals/perf/pairs/streakly/gaps.md | tee -a "$GITHUB_STEP_SUMMARY"
           rm -rf "$OUT/port-src"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
@@ -74,6 +98,7 @@ jobs:
           retention-days: 14
 
   ios:
+    if: ${{ (inputs.pair || 'all') != 'streaks' }}
     runs-on: macos-26
     timeout-minutes: 120
     steps:
@@ -94,7 +119,9 @@ jobs:
         run: |
           OUT="$RUNNER_TEMP/out"
           node -e 'const a=require("./evals/perf/pairs/streakly/sizes.json").filter(x=>x.platform==="ios");require("fs").writeFileSync(process.argv[1],JSON.stringify(a))' "$OUT/sizes-ios.json"
-          node evals/perf/size.mjs --artifacts "$OUT/sizes-ios.json" --out "$OUT/size-ios.json"
+          node evals/perf/size.mjs --artifacts "$OUT/sizes-ios.json" --out "$OUT/size-ios.json" > /dev/null
+          node -e 'const r=require(process.argv[1]);console.log("\n### streakly ios (simulator builds)\n\n| App | .app, bytes | Executable, bytes | Frameworks, bytes |\n| --- | --- | --- | --- |");for(const s of r.sizes)console.log(`| ${s.label} | ${s.app.totalBytes} | ${s.app.executableBytes} | ${s.app.frameworksBytes} |`)' "$OUT/size-ios.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          cat evals/perf/pairs/streakly/gaps.md | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Simulator (iPhone 16, newest iOS runtime)
         id: sim
         run: |
@@ -103,16 +130,108 @@ jobs:
           xcrun simctl boot "$UDID" && xcrun simctl bootstatus "$UDID" -b > /dev/null
           echo "udid=$UDID" >> "$GITHUB_OUTPUT"
       - name: Launch and memory (simulator)
+        env:
+          RUNS: ${{ inputs.runs || '20' }}
         run: |
           cp evals/perf/pairs/streakly/ios.json "$RUNNER_TEMP/out/"
           sleep 30
           node evals/perf/measure-ios.mjs --udid "${{ steps.sim.outputs.udid }}" --apps "$RUNNER_TEMP/out/ios.json" \
-            --out "$RUNNER_TEMP/results" --runs "${{ inputs.runs || '20' }}"
+            --out "$RUNNER_TEMP/results" --runs "$RUNS"
           node evals/perf/summarize.mjs "$RUNNER_TEMP/results/runs.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          cat evals/perf/pairs/streakly/gaps.md | tee -a "$GITHUB_STEP_SUMMARY"
           cp "$RUNNER_TEMP/out/size-ios.json" "$RUNNER_TEMP/out/build-env.txt" "$RUNNER_TEMP/results/"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:
           name: ios-streakly-results
+          path: ${{ runner.temp }}/results
+          retention-days: 14
+
+  android-streaks:
+    if: ${{ (inputs.pair || 'all') != 'streakly' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Flutter SDK (release archive, sha256 and commit checked; no third-party action)
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/flutter.tar.xz" "$FLUTTER_BASE/$FLUTTER_LINUX"
+          echo "$FLUTTER_LINUX_SHA256  $RUNNER_TEMP/flutter.tar.xz" | sha256sum -c -
+          tar xJf "$RUNNER_TEMP/flutter.tar.xz" -C "$HOME" && rm "$RUNNER_TEMP/flutter.tar.xz"
+          git config --global --add safe.directory "$HOME/flutter"
+          test "$(git -C "$HOME/flutter" rev-parse HEAD)" = "$FLUTTER_COMMIT"
+          echo "$HOME/flutter/bin" >> "$GITHUB_PATH"
+      - name: Build both (arm64-v8a, Release, not debuggable, R8 on, same resource shrinking)
+        env:
+          SOURCE_REPO: ${{ env.FLUTTER_SOURCE_REPO }}
+          SOURCE_SHA: ${{ env.FLUTTER_SOURCE_SHA }}
+        run: sh evals/perf/build-flutter.sh android packs/flutter-to-compose/examples/streaks "$RUNNER_TEMP/out"
+      - name: Sizes
+        run: |
+          OUT="$RUNNER_TEMP/out"
+          curl -sSL -o "$RUNNER_TEMP/bundletool.jar" "$BUNDLETOOL_URL"
+          echo "$BUNDLETOOL_SHA256  $RUNNER_TEMP/bundletool.jar" | sha256sum -c -
+          cp evals/perf/pairs/streaks/device-spec-arm64.json evals/perf/pairs/streaks/android.json "$OUT/"
+          node -e 'const a=require("./evals/perf/pairs/streaks/sizes.json").filter(x=>x.platform==="android");require("fs").writeFileSync(process.argv[1],JSON.stringify(a))' "$OUT/sizes-android.json"
+          node evals/perf/size.mjs --artifacts "$OUT/sizes-android.json" --out "$OUT/size-android.json" \
+            --bundletool "$RUNNER_TEMP/bundletool.jar" --device-spec "$OUT/device-spec-arm64.json" > /dev/null
+          node -e 'const r=require(process.argv[1]);console.log("\n### streaks android (resource shrinking '"$SHRINK_RES"')\n\n| App | Play download (bundletool, arm64), bytes | APK, bytes (Flutter stores native libs uncompressed by default) |\n| --- | --- | --- |");for(const s of r.sizes)console.log(`| ${s.label} | ${s.aab?`${s.aab.downloadMinBytes}-${s.aab.downloadMaxBytes}`:"-"} | ${s.apkBytes} |`)' "$OUT/size-android.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          { echo; echo "Settings that differ between the sides:"; echo; sed -n 's/^differs: /- /p' "$OUT/build-env.txt"; } | tee -a "$GITHUB_STEP_SUMMARY"
+          cat evals/perf/pairs/streaks/gaps.md | tee -a "$GITHUB_STEP_SUMMARY"
+          cat "$OUT/build-env.txt"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: android-streaks-shrink-${{ env.SHRINK_RES }}
+          path: ${{ runner.temp }}/out
+          retention-days: 14
+
+  ios-streaks:
+    if: ${{ (inputs.pair || 'all') != 'streakly' }}
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+      - name: Toolchain
+        run: uname -m; sw_vers; xcodebuild -version
+      - name: Flutter SDK (release archive, sha256 and commit checked; no third-party action)
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/flutter.zip" "$FLUTTER_BASE/$FLUTTER_MACOS_ARM64"
+          echo "$FLUTTER_MACOS_ARM64_SHA256  $RUNNER_TEMP/flutter.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/flutter.zip" -d "$HOME" && rm "$RUNNER_TEMP/flutter.zip"
+          git config --global --add safe.directory "$HOME/flutter"
+          test "$(git -C "$HOME/flutter" rev-parse HEAD)" = "$FLUTTER_COMMIT"
+          echo "$HOME/flutter/bin" >> "$GITHUB_PATH"
+      - name: Build both (arm64 device, Release, unsigned)
+        env:
+          SOURCE_REPO: ${{ env.FLUTTER_SOURCE_REPO }}
+          SOURCE_SHA: ${{ env.FLUTTER_SOURCE_SHA }}
+        run: sh evals/perf/build-flutter.sh ios packs/flutter-to-swiftui/examples/streaks "$RUNNER_TEMP/out"
+      - name: Sizes
+        run: |
+          OUT="$RUNNER_TEMP/out"
+          node -e 'const a=require("./evals/perf/pairs/streaks/sizes.json").filter(x=>x.platform==="ios");require("fs").writeFileSync(process.argv[1],JSON.stringify(a))' "$OUT/sizes-ios.json"
+          node evals/perf/size.mjs --artifacts "$OUT/sizes-ios.json" --out "$OUT/size-ios.json" > /dev/null
+          node -e 'const r=require(process.argv[1]);console.log("\n### streaks ios (device builds, unsigned, executables stripped with strip -x on both sides)\n\n| App | .app, bytes | Executable, bytes | Frameworks, bytes |\n| --- | --- | --- | --- |");for(const s of r.sizes)console.log(`| ${s.label} | ${s.app.totalBytes} | ${s.app.executableBytes} | ${s.app.frameworksBytes} |`)' "$OUT/size-ios.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          { echo; echo "Settings that differ between the sides:"; echo; sed -n 's/^differs: /- /p' "$OUT/build-env.txt"; } | tee -a "$GITHUB_STEP_SUMMARY"
+          cat evals/perf/pairs/streaks/gaps.md | tee -a "$GITHUB_STEP_SUMMARY"
+          cat "$OUT/build-env.txt"
+          mkdir -p "$RUNNER_TEMP/results" && cp "$OUT/size-ios.json" "$OUT/build-env.txt" "$RUNNER_TEMP/results/"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ios-streaks-results
           path: ${{ runner.temp }}/results
           retention-days: 14

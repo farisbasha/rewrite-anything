@@ -88,3 +88,8 @@ Written 24 Dec 2026, before any SwiftUI port file. The same Flutter original is 
 ## Amendments
 
 <!-- Empty until the port starts. Each change after that: date, what changed, why. Never change a criterion to fit a result. -->
+
+- 25 Dec 2026: the port gained the original's features that no registered state shows: dark mode (themeMode system), the navigation
+  rail at 840 pt and wider, the delete confirmation dialog and the implicit animations (ring tween, check pop, bar heights, sheet and
+  dialog transitions). Why: the size and memory comparison in `evals/perf/` asks for the same features on both sides. The compared
+  states, thresholds and planted defects are unchanged; the proof and the planted defects are run again on the changed port.

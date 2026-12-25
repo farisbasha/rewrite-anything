@@ -102,15 +102,22 @@ describe('buildA11yBlock', () => {
     const b = buildA11yBlock([{ id: 'today', input: smallBoth() }]);
     assert.equal(b.summary.verdict, 'pass');
     assert.equal(b.summary.regressions, 0);
-    assert.ok(b.summary.inherited >= 1);
+    assert.equal(b.summary.inherited, 1);
+    assert.equal(b.results[0].findings.length, 1);
     assert.ok(b.results[0].findings.every((f) => f.scope === 'inherited'));
   });
   it('carries the skipped checks of a tree that cannot observe them', () => {
     const t = original();
     t.capabilities = { roles: false, interactivity: false, hints: false };
     const b = buildA11yBlock([{ id: 'today', input: { ref: t, cand: JSON.parse(JSON.stringify(t)) } }]);
-    assert.ok((b.results[0].skipped ?? []).length > 0);
-    assert.ok(b.results[0].skipped?.every((s) => s.rule && s.reason));
+    assert.deepEqual(b.results[0].skipped?.map((s) => s.rule).sort(), [
+      'contrast',
+      'hint-missing',
+      'hit-target',
+      'role-mismatch',
+      'unlabeled-control',
+    ]);
+    assert.ok(b.results[0].skipped?.every((s) => s.reason));
   });
   it('no screens: an empty block that passes', () => {
     const b = buildA11yBlock([]);
@@ -153,11 +160,13 @@ describe('formatA11y', () => {
   it('inherited findings are tagged and a warning gets no fix line', () => {
     const b = buildA11yBlock([{ id: 'today', input: smallBoth() }]);
     const text = formatA11y(b);
-    assert.match(text, /^PASS today: 0 regression\(s\), \d+ inherited/);
-    for (const f of b.results[0].findings) {
-      assert.ok(text.includes(`[${f.rule}, inherited] ${f.message}`));
-      if (f.severity !== 'error') assert.ok(!text.includes(`fix: ${f.hint}`));
-    }
+    const lines = text.split('\n');
+    assert.equal(lines[0], 'PASS today: 0 regression(s), 1 inherited');
+    assert.equal(
+      lines[1],
+      '  ! [hit-target, inherited] "Save" is 30 x 30 dp, below the 48 minimum (the original is below it too).',
+    );
+    assert.ok(!text.includes('fix:'), 'a warning gets no fix line');
   });
   it('lists skipped checks with their reason', () => {
     const t = original();
@@ -194,7 +203,7 @@ describe('readIosScreens', () => {
     assert.throws(() => readIosScreens(dir, ios), /neither recorded\/ nor ref\/ found/);
   });
   it('reads a recorded fixture sorted by screen, skipping screens without a native hierarchy', () => {
-    for (const s of ['habit', 'today']) {
+    for (const s of ['today', 'habit']) {
       put(path.join(dir, 'recorded', s, 'original-hierarchy.json'), hierarchy(['Save']));
       put(path.join(dir, 'recorded', s, 'native-hierarchy.json'), hierarchy(['Save', 'Cancel']));
     }
@@ -212,8 +221,8 @@ describe('readIosScreens', () => {
   });
   it('reads a run folder: the original from ref/ and the latest run that has a native hierarchy', () => {
     put(path.join(dir, 'ref', 'today', 'original-hierarchy.json'), hierarchy(['Save']));
-    put(path.join(dir, 'runs', 'today', '0001', 'native-hierarchy.json'), hierarchy([]));
     put(path.join(dir, 'runs', 'today', '0002', 'native-hierarchy.json'), hierarchy(['Save', 'Cancel']));
+    put(path.join(dir, 'runs', 'today', '0001', 'native-hierarchy.json'), hierarchy([]));
     fs.mkdirSync(path.join(dir, 'runs', 'today', '0003'), { recursive: true });
     // a screen with a reference but no runs, and one with runs but no reference
     put(path.join(dir, 'ref', 'habit', 'original-hierarchy.json'), hierarchy(['Save']));

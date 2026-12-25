@@ -356,3 +356,96 @@ describe('assess: Vue, Angular and Svelte front ends', () => {
     assert.equal(r.packs.length, 0);
   });
 });
+
+describe('assess: Node and Spring Boot backends', () => {
+  const dfx = (name: string) => path.join(repo, 'test/fixtures/detect', name);
+  const cases: [string, string, string, string, string][] = [
+    ['fastify', 'fastify', 'Fastify', 'fastify', 'Fastify 5.1.0'],
+    ['hono', 'hono', 'Hono', 'hono', 'Hono 4.6.0'],
+    ['koa', 'koa', 'Koa', 'koa', 'Koa 2.15.0'],
+    ['spring-boot-maven', 'spring-boot', 'Spring Boot', 'spring', 'Spring Boot 3.4.0'],
+    ['spring-boot-gradle-kotlin', 'spring-boot', 'Spring Boot', 'spring', 'Spring Boot 3.3.5'],
+  ];
+  for (const [dir, kind, label, id, version] of cases)
+    it(`${dir}: kind, label, framework id and version come from the manifest`, () => {
+      const { detection } = detectProject(dfx(dir));
+      assert.equal(detection.kind, kind);
+      assert.equal(detection.label, label);
+      assert.equal(detection.frameworkId, id);
+      assert.deepEqual(detection.versions, [version]);
+      assert.equal(detection.dir, '.');
+    });
+
+  it('a Maven and a Gradle Kotlin Spring Boot project are both offered spring-to-nestjs', () => {
+    for (const dir of ['spring-boot-maven', 'spring-boot-gradle-kotlin']) {
+      const r = assess(dfx(dir));
+      assert.equal(r.project.kind, 'spring-boot');
+      assert.ok(detectProject(dfx(dir)).detection.packSources.includes('spring'));
+      assert.ok(
+        r.packs.some((p) => p.id === 'spring-to-nestjs' && p.to === 'nestjs'),
+        `${dir}: ${r.packs.map((p) => p.id).join(', ')}`,
+      );
+    }
+  });
+
+  it('fastify, hono and koa projects keep their name and the card says there is no estimate yet', () => {
+    for (const [dir, kind, label] of cases.slice(0, 3)) {
+      const r = assess(dfx(dir));
+      assert.equal(r.project.kind, kind);
+      assert.equal(r.project.label, label);
+      assert.deepEqual(r.effort, [], `${dir}: no estimate for this stack`);
+      for (const p of r.packs)
+        assert.ok(p.id.startsWith(kind), `${dir}: ${p.id} does not start from ${kind}`);
+    }
+    assert.match(renderCard(assess(dfx('fastify'))), /No estimate for this stack yet/);
+  });
+
+  describe('a manifest-only project in a temp folder', () => {
+    const inTemp = (manifest: Record<string, string>, fn: (dir: string) => void) => {
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rwa-assess-tmp-'));
+      try {
+        for (const [f, text] of Object.entries(manifest)) fs.writeFileSync(path.join(dir, f), text);
+        fn(dir);
+      } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+      }
+    };
+    const pkg = (deps: Record<string, string>) => ({
+      'package.json': JSON.stringify({ name: 'x', dependencies: deps }),
+    });
+
+    // NestJS supersedes Express and Fastify; equal manifests of the rest tie, so the registry order decides: Express, Fastify, Hono, Koa.
+    const pairs: [string, Record<string, string>, string][] = [
+      ['NestJS supersedes Express', { express: '^4.19.0', '@nestjs/core': '^10.0.0' }, 'nestjs'],
+      ['Express before Fastify', { fastify: '^5.1.0', express: '^4.19.0' }, 'express'],
+      ['Fastify before Hono', { hono: '^4.6.0', fastify: '^5.1.0' }, 'fastify'],
+      ['Hono before Koa', { koa: '^2.15.0', hono: '^4.6.0' }, 'hono'],
+      ['Fastify before Koa', { koa: '^2.15.0', fastify: '^5.1.0' }, 'fastify'],
+    ];
+    for (const [name, deps, winner] of pairs)
+      it(`${name}, whatever the order in package.json`, () =>
+        inTemp(pkg(deps), (dir) => {
+          assert.equal(detectProject(dir).detection.kind, winner);
+        }));
+
+    it('the losers of a tie are listed as also', () =>
+      inTemp(pkg({ koa: '^2.15.0', hono: '^4.6.0', fastify: '^5.1.0' }), (dir) => {
+        const { detection, stacks } = detectProject(dir);
+        assert.equal(detection.kind, 'fastify');
+        assert.deepEqual(stacks[0].also, ['hono', 'koa']);
+      }));
+
+    it('a Gradle Groovy build file is read like the Kotlin one', () =>
+      inTemp(
+        {
+          'build.gradle':
+            "plugins {\n  id 'org.springframework.boot' version '3.2.1'\n}\ndependencies {\n  implementation 'org.springframework.boot:spring-boot-starter-web'\n}\n",
+        },
+        (dir) => {
+          const { detection } = detectProject(dir);
+          assert.equal(detection.kind, 'spring-boot');
+          assert.deepEqual(detection.versions, ['Spring Boot 3.2.1']);
+        },
+      ));
+  });
+});

@@ -14,7 +14,7 @@ import { DEFAULT_BODY_NORMALISE, parseApiConfig } from '../../src/modes/api/conf
 import { loadCorpus } from '../../src/modes/api/corpus/load.js';
 import { applyWaivers, counts, type Finding } from '../../src/modes/api/findings.js';
 import { replayAll } from '../../src/modes/api/replay/run.js';
-import type { ApiConfig, CorpusRequest, Exchange } from '../../src/modes/api/types.js';
+import type { ApiConfig, CorpusRequest, Exchange, RunResult } from '../../src/modes/api/types.js';
 import { type FixtureApp, startFixtureApp } from './fixture-app.js';
 
 const opts = DEFAULT_BODY_NORMALISE;
@@ -87,6 +87,38 @@ describe('normalise', () => {
       createdAt: '<ts:9999-99-99T99:99:99+99.999999Z>',
       other: '<ts:9999-99-99T99:99:99.999999Z>',
     });
+  });
+  it('masks a timestamp with a space before its offset (Sequelize on SQLite) and keeps that space in the shape', () => {
+    const shape = (v: unknown) =>
+      (normaliseJson({ created: v }, { opts, captured: none }) as { created: unknown }).created;
+    assert.equal(shape('2026-12-24 18:24:32.776 +00:00'), '<ts:9999-99-99 99:99:99.999 +99:99>');
+    assert.equal(shape('2026-12-24 18:24:32 -0530'), '<ts:9999-99-99 99:99:99 -9999>');
+    assert.equal(shape('2026-12-24T18:24:32.776 +00:00'), '<ts:9999-99-99T99:99:99.999 +99:99>');
+    // the space is part of the shape: with and without it are different tokens
+    assert.notEqual(shape('2026-12-24 18:24:32.776 +00:00'), shape('2026-12-24 18:24:32.776+00:00'));
+    // near misses stay values
+    for (const v of [
+      '2026-12-24 18:24:32.776  +00:00',
+      '2026-12-24 18:24:32.776 Z',
+      '2026-12-24 18:24:32.776 ',
+      '2026-12-24 18:24:32.776 +00:00 UTC',
+      '2026-12-24 18:24:32.776 +0',
+      '2026-12-24 18:24:32.776 00:00',
+      'on 2026-12-24 18:24:32.776 +00:00',
+      // a Z or a second offset before the spaced offset, and a year-like tail
+      '2026-12-24 18:24:32Z +05:30',
+      '2026-12-24 18:24:32+05:30 +05:30',
+      '2026-12-24 18:24:32-2026 -12:24',
+      // the spaced form needs seconds
+      '2026-12-24 18:24 -19:00',
+      // only a plain space, and nothing after the offset
+      '2026-12-24 18:24:32.776\t+00:00',
+      '2026-12-24 18:24:32.776\u00a0+00:00',
+      '2026-12-24 18:24:32.776 +00:00\n',
+      '2026-12-24 18:24:32 +00:00:00',
+      '2026-12-24 +00:00',
+    ])
+      assert.equal(shape(v), v, v);
   });
   it('keeps the shape of a timestamp: precision, Z against an offset, T against a space, epoch seconds against milliseconds, string against number', () => {
     const shape = (v: unknown) =>
@@ -364,5 +396,48 @@ describe('compare two live fixture apps (end to end, loopback)', () => {
     assert.ok(r.noise.differing >= 1 && r.noise.steps.includes('auth/login'));
     assert.equal(r.noise.runs, 1);
     assert.ok(r.compared >= c.requests.length - 1);
+  });
+});
+
+describe('headers the original sends on every response (presence across the run, issue 302)', () => {
+  const json = { 'content-type': 'application/json' };
+  const run = (side: 'old' | 'new', headers: Record<string, string>[]): RunResult => ({
+    label: side,
+    side,
+    exchanges: headers.map((h, i) => ex({ id: `r/${i}`, side, run: side, headers: h })),
+    vars: {},
+    startedAt: '',
+    ms: 0,
+    extras: {},
+  });
+  const tagged = { ...json, 'x-api-version': '2' };
+  const corpus: CorpusRequest[] = [];
+  it('reports the responses where the port drops a header the original sends on every response', () => {
+    const o = run('old', [tagged, tagged, tagged]);
+    const n = run('new', [tagged, json, json]);
+    const r = compareResponses(cfg0, corpus, o, n, []);
+    assert.deepEqual(
+      r.findings.map((f) => f.id),
+      ['response:r/1:header:x-api-version', 'response:r/2:header:x-api-version'],
+    );
+    assert.match(r.findings[0].summary, /gin sends it on every response \(3\)/);
+  });
+  it('looks at nothing the original leaves out of even one response', () => {
+    const r = compareResponses(
+      cfg0,
+      corpus,
+      run('old', [tagged, tagged, json]),
+      run('new', [json, json, json]),
+      [],
+    );
+    assert.deepEqual(r.findings, []);
+  });
+  it('marks the finding noise when a second run of the original drops the header too', () => {
+    const o = run('old', [tagged, tagged, tagged]);
+    const r = compareResponses(cfg0, corpus, o, run('new', [tagged, json, tagged]), [
+      run('old', [tagged, json, tagged]),
+    ]);
+    assert.equal(r.findings.length, 1);
+    assert.equal(r.findings[0].noise, true);
   });
 });

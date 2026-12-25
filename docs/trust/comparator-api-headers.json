@@ -2,8 +2,8 @@
   "schema": "rewrite-anything/comparator-conformance@0",
   "comparator": "api-headers",
   "planted": {
-    "total": 24,
-    "caught": 24,
+    "total": 27,
+    "caught": 27,
     "cases": [
       {
         "id": "cors-origin-dropped",
@@ -148,11 +148,29 @@
         "what": "a JSON answer lost `; charset=utf-8` (django-to-fastapi json-content-type-without-charset)",
         "caught": true,
         "finding": "GET /api/x: content type parameters are \"(none)\" on new, \"charset=utf-8\" on old"
+      },
+      {
+        "id": "always-sent-custom-dropped",
+        "what": "the original sends X-Api-Version on every response, the port never does (a header on no list; issue 302)",
+        "caught": true,
+        "finding": "GET /api/x: header x-api-version is not sent by new; old sends it on every response (3)"
+      },
+      {
+        "id": "always-sent-rate-limit-dropped",
+        "what": "a rate-limit middleware sets X-RateLimit-Limit on every response; the port has no such middleware",
+        "caught": true,
+        "finding": "GET /api/x: header x-ratelimit-limit is not sent by new; old sends it on every response (2)"
+      },
+      {
+        "id": "always-sent-helmet-extras-dropped",
+        "what": "helmet adds X-DNS-Prefetch-Control and Origin-Agent-Cluster to every response; the port sends neither",
+        "caught": true,
+        "finding": "GET /api/x: header origin-agent-cluster is not sent by new; old sends it on every response (2)"
       }
     ]
   },
   "benign": {
-    "total": 11,
+    "total": 15,
     "falseAlarms": 0,
     "cases": [
       {
@@ -218,6 +236,30 @@
       {
         "id": "retry-after-date",
         "what": "Retry-After as a date, the same delay after Date",
+        "falseAlarm": false,
+        "finding": ""
+      },
+      {
+        "id": "always-sent-value-differs",
+        "what": "a header on every response of both sides with another value (presence is compared, not the value)",
+        "falseAlarm": false,
+        "finding": ""
+      },
+      {
+        "id": "not-on-every-response",
+        "what": "the original sends X-Total-Count on this response only, not on its others",
+        "falseAlarm": false,
+        "finding": ""
+      },
+      {
+        "id": "always-sent-not-behaviour",
+        "what": "the original sends a request id, X-Runtime and Keep-Alive on every response, the port none",
+        "falseAlarm": false,
+        "finding": ""
+      },
+      {
+        "id": "always-sent-server-identity",
+        "what": "the original sends a response Host (PHP built-in server) and X-AspNet-Version on every response, the port neither",
         "falseAlarm": false,
         "finding": ""
       }
@@ -404,6 +446,10 @@
     "server-timing": "timings: different on every request",
     "x-response-time": "timings: different on every request",
     "x-runtime": "timings: different on every request",
-    "x-xss-protection": "current browsers ignore it"
+    "x-xss-protection": "current browsers ignore it",
+    "host": "a request header (RFC 9110 7.2); echoed on responses by the PHP built-in server, no client reads it there",
+    "x-aspnet-version": "names the ASP.NET version (httpRuntime enableVersionHeader), no client acts on it",
+    "x-aspnetmvc-version": "names the ASP.NET MVC version (MvcHandler.DisableMvcResponseHeader), no client acts on it",
+    "x-generator": "names the software that generated the page (Drupal and other CMSs), no client acts on it"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schema": "rewrite-anything/api-findings@0",
-  "generated": "2026-12-21T12:03:34.938Z",
+  "generated": "2026-12-24T19:31:46.145Z",
   "title": "RealWorld (Conduit): Flask to FastAPI",
   "verdict": "pass",
   "old": {
@@ -12,7 +12,7 @@
     "baseUrl": "http://127.0.0.1:18102"
   },
   "totals": {
-    "requests": 595,
+    "requests": 661,
     "findings": {
       "high": 0,
       "medium": 0,
@@ -24,7 +24,7 @@
   },
   "noiseFloor": {
     "runs": 1,
-    "total": 595,
+    "total": 661,
     "differing": 0,
     "steps": [],
     "ids": []
@@ -64,52 +64,52 @@
       {
         "table": "users",
         "old": {
-          "raw": 27,
-          "live": 27,
+          "raw": 29,
+          "live": 29,
           "softDeleted": 0
         },
         "new": {
-          "raw": 27,
-          "live": 27,
+          "raw": 29,
+          "live": 29,
           "softDeleted": 0
         }
       },
       {
         "table": "articles",
         "old": {
-          "raw": 12,
-          "live": 12,
+          "raw": 33,
+          "live": 33,
           "softDeleted": 0
         },
         "new": {
-          "raw": 12,
-          "live": 12,
+          "raw": 33,
+          "live": 33,
           "softDeleted": 0
         }
       },
       {
         "table": "comments",
         "old": {
-          "raw": 4,
-          "live": 4,
+          "raw": 7,
+          "live": 7,
           "softDeleted": 0
         },
         "new": {
-          "raw": 4,
-          "live": 4,
+          "raw": 7,
+          "live": 7,
           "softDeleted": 0
         }
       },
       {
         "table": "follows",
         "old": {
-          "raw": 1,
-          "live": 1,
+          "raw": 2,
+          "live": 2,
           "softDeleted": 0
         },
         "new": {
-          "raw": 1,
-          "live": 1,
+          "raw": 2,
+          "live": 2,
           "softDeleted": 0
         }
       },
@@ -129,13 +129,13 @@
       {
         "table": "tags",
         "old": {
-          "raw": 9,
-          "live": 9,
+          "raw": 10,
+          "live": 10,
           "softDeleted": 0
         },
         "new": {
-          "raw": 9,
-          "live": 9,
+          "raw": 10,
+          "live": 10,
           "softDeleted": 0
         }
       }
@@ -764,6 +764,42 @@
       {
         "endpoint": "GET /api/articles/{{slug_ord1}}",
         "step": "edges/fav-02-get-favorited",
+        "cells": {
+          "anon": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "other-user": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          },
+          "as-written": {
+            "old": {
+              "status": 200,
+              "access": "allowed"
+            },
+            "new": {
+              "status": 200,
+              "access": "allowed"
+            }
+          }
+        }
+      },
+      {
+        "endpoint": "GET /api/articles/{{slug_lst21}}/comments",
+        "step": "lists/cmt-04-list",
         "cells": {
           "anon": {
             "old": {

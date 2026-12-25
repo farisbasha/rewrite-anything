@@ -1,0 +1,4 @@
+[
+  { "label": "flutter", "package": "dev.rewriteanything.streaks_habits.perf", "activity": "dev.rewriteanything.streaks_habits.MainActivity", "apk": "original.apk" },
+  { "label": "compose", "package": "dev.rewriteanything.streaks_compose.perf", "activity": "dev.rewriteanything.streaks.MainActivity", "apk": "port.apk" }
+]

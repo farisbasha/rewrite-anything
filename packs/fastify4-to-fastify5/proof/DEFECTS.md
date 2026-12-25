@@ -21,10 +21,8 @@ missed. `rate-limit-hook-default` is predicted missed in both.
 
 Run on the finished port (with the `plugins.08` change and the parser of PREREG amendment 11) and the final corpus (117
 requests, no mask, the probes of amendment 8):
-[run 51736618887](https://github.com/farisbasha/rewrite-anything/actions/runs/51736618887), 25 December 2026. The
-unchanged control had no finding. `examples/api-fastify4-to-fastify5/results/mutants.json` holds the results of the
-amendment 8 run, 51727226852: the same for every defect, with 116 findings where this run has 117 for the two helmet
-defects (one more request). The
+[run 51736618887](https://github.com/farisbasha/rewrite-anything/actions/runs/51736618887), 25 December 2026; the
+results are in `examples/api-fastify4-to-fastify5/results/mutants.json`. The unchanged control had no finding. The
 earlier runs, 51661224925 (with the mask), 51725378588 (amendment 7) and 51727226852 (amendment 8), gave the same
 result for every defect.
 

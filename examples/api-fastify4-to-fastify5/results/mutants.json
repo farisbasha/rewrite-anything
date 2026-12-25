@@ -45,7 +45,7 @@
       "expectedCaught": true,
       "caught": true,
       "firstFinding": "GET /api/assets: header cross-origin-embedder-policy is \"(absent)\" on fastify5, \"require-corp\" on fastify4",
-      "findings": 116,
+      "findings": 117,
       "top": [
         "GET /api/assets: header cross-origin-embedder-policy is \"(absent)\" on fastify5, \"require-corp\" on fastify4",
         "GET /api/records: header cross-origin-embedder-policy is \"(absent)\" on fastify5, \"require-corp\" on fastify4",
@@ -59,7 +59,7 @@
       "expectedCaught": true,
       "caught": true,
       "firstFinding": "GET /api/assets: header strict-transport-security is \"includesubdomains, max-age=31536000\" on fastify5, \"includesubdomains, max-age=15552000\" on fastify4",
-      "findings": 116,
+      "findings": 117,
       "top": [
         "GET /api/assets: header strict-transport-security is \"includesubdomains, max-age=31536000\" on fastify5, \"includesubdomains, max-age=15552000\" on fastify4",
         "GET /api/records: header strict-transport-security is \"includesubdomains, max-age=31536000\" on fastify5, \"includesubdomains, max-age=15552000\" on fastify4",

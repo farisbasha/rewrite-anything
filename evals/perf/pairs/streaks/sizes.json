@@ -1,0 +1,6 @@
+[
+  { "label": "flutter", "platform": "android", "apk": "original.apk", "aab": "original.aab" },
+  { "label": "compose", "platform": "android", "apk": "port.apk", "aab": "port.aab" },
+  { "label": "flutter", "platform": "ios", "app": "original/Runner.app", "arch": "arm64 device, Release (AOT), unsigned" },
+  { "label": "swiftui", "platform": "ios", "app": "port/StreaksSwiftUI.app", "arch": "arm64 device, swiftc -O, unsigned" }
+]

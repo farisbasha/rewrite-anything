@@ -353,6 +353,72 @@ describe('probes', () => {
     const originals = new Map([cookie, bearer, token].map((r) => [r.id, key(r)]));
     for (const p of all) assert.notEqual(key(p), originals.get(p.probe?.of ?? ''), p.id);
   });
+  const authProbe = (headers: Record<string, string>, kind: string) =>
+    generateProbes([{ ...reg, headers }], { maxPerRequest: 100 }).filter((p) => p.probe?.kind === kind);
+  it('auth-garbage on a cookie keeps every cookie name and makes each value malformed (#1206)', () => {
+    const garbled = (cookie: string) => authProbe({ Cookie: cookie }, 'auth-garbage')[0]?.headers.Cookie;
+    assert.equal(garbled('sid=abc'), 'sid=abc.def.ghi');
+    // the first pair is not a scheme: no cookie is kept as it was, none is dropped
+    assert.equal(garbled('sid=abc; csrftoken=def'), 'sid=abc.def.ghi; csrftoken=abc.def.ghi');
+    assert.equal(garbled('a=1;b=2'), 'a=abc.def.ghi; b=abc.def.ghi');
+    assert.equal(
+      garbled('next-auth.csrf-token={{ck}}; next-auth.session-token={{s}}'),
+      'next-auth.csrf-token=abc.def.ghi; next-auth.session-token=abc.def.ghi',
+    );
+    // a value with an = inside keeps only its name
+    assert.equal(garbled('t=a=b'), 't=abc.def.ghi');
+    // nothing that looks like a pair: the whole value is replaced
+    assert.equal(garbled('opaque'), 'abc.def.ghi');
+    assert.equal(
+      authProbe({ cookie: 'sid=abc; theme=dark' }, 'auth-garbage')[0]?.headers.cookie,
+      'sid=abc.def.ghi; theme=abc.def.ghi',
+    );
+    assert.deepEqual(authProbe({ Cookie: 'sid=abc; csrftoken=def' }, 'auth-wrong-scheme'), []);
+  });
+  it('reads the scheme case-insensitively: a lowercase bearer becomes Token, not Bearer', () => {
+    for (const [sent, swapped] of [
+      ['bearer t0k', 'Token t0k'],
+      ['BEARER t0k', 'Token t0k'],
+      ['Bearer t0k', 'Token t0k'],
+      ['token t0k', 'Bearer t0k'],
+      ['Basic dXNlcg==', 'Bearer dXNlcg=='],
+    ]) {
+      const p = authProbe({ Authorization: sent }, 'auth-wrong-scheme');
+      assert.equal(p.length, 1, sent);
+      assert.equal(p[0].headers.Authorization, swapped, sent);
+      assert.equal(p[0].probe?.detail, `Authorization uses the scheme ${swapped.split(' ')[0]}`, sent);
+      // never a change of case only
+      assert.notEqual(p[0].headers.Authorization.toLowerCase(), sent.toLowerCase(), sent);
+    }
+    // auth-garbage keeps the scheme as it was sent
+    assert.equal(
+      authProbe({ Authorization: 'bearer t0k' }, 'auth-garbage')[0]?.headers.Authorization,
+      'bearer abc.def.ghi',
+    );
+  });
+  it('takes any RFC 9110 token as a scheme, such as AWS4-HMAC-SHA256', () => {
+    const aws = 'AWS4-HMAC-SHA256 Credential=AKID/20261225/us-east-1/s3/aws4_request, Signature=abc';
+    const wrong = authProbe({ Authorization: aws }, 'auth-wrong-scheme');
+    assert.equal(wrong.length, 1);
+    assert.equal(wrong[0].headers.Authorization, aws.replace('AWS4-HMAC-SHA256 ', 'Bearer '));
+    assert.equal(
+      authProbe({ Authorization: aws }, 'auth-garbage')[0]?.headers.Authorization,
+      'AWS4-HMAC-SHA256 abc.def.ghi',
+    );
+    for (const scheme of ['X-Custom', 'Hoba.v2', 'my_scheme', "a!#$%&'*+.^_`|~z"])
+      assert.equal(
+        authProbe({ Authorization: `${scheme} t0k` }, 'auth-wrong-scheme')[0]?.headers.Authorization,
+        'Bearer t0k',
+        scheme,
+      );
+  });
+  it('a bare x-api-key has no scheme: garbage replaces the whole key, no wrong-scheme probe', () => {
+    assert.equal(authProbe({ 'X-Api-Key': 'k3y' }, 'auth-garbage')[0]?.headers['X-Api-Key'], 'abc.def.ghi');
+    assert.deepEqual(authProbe({ 'X-Api-Key': 'k3y' }, 'auth-wrong-scheme'), []);
+    // a space after something that is not a token (here an =) is not a scheme either
+    assert.equal(authProbe({ 'x-api-key': 'a=b c' }, 'auth-garbage')[0]?.headers['x-api-key'], 'abc.def.ghi');
+    assert.deepEqual(authProbe({ 'x-api-key': 'a=b c' }, 'auth-wrong-scheme'), []);
+  });
   it('probes an endpoint once and finds leaf paths', () => {
     const twice = generateProbes([reg, { ...reg, id: 'auth/register-2' }], { maxPerRequest: 100 });
     assert.equal(twice.filter((p) => p.probe?.of === 'auth/register-2').length, 0);

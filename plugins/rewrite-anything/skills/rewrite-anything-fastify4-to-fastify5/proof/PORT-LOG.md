@@ -39,6 +39,36 @@ Written while preparing the pre-registration and during the port. The first entr
 8. Two differences of the bump-plugins scout that no rule predicted: the malformed-JSON 400 body (new `code`
    `FST_ERR_CTP_INVALID_JSON_BODY` and message) and the 415 wording. Learned from a scout, not a document: they become rules
    only after I open the Fastify source for each, and any port change for them says so.
+9. The port, written whole before any run of it. `package.json` raises `fastify` and the five plugins of `plugins.01`; the
+   lock is the one yarn resolved on the bump-plugins scout (build log of run 51641932029): of the application's own
+   dependencies only those six moved (`deps.02`). The original's lock also carried `@fastify/swagger` and `swagger-ui`
+   entries that nothing declares; yarn dropped them.
+10. Server and plugin options: `useSemicolonDelimiter: true` (`request.01`), helmet 6's embedder policy and HSTS age as
+   explicit options (`plugins.03`), `dotfiles: 'allow'` for `@fastify/static` (`plugins.04`). No other API in the original
+   changed: no schemas, redirects, `reply.sent`, `request.connection`, route options, decorators or `hasOwnProperty`.
+11. Bodies (`keepFastify4BodyAnswers` in `src/index.ts`). For `request.02` I read where Fastify 4 decides to parse a body:
+   `lib/handleRequest.js` of 4.29.1 skips the parser for a `DELETE` or `OPTIONS` without `Content-Length` and
+   `Transfer-Encoding`, so the replacement parser returns `undefined` for exactly that request. For the two scout-only
+   differences (entry 8), learned from a scout and then checked in the source: `lib/contentTypeParser.js` of 4.29.1 passes
+   secure-json-parse's `SyntaxError` on with `statusCode = 400`, 5.12.10 throws `FST_ERR_CTP_INVALID_JSON_BODY`
+   (`request.07`); `lib/errors.js` has `'Unsupported Media Type: %s'` in 4.29.1 and `'Unsupported Media Type'` in 5.12.10,
+   and `lib/reply.js` of 5.12.10 runs `onError` hooks on the error before the default handler (`request.08`). Valid JSON
+   still goes through `getDefaultJsonParser('error', 'error')`, so prototype poisoning is still refused; secure-json-parse
+   2.7.0 drops a leading byte order mark, so the pre-check does too.
+12. Planted defects (`rig/mutants.json`). `fastify-xml-body-parser` 3.0.0 depends on `@nodable/flexible-xml-parser`, not on
+   fast-xml-parser 5 as PREREG says (amendment 3). A defect patches one file, so `xml-parser-bumped` replaces the plugin's
+   block in `yarn.lock` with the 3.0.0 resolution and the ten blocks of its new tree, each from the registry's metadata.
+
+13. The corrected http/108 (`/api//heart`, PREREG amendment 5) answered 404 on Fastify 4 and 403
+   `FST_STATIC_FORBIDDEN_PATH` on Fastify 5 (run 51659376328). Learned from the port's proof run, then checked in the
+   source: `index.js` of `@fastify/static` 11.0.0 refuses a non-canonical path (`isNonCanonicalPathname`) before it looks
+   for a file, and its routes hand errors to `fastify.errorHandler` of the scope the plugin was registered in. The port
+   registers the plugin in its own scope whose error handler calls `reply.callNotFound()` for that one code and rethrows
+   every other error (`plugins.08`). A file under a non-canonical path is not served, where version 7 served it: kept on
+   purpose, it is the plugin's guard.
+14. Planted defects, first run (51650318970): `xml-parser-bumped` did not build, because yarn checks a lock entry against
+   its range in `package.json` and a defect patches one file. Removed from `rig/mutants.json`, reported as not run (PREREG
+   amendment 4).
 
 ## Turned into rules
 
@@ -46,8 +76,10 @@ Written while preparing the pre-registration and during the port. The first entr
 - `plugins.03`: from entry 3
 - `plugins.04`, `plugins.05`, `plugins.06`: from entry 4
 - `request.01`, `pre-port.06`, `done-when.05` (rewritten): from entry 6
+- `request.02` (made exact), `request.07`, `request.08`: from entry 11 (the last two learned from a scout)
+- `plugins.08`: from entry 13 (learned from the port's proof run)
 
 ## Not turned into rules
 
 - Entries 1, 5 and 7 are about choosing the application, the corpus and the rig; they are in PREREG.
-- Entry 8 waits for the Fastify source (C9).
+- Entries 9, 10 and 12 apply rules that existed; entries 12 and 14 are about the defect runner.

@@ -1,0 +1,108 @@
+{
+  "schema": "rewrite-anything/seeded-defects@0",
+  "pair": "fastify4->fastify5",
+  "mutants": [
+    {
+      "id": "baseline-unmodified",
+      "defect": "no defect (the run must stay green; a finding here is flakiness)",
+      "expectedCaught": false,
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    },
+    {
+      "id": "semicolon-delimiter-dropped",
+      "defect": "the port does not set useSemicolonDelimiter: true (Fastify 5's default false is kept)",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /api/heart;a=1 returns 404 on fastify5; fastify4 returns 200",
+      "findings": 4,
+      "top": [
+        "GET /api/heart;a=1 returns 404 on fastify5; fastify4 returns 200",
+        "GET /api/records;size=2&page=2 returns 404 on fastify5; fastify4 returns 200",
+        "GET /api/heart;a=1 with the credentials the corpus uses: fastify4 allowed (200), fastify5 rejected (404)",
+        "GET /api/records;size=2&page=2 with the credentials the corpus uses: fastify4 allowed (200), fastify5 rejected (404)"
+      ]
+    },
+    {
+      "id": "delete-empty-body-rejected",
+      "defect": "the port does not keep Fastify 4's answer to a JSON DELETE without a body",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "DELETE /api/assets returns 400 on fastify5; fastify4 returns 500",
+      "findings": 4,
+      "top": [
+        "DELETE /api/assets returns 400 on fastify5; fastify4 returns 500",
+        "DELETE /api/goals returns 400 on fastify5; fastify4 returns 500",
+        "DELETE /api/insights returns 400 on fastify5; fastify4 returns 500",
+        "DELETE /api/records: error body shape differs (status 400)"
+      ]
+    },
+    {
+      "id": "helmet-coep-dropped",
+      "defect": "helmet 8 keeps its default, without Cross-Origin-Embedder-Policy",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /api/assets: header cross-origin-embedder-policy is \"(absent)\" on fastify5, \"require-corp\" on fastify4",
+      "findings": 116,
+      "top": [
+        "GET /api/assets: header cross-origin-embedder-policy is \"(absent)\" on fastify5, \"require-corp\" on fastify4",
+        "GET /api/records: header cross-origin-embedder-policy is \"(absent)\" on fastify5, \"require-corp\" on fastify4",
+        "GET /api/settings: header cross-origin-embedder-policy is \"(absent)\" on fastify5, \"require-corp\" on fastify4",
+        "GET /api/password/check: header cross-origin-embedder-policy is \"(absent)\" on fastify5, \"require-corp\" on fastify4"
+      ]
+    },
+    {
+      "id": "helmet-hsts-default",
+      "defect": "helmet 8's Strict-Transport-Security default (365 days) is kept",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /api/assets: header strict-transport-security is \"includesubdomains, max-age=31536000\" on fastify5, \"includesubdomains, max-age=15552000\" on fastify4",
+      "findings": 116,
+      "top": [
+        "GET /api/assets: header strict-transport-security is \"includesubdomains, max-age=31536000\" on fastify5, \"includesubdomains, max-age=15552000\" on fastify4",
+        "GET /api/records: header strict-transport-security is \"includesubdomains, max-age=31536000\" on fastify5, \"includesubdomains, max-age=15552000\" on fastify4",
+        "GET /api/settings: header strict-transport-security is \"includesubdomains, max-age=31536000\" on fastify5, \"includesubdomains, max-age=15552000\" on fastify4",
+        "GET /api/password/check: header strict-transport-security is \"includesubdomains, max-age=31536000\" on fastify5, \"includesubdomains, max-age=15552000\" on fastify4"
+      ]
+    },
+    {
+      "id": "params-has-own-property",
+      "defect": "updateCustomCurrency checks request.params.hasOwnProperty('id') before reading it (Fastify 4 code)",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "PUT /api/currencies/{{cur_id}} returns 500 on fastify5; fastify4 returns 200",
+      "findings": 8,
+      "top": [
+        "PUT /api/currencies/{{cur_id}} returns 500 on fastify5; fastify4 returns 200",
+        "PUT /api/currencies/99999 returns 500 on fastify5; fastify4 returns 404",
+        "PUT /api/currencies/{{cur_id}} returns 500 on fastify5; fastify4 returns 400",
+        "currencies.exchangeRate: stored value differs for 1 row(s), e.g. {code=ZAR}: \"0.4\" vs \"0.39\""
+      ]
+    },
+    {
+      "id": "rate-limit-hook-default",
+      "defect": "the hook: 'preHandler' option of the rate limiter is dropped",
+      "expectedCaught": false,
+      "missReason": "the corpus stays under the limit, so the hook that counts a request never decides an answer",
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    },
+    {
+      "id": "static-dotfiles-ignored",
+      "defect": "the port keeps @fastify/static 11's dotfiles default ('ignore')",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /.well-known/security.txt: content type is \"text/html\" on fastify5, \"text/plain\" on fastify4",
+      "findings": 3,
+      "top": [
+        "GET /.well-known/security.txt: content type is \"text/html\" on fastify5, \"text/plain\" on fastify4",
+        "GET /.well-known/security.txt: header accept-ranges is \"(absent)\" on fastify5, \"bytes\" on fastify4",
+        "GET /.well-known/security.txt: header cache-control is \"(absent)\" on fastify5, \"max-age=0, public\" on fastify4"
+      ]
+    }
+  ]
+}

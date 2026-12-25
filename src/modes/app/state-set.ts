@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { UNFOLLOWED_SUFFIX } from './drivers/web/changes-marker.js';
+
 /**
  * Which states a comparison must judge, and which of them cannot be judged because a capture is not there. A capture that stopped
  * half way leaves files out; comparing only what both folders happen to hold would report "all states pass" for the rest.
@@ -29,8 +31,6 @@ export interface StateSet {
 
 /** The folder a web capture writes the changes inside a step to (drivers/web/capture.ts CHANGES_DIR). */
 const CHANGES_FOLDER = 'changes';
-/** The marker of a state whose changes were not all followed (drivers/web/flow.ts UNFOLLOWED_SUFFIX). */
-const UNFOLLOWED_SUFFIX = '.unfollowed.json';
 
 export function captureNames(dir: string, ext: string): string[] {
   if (!fs.existsSync(dir)) return [];

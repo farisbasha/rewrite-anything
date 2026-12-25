@@ -13,6 +13,7 @@ import {
   serveStatic,
   WebSession,
 } from './capture.js';
+import { UNFOLLOWED_SUFFIX } from './changes-marker.js';
 
 /**
  * One action in a state's script. Every state starts from a fresh page load, so states never depend on each other.
@@ -276,9 +277,6 @@ export async function captureFlow(o: CaptureFlowOptions): Promise<Record<string,
  * the folder is already there. The judge (state-set.ts) never reads a change this state lacks as one the port skipped.
  */
 type Unfollowed = 'no-changes-option' | 'capped' | 'never-settled' | 'navigated';
-
-/** The suffix of the marker of a state whose changes were not all followed (state-set.ts reads it). */
-export const UNFOLLOWED_SUFFIX = '.unfollowed.json';
 
 /** Removes `<dir>/<state>.<n>.png` and `.tree.json` and the state's marker: what an earlier capture of this state wrote. */
 function removeChanges(dir: string, state: string): void {

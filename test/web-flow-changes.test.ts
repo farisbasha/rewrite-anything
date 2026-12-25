@@ -336,6 +336,52 @@ document.getElementById('go').onclick = () => { setTimeout(() => { document.getE
   });
 });
 
+describe('web flow: a page that never stays still during an action with changes (Chrome)', () => {
+  it('captures no change, warns, and marks the state never-settled', {
+    skip: haveChrome ? false : 'no Chrome on this machine',
+    timeout: 120_000,
+  }, async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rwa-changes-never-settled-'));
+    // A requestAnimationFrame ticker that redraws on every frame while the action is watched. It stops once the watch stops
+    // (`__rwaChangesOn` turns false), so the state's own capture after the action sees a still page.
+    fs.writeFileSync(
+      path.join(dir, 'index.html'),
+      `<!doctype html><title>t</title><button id="go">Go</button><p id="n"></p>
+<script>
+document.getElementById('go').onclick = () => {
+  let n = 0;
+  const tick = () => {
+    if (window.__rwaChangesOn === false) return;
+    document.getElementById('n').textContent = 'frame ' + ++n;
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+};
+</script>`,
+    );
+    const warnings: string[] = [];
+    try {
+      await captureFlow({
+        target: dir,
+        outDir: path.join(dir, 'out'),
+        device: 'desktop-1280',
+        warn: (m) => warnings.push(m),
+        flow: { states: [{ name: 's', actions: [{ tap: 'Go', changes: true }] }] },
+      });
+      const changes = path.join(dir, 'out', 'changes');
+      assert.deepEqual(fs.readdirSync(changes).filter((f) => f.endsWith('.png')), []);
+      const marker = JSON.parse(fs.readFileSync(path.join(changes, 's.unfollowed.json'), 'utf8'));
+      assert.ok(marker.reasons.includes('never-settled'), JSON.stringify(marker));
+      assert.ok(
+        warnings.some((w) => /never stayed still/.test(w)),
+        warnings.join('\n') || 'no warning',
+      );
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
 describe('web flow: changes needs the deterministic page', () => {
   it('is refused with determinism off, before anything is served', async () => {
     await assert.rejects(

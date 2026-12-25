@@ -71,6 +71,9 @@ export interface CorpusRequest {
   expectStatus?: number;
   /** For generated probes: the request it was derived from and what was changed. */
   probe?: { kind: string; of: string; detail: string };
+  /** Header names (lower case) the config's `headers` must not add to this request: the credentials the access matrix
+   * removed. A header the request sets itself (a role's own credentials) is still sent. */
+  withoutHeaders?: string[];
 }
 
 export interface ReadyConfig {

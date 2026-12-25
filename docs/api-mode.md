@@ -147,6 +147,11 @@ warns when an opt-in kind you listed produced no probe, and when a listed name i
   configured role. Allowed (2xx/3xx), denied (401/403), rejected (other 4xx), error (5xx) are compared:
   `door-opened` (NEW allows what OLD denied) is high. Write methods are safe with `matrix.isolatedWrites`
   (below): each endpoint and role gets its own reset, and the corpus is replayed up to that request first.
+  The credentials (`matrix.authHeaders`, by default `authorization`, `cookie` and `x-api-key`, any case) are removed
+  from the request, and the config-level `headers` do not add them back: a global `Cookie` or `Authorization` is not
+  sent on an anonymous cell, and a role cell sends only the role's own. Only names in `matrix.authHeaders` are removed:
+  a credential under another header name (for example `X-Session`) needs to be added to that list. A global `X-Api-Key`
+  is removed from role cells too, so a role that needs one sets it in its own `headers`.
 - **Noise floor**: OLD is run `noiseRuns` more times (default 1). Anything that differs there is not
   attributable to the rewrite and is listed under "Not counted".
 - **Waivers**: a finding is excused only by a listed waiver (area, step glob, category, text). Waivers are

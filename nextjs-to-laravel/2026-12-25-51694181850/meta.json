@@ -1,0 +1,49 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "nextjs-to-laravel",
+  "original": {
+    "repo": "https://github.com/nextjs/saas-starter",
+    "sha": "6e33e58b1e553a41fe22e6b941a7229a002de361"
+  },
+  "kind": "prove",
+  "mode": "api",
+  "surface": "api",
+  "recorded": "2026-12-25T00:33:35.711Z",
+  "result": "fail",
+  "run": {
+    "id": "51694181850",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/51694181850",
+    "workflow": "API proof (hosted)",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "8094d50ef7e73f2f29f9f2ffac8c3e6ca0368620"
+  },
+  "port": {
+    "sha": "8094d50ef7e73f2f29f9f2ffac8c3e6ca0368620",
+    "tree": "5acc3b7935b2dd639e329be8dd80d37efd9c95b9"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "6f128e8f2cb5374519f47c83b8705a0c27c22540f3af466f55bbe434e3bf4e61",
+    "verdict": "fail",
+    "generated": "2026-12-25T00:32:51.837Z"
+  },
+  "stack": [
+    {
+      "id": "laravel",
+      "version": "Laravel Framework 12.77.0"
+    },
+    {
+      "id": "php",
+      "version": "8.4.29"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:6f128e8f2cb5374519f47c83b8705a0c27c22540f3af466f55bbe434e3bf4e61"
+  },
+  "waivers": 0
+}

@@ -569,7 +569,7 @@ export function scanFlutter(rootDir: string): FlutterInventory {
       return {
         package: name,
         version,
-        expo: 'no mapping yet: check by hand',
+        expo: 'not mapped yet: not in the module table, so no Expo counterpart is recorded',
         effort: 'medium' as Effort,
         note: 'Not in the module table. Look at its pub.dev page for a platform plugin (android/ios folders).',
         status: 'unmapped' as const,

@@ -17,7 +17,20 @@ export interface StateSet {
    * as caught when its clean control rendered it (scripts/web-proof/defects-md.py); a proof fails it either way.
    */
   portNotLoaded: Set<string>;
+  /**
+   * Missing names that are a change inside a step (`changes/<state>.<n>` of a flow action with `changes`) which the original showed
+   * in every capture of it and the port never did, while the port followed the changes of that state and its state itself was
+   * captured and loaded. The harness worked: the port showed fewer changes (it skipped a toast, a message). Reported as a failing
+   * difference, not as "not captured", so a planted-defect run counts it as caught (#1201). Still in `missing`: there is nothing to
+   * compare it with.
+   */
+  portLacksChange: Set<string>;
 }
+
+/** The folder a web capture writes the changes inside a step to (drivers/web/capture.ts CHANGES_DIR). */
+const CHANGES_FOLDER = 'changes';
+/** The marker of a state whose changes were not all followed (drivers/web/flow.ts UNFOLLOWED_SUFFIX). */
+const UNFOLLOWED_SUFFIX = '.unfollowed.json';
 
 export function captureNames(dir: string, ext: string): string[] {
   if (!fs.existsSync(dir)) return [];
@@ -45,17 +58,19 @@ export function stateSet(o: {
   ].sort();
   const missing = new Map<string, string[]>();
   const portNotLoaded = new Set<string>();
+  const portLacksChange = new Set<string>();
+  const noiseDirs = [...new Set((o.noise ?? []).flat())].filter(
+    (d) => path.resolve(d) !== path.resolve(o.refDir) && path.resolve(d) !== path.resolve(o.candDir),
+  );
   for (const n of names) {
     const gone = [
       ...(have(o.refDir, n) ? [] : [`the original (${o.refDir})`]),
       ...(have(o.candDir, n) ? [] : [`the port (${o.candDir})`]),
-      ...[...new Set((o.noise ?? []).flat())]
-        .filter(
-          (d) => path.resolve(d) !== path.resolve(o.refDir) && path.resolve(d) !== path.resolve(o.candDir),
-        )
-        .filter((d) => !have(d, n))
-        .map((d) => `the noise capture ${d}`),
+      ...noiseDirs.filter((d) => !have(d, n)).map((d) => `the noise capture ${d}`),
     ];
+    // only the port lacks it, and the original showed it in a second capture too: once is not enough to call it a state it shows
+    if (gone.length === 1 && !have(o.candDir, n) && noiseDirs.length && lackedChange(o.refDir, o.candDir, n))
+      portLacksChange.add(n);
     // a capture with nothing on it is a page that never loaded (an error page, a crash before the first render): not judged
     const captured = !gone.length;
     const origBlank = captured && notLoaded(o.refDir, n);
@@ -75,8 +90,46 @@ export function stateSet(o: {
     if (gone.length) missing.set(n, gone);
     if (portBlank && !origBlank) portNotLoaded.add(n);
   }
-  return { names, missing, portNotLoaded };
+  return { names, missing, portNotLoaded, portLacksChange };
 }
+
+/**
+ * Whether `name`, missing only on the port, is a change inside a step that the port never showed: both folders are the `changes/`
+ * folders of two web captures, the name is `<state>.<n>`, the original's change is a web tree that shows something, the port
+ * followed the changes of `<state>` (its `changes/` has no `<state>.unfollowed.json`: the option was on, no wait was capped, the
+ * page settled and no change was dropped by a page load), and the port's own capture of `<state>` (next to its `changes/`) is there,
+ * did not fail and loaded. Anything else stays "not captured".
+ */
+function lackedChange(refDir: string, candDir: string, name: string): boolean {
+  if (path.basename(path.resolve(refDir)) !== CHANGES_FOLDER) return false;
+  if (path.basename(path.resolve(candDir)) !== CHANGES_FOLDER) return false;
+  if (!fs.existsSync(candDir)) return false;
+  const m = /^(.+)\.(\d+)$/.exec(name);
+  if (!m) return false;
+  const state = m[1];
+  if (!showsSomething(refDir, name)) return false;
+  if (fs.existsSync(path.join(candDir, `${state}${UNFOLLOWED_SUFFIX}`))) return false;
+  const portState = path.dirname(path.resolve(candDir));
+  if (fs.existsSync(path.join(portState, `${state}.failed.json`))) return false;
+  return showsSomething(portState, state);
+}
+
+/** Whether `<name>.tree.json` is a web element tree with at least one element that has text, a name or a size. Unreadable: no. */
+function showsSomething(dir: string, name: string): boolean {
+  const items = webItems(dir, name) ?? [];
+  return items.some(
+    (i) => (i.text ?? '').trim() || (i.name ?? '').trim() || (i.rect && i.rect.w > 0 && i.rect.h > 0),
+  );
+}
+
+/** The finding for a change inside a step that the original showed and the port did not (StateSet.portLacksChange). */
+export const lackedChangeMessage = (name: string): string => {
+  const m = /^(.+)\.(\d+)$/.exec(name);
+  return `change "${name}": the port has no change numbered ${m?.[2] ?? '?'} of state "${m?.[1] ?? name}" (it showed fewer changes than the original during its actions), while its state was captured and loaded`;
+};
+
+export const LACKED_CHANGE_HINT =
+  'The port shows fewer intermediate states than the original (a toast, a message, a loading state it skips). Compare changes/<state>.<n>.png of the original with the port and add what is missing. If the port shows the same states but merges two into one, the numbers shift: the last ones are reported missing.';
 
 /**
  * Whether the element tree of a captured state is empty: no element with text, a name or a size. Only element trees of a web capture
@@ -106,6 +159,7 @@ type TreeItem = {
   name?: string;
   hidden?: boolean;
   visuallyHidden?: boolean;
+  rect?: { w: number; h: number };
 };
 
 function webItems(dir: string, name: string): TreeItem[] | undefined {

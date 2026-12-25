@@ -1,0 +1,4 @@
+---
+type: change
+---
+`rwa web compare` of two `changes/` folders now reports a change inside a step that the original showed in both of its captures (`--noise`) and the port never did as `change-missing` (a failing difference, `"changeMissing": "port"`: the port has no change numbered n), not as "not captured", when the port followed the changes of that state and its own capture of that state is there and loaded. A planted-defect run counts it as caught. A capture now writes `changes/<state>.unfollowed.json` when it did not follow all the changes of a state (no `changes` option, a capped wait, a page that never settled, a change dropped by a page load); a change missing there, on both sides, in one capture of the original only, or on a port whose state failed or did not load, stays "not captured".

@@ -266,7 +266,7 @@ function assessRn(
     .map((m) => ({
       package: m.package,
       effort: m.status === 'unmapped-native' ? ('unmapped' as const) : ('hard' as const),
-      equivalent: m.status === 'unmapped-native' ? 'no mapping yet: check by hand' : m.swiftui,
+      equivalent: m.swiftui,
       note: m.note,
       usedBy: m.usedBy.length,
     }))

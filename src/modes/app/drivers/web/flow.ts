@@ -192,6 +192,9 @@ export async function captureFlow(o: CaptureFlowOptions): Promise<Record<string,
         fs.rmSync(path.join(o.outDir, `${state.name}.${ext}`), { force: true });
       removeChanges(changesDir, state.name);
       let changes = 0;
+      // why the changes of this state were not all followed: the judge then never reads a change missing here as a skipped state
+      const unfollowed = new Set<Unfollowed>();
+      if (!(state.actions ?? []).some((a) => a.changes)) unfollowed.add('no-changes-option');
       const userDataDir = o.userDataRoot ? fs.mkdtempSync(path.join(o.userDataRoot, 'chrome-')) : undefined;
       const s = await WebSession.open({ profile, determinism, userDataDir });
       try {
@@ -216,6 +219,9 @@ export async function captureFlow(o: CaptureFlowOptions): Promise<Record<string,
           if (a.changes) {
             const r = await s.stopChanges();
             changes = r.last;
+            if (r.capped) unfollowed.add('capped');
+            if (r.neverSettled) unfollowed.add('never-settled');
+            if (r.dropped) unfollowed.add('navigated');
             if (r.capped)
               (o.warn ?? ((m) => console.error(`warning: ${m}`)))(
                 `state "${state.name}": the wait after an action with "changes" used its whole ${MAX_HELD_EXTENSION_MS / 1000} s extension for paused timers, so the page may have changed further after the last change captured`,
@@ -227,6 +233,13 @@ export async function captureFlow(o: CaptureFlowOptions): Promise<Record<string,
           }
         }
         trees[state.name] = await s.capture(path.join(o.outDir, state.name));
+        if (unfollowed.size && (usesChanges || fs.existsSync(changesDir))) {
+          fs.mkdirSync(changesDir, { recursive: true });
+          fs.writeFileSync(
+            path.join(changesDir, `${state.name}${UNFOLLOWED_SUFFIX}`),
+            `${JSON.stringify({ state: state.name, reasons: [...unfollowed] }, null, 2)}\n`,
+          );
+        }
         if (o.console)
           fs.writeFileSync(
             path.join(o.outDir, `${state.name}.page.json`),
@@ -256,11 +269,24 @@ export async function captureFlow(o: CaptureFlowOptions): Promise<Record<string,
   return trees;
 }
 
-/** Removes `<dir>/<state>.<n>.png` and `.tree.json`: the changes an earlier capture of this state wrote. */
+/**
+ * Why the changes of a state were not all followed, written to `changes/<state>.unfollowed.json`: no action of the state has
+ * `changes`, the wait after an action used its whole extension (`capped`), the page never stayed still (`never-settled`), or a
+ * change was dropped because the page navigated while it was captured (`navigated`). Only in a flow that uses `changes`, or when
+ * the folder is already there. The judge (state-set.ts) never reads a change this state lacks as one the port skipped.
+ */
+type Unfollowed = 'no-changes-option' | 'capped' | 'never-settled' | 'navigated';
+
+/** The suffix of the marker of a state whose changes were not all followed (state-set.ts reads it). */
+export const UNFOLLOWED_SUFFIX = '.unfollowed.json';
+
+/** Removes `<dir>/<state>.<n>.png` and `.tree.json` and the state's marker: what an earlier capture of this state wrote. */
 function removeChanges(dir: string, state: string): void {
   if (!fs.existsSync(dir)) return;
   const prefix = `${state}.`;
-  for (const f of fs.readdirSync(dir))
-    if (f.startsWith(prefix) && /^\d+\.(png|png\.part|tree\.json)$/.test(f.slice(prefix.length)))
+  for (const f of fs.readdirSync(dir)) {
+    const rest = f.startsWith(prefix) ? f.slice(prefix.length) : '';
+    if (/^\d+\.(png|png\.part|tree\.json)$/.test(rest) || `.${rest}` === UNFOLLOWED_SUFFIX)
       fs.rmSync(path.join(dir, f), { force: true });
+  }
 }

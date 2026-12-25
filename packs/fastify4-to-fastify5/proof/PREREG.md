@@ -280,3 +280,15 @@ corpus, the rig or this list after the port starts, except as a dated amendment 
   first predictions counts it as missed; against the predictions after amendment 2 it is expected caught by the two
   path-semicolon requests added after the scouts. Both scores are reported in `DEFECTS.md`. (6) "Not compared" gained the
   `Connection` header, the `x-ratelimit-*` headers and the table columns left out, each with its reason.
+- 25 December 2026, after #1162 merged (6d672a70) and before any run on it. **The rerun plan.** The timestamp normaliser
+  now reads Sequelize's SQLite shape, so the mask of amendment 2 on the nine export paths is removed (config and
+  generator), in a commit after this one; nothing else in the corpus, rig or port changes. Then, in this order, three
+  hosted runs on the port's branch: (1) an A/A run with the original in the port's place, predicted to pass with noise 0
+  and the export timestamps compared (backup/81's imported `created` value `2026-11-30T08:00:00.000Z` compared as it is,
+  the clock values as timestamps); (2) the port's proof, predicted to pass with noise 0 and no finding; (3) the planted
+  defects, predicted as in the table and amendments 1, 2 and 4: of the 8, `semicolon-delimiter-dropped`,
+  `delete-empty-body-rejected`, `helmet-coep-dropped`, `helmet-hsts-default`, `params-has-own-property` and
+  `static-dotfiles-ignored` caught, `rate-limit-hook-default` missed, `xml-parser-bumped` not run; scored against all 8
+  both ways (`DEFECTS.md`). If a run fails, the failure is reported as it is and the cause goes in a later amendment
+  before any change. These runs replace the earlier ones (port proof 51661212730, A/A 51659364138, defects 51661224925,
+  all with the mask) as the runs this pull request reports; the proof that counts is still the one from `main`.

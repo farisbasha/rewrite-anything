@@ -39,17 +39,20 @@ describe('one detection brain: assess agrees with detect on every fixture', () =
     });
   }
 
-  it('Nuxt is never Vue: not in assess, routes or inventory', () => {
+  it('Nuxt is never Vue: assess, routes and inventory', () => {
     const r = assess(fx('nuxt'));
     assert.equal(r.project.kind, 'nuxt');
     assert.equal(r.project.frameworkId, 'nuxt');
     assert.doesNotMatch(r.project.label, /vue/i);
     assert.deepEqual(r.project.versions, ['Nuxt 3.14.0']);
     assert.doesNotMatch(JSON.stringify(r), /"(vue|Vue)"/);
-    assert.equal(pickAdapter(fx('nuxt')), undefined);
-    const routes = run('routes', fx('nuxt'));
-    assert.equal(routes.status, 1);
-    assert.match(routes.stderr, /Nuxt in \./);
+    assert.equal(pickAdapter(fx('nuxt'))?.id, 'nuxt');
+    const routes = run('routes', fx('nuxt'), '--json');
+    assert.equal(routes.status, 0, routes.stderr);
+    const d = JSON.parse(routes.stdout);
+    assert.equal(d.adapter.id, 'nuxt');
+    assert.deepEqual(d.pages.map((p: { route: string }) => p.route), ['/']);
+    assert.deepEqual(d.apiRoutes.map((r: { route: string }) => r.route), ['/api/hello']);
     const inv = run('inventory', fx('nuxt'), '--out', path.join(repo, 'dist/tmp-one-brain'));
     assert.equal(inv.status, 1);
     assert.match(inv.stderr, /React Native \/ Expo apps; detected here: Nuxt in \./);

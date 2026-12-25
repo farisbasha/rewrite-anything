@@ -1487,6 +1487,17 @@
               "from": "cookie.sessionId"
             }
           ]
+        },
+        {
+          "id": "http/117-proto-key-body",
+          "area": "http",
+          "method": "POST",
+          "path": "/api/assets",
+          "headers": {
+            "Cookie": "sessionId={{sid}}"
+          },
+          "body": "{\"type\":\"proto\",\"alias\":\"Proto\",\"amount\":1,\"currency\":\"USD\",\"__proto__\":{\"admin\":true}}",
+          "contentType": "application/json"
         }
       ]
     }

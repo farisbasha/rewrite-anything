@@ -1,9 +1,9 @@
 {
   "schema": "rewrite-anything/proof-report@0",
-  "generated": "2026-12-21T12:35:22.258Z",
+  "generated": "2026-12-25T11:40:51.507Z",
   "tool": {
     "name": "rewrite-anything",
-    "version": "0.4.0"
+    "version": "0.6.1"
   },
   "title": "saas-starter-kit: Next.js Pages Router to App Router (route handlers and middleware)",
   "mode": "api",
@@ -20,7 +20,7 @@
     "covers": [
       "Status code, content type and these headers: content-type, location, refresh, www-authenticate, content-disposition, content-language, allow, accept, accept-patch, accept-post, accept-ranges, retry-after, access-control-allow-origin, access-control-allow-credentials, access-control-allow-methods, access-control-allow-headers, access-control-expose-headers, access-control-max-age, access-control-allow-private-network, cache-control, expires, pragma, vary, strict-transport-security, content-security-policy, content-security-policy-report-only, x-content-type-options, x-frame-options, referrer-policy, permissions-policy, cross-origin-opener-policy, cross-origin-embedder-policy, cross-origin-resource-policy",
       "JSON bodies after normalisation (ids, timestamps, tokens, uuids, values captured per side; 1 mask and 0 ignore rule(s); float tolerance 1e-9; extra fields in NEW reported)",
-      "71 corpus request(s) and 257 generated edge probe(s), replayed on both sides from a clean reset",
+      "71 corpus request(s) and 245 generated edge probe(s), replayed on both sides from a clean reset",
       "Database state after the run, through the logical mapping: tables users, teams, team_members, invitations, api_keys, password_resets, accounts",
       "Outbound side effects per request: email (SMTP sink); 0 captured on pages-router, 0 on app-router",
       "Access matrix: 37 endpoint(s) x roles anon, ada, bob, cara, as-written"
@@ -38,7 +38,7 @@
   },
   "corpus": {
     "kind": "requests",
-    "count": 372,
+    "count": 360,
     "items": [
       {
         "id": "health/get",
@@ -515,11 +515,6 @@
         "note": "probe (auth-garbage): Cookie is a malformed token"
       },
       {
-        "id": "probe/auth-signin-wrong-password/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "POST /api/auth/callback/credentials",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
-      },
-      {
         "id": "probe/auth-signin-wrong-password/method-unsupported-delete-on-a-post-route",
         "locator": "DELETE /api/auth/callback/credentials",
         "note": "probe (method-unsupported): DELETE on a POST route"
@@ -655,11 +650,6 @@
         "note": "probe (auth-garbage): Cookie is a malformed token"
       },
       {
-        "id": "probe/teams-get-ada/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "GET /api/teams/acme",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
-      },
-      {
         "id": "probe/teams-get-ada/pagination-limit-0",
         "locator": "GET /api/teams/acme?limit=0",
         "note": "probe (pagination): limit=0"
@@ -698,11 +688,6 @@
         "id": "probe/teams-get-unknown/auth-garbage-cookie-is-a-malformed-token",
         "locator": "GET /api/teams/no-such-team",
         "note": "probe (auth-garbage): Cookie is a malformed token"
-      },
-      {
-        "id": "probe/teams-get-unknown/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "GET /api/teams/no-such-team",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
       },
       {
         "id": "probe/teams-get-unknown/pagination-limit-0",
@@ -745,11 +730,6 @@
         "note": "probe (auth-garbage): Cookie is a malformed token"
       },
       {
-        "id": "probe/teams-create/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "POST /api/teams",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
-      },
-      {
         "id": "probe/teams-create/body-empty-object-body-is",
         "locator": "POST /api/teams",
         "note": "probe (body-empty-object): body is {}"
@@ -768,6 +748,11 @@
         "id": "probe/teams-create/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
         "locator": "POST /api/teams",
         "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
+        "id": "probe/teams-create/body-no-content-type-sent-without-content-type",
+        "locator": "POST /api/teams",
+        "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
         "id": "probe/teams-create/media-type-unsupported-json-body-sent-as-text-plain",
@@ -790,11 +775,6 @@
         "note": "probe (auth-garbage): Cookie is a malformed token"
       },
       {
-        "id": "probe/teams-method-not-allowed/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "PATCH /api/teams",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
-      },
-      {
         "id": "probe/teams-method-not-allowed/body-empty-object-body-is",
         "locator": "PATCH /api/teams",
         "note": "probe (body-empty-object): body is {}"
@@ -813,6 +793,11 @@
         "id": "probe/teams-method-not-allowed/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
         "locator": "PATCH /api/teams",
         "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
+        "id": "probe/teams-method-not-allowed/body-no-content-type-sent-without-content-type",
+        "locator": "PATCH /api/teams",
+        "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
         "id": "probe/teams-method-not-allowed/media-type-unsupported-json-body-sent-as-text-plain",
@@ -835,11 +820,6 @@
         "note": "probe (auth-garbage): Cookie is a malformed token"
       },
       {
-        "id": "probe/teams-update-bob/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "PUT /api/teams/acme",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
-      },
-      {
         "id": "probe/teams-update-bob/body-empty-object-body-is",
         "locator": "PUT /api/teams/acme",
         "note": "probe (body-empty-object): body is {}"
@@ -860,6 +840,11 @@
         "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
       },
       {
+        "id": "probe/teams-update-bob/body-no-content-type-sent-without-content-type",
+        "locator": "PUT /api/teams/acme",
+        "note": "probe (body-no-content-type): sent without Content-Type"
+      },
+      {
         "id": "probe/teams-update-bob/media-type-unsupported-json-body-sent-as-text-plain",
         "locator": "PUT /api/teams/acme",
         "note": "probe (media-type-unsupported): JSON body sent as text/plain"
@@ -878,11 +863,6 @@
         "id": "probe/teams-permissions-ada/auth-garbage-cookie-is-a-malformed-token",
         "locator": "GET /api/teams/acme/permissions",
         "note": "probe (auth-garbage): Cookie is a malformed token"
-      },
-      {
-        "id": "probe/teams-permissions-ada/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "GET /api/teams/acme/permissions",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
       },
       {
         "id": "probe/teams-permissions-ada/pagination-limit-0",
@@ -925,11 +905,6 @@
         "note": "probe (auth-garbage): Cookie is a malformed token"
       },
       {
-        "id": "probe/members-role-bob-tries/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "PATCH /api/teams/acme/members",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
-      },
-      {
         "id": "probe/members-role-bob-tries/body-empty-object-body-is",
         "locator": "PATCH /api/teams/acme/members",
         "note": "probe (body-empty-object): body is {}"
@@ -948,6 +923,11 @@
         "id": "probe/members-role-bob-tries/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
         "locator": "PATCH /api/teams/acme/members",
         "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
+        "id": "probe/members-role-bob-tries/body-no-content-type-sent-without-content-type",
+        "locator": "PATCH /api/teams/acme/members",
+        "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
         "id": "probe/members-role-bob-tries/media-type-unsupported-json-body-sent-as-text-plain",
@@ -975,11 +955,6 @@
         "note": "probe (auth-garbage): Cookie is a malformed token"
       },
       {
-        "id": "probe/members-remove-bob-tries/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "DELETE /api/teams/acme/members?memberId=11111111-1111-4111-8111-111111111111",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
-      },
-      {
         "id": "probe/members-remove-bob-tries/method-unsupported-put-on-a-delete-route",
         "locator": "PUT /api/teams/acme/members?memberId=11111111-1111-4111-8111-111111111111",
         "note": "probe (method-unsupported): PUT on a DELETE route"
@@ -995,11 +970,6 @@
         "note": "probe (auth-garbage): Cookie is a malformed token"
       },
       {
-        "id": "probe/members-leave-last-owner/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "PUT /api/teams/acme/members",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
-      },
-      {
         "id": "probe/members-method-not-allowed/auth-missing-no-cookie-header",
         "locator": "POST /api/teams/acme/members",
         "note": "probe (auth-missing): no Cookie header"
@@ -1010,9 +980,9 @@
         "note": "probe (auth-garbage): Cookie is a malformed token"
       },
       {
-        "id": "probe/members-method-not-allowed/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
+        "id": "probe/members-method-not-allowed/body-empty-object-body-is",
         "locator": "POST /api/teams/acme/members",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
+        "note": "probe (body-empty-object): body is {}"
       },
       {
         "id": "probe/members-method-not-allowed/body-bad-json-body-is-not-valid-json",
@@ -1043,11 +1013,6 @@
         "id": "probe/invitations-list-email/auth-garbage-cookie-is-a-malformed-token",
         "locator": "GET /api/teams/acme/invitations?sentViaEmail=true",
         "note": "probe (auth-garbage): Cookie is a malformed token"
-      },
-      {
-        "id": "probe/invitations-list-email/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "GET /api/teams/acme/invitations?sentViaEmail=true",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
       },
       {
         "id": "probe/invitations-list-email/pagination-limit-0",
@@ -1150,11 +1115,6 @@
         "note": "probe (auth-garbage): Cookie is a malformed token"
       },
       {
-        "id": "probe/invitations-invite-member-cara-tries/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "POST /api/teams/acme/invitations",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
-      },
-      {
         "id": "probe/invitations-invite-member-cara-tries/body-empty-object-body-is",
         "locator": "POST /api/teams/acme/invitations",
         "note": "probe (body-empty-object): body is {}"
@@ -1173,6 +1133,11 @@
         "id": "probe/invitations-invite-member-cara-tries/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
         "locator": "POST /api/teams/acme/invitations",
         "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
+        "id": "probe/invitations-invite-member-cara-tries/body-no-content-type-sent-without-content-type",
+        "locator": "POST /api/teams/acme/invitations",
+        "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
         "id": "probe/invitations-invite-member-cara-tries/media-type-unsupported-json-body-sent-as-text-plain",
@@ -1200,11 +1165,6 @@
         "note": "probe (auth-garbage): Cookie is a malformed token"
       },
       {
-        "id": "probe/invitations-accept-wrong-user/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "PUT /api/teams/acme/invitations",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
-      },
-      {
         "id": "probe/invitations-accept-wrong-user/body-empty-object-body-is",
         "locator": "PUT /api/teams/acme/invitations",
         "note": "probe (body-empty-object): body is {}"
@@ -1223,6 +1183,11 @@
         "id": "probe/invitations-accept-wrong-user/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
         "locator": "PUT /api/teams/acme/invitations",
         "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
+        "id": "probe/invitations-accept-wrong-user/body-no-content-type-sent-without-content-type",
+        "locator": "PUT /api/teams/acme/invitations",
+        "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
         "id": "probe/invitations-accept-wrong-user/media-type-unsupported-json-body-sent-as-text-plain",
@@ -1245,11 +1210,6 @@
         "note": "probe (auth-garbage): Cookie is a malformed token"
       },
       {
-        "id": "probe/invitations-delete/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "DELETE /api/teams/acme/invitations?id=c1000000-0000-4000-8000-000000000001",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
-      },
-      {
         "id": "probe/invitations-delete/method-unsupported-put-on-a-delete-route",
         "locator": "PUT /api/teams/acme/invitations?id=c1000000-0000-4000-8000-000000000001",
         "note": "probe (method-unsupported): PUT on a DELETE route"
@@ -1263,11 +1223,6 @@
         "id": "probe/api-keys-list-ada/auth-garbage-cookie-is-a-malformed-token",
         "locator": "GET /api/teams/acme/api-keys",
         "note": "probe (auth-garbage): Cookie is a malformed token"
-      },
-      {
-        "id": "probe/api-keys-list-ada/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "GET /api/teams/acme/api-keys",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
       },
       {
         "id": "probe/api-keys-list-ada/pagination-limit-0",
@@ -1310,11 +1265,6 @@
         "note": "probe (auth-garbage): Cookie is a malformed token"
       },
       {
-        "id": "probe/api-keys-create/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "POST /api/teams/acme/api-keys",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
-      },
-      {
         "id": "probe/api-keys-create/body-empty-object-body-is",
         "locator": "POST /api/teams/acme/api-keys",
         "note": "probe (body-empty-object): body is {}"
@@ -1333,6 +1283,11 @@
         "id": "probe/api-keys-create/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
         "locator": "POST /api/teams/acme/api-keys",
         "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
+        "id": "probe/api-keys-create/body-no-content-type-sent-without-content-type",
+        "locator": "POST /api/teams/acme/api-keys",
+        "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
         "id": "probe/api-keys-create/media-type-unsupported-json-body-sent-as-text-plain",
@@ -1355,11 +1310,6 @@
         "note": "probe (auth-garbage): Cookie is a malformed token"
       },
       {
-        "id": "probe/api-keys-delete/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "DELETE /api/teams/acme/api-keys/d1000000-0000-4000-8000-000000000001",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
-      },
-      {
         "id": "probe/api-keys-delete/method-unsupported-put-on-a-delete-route",
         "locator": "PUT /api/teams/acme/api-keys/d1000000-0000-4000-8000-000000000001",
         "note": "probe (method-unsupported): PUT on a DELETE route"
@@ -1375,11 +1325,6 @@
         "note": "probe (auth-garbage): Cookie is a malformed token"
       },
       {
-        "id": "probe/api-keys-delete-unknown/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "DELETE /api/teams/acme/api-keys/no-such-key",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
-      },
-      {
         "id": "probe/api-keys-delete-unknown/method-unsupported-put-on-a-delete-route",
         "locator": "PUT /api/teams/acme/api-keys/no-such-key",
         "note": "probe (method-unsupported): PUT on a DELETE route"
@@ -1393,11 +1338,6 @@
         "id": "probe/account-update-name/auth-garbage-cookie-is-a-malformed-token",
         "locator": "PUT /api/users",
         "note": "probe (auth-garbage): Cookie is a malformed token"
-      },
-      {
-        "id": "probe/account-update-name/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "PUT /api/users",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
       },
       {
         "id": "probe/account-update-name/body-empty-object-body-is",
@@ -1418,6 +1358,11 @@
         "id": "probe/account-update-name/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
         "locator": "PUT /api/users",
         "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
+        "id": "probe/account-update-name/body-no-content-type-sent-without-content-type",
+        "locator": "PUT /api/users",
+        "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
         "id": "probe/account-update-name/media-type-unsupported-json-body-sent-as-text-plain",
@@ -1445,11 +1390,6 @@
         "note": "probe (auth-garbage): Cookie is a malformed token"
       },
       {
-        "id": "probe/account-password-wrong-current/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "PUT /api/password",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
-      },
-      {
         "id": "probe/account-password-wrong-current/body-empty-object-body-is",
         "locator": "PUT /api/password",
         "note": "probe (body-empty-object): body is {}"
@@ -1468,6 +1408,11 @@
         "id": "probe/account-password-wrong-current/body-wrong-content-type-sent-as-application-x-www-form-urlencoded",
         "locator": "PUT /api/password",
         "note": "probe (body-wrong-content-type): sent as application/x-www-form-urlencoded"
+      },
+      {
+        "id": "probe/account-password-wrong-current/body-no-content-type-sent-without-content-type",
+        "locator": "PUT /api/password",
+        "note": "probe (body-no-content-type): sent without Content-Type"
       },
       {
         "id": "probe/account-password-wrong-current/media-type-unsupported-json-body-sent-as-text-plain",
@@ -1593,11 +1538,6 @@
         "id": "probe/teams-delete-bob-lab-ada-tries/auth-garbage-cookie-is-a-malformed-token",
         "locator": "DELETE /api/teams/bobs-lab",
         "note": "probe (auth-garbage): Cookie is a malformed token"
-      },
-      {
-        "id": "probe/teams-delete-bob-lab-ada-tries/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-        "locator": "DELETE /api/teams/bobs-lab",
-        "note": "probe (auth-wrong-scheme): Cookie uses the scheme Bearer"
       },
       {
         "id": "probe/teams-delete-bob-lab-ada-tries/method-unsupported-put-on-a-delete-route",
@@ -1828,7 +1768,7 @@
     "status": "measured",
     "method": "pages-router was run 2 times from a clean reset with the same corpus and run id; the runs were compared with the same comparators",
     "runs": 2,
-    "total": 328,
+    "total": 316,
     "differing": 0,
     "note": "No request differed between runs of the original: the normalisation is sufficient for this corpus."
   },
@@ -3905,26 +3845,6 @@
       ]
     },
     {
-      "id": "probe/auth-signin-wrong-password/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 401,
-        "newStatus": 401,
-        "findings": [
-          {
-            "id": "response:probe/auth-signin-wrong-password/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "POST /api/auth/callback/credentials (Cookie uses the scheme Bearer): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
-      ]
-    },
-    {
       "id": "probe/auth-signin-wrong-password/method-unsupported-delete-on-a-post-route",
       "status": "close",
       "iterations": 1,
@@ -4205,26 +4125,6 @@
       }
     },
     {
-      "id": "probe/teams-get-ada/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 200,
-        "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:probe/teams-get-ada/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "GET /api/teams/acme (Cookie uses the scheme Bearer): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
-      ]
-    },
-    {
       "id": "probe/teams-get-ada/pagination-limit-0",
       "status": "close",
       "iterations": 1,
@@ -4353,26 +4253,6 @@
         "newStatus": 307,
         "findings": []
       }
-    },
-    {
-      "id": "probe/teams-get-unknown/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 500,
-        "newStatus": 500,
-        "findings": [
-          {
-            "id": "response:probe/teams-get-unknown/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "GET /api/teams/no-such-team (Cookie uses the scheme Bearer): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
-      ]
     },
     {
       "id": "probe/teams-get-unknown/pagination-limit-0",
@@ -4505,26 +4385,6 @@
       }
     },
     {
-      "id": "probe/teams-create/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 400,
-        "newStatus": 400,
-        "findings": [
-          {
-            "id": "response:probe/teams-create/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "POST /api/teams (Cookie uses the scheme Bearer): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
-      ]
-    },
-    {
       "id": "probe/teams-create/body-empty-object-body-is",
       "status": "close",
       "iterations": 1,
@@ -4605,6 +4465,26 @@
       ]
     },
     {
+      "id": "probe/teams-create/body-no-content-type-sent-without-content-type",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": [
+          {
+            "id": "response:probe/teams-create/body-no-content-type-sent-without-content-type:header:vary",
+            "severity": "low",
+            "category": "header",
+            "summary": "POST /api/teams (sent without Content-Type): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
+          }
+        ]
+      },
+      "reasons": [
+        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
+      ]
+    },
+    {
       "id": "probe/teams-create/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "close",
       "iterations": 1,
@@ -4663,26 +4543,6 @@
         "newStatus": 307,
         "findings": []
       }
-    },
-    {
-      "id": "probe/teams-method-not-allowed/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 405,
-        "newStatus": 405,
-        "findings": [
-          {
-            "id": "response:probe/teams-method-not-allowed/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "PATCH /api/teams (Cookie uses the scheme Bearer): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
-      ]
     },
     {
       "id": "probe/teams-method-not-allowed/body-empty-object-body-is",
@@ -4765,6 +4625,26 @@
       ]
     },
     {
+      "id": "probe/teams-method-not-allowed/body-no-content-type-sent-without-content-type",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 405,
+        "newStatus": 405,
+        "findings": [
+          {
+            "id": "response:probe/teams-method-not-allowed/body-no-content-type-sent-without-content-type:header:vary",
+            "severity": "low",
+            "category": "header",
+            "summary": "PATCH /api/teams (sent without Content-Type): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
+          }
+        ]
+      },
+      "reasons": [
+        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
+      ]
+    },
+    {
       "id": "probe/teams-method-not-allowed/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "close",
       "iterations": 1,
@@ -4823,26 +4703,6 @@
         "newStatus": 307,
         "findings": []
       }
-    },
-    {
-      "id": "probe/teams-update-bob/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 200,
-        "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:probe/teams-update-bob/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "PUT /api/teams/acme (Cookie uses the scheme Bearer): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
-      ]
     },
     {
       "id": "probe/teams-update-bob/body-empty-object-body-is",
@@ -4925,6 +4785,26 @@
       ]
     },
     {
+      "id": "probe/teams-update-bob/body-no-content-type-sent-without-content-type",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": [
+          {
+            "id": "response:probe/teams-update-bob/body-no-content-type-sent-without-content-type:header:vary",
+            "severity": "low",
+            "category": "header",
+            "summary": "PUT /api/teams/acme (sent without Content-Type): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
+          }
+        ]
+      },
+      "reasons": [
+        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
+      ]
+    },
+    {
       "id": "probe/teams-update-bob/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "close",
       "iterations": 1,
@@ -4983,26 +4863,6 @@
         "newStatus": 307,
         "findings": []
       }
-    },
-    {
-      "id": "probe/teams-permissions-ada/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 200,
-        "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:probe/teams-permissions-ada/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "GET /api/teams/acme/permissions (Cookie uses the scheme Bearer): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
-      ]
     },
     {
       "id": "probe/teams-permissions-ada/pagination-limit-0",
@@ -5135,26 +4995,6 @@
       }
     },
     {
-      "id": "probe/members-role-bob-tries/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 403,
-        "newStatus": 403,
-        "findings": [
-          {
-            "id": "response:probe/members-role-bob-tries/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "PATCH /api/teams/acme/members (Cookie uses the scheme Bearer): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
-      ]
-    },
-    {
       "id": "probe/members-role-bob-tries/body-empty-object-body-is",
       "status": "close",
       "iterations": 1,
@@ -5235,6 +5075,26 @@
       ]
     },
     {
+      "id": "probe/members-role-bob-tries/body-no-content-type-sent-without-content-type",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": [
+          {
+            "id": "response:probe/members-role-bob-tries/body-no-content-type-sent-without-content-type:header:vary",
+            "severity": "low",
+            "category": "header",
+            "summary": "PATCH /api/teams/acme/members (sent without Content-Type): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
+          }
+        ]
+      },
+      "reasons": [
+        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
+      ]
+    },
+    {
       "id": "probe/members-role-bob-tries/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "close",
       "iterations": 1,
@@ -5305,26 +5165,6 @@
       }
     },
     {
-      "id": "probe/members-remove-bob-tries/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 403,
-        "newStatus": 403,
-        "findings": [
-          {
-            "id": "response:probe/members-remove-bob-tries/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "DELETE /api/teams/acme/members (Cookie uses the scheme Bearer): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
-      ]
-    },
-    {
       "id": "probe/members-remove-bob-tries/method-unsupported-put-on-a-delete-route",
       "status": "pass",
       "iterations": 1,
@@ -5355,26 +5195,6 @@
       }
     },
     {
-      "id": "probe/members-leave-last-owner/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 400,
-        "newStatus": 400,
-        "findings": [
-          {
-            "id": "response:probe/members-leave-last-owner/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "PUT /api/teams/acme/members (Cookie uses the scheme Bearer): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
-      ]
-    },
-    {
       "id": "probe/members-method-not-allowed/auth-missing-no-cookie-header",
       "status": "pass",
       "iterations": 1,
@@ -5395,7 +5215,7 @@
       }
     },
     {
-      "id": "probe/members-method-not-allowed/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
+      "id": "probe/members-method-not-allowed/body-empty-object-body-is",
       "status": "close",
       "iterations": 1,
       "metrics": {
@@ -5403,10 +5223,10 @@
         "newStatus": 405,
         "findings": [
           {
-            "id": "response:probe/members-method-not-allowed/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
+            "id": "response:probe/members-method-not-allowed/body-empty-object-body-is:header:vary",
             "severity": "low",
             "category": "header",
-            "summary": "POST /api/teams/acme/members (Cookie uses the scheme Bearer): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
+            "summary": "POST /api/teams/acme/members (body is {}): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
           }
         ]
       },
@@ -5513,26 +5333,6 @@
         "newStatus": 307,
         "findings": []
       }
-    },
-    {
-      "id": "probe/invitations-list-email/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 200,
-        "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:probe/invitations-list-email/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "GET /api/teams/acme/invitations (Cookie uses the scheme Bearer): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
-      ]
     },
     {
       "id": "probe/invitations-list-email/pagination-limit-0",
@@ -5905,26 +5705,6 @@
       }
     },
     {
-      "id": "probe/invitations-invite-member-cara-tries/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 500,
-        "newStatus": 500,
-        "findings": [
-          {
-            "id": "response:probe/invitations-invite-member-cara-tries/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "POST /api/teams/acme/invitations (Cookie uses the scheme Bearer): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
-      ]
-    },
-    {
       "id": "probe/invitations-invite-member-cara-tries/body-empty-object-body-is",
       "status": "close",
       "iterations": 1,
@@ -6005,6 +5785,26 @@
       ]
     },
     {
+      "id": "probe/invitations-invite-member-cara-tries/body-no-content-type-sent-without-content-type",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 500,
+        "newStatus": 500,
+        "findings": [
+          {
+            "id": "response:probe/invitations-invite-member-cara-tries/body-no-content-type-sent-without-content-type:header:vary",
+            "severity": "low",
+            "category": "header",
+            "summary": "POST /api/teams/acme/invitations (sent without Content-Type): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
+          }
+        ]
+      },
+      "reasons": [
+        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
+      ]
+    },
+    {
       "id": "probe/invitations-invite-member-cara-tries/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "close",
       "iterations": 1,
@@ -6073,26 +5873,6 @@
         "newStatus": 307,
         "findings": []
       }
-    },
-    {
-      "id": "probe/invitations-accept-wrong-user/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 404,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:probe/invitations-accept-wrong-user/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "PUT /api/teams/acme/invitations (Cookie uses the scheme Bearer): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
-      ]
     },
     {
       "id": "probe/invitations-accept-wrong-user/body-empty-object-body-is",
@@ -6175,6 +5955,26 @@
       ]
     },
     {
+      "id": "probe/invitations-accept-wrong-user/body-no-content-type-sent-without-content-type",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": [
+          {
+            "id": "response:probe/invitations-accept-wrong-user/body-no-content-type-sent-without-content-type:header:vary",
+            "severity": "low",
+            "category": "header",
+            "summary": "PUT /api/teams/acme/invitations (sent without Content-Type): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
+          }
+        ]
+      },
+      "reasons": [
+        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
+      ]
+    },
+    {
       "id": "probe/invitations-accept-wrong-user/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "close",
       "iterations": 1,
@@ -6235,26 +6035,6 @@
       }
     },
     {
-      "id": "probe/invitations-delete/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 404,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:probe/invitations-delete/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "DELETE /api/teams/acme/invitations (Cookie uses the scheme Bearer): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
-      ]
-    },
-    {
       "id": "probe/invitations-delete/method-unsupported-put-on-a-delete-route",
       "status": "pass",
       "iterations": 1,
@@ -6283,26 +6063,6 @@
         "newStatus": 307,
         "findings": []
       }
-    },
-    {
-      "id": "probe/api-keys-list-ada/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 200,
-        "newStatus": 200,
-        "findings": [
-          {
-            "id": "response:probe/api-keys-list-ada/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "GET /api/teams/acme/api-keys (Cookie uses the scheme Bearer): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
-      ]
     },
     {
       "id": "probe/api-keys-list-ada/pagination-limit-0",
@@ -6435,26 +6195,6 @@
       }
     },
     {
-      "id": "probe/api-keys-create/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 201,
-        "newStatus": 201,
-        "findings": [
-          {
-            "id": "response:probe/api-keys-create/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "POST /api/teams/acme/api-keys (Cookie uses the scheme Bearer): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
-      ]
-    },
-    {
       "id": "probe/api-keys-create/body-empty-object-body-is",
       "status": "close",
       "iterations": 1,
@@ -6535,6 +6275,26 @@
       ]
     },
     {
+      "id": "probe/api-keys-create/body-no-content-type-sent-without-content-type",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": [
+          {
+            "id": "response:probe/api-keys-create/body-no-content-type-sent-without-content-type:header:vary",
+            "severity": "low",
+            "category": "header",
+            "summary": "POST /api/teams/acme/api-keys (sent without Content-Type): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
+          }
+        ]
+      },
+      "reasons": [
+        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
+      ]
+    },
+    {
       "id": "probe/api-keys-create/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "close",
       "iterations": 1,
@@ -6595,26 +6355,6 @@
       }
     },
     {
-      "id": "probe/api-keys-delete/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 404,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:probe/api-keys-delete/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "DELETE /api/teams/acme/api-keys/d1000000-0000-4000-8000-000000000001 (Cookie uses the scheme Bearer): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
-      ]
-    },
-    {
       "id": "probe/api-keys-delete/method-unsupported-put-on-a-delete-route",
       "status": "pass",
       "iterations": 1,
@@ -6645,26 +6385,6 @@
       }
     },
     {
-      "id": "probe/api-keys-delete-unknown/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 404,
-        "newStatus": 404,
-        "findings": [
-          {
-            "id": "response:probe/api-keys-delete-unknown/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "DELETE /api/teams/acme/api-keys/no-such-key (Cookie uses the scheme Bearer): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
-      ]
-    },
-    {
       "id": "probe/api-keys-delete-unknown/method-unsupported-put-on-a-delete-route",
       "status": "pass",
       "iterations": 1,
@@ -6693,26 +6413,6 @@
         "newStatus": 307,
         "findings": []
       }
-    },
-    {
-      "id": "probe/account-update-name/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 204,
-        "newStatus": 204,
-        "findings": [
-          {
-            "id": "response:probe/account-update-name/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "PUT /api/users (Cookie uses the scheme Bearer): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"(absent)\" on pages-router"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: (absent) on app-router for this request (which request headers select a cached answer)."
-      ]
     },
     {
       "id": "probe/account-update-name/body-empty-object-body-is",
@@ -6795,6 +6495,26 @@
       ]
     },
     {
+      "id": "probe/account-update-name/body-no-content-type-sent-without-content-type",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": [
+          {
+            "id": "response:probe/account-update-name/body-no-content-type-sent-without-content-type:header:vary",
+            "severity": "low",
+            "category": "header",
+            "summary": "PUT /api/users (sent without Content-Type): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
+          }
+        ]
+      },
+      "reasons": [
+        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
+      ]
+    },
+    {
       "id": "probe/account-update-name/media-type-unsupported-json-body-sent-as-text-plain",
       "status": "close",
       "iterations": 1,
@@ -6863,26 +6583,6 @@
         "newStatus": 307,
         "findings": []
       }
-    },
-    {
-      "id": "probe/account-password-wrong-current/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 500,
-        "newStatus": 500,
-        "findings": [
-          {
-            "id": "response:probe/account-password-wrong-current/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "PUT /api/password (Cookie uses the scheme Bearer): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
-      ]
     },
     {
       "id": "probe/account-password-wrong-current/body-empty-object-body-is",
@@ -6957,6 +6657,26 @@
             "severity": "low",
             "category": "header",
             "summary": "PUT /api/password (sent as application/x-www-form-urlencoded): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
+          }
+        ]
+      },
+      "reasons": [
+        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
+      ]
+    },
+    {
+      "id": "probe/account-password-wrong-current/body-no-content-type-sent-without-content-type",
+      "status": "close",
+      "iterations": 1,
+      "metrics": {
+        "oldStatus": 422,
+        "newStatus": 422,
+        "findings": [
+          {
+            "id": "response:probe/account-password-wrong-current/body-no-content-type-sent-without-content-type:header:vary",
+            "severity": "low",
+            "category": "header",
+            "summary": "PUT /api/password (sent without Content-Type): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
           }
         ]
       },
@@ -7435,26 +7155,6 @@
       }
     },
     {
-      "id": "probe/teams-delete-bob-lab-ada-tries/auth-wrong-scheme-cookie-uses-the-scheme-bearer",
-      "status": "close",
-      "iterations": 1,
-      "metrics": {
-        "oldStatus": 500,
-        "newStatus": 500,
-        "findings": [
-          {
-            "id": "response:probe/teams-delete-bob-lab-ada-tries/auth-wrong-scheme-cookie-uses-the-scheme-bearer:header:vary",
-            "severity": "low",
-            "category": "header",
-            "summary": "DELETE /api/teams/bobs-lab (Cookie uses the scheme Bearer): header vary is \"next-router-prefetch, next-router-segment-prefetch, next-router-state-tree, rsc\" on app-router, \"accept-encoding\" on pages-router"
-          }
-        ]
-      },
-      "reasons": [
-        "Set header vary: accept-encoding on app-router for this request (which request headers select a cached answer)."
-      ]
-    },
-    {
       "id": "probe/teams-delete-bob-lab-ada-tries/method-unsupported-put-on-a-delete-route",
       "status": "pass",
       "iterations": 1,
@@ -7552,13 +7252,13 @@
       "iterations": 1,
       "metrics": {
         "old": {
-          "raw": 2,
-          "live": 2,
+          "raw": 1,
+          "live": 1,
           "softDeleted": 0
         },
         "new": {
-          "raw": 2,
-          "live": 2,
+          "raw": 1,
+          "live": 1,
           "softDeleted": 0
         },
         "findings": []
@@ -8712,10 +8412,10 @@
     }
   ],
   "summary": {
-    "total": 372,
+    "total": 360,
     "pass": 137,
     "candidate": 0,
-    "close": 235,
+    "close": 223,
     "fail": 0,
     "verdict": "fail"
   },
@@ -8723,7 +8423,7 @@
   "environment": {
     "tools": {
       "node": "v22.24.0",
-      "rewrite-anything": "0.4.0",
+      "rewrite-anything": "0.6.1",
       "old": "pages-router (http://127.0.0.1:18301)",
       "new": "app-router (http://127.0.0.1:18302)"
     }

@@ -1,0 +1,75 @@
+// use prisma-8
+// The tables the TypeORM entities described (src/*/infrastructure/persistence/relational/entities at the original's
+// pin), with the names TypeORM's migration gave them: every primary key, unique constraint, index and foreign key keeps
+// its TypeORM name through `map:`, the timestamps stay `timestamp(6)` with the database default `now()`, and file.id
+// keeps `uuid_generate_v4()` from the uuid-ossp extension.
+
+capabilities {
+  +postgres17
+  +postgresDriver
+}
+
+model File {
+  id   Uuid                     @id(map: "PK_36b46d232307066b3a2c9ea3a1d") @default(sql`uuid_generate_v4()`)
+  path String(storage: varchar)
+  user User?
+
+  @@map("file")
+}
+
+model Role {
+  id    Int                      @id(map: "PK_b36bcfe02fc8de3c57a8b2391c2")
+  name  String(storage: varchar)
+  users User[]
+
+  @@map("role")
+}
+
+model Status {
+  id    Int                      @id(map: "PK_e12743a7086ec826733f54e1d95")
+  name  String(storage: varchar)
+  users User[]
+
+  @@map("status")
+}
+
+model User {
+  id        Int                                         @id(map: "PK_cace4a159ff9f2512dd42373760") @default(autoincrement())
+  email     String(storage: varchar)?                   @unique(map: "UQ_e12875dfb3b1d92d7d7c5377e22")
+  password  String(storage: varchar)?
+  provider  String(storage: varchar)                    @default("email")
+  socialId  String(storage: varchar)?
+  firstName String(storage: varchar)?
+  lastName  String(storage: varchar)?
+  createdAt DateTime(storage: timestamp, precision: 6)  @default(now())
+  updatedAt DateTime(storage: timestamp, precision: 6)  @default(now())
+  deletedAt DateTime(storage: timestamp, precision: 6)?
+  photoId   Uuid?                                       @unique(map: "REL_75e2be4ce11d447ef43be0e374")
+  roleId    Int?
+  statusId  Int?
+  sessions  Session[]
+  photo     File?                                       @relation(fields: [photoId], references: [id], map: "FK_75e2be4ce11d447ef43be0e374f")
+  role      Role?                                       @relation(fields: [roleId], references: [id], map: "FK_c28e52f758e7bbc53828db92194", index: false)
+  status    Status?                                     @relation(fields: [statusId], references: [id], map: "FK_dc18daa696860586ba4667a9d31", index: false)
+
+  @@index([firstName], map: "IDX_58e4dbff0e1a32a9bdc861bb29")
+  @@index([socialId], map: "IDX_9bd2fe7a8e694dedc4ec2f666f")
+  @@index([lastName], map: "IDX_f0e1b4ecdca13b177e2e3a0613")
+  @@map("user")
+}
+
+model Session {
+  id        Int                                         @id(map: "PK_f55da76ac1c3ac420f444d2ff11") @default(autoincrement())
+  hash      String(storage: varchar)
+  createdAt DateTime(storage: timestamp, precision: 6)  @default(now())
+  updatedAt DateTime(storage: timestamp, precision: 6)  @default(now())
+  deletedAt DateTime(storage: timestamp, precision: 6)?
+  userId    Int?
+  user      User?                                       @relation(fields: [userId], references: [id], map: "FK_3d2f174ef04fb312fdebd0ddc53")
+
+  @@index([userId], map: "IDX_3d2f174ef04fb312fdebd0ddc5")
+  @@map("session")
+}
+
+extension uuid-ossp {
+}

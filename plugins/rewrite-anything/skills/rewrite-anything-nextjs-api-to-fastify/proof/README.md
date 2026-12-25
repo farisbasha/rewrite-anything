@@ -40,3 +40,8 @@ results in [examples/api-nextjs-api-to-fastify/results/mutants-2026-12-23.json](
 clean: it has 50 findings, the `Vary` header of the known difference above (Fastify serves none, the original lists the Next.js router headers), so the runner exits 2
 ("unexpected: baseline-unmodified") and the workflow job is red; the defects are counted beyond those 50. Each defect adds 2 to 12 findings
 of its own (`password-stored-plain` 12, `update-no-slug-required` 7, the others 2 to 5). The line above ("not run for Fastify") is older than the committed `results/mutants.json` of this pair, which has the same 12 defects, 12 of 12 caught; it is left as it was.
+
+Why the baseline went from 0 to 50 (checked 24 December): not the port and not a corpus change. `results/mutants.json` was run on 17 December
+(#279), before response headers were compared (#502, 18 December, which added `vary`). This pair's corpus is its own 50 requests (no import of the
+shared edge corpus of #929), and the run used `--no-probes`, so 50 = one `Vary` finding per request. The port has not changed since #676, the newest
+ledger entry (repro run 50784041375, 21 December) has the same 180 `close` items, all `Vary` (181 findings), and #638 keeps `Vary` compared literally.

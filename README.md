@@ -46,7 +46,7 @@ folder holding a checkout of this repository), B with the `--global` skill
 Other agents are not run yet ([docs/agents.md](docs/agents.md)).
 
 <p align="center">
-  <a href="#verified-packs"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/posters/overview-dark.png"><img src="brand/posters/overview.png" alt="Rewrite any application: Vue, Angular and React to React and Next.js; Express, Spring Boot, Django, Flask, Laravel and Rails to Fastify, Hono, NestJS, FastAPI, Go and Rust; Expo and Flutter to SwiftUI, Compose, Flutter and Expo; WordPress, Symfony and Next.js to Next.js and Laravel. Stacks with a pack in this repository; verified migrations, every one proved." width="100%"></picture></a>
+  <a href="#verified-packs"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/posters/overview-dark.png"><img src="brand/posters/overview.png" alt="Rewrite any application: Vue, Angular and React to React and Next.js; Express, Spring Boot, Django, Flask, Laravel and Rails to Fastify, Hono, NestJS, FastAPI, Go and Rust; Expo to SwiftUI, Jetpack Compose and Flutter, and Flutter to SwiftUI, Jetpack Compose and Expo; WordPress, Symfony and Next.js to Next.js and Laravel. Stacks with a pack in this repository; verified migrations, every one proved." width="100%"></picture></a>
 </p>
 
 <p align="center">
@@ -60,7 +60,7 @@ Other agents are not run yet ([docs/agents.md](docs/agents.md)).
 </p>
 
 > App mode (iOS, Android, web), API mode, upgrade checks and RewriteBench are
-> alpha. A pack is experimental unless the proof ledger marks it verified. Interfaces and the report format may still change (`0.5.1`).
+> alpha. A pack is experimental unless the proof ledger marks it verified. Interfaces and the report format may still change (`0.6.1`).
 
 <p align="center">
   <a href="#verified-packs"><img src="docs/badges/verified-packs.svg" alt="Packs the proof ledger counts as verified"></a>
@@ -224,15 +224,18 @@ is in the [proof ledger](docs/proof-ledger.md). This table is generated from the
 | [React Native / Expo to SwiftUI](packs/expo-to-swiftui) | app | verified | 2026-12-17 | [report](examples/streakly-swiftui/proof/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/50005872605) | hosted macOS simulator, run as the runner user; iOS ✓ |
 | [Express to Rust (Axum)](packs/express-to-axum) | api | verified | 2026-12-21 | [report](examples/api-express-to-axum/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/50784041375) | none |
 | [Express to FastAPI](packs/express-to-fastapi) | api | verified | 2026-12-21 | [report](examples/api-express-to-fastapi/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/50784041375) | none |
-| [Express to Fastify](packs/express-to-fastify) | api | verified | 2026-12-21 | [report](examples/api-express-to-fastify/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/50784041375) | the port folder changed after the proof |
+| [Express to Fastify](packs/express-to-fastify) | api | verified | 2026-12-24 | [report](examples/api-express-to-fastify/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/51650618833) | none |
 | [Express to Go](packs/express-to-go) | api | verified | 2026-12-21 | [report](examples/api-express-to-go/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/50784041375) | none |
-| [Express to Hono](packs/express-to-hono) | api | verified | 2026-12-21 | [report](examples/api-express-to-hono/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/50784041375) | the port folder changed after the proof |
+| [Express to Hono](packs/express-to-hono) | api | verified | 2026-12-25 | [report](examples/api-express-to-hono/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/51701875621) | none |
 | [Express to NestJS](packs/express-to-nestjs) | api | verified | 2026-12-23 | [report](examples/api-express-to-nestjs/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/51249460636) | none |
 | [Express 4 to Express 5](packs/express4-to-express5) | api | verified | 2026-12-23 | [report](packs/express4-to-express5/proof/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/51374254339) | none |
 | [FastAPI to Rust (Axum)](packs/fastapi-to-axum) | api | verified | 2026-12-23 | [report](examples/api-fastapi-to-axum/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/51212408763) | none |
+| [Fastify 4 to Fastify 5](packs/fastify4-to-fastify5) | api | verified | 2026-12-25 | [report](examples/api-fastify4-to-fastify5/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/51743128101) | none |
 | [Flask to Rust (Axum)](packs/flask-to-axum) | api | verified | 2026-12-21 | [report](examples/api-flask-to-axum/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/50784041375) | none |
-| [Flask to FastAPI](packs/flask-to-fastapi) | api | verified | 2026-12-21 | [report](examples/api-flask-to-fastapi/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/50784041375) | none |
+| [Flask to FastAPI](packs/flask-to-fastapi) | api | verified | 2026-12-24 | [report](examples/api-flask-to-fastapi/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/51650623010) | none |
+| [Flutter to Jetpack Compose](packs/flutter-to-compose) | app | verified | 2026-12-24 | [report](packs/flutter-to-compose/proof/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/51662331383) | Android ✓ |
 | [Flutter to React Native / Expo](packs/flutter-to-expo) | app | verified | 2026-12-20 | [report](packs/flutter-to-expo/proof/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/50667397599) | hosted macOS simulator, run as the runner user; iOS ✓, Android ✓ |
+| [Flutter to SwiftUI](packs/flutter-to-swiftui) | app | verified | 2026-12-25 | [report](packs/flutter-to-swiftui/proof/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/51697873432) | hosted macOS simulator, run as the runner user; iOS ✓ |
 | [Gatsby to Astro](packs/gatsby-to-astro) | app | verified | 2026-12-23 | [report](packs/gatsby-to-astro/proof/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/51370405710) | Web ✓, API ✓ |
 | [Gatsby to Next.js](packs/gatsby-to-nextjs) | app | verified | 2026-12-22 | [report](packs/gatsby-to-nextjs/proof/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/51199545162) | Web ✓, API ✓ |
 | [HTML, CSS and JavaScript to React](packs/html-to-react) | app | verified | 2026-12-21 | [report](packs/html-to-react/proof/results/hosted-50684441189.proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/50740629187) | Web ✓ |
@@ -243,6 +246,7 @@ is in the [proof ledger](docs/proof-ledger.md). This table is generated from the
 | [Laravel to Go](packs/laravel-to-go) | api | verified | 2026-12-21 | [report](examples/api-laravel-to-go/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/50784041375) | none |
 | [Mongoose (MongoDB) to Prisma](packs/mongoose-to-prisma) | api | verified | 2026-12-23 | [report](examples/api-mongoose-to-prisma/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/51419029557) | none |
 | [Nuxt 2 to Nuxt 3](packs/nuxt2-to-nuxt3) | app | verified | 2026-12-19 | [report](packs/nuxt2-to-nuxt3/proof/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/50412098524) | Web ✓; the port folder changed after the proof |
+| [Prisma ORM 7 to Prisma 8](packs/prisma7-to-prisma8) | api | verified | 2026-12-23 | [report](examples/api-prisma7-to-prisma8/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/51451157007) | the port folder changed after the proof |
 | [Ruby on Rails to Rust (Axum)](packs/rails-to-axum) | api | verified | 2026-12-21 | [report](examples/api-rails-to-axum/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/50784041375) | none |
 | [Rails to Express](packs/rails-to-express) | api | verified | 2026-12-21 | [report](examples/api-rails-to-express/results/rails-vs-express/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/50784041375) | none |
 | [Ruby on Rails to Go](packs/rails-to-go) | api | verified | 2026-12-21 | [report](examples/api-rails-to-go/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/50784041375) | none |
@@ -255,13 +259,14 @@ is in the [proof ledger](docs/proof-ledger.md). This table is generated from the
 | [Spring Boot to FastAPI](packs/spring-to-fastapi) | api | verified | 2026-12-21 | [report](examples/api-spring-to-fastapi/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/50784041375) | none |
 | [Spring Boot to Go](packs/spring-to-go) | api | verified | 2026-12-21 | [report](examples/api-spring-to-go/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/50784041375) | none |
 | [Spring Boot to Kotlin Ktor](packs/spring-to-ktor) | api | verified | 2026-12-21 | [report](examples/api-spring-to-ktor/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/50784041375) | none |
-| [Spring Boot to NestJS](packs/spring-to-nestjs) | api | verified | 2026-12-22 | [report](examples/api-spring-to-nestjs/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/50967153579) | none |
+| [Spring Boot to NestJS](packs/spring-to-nestjs) | api | verified | 2026-12-25 | [report](examples/api-spring-to-nestjs/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/51701887806) | none |
 | [styled-components to Tailwind CSS](packs/styled-components-to-tailwind) | app | verified | 2026-12-23 | [report](packs/styled-components-to-tailwind/proof/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/51280467013) | Web ✓ |
 | [Symfony to Laravel](packs/symfony-to-laravel) | api | verified | 2026-12-21 | [report](examples/api-symfony-to-laravel/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/50784041375) | Web ✓, API ✓ |
+| [TypeORM to Prisma ORM 8](packs/typeorm-to-prisma) | api | verified | 2026-12-24 | [report](examples/api-typeorm-to-prisma/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/51611678993) | none |
 | [Vue Options API to Composition API](packs/vue-options-to-composition) | app | verified | 2026-12-23 | [report](packs/vue-options-to-composition/proof/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/51284942359) | Web ✓ |
 | [Vue to React](packs/vue-to-react) | app | verified | 2026-12-16 | [report](packs/vue-to-react/proof/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/49912878709) | Web ✓ |
 | [Vue 2 to Vue 3](packs/vue2-to-vue3) | app | verified | 2026-12-17 | [report](packs/vue2-to-vue3/proof/results/local-run.proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/50145875333) | Web ✓ |
-| [WordPress to Laravel](packs/wordpress-to-laravel) | app | verified | 2026-12-21 | [report](packs/wordpress-to-laravel/proof/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/50784041375) | Web ✓, API ✓ |
+| [WordPress to Laravel](packs/wordpress-to-laravel) | app | verified | 2026-12-25 | [report](packs/wordpress-to-laravel/proof/results/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/51699643569) | Web ✓, API ✓ |
 | [Xamarin.Forms to .NET MAUI](packs/xamarin-forms-to-maui) | app | verified | 2026-12-22 | [report](packs/xamarin-forms-to-maui/proof/proof-report.v0.json), [proof run](https://github.com/farisbasha/rewrite-anything/actions/runs/51047935493) | Android ✓ |
 <!-- readme:packs:end -->
 
@@ -295,7 +300,7 @@ Every number is read from the proof ledger (`brand/posters/facts.json`, checked 
 </tr>
 <tr>
 <td width="50%"><a href="packs/django-to-fastapi"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/posters/kinds/backend-languages-dark.png"><img src="brand/posters/kinds/backend-languages.png" alt="Backend and API in other languages: Django, Flask, Laravel, Spring Boot and Ruby on Rails to Express, FastAPI and NestJS"></picture></a></td>
-<td width="50%"><a href="examples/streakly-swiftui/proof/index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/posters/kinds/mobile-dark.png"><img src="brand/posters/kinds/mobile.png" alt="Mobile: Expo applications rewritten in SwiftUI, Jetpack Compose and Flutter, and Android Views to Jetpack Compose, every screen compared; Flutter to Expo and bare React Native to Expo are experimental"></picture></a></td>
+<td width="50%"><a href="examples/streakly-swiftui/proof/index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/posters/kinds/mobile-dark.png"><img src="brand/posters/kinds/mobile.png" alt="Mobile: Expo applications rewritten in SwiftUI, Jetpack Compose and Flutter, Android Views to Jetpack Compose, Flutter to Expo, SwiftUI and Jetpack Compose, and Xamarin.Forms to .NET MAUI, every screen compared; Android Views to Flutter and bare React Native to Expo are experimental"></picture></a></td>
 </tr>
 <tr>
 <td width="50%"><a href="packs/express-to-axum"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/posters/kinds/backend-rust-go-dark.png"><img src="brand/posters/kinds/backend-rust-go.png" alt="Backend and API to Rust and Go: Express, Spring Boot, Django, Flask, Laravel and Ruby on Rails to Rust (Axum), and Express and Spring Boot to Go, every request replayed on both"></picture></a></td>
@@ -452,6 +457,7 @@ Claude Code can also install the plugin (the rwa-loop skill, one skill per pack 
 - [The migration harness](docs/harness.md): phases, gates, rule layers, tiers; [the loop](docs/loop.md): every command
 - [Use it with your agent](docs/agents.md): `rwa init`, MCP tools, per-agent setup, the checks
 - [What ported code looks like](docs/ported-code.md)
+- [Glossary](docs/glossary.md): the words the docs use (noise floor, waiver, pack, comparator, ledger, verified...)
 - [How the judge is tested](docs/trust.md), [threat model](docs/threat-model.md), [proof ledger](docs/proof-ledger.md)
 - [Write a pack](docs/packs/WRITING-A-PACK.md), [contributing](CONTRIBUTING.md), [good first issues](docs/good-first-issues.md),
   [security](SECURITY.md), [changelog](CHANGELOG.md)

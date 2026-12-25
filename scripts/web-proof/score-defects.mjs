@@ -31,13 +31,19 @@ if (!positionals[0] || !fs.existsSync(tsv)) {
   console.error('usage: score-defects.mjs <mutants-dir with results.tsv> [--control row] [--keys reports|failing|checks] [--out file]');
   process.exit(2);
 }
-const VERDICTS = new Set(['pass', 'fail', 'blank', 'error', '']);
-const rows = fs
+// A row whose build or capture failed carries that word in its verdict cells instead of a verdict: `build-failed` (most
+// runners), `build-fail` (cra-to-vite), `build-error`, `capture-error`. These are verdict cells, never a failing column.
+const NOT_RUN = new Set(['build-fail', 'build-failed', 'build-error', 'capture-error']);
+const VERDICTS = new Set(['pass', 'fail', 'blank', 'error', '', ...NOT_RUN]);
+const lines = fs
   .readFileSync(tsv, 'utf8')
   .split('\n')
   .filter((l) => l.trim())
-  .map((l) => l.split('\t'))
-  .filter((p) => p[0] !== 'defect');
+  .map((l) => l.split('\t'));
+// A header line (`defect ...`, or cra-to-vite's `mutant states structural ...`) has no verdict cell; its last column name
+// would otherwise read as a failing column.
+const isHeader = (p, i) => p[0] === 'defect' || (i === 0 && !p.slice(1).some((c) => VERDICTS.has(c)));
+const rows = lines.filter((p, i) => !isHeader(p, i));
 const control = values.control ?? ['control-unmodified', 'control-unchanged', 'none', 'baseline-unmodified'].find((n) => rows.some((r) => r[0] === n));
 const controlRow = rows.find((r) => r[0] === control);
 if (!controlRow) {
@@ -71,8 +77,7 @@ if (!['reports', 'failing', 'checks'].includes(mode)) {
   process.exit(2);
 }
 
-const isError = (r) =>
-  r.slice(1, 3).some((c) => /^(build-failed|build-error|capture-error)$/.test(c)) || split(r).verdicts.includes('error');
+const isError = (r) => split(r).verdicts.some((c) => c === 'error' || NOT_RUN.has(c));
 /** the failing keys of a row, or undefined when that row has no data at this level */
 const keysOf = (r) => {
   if (mode === 'reports') {

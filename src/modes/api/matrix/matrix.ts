@@ -166,8 +166,12 @@ export function matrixHooks(
   }
 }
 
-/** The request as `role` sends it; a per-side header override loses its credentials too and gets the role's. */
-function roleRequest(
+/**
+ * The request as `role` sends it; a per-side header override loses its credentials too and gets the role's. The
+ * credentials are also kept out of what the config's `headers` add (`withoutHeaders`), so a config-level `Cookie` or
+ * `Authorization` does not come back on an anonymous or role cell (issue 1172).
+ */
+export function roleRequest(
   cfg: ApiConfig,
   req: CorpusRequest,
   role: string,
@@ -181,11 +185,18 @@ function roleRequest(
         ]),
       )
     : undefined;
-  return { ...req, id: `matrix/${role}/${req.id}`, headers, captures: [], ...(sides ? { sides } : {}) };
+  return {
+    ...req,
+    id: `matrix/${role}/${req.id}`,
+    headers,
+    captures: [],
+    withoutHeaders: [...cfg.matrix.authHeaders],
+    ...(sides ? { sides } : {}),
+  };
 }
 
 /** The request's own headers, minus credentials, plus the role's. */
-function roleHeaders(cfg: ApiConfig, req: CorpusRequest, role: string): Record<string, string> {
+export function roleHeaders(cfg: ApiConfig, req: CorpusRequest, role: string): Record<string, string> {
   const headers: Record<string, string> = {};
   for (const [h, v] of Object.entries(req.headers))
     if (!cfg.matrix.authHeaders.includes(h.toLowerCase())) headers[h] = v;

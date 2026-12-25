@@ -83,7 +83,9 @@ export async function startFixtureApp(o: FixtureOptions): Promise<FixtureApp> {
       } catch {
         return json(res, 400, { errors: { body: ['bad json'] } });
       }
-      const auth = (req.headers.authorization ?? '').replace(/^Token /, '');
+      // a token in the Authorization header, or in a `token` cookie (tests of config-level credentials)
+      const cookieTok = /(?:^|;\s*)token=([^;]*)/.exec(req.headers.cookie ?? '')?.[1] ?? '';
+      const auth = (req.headers.authorization ?? '').replace(/^Token /, '') || cookieTok;
       const me = app.users.find((u) => u.token === auth);
       if (p === '/__reset') {
         reset();

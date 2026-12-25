@@ -434,6 +434,27 @@ describe('web driver: headless Chrome', { skip: chrome ? false : 'Chrome not ins
     }
   });
 
+  it('with timeouts no-wait, captures inside the page own short timeouts: the toast of the tap is there', async () => {
+    const srv = await serveStatic(fixture);
+    try {
+      const s = await WebSession.open({
+        profile: PROFILES['galaxy-a22-5g'],
+        determinism: { ...DEFAULT_DETERMINISM, timeouts: 'no-wait' },
+      });
+      try {
+        await s.goto(`${srv.url}/timers.html`);
+        await s.tapText('Sign in');
+        const t = (await s.tree()).items.map((i) => i.text);
+        assert.ok(t.includes('Welcome back'), 'the 1.5 s toast is captured while it shows');
+        assert.ok(t.includes('Long banner'));
+      } finally {
+        await s.close();
+      }
+    } finally {
+      await srv.close();
+    }
+  });
+
   it('captures a phone-sized page deterministically and returns an element tree', async () => {
     const srv = await serveStatic(fixture);
     const out = fs.mkdtempSync(path.join(os.tmpdir(), 'rwa-web-test-'));

@@ -1,0 +1,65 @@
+{
+  "schema": "rewrite-anything/seeded-defect-patches@0",
+  "pair": "fastify4->fastify5",
+  "root": ".",
+  "note": "One planted defect per entry, fixed in packs/fastify4-to-fastify5/proof/PREREG.md before the port: in port/<file> the text `old` (exactly once) becomes `new`. Run with scripts/api-proof/mutants.mjs. `expectedCaught: false` needs a `missReason`.",
+  "defects": [
+    {
+      "id": "semicolon-delimiter-dropped",
+      "defect": "the port does not set useSemicolonDelimiter: true (Fastify 5's default false is kept)",
+      "file": "src/index.ts",
+      "old": "Fastify({ logger: true, useSemicolonDelimiter: true })",
+      "new": "Fastify({ logger: true })",
+      "expectedCaught": true
+    },
+    {
+      "id": "delete-empty-body-rejected",
+      "defect": "the port does not keep Fastify 4's answer to a JSON DELETE without a body",
+      "file": "src/index.ts",
+      "old": "      (request.method === 'DELETE' || request.method === 'OPTIONS') &&\n",
+      "new": "      false &&\n",
+      "expectedCaught": true
+    },
+    {
+      "id": "helmet-coep-dropped",
+      "defect": "helmet 8 keeps its default, without Cross-Origin-Embedder-Policy",
+      "file": "src/register.ts",
+      "old": "      crossOriginEmbedderPolicy: true,\n",
+      "new": "",
+      "expectedCaught": true
+    },
+    {
+      "id": "helmet-hsts-default",
+      "defect": "helmet 8's Strict-Transport-Security default (365 days) is kept",
+      "file": "src/register.ts",
+      "old": "      strictTransportSecurity: { maxAge: 15552000, includeSubDomains: true },\n",
+      "new": "",
+      "expectedCaught": true
+    },
+    {
+      "id": "params-has-own-property",
+      "defect": "updateCustomCurrency checks request.params.hasOwnProperty('id') before reading it (Fastify 4 code)",
+      "file": "src/controllers/customCurrency.ts",
+      "old": "    const { id } = request.params as { id: string }\n    const { code, symbol, name, exchangeRate, isActive }",
+      "new": "    const params = request.params as any\n    if (!params.hasOwnProperty('id')) return reply.code(400).send({ error: 'id is required' })\n    const { id } = params as { id: string }\n    const { code, symbol, name, exchangeRate, isActive }",
+      "expectedCaught": true
+    },
+    {
+      "id": "rate-limit-hook-default",
+      "defect": "the hook: 'preHandler' option of the rate limiter is dropped",
+      "file": "src/register.ts",
+      "old": "    hook: 'preHandler',\n",
+      "new": "",
+      "expectedCaught": false,
+      "missReason": "the corpus stays under the limit, so the hook that counts a request never decides an answer"
+    },
+    {
+      "id": "static-dotfiles-ignored",
+      "defect": "the port keeps @fastify/static 11's dotfiles default ('ignore')",
+      "file": "src/index.ts",
+      "old": "    dotfiles: 'allow',\n",
+      "new": "",
+      "expectedCaught": true
+    }
+  ]
+}

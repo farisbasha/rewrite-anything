@@ -415,6 +415,10 @@ async function cmdPack(values: Values, rest: string[]): Promise<number> {
     check: values.check,
     ledger: values.ledger,
     base: values.base,
+    status: values.status,
+    mode: values.mode,
+    from: values.from,
+    to: values.to,
   });
 }
 

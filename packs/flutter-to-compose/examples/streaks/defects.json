@@ -1,0 +1,141 @@
+{
+  "about": "Planted defects of the Streaks Compose port, written and committed before any defect run (defect-patches.json holds the edits; build.sh RWA_DEFECT=<id>). Regions are dp from the top-left of the pixel_6 screen (411 x 914 dp, status bar included), from the original's frames in branch run 51524942501 (the new sheet from its captures). d8 is predicted missed: on this seed the current and best streak of Drink water are equal.",
+  "defects": [
+    {
+      "id": "d1-summary-percent",
+      "screen": "today",
+      "what": "summary ring percentage 20 points too high",
+      "element": "of 5 done",
+      "region": [
+        20,
+        200,
+        372,
+        133
+      ]
+    },
+    {
+      "id": "d2-habit-name",
+      "screen": "today",
+      "what": "first habit named Drink tea instead of Drink water",
+      "element": "Drink water|Drink tea",
+      "region": [
+        20,
+        432,
+        372,
+        73
+      ]
+    },
+    {
+      "id": "d3-tile-gap",
+      "screen": "today",
+      "what": "habit cards 6 dp apart instead of 10",
+      "region": [
+        20,
+        432,
+        372,
+        390
+      ]
+    },
+    {
+      "id": "d4-week-selection",
+      "screen": "today",
+      "what": "no day selected in the week strip",
+      "region": [
+        20,
+        344,
+        372,
+        73
+      ]
+    },
+    {
+      "id": "d5-fab-icon",
+      "screen": "today",
+      "what": "New habit button without its plus icon",
+      "element": "New habit",
+      "region": [
+        263,
+        750,
+        133,
+        57
+      ]
+    },
+    {
+      "id": "d6-bar-colour",
+      "screen": "stats",
+      "what": "7-day bars in the outline colour instead of the primary colour",
+      "region": [
+        20,
+        200,
+        372,
+        213
+      ]
+    },
+    {
+      "id": "d7-streak-order",
+      "screen": "stats",
+      "what": "top streaks listed shortest first",
+      "region": [
+        20,
+        709,
+        372,
+        114
+      ]
+    },
+    {
+      "id": "d8-best-streak",
+      "screen": "habit",
+      "what": "Best streak tile shows the current streak",
+      "region": [
+        147,
+        181,
+        118,
+        110
+      ]
+    },
+    {
+      "id": "d9-heatmap-title",
+      "screen": "habit",
+      "what": "heatmap card titled Last 10 weeks",
+      "element": "Last 12 weeks|Last 10 weeks",
+      "region": [
+        20,
+        455,
+        372,
+        268
+      ]
+    },
+    {
+      "id": "d10-goal-default",
+      "screen": "new",
+      "what": "Goal starts at 5 days instead of every day",
+      "region": [
+        20,
+        745,
+        372,
+        50
+      ]
+    },
+    {
+      "id": "d11-colour-order",
+      "screen": "new",
+      "what": "first two colours swapped",
+      "region": [
+        20,
+        664,
+        372,
+        40
+      ]
+    },
+    {
+      "id": "d12-best-streak-off-by-one",
+      "screen": "habit",
+      "what": "Best streak one day less",
+      "region": [
+        147,
+        181,
+        118,
+        110
+      ]
+    }
+  ]
+}

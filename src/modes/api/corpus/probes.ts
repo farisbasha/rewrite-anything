@@ -15,6 +15,8 @@ export const PROBE_KINDS = [
   'field-wrong-type',
   'field-empty-string',
   'field-too-long',
+  'field-whitespace-only',
+  'field-unicode',
   'unknown-id',
   'pagination',
   'method-unsupported',
@@ -22,6 +24,20 @@ export const PROBE_KINDS = [
   'unknown-route',
 ] as const;
 export type ProbeKind = (typeof PROBE_KINDS)[number];
+
+/**
+ * Kinds generated only when `probes.kinds` names them. Adding a kind to the default set would change the probe
+ * corpus, and so the counts and verdicts, of every committed proof; new kinds start here.
+ */
+export const OPT_IN_PROBE_KINDS: readonly ProbeKind[] = ['field-whitespace-only', 'field-unicode'];
+
+/** The kinds generated when `probes.kinds` is not set: every kind except the opt-in ones. */
+export const DEFAULT_PROBE_KINDS: readonly ProbeKind[] = PROBE_KINDS.filter(
+  (k) => !OPT_IN_PROBE_KINDS.includes(k),
+);
+
+/** Accents, a CJK word, an emoji outside the BMP and right-to-left text: tests encoding, length and collation. */
+export const UNICODE_SAMPLE = 'Zoë Ångström 名前 🚀 مرحبا';
 
 /**
  * Probes that reach a protocol answer (405 with `Allow`, 415 with `Accept`) instead of the endpoint's own validation.
@@ -210,6 +226,32 @@ function draftsFor(r: CorpusRequest, authHeaders: string[], wanted: Set<string>)
               }
             : undefined,
       ],
+      [
+        'field-whitespace-only',
+        (p) =>
+          typeof getAt(j, p) === 'string'
+            ? {
+                ...base,
+                headers: { ...r.headers },
+                kind: 'field-whitespace-only',
+                detail: `${p.join('.')} is only spaces`,
+                body: JSON.stringify(setAt(j, p, '   ')),
+              }
+            : undefined,
+      ],
+      [
+        'field-unicode',
+        (p) =>
+          typeof getAt(j, p) === 'string'
+            ? {
+                ...base,
+                headers: { ...r.headers },
+                kind: 'field-unicode',
+                detail: `${p.join('.')} is non-ASCII text`,
+                body: JSON.stringify(setAt(j, p, UNICODE_SAMPLE)),
+              }
+            : undefined,
+      ],
     ];
     for (const leaf of leaves)
       for (const [k, f] of per) {
@@ -264,6 +306,30 @@ function draftsFor(r: CorpusRequest, authHeaders: string[], wanted: Set<string>)
 }
 
 /**
+ * Warnings about a `probes.kinds` list: names that are not a probe kind, and opt-in kinds that produced no probe
+ * (they come last in each endpoint's order, so a full `maxPerRequest` cap leaves no room for them).
+ */
+export function probeKindWarnings(
+  kinds: string[] | undefined,
+  probes: CorpusRequest[],
+  maxPerRequest: number,
+): string[] {
+  if (!kinds) return [];
+  const known = new Set<string>(PROBE_KINDS);
+  const made = new Set(probes.map((p) => p.probe?.kind));
+  const out: string[] = [];
+  for (const k of kinds)
+    if (!known.has(k))
+      out.push(`probes.kinds: "${k}" is not a probe kind (known: ${PROBE_KINDS.join(', ')})`);
+  for (const k of OPT_IN_PROBE_KINDS)
+    if (kinds.includes(k) && !made.has(k))
+      out.push(
+        `probes.kinds: "${k}" produced no probe: no string field in a JSON body, or the cap (maxPerRequest ${maxPerRequest}) was filled by the kinds before it; raise probes.maxPerRequest or list fewer kinds`,
+      );
+  return out;
+}
+
+/**
  * Edge-case requests derived from the corpus: missing/invalid fields, missing or wrong credentials,
  * pagination bounds, unknown ids, wrong methods. Each probe carries what it changed, so a finding can
  * say "PUT /x returned 500 when password was omitted".
@@ -272,7 +338,7 @@ export function generateProbes(requests: CorpusRequest[], opts: ProbeOptions): C
   const authHeaders = (opts.authHeaders ?? ['authorization', 'cookie', 'x-api-key']).map((h) =>
     h.toLowerCase(),
   );
-  const wanted = new Set<string>(opts.kinds ?? PROBE_KINDS);
+  const wanted = new Set<string>(opts.kinds ?? DEFAULT_PROBE_KINDS);
   const seen = new Set<string>();
   const out: CorpusRequest[] = [];
   const seenTemplates = new Set<string>();

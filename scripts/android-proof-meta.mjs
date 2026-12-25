@@ -19,6 +19,8 @@ const VIEWS_PACKS = new Set(['android-views-to-compose']);
 /** An Android Views original ported to Flutter: the original's views library, language and SDK, and the port's Flutter. */
 const VIEWS_FLUTTER_PACKS = new Set(['android-views-to-flutter']);
 const FLUTTER_PACKS = new Set(['expo-to-flutter', 'flutter-to-expo']);
+/** A Flutter original ported to Jetpack Compose: the original's Flutter, the port's Compose BOM and Kotlin. */
+const FLUTTER_COMPOSE_PACKS = new Set(['flutter-to-compose']);
 /** A bare React Native original ported to Expo: the original's React Native and the port's Expo and React Native. */
 const RN_TO_EXPO_PACKS = new Set(['react-native-to-expo']);
 /** A Xamarin.Forms original ported to .NET MAUI: the original's Xamarin.Forms (its shared project), the port's MAUI. */
@@ -81,6 +83,8 @@ export function ledgerStack({
 }) {
   const head = XAMARIN_PACKS.has(pack)
     ? xamarinMauiStack(originalCsproj, portCsproj)
+    : FLUTTER_COMPOSE_PACKS.has(pack)
+    ? [{ id: 'flutter', version: env.FLUTTER_VERSION ?? 'unknown' }, ...composePortStack(portAppGradle, portRootGradle)]
     : VIEWS_PACKS.has(pack)
     ? [...viewsOriginalStack(originalGradle), ...composePortStack(portAppGradle, portRootGradle)]
     : VIEWS_FLUTTER_PACKS.has(pack)

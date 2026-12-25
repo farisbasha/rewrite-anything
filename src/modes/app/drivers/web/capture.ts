@@ -54,6 +54,18 @@ export interface Determinism {
    * `animate`): with a frozen clock they never end and the capture shows a state no person sees.
    */
   clock?: 'frozen' | 'running';
+  /**
+   * `wait` (default): a capture waits for the page's own timeouts of up to `TIMER_WAIT_MS`, so a toast that removes itself is gone on
+   * both sides (a native capture cannot be taken inside such a timer). `no-wait`: they are not tracked, and a capture is taken
+   * `settle`'s two frames and 120 ms after the action, inside them: for a flow whose two sides are both captured by this driver,
+   * where both are captured as fast, so a toast or flash message is compared. A native counterpart keeps `wait`.
+   */
+  timeouts?: 'wait' | 'no-wait';
+  /**
+   * Set by the flow capture when an action has `changes`: the page's timeouts and intervals can then be paused while a change is
+   * captured. Without it the page gets the default timer shim, unchanged. Needs `timeouts: "wait"`.
+   */
+  pauseTimers?: boolean;
 }
 
 export const DEFAULT_DETERMINISM: Determinism = {
@@ -74,6 +86,147 @@ const FREEZE_CSS =
 export const TIMER_WAIT_MS = 5000;
 /** How long a page must set no new short timeout before a capture is taken. */
 const TIMER_WATCH_MS = 500;
+/** How long the page must stay without a DOM change (after two animation frames) before a change inside a step is captured. */
+export const CHANGE_QUIET_MS = 50;
+/** The most a settle's deadline is moved for the time the page's timers spent paused while changes were captured. */
+export const MAX_HELD_EXTENSION_MS = 5000;
+/** The most changes one action may show; more fails the state (a page that never stops changing has no sequence to compare). */
+export const MAX_CHANGES_PER_ACTION = 20;
+/** Where the changes inside a step go, next to the state's own capture: `<outDir>/changes/<state>.<n>.png` and `.tree.json`. */
+export const CHANGES_DIR = 'changes';
+
+/**
+ * Runs in the page while an action with `changes` is watched. As soon as the DOM changes it pauses the page's timers (`__rwaHold`),
+ * so no timer can fire before this change is captured, however slow the machine is; once the DOM has then stayed still for two
+ * animation frames and CHANGE_QUIET_MS it asks the driver for a capture (`__rwaChange`), which lets the timers go afterwards. Not
+ * exported for ports: it only reads the page.
+ */
+const CHANGE_WATCH_SCRIPT = `(() => {
+  // the top page only: the driver lets the timers go in that frame, so a frame that paused its own would stay paused
+  if (window !== window.top) return;
+  if (window.__rwaChangesOn || typeof window.__rwaChange !== 'function') return;
+  window.__rwaChangesOn = true;
+  const later = window.__rwaSleep || ((ms) => new Promise((r) => setTimeout(r, ms)));
+  let gen = 0;
+  const stats = (window.__rwaChangesStats = { mutations: 0, settled: 0 });
+  const check = (g) => requestAnimationFrame(() => requestAnimationFrame(() => later(${CHANGE_QUIET_MS}).then(() => {
+    if (g !== gen || !window.__rwaChangesOn) return;
+    stats.settled++;
+    window.__rwaChange(String(g));
+  })));
+  const mo = new MutationObserver(() => {
+    gen++;
+    stats.mutations++;
+    if (window.__rwaHold) window.__rwaHold();
+    check(gen);
+  });
+  mo.observe(document, { subtree: true, childList: true, attributes: true, characterData: true });
+  window.__rwaChangesStop = () => { window.__rwaChangesOn = false; mo.disconnect(); if (window.__rwaRelease) window.__rwaRelease(); };
+})();`;
+
+interface ChangeWatch {
+  dir: string;
+  state: string;
+  /** Number of the last change written for this state. */
+  n: number;
+  /** Changes written by this action (bounded by MAX_CHANGES_PER_ACTION). */
+  written: number;
+  /** The element tree items of the last state seen, as JSON: a change is captured only when the page looks different. */
+  last: string;
+  chain: Promise<void>;
+  error?: Error;
+  scriptId?: string;
+  /** A settle during the action ran out of its extension for paused time (MAX_HELD_EXTENSION_MS). */
+  capped?: boolean;
+}
+
+/** The default timer shim: timeouts of up to TIMER_WAIT_MS are tracked so `settle` waits for them. Unchanged by `changes`. */
+const trackedTimeouts = (
+  d: Determinism,
+): string => `  // Timeouts of up to TIMER_WAIT_MS that the page sets (a toast removed after 3.2 s) are tracked, so \`settle\` waits for them: a native
+  // capture cannot be taken inside such a timer, so both sides are captured after it. setInterval and longer timeouts are not waited for.
+  const realSet = window.setTimeout, realClear = window.clearTimeout;
+  if (typeof realSet === 'function' && ${JSON.stringify(d.timeouts !== 'no-wait')}) {
+    const due = new Map();
+    window.setTimeout = function (fn, ms, ...args) {
+      const delay = Number(ms) || 0;
+      if (typeof fn !== 'function' || delay <= 0 || delay > ${TIMER_WAIT_MS}) return realSet.call(window, fn, ms, ...args);
+      const id = realSet.call(window, function () { due.delete(id); return fn.apply(this, arguments); }, ms, ...args);
+      due.set(id, RealDate.now() + delay);
+      return id;
+    };
+    window.clearTimeout = function (id) { due.delete(id); return realClear.call(window, id); };
+    window.__rwaTimersDue = () => { let last = 0; for (const t of due.values()) last = Math.max(last, t); return last ? Math.max(0, last - RealDate.now()) : 0; };
+    window.__rwaSleep = (ms) => new Promise((r) => realSet.call(window, r, ms));
+    window.__rwaNow = () => RealDate.now();
+  }`;
+
+/**
+ * The timer shim of a flow with `changes` on an action. Timeouts of up to TIMER_WAIT_MS are tracked as in the default shim, and every
+ * timeout of more than 0 ms and every interval can be paused while a change is captured (`__rwaHold`): each keeps the time it had
+ * left and is re-armed with it on `__rwaRelease`, in the order it was due, each as its own task. So two timeouts 100 ms apart give
+ * two changes however long a capture takes. `__rwaHeldMs` is the time spent paused, which `settle` adds to its deadline (capped).
+ */
+const pausableTimers = (): string => `  const realSet = window.setTimeout, realClear = window.clearTimeout;
+  const realSetInterval = window.setInterval;
+  if (typeof realSet === 'function') {
+    const timers = new Map();
+    let paused = false, pausedAt = 0, pausedMs = 0, holds = 0;
+    const freshId = () => { const id = realSet.call(window, () => {}, 0); realClear.call(window, id); return id; };
+    const arm = (id, t, ms) => {
+      t.at = RealDate.now() + ms;
+      t.real = realSet.call(window, () => {
+        if (timers.get(id) !== t) return;
+        if (t.period) arm(id, t, t.period); else timers.delete(id);
+        t.fn.apply(window, t.args);
+      }, ms);
+    };
+    const add = (fn, ms, args, period) => {
+      const delay = Math.max(0, Number(ms) || 0);
+      const id = freshId();
+      const t = { fn, args, period: period ? Math.max(4, delay) : 0, track: !period && delay <= ${TIMER_WAIT_MS}, at: 0, real: 0, left: delay };
+      timers.set(id, t);
+      if (paused) t.at = RealDate.now() + delay; else arm(id, t, delay);
+      return id;
+    };
+    const clear = (id) => { const t = timers.get(id); if (t) { realClear.call(window, t.real); timers.delete(id); } else realClear.call(window, id); };
+    window.setTimeout = function (fn, ms, ...args) {
+      // a string, or a 0 ms timeout (a framework's next task): not paused, not waited for
+      if (typeof fn !== 'function' || !((Number(ms) || 0) > 0)) return realSet.call(window, fn, ms, ...args);
+      return add(fn, ms, args, false);
+    };
+    window.setInterval = function (fn, ms, ...args) {
+      // a string handler: a real interval, not paused
+      if (typeof fn !== 'function') return realSetInterval.call(window, fn, ms, ...args);
+      return add(fn, ms, args, true);
+    };
+    window.clearTimeout = clear;
+    window.clearInterval = clear;
+    window.__rwaHold = () => {
+      if (paused) return;
+      paused = true;
+      holds++;
+      pausedAt = RealDate.now();
+      for (const t of timers.values()) { realClear.call(window, t.real); t.left = Math.max(0, t.at - pausedAt); }
+    };
+    window.__rwaRelease = () => {
+      if (!paused) return;
+      paused = false;
+      const now = RealDate.now();
+      pausedMs += now - pausedAt;
+      // a timer set while paused kept its whole delay as \`left\`: its time starts now, as for the others
+      const order = [...timers.entries()].sort((a, b) => a[1].left - b[1].left);
+      for (const [id, t] of order) arm(id, t, t.left);
+    };
+    window.__rwaHeldMs = () => pausedMs + (paused ? RealDate.now() - pausedAt : 0);
+    window.__rwaHolds = () => holds;
+    window.__rwaTimersDue = () => {
+      if (paused) return 40;
+      let last = 0; for (const t of timers.values()) if (t.track) last = Math.max(last, t.at); return last ? Math.max(0, last - RealDate.now()) : 0;
+    };
+    window.__rwaSleep = (ms) => new Promise((r) => realSet.call(window, r, ms));
+    window.__rwaNow = () => RealDate.now();
+  }`;
 
 /** The page-side shim: frozen Date and a seeded Math.random. Exported so ports can mirror it. */
 export const determinismScript = (d: Determinism): string => `(() => {
@@ -88,23 +241,7 @@ export const determinismScript = (d: Determinism): string => `(() => {
   }
   window.Date = FixedDate;
   if (window.performance && !running) { const t0 = performance.now(); performance.now = () => t0; }
-  // Timeouts of up to TIMER_WAIT_MS that the page sets (a toast removed after 3.2 s) are tracked, so \`settle\` waits for them: a native
-  // capture cannot be taken inside such a timer, so both sides are captured after it. setInterval and longer timeouts are not waited for.
-  const realSet = window.setTimeout, realClear = window.clearTimeout;
-  if (typeof realSet === 'function') {
-    const due = new Map();
-    window.setTimeout = function (fn, ms, ...args) {
-      const delay = Number(ms) || 0;
-      if (typeof fn !== 'function' || delay <= 0 || delay > ${TIMER_WAIT_MS}) return realSet.call(window, fn, ms, ...args);
-      const id = realSet.call(window, function () { due.delete(id); return fn.apply(this, arguments); }, ms, ...args);
-      due.set(id, RealDate.now() + delay);
-      return id;
-    };
-    window.clearTimeout = function (id) { due.delete(id); return realClear.call(window, id); };
-    window.__rwaTimersDue = () => { let last = 0; for (const t of due.values()) last = Math.max(last, t); return last ? Math.max(0, last - RealDate.now()) : 0; };
-    window.__rwaSleep = (ms) => new Promise((r) => realSet.call(window, r, ms));
-    window.__rwaNow = () => RealDate.now();
-  }
+${d.pauseTimers ? pausableTimers() : trackedTimeouts(d)}
   const seed0 = ${d.seed >>> 0};
   let s = seed0;
   window.__rwaReseed = () => { s = seed0; };
@@ -158,6 +295,8 @@ const NAVIGATED =
 export class WebSession {
   private readonly messages: PageMessage[] = [];
   private readonly dialogs: PageDialog[] = [];
+  private watch?: ChangeWatch;
+  private bindingAdded = false;
 
   private constructor(
     readonly cdp: CdpConnection,
@@ -296,6 +435,16 @@ export class WebSession {
     });
     const text = (a: { value?: unknown; description?: string; type?: string }) =>
       a.value !== undefined ? String(a.value) : (a.description ?? a.type ?? '');
+    this.cdp.on('Runtime.bindingCalled', (p, sid) => {
+      if (sid !== undefined && sid !== this.sessionId) return;
+      if ((p as { name: string }).name !== '__rwaChange') return;
+      const w = this.watch;
+      if (!w) {
+        this.eval('window.__rwaRelease && window.__rwaRelease()').catch(() => undefined);
+        return;
+      }
+      w.chain = w.chain.then(() => this.onChange(w));
+    });
     this.cdp.on('Runtime.exceptionThrown', (p) => {
       const d = (p as { exceptionDetails: { text: string; exception?: { description?: string } } })
         .exceptionDetails;
@@ -306,6 +455,109 @@ export class WebSession {
       if (c.type === 'error' || c.type === 'assert')
         this.messages.push({ kind: 'console-error', text: c.args.map(text).join(' ') });
     });
+  }
+
+  /**
+   * Starts watching the page for changes inside the next action (`changes` on a flow action): every time the DOM changes and then
+   * stays still for two frames and CHANGE_QUIET_MS, the page's short timeouts are held, the page is captured into
+   * `<dir>/<state>.<n>.png` and `.tree.json` when it looks different from the last capture, and the timeouts are let go. Numbers
+   * go on from `from`. Needs the frozen-or-running clock shim with `timeouts: "wait"`: without it nothing is held.
+   */
+  async watchChanges(dir: string, state: string, from: number): Promise<void> {
+    if (this.watch) throw new Error('already watching changes');
+    if (!this.bindingAdded) {
+      await this.send('Runtime.addBinding', { name: '__rwaChange' });
+      this.bindingAdded = true;
+    }
+    fs.mkdirSync(dir, { recursive: true });
+    const start = await this.tree();
+    this.watch = {
+      dir,
+      state,
+      n: from,
+      written: 0,
+      last: JSON.stringify(start.items),
+      chain: Promise.resolve(),
+    };
+    // also on a page the action loads
+    const { identifier } = await this.send<{ identifier: string }>('Page.addScriptToEvaluateOnNewDocument', {
+      source: `document.addEventListener('DOMContentLoaded', () => { ${CHANGE_WATCH_SCRIPT} })`,
+    });
+    this.watch.scriptId = identifier;
+    await this.eval(CHANGE_WATCH_SCRIPT);
+  }
+
+  /**
+   * Stops watching and returns the number of the last change written. The last change is dropped when it is the state the action
+   * settled in (that one is the state's own capture, or the start of the next action). Throws when a capture failed or the action
+   * showed more than MAX_CHANGES_PER_ACTION changes. `neverSettled`: the DOM changed during the action but never stayed still for
+   * two frames and CHANGE_QUIET_MS, so no change could be captured. `capped`: the wait after the action ran out of its extension for
+   * paused time, so the page may have changed further after the last change written.
+   */
+  async stopChanges(): Promise<{ last: number; neverSettled: boolean; capped: boolean }> {
+    const w = this.watch;
+    if (!w) throw new Error('not watching changes');
+    // the DOM changed but never stayed still long enough (an animation-frame ticker): nothing could be captured
+    const stats = await this.eval<{ mutations: number; settled: number } | null>(
+      'window.__rwaChangesStats || null',
+    ).catch(() => null);
+    const neverSettled = Boolean(stats && stats.mutations > 0 && stats.settled === 0);
+    await this.eval('window.__rwaChangesStop && window.__rwaChangesStop()').catch(() => undefined);
+    if (w.scriptId)
+      await this.send('Page.removeScriptToEvaluateOnNewDocument', { identifier: w.scriptId }).catch(
+        () => undefined,
+      );
+    await w.chain;
+    this.watch = undefined;
+    if (w.error) throw w.error;
+    const end = JSON.stringify((await this.tree()).items);
+    if (w.written > 0 && end === w.last) {
+      const base = path.join(w.dir, `${w.state}.${w.n}`);
+      fs.rmSync(`${base}.png`, { force: true });
+      fs.rmSync(`${base}.tree.json`, { force: true });
+      return { last: w.n - 1, neverSettled, capped: Boolean(w.capped) };
+    }
+    return { last: w.n, neverSettled, capped: Boolean(w.capped) };
+  }
+
+  /** One `__rwaChange` call from the page: capture when the page looks different, then let the held timeouts go. */
+  private async onChange(w: ChangeWatch): Promise<void> {
+    let part: string | undefined;
+    try {
+      if (w.error) return;
+      let tree = await this.tree();
+      let items = JSON.stringify(tree.items);
+      if (items === w.last) return;
+      if (w.written >= MAX_CHANGES_PER_ACTION)
+        throw new Error(
+          `the page changed more than ${MAX_CHANGES_PER_ACTION} times during one action with "changes": it has no sequence to compare`,
+        );
+      const base = path.join(w.dir, `${w.state}.${w.n + 1}`);
+      part = `${base}.png.part`;
+      // the screenshot and the tree are two calls: a request answered in between can change the page, so read again until both agree
+      for (let tries = 0; ; tries++) {
+        await this.screenshot(part);
+        const again = await this.tree();
+        const after = JSON.stringify(again.items);
+        if (after === items) break;
+        if (tries >= 3) throw new Error('the page kept changing while a change inside a step was captured');
+        tree = again;
+        items = after;
+      }
+      fs.writeFileSync(`${base}.tree.json`, `${JSON.stringify(tree, null, 2)}\n`);
+      // the PNG gets its name only once its tree is written: a page load in the middle leaves neither
+      fs.renameSync(part, `${base}.png`);
+      part = undefined;
+      w.n++;
+      w.written++;
+      w.last = items;
+    } catch (e) {
+      if (part) fs.rmSync(part, { force: true });
+      if (!NAVIGATED.test(String((e as Error).message)))
+        w.error ??= e instanceof Error ? e : new Error(String(e));
+    } finally {
+      await this.eval('window.__rwaRelease && window.__rwaRelease()').catch(() => undefined);
+    }
   }
 
   /** What the pages of this session reported so far. The address and port of the server are cut, so two runs read the same. */
@@ -368,7 +620,7 @@ export class WebSession {
 
   /** Fonts ready, the page's own timeouts of up to `TIMER_WAIT_MS`, two animation frames, and a short quiet period. */
   async settle(): Promise<void> {
-    await this.eval(`(async () => {
+    const capped = await this.eval<boolean>(`(async () => {
       await document.fonts.ready;
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
       await new Promise((r) => setTimeout(r, 120));
@@ -376,18 +628,31 @@ export class WebSession {
       // await or a few frames): wait while one is due, and settle only after ${TIMER_WATCH_MS} ms with none. Bounded, so a page that
       // keeps setting them still settles (real time: the page's Date is frozen).
       if (window.__rwaTimersDue) {
-        const end = window.__rwaNow() + ${TIMER_WAIT_MS + TIMER_WATCH_MS};
+        // time spent paused for a change inside the step (\`changes\`) is added to the deadline, at most ${MAX_HELD_EXTENSION_MS} ms
+        const end0 = window.__rwaNow() + ${TIMER_WAIT_MS + TIMER_WATCH_MS};
+        const held0 = window.__rwaHeldMs ? window.__rwaHeldMs() : 0;
+        const deadline = () => end0 + (window.__rwaHeldMs ? Math.min(${MAX_HELD_EXTENSION_MS}, window.__rwaHeldMs() - held0) : 0);
         let quietSince = window.__rwaNow();
-        while (window.__rwaNow() < end && window.__rwaNow() - quietSince < ${TIMER_WATCH_MS}) {
+        // a change captured inside the step (an interval's tick, a response) also restarts the quiet period
+        let holds = window.__rwaHolds ? window.__rwaHolds() : 0;
+        while (window.__rwaNow() < deadline() && window.__rwaNow() - quietSince < ${TIMER_WATCH_MS}) {
+          if (window.__rwaHolds && window.__rwaHolds() !== holds) {
+            holds = window.__rwaHolds();
+            quietSince = window.__rwaNow();
+          }
           const left = window.__rwaTimersDue();
           if (left) {
-            await window.__rwaSleep(Math.min(left + 30, Math.max(0, end - window.__rwaNow())));
+            await window.__rwaSleep(Math.min(left + 30, Math.max(0, deadline() - window.__rwaNow())));
             await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
             quietSince = window.__rwaNow();
           } else await window.__rwaSleep(40);
         }
+        // the wait ended at its deadline with the whole extension for paused time used: changes after this point are not followed
+        return Boolean(window.__rwaHeldMs) && window.__rwaNow() >= deadline() && window.__rwaHeldMs() - held0 >= ${MAX_HELD_EXTENSION_MS};
       }
+      return false;
     })()`);
+    if (capped && this.watch) this.watch.capped = true;
   }
 
   /**

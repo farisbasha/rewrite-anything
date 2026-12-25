@@ -38,6 +38,27 @@ rwa routes [dir] --framework nextjs|react-web     skip auto-detection
 "no pack yet". `proven` is `false` for every web path: it turns true only with a committed, CI-reproduced proof report.
 The effort numbers are counts times constants (see the note printed with them), not measurements.
 
+## Backend stacks `rwa assess` names
+
+Besides Next.js and React web, `rwa assess` names a backend from its manifest and reports its framework, version and the packs
+that start from it. The detection is gated by the manifest (`package.json`, `pom.xml`, `build.gradle`, `build.gradle.kts`); a
+few source files are read for evidence, and nothing is installed, built or run.
+
+| Stack | Manifest evidence | Reported as | Packs that start from it |
+| --- | --- | --- | --- |
+| Fastify | `fastify` in `package.json` | `Fastify 5.1.0` | none yet for Fastify 5 (an upgrade pack for Fastify 4 is planned) |
+| Hono | `hono` in `package.json` | `Hono 4.6.0` | none yet |
+| Koa | `koa` in `package.json` | `Koa 2.15.0` | none yet for Koa 3 (an upgrade pack for Koa 2 is planned) |
+| Spring Boot (Maven) | `spring-boot-starter-parent` in `pom.xml` | `Spring Boot 3.4.0` | `spring-to-nestjs`, `spring-to-axum`, `spring-to-fastapi`, `spring-to-go`, `spring-to-ktor` |
+| Spring Boot (Gradle, Groovy or Kotlin) | `org.springframework.boot` plugin | `Spring Boot 3.3.5` | the same Spring packs |
+
+For a stack with no pack the card says "No estimate for this stack yet (detection and counts only)" and the next step is to request one.
+
+When one `package.json` lists several Node frameworks, NestJS replaces Express and Fastify when both are listed
+(its detector supersedes them). Among the rest the manifests give the same confidence, so the detector registry's order
+decides: Express, Fastify, Hono, Koa. The first is reported; the others are kept in the stack's `also` list (sorted by
+name). Source entry files do not change the order between Node frameworks.
+
 ## Limits (read before trusting a count)
 
 - A route is found by file layout or by reading a literal route table. Routes built in a loop, spread from another

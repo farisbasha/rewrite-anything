@@ -6,7 +6,15 @@ import { importBruno, parseBru } from '../../src/modes/api/corpus/bruno.js';
 import { loadCorpus } from '../../src/modes/api/corpus/load.js';
 import { importOpenApi } from '../../src/modes/api/corpus/openapi.js';
 import { importPostman, parseTestScript } from '../../src/modes/api/corpus/postman.js';
-import { generateProbes, leafPaths } from '../../src/modes/api/corpus/probes.js';
+import {
+  DEFAULT_PROBE_KINDS,
+  generateProbes,
+  leafPaths,
+  OPT_IN_PROBE_KINDS,
+  PROBE_KINDS,
+  probeKindWarnings,
+  UNICODE_SAMPLE,
+} from '../../src/modes/api/corpus/probes.js';
 import { stripBase } from '../../src/modes/api/corpus/shared.js';
 import type { CorpusRequest } from '../../src/modes/api/types.js';
 import { asVarValue, dig, findVars, substitute } from '../../src/modes/api/vars.js';
@@ -220,6 +228,89 @@ describe('probes', () => {
     assert.deepEqual(new Set(only.map((p) => p.probe?.kind)), new Set(['auth-missing']));
     assert.equal(new Set(probes.map((p) => p.id)).size, probes.length);
     assert.equal(probes.filter((p) => p.id === 'probe/unknown-route').length, 1);
+  });
+  it('keeps the whitespace-only and unicode kinds out of the default set', () => {
+    // the default set is exactly the kinds before the opt-in ones existed: committed reports keep their probes
+    assert.deepEqual(
+      [...DEFAULT_PROBE_KINDS],
+      [
+        'auth-missing',
+        'auth-garbage',
+        'auth-wrong-scheme',
+        'body-empty-object',
+        'body-null',
+        'body-bad-json',
+        'body-wrong-content-type',
+        'body-no-content-type',
+        'field-missing',
+        'field-null',
+        'field-wrong-type',
+        'field-empty-string',
+        'field-too-long',
+        'unknown-id',
+        'pagination',
+        'method-unsupported',
+        'media-type-unsupported',
+        'unknown-route',
+      ],
+    );
+    for (const k of OPT_IN_PROBE_KINDS) {
+      assert.ok(!DEFAULT_PROBE_KINDS.includes(k), k);
+      assert.ok(!probes.some((p) => p.probe?.kind === k), k);
+    }
+  });
+  it('generates whitespace-only and unicode probes for string fields when asked, not for numbers', () => {
+    const opt = generateProbes([reg], {
+      maxPerRequest: 100,
+      kinds: ['field-whitespace-only', 'field-unicode'],
+    });
+    const of = (kind: string) => opt.filter((p) => p.probe?.kind === kind);
+    assert.deepEqual(
+      of('field-whitespace-only').map((p) => p.probe?.detail),
+      ['user.email is only spaces', 'user.name is only spaces'],
+    );
+    assert.deepEqual(
+      of('field-unicode').map((p) => p.probe?.detail),
+      ['user.email is non-ASCII text', 'user.name is non-ASCII text'],
+    );
+    assert.equal(JSON.parse(of('field-whitespace-only')[0].body ?? '{}').user.email, '   ');
+    assert.deepEqual(JSON.parse(of('field-unicode')[1].body ?? '{}').user, {
+      email: 'a@b.c',
+      age: 3,
+      name: UNICODE_SAMPLE,
+    });
+    const outsideBmp = [...UNICODE_SAMPLE].some((c) => (c.codePointAt(0) ?? 0) > 0xffff);
+    assert.ok(outsideBmp, 'has a character outside the BMP');
+    assert.ok(!opt.some((p) => p.probe?.detail?.startsWith('user.age')));
+  });
+  it('caps the opt-in kinds with maxPerRequest like the other field probes', () => {
+    const opt = generateProbes([reg], {
+      maxPerRequest: 3,
+      kinds: ['field-whitespace-only', 'field-unicode'],
+    });
+    assert.equal(opt.filter((p) => p.probe?.of === 'auth/register').length, 3);
+  });
+  it('leaves no room for the opt-in kinds behind every default kind at the default cap, and warns about it', () => {
+    // an authenticated JSON POST: 3 auth + 5 body probes, then the field kinds round-robin; the opt-in ones come last
+    const all = generateProbes([reg], { maxPerRequest: 12, kinds: [...PROBE_KINDS] });
+    for (const k of OPT_IN_PROBE_KINDS) assert.ok(!all.some((p) => p.probe?.kind === k), k);
+    const w = probeKindWarnings([...PROBE_KINDS], all, 12);
+    assert.equal(w.length, 2);
+    assert.match(w[0], /"field-whitespace-only" produced no probe.*raise probes\.maxPerRequest/);
+    // a higher cap or a shorter list makes room
+    const roomy = generateProbes([reg], { maxPerRequest: 40, kinds: [...PROBE_KINDS] });
+    for (const k of OPT_IN_PROBE_KINDS)
+      assert.ok(
+        roomy.some((p) => p.probe?.kind === k),
+        k,
+      );
+    assert.deepEqual(probeKindWarnings([...PROBE_KINDS], roomy, 40), []);
+  });
+  it('warns about a kind name that does not exist, and says nothing without a kinds list', () => {
+    const w = probeKindWarnings(['field-missing', 'field-unicod'], [], 12);
+    assert.equal(w.length, 1);
+    assert.match(w[0], /"field-unicod" is not a probe kind/);
+    assert.deepEqual(probeKindWarnings(undefined, [], 12), []);
   });
   it('probes an endpoint once and finds leaf paths', () => {
     const twice = generateProbes([reg, { ...reg, id: 'auth/register-2' }], { maxPerRequest: 100 });

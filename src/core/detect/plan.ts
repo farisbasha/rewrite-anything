@@ -56,7 +56,8 @@ export const PACK_ALIASES: Record<string, string[]> = {
 // A detector feature that names a source a pack starts from: a Next.js app with API routes, a React app built with react-scripts,
 // a React app with class components, a React or Next.js app styled with styled-components, a React app with Redux, an Express 4
 // app (the in-place upgrade to Express 5), a Node server with Mongoose (its data layer to Prisma), with Sequelize (its data
-// layer to Drizzle) or with Prisma ORM 7 (the upgrade to Prisma 8).
+// layer to Drizzle), a Node server or NestJS app with TypeORM (its data layer to Prisma) or with Prisma ORM 7 (the upgrade to Prisma 8),
+// a Fastify 4 app (the in-place upgrade to Fastify 5), a Koa 2 app (the in-place upgrade to Koa 3).
 const FEATURE_ALIASES: Record<string, string> = {
   'api-routes': 'nextjs-api',
   'create-react-app': 'cra',
@@ -66,10 +67,17 @@ const FEATURE_ALIASES: Record<string, string> = {
   express4: 'express4',
   mongoose: 'mongoose',
   sequelize: 'sequelize',
+  typeorm: 'typeorm',
   prisma7: 'prisma7',
+  fastify4: 'fastify4',
+  koa2: 'koa2',
 };
 
 const LABELS: Record<string, string> = {
+  prisma: 'Prisma',
+  drizzle: 'Drizzle',
+  zustand: 'Zustand',
+  tailwind: 'Tailwind CSS',
   swiftui: 'SwiftUI (iOS)',
   'jetpack-compose': 'Jetpack Compose (Android)',
   expo: 'Expo (React Native)',
@@ -142,11 +150,23 @@ function targetsFor(s: Stack, packs: PackIndexEntry[]): PlanTarget[] {
   const rank = (to: string) => (pref.includes(norm(to)) ? pref.indexOf(norm(to)) : pref.length);
   // A bare React Native app moves to Expo first (the packs from Expo come after), whatever the pack's status.
   const bareToExpo = (to: string) => (s.features.includes('bare') && norm(to) === 'expo' ? 0 : 1);
+  // A pack picked by something the app clearly has (Prisma 7, Express 4, Mongoose, Redux, ...) comes before the packs that
+  // only share its framework: it is the specific move for this app, and the plain text shows the first few targets only.
+  // (`api-routes` is not one: other stacks carry it too, and its packs are a whole-backend move.)
+  const fromFeature = new Set(
+    s.features
+      .filter((f) => f !== 'api-routes')
+      .map((f) => FEATURE_ALIASES[f])
+      .filter((x): x is string => !!x),
+  );
+  const specific = (from: string) =>
+    fromFeature.has(from) && !(PACK_ALIASES[s.frameworkId] ?? [s.frameworkId]).includes(from) ? 0 : 1;
   const matched = packs
     .filter((p) => sources.has(p.from.framework))
     .sort(
       (a, b) =>
         bareToExpo(a.to.framework) - bareToExpo(b.to.framework) ||
+        specific(a.from.framework) - specific(b.from.framework) ||
         Number(b.status === 'verified' || b.status === 'stable') -
           Number(a.status === 'verified' || a.status === 'stable') ||
         Number(b.shipped) - Number(a.shipped) ||
@@ -156,7 +176,8 @@ function targetsFor(s: Stack, packs: PackIndexEntry[]): PlanTarget[] {
   for (const p of matched) {
     const to = norm(p.to.framework);
     const mode = p.from.framework === 'nextjs-api' ? 'api' : modeOf(s, to, p.mode);
-    const key = `${to}:${mode}`;
+    // Two specific moves to the same target (Mongoose to Prisma and Prisma 7 to 8) are different moves: keep both.
+    const key = specific(p.from.framework) ? `${to}:${mode}` : `${p.from.framework}>${to}:${mode}`;
     if (seen.has(key)) continue;
     seen.add(key);
     out.push({
@@ -259,16 +280,21 @@ export function buildPlan(
   return { stacks, next };
 }
 
+/** Targets printed per project in the text plan; the rest are counted, and `--json` has them all. */
+const SHOWN_TARGETS = 6;
+
 /** Human-readable plan, appended to `rwa detect`. */
 export function renderPlan(p: DetectPlan): string {
   const out: string[] = ['Plan'];
   for (const s of p.stacks) {
     if (!s.targets.length && !s.notes.length) continue;
     out.push(`  ${s.dir === '.' ? '(root)' : s.dir} (${s.framework})`);
-    for (const t of s.targets.slice(0, 6))
+    for (const t of s.targets.slice(0, SHOWN_TARGETS))
       out.push(
         `    -> ${t.label} [${t.mode}]${t.pack ? `  pack ${t.pack.id} (${t.pack.status})` : '  no pack yet'}${t.autoConfig ? '' : '  (config by hand)'}`,
       );
+    if (s.targets.length > SHOWN_TARGETS)
+      out.push(`    +${s.targets.length - SHOWN_TARGETS} more: rwa detect --json lists every target`);
     for (const n of s.notes) out.push(`    note: ${n}`);
     if (s.next.length) {
       out.push('    next:');

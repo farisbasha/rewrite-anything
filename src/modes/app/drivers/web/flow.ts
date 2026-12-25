@@ -3,16 +3,28 @@ import path from 'node:path';
 
 import type { ElementTree } from '../../structural/types.js';
 import {
+  CHANGE_QUIET_MS,
+  CHANGES_DIR,
   DEFAULT_DETERMINISM,
   type Determinism,
   type DeviceProfile,
+  MAX_HELD_EXTENSION_MS,
   PROFILES,
   serveStatic,
   WebSession,
 } from './capture.js';
 
-/** One action in a state's script. Every state starts from a fresh page load, so states never depend on each other. */
-export type FlowAction =
+/**
+ * One action in a state's script. Every state starts from a fresh page load, so states never depend on each other.
+ *
+ * `changes: true` on any action also captures each state the page settles in while that action runs (a toast shown, a spinner gone, a
+ * list updated), not only where it ends: `<out>/changes/<state>.<n>.png` and `.tree.json`, numbered in order across the state. A
+ * change counts when the DOM changed, then stayed still for two frames and 50 ms, and the page looks different from the last one
+ * captured; the page's short timeouts are held while it is captured. The state the action ends in is not repeated there.
+ */
+export type FlowAction = FlowStep & { changes?: boolean };
+
+type FlowStep =
   | { tap: string; nth?: number }
   /** Clicks the first visible element the CSS selector finds: for a control with no text (an icon button) or a `div` with a handler. */
   | { click: string }
@@ -35,6 +47,8 @@ export type FlowAction =
   | { select: { selector: string; value: string } };
 
 const ACTION_KEYS = ['tap', 'click', 'type', 'goto', 'wait', 'keys', 'press', 'select', 'scroll', 'blur'];
+/** Keys an action may carry next to its one action key. */
+const ACTION_OPTIONS = ['nth', 'selector', 'changes'];
 
 export const PAGE_SCHEMA = 'rwa.web-page.v0';
 
@@ -61,6 +75,12 @@ export interface Flow {
    * two captures with a running clock: the noise floor shows it.
    */
   clock?: 'frozen' | 'running';
+  /**
+   * `no-wait`: a capture does not wait for the page's own short timeouts (a toast that removes itself after 4 s is captured while
+   * it shows). Default `wait`. Only for a flow whose two sides are both web pages captured by this driver: a native capture cannot
+   * be taken inside such a timer.
+   */
+  timeouts?: 'wait' | 'no-wait';
   states: FlowState[];
 }
 
@@ -78,12 +98,29 @@ export function loadFlow(file: string): Flow {
         throw new Error(
           `${file}: state "${s.name}": every action needs exactly one of ${ACTION_KEYS.join(', ')}, got ${JSON.stringify(a)}`,
         );
+      // a misspelt option ("change") would be ignored the same way
+      const unknown = Object.keys(a).filter((k) => !ACTION_KEYS.includes(k) && !ACTION_OPTIONS.includes(k));
+      if (unknown.length)
+        throw new Error(
+          `${file}: state "${s.name}": unknown key ${unknown.map((k) => JSON.stringify(k)).join(', ')} in action ${JSON.stringify(a)} (an action takes one of ${ACTION_KEYS.join(', ')}, and ${ACTION_OPTIONS.join(', ')})`,
+        );
+      if (a.changes !== undefined && typeof a.changes !== 'boolean')
+        throw new Error(
+          `${file}: state "${s.name}": "changes" must be true or false, got ${JSON.stringify(a.changes)}`,
+        );
+      // the changes are captured while the page's short timeouts are held; with no-wait they are not tracked at all
+      if (a.changes && flow.timeouts === 'no-wait')
+        throw new Error(
+          `${file}: state "${s.name}": "changes" needs "timeouts": "wait" (the default); with "no-wait" the capture is taken inside the timeouts already`,
+        );
     }
   }
   if (flow.now !== undefined && Number.isNaN(Date.parse(flow.now)))
     throw new Error(`${file}: "now" must be an ISO date, got "${flow.now}"`);
   if (flow.clock !== undefined && flow.clock !== 'frozen' && flow.clock !== 'running')
     throw new Error(`${file}: "clock" must be "frozen" or "running", got ${JSON.stringify(flow.clock)}`);
+  if (flow.timeouts !== undefined && flow.timeouts !== 'wait' && flow.timeouts !== 'no-wait')
+    throw new Error(`${file}: "timeouts" must be "wait" or "no-wait", got ${JSON.stringify(flow.timeouts)}`);
   return flow;
 }
 
@@ -122,24 +159,39 @@ export const VUE3_FROZEN_CLOCK_WARNING =
 export async function captureFlow(o: CaptureFlowOptions): Promise<Record<string, ElementTree>> {
   const profile = o.profile ?? PROFILES[o.device ?? 'galaxy-a22-5g'];
   if (!profile) throw new Error(`unknown device "${o.device}". Known: ${Object.keys(PROFILES).join(', ')}`);
-  const served = /^https?:\/\//.test(o.target) ? null : await serveStatic(o.target);
-  const base = (served?.url ?? o.target).replace(/\/$/, '');
   const trees: Record<string, ElementTree> = {};
-  const determinism =
-    o.determinism === undefined && (o.flow.now || o.flow.clock)
+  const fromFlow =
+    o.determinism === undefined && (o.flow.now || o.flow.clock || o.flow.timeouts)
       ? {
           ...DEFAULT_DETERMINISM,
           ...(o.flow.now ? { now: new Date(o.flow.now).toISOString() } : {}),
           ...(o.flow.clock ? { clock: o.flow.clock } : {}),
+          ...(o.flow.timeouts ? { timeouts: o.flow.timeouts } : {}),
         }
       : o.determinism;
+  // `changes` pauses the page's timers while it captures: that needs the shim, with the page's timeouts waited for
+  const usesChanges = o.flow.states.some((s) => (s.actions ?? []).some((a) => a.changes));
+  if (usesChanges && (fromFlow === false || fromFlow?.timeouts === 'no-wait'))
+    throw new Error(
+      fromFlow === false
+        ? 'a flow with "changes" on an action needs the deterministic page (no --no-deterministic): the page\'s timers are paused while a change is captured'
+        : 'a flow with "changes" on an action needs "timeouts": "wait" (the default)',
+    );
+  const determinism: Determinism | false | undefined = usesChanges
+    ? { ...(fromFlow || DEFAULT_DETERMINISM), pauseTimers: true }
+    : fromFlow;
+  const served = /^https?:\/\//.test(o.target) ? null : await serveStatic(o.target);
+  const base = (served?.url ?? o.target).replace(/\/$/, '');
   const frozen = determinism !== false && determinism?.clock !== 'running';
+  const changesDir = path.join(o.outDir, CHANGES_DIR);
   let warnedVue3 = false;
   try {
     for (const state of o.flow.states) {
       // an earlier capture of this state must not stand in for one that fails now
       for (const ext of ['png', 'tree.json', 'failed.json'])
         fs.rmSync(path.join(o.outDir, `${state.name}.${ext}`), { force: true });
+      removeChanges(changesDir, state.name);
+      let changes = 0;
       const userDataDir = o.userDataRoot ? fs.mkdtempSync(path.join(o.userDataRoot, 'chrome-')) : undefined;
       const s = await WebSession.open({ profile, determinism, userDataDir });
       try {
@@ -149,6 +201,7 @@ export async function captureFlow(o: CaptureFlowOptions): Promise<Record<string,
             warnedVue3 = true;
             (o.warn ?? ((m) => console.error(`warning: ${m}`)))(VUE3_FROZEN_CLOCK_WARNING);
           }
+          if (a.changes) await s.watchChanges(changesDir, state.name, changes);
           if ('tap' in a) await s.tapText(a.tap, a.nth ?? 0);
           else if ('click' in a) await s.clickSelector(a.click);
           else if ('type' in a) await s.type(a.type.selector, a.type.text);
@@ -160,6 +213,18 @@ export async function captureFlow(o: CaptureFlowOptions): Promise<Record<string,
           else if ('press' in a) await s.press(a.press, a.selector);
           else if ('select' in a) await s.select(a.select.selector, a.select.value);
           else throw new Error(`unknown action ${JSON.stringify(a)}`);
+          if (a.changes) {
+            const r = await s.stopChanges();
+            changes = r.last;
+            if (r.capped)
+              (o.warn ?? ((m) => console.error(`warning: ${m}`)))(
+                `state "${state.name}": the wait after an action with "changes" used its whole ${MAX_HELD_EXTENSION_MS / 1000} s extension for paused timers, so the page may have changed further after the last change captured`,
+              );
+            if (r.neverSettled)
+              (o.warn ?? ((m) => console.error(`warning: ${m}`)))(
+                `state "${state.name}": the page changed during an action with "changes" but never stayed still for two frames and ${CHANGE_QUIET_MS} ms (something redraws on every frame), so no change was captured`,
+              );
+          }
         }
         trees[state.name] = await s.capture(path.join(o.outDir, state.name));
         if (o.console)
@@ -170,6 +235,8 @@ export async function captureFlow(o: CaptureFlowOptions): Promise<Record<string,
         if (o.noJs) await s.captureWithoutJs(path.join(o.outDir, 'no-js', state.name));
       } catch (e) {
         const error = e instanceof Error ? e : new Error(String(e));
+        // a state that was not reached has no changes either: half a sequence would be compared as if it were all of it
+        removeChanges(changesDir, state.name);
         if (!o.onFailed) throw error;
         fs.mkdirSync(o.outDir, { recursive: true });
         fs.writeFileSync(
@@ -187,4 +254,13 @@ export async function captureFlow(o: CaptureFlowOptions): Promise<Record<string,
     await served?.close();
   }
   return trees;
+}
+
+/** Removes `<dir>/<state>.<n>.png` and `.tree.json`: the changes an earlier capture of this state wrote. */
+function removeChanges(dir: string, state: string): void {
+  if (!fs.existsSync(dir)) return;
+  const prefix = `${state}.`;
+  for (const f of fs.readdirSync(dir))
+    if (f.startsWith(prefix) && /^\d+\.(png|png\.part|tree\.json)$/.test(f.slice(prefix.length)))
+      fs.rmSync(path.join(dir, f), { force: true });
 }

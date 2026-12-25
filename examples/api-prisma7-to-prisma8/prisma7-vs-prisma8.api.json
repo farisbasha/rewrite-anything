@@ -1,0 +1,783 @@
+{
+  "title": "prisma-examples orm/express: Prisma ORM 7 to Prisma 8",
+  "outDir": "results",
+  "old": {
+    "name": "prisma7",
+    "baseUrl": "http://127.0.0.1:${RWA_RIG_PORT_OLD:-18411}",
+    "reset": "${PAIR_DIR}/rig/rig.sh reset old >/dev/null",
+    "ready": {
+      "path": "/users",
+      "timeoutMs": 180000
+    }
+  },
+  "new": {
+    "name": "prisma8",
+    "baseUrl": "http://127.0.0.1:${RWA_RIG_PORT_NEW:-18412}",
+    "reset": "${PAIR_DIR}/rig/rig.sh reset new >/dev/null",
+    "ready": {
+      "path": "/users",
+      "timeoutMs": 180000
+    }
+  },
+  "corpus": [
+    {
+      "kind": "requests",
+      "requests": [
+        {
+          "id": "users/01-list-seeded",
+          "area": "users",
+          "method": "GET",
+          "path": "/users",
+          "expectStatus": 200
+        },
+        {
+          "id": "users/02-signup-ann",
+          "area": "users",
+          "method": "POST",
+          "path": "/signup",
+          "json": {
+            "name": "Ann {{uid}}",
+            "email": "ann{{uid}}@example.com"
+          },
+          "expectStatus": 200,
+          "captures": [
+            {
+              "var": "ann_id",
+              "from": "body.id"
+            }
+          ]
+        },
+        {
+          "id": "users/03-signup-bob-with-posts",
+          "area": "users",
+          "method": "POST",
+          "path": "/signup",
+          "json": {
+            "name": "Bob {{uid}}",
+            "email": "bob{{uid}}@example.com",
+            "posts": [
+              {
+                "title": "Bob draft one {{uid}}",
+                "content": "First words"
+              },
+              {
+                "title": "Bob draft two {{uid}}"
+              }
+            ]
+          },
+          "expectStatus": 200,
+          "captures": [
+            {
+              "var": "bob_id",
+              "from": "body.id"
+            }
+          ]
+        },
+        {
+          "id": "users/04-signup-without-name",
+          "area": "users",
+          "method": "POST",
+          "path": "/signup",
+          "json": {
+            "email": "noname{{uid}}@example.com"
+          }
+        },
+        {
+          "id": "users/05-signup-duplicate-email",
+          "area": "users",
+          "method": "POST",
+          "path": "/signup",
+          "json": {
+            "name": "Ann again",
+            "email": "ann{{uid}}@example.com"
+          }
+        },
+        {
+          "id": "users/06-signup-without-email",
+          "area": "users",
+          "method": "POST",
+          "path": "/signup",
+          "json": {
+            "name": "Nobody {{uid}}"
+          }
+        },
+        {
+          "id": "users/07-signup-empty-object",
+          "area": "users",
+          "method": "POST",
+          "path": "/signup",
+          "json": {}
+        },
+        {
+          "id": "users/08-signup-no-body",
+          "area": "users",
+          "method": "POST",
+          "path": "/signup"
+        },
+        {
+          "id": "users/09-signup-posts-not-a-list",
+          "area": "users",
+          "method": "POST",
+          "path": "/signup",
+          "json": {
+            "name": "Cy",
+            "email": "cy{{uid}}@example.com",
+            "posts": "none"
+          }
+        },
+        {
+          "id": "users/10-signup-post-extra-fields",
+          "area": "users",
+          "method": "POST",
+          "path": "/signup",
+          "json": {
+            "name": "Dee {{uid}}",
+            "email": "dee{{uid}}@example.com",
+            "posts": [
+              {
+                "title": "Dee published? {{uid}}",
+                "content": "c",
+                "published": true,
+                "viewCount": 9
+              }
+            ]
+          },
+          "captures": [
+            {
+              "var": "dee_id",
+              "from": "body.id"
+            }
+          ]
+        },
+        {
+          "id": "users/11-signup-email-number",
+          "area": "users",
+          "method": "POST",
+          "path": "/signup",
+          "json": {
+            "name": "Num",
+            "email": 12345
+          }
+        },
+        {
+          "id": "users/12-signup-name-null",
+          "area": "users",
+          "method": "POST",
+          "path": "/signup",
+          "json": {
+            "name": null,
+            "email": "nul{{uid}}@example.com"
+          }
+        },
+        {
+          "id": "users/13-signup-empty-posts",
+          "area": "users",
+          "method": "POST",
+          "path": "/signup",
+          "json": {
+            "name": "Eve {{uid}}",
+            "email": "eve{{uid}}@example.com",
+            "posts": []
+          }
+        },
+        {
+          "id": "users/14-signup-post-without-title",
+          "area": "users",
+          "method": "POST",
+          "path": "/signup",
+          "json": {
+            "name": "Fay",
+            "email": "fay{{uid}}@example.com",
+            "posts": [
+              {
+                "content": "no title"
+              }
+            ]
+          }
+        },
+        {
+          "id": "users/15-list-after",
+          "area": "users",
+          "method": "GET",
+          "path": "/users",
+          "expectStatus": 200
+        },
+        {
+          "id": "posts/01-create",
+          "area": "posts",
+          "method": "POST",
+          "path": "/post",
+          "json": {
+            "title": "Ann writes {{uid}}",
+            "content": "Hello from Ann",
+            "authorEmail": "ann{{uid}}@example.com"
+          },
+          "expectStatus": 200,
+          "captures": [
+            {
+              "var": "pid",
+              "from": "body.id"
+            }
+          ]
+        },
+        {
+          "id": "posts/02-create-unknown-author",
+          "area": "posts",
+          "method": "POST",
+          "path": "/post",
+          "json": {
+            "title": "Orphan {{uid}}",
+            "content": "x",
+            "authorEmail": "ghost{{uid}}@example.com"
+          }
+        },
+        {
+          "id": "posts/03-create-without-author",
+          "area": "posts",
+          "method": "POST",
+          "path": "/post",
+          "json": {
+            "title": "No author {{uid}}",
+            "content": "x"
+          }
+        },
+        {
+          "id": "posts/04-create-without-title",
+          "area": "posts",
+          "method": "POST",
+          "path": "/post",
+          "json": {
+            "content": "x",
+            "authorEmail": "ann{{uid}}@example.com"
+          }
+        },
+        {
+          "id": "posts/05-create-without-content",
+          "area": "posts",
+          "method": "POST",
+          "path": "/post",
+          "json": {
+            "title": "Ann short {{uid}}",
+            "authorEmail": "ann{{uid}}@example.com"
+          },
+          "captures": [
+            {
+              "var": "pid2",
+              "from": "body.id"
+            }
+          ]
+        },
+        {
+          "id": "posts/06-create-content-null",
+          "area": "posts",
+          "method": "POST",
+          "path": "/post",
+          "json": {
+            "title": "Ann null {{uid}}",
+            "content": null,
+            "authorEmail": "ann{{uid}}@example.com"
+          }
+        },
+        {
+          "id": "posts/07-create-title-number",
+          "area": "posts",
+          "method": "POST",
+          "path": "/post",
+          "json": {
+            "title": 42,
+            "authorEmail": "ann{{uid}}@example.com"
+          }
+        },
+        {
+          "id": "posts/08-read",
+          "area": "posts",
+          "method": "GET",
+          "path": "/post/{{pid}}",
+          "expectStatus": 200
+        },
+        {
+          "id": "posts/09-read-seeded",
+          "area": "posts",
+          "method": "GET",
+          "path": "/post/1",
+          "expectStatus": 200
+        },
+        {
+          "id": "posts/10-read-unknown",
+          "area": "posts",
+          "method": "GET",
+          "path": "/post/999999"
+        },
+        {
+          "id": "posts/11-read-not-a-number",
+          "area": "posts",
+          "method": "GET",
+          "path": "/post/abc"
+        },
+        {
+          "id": "posts/12-read-negative",
+          "area": "posts",
+          "method": "GET",
+          "path": "/post/-1"
+        },
+        {
+          "id": "posts/13-read-fraction",
+          "area": "posts",
+          "method": "GET",
+          "path": "/post/1.5"
+        },
+        {
+          "id": "posts/14-read-zero",
+          "area": "posts",
+          "method": "GET",
+          "path": "/post/0"
+        },
+        {
+          "id": "posts/15-read-too-big",
+          "area": "posts",
+          "method": "GET",
+          "path": "/post/99999999999"
+        },
+        {
+          "id": "views/01-first",
+          "area": "views",
+          "method": "PUT",
+          "path": "/post/{{pid}}/views"
+        },
+        {
+          "id": "views/02-second",
+          "area": "views",
+          "method": "PUT",
+          "path": "/post/{{pid}}/views"
+        },
+        {
+          "id": "views/03-seeded",
+          "area": "views",
+          "method": "PUT",
+          "path": "/post/2/views"
+        },
+        {
+          "id": "views/04-unknown",
+          "area": "views",
+          "method": "PUT",
+          "path": "/post/999999/views"
+        },
+        {
+          "id": "views/05-not-a-number",
+          "area": "views",
+          "method": "PUT",
+          "path": "/post/abc/views"
+        },
+        {
+          "id": "views/06-read-back",
+          "area": "views",
+          "method": "GET",
+          "path": "/post/{{pid}}"
+        },
+        {
+          "id": "publish/01-publish",
+          "area": "publish",
+          "method": "PUT",
+          "path": "/publish/{{pid}}"
+        },
+        {
+          "id": "publish/02-unpublish",
+          "area": "publish",
+          "method": "PUT",
+          "path": "/publish/{{pid}}"
+        },
+        {
+          "id": "publish/03-publish-again",
+          "area": "publish",
+          "method": "PUT",
+          "path": "/publish/{{pid}}"
+        },
+        {
+          "id": "publish/04-seeded-draft",
+          "area": "publish",
+          "method": "PUT",
+          "path": "/publish/4"
+        },
+        {
+          "id": "publish/05-unknown",
+          "area": "publish",
+          "method": "PUT",
+          "path": "/publish/999999"
+        },
+        {
+          "id": "publish/06-zero",
+          "area": "publish",
+          "method": "PUT",
+          "path": "/publish/0"
+        },
+        {
+          "id": "publish/07-not-a-number",
+          "area": "publish",
+          "method": "PUT",
+          "path": "/publish/abc"
+        },
+        {
+          "id": "publish/08-negative",
+          "area": "publish",
+          "method": "PUT",
+          "path": "/publish/-1"
+        },
+        {
+          "id": "drafts/01-seeded-author",
+          "area": "drafts",
+          "method": "GET",
+          "path": "/user/3/drafts"
+        },
+        {
+          "id": "drafts/02-bob",
+          "area": "drafts",
+          "method": "GET",
+          "path": "/user/{{bob_id}}/drafts"
+        },
+        {
+          "id": "drafts/03-none",
+          "area": "drafts",
+          "method": "GET",
+          "path": "/user/1/drafts"
+        },
+        {
+          "id": "drafts/04-ann",
+          "area": "drafts",
+          "method": "GET",
+          "path": "/user/{{ann_id}}/drafts"
+        },
+        {
+          "id": "drafts/05-unknown-user",
+          "area": "drafts",
+          "method": "GET",
+          "path": "/user/999999/drafts"
+        },
+        {
+          "id": "drafts/06-not-a-number",
+          "area": "drafts",
+          "method": "GET",
+          "path": "/user/abc/drafts"
+        },
+        {
+          "id": "drafts/07-dee",
+          "area": "drafts",
+          "method": "GET",
+          "path": "/user/{{dee_id}}/drafts"
+        },
+        {
+          "id": "feed/01-all",
+          "area": "feed",
+          "method": "GET",
+          "path": "/feed"
+        },
+        {
+          "id": "feed/02-search-title",
+          "area": "feed",
+          "method": "GET",
+          "path": "/feed?searchString=Prisma"
+        },
+        {
+          "id": "feed/03-search-lower-case",
+          "area": "feed",
+          "method": "GET",
+          "path": "/feed?searchString=prisma"
+        },
+        {
+          "id": "feed/04-search-content",
+          "area": "feed",
+          "method": "GET",
+          "path": "/feed?searchString=discord"
+        },
+        {
+          "id": "feed/05-search-percent",
+          "area": "feed",
+          "method": "GET",
+          "path": "/feed?searchString=%25"
+        },
+        {
+          "id": "feed/06-search-underscore",
+          "area": "feed",
+          "method": "GET",
+          "path": "/feed?searchString=_"
+        },
+        {
+          "id": "feed/07-search-empty",
+          "area": "feed",
+          "method": "GET",
+          "path": "/feed?searchString="
+        },
+        {
+          "id": "feed/08-search-ann",
+          "area": "feed",
+          "method": "GET",
+          "path": "/feed?searchString=Ann"
+        },
+        {
+          "id": "feed/09-search-backslash",
+          "area": "feed",
+          "method": "GET",
+          "path": "/feed?searchString=%5C"
+        },
+        {
+          "id": "feed/10-take",
+          "area": "feed",
+          "method": "GET",
+          "path": "/feed?take=2"
+        },
+        {
+          "id": "feed/11-take-skip",
+          "area": "feed",
+          "method": "GET",
+          "path": "/feed?take=2&skip=1"
+        },
+        {
+          "id": "feed/12-skip",
+          "area": "feed",
+          "method": "GET",
+          "path": "/feed?skip=1"
+        },
+        {
+          "id": "feed/13-take-zero",
+          "area": "feed",
+          "method": "GET",
+          "path": "/feed?take=0"
+        },
+        {
+          "id": "feed/14-take-negative",
+          "area": "feed",
+          "method": "GET",
+          "path": "/feed?take=-1"
+        },
+        {
+          "id": "feed/15-take-not-a-number",
+          "area": "feed",
+          "method": "GET",
+          "path": "/feed?take=abc"
+        },
+        {
+          "id": "feed/16-take-fraction",
+          "area": "feed",
+          "method": "GET",
+          "path": "/feed?take=1.5"
+        },
+        {
+          "id": "feed/17-skip-negative",
+          "area": "feed",
+          "method": "GET",
+          "path": "/feed?skip=-1"
+        },
+        {
+          "id": "feed/18-order-asc",
+          "area": "feed",
+          "method": "GET",
+          "path": "/feed?orderBy=asc"
+        },
+        {
+          "id": "feed/19-order-desc",
+          "area": "feed",
+          "method": "GET",
+          "path": "/feed?orderBy=desc"
+        },
+        {
+          "id": "feed/20-order-bogus",
+          "area": "feed",
+          "method": "GET",
+          "path": "/feed?orderBy=bogus"
+        },
+        {
+          "id": "feed/21-order-empty",
+          "area": "feed",
+          "method": "GET",
+          "path": "/feed?orderBy="
+        },
+        {
+          "id": "feed/22-combined",
+          "area": "feed",
+          "method": "GET",
+          "path": "/feed?searchString=Prisma&orderBy=desc&take=2"
+        },
+        {
+          "id": "feed/23-search-list",
+          "area": "feed",
+          "method": "GET",
+          "path": "/feed?searchString[]=a"
+        },
+        {
+          "id": "feed/24-take-twice",
+          "area": "feed",
+          "method": "GET",
+          "path": "/feed?take=2&take=3"
+        },
+        {
+          "id": "delete/01-delete",
+          "area": "delete",
+          "method": "DELETE",
+          "path": "/post/{{pid}}"
+        },
+        {
+          "id": "delete/02-delete-again",
+          "area": "delete",
+          "method": "DELETE",
+          "path": "/post/{{pid}}"
+        },
+        {
+          "id": "delete/03-read-deleted",
+          "area": "delete",
+          "method": "GET",
+          "path": "/post/{{pid}}"
+        },
+        {
+          "id": "delete/04-unknown",
+          "area": "delete",
+          "method": "DELETE",
+          "path": "/post/999999"
+        },
+        {
+          "id": "delete/05-not-a-number",
+          "area": "delete",
+          "method": "DELETE",
+          "path": "/post/abc"
+        },
+        {
+          "id": "delete/06-seeded",
+          "area": "delete",
+          "method": "DELETE",
+          "path": "/post/3"
+        },
+        {
+          "id": "delete/07-feed-after",
+          "area": "delete",
+          "method": "GET",
+          "path": "/feed"
+        },
+        {
+          "id": "delete/08-users-after",
+          "area": "delete",
+          "method": "GET",
+          "path": "/users"
+        },
+        {
+          "id": "protocol/01-unknown-route",
+          "area": "protocol",
+          "method": "GET",
+          "path": "/nope"
+        },
+        {
+          "id": "protocol/02-malformed-json",
+          "area": "protocol",
+          "method": "POST",
+          "path": "/signup",
+          "body": "{\"email\": ",
+          "contentType": "application/json"
+        },
+        {
+          "id": "protocol/03-text-body",
+          "area": "protocol",
+          "method": "POST",
+          "path": "/signup",
+          "body": "email=x@example.com",
+          "contentType": "text/plain"
+        },
+        {
+          "id": "protocol/04-head",
+          "area": "protocol",
+          "method": "HEAD",
+          "path": "/users"
+        },
+        {
+          "id": "protocol/05-options",
+          "area": "protocol",
+          "method": "OPTIONS",
+          "path": "/users"
+        },
+        {
+          "id": "protocol/06-trailing-slash",
+          "area": "protocol",
+          "method": "GET",
+          "path": "/users/"
+        },
+        {
+          "id": "protocol/07-wrong-method",
+          "area": "protocol",
+          "method": "PATCH",
+          "path": "/post/1"
+        },
+        {
+          "id": "protocol/08-upper-case-path",
+          "area": "protocol",
+          "method": "GET",
+          "path": "/USERS"
+        }
+      ]
+    }
+  ],
+  "probes": {
+    "maxPerRequest": 8
+  },
+  "matrix": {
+    "enabled": true,
+    "isolatedWrites": true
+  },
+  "db": {
+    "logical": {
+      "users": {
+        "key": [
+          "email"
+        ]
+      },
+      "posts": {
+        "key": [
+          "title",
+          "author"
+        ]
+      },
+      "schema_columns": {
+        "key": [
+          "table",
+          "column"
+        ]
+      },
+      "schema_indexes": {
+        "key": [
+          "indexname"
+        ]
+      },
+      "schema_constraints": {
+        "key": [
+          "conname"
+        ]
+      }
+    },
+    "old": {
+      "connection": {
+        "kind": "command",
+        "command": "${PAIR_DIR}/rig/sqlq-pg.sh old"
+      },
+      "tables": {
+        "users": "select email, name, (select count(*) from \"Post\" p where p.\"authorId\" = u.id)::text as posts from \"User\" u",
+        "posts": "select p.title, u.email as author, p.content, p.published::text as published, p.\"viewCount\"::text as \"viewCount\", (p.\"updatedAt\" = p.\"createdAt\")::text as updated_equals_created, (p.\"updatedAt\" > p.\"createdAt\")::text as updated_after_created, (date_trunc('milliseconds', p.\"updatedAt\") = p.\"updatedAt\" and date_trunc('milliseconds', p.\"createdAt\") = p.\"createdAt\")::text as millisecond_precision, (p.\"createdAt\" > now() - interval '1 hour' and p.\"updatedAt\" <= now())::text as times_plausible from \"Post\" p left join \"User\" u on u.id = p.\"authorId\"",
+        "schema_columns": "select table_name as \"table\", column_name as \"column\", data_type, is_nullable, coalesce(column_default, '') as column_default, coalesce(datetime_precision::text, '') as datetime_precision from information_schema.columns where table_schema = 'public' and table_name in ('User', 'Post')",
+        "schema_indexes": "select indexname, indexdef from pg_indexes where schemaname = 'public' and tablename in ('User', 'Post')",
+        "schema_constraints": "select conname, pg_get_constraintdef(c.oid) as def from pg_constraint c join pg_class t on t.oid = c.conrelid join pg_namespace n on n.oid = t.relnamespace where n.nspname = 'public' and t.relname in ('User', 'Post')"
+      }
+    },
+    "new": {
+      "connection": {
+        "kind": "command",
+        "command": "${PAIR_DIR}/rig/sqlq-pg.sh new"
+      },
+      "tables": {
+        "users": "select email, name, (select count(*) from \"Post\" p where p.\"authorId\" = u.id)::text as posts from \"User\" u",
+        "posts": "select p.title, u.email as author, p.content, p.published::text as published, p.\"viewCount\"::text as \"viewCount\", (p.\"updatedAt\" = p.\"createdAt\")::text as updated_equals_created, (p.\"updatedAt\" > p.\"createdAt\")::text as updated_after_created, (date_trunc('milliseconds', p.\"updatedAt\") = p.\"updatedAt\" and date_trunc('milliseconds', p.\"createdAt\") = p.\"createdAt\")::text as millisecond_precision, (p.\"createdAt\" > now() - interval '1 hour' and p.\"updatedAt\" <= now())::text as times_plausible from \"Post\" p left join \"User\" u on u.id = p.\"authorId\"",
+        "schema_columns": "select table_name as \"table\", column_name as \"column\", data_type, is_nullable, coalesce(column_default, '') as column_default, coalesce(datetime_precision::text, '') as datetime_precision from information_schema.columns where table_schema = 'public' and table_name in ('User', 'Post')",
+        "schema_indexes": "select indexname, indexdef from pg_indexes where schemaname = 'public' and tablename in ('User', 'Post')",
+        "schema_constraints": "select conname, pg_get_constraintdef(c.oid) as def from pg_constraint c join pg_class t on t.oid = c.conrelid join pg_namespace n on n.oid = t.relnamespace where n.nspname = 'public' and t.relname in ('User', 'Post')"
+      }
+    }
+  },
+  "noiseRuns": 1,
+  "timeoutMs": 20000,
+  "determinism": {
+    "runId": "r1"
+  }
+}

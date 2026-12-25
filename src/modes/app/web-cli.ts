@@ -17,8 +17,7 @@ import { inkRects, sampleStyles, type TextBoxMode, textBoxMode } from './structu
 import type { ElementTree } from './structural/types.js';
 import {
   loadBudgetOverride,
-  measurePixelNoise,
-  measurePixelNoiseLocal,
+  measurePixelNoiseAll,
   type PixelBudget,
   resolvePixelBudget,
 } from './web-budget.js';
@@ -40,6 +39,8 @@ Flow file: { "start": "/", "states": [ { "name": "home" }, { "name": "daily", "a
 Actions: { "tap": "<text>" } | { "click": "<css>" } | { "type": { "selector": "<css>", "text": "<s>" } } | { "goto": "/path" } | { "wait": <ms> }
   | { "keys": { "selector": "<css>", "text": "<s>" } } (real keystrokes) | { "press": "Enter", "selector": "<css>" } | { "select": { "selector": "<css>", "value": "<v>" } }
   | { "scroll": <dp from the top> } | { "blur": true }
+  "changes": true on any action also captures each state the page settles in during it (toast shown, spinner gone), into
+  changes/<state>.<n>.png + .tree.json; compare them with rwa web compare <orig>/changes <port>/changes (no --flow)
 A state that cannot be reached is reported and the others are still captured (exit code 1); a comparison then fails it.
 
   rwa web compare <original-dir> <port-dir> --pixel [--noise <dirA>,<dirB>]... [--device <profile>] [--flow <flow.json>] [--state a,b] [--out <file>] [--diff-dir <dir>]
@@ -388,8 +389,10 @@ function pixelCommand(refDir: string, candDir: string, flags: CompareFlags): num
     const noiseDiffPx: number[] = [];
     const noiseLocalInkMatch: number[] = [];
     for (const [a, b] of pairs) {
-      noiseDiffPx.push(...measurePixelNoise(a, b, device));
-      noiseLocalInkMatch.push(...measurePixelNoiseLocal(a, b, device));
+      // one comparison per state gives both numbers (it used to run twice)
+      const noise = measurePixelNoiseAll(a, b, device);
+      noiseDiffPx.push(...noise.diffPx);
+      noiseLocalInkMatch.push(...noise.localInkMatch);
     }
     const override =
       flags['max-diff-px'] !== undefined

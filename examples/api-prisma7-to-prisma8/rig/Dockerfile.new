@@ -1,0 +1,11 @@
+# The port. Built from the port directory (port/); this Dockerfile always comes from the judge checkout.
+# RWA_FRESH=1 (build arg FRESH=1): the fresh re-proof resolves the newest versions the ranges allow.
+FROM mirror.gcr.io/library/node:22
+ARG FRESH=0
+WORKDIR /app
+COPY package.json package-lock.json* ./
+RUN if [ "$FRESH" = 1 ] || [ ! -f package-lock.json ]; then rm -f package-lock.json; npm install --no-audit --no-fund; \
+    else npm ci --no-audit --no-fund; fi && npm cache clean --force
+COPY . ./
+# The port's own start script: what it runs on deploy before the server (for Prisma 8: sign, migrate, then serve).
+CMD ["npm", "start"]

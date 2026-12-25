@@ -151,6 +151,38 @@
         "bottomPt": 0,
         "source": "RECOVERED, not recorded: 420 dpi, 48 dp status bar (the run's statusBarPt), no bottom mask."
       }
+    },
+    {
+      "id": "streaks-compose-emulator",
+      "what": "Streaks (Flutter) ported to Jetpack Compose, hosted Android emulator (API 34, Pixel 6 profile), light, android-proof ledger run 51662331383 (main, after the port changes of #1169). All four screens pass.",
+      "report": "packs/flutter-to-compose/proof/proof-report.v0.json",
+      "judgeVersion": "0.6.1",
+      "captures": {
+        "original": "examples/streaks-compose/proof/captures/{screen}/original.png",
+        "native": "examples/streaks-compose/proof/captures/{screen}/native.png"
+      },
+      "geometry": {
+        "scale": 2.625,
+        "topPt": 48,
+        "bottomPt": 0,
+        "source": "RECOVERED, not recorded: 420 dpi, 48 dp status bar, no bottom mask (the same emulator profile as streaks-expo-emulator)."
+      }
+    },
+    {
+      "id": "streaks-swiftui-hosted-light",
+      "what": "Streaks (Flutter) ported to SwiftUI, hosted macOS runner, iOS 26.5, iPhone 16, light, ios-proof ledger run 51642681488 (main). All three registered screens pass.",
+      "report": "packs/flutter-to-swiftui/proof/proof-report.v0.json",
+      "judgeVersion": "0.6.1",
+      "captures": {
+        "original": "examples/streaks-swiftui/proof/captures/{screen}/original.png",
+        "native": "examples/streaks-swiftui/proof/captures/{screen}/native.png"
+      },
+      "geometry": {
+        "scale": 3,
+        "topPt": 62,
+        "bottomPt": 34,
+        "source": "iPhone 16 defaults of the judge (same as streakly-swiftui-hosted-dark)"
+      }
     }
   ],
   "derived": [

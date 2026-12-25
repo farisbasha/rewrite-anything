@@ -42,6 +42,8 @@ jobs:
             echo "tag $GITHUB_REF_NAME does not match package.json ($want)"; exit 1
           fi
       - run: npm ci
+      - name: Brand dependencies (the poster tests in npm test need them and fail without them; same step as ci.yml)
+        run: npm ci --prefix brand
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
@@ -50,8 +52,14 @@ jobs:
       - name: Publish with provenance
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # Set the repository variable NPM_TRUSTED_PUBLISHING to true once npm trusted publishing (OIDC) is configured.
+          TRUSTED_PUBLISHING: ${{ vars.NPM_TRUSTED_PUBLISHING }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
         run: |
+          if [ -z "$NODE_AUTH_TOKEN" ] && [ "$TRUSTED_PUBLISHING" != "true" ]; then
+            echo "::warning title=npm publish skipped::No NPM_TOKEN secret and NPM_TRUSTED_PUBLISHING is not true, so nothing was published. Add the secret or configure trusted publishing (docs/policies/versioning.md#releasing), then re-run this workflow."
+            exit 0
+          fi
           version="$(node -p "require('./package.json').version")"
           tag=latest
           case "$version" in *-*) tag=next ;; esac

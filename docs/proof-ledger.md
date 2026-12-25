@@ -27,6 +27,15 @@ node dist/src/cli.js pack check --all          # status per pack, computed from 
 
 Without a ledger, `rwa pack check` says so and counts every pack as `experimental`.
 
+`./proofs` is a copy: it does not update itself. When the copy is more than a day old, or a `pack.yaml` in the
+checkout is newer than it (you pulled new packs after the ledger), `rwa pack catalog`, `rwa pack check` and
+`rwa wanted` print a note on stderr, for example
+`note: ledger copy is 3 days old (pulled 2026-12-21): run \`rwa ledger pull\``. The commands never fetch on their own:
+they stay offline and read-only, so run `rwa ledger pull` yourself. `rwa pack catalog --json` and `rwa pack check --json`
+also carry the copy as a `ledger` field: `source` (`flag`, `env`, `local` or `none`), `pulledAt`, `ageDays`, `commit`
+(the `proofs` commit it was exported from), `stale` and `notice`. A folder passed with `--ledger` or `RWA_LEDGER` is
+judged by age only, and only when `rwa ledger pull --dir` made it.
+
 ## How an entry gets in
 
 1. A maintainer starts **API proof (hosted)** or **Web proof (hosted)** (Actions tab; web proofs: [web-proofs.md](web-proofs.md)) with a pack id, optionally `port_ref` (a pull request's

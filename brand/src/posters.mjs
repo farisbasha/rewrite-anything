@@ -8,7 +8,7 @@
 import { pathToFileURL } from 'node:url';
 import { ROOT, fontUrl, readJson, tokens } from './lib.mjs';
 import { LOCKUP_VIEWBOX, MARK_D, lockupInner } from './kit.mjs';
-import { isLogo, legendsFor, nameOf, techSlot } from './tech.mjs';
+import { entries, isLogo, legendsFor, nameOf, techSlot } from './tech.mjs';
 import { JARGON } from '../../scripts/old-name-scan.mjs';
 import { screen } from './illustrations.mjs';
 
@@ -187,8 +187,11 @@ export const KINDS = [
       { from: 'nextjs', fromLabel: 'Next.js API', to: ['hono'], packs: ['nextjs-api-to-hono'] },
       { from: 'aspnet-webapi', fromLabel: 'ASP.NET Web API 2', to: ['aspnet-core'], packs: ['aspnet-webapi2-to-aspnet-core'] },
       { from: 'express', fromLabel: 'Express 4', to: ['express'], toLabels: ['Express 5'], packs: ['express4-to-express5'] },
+      { from: 'fastify', fromLabel: 'Fastify 4', to: ['fastify'], toLabels: ['Fastify 5'], packs: ['fastify4-to-fastify5'] },
       { from: 'mongoose', fromLabel: 'Mongoose', to: ['prisma'], toLabels: ['Prisma'], packs: ['mongoose-to-prisma'] },
+      { from: 'prisma', fromLabel: 'Prisma 7', to: ['prisma'], toLabels: ['Prisma 8'], packs: ['prisma7-to-prisma8'] },
       { from: 'sequelize', fromLabel: 'Sequelize', to: ['drizzle'], toLabels: ['Drizzle'], packs: ['sequelize-to-drizzle'] },
+      { from: 'typeorm', fromLabel: 'TypeORM', to: ['prisma'], toLabels: ['Prisma 8'], packs: ['typeorm-to-prisma'] },
     ],
   },
   {
@@ -242,6 +245,8 @@ export const KINDS = [
       { from: 'android', fromLabel: 'Android Views', to: ['flutter'], packs: ['android-views-to-flutter'] },
       { from: 'expo', to: ['flutter'], packs: ['expo-to-flutter'] },
       { from: 'flutter', to: ['expo'], packs: ['flutter-to-expo'] },
+      { from: 'flutter', to: ['swiftui'], packs: ['flutter-to-swiftui'] },
+      { from: 'flutter', to: ['jetpack-compose'], packs: ['flutter-to-compose'] },
       { from: 'react-native', fromLabel: 'React Native (bare)', to: ['expo'], packs: ['react-native-to-expo'] },
       { from: 'xamarin-forms', to: ['maui'], packs: ['xamarin-forms-to-maui'] },
     ],
@@ -332,9 +337,14 @@ const OVERVIEW_LABELS = {
   'redux-to-zustand': { from: 'Redux', to: 'Zustand' },
   // both sides are Express: the names say which major
   'express4-to-express5': { from: 'Express 4', to: 'Express 5' },
+  // both sides are Fastify: the names say which major
+  'fastify4-to-fastify5': { from: 'Fastify 4', to: 'Fastify 5' },
   // the catalogue's framework ids are lower case; the overview shows the library names
   'mongoose-to-prisma': { from: 'Mongoose', to: 'Prisma' },
   'sequelize-to-drizzle': { from: 'Sequelize', to: 'Drizzle' },
+  'typeorm-to-prisma': { from: 'TypeORM', to: 'Prisma 8' },
+  // both sides are Prisma: the names say which major
+  'prisma7-to-prisma8': { from: 'Prisma 7', to: 'Prisma 8' },
 };
 
 /** The overview: every verified migration by kind, in one poster. */
@@ -350,17 +360,28 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
       [['Backend, to Rust and Go', ['express-to-axum', 'spring-to-axum', 'django-to-axum', 'flask-to-axum', 'laravel-to-axum', 'rails-to-axum', 'fastapi-to-axum', 'express-to-go', 'spring-to-go', 'laravel-to-go', 'django-to-go', 'rails-to-go']]],
     ],
     [
-      [['Web frontend, upgrades', ['vue2-to-vue3', 'vue-options-to-composition', 'class-components-to-hooks', 'styled-components-to-tailwind', 'redux-to-zustand', 'cra-to-vite', 'react-vite-to-nextjs', 'gatsby-to-nextjs', 'gatsby-to-astro', 'nuxt2-to-nuxt3', 'remix-to-react-router7']]],
+      // every column of both grid rows is full (a fourteenth row would not fit): typeorm-to-prisma takes a list of its own under the
+      // eleven web upgrades, which makes that column thirteen rows, as tall as the Mobile one
+      [
+        ['Web frontend, upgrades', ['vue2-to-vue3', 'vue-options-to-composition', 'class-components-to-hooks', 'styled-components-to-tailwind', 'redux-to-zustand', 'cra-to-vite', 'react-vite-to-nextjs', 'gatsby-to-nextjs', 'gatsby-to-astro', 'nuxt2-to-nuxt3', 'remix-to-react-router7']],
+        ['Backend, data layer', ['typeorm-to-prisma', 'mongoose-to-prisma']],
+      ],
       [
         ['Backend, other languages', ['django-to-express', 'django-to-fastapi', 'flask-to-fastapi', 'laravel-to-express', 'spring-to-nestjs', 'rails-to-express']],
         ['Full-stack and CMS', ['nextjs-to-laravel', 'symfony-to-laravel', 'wordpress-to-nextjs', 'wordpress-to-laravel', 'codeigniter-to-laravel']],
+        // fastify4-to-fastify5 would make the Mobile column fifteen rows: the one new-platform upgrade moved here, so this column is
+        // fourteen rows too
+        ['Backend, new platform', ['aspnet-webapi2-to-aspnet-core']],
       ],
       [
-        ['Mobile', ['expo-to-swiftui', 'expo-to-compose', 'expo-to-flutter', 'flutter-to-expo', 'android-views-to-compose', 'android-views-to-flutter', 'react-native-to-expo', 'xamarin-forms-to-maui']],
+        // flutter-to-compose made this column fourteen rows, the tallest of the second grid row (the grid one row taller);
+        // flutter-to-swiftui would make it fifteen, so mongoose-to-prisma moved to "Backend, data layer": both columns are fourteen rows
+        ['Mobile', ['expo-to-swiftui', 'expo-to-compose', 'expo-to-flutter', 'flutter-to-expo', 'flutter-to-swiftui', 'flutter-to-compose', 'android-views-to-compose', 'android-views-to-flutter', 'react-native-to-expo', 'xamarin-forms-to-maui']],
         // a thirteenth row in "Backend and API" pushed the first grid row into the headline and the footer: the two backend
         // upgrades (same language, new major or new platform) share the shorter Mobile column. A fourth upgrade made that column
         // thirteen rows and pushed the headline into the lockup, so sequelize-to-drizzle takes the twelfth row of "Backend and API"
-        ['Backend, upgrades', ['aspnet-webapi2-to-aspnet-core', 'express4-to-express5', 'mongoose-to-prisma']],
+        // prisma7-to-prisma8 makes it thirteen again, with every column of both grid rows full: the rows go down a step (`jammed`)
+        ['Backend, upgrades', ['express4-to-express5', 'prisma7-to-prisma8', 'fastify4-to-fastify5']],
       ],
     ],
   ];
@@ -380,7 +401,9 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
   // web packs) the headline and the columns also give up some height (`denser`): a 36 px headline instead of 42, no padding above
   // and below the grids, less padding inside the columns.
   const fit = Math.floor((canvasH - CHROME) / tallest);
-  const rowH = Math.max(tallest >= 18 ? 16 : tallest >= 17 ? 17 : 18, Math.min(28, fit));
+  // twenty-five rows (every column of both grid rows full, one with thirteen): 15 px rows with 14 px text (`jammed`)
+  const jammed = tallest >= 25;
+  const rowH = jammed ? 15 : Math.max(tallest >= 18 ? 16 : tallest >= 17 ? 17 : 18, Math.min(28, fit));
   const tight = fit < 19;
   const dense = tallest >= 19;
   const denser = tallest >= 20;
@@ -412,12 +435,12 @@ export function overviewPoster(f, size = { w: 1280, h: 640 }) {
 .col{background:var(--card);border:1px solid var(--card-line);border-radius:${T.radius.panel}px;padding:${packed ? '0 18px' : crowded ? '3px 18px 0' : densest ? '6px 18px 2px' : denser ? '8px 18px 4px' : '12px 18px 6px'};color:var(--ink)}
 .col h2{font-size:14px;font-weight:600;color:var(--mute);letter-spacing:0;margin-bottom:${packed ? 0 : 2}px${squeezed ? ';line-height:15px' : ''}}
 .col ul{list-style:none}
-.col li{display:flex;align-items:center;gap:7px;height:${rowH}px;border-top:1px solid var(--line);font-size:15px${tight ? ';line-height:16px' : ''}}
+.col li{display:flex;align-items:center;gap:7px;height:${rowH}px;border-top:1px solid var(--line);font-size:${jammed ? 14 : 15}px${jammed ? ';line-height:15px' : tight ? ';line-height:16px' : ''}}
 .col li:first-child{border-top:0}
 .col .plate{border-radius:7px}
 .col .slot{gap:7px}
 .col .to{color:var(--mute);font-size:14px}
-.col .n{margin-left:auto;font-weight:620;color:var(--accent-text);font-variant-numeric:tabular-nums;font-size:15.5px}
+.col .n{margin-left:auto;font-weight:620;color:var(--accent-text);font-variant-numeric:tabular-nums;font-size:${jammed ? 14.5 : 15.5}px}
 .col .n.none{color:var(--mute);font-weight:500;font-size:14px}
 .col h2+ul{margin-bottom:${packed ? 0 : crowded ? 2 : dense ? 4 : 8}px}
 </style>${top('Migrations')}
@@ -869,4 +892,24 @@ ${stats}
 <div class="sides"><div data-box="side-old">${side(p?.fromTech ?? 'meta', p?.from, 'original')}</div><div data-box="side-new">${side(p?.toTech ?? 'meta', p?.to, 'port')}</div></div>
 </div></div></div>${foot(esc(c.credit))}`;
   return { html: page(body, { ...size }), claims: [{ pack: c.pack, claim }], text: [head, sub], numbers: claim ? n : null, entry: e ?? null };
+}
+
+/**
+ * Every technology a poster shows has an allow-list entry. Without one the poster silently draws our plain circle where the
+ * logo or category glyph belongs (pack-prisma7-to-prisma8 shipped that way), so a missing id fails the check instead.
+ */
+export function checkTechRefs(f) {
+  const P = [];
+  const need = (id, where) => {
+    if (!id) P.push(`${where}: no technology (add its framework to TECH in src/facts.mjs, then node build.mjs facts)`);
+    else if (!entries[id]) P.push(`${where}: technology "${id}" has no entry in tech/allowlist.json (see "Adding a technology" in TRADEMARKS.md)`);
+  };
+  for (const k of KINDS) for (const r of k.rows) for (const id of [r.from, ...r.to]) need(id, `kind poster ${k.id}, row ${r.packs.join(', ')}`);
+  for (const [id, p] of Object.entries(f.packs)) {
+    need(p.fromTech, `pack ${id} (from "${p.from}")`);
+    need(p.toTech, `pack ${id} (to "${p.to}")`);
+  }
+  for (const c of ILLUSTRATED) for (const id of [c.from, c.to]) need(id, `illustrated poster ${c.id}`);
+  for (const g of OVERVIEW_GROUPS) for (const id of [...g.from, ...g.to]) need(id, `overview hero group ${g.kind}`);
+  return P;
 }

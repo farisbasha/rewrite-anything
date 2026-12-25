@@ -140,6 +140,9 @@ env:
   LEDGER_STREAKS_SHA: 1a7bcfa0fa31cff26c418ca500bbabf6fb692652
   # The ledger records only when the original is built by the committed script, never by a free-form command.
   LEDGER_STREAKS_BUILD: bash examples/streaks-expo/original/build-original.sh "$ORIG_OUT"
+  # flutter-to-compose: the same Streaks original ported to Jetpack Compose, recorded only for the same pinned source and committed
+  # original build, on the pre-registered emulator profile (pixel_6, packs/flutter-to-compose/proof/PREREG.md).
+  LEDGER_STREAKS_COMPOSE_CONFIG: packs/flutter-to-compose/examples/streaks/rewrite-anything.config.json
   # xamarin-forms-to-maui: Xappy (Xamarin.Forms 5) ported to .NET MAUI, recorded only for its pinned source, the
   # pre-registered emulator profile (pixel_6, packs/xamarin-forms-to-maui/proof/PREREG.md) and the committed original build.
   LEDGER_XAPPY_CONFIG: examples/xappy-maui/rewrite-anything.config.json
@@ -233,6 +236,10 @@ jobs:
             "$LEDGER_STREAKS_CONFIG|react-native-expo")
               if [ "$SOURCE_REPO" = "$LEDGER_STREAKS_REPO" ] && [ "$SOURCE_SHA" = "$LEDGER_STREAKS_SHA" ] && [ "$ORIGINAL_BUILD" = "$LEDGER_STREAKS_BUILD" ]; then
                 echo "LEDGER_PACK=flutter-to-expo" >> "$GITHUB_ENV"; echo "LEDGER_PORT_DIR=examples/streaks-expo" >> "$GITHUB_ENV"
+              else echo "LEDGER_PACK=" >> "$GITHUB_ENV"; fi ;;
+            "$LEDGER_STREAKS_COMPOSE_CONFIG|jetpack-compose")
+              if [ "$SOURCE_REPO" = "$LEDGER_STREAKS_REPO" ] && [ "$SOURCE_SHA" = "$LEDGER_STREAKS_SHA" ] && [ "$EMU_PROFILE" = "pixel_6" ] && [ "$ORIGINAL_BUILD" = "$LEDGER_STREAKS_BUILD" ]; then
+                echo "LEDGER_PACK=flutter-to-compose" >> "$GITHUB_ENV"; echo "LEDGER_PORT_DIR=packs/flutter-to-compose/examples/streaks" >> "$GITHUB_ENV"
               else echo "LEDGER_PACK=" >> "$GITHUB_ENV"; fi ;;
             "$LEDGER_XAPPY_CONFIG|maui")
               if [ "$SOURCE_REPO" = "$LEDGER_XAPPY_REPO" ] && [ "$SOURCE_SHA" = "$LEDGER_XAPPY_SHA" ] && [ "$EMU_PROFILE" = "pixel_6" ] && [ "$ORIGINAL_BUILD" = "$LEDGER_XAPPY_BUILD" ]; then

@@ -1,0 +1,191 @@
+{
+  "schema": "rewrite-anything/seeded-defects@0",
+  "pair": "prisma7->prisma8",
+  "mutants": [
+    {
+      "id": "baseline-unmodified",
+      "defect": "no defect (the run must stay green; a finding here is flakiness)",
+      "expectedCaught": false,
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    },
+    {
+      "id": "increment-dropped",
+      "defect": "the views update writes viewCount back unchanged (the `increment` rewrite lost its +1)",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "posts.viewCount: stored value differs for 1 row(s), e.g. {title=Follow Prisma on Twitter, author=nilu@prisma.io}: \"1\" vs \"0\"",
+      "findings": 28,
+      "top": [
+        "posts.viewCount: stored value differs for 1 row(s), e.g. {title=Follow Prisma on Twitter, author=nilu@prisma.io}: \"1\" vs \"0\"",
+        "DELETE /post/{{pid}}: value of `viewCount` differs",
+        "GET /feed: value of `[1].viewCount` differs",
+        "GET /feed: value of `[2].viewCount`, `[3].viewCount` differs"
+      ]
+    },
+    {
+      "id": "increment-read-then-write",
+      "defect": "`increment` rewritten as a read followed by a write of viewCount + 1",
+      "expectedCaught": false,
+      "missReason": "Requests are sent one at a time, so the lost update between the read and the write never happens; the answer and the stored count are the same.",
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    },
+    {
+      "id": "search-filter-dropped",
+      "defect": "the feed's search filter, moved into with(), never applies",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /feed: prisma8 adds field(s) `[4]` that prisma7 does not return",
+      "findings": 9,
+      "top": [
+        "GET /feed: prisma8 adds field(s) `[4]` that prisma7 does not return",
+        "GET /feed: value of `[3].author.email`, `[3].author.name`, `[3].content`, `[3].title`, `[3].viewCount` differs",
+        "GET /feed: prisma8 adds field(s) `[2]`, `[3]`, `[4]` that prisma7 does not return",
+        "GET /feed: value of `[0].author.email`, `[0].author.name`, `[0].content`, `[0].title`, `[1].author.email`, `[1].author.name` (+3) differs"
+      ]
+    },
+    {
+      "id": "contains-as-ilike",
+      "defect": "`contains` ported as a case-insensitive ilike",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /feed: prisma8 adds field(s) `[2]`, `[3]` that prisma7 does not return",
+      "findings": 2,
+      "top": [
+        "GET /feed: prisma8 adds field(s) `[2]`, `[3]` that prisma7 does not return",
+        "GET /feed: value of `[0].author.email`, `[0].author.name`, `[0].content`, `[0].title`, `[1].author.email`, `[1].author.name` (+3) differs"
+      ]
+    },
+    {
+      "id": "contains-escaped",
+      "defect": "`contains` ported with %, _ and \\ escaped, so they match literally (Prisma ORM 7 left them as wildcards)",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /feed: prisma8 omits field(s) `[0]`, `[1]`, `[2]`, `[3]`, `[4]` that prisma7 returns",
+      "findings": 2,
+      "top": [
+        "GET /feed: prisma8 omits field(s) `[0]`, `[1]`, `[2]`, `[3]`, `[4]` that prisma7 returns",
+        "GET /feed: prisma8 omits field(s) `[0]`, `[1]`, `[2]`, `[3]`, `[4]` that prisma7 returns"
+      ]
+    },
+    {
+      "id": "views-missing-row-unchecked",
+      "defect": "the views route sends Prisma 8's null for a missing post instead of the route's error",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "PUT /post/999999/views: type of `` differs",
+      "findings": 1,
+      "top": [
+        "PUT /post/999999/views: type of `` differs"
+      ]
+    },
+    {
+      "id": "delete-missing-row-unchecked",
+      "defect": "delete answers 200 null for a missing post (deleteFirst gives null; Prisma ORM 7 threw P2025)",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "DELETE /post/{{pid}} returns 200 on prisma8; prisma7 returns 500",
+      "findings": 10,
+      "top": [
+        "DELETE /post/{{pid}} returns 200 on prisma8; prisma7 returns 500",
+        "DELETE /post/999999 returns 200 on prisma8; prisma7 returns 500",
+        "DELETE /post/999999 anonymously: prisma7 error (500), prisma8 allowed (200)",
+        "DELETE /post/999999 with the credentials the corpus uses: prisma7 error (500), prisma8 allowed (200)"
+      ]
+    },
+    {
+      "id": "include-author-dropped",
+      "defect": "the feed no longer includes each post's author",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /feed: prisma8 omits field(s) `[0].author`, `[1].author`, `[2].author` that prisma7 returns",
+      "findings": 21,
+      "top": [
+        "GET /feed: prisma8 omits field(s) `[0].author`, `[1].author`, `[2].author` that prisma7 returns",
+        "GET /feed: prisma8 omits field(s) `[0].author`, `[1].author`, `[2].author`, `[3].author`, `[4].author` that prisma7 returns",
+        "GET /feed: prisma8 omits field(s) `[0].author`, `[1].author`, `[2].author`, `[3].author` that prisma7 returns",
+        "GET /feed: prisma8 omits field(s) `[0].author`, `[1].author` that prisma7 returns"
+      ]
+    },
+    {
+      "id": "skip-ignored",
+      "defect": "the feed ignores skip (the offset() call is lost)",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "GET /feed: value of `[0].author.email`, `[0].author.name`, `[0].content`, `[0].title`, `[0].viewCount`, `[1].author.email` (+4) differs",
+      "findings": 3,
+      "top": [
+        "GET /feed: value of `[0].author.email`, `[0].author.name`, `[0].content`, `[0].title`, `[0].viewCount`, `[1].author.email` (+4) differs",
+        "GET /feed: prisma8 adds field(s) `[4]` that prisma7 does not return",
+        "GET /feed: value of `[0].author.email`, `[0].author.name`, `[0].content`, `[0].title`, `[0].viewCount`, `[1].author.email` (+11) differs"
+      ]
+    },
+    {
+      "id": "nested-create-drops-content",
+      "defect": "the nested post create at sign-up drops content",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "posts.content: stored value differs for 2 row(s), e.g. {title=Bob draft one r1, author=bobr1@example.com}: \"First words\" vs null",
+      "findings": 3,
+      "top": [
+        "posts.content: stored value differs for 2 row(s), e.g. {title=Bob draft one r1, author=bobr1@example.com}: \"First words\" vs null",
+        "GET /user/{{bob_id}}/drafts: type of `[0].content` differs",
+        "GET /user/{{dee_id}}/drafts: type of `[0].content` differs"
+      ]
+    },
+    {
+      "id": "deploy-without-sign",
+      "defect": "the port deploys without `prisma db sign`, so `db migrate` meets an unsigned Prisma 7 database",
+      "expectedCaught": true,
+      "caught": false,
+      "firstFinding": "",
+      "findings": 0,
+      "top": []
+    },
+    {
+      "id": "updatedat-timestamptz6",
+      "defect": "the contract widens updatedAt to timestamptz(6) and the deploy applies it (db update, with the consent Prisma 8 asks for)",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "schema_columns.data_type: stored value differs for 1 row(s), e.g. {table=Post, column=updatedAt}: \"timestamp without time zone\" vs \"timestamp with time zone\"",
+      "findings": 2,
+      "top": [
+        "schema_columns.data_type: stored value differs for 1 row(s), e.g. {table=Post, column=updatedAt}: \"timestamp without time zone\" vs \"timestamp with time zone\"",
+        "schema_columns.datetime_precision: stored value differs for 1 row(s), e.g. {table=Post, column=updatedAt}: \"3\" vs \"6\""
+      ]
+    },
+    {
+      "id": "updatedat-not-refreshed",
+      "defect": "the publish update writes updatedAt back with the value it read, so @updatedAt does not move",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "posts.updated_after_created: stored value differs for 1 row(s), e.g. {title=Prisma on YouTube, author=mahmoud@prisma.io}: \"true\" vs \"false\"",
+      "findings": 5,
+      "top": [
+        "posts.updated_after_created: stored value differs for 1 row(s), e.g. {title=Prisma on YouTube, author=mahmoud@prisma.io}: \"true\" vs \"false\"",
+        "posts.updated_equals_created: stored value differs for 1 row(s), e.g. {title=Prisma on YouTube, author=mahmoud@prisma.io}: \"false\" vs \"true\"",
+        "GET /feed: value of `[2].author.email`, `[2].author.name`, `[2].content`, `[2].title`, `[2].viewCount`, `[4].author.email` (+4) differs",
+        "GET /feed: value of `[0].author.email`, `[0].author.name`, `[0].content`, `[0].title`, `[0].viewCount`, `[2].author.email` (+6) differs"
+      ]
+    },
+    {
+      "id": "unique-violation-409",
+      "defect": "a new branch answers the unique violation (SQL state 23505) with 409 instead of letting it reach Express",
+      "expectedCaught": true,
+      "caught": true,
+      "firstFinding": "POST /signup returns 409 on prisma8; prisma7 returns 500",
+      "findings": 4,
+      "top": [
+        "POST /signup returns 409 on prisma8; prisma7 returns 500",
+        "POST /signup: content type is \"application/json\" on prisma8, \"text/html\" on prisma7",
+        "POST /signup: header content-security-policy is \"(absent)\" on prisma8, \"default-src 'none'\" on prisma7",
+        "POST /signup: header x-content-type-options is \"(absent)\" on prisma8, \"nosniff\" on prisma7"
+      ]
+    }
+  ]
+}

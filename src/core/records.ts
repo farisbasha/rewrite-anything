@@ -82,7 +82,10 @@ function readRecord(file: string): RunRecord {
   try {
     return JSON.parse(text) as RunRecord;
   } catch (e) {
-    throw new SyntaxError(`${file} is not valid JSON (${(e as Error).message}). Fix or delete that run folder.`, { cause: e });
+    throw new SyntaxError(
+      `${file} is not valid JSON (${(e as Error).message}). Fix or delete that run folder.`,
+      { cause: e },
+    );
   }
 }
 

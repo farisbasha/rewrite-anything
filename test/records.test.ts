@@ -106,11 +106,25 @@ describe('loadRuns', () => {
     write(cfg, 'removed', 1);
     assert.deepEqual([...loadRuns(cfg).keys()], ['today']);
   });
-  it('throws on a broken result.json instead of dropping that run quietly', () => {
+  it('throws on a broken result.json instead of dropping that run quietly, and names the file', () => {
     const cfg = config(['today']);
     write(cfg, 'today', 1);
     fs.mkdirSync(runDir(cfg, 'today', 2), { recursive: true });
-    fs.writeFileSync(path.join(runDir(cfg, 'today', 2), 'result.json'), '{"screen": ');
-    assert.throws(() => loadRuns(cfg), SyntaxError);
+    const broken = path.join(runDir(cfg, 'today', 2), 'result.json');
+    fs.writeFileSync(broken, '{"screen": ');
+    assert.throws(
+      () => loadRuns(cfg),
+      (e: unknown) => e instanceof SyntaxError && e.message.includes(broken) && e.cause instanceof SyntaxError,
+    );
+  });
+  it('keeps iteration 10000 after iteration 9999 (folders wider than the 4-digit padding)', () => {
+    const cfg = config(['today']);
+    for (const i of [10000, 9999, 10001, 2]) write(cfg, 'today', i);
+    assert.deepEqual(
+      loadRuns(cfg)
+        .get('today')
+        ?.map((r) => r.iteration),
+      [2, 9999, 10000, 10001],
+    );
   });
 });

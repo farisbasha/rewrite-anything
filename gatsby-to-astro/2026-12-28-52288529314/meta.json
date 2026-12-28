@@ -1,0 +1,40 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "gatsby-to-astro",
+  "original": {
+    "repo": "https://github.com/alxshelepenok/lumen",
+    "sha": "e112818e95f28d74846565df380381b8ea534baf"
+  },
+  "kind": "repro",
+  "mode": "api",
+  "surface": "api",
+  "recorded": "2026-12-28T15:04:34.730Z",
+  "result": "pass",
+  "run": {
+    "id": "52288529314",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/52288529314",
+    "workflow": "Proof schedule",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "d56470a6531d8bf9c1dfcc1130a2abe9bb134d5f"
+  },
+  "port": {
+    "sha": "d56470a6531d8bf9c1dfcc1130a2abe9bb134d5f",
+    "tree": "1f47062e38a49f3420e79e30c0a8edf8571033a0"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "ba1b89c0cb46cbb6f1d34409bdd93c7d83522a3984cb37bf6a81e2fa396c76e1",
+    "verdict": "pass",
+    "generated": "2026-12-28T13:31:30.485Z"
+  },
+  "stack": [],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:ba1b89c0cb46cbb6f1d34409bdd93c7d83522a3984cb37bf6a81e2fa396c76e1"
+  },
+  "waivers": 0
+}

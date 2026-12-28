@@ -1,0 +1,49 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "express-to-go",
+  "original": {
+    "repo": "https://github.com/TonyMckes/conduit-realworld-example-app",
+    "sha": "5e127d8569b300e0a21dc2c20ea680da4967b1aa"
+  },
+  "kind": "repro",
+  "mode": "api",
+  "surface": "api",
+  "recorded": "2026-12-28T15:04:33.051Z",
+  "result": "pass",
+  "run": {
+    "id": "52288529314",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/52288529314",
+    "workflow": "Proof schedule",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "d56470a6531d8bf9c1dfcc1130a2abe9bb134d5f"
+  },
+  "port": {
+    "sha": "d56470a6531d8bf9c1dfcc1130a2abe9bb134d5f",
+    "tree": "545bdbda94c04e2d1b265efcb3c4faedcf1b3711"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "3496abbcb66ad8631bdcbd33f6b4cd0757ae4f0b010ad83a442c5b27edc57af6",
+    "verdict": "pass",
+    "generated": "2026-12-28T13:16:32.925Z"
+  },
+  "stack": [
+    {
+      "id": "go",
+      "version": "go1.26.12"
+    },
+    {
+      "id": "pgx",
+      "version": "v5.13.0"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:3496abbcb66ad8631bdcbd33f6b4cd0757ae4f0b010ad83a442c5b27edc57af6"
+  },
+  "waivers": 1
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "django-to-fastapi",
+  "app": "babybuddy",
+  "original": {
+    "repo": "https://github.com/babybuddy/babybuddy",
+    "sha": "6381dcef32ae1998d61ce6640b80c811ceb03e0a"
+  },
+  "kind": "repro",
+  "mode": "api",
+  "surface": "api",
+  "recorded": "2026-12-28T15:04:31.149Z",
+  "result": "pass",
+  "run": {
+    "id": "52288529314",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/52288529314",
+    "workflow": "Proof schedule",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "d56470a6531d8bf9c1dfcc1130a2abe9bb134d5f"
+  },
+  "port": {
+    "sha": "d56470a6531d8bf9c1dfcc1130a2abe9bb134d5f",
+    "tree": "bb43ca4b0d1a26c60ed5c425562484b4e64420d7"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "8d6a56ec829abbc89178f713ecb358847d5cfec6fa2f564beb6330fcec4360ca",
+    "verdict": "pass",
+    "generated": "2026-12-28T13:04:45.788Z"
+  },
+  "stack": [
+    {
+      "id": "fastapi",
+      "version": "0.168.2"
+    },
+    {
+      "id": "sqlalchemy",
+      "version": "2.1.10"
+    },
+    {
+      "id": "alembic",
+      "version": "1.20.1"
+    },
+    {
+      "id": "python",
+      "version": "3.12.16"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:8d6a56ec829abbc89178f713ecb358847d5cfec6fa2f564beb6330fcec4360ca"
+  },
+  "waivers": 0
+}

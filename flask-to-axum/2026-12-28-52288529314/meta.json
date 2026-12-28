@@ -1,0 +1,57 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "flask-to-axum",
+  "original": {
+    "repo": "https://github.com/gothinkster/flask-realworld-example-app",
+    "sha": "4b95fb2227dfeb5dd1a45d89b2bf48630b93fd28"
+  },
+  "kind": "repro",
+  "mode": "api",
+  "surface": "api",
+  "recorded": "2026-12-28T15:04:34.323Z",
+  "result": "pass",
+  "run": {
+    "id": "52288529314",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/52288529314",
+    "workflow": "Proof schedule",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "d56470a6531d8bf9c1dfcc1130a2abe9bb134d5f"
+  },
+  "port": {
+    "sha": "d56470a6531d8bf9c1dfcc1130a2abe9bb134d5f",
+    "tree": "adca38d9b76543a254f241b23d9e927799f0e4ac"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "4d2e7aef22ab5ff78d10200733d54a743442c6c492ca9d0abaa3fa20ef2c569c",
+    "verdict": "pass",
+    "generated": "2026-12-28T13:29:03.460Z"
+  },
+  "stack": [
+    {
+      "id": "rust",
+      "version": "rustc 1.92.0 (ded5c06cf 2025-12-08)"
+    },
+    {
+      "id": "axum",
+      "version": "0.8.9"
+    },
+    {
+      "id": "sqlx-sqlite",
+      "version": "0.8.6"
+    },
+    {
+      "id": "tokio",
+      "version": "1.54.2"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:4d2e7aef22ab5ff78d10200733d54a743442c6c492ca9d0abaa3fa20ef2c569c"
+  },
+  "waivers": 1
+}

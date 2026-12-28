@@ -1,0 +1,57 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "fastapi-to-axum",
+  "original": {
+    "repo": "https://github.com/nsidnev/fastapi-realworld-example-app",
+    "sha": "029eb7781c60d5f563ee8990a0cbfb79b244538c"
+  },
+  "kind": "repro",
+  "mode": "api",
+  "surface": "api",
+  "recorded": "2026-12-28T15:04:33.891Z",
+  "result": "pass",
+  "run": {
+    "id": "52288529314",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/52288529314",
+    "workflow": "Proof schedule",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "d56470a6531d8bf9c1dfcc1130a2abe9bb134d5f"
+  },
+  "port": {
+    "sha": "d56470a6531d8bf9c1dfcc1130a2abe9bb134d5f",
+    "tree": "7928cb0d6c13e72a705018ccd5f7790dd06e2ffb"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "23b7f0ef7c06095601a2d9bf77cf974bffa4724d6c617f8956d66f723bad5767",
+    "verdict": "pass",
+    "generated": "2026-12-28T13:27:06.506Z"
+  },
+  "stack": [
+    {
+      "id": "rust",
+      "version": "rustc 1.92.0 (ded5c06cf 2025-12-08)"
+    },
+    {
+      "id": "axum",
+      "version": "0.8.9"
+    },
+    {
+      "id": "sqlx-postgres",
+      "version": "0.8.6"
+    },
+    {
+      "id": "tokio",
+      "version": "1.54.2"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:23b7f0ef7c06095601a2d9bf77cf974bffa4724d6c617f8956d66f723bad5767"
+  },
+  "waivers": 1
+}

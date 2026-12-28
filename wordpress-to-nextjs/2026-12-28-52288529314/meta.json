@@ -1,0 +1,45 @@
+{
+  "schema": "rewrite-anything/proof-entry@0",
+  "pack": "wordpress-to-nextjs",
+  "kind": "repro",
+  "mode": "api",
+  "surface": "api",
+  "recorded": "2026-12-28T15:04:40.066Z",
+  "result": "fail",
+  "run": {
+    "id": "52288529314",
+    "url": "https://github.com/farisbasha/rewrite-anything/actions/runs/52288529314",
+    "workflow": "Proof schedule",
+    "attempt": 1
+  },
+  "judge": {
+    "repo": "farisbasha/rewrite-anything",
+    "sha": "d56470a6531d8bf9c1dfcc1130a2abe9bb134d5f"
+  },
+  "port": {
+    "sha": "d56470a6531d8bf9c1dfcc1130a2abe9bb134d5f",
+    "tree": "b8a9185f2ce265df258b2dad67ebfff2df3fc68c"
+  },
+  "report": {
+    "file": "report.json",
+    "sha256": "118d2f87b4e3a6d56e05e373b0fc9fd7223f61434a588958d987c2be9ec34a52",
+    "verdict": "fail",
+    "generated": "2026-12-28T14:47:41.132Z"
+  },
+  "stack": [
+    {
+      "id": "next",
+      "version": "16.5.3"
+    },
+    {
+      "id": "react",
+      "version": "19.3.1"
+    }
+  ],
+  "provenance": "attested",
+  "attestation": {
+    "repo": "farisbasha/rewrite-anything",
+    "subjectDigest": "sha256:118d2f87b4e3a6d56e05e373b0fc9fd7223f61434a588958d987c2be9ec34a52"
+  },
+  "waivers": 0
+}

@@ -62,11 +62,31 @@ export function loadRuns(cfg: RwaConfig): Map<string, RunRecord[]> {
     const runs = fs
       .readdirSync(dir)
       .filter((d) => fs.existsSync(path.join(dir, d, 'result.json')))
-      .sort()
-      .map((d) => JSON.parse(fs.readFileSync(path.join(dir, d, 'result.json'), 'utf8')) as RunRecord);
+      .sort(byIteration)
+      .map((d) => readRecord(path.join(dir, d, 'result.json')));
     out.set(screen.name, runs);
   }
   return out;
+}
+
+/** Iteration folders in number order: runDir pads to 4 digits, so iteration 10000 would sort before 9999 as text. */
+function byIteration(a: string, b: string): number {
+  const na = /^\d+$/.test(a) ? Number(a) : Number.POSITIVE_INFINITY;
+  const nb = /^\d+$/.test(b) ? Number(b) : Number.POSITIVE_INFINITY;
+  return na === nb ? a.localeCompare(b) : na < nb ? -1 : 1;
+}
+
+/** A broken result.json stops the board, and the error names the file so it can be fixed or removed. */
+function readRecord(file: string): RunRecord {
+  const text = fs.readFileSync(file, 'utf8');
+  try {
+    return JSON.parse(text) as RunRecord;
+  } catch (e) {
+    throw new SyntaxError(
+      `${file} is not valid JSON (${(e as Error).message}). Fix or delete that run folder.`,
+      { cause: e },
+    );
+  }
 }
 
 export function runDir(cfg: RwaConfig, screen: string, iteration: number): string {

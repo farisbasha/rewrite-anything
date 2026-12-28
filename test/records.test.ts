@@ -114,7 +114,8 @@ describe('loadRuns', () => {
     fs.writeFileSync(broken, '{"screen": ');
     assert.throws(
       () => loadRuns(cfg),
-      (e: unknown) => e instanceof SyntaxError && e.message.includes(broken) && e.cause instanceof SyntaxError,
+      (e: unknown) =>
+        e instanceof SyntaxError && e.message.includes(broken) && e.cause instanceof SyntaxError,
     );
   });
   it('keeps iteration 10000 after iteration 9999 (folders wider than the 4-digit padding)', () => {

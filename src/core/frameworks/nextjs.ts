@@ -33,7 +33,9 @@ import type {
 import {
   bracketParams,
   CODE_EXTS,
+  isTestFile,
   listFiles,
+  listTree,
   loadSources,
   manifestLine,
   type Src,
@@ -220,7 +222,13 @@ export const nextjs: FrameworkAdapter = {
       );
 
     const unread: string[] = [];
-    const rels = listFiles(root, EXTS, undefined, unread);
+    // app/ and pages/ are listed in full: there a folder name (`.well-known`, `build`, `ios`, `e2e`) is a URL.
+    // Only a file named like a test (`*.test.tsx`, `*.spec.ts`, `*.stories.tsx`) is left out.
+    const routeRels = [appDir, pagesDir]
+      .filter((x): x is string => !!x)
+      .flatMap((dir) => listTree(root, dir, EXTS, undefined, unread))
+      .filter((r) => !isTestFile(path.posix.basename(r)));
+    const rels = [...new Set([...listFiles(root, EXTS, undefined, unread), ...routeRels])].sort();
     const srcs = loadSources(root, rels, unread);
     const unreadNote = unreadWarning(unread);
     if (unreadNote) d.warnings.push(unreadNote);

@@ -267,6 +267,36 @@ describe('Next.js Pages Router', () => {
   });
 });
 
+describe('Next.js route folders that other listers skip', () => {
+  it('keeps .well-known, ios, build and e2e folders in app/ and pages/, drops only test-named files', () => {
+    const dir = fs.mkdtempSync(path.join(repo, 'dist', 'next-folders-'));
+    const put = (rel: string, text: string) => {
+      fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true });
+      fs.writeFileSync(path.join(dir, rel), text);
+    };
+    try {
+      put('package.json', '{"dependencies":{"next":"^15.1.0"}}');
+      const page = 'export default function P() { return null; }\n';
+      put('app/page.tsx', page);
+      put('app/ios/page.tsx', page);
+      put('app/build/page.tsx', page);
+      put('app/e2e/page.tsx', page);
+      put('app/ios/page.test.tsx', page);
+      put('app/.well-known/x/route.ts', 'export async function GET() { return new Response("x"); }\n');
+      put('pages/android/index.tsx', page);
+      put('pages/api/vendor/ping.ts', 'export default function h(req, res) { res.end(); }\n');
+      const d = discoverRoutes(dir, 'nextjs');
+      assert.ok(d);
+      const pages = d.pages.filter((p) => !p.special).map((p) => p.route);
+      assert.deepEqual(pages.sort(), ['/', '/android', '/build', '/e2e', '/ios']);
+      const apis = d.apiRoutes.map((r) => r.route);
+      assert.deepEqual(apis.sort(), ['/.well-known/x', '/api/vendor/ping']);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
 describe('React web (Vite + react-router)', () => {
   const d = get('vite-router-app');
 

@@ -83,9 +83,11 @@ ${BEHAVIOUR_HEADERS.map((h) => `| ${h.name} | ${h.family} | ${esc(h.why)} |`).jo
 
 Any other header the original sends on every response of the run (every request both sides answered, at least two) must
 be sent by the port too: presence is compared, not the value. The headers compared by default above, those not compared (below), \`content-type\`, \`set-cookie\`
-and the config's \`normalise.headers\` are left to their own checks. A header whose presence differs between two runs of
-the original is marked noise by the noise runs. A header the port adds, or one the original sends on only some responses,
-is not looked at unless the config lists it in \`normalise.headers\`.
+and the config's \`normalise.headers\` are left to their own checks. Noise is decided per request and header, not per
+header across the run: if a noise run of the original leaves the header out of one request's response, only that
+request's finding for it is marked noise, and the header's findings on the other requests still count. A header the
+port adds, or one the original sends on only some responses, is not looked at unless the config lists it in
+\`normalise.headers\`.
 
 ## Not compared by default
 

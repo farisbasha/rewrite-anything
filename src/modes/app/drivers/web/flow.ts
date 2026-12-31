@@ -10,6 +10,8 @@ import {
   type DeviceProfile,
   MAX_HELD_EXTENSION_MS,
   PROFILES,
+  type StepOptions,
+  type StepReading,
   serveStatic,
   WebSession,
 } from './capture.js';
@@ -22,8 +24,12 @@ import { UNFOLLOWED_SUFFIX } from './changes-marker.js';
  * list updated), not only where it ends: `<out>/changes/<state>.<n>.png` and `.tree.json`, numbered in order across the state. A
  * change counts when the DOM changed, then stayed still for two frames and 50 ms, and the page looks different from the last one
  * captured; the page's short timeouts are held while it is captured. The state the action ends in is not repeated there.
+ *
+ * `steps` on any action but `goto` records when the page changes after it, on a clock the capture moves: after the action the page's
+ * timers fire step by step (`count` steps of `ms`), the text of the elements in `read` is read after each step, and
+ * `<out>/<state>.steps.json` says at which step each one first changed.
  */
-export type FlowAction = FlowStep & { changes?: boolean };
+export type FlowAction = FlowStep & { changes?: boolean; steps?: StepOptions };
 
 type FlowStep =
   | { tap: string; nth?: number }
@@ -49,9 +55,38 @@ type FlowStep =
 
 const ACTION_KEYS = ['tap', 'click', 'type', 'goto', 'wait', 'keys', 'press', 'select', 'scroll', 'blur'];
 /** Keys an action may carry next to its one action key. */
-const ACTION_OPTIONS = ['nth', 'selector', 'changes'];
+const ACTION_OPTIONS = ['nth', 'selector', 'changes', 'steps'];
+const MAX_STEP_MS = 1000;
+const MAX_STEPS = 400;
 
 export const PAGE_SCHEMA = 'rwa.web-page.v0';
+export const STEPS_SCHEMA = 'rwa.web-steps.v0';
+
+/** `<state>.steps.json`: one run for each action of the state with `steps`. `action` is its index in `actions`. */
+export interface StepsFile {
+  schema: typeof STEPS_SCHEMA;
+  state: string;
+  runs: { action: number; ms: number; count: number; reads: StepReading[] }[];
+}
+
+/** Why this `steps` value cannot be used, or undefined. */
+function badSteps(v: unknown): string | undefined {
+  const o = v as StepOptions;
+  const whole = (n: unknown, max: number) =>
+    Number.isInteger(n) && (n as number) >= 1 && (n as number) <= max;
+  if (
+    typeof v === 'object' &&
+    v !== null &&
+    Object.keys(v).every((k) => ['ms', 'count', 'read'].includes(k)) &&
+    whole(o.ms, MAX_STEP_MS) &&
+    whole(o.count, MAX_STEPS) &&
+    Array.isArray(o.read) &&
+    o.read.length > 0 &&
+    o.read.every((s) => typeof s === 'string' && s.trim() !== '')
+  )
+    return undefined;
+  return `"steps" takes { "ms": 1 to ${MAX_STEP_MS}, "count": 1 to ${MAX_STEPS}, "read": [CSS selectors] }, got ${JSON.stringify(v)}`;
+}
 
 export interface FlowState {
   name: string;
@@ -114,6 +149,23 @@ export function loadFlow(file: string): Flow {
         throw new Error(
           `${file}: state "${s.name}": "changes" needs "timeouts": "wait" (the default); with "no-wait" the capture is taken inside the timeouts already`,
         );
+      if (a.steps === undefined) continue;
+      const bad = badSteps(a.steps);
+      if (bad) throw new Error(`${file}: state "${s.name}": ${bad}`);
+      if (a.changes)
+        throw new Error(
+          `${file}: state "${s.name}": an action takes "changes" or "steps", not both: each moves the page's timers its own way`,
+        );
+      if ('goto' in a)
+        throw new Error(
+          `${file}: state "${s.name}": "steps" does not go on a "goto": only the timers of the page the action runs on can be stepped`,
+        );
+      if (flow.clock === 'running')
+        throw new Error(
+          `${file}: state "${s.name}": "steps" cannot be used with "clock": "running": the clock moves only with the steps`,
+        );
+      if (flow.timeouts === 'no-wait')
+        throw new Error(`${file}: state "${s.name}": "steps" needs "timeouts": "wait" (the default)`);
     }
   }
   if (flow.now !== undefined && Number.isNaN(Date.parse(flow.now)))
@@ -178,9 +230,24 @@ export async function captureFlow(o: CaptureFlowOptions): Promise<Record<string,
         ? 'a flow with "changes" on an action needs the deterministic page (no --no-deterministic): the page\'s timers are paused while a change is captured'
         : 'a flow with "changes" on an action needs "timeouts": "wait" (the default)',
     );
-  const determinism: Determinism | false | undefined = usesChanges
-    ? { ...(fromFlow || DEFAULT_DETERMINISM), pauseTimers: true }
-    : fromFlow;
+  // `steps` fires those timers itself, on a clock that only it moves
+  const usesSteps = o.flow.states.some((s) => (s.actions ?? []).some((a) => a.steps));
+  if (usesSteps && fromFlow === false)
+    throw new Error(
+      'a flow with "steps" on an action needs the deterministic page (no --no-deterministic): the capture moves the page\'s clock',
+    );
+  if (usesSteps && fromFlow && (fromFlow.clock === 'running' || fromFlow.timeouts === 'no-wait'))
+    throw new Error(
+      'a flow with "steps" on an action cannot be used with "clock": "running" or "timeouts": "no-wait"',
+    );
+  const determinism: Determinism | false | undefined =
+    usesChanges || usesSteps
+      ? {
+          ...(fromFlow || DEFAULT_DETERMINISM),
+          pauseTimers: true,
+          ...(usesSteps ? { stepTimers: true } : {}),
+        }
+      : fromFlow;
   const served = /^https?:\/\//.test(o.target) ? null : await serveStatic(o.target);
   const base = (served?.url ?? o.target).replace(/\/$/, '');
   const frozen = determinism !== false && determinism?.clock !== 'running';
@@ -189,7 +256,7 @@ export async function captureFlow(o: CaptureFlowOptions): Promise<Record<string,
   try {
     for (const state of o.flow.states) {
       // an earlier capture of this state must not stand in for one that fails now
-      for (const ext of ['png', 'tree.json', 'failed.json'])
+      for (const ext of ['png', 'tree.json', 'failed.json', 'steps.json'])
         fs.rmSync(path.join(o.outDir, `${state.name}.${ext}`), { force: true });
       removeChanges(changesDir, state.name);
       let changes = 0;
@@ -200,12 +267,14 @@ export async function captureFlow(o: CaptureFlowOptions): Promise<Record<string,
       const s = await WebSession.open({ profile, determinism, userDataDir });
       try {
         await s.goto(base + (state.start ?? o.flow.start ?? '/'));
-        for (const a of state.actions ?? []) {
+        const runs: StepsFile['runs'] = [];
+        for (const [index, a] of (state.actions ?? []).entries()) {
           if (frozen && !warnedVue3 && ('tap' in a || 'click' in a) && (await s.eval<boolean>(HAS_VUE3))) {
             warnedVue3 = true;
             (o.warn ?? ((m) => console.error(`warning: ${m}`)))(VUE3_FROZEN_CLOCK_WARNING);
           }
           if (a.changes) await s.watchChanges(changesDir, state.name, changes);
+          const before = a.steps && (await s.startSteps(a.steps.read));
           if ('tap' in a) await s.tapText(a.tap, a.nth ?? 0);
           else if ('click' in a) await s.clickSelector(a.click);
           else if ('type' in a) await s.type(a.type.selector, a.type.text);
@@ -217,6 +286,15 @@ export async function captureFlow(o: CaptureFlowOptions): Promise<Record<string,
           else if ('press' in a) await s.press(a.press, a.selector);
           else if ('select' in a) await s.select(a.select.selector, a.select.value);
           else throw new Error(`unknown action ${JSON.stringify(a)}`);
+          if (a.steps && before) {
+            const reads = await s.runSteps(a.steps, before);
+            runs.push({ action: index, ms: a.steps.ms, count: a.steps.count, reads });
+            for (const r of reads)
+              if (r.first === null && r.before.length === 0)
+                (o.warn ?? ((m) => console.error(`warning: ${m}`)))(
+                  `state "${state.name}": ${JSON.stringify(r.selector)} in "read" showed no text before the action or at any step`,
+                );
+          }
           if (a.changes) {
             const r = await s.stopChanges();
             changes = r.last;
@@ -234,6 +312,11 @@ export async function captureFlow(o: CaptureFlowOptions): Promise<Record<string,
           }
         }
         trees[state.name] = await s.capture(path.join(o.outDir, state.name));
+        if (runs.length)
+          fs.writeFileSync(
+            path.join(o.outDir, `${state.name}.steps.json`),
+            `${JSON.stringify({ schema: STEPS_SCHEMA, state: state.name, runs } satisfies StepsFile, null, 2)}\n`,
+          );
         if (unfollowed.size && (usesChanges || fs.existsSync(changesDir))) {
           fs.mkdirSync(changesDir, { recursive: true });
           fs.writeFileSync(

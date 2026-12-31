@@ -47,6 +47,8 @@ Actions: { "tap": "<text>" } | { "click": "<css>" } | { "type": { "selector": "<
   | { "scroll": <dp from the top> } | { "blur": true }
   "changes": true on any action also captures each state the page settles in during it (toast shown, spinner gone), into
   changes/<state>.<n>.png + .tree.json; compare them with rwa web compare <orig>/changes <port>/changes (no --flow)
+  "steps": { "ms", "count", "read" } on an action records at which step of a stepped clock each selector's text changes, into
+  <state>.steps.json (recorded only: nothing compares it yet)
 A state that cannot be reached is reported and the others are still captured (exit code 1); a comparison then fails it.
 
   rwa web compare <original-dir> <port-dir> --pixel [--noise <dirA>,<dirB>]... [--device <profile>] [--flow <flow.json>] [--state a,b] [--out <file>] [--diff-dir <dir>]

@@ -66,6 +66,11 @@ export interface Determinism {
    * captured. Without it the page gets the default timer shim, unchanged. Needs `timeouts: "wait"`.
    */
   pauseTimers?: boolean;
+  /**
+   * Set by the flow capture when an action has `steps`: the pausable timers can then also be fired step by step on a virtual time,
+   * and the clock starts at `now` and moves only with those steps. Needs `pauseTimers` and the frozen clock.
+   */
+  stepTimers?: boolean;
 }
 
 export const DEFAULT_DETERMINISM: Determinism = {
@@ -92,6 +97,8 @@ export const CHANGE_QUIET_MS = 50;
 export const MAX_HELD_EXTENSION_MS = 5000;
 /** The most changes one action may show; more fails the state (a page that never stops changing has no sequence to compare). */
 export const MAX_CHANGES_PER_ACTION = 20;
+/** The most rounds of 0 ms timeouts that set one another a step waits for: a page that never stops setting them still steps. */
+const MAX_SOON_ROUNDS = 50;
 /** Where the changes inside a step go, next to the state's own capture: `<outDir>/changes/<state>.<n>.png` and `.tree.json`. */
 export const CHANGES_DIR = 'changes';
 
@@ -164,16 +171,68 @@ const trackedTimeouts = (
   }`;
 
 /**
+ * The part of the pausable timers that steps them (`steps` on a flow action). `__rwaStepStart` pauses the timers and puts them on a
+ * virtual time, `elapsed`, which is also what the page's clock shows past `now`. `__rwaStep(ms)` moves it: every timer due by then
+ * fires in due order, each as its own task with the clock at its own due time, so a timer it sets lands on the right step. A timer
+ * that was already running when stepping starts counts from its whole delay: the real time it had left differs in every capture.
+ * After each timer, and before the step ends, the page gets its 0 ms timeouts and two animation frames. `__rwaStepStop` lets the
+ * timers go on in real time with what they have left.
+ */
+const steppedTimers = (): string => `    let stepping = false, seq = 0;
+    const soon = new Set();
+    const addSoon = (fn, args) => {
+      const id = realSet.call(window, () => { soon.delete(id); fn.apply(window, args); }, 0);
+      soon.add(id);
+      return id;
+    };
+    const task = (fn) => new Promise((r) => realSet.call(window, () => { try { fn(); } finally { r(); } }, 0));
+    const drainSoon = async () => { for (let n = 0; n === 0 || (soon.size && n < ${MAX_SOON_ROUNDS}); n++) await task(() => {}); };
+    const flush = async () => {
+      await drainSoon();
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      await drainSoon();
+    };
+    window.__rwaStepping = () => stepping;
+    window.__rwaStepStart = () => {
+      window.__rwaHold();
+      stepping = true;
+      for (const t of timers.values()) t.due = elapsed + t.delay;
+    };
+    window.__rwaStep = async (ms) => {
+      const end = elapsed + ms;
+      for (;;) {
+        let id, next;
+        for (const [k, t] of timers) if (t.due <= end && (!next || t.due < next.due || (t.due === next.due && t.seq < next.seq))) { id = k; next = t; }
+        if (!next) break;
+        elapsed = next.due;
+        if (next.period) { next.due += next.period; next.seq = ++seq; } else timers.delete(id);
+        await task(() => next.fn.apply(window, next.args));
+        await flush();
+      }
+      elapsed = end;
+      await flush();
+    };
+    window.__rwaStepStop = () => {
+      stepping = false;
+      for (const t of timers.values()) t.left = Math.max(0, t.due - elapsed);
+      window.__rwaRelease();
+    };
+`;
+
+/**
  * The timer shim of a flow with `changes` on an action. Timeouts of up to TIMER_WAIT_MS are tracked as in the default shim, and every
  * timeout of more than 0 ms and every interval can be paused while a change is captured (`__rwaHold`): each keeps the time it had
  * left and is re-armed with it on `__rwaRelease`, in the order it was due, each as its own task. So two timeouts 100 ms apart give
  * two changes however long a capture takes. `__rwaHeldMs` is the time spent paused, which `settle` adds to its deadline (capped).
+ * `stepped` adds what a flow with `steps` needs (`steppedTimers`); without it the script is the same as before that option.
  */
-const pausableTimers = (): string => `  const realSet = window.setTimeout, realClear = window.clearTimeout;
+const pausableTimers = (
+  stepped: boolean,
+): string => `  const realSet = window.setTimeout, realClear = window.clearTimeout;
   const realSetInterval = window.setInterval;
   if (typeof realSet === 'function') {
     const timers = new Map();
-    let paused = false, pausedAt = 0, pausedMs = 0, holds = 0;
+${stepped ? steppedTimers() : ''}    let paused = false, pausedAt = 0, pausedMs = 0, holds = 0;
     const freshId = () => { const id = realSet.call(window, () => {}, 0); realClear.call(window, id); return id; };
     const arm = (id, t, ms) => {
       t.at = RealDate.now() + ms;
@@ -188,12 +247,12 @@ const pausableTimers = (): string => `  const realSet = window.setTimeout, realC
       const id = freshId();
       const t = { fn, args, period: period ? Math.max(4, delay) : 0, track: !period && delay <= ${TIMER_WAIT_MS}, at: 0, real: 0, left: delay };
       timers.set(id, t);
-      if (paused) t.at = RealDate.now() + delay; else arm(id, t, delay);
+${stepped ? '      t.delay = t.period || delay; t.due = elapsed + t.delay; t.seq = ++seq;\n' : ''}      if (paused) t.at = RealDate.now() + delay; else arm(id, t, delay);
       return id;
     };
-    const clear = (id) => { const t = timers.get(id); if (t) { realClear.call(window, t.real); timers.delete(id); } else realClear.call(window, id); };
+    const clear = (id) => { ${stepped ? 'soon.delete(id); ' : ''}const t = timers.get(id); if (t) { realClear.call(window, t.real); timers.delete(id); } else realClear.call(window, id); };
     window.setTimeout = function (fn, ms, ...args) {
-      // a string, or a 0 ms timeout (a framework's next task): not paused, not waited for
+${stepped ? "      if (typeof fn === 'function' && !((Number(ms) || 0) > 0)) return addSoon(fn, args);\n" : ''}      // a string, or a 0 ms timeout (a framework's next task): not paused, not waited for
       if (typeof fn !== 'function' || !((Number(ms) || 0) > 0)) return realSet.call(window, fn, ms, ...args);
       return add(fn, ms, args, false);
     };
@@ -223,12 +282,36 @@ const pausableTimers = (): string => `  const realSet = window.setTimeout, realC
     window.__rwaHeldMs = () => pausedMs + (paused ? RealDate.now() - pausedAt : 0);
     window.__rwaHolds = () => holds;
     window.__rwaTimersDue = () => {
-      if (paused) return 40;
+${stepped ? '      if (stepping) return 0;\n' : ''}      if (paused) return 40;
       let last = 0; for (const t of timers.values()) if (t.track) last = Math.max(last, t.at); return last ? Math.max(0, last - RealDate.now()) : 0;
     };
     window.__rwaSleep = (ms) => new Promise((r) => realSet.call(window, r, ms));
     window.__rwaNow = () => RealDate.now();
   }`;
+
+/** What a flow action with `steps` asks for: `count` steps of `ms` milliseconds, and the CSS selectors whose text is read after each. */
+export interface StepOptions {
+  ms: number;
+  count: number;
+  read: string[];
+}
+
+/** What one selector showed: `text` is the text of every visible element it finds, so an element that is hidden or gone has none. */
+export interface StepReading {
+  selector: string;
+  /** Before the action. */
+  before: string[];
+  /** The step after which the text first differed from `before` (0: the action itself changed it), or null when it never did. */
+  first: number | null;
+  /** Every step whose reading differs from the one before it. */
+  changes: { step: number; text: string[] }[];
+}
+
+const readScript = (
+  selectors: string[],
+): string => `${JSON.stringify(selectors)}.map((sel) => Array.from(document.querySelectorAll(sel))
+  .filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; })
+  .map((e) => (e.innerText || '').replace(/\\s+/g, ' ').trim()).filter(Boolean))`;
 
 /** The page-side shim: frozen Date and a seeded Math.random. Exported so ports can mirror it. */
 export const determinismScript = (d: Determinism): string => `(() => {
@@ -236,14 +319,14 @@ export const determinismScript = (d: Determinism): string => `(() => {
   const RealDate = Date;
   const running = ${JSON.stringify(d.clock === 'running')};
   const start = RealDate.now();
-  const now = running ? () => base + (RealDate.now() - start) : () => base;
+${d.stepTimers ? '  let elapsed = 0;\n' : ''}  const now = running ? () => base + (RealDate.now() - start) : () => base${d.stepTimers ? ' + elapsed' : ''};
   class FixedDate extends RealDate {
     constructor(...a) { if (a.length === 0) super(now()); else super(...a); }
     static now() { return now(); }
   }
   window.Date = FixedDate;
-  if (window.performance && !running) { const t0 = performance.now(); performance.now = () => t0; }
-${d.pauseTimers ? pausableTimers() : trackedTimeouts(d)}
+  if (window.performance && !running) { const t0 = performance.now(); performance.now = () => t0${d.stepTimers ? ' + elapsed' : ''}; }
+${d.pauseTimers ? pausableTimers(Boolean(d.stepTimers)) : trackedTimeouts(d)}
   const seed0 = ${d.seed >>> 0};
   let s = seed0;
   window.__rwaReseed = () => { s = seed0; };
@@ -487,6 +570,48 @@ export class WebSession {
     });
     this.watch.scriptId = identifier;
     await this.eval(CHANGE_WATCH_SCRIPT);
+  }
+
+  /** Before an action with `steps`: pauses the page's timers, puts them on virtual time and reads the page as it is. */
+  async startSteps(read: string[]): Promise<string[][]> {
+    await this.eval('window.__rwaStepStart()');
+    return this.eval<string[][]>(readScript(read));
+  }
+
+  /**
+   * After the action: reads the page (step 0), then moves the page's timers and clock `count` times by `ms` and reads it after each
+   * step. The timers then go on in real time. Throws when the action loaded another page: its timers were never on virtual time.
+   */
+  async runSteps(o: StepOptions, before: string[][]): Promise<StepReading[]> {
+    const out: StepReading[] = o.read.map((selector, i) => ({
+      selector,
+      before: before[i],
+      first: null,
+      changes: [],
+    }));
+    const last = before.map((b) => JSON.stringify(b));
+    for (let step = 0; step <= o.count; step++) {
+      const now = await this.eval<string[][] | null>(`(async () => {
+        if (!window.__rwaStepping || !window.__rwaStepping()) return null;
+        await window.__rwaStep(${step === 0 ? 0 : o.ms});
+        return ${readScript(o.read)};
+      })()`).catch((e: Error) => {
+        if (NAVIGATED.test(e.message)) return null;
+        throw e;
+      });
+      if (!now)
+        throw new Error(
+          'an action with "steps" loaded another page: only the timers of one page can be stepped',
+        );
+      now.forEach((text, i) => {
+        if (JSON.stringify(text) === last[i]) return;
+        last[i] = JSON.stringify(text);
+        out[i].first ??= step;
+        out[i].changes.push({ step, text });
+      });
+    }
+    await this.eval('window.__rwaStepStop()');
+    return out;
   }
 
   /**

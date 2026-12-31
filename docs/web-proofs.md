@@ -265,6 +265,7 @@ One place for the rules; the sections below say more about each. Everything here
 
 - **Timing itself.** Only the states at the capture points are compared. A 300 ms debounce that became 500 ms, with the same state
   once it has settled, passes; so does a toast that lives 1 s instead of 4 s: with the default `wait` both are gone at the capture, with `no-wait` both are on screen.
+  `steps` on an action records when the page changes ([When a change happens](#when-a-change-happens)), but nothing compares it yet.
 - **Anything between the capture points**: how the state got there, in what order, or how long a loading state showed. The captures
   are one screenshot and one element tree per state. `"changes": true` on an action also captures the states the page settles in
   during that action, in order ([Changes inside a step](#changes-inside-a-step)); how long each one lasts is still not compared.
@@ -379,7 +380,7 @@ Limits:
 - It records which states the page went through and in what order, not when: a 300 ms debounce that became 500 ms gives the same
   changes ([Not compared yet](#not-compared-yet), #1116).
 
-An action takes one of the verbs above plus, where it applies, `nth`, `selector` and `changes`. Any other key is refused, so a
+An action takes one of the verbs above plus, where it applies, `nth`, `selector`, `changes` and `steps`. Any other key is refused, so a
 misspelt `"change": true` stops the capture instead of being ignored.
 
 Cost: each change captured is one screenshot and two element trees, and the page's timers are paused for that long. On a hosted
@@ -410,6 +411,42 @@ Runs: web-mutants 51757588554 (with) and 51757594461 (without), on the code of t
 restarted the quiet period), and 51638121964 and 51638127005 (timers held, not paused). All five pairs gave the same verdicts. The findings quoted in the table, and the pixel counts (66 px for the text, 280 px for the
 type, 0 px for the control against a noise floor of 0 px), are from the artifacts of the superseded run 51729048182; the runs on the
 final code were read from their logs only.
+
+
+## When a change happens
+
+A 300 ms debounce that became 500 ms ends in the same state, so the captures agree. Put `steps` on the action to record **when** the
+page changes after it:
+
+```json
+{ "name": "search", "actions": [{ "keys": { "selector": "#q", "text": "ab" }, "steps": { "ms": 25, "count": 24, "read": ["#results"] } }] }
+```
+
+The page's timers are paused before the action and put on a clock that only the capture moves. After the action the page is read (step
+0). Then the clock moves `count` times by `ms`, the timers due by then fire, and the text of every visible element that each selector in
+`read` finds is read again. `<state>.steps.json`, next to the state's own capture, has for each selector the text `before` the action,
+the step at which it `first` changed (`null`: never) and every later change. Here a 300 ms debounce gives step 12 and a 500 ms one
+step 20, however slow the machine is.
+
+- `Date.now()` and `performance.now()` start at the flow's `now` and move with the steps, for code that checks the clock when its timer
+  fires (lodash's `debounce`).
+- Timers due inside one step fire in due order, each with the clock at its own due time, so a timer set by another one lands on the
+  right step. The page gets its 0 ms timeouts and two animation frames before it is read.
+- A timer that was already running before the action, such as a polling interval, counts from its whole delay: the real time it had
+  left differs in every capture.
+- After the last step the timers go on in real time and the state is captured as usual.
+
+It records, it does not judge: no comparison or proof reads `<state>.steps.json` yet (#1116). Capture the original twice first: when the
+two do not give the same steps, that state's timing depends on something else and says nothing about the port.
+
+Limits:
+
+- It needs the deterministic page with the default frozen clock and `"timeouts": "wait"`. An action takes `steps` or `changes`, not
+  both, and a `goto` takes no `steps`. An action that loads another page fails the state.
+- Requests are not stepped. A response lands on the step that is running when it arrives, so use a mock API that answers at once.
+- Compare the steps, not the text: the timers run in real time until the action, so a counter can show another number in every capture.
+- Not on the stepped clock: timers with a string handler, timers inside an iframe or a worker, and the time an animation frame gets.
+- `ms` goes up to 1000 and `count` to 400. Each step takes at least two animation frames.
 
 ## Vue 3 and the frozen clock
 

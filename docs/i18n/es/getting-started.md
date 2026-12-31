@@ -32,7 +32,7 @@ npx rewrite-anything init --agent claude
 
 ## Quiero aportar un pack
 
-Agrega un par de frameworks sin tocar el motor y ten tu propia página en este sitio.
+Agrega una migración de un framework a otro sin tocar el motor y ten tu propia página en este sitio.
 
 ```sh
 node dist/src/cli.js new pack <from>-to-<to> --maintainer <you>
